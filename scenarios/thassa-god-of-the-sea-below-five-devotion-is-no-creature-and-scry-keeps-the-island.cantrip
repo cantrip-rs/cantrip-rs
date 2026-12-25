@@ -1,0 +1,50 @@
+# Thassa, God of the Sea {2}{U}, indestructible: "As long as your devotion to blue is less than five, Thassa isn't a creature."
+# Turn 1 Bot1 plays an Island, casts Mox Sapphire, and taps Black Lotus for three blue to cast Thassa. Turn 3 the upkeep scry 1
+# keeps the Island on top, the draw takes it, and Coralhelm Commander ({U}{U}) is cast: devotion to blue is Thassa's pip plus Coralhelm Commander's two = 3,
+# so Thassa is an enchantment and no creature (CR 700.5). Library 24 - 7 - 1 = 16, top the Plains.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Thassa, God of the Sea
+Coralhelm Commander
+Coralhelm Commander
+Forest
+Island
+Plains
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thassa, God of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Arrange(Island | )
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Coralhelm Commander.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thassa, God of the Sea.Types = Enchantment
+Bot1.Battlefield.Coralhelm Commander.Power = 2
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 16

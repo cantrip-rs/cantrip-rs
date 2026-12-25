@@ -1,0 +1,49 @@
+# Havoc Jester on the battlefield, then its controller sacrifices Black Lotus for mana: the trigger (CR 701.21a, 603.10a) asks Bot1
+# for "any target" and Bot1 aims it at Bot2, which goes to 19. Bot1's Mox Jet, a noncreature artifact, is refused as a target.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Havoc Jester
+Black Lotus
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Havoc Jester.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Havoc Jester.Power = 5

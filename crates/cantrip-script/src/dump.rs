@@ -144,6 +144,7 @@ fn keyword_name(k: u8) -> &'static str {
         92 => "CantAttack",
         93 => "Rebound",
         94 => "CantAttackItsOwner",
+        95 => "UntapsInOthersUntapSteps",
         _ => "?",
     }
 }
@@ -437,11 +438,8 @@ impl StateDump {
             if !rolled.is_empty() {
                 d.list(&format!("{b}.DiceRolled"), rolled, false);
             }
-            if player.room != 0
-                && let Some(dungeon) = game.cards.undercity
-            {
-                let label = label_text(&Label::Card(dungeon, player.room - 1));
-                d.set(format!("{b}.Dungeon"), format!("Undercity: {}", label.split(" \u{2014} ").next().unwrap_or(&label)));
+            if let Some((dungeon, room)) = game.cards.dungeon_and_room(&game.state, p) {
+                d.set(format!("{b}.Dungeon"), format!("{dungeon}: {room}"));
             }
             let completed = game.history().select(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(p)).count();
             if completed > 0 {
@@ -518,6 +516,15 @@ impl StateDump {
             }) {
                 d.set(format!("{b}.LostTo"), format!("{reason:?}"));
             }
+            // "Skips their next untap step", "skips their next combat phase" (CR 500.11, 614.10): how many still to skip.
+            let to_skip = |part| s.effects.iter().filter(|e| e.kind == EffectKind::SkipNext { player: p, part }).count();
+            let (untap_steps, combat_phases) = (to_skip(SkippedPart::UntapStep), to_skip(SkippedPart::CombatPhase));
+            if untap_steps > 0 {
+                d.set(format!("{b}.UntapStepsToSkip"), untap_steps);
+            }
+            if combat_phases > 0 {
+                d.set(format!("{b}.CombatPhasesToSkip"), combat_phases);
+            }
             d.set(format!("{b}.Energy"), player.energy());
             if player.experience() > 0 {
                 d.set(format!("{b}.Experience"), player.experience());
@@ -526,11 +533,22 @@ impl StateDump {
             if player.rad() > 0 {
                 d.set(format!("{b}.Rad"), player.rad());
             }
+            // Contract counters (CR 122.1): absent while the player has none.
+            if player.contract() > 0 {
+                d.set(format!("{b}.Contract"), player.contract());
+            }
             d.set(format!("{b}.LandsPlayed"), player.lands_played);
             // "Skips their next N turns" (CR 500.11, 614.10): the turns still to skip, one effect each.
             let skips = s.effects.iter().filter(|e| e.kind == EffectKind::SkipNextTurn(p)).count();
             if skips > 0 {
                 d.set(format!("{b}.TurnsToSkip"), skips);
+            }
+            // "Skips all combat phases of their next turn" (CR 500.11, 614.10): which turn, the next one or this one.
+            let skips = |waiting: bool| {
+                s.effects.iter().any(|e| e.kind == EffectKind::SkipCombatPhases(p) && matches!(e.duration, Duration::DuringNextTurnOf(_)) == waiting)
+            };
+            if skips(true) || skips(false) {
+                d.set(format!("{b}.SkipsCombat"), if skips(false) { "this turn" } else { "next turn" });
             }
             // The control of a player (CR 724): who controls them now, and the effects waiting for their next turn, each
             // its controller, oldest first ("Bot1+extra" for one that gives an extra turn after it, "Bot1+combat" for one that
@@ -881,6 +899,19 @@ impl StateDump {
                     if s.effects.iter().any(|e| e.affected == id && e.kind == EffectKind::CantBeBlocked) {
                         d.set(format!("{key}.CantBeBlocked"), true);
                     }
+                    // The creatures a resolved effect says it can't block (CR 509.1b), while it lasts: an effect, not a keyword.
+                    let mut unblocked: Vec<&str> = s
+                        .effects
+                        .iter()
+                        .filter_map(|e| match e.kind {
+                            EffectKind::CantBlockAttacker(attacker) if e.affected == id => Some(game.name(attacker)),
+                            _ => None,
+                        })
+                        .collect();
+                    if !unblocked.is_empty() {
+                        unblocked.sort_unstable();
+                        d.set(format!("{key}.CantBlockAttacker"), unblocked.join("; "));
+                    }
                     // Each resolved restriction on blocking it (CR 509.1b, 611.2c), while it lasts, in its card's words: an effect, not a
                     // keyword.
                     let mut restrictions: Vec<String> = s
@@ -957,6 +988,11 @@ impl StateDump {
                     }
                     if let Some(chosen) = s.chosen_card(own) {
                         d.set(format!("{key}.ChosenName"), game.cards.get(chosen).name);
+                    }
+                    // Every name chosen for it, where each is kept (Day of the Moon), in the order chosen.
+                    let names: Vec<&str> = s.chosen_cards(own).into_iter().map(|card| game.cards.get(card).name).collect();
+                    if !names.is_empty() {
+                        d.set(format!("{key}.ChosenNames"), names.join("; "));
                     }
                     if obj.class_level > 0 {
                         d.set(format!("{key}.ClassLevel"), obj.class_level);
@@ -1036,6 +1072,12 @@ impl StateDump {
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromSubtypes"), types, true);
                     }
+                    // Its protection from creatures without a creature type (CR 702.16a), as the types' words: `Spirit`.
+                    if !c.protection_creatures_without.is_empty() {
+                        let mut types: Vec<String> = c.protection_creatures_without.iter().map(|s| s.name().to_string()).collect();
+                        types.sort();
+                        d.list(&format!("{key}.ProtectionFromCreaturesWithout"), types, true);
+                    }
                     // Its protection from a mana value, the least it covers (CR 702.16a).
                     if let Some(least) = c.protection_mana_value {
                         d.set(format!("{key}.ProtectionFromManaValue"), least);
@@ -1043,6 +1085,10 @@ impl StateDump {
                     // Its protection from spells that are one or more colors (CR 702.16a), printed or granted.
                     if c.protection_colored_spells {
                         d.set(format!("{key}.ProtectionFromColoredSpells"), true);
+                    }
+                    // Its protection from multicolored (CR 702.16a), printed or granted.
+                    if c.protection_multicolored {
+                        d.set(format!("{key}.ProtectionFromMulticolored"), true);
                     }
                     if c.is(CardType::Creature) {
                         d.set(format!("{key}.Power"), c.power.unwrap_or(0));
@@ -1242,17 +1288,18 @@ const GAME_KEYS: &[&str] = &[
 
 /// The keys the dump writes of a player, after `BotN.`.
 const PLAYER_KEYS: &[&str] = &[
-    "Life", "Poison", "Energy", "Experience", "Rad", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing",
-    "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "RingTempted", "TurnsToSkip", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "DiceRolled", "Shuffles", "Searches",
-    "Sees", "Hand", "Revealed", "Crimes", "Chose", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
+    "Life", "Poison", "Energy", "Experience", "Rad", "Contract", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing",
+    "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "RingTempted", "TurnsToSkip", "SkipsCombat", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "DiceRolled", "Shuffles", "Searches",
+    "Sees", "Hand", "Revealed", "UntapStepsToSkip", "CombatPhasesToSkip", "Crimes", "Chose", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
 ];
 
 /// The keys the dump writes of a permanent, after `BotN.Battlefield.<name>.` (or `.PhasedOut.`), beside `Counters.<Kind>`.
 const PERMANENT_KEYS: &[&str] = &[
-    "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous",
-    "Solved", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject",
+    "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
+    "Solved", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "CantBlockAttacker", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject",
+    "ProtectionFromMulticolored",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
-    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser",
+    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser",
 ];
 
 /// The keys the dump writes of a card in a hand, a graveyard, a library, a sideboard or exile, after `BotN.<zone>.<name>.`,

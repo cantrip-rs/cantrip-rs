@@ -1,0 +1,8 @@
+{
+  "name": "Laccolith Warrior",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Beast Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature becomes blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn."
+}

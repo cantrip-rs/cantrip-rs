@@ -2,5 +2,18 @@
   "name": "The Mightstone and Weakstone",
   "manaCost": "{5}",
   "type": "Legendary Artifact — Powerstone",
-  "oracleText": "When The Mightstone and Weakstone enters, choose one —\n• Draw two cards.\n• Target creature gets -5/-5 until end of turn.\n{T}: Add {C}{C}. This mana can't be spent to cast nonartifact spells.\n(Melds with Urza, Lord Protector.)"
+  "oracleText": "When The Mightstone and Weakstone enters, choose one —\n• Draw two cards.\n• Target creature gets -5/-5 until end of turn.\n{T}: Add {C}{C}. This mana can't be spent to cast nonartifact spells.\n(Melds with Urza, Lord Protector.)",
+  "meld": {
+    "with": "Urza, Lord Protector",
+    "into": {
+      "name": "Urza, Planeswalker",
+      "colorIndicator": [
+        "White",
+        "Blue"
+      ],
+      "type": "Legendary Planeswalker — Urza",
+      "loyalty": 7,
+      "oracleText": "You may activate the loyalty abilities of Urza twice each turn rather than only once.\n+2: Artifact, instant, and sorcery spells you cast this turn cost {2} less to cast. You gain 2 life.\n+1: Draw two cards, then discard a card.\n0: Create two 1/1 colorless Soldier artifact creature tokens.\n−3: Exile target nonland permanent.\n−10: Artifacts and planeswalkers you control gain indestructible until end of turn. Destroy all nonland permanents."
+    }
+  }
 }

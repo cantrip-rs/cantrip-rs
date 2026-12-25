@@ -1,0 +1,49 @@
+# Muzzio's ability looks at X cards, X the greatest mana value among Bot1's artifacts. Only Mox Sapphire, Mox Jet and Mox Emerald
+# are artifacts, each of mana value 0, so X is 0: the ability is paid for and resolves, looking at nothing, and Arcane Signet stays
+# on top of the library.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Muzzio, Visionary Architect
+Plains
+Island
+Arcane Signet
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Muzzio, Visionary Architect.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Muzzio, Visionary Architect.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Emerald; Muzzio, Visionary Architect
+Bot1.Revealed = (absent)
+Bot1.Hand = Island; Plains; Island
+Bot1.Library.Top = Arcane Signet

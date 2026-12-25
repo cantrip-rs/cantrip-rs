@@ -1,0 +1,37 @@
+# Martyred Rusalka (1/1): "{W}, Sacrifice a creature: Target creature can't attack this turn." Turn 1: a Plains pays {W} for the Rusalka and
+# Bot1's Memnite comes in free. Turn 4, in Bot2's upkeep, the Plains pays {W} and Bot1 sacrifices its Memnite to stop Bot2's Memnite
+# from attacking; Bot2's attack is refused and Bot1 stays at 20.
+
+[Bot1 Deck]
+Martyred Rusalka
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Martyred Rusalka.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Martyred Rusalka.Activate(Ability: {W}, Sacrifice a creature; Sacrifice: Memnite; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite = (absent)

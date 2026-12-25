@@ -1,0 +1,60 @@
+# Mercurial Kite (CR 702.9b, 510.1b): a flier can't be blocked except by flying or reach, so Bot2's ground Grizzly Bears is refused as a blocker.
+# The unblocked Kite deals combat damage to the player, not to a creature, so its trigger does not fire and the Bears stays untapped.
+
+[Bot1 Deck]
+Island x5
+Mercurial Kite
+Island x20
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Mercurial Kite.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Mercurial Kite > Bot2)
+! Bot2.Block(Grizzly Bears > Mercurial Kite)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Mercurial Kite.Toughness = 2

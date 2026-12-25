@@ -1,0 +1,6 @@
+{
+  "name": "Spawning Grounds",
+  "manaCost": "{6}{G}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: Create a 5/5 green Beast creature token with trample.\""
+}

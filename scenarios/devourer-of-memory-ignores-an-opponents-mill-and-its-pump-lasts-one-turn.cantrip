@@ -1,0 +1,55 @@
+# "Your graveyard from your library": Thought Scour on Bot2 leaves Devourer of Memory at 2/1. On turn 3 {1}{U}{B} mills one card of Bot1's:
+# it is 3/2, Memnite may not block it, and on turn 4 it is 2/1 again.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Devourer of Memory
+Black Lotus
+Thought Scour
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devourer of Memory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Devourer of Memory.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Devourer of Memory.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Devourer of Memory > Bot2)
+! Bot2.Block(Memnite > Devourer of Memory)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Devourer of Memory.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Devourer of Memory.Power = 2

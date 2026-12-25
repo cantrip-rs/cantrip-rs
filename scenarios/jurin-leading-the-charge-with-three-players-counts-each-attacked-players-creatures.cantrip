@@ -1,0 +1,55 @@
+# Three players: "for each creature that player controls" is read for each attacker. Jurin attacks Bot2, who has two creatures, and is
+# 6/6; Memnite attacks Bot3, who has one, and is 2/1.
+
+[Bot1 Deck]
+Jurin, Leading the Charge
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mountain
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jurin, Leading the Charge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Jurin, Leading the Charge > Bot2; Memnite > Bot3)
+Bot2.Block(Memnite#1 > Jurin, Leading the Charge)
+Bot3.Block(Count: 0)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jurin, Leading the Charge.Power = 6
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Life = 20
+Bot3.Life = 18

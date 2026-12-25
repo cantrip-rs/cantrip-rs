@@ -1,0 +1,36 @@
+# Bot1 declines to exile the Rector, so "if you do" fails (CR 608.2c): it stays in the graveyard, and nothing is searched or
+# shuffled.
+
+[Bot1 Deck]
+Gleemox x4
+Arena Rector
+Murder
+Island x3
+Tamiyo, Field Researcher
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Arena Rector.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T3 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Arena Rector)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Murder; Arena Rector
+Exile.Count = 0
+Bot1.Searches = 0
+Bot1.Shuffles = 0

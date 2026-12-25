@@ -1,0 +1,26 @@
+# Traumatic Revelation: Bot2's hand is Grizzly Bears and six Islands. Bot1 reveals it and chooses the Bears, a creature card that is not an
+# artifact, which Bot2 discards. Nothing is incubated; the Black Lotus pays {1}{B} and is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Traumatic Revelation
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Traumatic Revelation.Cast(Bot2)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Grizzly Bears
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Count = 0
+Bot2.Revealed.Count = 7

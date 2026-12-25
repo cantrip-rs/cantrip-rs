@@ -1,0 +1,34 @@
+# Unbridled Growth: "Enchanted land has '{T}: Add one mana of any color.'" (CR 613.1f). The Forest next to the enchanted one has no such
+# ability: refused on turn 3. The enchanted Forest taps for blue, and that mana pays exactly for Fugitive Wizard ({U}).
+
+[Bot1 Deck]
+Unbridled Growth
+Fugitive Wizard
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Unbridled Growth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Forest#2.Activate(Ability: Add one mana of any color)
+Bot1.Battlefield.Forest#1.Activate(Ability: Add one mana of any color; Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Unbridled Growth.AttachedTo = Forest
+Bot1.Battlefield.Fugitive Wizard.Power = 1

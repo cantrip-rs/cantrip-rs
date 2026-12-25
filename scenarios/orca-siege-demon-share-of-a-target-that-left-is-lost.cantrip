@@ -1,0 +1,65 @@
+# Orca, Siege Demon dies and divides 5 as its trigger goes on the stack: 2 to Bot2 and 3 to its Memnite. Bot2 returns
+# Memnite to hand in response, and that share is lost: Bot2 is still dealt 2, not 5 (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Orca, Siege Demon
+Mountain
+Lightning Bolt
+Lightning Bolt
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Orca, Siege Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Orca, Siege Demon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Orca, Siege Demon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide(Bot2: 2; Bot2.Battlefield.Memnite: 3)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Memnite.Power = 1

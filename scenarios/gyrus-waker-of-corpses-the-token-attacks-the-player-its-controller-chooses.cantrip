@@ -1,0 +1,54 @@
+# In a game of three, Gyrus (three counters) attacks Bot2 on turn 4 (Bot1's second turn) and exiles Memnite, put into the
+# graveyard by Careful Study. The token copy enters attacking what its controller chooses (CR 508.4): Bot3. Bot2 takes three and
+# Bot3 one. The token is exiled at end of combat.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Gyrus, Waker of Corpses
+Careful Study
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gyrus, Waker of Corpses.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Memnite; Swamp)
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Gyrus, Waker of Corpses > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+? Combat.Attackers = Gyrus, Waker of Corpses > Bot2; Memnite > Bot3
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 19
+Bot1.Battlefield.Memnite = (absent)
+Exile = Memnite

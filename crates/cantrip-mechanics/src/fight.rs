@@ -15,6 +15,23 @@ pub fn targets_fight(g: &mut dyn Game, item: &StackItem, first: usize, second: u
     }
 }
 
+/// "[Target creature] fights [target creature]" (CR 701.14a-b, 608.2b) as a whole effect: `targets_fight` of the first target and
+/// the second, which fight only if both are still legal targets. Ulvenwald Tracker, Bushwhack and Epic Fight print it.
+pub fn first_target_fights_second(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    targets_fight(g, item, 0, 1);
+    Ok(())
+}
+
+/// "That creature fights [up to one] target creature" (CR 701.14a-b, 608.2b) as a whole effect: the creature the trigger is about
+/// (`StackItem::subject`) fights the ability's first target, if one was chosen and is still legal; the fight does nothing unless
+/// both are still creatures on the battlefield. Gruul Ragebeast and Curse of the Werefox (its reflexive trigger) print it.
+pub fn that_creature_fights_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let (Target::Object(creature), Some(prey)) = (item.subject, targets::object(g, item, 0)) {
+        g.fight(creature, prey);
+    }
+    Ok(())
+}
+
 /// "[This creature] fights up to one [other] target creature" (CR 701.14a-b, 608.2b) as a whole effect: the ability's first target,
 /// if one was chosen and is still legal as it resolves, fights the source; the fight does nothing unless both are still creatures
 /// on the battlefield (a source that left and came back is a new object, CR 400.7). Mind Meanderer, Wolverine, Fierce Fighter,
@@ -26,16 +43,33 @@ pub fn this_fights_first_target(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
+/// "Whenever a creature you control fights" (CR 701.14a, 603.2): once for each of your creatures that fights, that creature the subject;
+/// with `once_per_batch`, "whenever one or more creatures you control fight". Foe-Razer Regent and Neyith of the Dire Hunt print it.
+pub fn creature_you_control_fights(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Fought { creature, .. } if q.controller(*creature) == me.controller => Fired::about(Target::Object(*creature)),
+        _ => None,
+    }
+}
+
 const THIS_MAY_FIGHT: Question = Question::new("Fight", "have {source} fight that creature?", "Chosen as the ability resolves", "Fight", "Don't");
 
 /// "You may have [this creature] fight [that creature]" (CR 701.14a-b, 608.2d): the source's controller chooses as the ability
 /// resolves, and only on a yes do the source and `prey` fight; the fight does nothing unless both are still creatures on the
-/// battlefield (CR 701.14b). Affectionate Indrik and Kraul Harpooner print it.
+/// battlefield (CR 701.14b). Kraul Harpooner and Skophos Maze-Warden print it about a creature found another way.
 pub fn may_have_this_fight(g: &mut dyn Game, item: &StackItem, prey: ObjectId) -> Result<(), Suspend> {
     if crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&THIS_MAY_FIGHT))? {
         g.fight(item.object, prey);
     }
     Ok(())
+}
+
+/// "[When this creature enters,] you may have it fight [another] target creature [you don't control]" (CR 701.14a-b, 608.2b, 608.2d): the
+/// target is chosen as the ability goes on the stack and the fight as it resolves; with the target illegal by then the ability does not
+/// resolve, and with the source gone neither creature fights. Affectionate Indrik, Somberwald Stag, Atzocan Archer and Foe-Razer Regent print it.
+pub fn may_have_this_fight_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(prey) = targets::object(g, item, 0) else { return Ok(()) };
+    may_have_this_fight(g, item, prey)
 }
 
 /// "[This creature] fights [up to one] target creature [an opponent controls / you don't control]. If that creature would die this turn,
@@ -130,10 +164,20 @@ pub fn bite(g: &mut dyn Game, creature: ObjectId, victim: ObjectId) {
 }
 
 /// "Damage equal to its power" (CR 120.3, 608.2h): the power `creature` has now, as the spell or ability resolves, as an amount
-/// of damage - none for a creature with no power or a negative one (CR 120.8). `bite`, Chocobo Kick, Self-Destruct, Blazing
-/// Bomb and Iron Fist, Living Weapon use it.
+/// of damage - none for a creature with no power or a negative one (CR 120.8). `bite`, `this_deals_its_power_to_first_target`,
+/// Chocobo Kick and Self-Destruct use it.
 pub fn damage_equal_to_power(q: &dyn Query, creature: ObjectId) -> u32 {
     q.chars(creature).power.unwrap_or(0).max(0) as u32
+}
+
+/// "This creature deals damage equal to its power to [target]" (CR 120.3, 608.2b, 608.2h): the ability's source deals its first
+/// target, a player or a permanent, damage equal to the power the source has as this resolves, or last had if it has left the
+/// battlefield (CR 113.7a). An illegal target is dealt none. Juri, Master of the Revue, Iron Fist, Living Weapon and Blazing Bomb
+/// print it.
+pub fn this_deals_its_power_to_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let power = damage_equal_to_power(g, item.object);
+    crate::damage_target(g, item, 0, power);
+    Ok(())
 }
 
 /// "Target creature you control deals damage equal to its power to target [creature]" (CR 120.3, 609.7, 608.2b): the creature
@@ -154,10 +198,22 @@ pub fn first_target_bites_second(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
+/// "Target creature deals damage to itself equal to its power" (CR 120.3, 608.2b, 608.2c): the creature is both the source
+/// and the recipient of the damage, so its own abilities (lifelink, deathtouch) count, and its power is read as the spell
+/// resolves (`bite`). A target that is no longer legal takes nothing (CR 608.2b). Repentance, Inner Struggle, Justice Strike,
+/// Wrack with Madness and Kiku's Shadow print it.
+pub fn targets_damage_itself(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = targets::object(g, item, 0) {
+        bite(g, creature, creature);
+    }
+    Ok(())
+}
+
 /// "This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature"
 /// (CR 120.3, 608.2c, 608.2h): `bite` each way, one after the other, so the target's power is read after the first damage. A
 /// source that has left the battlefield still deals its damage, with the power it last had (CR 113.7a), and an illegal target neither
-/// deals nor is dealt any (CR 608.2b; the rulings of 2004-10-04). Karplusan Yeti, Gargantuan Gorilla and Stalking Yeti print it.
+/// deals nor is dealt any (CR 608.2b; the rulings of 2004-10-04). Karplusan Yeti, Gargantuan Gorilla, Stalking Yeti, Cyclops Gladiator (if its controller
+/// chooses to) and Durkwood Tracker (only while it is on the battlefield) print it.
 pub fn this_and_first_target_bite_each_other(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
     bite(g, item.object, target);
@@ -212,3 +268,13 @@ pub fn deals_damage_equal_to_its_power_to_each_other_creature(g: &mut dyn Game, 
         .collect();
     g.damage_together(&hits);
 }
+
+fn power_of_this(q: &dyn Query, asker: &Asker, _x: u32) -> u32 {
+    damage_equal_to_power(q, asker.source)
+}
+
+/// "[This creature] deals damage equal to its power divided as you choose among [targets]" (CR 601.2d, 603.3d): the total is the
+/// source's power as the ability is announced, or as it last was on the battlefield if it has left by then (CR 113.7a, 608.2h). It is
+/// locked in there, whatever the power is later; no power, or a negative one, divides nothing (CR 107.1b). Living Inferno and Orca,
+/// Siege Demon print it.
+pub const POWER_OF_THIS_DIVIDED: Divide = Divide { total: TargetSpec::COUNTED, reads: Some(power_of_this) };

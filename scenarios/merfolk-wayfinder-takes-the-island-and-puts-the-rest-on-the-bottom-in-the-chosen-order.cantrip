@@ -1,0 +1,46 @@
+# Merfolk Wayfinder's enters trigger reveals the top three of Bot1's library: Island, Lightning Bolt, Grizzly Bears. The Island goes to hand;
+# the Bolt and the Bears are asked for their bottom order and go to the bottom, so the Mountain stays on top (CR 701.20a, 401.4).
+# The Wayfinder costs {2}{U}, paid by Mox Sapphire, Island and Plains.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Plains
+Merfolk Wayfinder
+Forest
+Forest
+Forest
+Forest
+Island
+Lightning Bolt
+Grizzly Bears
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Merfolk Wayfinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears; Lightning Bolt)
+
+[Expect]
+Result = InProgress
+Bot1.Revealed = Island; Lightning Bolt; Grizzly Bears
+Bot1.Hand = Forest; Forest; Forest; Forest; Island
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 3
+Bot1.Battlefield.Merfolk Wayfinder.Keywords = Flying

@@ -1,0 +1,33 @@
+# Gustcloak Runner attacks and Bot2's Delighted Halfling blocks it: Bot1 declines the "you may", so the Runner stays tapped and in combat, and the Halfling's one damage kills it (CR 509.3c, 510.2).
+[Bot1 Deck]
+Gustcloak Runner
+Plains
+Plains x20
+[Bot2 Deck]
+Delighted Halfling
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gustcloak Runner.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Delighted Halfling.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gustcloak Runner > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Delighted Halfling > Gustcloak Runner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Gustcloak Runner.Tapped = true
+[T4 Bot2.Main1]
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Gustcloak Runner

@@ -1,0 +1,86 @@
+# Myrkul's Invoker (2/3, {2}{B}): "Psychic Blades — {8}: Creatures you control get +2/+0 and gain menace until end of turn."
+# On turn 13 the eight-mana ability is refused with seven Swamps. On turn 15 it is paid with all eight: Bot1's Invoker is 4/3 with
+# menace, Bot1's Ornithopter 2/2, Bot2's Ornithopter unchanged. An Ornithopter cast after the pump is 0/2 without menace.
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Ornithopter
+Ornithopter
+Myrkul's Invoker
+Swamp x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Myrkul's Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Myrkul's Invoker.Activate(Mana: short)
+[T15 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Battlefield.Swamp#7.Activate
+Bot1.Battlefield.Swamp#8.Activate
+Bot1.Battlefield.Myrkul's Invoker.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myrkul's Invoker.Power = 4
+? Bot1.Battlefield.Myrkul's Invoker.Keywords = Menace
+? Bot1.Battlefield.Myrkul's Invoker.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Menace
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+[T17 Bot1.Main1]
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Myrkul's Invoker.Power = 2
+Bot1.Battlefield.Myrkul's Invoker.Keywords = (absent)
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0

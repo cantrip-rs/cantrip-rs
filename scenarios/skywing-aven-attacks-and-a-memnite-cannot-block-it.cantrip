@@ -1,0 +1,38 @@
+# Skywing Aven (2/1 flying) is cast on turn 1 with Black Lotus (three blue). On turn 3 it attacks Bot2, and Bot2's Memnite (no flying or
+# reach) cannot block it (CR 702.9b): Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Skywing Aven
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Skywing Aven.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skywing Aven > Bot2)
+! Bot2.Block(Memnite > Skywing Aven)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Skywing Aven.Power = 2

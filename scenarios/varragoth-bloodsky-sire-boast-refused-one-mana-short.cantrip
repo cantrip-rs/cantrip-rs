@@ -1,0 +1,44 @@
+# Varragoth's boast costs {1}{B}. Varragoth is cast on turn 1 with three Moxes. Turn 3: Moxes #1 and #2 are tapped into the pool
+# in Main1 and the mana drains unspent at the end of the phase. After the attack only Mox #3 is untapped: one source, one short
+# of {1}{B}, so the boast is refused and Bot2 keeps its library unchanged.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Varragoth, Bloodsky Sire
+Swamp
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x12
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Varragoth, Bloodsky Sire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Attack(Varragoth, Bloodsky Sire#1 > Bot2)
+! Bot1.Battlefield.Varragoth, Bloodsky Sire#1.Activate(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot2.Library.Top = Island
+
+[Expect]
+Bot2.Life = 18
+Bot2.Library.Top = Island

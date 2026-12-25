@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{double, targets, trample_until_end_of_turn};
+use cantrip_mechanics::{double, effects, targets, trample_until_end_of_turn};
 use cantrip_oracle as oracle;
 
 /// "The next red or green creature spell you cast this turn": a creature spell of the player that has either color, or
@@ -14,13 +14,6 @@ fn red_or_green_creature_spell_you_cast(q: &dyn Query, asker: &Asker, spell: Obj
 /// an alternative cost the player may use for that spell, which is used up by it whichever way it is cast.
 fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.next_spell_alternative_this_turn(item, item.controller, 0);
-    Ok(())
-}
-
-/// II: "Put three +1/+1 counters on target creature you control."
-fn chapter_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    g.add_counters(creature, CounterKind::PlusOne, 3);
     Ok(())
 }
 
@@ -39,7 +32,7 @@ fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, chapter_one, "I \u{2014} The next red or green creature spell you cast this turn can be cast without paying its mana cost."),
-        chapter(2, chapter_two, "II \u{2014} Put three +1/+1 counters on target creature you control.").targets(&[targets::CREATURE_YOU_CONTROL]),
+        chapter(2, effects::plus_one_counters_on_target::<3>, "II \u{2014} Put three +1/+1 counters on target creature you control.").targets(&[targets::CREATURE_YOU_CONTROL]),
         chapter(3, chapter_three, "III \u{2014} Choose target creature you control. Until end of turn, double its power and toughness and it gains trample.")
             .targets(&[targets::CREATURE_YOU_CONTROL]),
     ],

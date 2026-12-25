@@ -1,0 +1,11 @@
+{
+  "name": "Tin Street Dodger",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\n{R}: This creature can't be blocked this turn except by creatures with defender.",
+  "keywords": [
+    "Haste"
+  ]
+}

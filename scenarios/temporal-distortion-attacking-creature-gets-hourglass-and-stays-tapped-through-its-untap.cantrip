@@ -1,0 +1,53 @@
+# Temporal Distortion puts an hourglass counter on a creature that becomes tapped (CR 701.26a, 603.2): Bot1's Memnite attacks on
+# turn 3, after the enchantment resolved, and gets a counter. Its counter bans its untap in Bot1's turn-5 untap step (CR 502.3),
+# and Bot1's turn-5 upkeep then removes the counters on what Bot1 controls, so Memnite untaps in the turn-7 untap step.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Black Lotus
+Temporal Distortion
+Island
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp x21
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Temporal Distortion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Counters.Hourglass = 1
+? Bot1.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Memnite.Counters.Hourglass = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Counters.Hourglass = (absent)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Memnite.Counters.Hourglass = (absent)

@@ -1,0 +1,55 @@
+# On turn 3 Thraben Inspector's Clue is a token that entered this turn: Romana makes a tapped copy of it. Memnite came this turn too
+# but is no token, refused, and so is the Clue without {1}. On turn 5 both Clues are older, refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Romana II
+Thraben Inspector
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Romana II.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Romana II.Activate(Clue Token; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Romana II.Activate(Memnite)
+Bot1.Battlefield.Romana II.Activate(Clue Token)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token#1.Tapped = false
+? Bot1.Battlefield.Clue Token#2.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Romana II.Activate(Clue Token#1)
+
+[Expect]
+Bot1.Battlefield = Clue Token; Clue Token; Memnite; Mox Pearl; Mox Ruby; Romana II; Thraben Inspector

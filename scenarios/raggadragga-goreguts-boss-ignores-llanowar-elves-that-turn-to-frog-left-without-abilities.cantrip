@@ -1,0 +1,53 @@
+# Raggadragga, Goreguts Boss: Bot2's Turn to Frog makes Bot1's Llanowar Elves a 1/1 that loses all abilities, its mana ability too, so the
+# +2/+2 stops (CR 613.1f, 613.4c) and its attack triggers nothing: it stays tapped. The turn after, it is 3/3 again.
+
+[Bot1 Deck]
+Raggadragga, Goreguts Boss
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Forest
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Turn to Frog
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Raggadragga, Goreguts Boss.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+
+[Expect]
+Bot2.Life = 19

@@ -1,0 +1,39 @@
+# Dragon's Desire ("Add {R} for each artifact your opponents control."): Bot2's only permanent is Mox Jet, an artifact that is not a creature,
+# and Bot2 has no creature at all. Bot1 controls no artifact except Black Lotus, which is sacrificed to pay. Black Lotus's three red and a
+# Mountain pay {2}{R}{R}, and the spell adds exactly one red (CR 106.3). Counting opposing creatures instead would add none.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Dragon's Desire
+Mountain
+Island
+Mountain x14
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon's Desire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Dragon's Desire; Black Lotus
+Bot2.Battlefield = Mox Jet

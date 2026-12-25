@@ -1,0 +1,33 @@
+# Bot1 sacrifices the Treasure and may find no card though Sol Ring is there (CR 701.23b); the library is shuffled.
+
+[Bot1 Deck]
+Gleemox x5
+Iron Man, Titan of Innovation
+Island x4
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Iron Man, Titan of Innovation.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Attack(Iron Man, Titan of Innovation > Bot2)
+Bot1.Choose(Bot1.Battlefield.Treasure Token)
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Searches = 1
+Bot1.Shuffles = 1

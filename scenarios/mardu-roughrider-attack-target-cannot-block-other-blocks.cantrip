@@ -1,0 +1,61 @@
+# Mardu Roughrider's attack trigger (CR 603.1) targets Bot2's Ornithopter #1: "can't block this turn" (CR 509.1b), so its block is refused.
+# Ornithopter #2 may still block and does: it takes the 5 damage and dies, so Bot2 stays at 20 with only Ornithopter #1 left.
+
+[Bot1 Deck]
+Mardu Roughrider
+Mountain x3
+Plains
+Swamp
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mardu Roughrider.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Mardu Roughrider > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter#1 > Mardu Roughrider)
+Bot2.Block(Ornithopter#2 > Mardu Roughrider)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield = Mardu Roughrider; Mountain; Mountain; Plains; Swamp; Mox Ruby

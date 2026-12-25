@@ -1,0 +1,51 @@
+# Foe-Razer Regent: Bot1 declines the fight as the enters ability resolves. Nothing is damaged, no creature fought, and at
+# the end step nothing gets counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Foe-Razer Regent
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Foe-Razer Regent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Delayed.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Foe-Razer Regent.Damage = 0
+Bot1.Battlefield.Foe-Razer Regent.Counters.PlusOnePlusOne = (absent)

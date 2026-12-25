@@ -1,0 +1,37 @@
+# Etherium Astrolabe: "Sacrifice an artifact" may be the Astrolabe itself, tapped for the same cost (CR 601.2h, 701.21a); the
+# ability still draws (CR 113.7a).
+
+[Bot1 Deck]
+Etherium Astrolabe
+Black Lotus
+Mox Jet
+Forest
+Swamp
+Plains
+Memnite
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Etherium Astrolabe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Etherium Astrolabe.Activate
+Bot1.Choose(Etherium Astrolabe)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Memnite; Plains; Storm Crow; Swamp
+LeftBattlefield = Black Lotus (tapped); Etherium Astrolabe (tapped)

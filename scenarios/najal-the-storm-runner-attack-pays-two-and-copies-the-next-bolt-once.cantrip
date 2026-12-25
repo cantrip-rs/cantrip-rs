@@ -1,0 +1,73 @@
+# Najal, the Storm Runner (5/4, {2}{U}{U}{R}): "You may cast sorcery spells as though they had flash. Whenever Najal attacks, you may pay
+# {2}. If you do, when you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy."
+# Turn 5: Bot1 casts Najal with two Mox Sapphires, Mox Ruby and two Islands. Turn 7: Najal attacks unblocked (5 damage); Bot1 pays {2}
+# with two Islands, then casts Lightning Bolt at Bot2 with Mox Ruby. The copy (CR 707.10) is aimed at Bot2 again: 3 + 3 damage.
+# Bot2 goes 20 -> 15 (Najal) -> 12 (Bolt) -> 9 (copy).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Najal, the Storm Runner
+Divination
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Najal, the Storm Runner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Najal, the Storm Runner.Power = 5
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Najal, the Storm Runner > Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 9
+Bot1.Graveyard = Lightning Bolt

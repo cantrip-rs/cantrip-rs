@@ -1,0 +1,31 @@
+# Without a Forest Skyshroud Cutter's other cost can't be chosen. With one, Bot1 pays no mana: Bot2 and Bot3 each gain 5 life, Bot1 none, as the
+# spell is cast (CR 118.9, 601.2h), before it resolves.
+
+[Bot1 Deck]
+Forest
+Skyshroud Cutter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+! Bot1.Hand.Skyshroud Cutter.Cast(Ability: Have each other player gain 5 life)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Skyshroud Cutter.Cast(Ability: Have each other player gain 5 life)
+? Stack.Count = 1
+? Bot2.Life = 25
+? Bot3.Life = 25
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 25
+Bot3.Life = 25
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Skyshroud Cutter.Power = 2

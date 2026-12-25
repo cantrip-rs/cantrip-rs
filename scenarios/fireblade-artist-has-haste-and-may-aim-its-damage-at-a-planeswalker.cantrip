@@ -1,0 +1,55 @@
+# Fireblade Artist attacks Bot2 the turn it is cast. At Bot1's upkeep on turn 4 it sacrifices Memnite, and the target is an
+# opponent or a planeswalker: Bot1 itself is refused, and Bot3's Chandra goes from 4 loyalty to 2 (CR 603.12).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Fireblade Artist
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Black Lotus
+Chandra, Torch of Defiance
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireblade Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Fireblade Artist > Bot2)
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Chandra, Torch of Defiance.Cast
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Memnite)
+! Bot1.Target(Bot1)
+Bot1.Target(Chandra, Torch of Defiance)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20
+Bot3.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 2
+Bot1.Graveyard = Memnite

@@ -1,0 +1,58 @@
+# Skywarp Skaab: "you may exile two creature cards from your graveyard. If you do, draw a card." Buried Alive put Grizzly
+# Bears, Hill Giant and Memnite there, beside itself and two Black Lotuses. Three creature cards, or a Black Lotus, are
+# refused; the Bears and Memnite are exiled, the Hill Giant stays, and Bot1 draws a Forest (CR 118.12).
+
+[Bot1 Deck]
+Skywarp Skaab
+Buried Alive
+Black Lotus
+Black Lotus
+Mox Sapphire
+Island
+Shock
+Grizzly Bears
+Hill Giant
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Hill Giant; Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Skywarp Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Grizzly Bears; Hill Giant; Memnite)
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears; Memnite
+Bot1.Graveyard.Hill Giant.Power = 3
+Bot1.Hand = Forest; Shock

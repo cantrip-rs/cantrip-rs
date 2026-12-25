@@ -1,0 +1,41 @@
+# Battlegate Mimic (2/1, {1}{R/W}). A hybrid spell is each of its colours (CR 105.2): Boros Recruit ({R/W}) is both red and white, so
+# casting it on turn 5 sets the Mimic to 4/2 with first strike. Turn 3 Mountain and Plains pay for the Mimic.
+
+[Bot1 Deck]
+Mountain
+Plains
+Battlegate Mimic
+Boros Recruit
+Mountain
+Plains
+Mountain
+Plains x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlegate Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlegate Mimic.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boros Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlegate Mimic.Power = 4
+? Bot1.Battlefield.Battlegate Mimic.Toughness = 2
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Battlegate Mimic.Power = 4

@@ -1,0 +1,58 @@
+# Demon's Disciple {2}{B}, 3/1: "When this creature enters, each player sacrifices a creature or planeswalker of their choice." Three
+# players. Bot1 controls Ornithopter and the Disciple, so Bot1 chooses which to sacrifice (CR 701.21a) and keeps the Disciple by choosing
+# the Ornithopter. Bot2 has one Ornithopter and sacrifices it without a choice; Bot3 controls nothing and sacrifices nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Demon's Disciple
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demon's Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Demon's Disciple.Power = 3
+Bot1.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot3.Battlefield.Count = 0

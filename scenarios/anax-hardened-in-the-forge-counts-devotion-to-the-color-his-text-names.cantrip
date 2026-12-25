@@ -1,0 +1,37 @@
+# Anax's power counts the mana symbols of every permanent Bot1 controls (CR 700.5): his own {R}{R} and Thopter Mechanic's {U}.
+# Sleight of Mind changes "red" to "blue" in his text (CR 612.2), so his power goes from 2 to the 1 of the Mechanic's {U}.
+
+[Bot1 Deck]
+Black Lotus
+Anax, Hardened in the Forge
+Black Lotus
+Thopter Mechanic
+Sleight of Mind
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anax, Hardened in the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thopter Mechanic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Anax, Hardened in the Forge.Power = 2
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Anax, Hardened in the Forge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+
+[Expect]
+Bot1.Battlefield.Anax, Hardened in the Forge.Power = 1
+Bot1.Battlefield.Anax, Hardened in the Forge.Toughness = 3

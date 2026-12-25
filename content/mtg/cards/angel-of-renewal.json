@@ -1,0 +1,11 @@
+{
+  "name": "Angel of Renewal",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Angel Ally",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you gain 1 life for each creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

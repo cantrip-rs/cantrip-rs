@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, select, targets, triggers};
+use cantrip_mechanics::{effects, hand, select, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Look at target opponent's hand and choose up to X cards from it, where X is the number of verse counters on this enchantment.
@@ -8,11 +8,7 @@ use cantrip_oracle as oracle;
 fn choose_discards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
     let verses = g.obj(item.object).counters(CounterKind::Verse) as u32;
-    let hand = g.state().zone(Zone::hand(player)).to_vec();
-    g.look_at(item.controller, &hand);
-    let chosen = choose::select(g, item.controller, item.object, Purpose::TakeFromHand, hand, select::cards(select::up_to(verses)))?;
-    g.discard_together(&chosen);
-    Ok(())
+    hand::look_at_hand_and_discard_chosen(g, item, player, select::cards(select::up_to(verses)))
 }
 
 pub static CARD: CardDef = CardDef {

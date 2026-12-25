@@ -1,0 +1,46 @@
+# Twin of "scrivener-accept-returns-the-bolt": Bot1 declines the "you may" return, so the Bolt stays in Bot1's graveyard and Bot1's hand has no Bolt.
+# Black Lotus (blue x3), Mox Jet and Mox Ruby pay {4}{U} exactly.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Lotus
+Mox Jet
+Scrivener
+Island x4
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scrivener.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Memnite; Lightning Bolt
+Bot1.Hand = Island; Island
+Bot1.Battlefield.Scrivener.Power = 2
+? Bot1.Mana =

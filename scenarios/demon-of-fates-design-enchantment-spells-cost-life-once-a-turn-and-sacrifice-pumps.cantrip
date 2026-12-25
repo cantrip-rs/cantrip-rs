@@ -1,0 +1,102 @@
+# Demon of Fate's Design: "Once during each of your turns, you may cast an enchantment spell by paying life equal to its mana value rather
+# than paying its mana cost." and "{2}{B}, Sacrifice another enchantment: This creature gets +X/+0 until end of turn, where X is the sacrificed
+# enchantment's mana value." On turn 13 Blanket of Night (mana value 3) is cast for 3 life (20 to 17); a second enchantment spell that turn
+# cannot use the alternative cost (refused); Bloodchief Ascension is then paid with mana, life unchanged. Sacrificing Blanket of Night
+# pumps Demon by +3/+0 (6/6 to 9/6).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Demon of Fate's Design
+Swamp
+Blanket of Night
+Bloodchief Ascension
+Omen of the Dead
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demon of Fate's Design.Cast
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+! Bot1.Hand.Omen of the Dead.Cast(Ability: cast an enchantment spell by paying life)
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: cast an enchantment spell by paying life)
+Bot1.Hand.Blanket of Night.Cast(Ability: cast an enchantment spell by paying life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+! Bot1.Hand.Bloodchief Ascension.Cast(Ability: cast an enchantment spell by paying life)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bloodchief Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Demon of Fate's Design.Activate
+! Bot1.Choose(Demon of Fate's Design)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Blanket of Night)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Demon of Fate's Design.Power = 9
+? Bot1.Battlefield.Demon of Fate's Design.Toughness = 6
+? Bot1.Graveyard.Count = 1
+? Bot1.Life = 17
+? Bot1.Battlefield.Demon of Fate's Design.Keywords = Flying; Trample
+[T14 Bot2.Main1]
+? Bot1.Battlefield.Demon of Fate's Design.Power = 6

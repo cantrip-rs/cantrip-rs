@@ -1,0 +1,49 @@
+# Monomania targeting Bot2: Bot2 (not the caster) chooses one of its seven cards to keep and discards the other six. No card, and two
+# cards, are refused. The caster's own hand is untouched. Black Lotus (Color: Black) and the three Moxes pay for {3}{B}{B} (CR 701.9a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Monomania
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Forest
+Island
+Plains
+Mountain
+Grizzly Bears
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Monomania.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose()
+! Bot2.Choose(Forest; Island)
+Bot2.Choose(Grizzly Bears)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Graveyard = Monomania; Black Lotus
+Bot2.Hand = Grizzly Bears
+Bot2.Graveyard.Count = 6

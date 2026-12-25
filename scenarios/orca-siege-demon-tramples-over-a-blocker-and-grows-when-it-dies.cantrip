@@ -1,0 +1,44 @@
+# Orca, Siege Demon (5/5, trample) is blocked by Memnite: 1 to Memnite and 4 to Bot2 (CR 702.19b). Memnite, a creature Bot1
+# does not control, dies: Orca gets its +1/+1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Orca, Siege Demon
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Orca, Siege Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Orca, Siege Demon > Bot2)
+Bot2.Block(Memnite > Orca, Siege Demon)
+Bot1.AssignDamage(Orca, Siege Demon > Memnite: 1; Orca, Siege Demon > Bot2: 4)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Orca, Siege Demon.Counters.PlusOnePlusOne = 1

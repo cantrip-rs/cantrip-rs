@@ -1,0 +1,48 @@
+# Blossom Prancer: of the top five, Grizzly Bears, Pacifism and Hill Giant are eligible (creatures or enchantments). Taking two is refused,
+# since it takes one at most. Bot1 can decline: all five go to the bottom, Bot1 gains 4 life because no card went into hand,
+# and the card on top is an Island.
+
+[Bot1 Deck]
+Blossom Prancer
+Black Lotus
+Mox Sapphire
+Mox Jet
+Forest
+Island
+Island
+Grizzly Bears
+Pacifism
+Island
+Mountain
+Hill Giant
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Blossom Prancer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Grizzly Bears; Pacifism | Island; Mountain; Hill Giant)
+Bot1.Arrange( | Grizzly Bears; Pacifism; Island; Mountain; Hill Giant)
+
+[Expect]
+Bot1.Life = 24
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 10
+Bot1.Library.Top = Island

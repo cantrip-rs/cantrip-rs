@@ -1,0 +1,11 @@
+{
+  "name": "Tilonalli's Skinshifter",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Haste\nWhenever this creature attacks, it becomes a copy of another target nonlegendary attacking creature until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,42 @@
+# Tsabo's Web draws a card on entering. Each land with an activated ability that isn't a mana ability doesn't untap during its controller's
+# untap step (CR 502.3, 605.1a). Bot2's Mishra's Factory has the non-mana ability "{1}: becomes an Assembly-Worker"; tapped for mana on turn 2,
+# it stays tapped through Bot2's turn-4 untap step. Bot2's Island, whose only ability is a mana ability, is tapped on turn 4 and untaps
+# in turn 6's untap step.
+[Bot1 Deck]
+Tsabo's Web
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mishra's Factory
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tsabo's Web.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 5
+Bot2.Hand.Mishra's Factory.Play
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: Add)
+? Bot2.Battlefield.Mishra's Factory.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Mishra's Factory.Tapped = true
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+? Bot2.Battlefield.Island.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = false
+? Bot2.Battlefield.Mishra's Factory.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Mishra's Factory.Tapped = true
+Bot2.Battlefield.Island.Tapped = false

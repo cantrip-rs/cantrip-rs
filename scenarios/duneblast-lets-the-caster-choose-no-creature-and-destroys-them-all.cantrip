@@ -1,0 +1,49 @@
+# Duneblast (CR 701.8a): "Choose up to one creature. Destroy the rest." The caster may choose none (Bot1.Choose() is accepted), so the
+# Elves and the Lions are both destroyed. Mana is as in the sibling scenario: Black Lotus (Color: Red), Sol Ring, and the three Moxes.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Sol Ring
+Llanowar Elves
+Duneblast
+Island x20
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Duneblast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Pearl
+Bot2.Graveyard = Savannah Lions
+Bot1.Graveyard = Duneblast; Llanowar Elves; Black Lotus
+Stack.Count = 0

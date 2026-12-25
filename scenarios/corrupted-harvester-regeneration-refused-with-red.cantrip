@@ -1,0 +1,53 @@
+# Corrupted Harvester: "{B}, Sacrifice a creature: Regenerate this creature." (CR 701.19a). Five Mox Jets and a Mox Ruby cast the Harvester on turn 1. On turn 3 the Jets
+# are tapped for nothing and the Ruby stays untapped; on turn 4 only red mana is open, which cannot pay {B}. The regeneration is refused and Lightning Bolt kills the Harvester.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Ruby
+Corrupted Harvester
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Corrupted Harvester.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Corrupted Harvester)
+! Bot1.Battlefield.Corrupted Harvester.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Corrupted Harvester = (absent)
+Bot1.Graveyard = Corrupted Harvester

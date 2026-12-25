@@ -1,0 +1,6 @@
+{
+  "name": "Golden Wish",
+  "manaCost": "{3}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "You may reveal an artifact or enchantment card you own from outside the game and put it into your hand. Exile Golden Wish."
+}

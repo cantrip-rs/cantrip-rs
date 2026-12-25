@@ -1,0 +1,41 @@
+# Infected Defector leaves the battlefield by exile, not by dying, so its dies trigger (CR 700.4) never fires and no
+# Incubator Token is made. Bot2's Swords to Plowshares exiles it on turn 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Plains
+Infected Defector
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Swords to Plowshares
+Plains x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Infected Defector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Infected Defector)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Infected Defector = (absent)
+Bot1.Battlefield.Incubator Token = (absent)
+Exile = Infected Defector

@@ -1,0 +1,8 @@
+{
+  "name": "Elder Pine of Jukai",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, reveal the top three cards of your library. Put all land cards revealed this way into your hand and the rest on the bottom of your library in any order.\nSoulshift 2 (When this creature dies, you may return target Spirit card with mana value 2 or less from your graveyard to your hand.)"
+}

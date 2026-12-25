@@ -1,0 +1,51 @@
+# Protean Hulk: "total mana value 6 or less" includes exactly 6. Craw Wurm (mana value 6) alone is found and enters untapped.
+# Same turns as the other Hulk scenario: Bot1 kills the Hulk with its own Murder on turn 3.
+
+[Bot1 Deck]
+Protean Hulk
+Black Lotus
+Murder
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Craw Wurm
+Forest x4
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Protean Hulk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Protean Hulk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+
+[Expect]
+Bot1.Battlefield = Craw Wurm; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot1.Battlefield.Craw Wurm.Tapped = false
+Bot1.Library.Count = 4
+Bot1.Shuffles = 1

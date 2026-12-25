@@ -1,0 +1,64 @@
+# Gutter Grime ({4}{G}): "Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then create a green Ooze
+# creature token with "This token's power and toughness are each equal to the number of slime counters on Gutter Grime.""
+# Bot1 sacrifices Ornithopter to Ashnod's Altar: one slime counter and a 1/1 Ooze. Then Memnite: two counters, and both Oozes are 2/2
+# (CR 604.3, 613.4a). Sacrificing one Ooze, a token, triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Gutter Grime
+Ashnod's Altar
+Ornithopter
+Memnite
+Black Lotus
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gutter Grime.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gutter Grime.Counters.Slime = 1
+? Bot1.Battlefield.Ooze Token.Power = 1
+? Bot1.Battlefield.Ooze Token.Toughness = 1
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ooze Token#1.Power = 2
+? Bot1.Battlefield.Ooze Token#1.Toughness = 2
+? Bot1.Battlefield.Ooze Token#2.Power = 2
+? Bot1.Battlefield.Ooze Token#2.Toughness = 2
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ooze Token#1)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Gutter Grime.Counters.Slime = 2
+Bot1.Battlefield.Ooze Token.Token = true
+Bot1.Battlefield.Ooze Token.Colors = Green
+Bot1.Battlefield.Ooze Token.Types = Creature
+Bot1.Battlefield.Ooze Token.Subtypes = Ooze
+Bot1.Battlefield.Ooze Token.Power = 2
+Bot1.Battlefield.Ooze Token.Toughness = 2
+Bot1.Battlefield.Count = 5

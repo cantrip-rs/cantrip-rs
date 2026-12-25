@@ -1,0 +1,6 @@
+{
+  "name": "Combine Chrysalis",
+  "manaCost": "{G}{U}",
+  "type": "Artifact",
+  "oracleText": "Creature tokens you control have flying.\n{2}{G}{U}, {T}, Sacrifice a token: Create a 4/4 green Beast creature token. Activate only as a sorcery."
+}

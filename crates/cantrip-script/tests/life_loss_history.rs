@@ -6,7 +6,7 @@ use cantrip_script::{GameScript, run_on};
 
 fn opponent_lost_life(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match *event {
-        Event::LifeChange { player, delta } if delta < 0 && q.state().opponents(me.controller).any(|opponent| opponent == player) => {
+        Event::LifeChange { player, delta, .. } if delta < 0 && q.state().opponents(me.controller).any(|opponent| opponent == player) => {
             Some(Fired { subject: Target::Player(player), data: [delta.unsigned_abs(), 0] })
         }
         _ => None,

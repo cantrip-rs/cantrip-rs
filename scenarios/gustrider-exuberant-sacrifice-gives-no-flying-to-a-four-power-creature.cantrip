@@ -1,0 +1,54 @@
+# Gustrider Exuberant (1/2 flying, {2}{W}): "Sacrifice this creature: Creatures you control with power 5 or greater gain flying until end of
+# turn." Cast on turn 5 with three Plains; Razorgrass Invoker (4/3 vigilance, {3}{G}) on turn 7 with three Plains and a Forest. On turn 9
+# the sacrifice gives nothing: Razorgrass Invoker has power 4, so it keeps vigilance only and gains no flying.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Forest
+Gustrider Exuberant
+Razorgrass Invoker
+Plains x10
+Forest x10
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Gustrider Exuberant.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Razorgrass Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Razorgrass Invoker.Power = 4
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gustrider Exuberant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Razorgrass Invoker.Power = 4
+? Bot1.Battlefield.Razorgrass Invoker.Keywords = Vigilance
+[T11 Bot1.Main1]
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Razorgrass Invoker.Keywords = Vigilance

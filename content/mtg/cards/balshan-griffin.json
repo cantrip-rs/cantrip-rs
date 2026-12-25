@@ -1,0 +1,11 @@
+{
+  "name": "Balshan Griffin",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Griffin",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\n{1}{U}, Discard a card: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,46 @@
+# Rhystic Circle: "Any player may pay {1}" is asked of its controller as well (CR 101.4). Bot2 declines, Bot1 pays, and
+# nothing is prevented: Bot2's Shock deals its 2 damage to Bot1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Rhystic Circle
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rhystic Circle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Rhystic Circle.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Prevented = (absent)

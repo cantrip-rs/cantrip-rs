@@ -1,0 +1,8 @@
+{
+  "name": "Reckless Scholar",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Target player draws a card, then discards a card."
+}

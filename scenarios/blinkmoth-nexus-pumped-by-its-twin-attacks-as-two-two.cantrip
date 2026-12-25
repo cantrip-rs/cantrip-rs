@@ -1,0 +1,40 @@
+# On turn 7 Blinkmoth Nexus#2 (animated again on turn 7 by a Forest) is pumped by Blinkmoth Nexus#1, which pays {1} from a
+# Forest and taps itself. The +1/+1 lasts until end of turn, so the 2/2 flying Blinkmoth attacks and Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Blinkmoth Nexus
+Blinkmoth Nexus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Nexus.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Blinkmoth Nexus.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Blinkmoth Nexus#1.Activate(Ability: #1)
+Bot1.Battlefield.Blinkmoth Nexus#2.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Blinkmoth Nexus#2.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Blinkmoth Nexus#1.Activate(Bot1.Battlefield.Blinkmoth Nexus#2; Ability: #3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blinkmoth Nexus#2.Power = 2
+? Bot1.Battlefield.Blinkmoth Nexus#2.Toughness = 2
+Bot1.Attack(Blinkmoth Nexus#2 > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Turn = 7
+Bot2.Life = 18

@@ -1,0 +1,41 @@
+# Master Skald's target is the Memnite, an artifact creature card, chosen as the trigger goes on the stack. Exiling that same Memnite as
+# the ability resolves takes the target away: nothing returns, and the Black Lotus stays in the graveyard (the 2021-02-05 ruling).
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Lotus
+Plains
+Master Skald
+Plains x4
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Master Skald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Black Lotus; Lightning Bolt
+Exile = Memnite
+Bot1.Battlefield.Master Skald.Power = 4

@@ -1,0 +1,11 @@
+{
+  "name": "Torrent Elemental",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever this creature attacks, tap all creatures defending player controls.\n{3}{B/G}{B/G}: Put this card from exile onto the battlefield tapped. Activate only as a sorcery.",
+  "keywords": [
+    "Flying"
+  ]
+}

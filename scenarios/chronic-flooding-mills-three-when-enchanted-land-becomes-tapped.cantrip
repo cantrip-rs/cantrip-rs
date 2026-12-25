@@ -1,0 +1,30 @@
+# Chronic Flooding: "Whenever enchanted land becomes tapped, its controller mills three cards" (CR 603.2, 701.17a). Tapping the
+# enchanted Forest on turn 3 is a "becomes tapped" trigger on the stack. Bot1 draws on turn 3 (library 15 -> 14), then milling 3 leaves 11.
+
+[Bot1 Deck]
+Chronic Flooding
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chronic Flooding.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 3
+? Bot1.Library.Count = 11
+
+[Expect]
+Bot1.Battlefield.Chronic Flooding.AttachedTo = Forest

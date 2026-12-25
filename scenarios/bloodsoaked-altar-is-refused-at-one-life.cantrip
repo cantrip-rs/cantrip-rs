@@ -1,0 +1,39 @@
+# Bloodsoaked Altar: "Pay 2 life" (CR 119.4): a player at 1 life can't pay it, with a creature and a card in hand ready.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Bloodsoaked Altar
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bloodsoaked Altar.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bloodsoaked Altar.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Bloodsoaked Altar.Tapped = false

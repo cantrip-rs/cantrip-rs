@@ -1,0 +1,43 @@
+# Silkwing Scout: its search is for a basic land card: Volcanic Island is refused, and a Forest is found.
+
+[Bot1 Deck]
+Island
+Island
+Silkwing Scout
+Forest
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Silkwing Scout.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Silkwing Scout.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Search(Volcanic Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Silkwing Scout

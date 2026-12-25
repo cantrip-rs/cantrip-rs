@@ -1,20 +1,10 @@
 use cantrip_api::*;
 use cantrip_mechanics::crew::crew;
 use cantrip_mechanics::effects;
-use cantrip_mechanics::statics::itself;
+use cantrip_mechanics::statics::{itself, minus_x_x_where_x_is_your_life_total};
 use cantrip_oracle as oracle;
 
-/// "The Last Ride gets -X/-X, where X is your life total" (CR 613.4c, layer 7c, 604.1): its own static ability, working whether or
-/// not it is a creature, with "your" the controller of the Vehicle as the layers are asked again (X follows life as it changes,
-/// CR 611.3a). Its printed 13/13 is the base that the subtraction reduces; a negative life total makes X 0 (CR 107.1b, as Death's
-/// Shadow's ruling has it), so it never grows past 13/13.
-fn minus_x_x_where_x_is_your_life_total(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let state = q.state();
-    let x = state.player(state.obj(source).controller).life.max(0);
-    chars.power = chars.power.map(|v| v - x);
-    chars.toughness = chars.toughness.map(|v| v - x);
-}
-
+/// The -X/-X works whether or not the Vehicle is a creature (CR 604.1).
 pub static CARD: CardDef = CardDef {
     statics: &[static_ability(
         Layer::PtModify,

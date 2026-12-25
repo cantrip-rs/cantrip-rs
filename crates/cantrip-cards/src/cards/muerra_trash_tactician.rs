@@ -23,11 +23,6 @@ fn add_red_or_green_per_raccoon(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
-/// "You gain 3 life." (CR 119.3)
-fn you_gain_3_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::gain_life(g, item, 3)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -38,7 +33,7 @@ pub static CARD: CardDef = CardDef {
         .produces_mana(),
         triggered(
             EXPEND_4,
-            you_gain_3_life,
+            effects::gain_life_amount::<3>,
             "Whenever you expend 4, you gain 3 life. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)",
         ),
         triggered(

@@ -1,0 +1,54 @@
+# Firefright Mage (1/1): "{1}{R}, {T}, Discard a card: Target creature can't be blocked this turn except by artifact
+# creatures and/or red creatures." Turn 1: a Mox Ruby pays {R} for the Mage and Bot1's Memnite (an artifact) comes in
+# free. Turn 3: two Mox Rubies pay {1}{R}, the Mage taps and discards a card, and Bot2's Llanowar Elves (a green
+# creature) can't block the Memnite; Bot2 goes 20 to 19. In turn 5 the effect is over: Memnite attacks again and the
+# Llanowar Elves blocks it, so Bot2 stays at 19.
+
+[Bot1 Deck]
+Mox Ruby x3
+Firefright Mage
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Firefright Mage.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Firefright Mage.Activate(Ability: {1}{R}, {T}, Discard a card; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Llanowar Elves > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Firefright Mage.Tapped = true
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Llanowar Elves > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19

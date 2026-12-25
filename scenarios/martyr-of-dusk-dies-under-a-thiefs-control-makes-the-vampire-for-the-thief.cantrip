@@ -1,0 +1,65 @@
+# "When this creature dies, create a 1/1 white Vampire creature token with lifelink": the ability's controller is the player who controlled the
+# creature as it died (CR 603.10a), not its owner. Bot2 takes Bot1's Martyr of Dusk with Control Magic on turn 2 (its mana: Island, Mox
+# Sapphire, Mox Ruby, Mox Jet). Bot1 then burns it on turn 3 with its own Lightning Bolt. Bot2 gets the Vampire, Bot1 none.
+
+[Bot1 Deck]
+Martyr of Dusk
+Mox Jet
+Mox Pearl
+Mountain
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Control Magic
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Martyr of Dusk.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Control Magic.Cast(Target: Martyr of Dusk)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Control Magic; Island; Martyr of Dusk; Mox Jet; Mox Ruby; Mox Sapphire
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Martyr of Dusk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Martyr of Dusk; Lightning Bolt
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mountain
+Bot2.Graveyard = Control Magic
+Bot2.Battlefield = Island; Mox Jet; Mox Ruby; Mox Sapphire; Vampire Token
+Bot2.Battlefield.Vampire Token.Token = true
+Bot2.Battlefield.Vampire Token.Power = 1
+Bot2.Battlefield.Vampire Token.Toughness = 1
+Bot2.Battlefield.Vampire Token.Colors = White
+Bot2.Battlefield.Vampire Token.Subtypes = Vampire
+Bot2.Battlefield.Vampire Token.Keywords = Lifelink
+Stack.Count = 0

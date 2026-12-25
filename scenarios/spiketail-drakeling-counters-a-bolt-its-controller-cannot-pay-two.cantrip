@@ -1,0 +1,38 @@
+# Spiketail Drakeling's sacrifice counters Bot2's Lightning Bolt unless its controller pays {2} (CR 701.21a, 118.12). Bot2 has only
+# its Mountain, spent on the Bolt, so no payment is offered: the Bolt is countered and the Drakeling is sacrificed.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Spiketail Drakeling
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spiketail Drakeling.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Spiketail Drakeling.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Spiketail Drakeling
+Bot2.Graveyard = Lightning Bolt

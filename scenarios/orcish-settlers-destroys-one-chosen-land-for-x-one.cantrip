@@ -1,0 +1,58 @@
+# {X}{X}{R}, {T}, Sacrifice this creature: Destroy X target lands. X is announced first, so X = 2 costs {2}{2}{R} (five mana) and
+# is refused with three Mountains. X = 1 costs {1}{1}{R} (three mana): the one land chosen after X is announced is destroyed, and the
+# creature is sacrificed as a cost (CR 601.2b-c, 107.3a, 602.2b). Turn 3 casts it with two Mountains ({1}{R}).
+
+[Bot1 Deck]
+Orcish Settlers
+Mountain x10
+
+[Bot2 Deck]
+Swamp x3
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Orcish Settlers.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Orcish Settlers.Activate(X: 2)
+Bot1.Target(Island; Swamp)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Battlefield.Orcish Settlers.Activate(X: 1)
+Bot1.Target(Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Orcish Settlers
+? Bot2.Battlefield.Swamp = (absent)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+ActivePlayer = Bot1
+Bot2.Battlefield.Swamp = (absent)

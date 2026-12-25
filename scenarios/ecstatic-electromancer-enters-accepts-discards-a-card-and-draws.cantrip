@@ -1,0 +1,25 @@
+# Ecstatic Electromancer: "Prowess. Whenever this creature enters or attacks, you may discard a card. If you do, draw a card." Black
+# Lotus (blue) pays {1}{U/R}{U/R}. Bot1 chooses an Island to discard and draws the Shock that is next in the library.
+
+[Bot1 Deck]
+Black Lotus
+Ecstatic Electromancer
+Island x5
+Shock
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ecstatic Electromancer.Cast
+Bot1.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Hand = Island; Island; Island; Island; Shock
+Bot1.Graveyard.Count = 2

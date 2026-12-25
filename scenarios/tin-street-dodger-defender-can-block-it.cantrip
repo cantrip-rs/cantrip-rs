@@ -1,0 +1,55 @@
+# Tin Street Dodger's ability says "except by creatures with defender", so a defender may still block it. Turn 1 Bot1
+# casts the Dodger with Black Lotus's red and activates its {R} ability on turn 3 with a second Lotus. Bot2 casts
+# Black Lotus and Crashing Drawbridge (0/4 defender) on turn 2 (Lotus blue pays the {2}). On turn 3 the Drawbridge
+# blocks the 1/1 Dodger: the block is allowed, so no damage reaches Bot2 (stays at 20).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tin Street Dodger
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Crashing Drawbridge
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tin Street Dodger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Crashing Drawbridge.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Tin Street Dodger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tin Street Dodger > Bot2)
+Bot2.Block(Crashing Drawbridge > Tin Street Dodger)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

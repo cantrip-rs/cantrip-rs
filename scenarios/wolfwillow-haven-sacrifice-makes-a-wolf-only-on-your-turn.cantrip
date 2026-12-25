@@ -1,0 +1,45 @@
+# Wolfwillow Haven: "{4}{G}, Sacrifice this Aura: Create a 2/2 green Wolf creature token. Activate only during your turn" (CR 602.5b). On turn 4 (Bot2's turn) Bot1 has mana but the ability is refused; on turn 5 Black Lotus (GGG) and the enchanted Forest
+# (GG with the Aura's extra G) pay {4}{G}, and a Wolf appears.
+
+[Bot1 Deck]
+Wolfwillow Haven
+Black Lotus
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wolfwillow Haven.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Wolfwillow Haven.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+? Bot1.Mana = {G}{G}{G}{G}{G}
+Bot1.Battlefield.Wolfwillow Haven.Activate
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Wolf Token.Power = 2
+? Bot1.Graveyard.Count = 2
+? Bot1.Battlefield.Wolfwillow Haven = (absent)
+
+[Expect]
+Bot1.Battlefield.Wolf Token.Power = 2

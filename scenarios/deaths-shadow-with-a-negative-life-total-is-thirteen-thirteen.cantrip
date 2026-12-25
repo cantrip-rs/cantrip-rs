@@ -1,0 +1,40 @@
+# Death's Shadow gets -X/-X, where X is your life total. X doesn't set its power or toughness, so a life total below 0 counts as 0 (CR
+# 107.1b): at 2 life it is 11/11, and at -1, with Phyrexian Unlife, 13/13 and not 14/14.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Phyrexian Unlife
+Death's Shadow
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phyrexian Unlife.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Death's Shadow.Power = 11
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = -1
+Bot1.Battlefield.Death's Shadow.Power = 13
+Bot1.Battlefield.Death's Shadow.Toughness = 13

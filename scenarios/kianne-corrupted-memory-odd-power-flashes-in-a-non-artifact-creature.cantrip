@@ -1,0 +1,64 @@
+# Kianne, Corrupted Memory: "As long as Kianne's power is odd, you may cast creature spells as though they had flash." Kianne is cast
+# on turn 3 with power 2 (even). Bot1 draws on turn 5 and Kianne gets a +1/+1 counter (power 3, odd). On Bot2's turn 6 Bot1 casts
+# Llanowar Elves, a green creature that is not an artifact, for {G} at flash speed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Forest
+Kianne, Corrupted Memory
+Island
+Llanowar Elves
+Divination
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kianne, Corrupted Memory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kianne, Corrupted Memory.Power = 3
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Turn = 6
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+
+[Expect]
+Bot1.Battlefield.Kianne, Corrupted Memory.Power = 3
+Bot1.Battlefield.Llanowar Elves.Power = 1

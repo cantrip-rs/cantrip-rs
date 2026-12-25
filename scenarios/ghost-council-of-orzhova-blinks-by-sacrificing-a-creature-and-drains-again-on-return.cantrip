@@ -1,0 +1,59 @@
+# "{1}, Sacrifice a creature: Exile this creature. Return it at the beginning of the next end step" (CR 701.13, 603.7): Bot1 sacrifices
+# its Ornithopter for the cost on its turn 5. The Council is exiled, comes back under Bot1's control at the turn's end step, and its
+# enters trigger drains Bot2 again: Bot1 goes 21 -> 22, Bot2 19 -> 18, and the Ornithopter is gone.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Swamp
+Ghost Council of Orzhova
+Ornithopter
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ghost Council of Orzhova.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ghost Council of Orzhova.Activate(Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Ghost Council of Orzhova.Power = 4
+Bot1.Battlefield.Ornithopter = (absent)

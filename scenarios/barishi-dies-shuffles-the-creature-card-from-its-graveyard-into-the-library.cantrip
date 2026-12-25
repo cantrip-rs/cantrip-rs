@@ -1,0 +1,54 @@
+# Barishi: "exile it, then shuffle all creature cards from your graveyard into your library." Bot1 casts Llanowar Elves and Black
+# Lotus on turn 1; Bot2 Lightning Bolts the Elves on turn 2, so the Elves is in Bot1's graveyard. On turn 3 Bot1 casts Barishi (Lotus
+# and a Forest). On turn 4 Bot2 Lightning Bolts Barishi. The trigger exiles Barishi, and the Elves (a creature card) goes into Bot1's
+# library. Black Lotus, a noncreature card sacrificed for mana, stays in the graveyard. The library goes from 17 to 18 cards.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Barishi
+Forest
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Barishi.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Barishi)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 18
+Bot1.Battlefield.Barishi = (absent)

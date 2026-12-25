@@ -1,0 +1,81 @@
+# Myr Propagator: "{3}, {T}: Create a token that's a copy of this creature." A token copy of the Myr is a copy of the token, and it has the
+# ability too (CR 707.2). Turn 3: the Myr makes token A. Turn 5: the Myr makes copy C and token A makes copy B; both enter untapped (status
+# is not copied, CR 707.2), and both are new this turn, so their {T} is refused as summoning sick (CR 302.6). On turn 7 token B, no longer
+# sick, pays {3} and makes copy D of itself, which makes five Myr in all.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Myr Propagator
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Myr Propagator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Myr Propagator#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Myr Propagator#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Myr Propagator#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+! Bot1.Battlefield.Myr Propagator#3.Activate(Cost: short)
+! Bot1.Battlefield.Myr Propagator#4.Activate(Cost: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Myr Propagator#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Count = 11
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Myr Propagator; Myr Propagator; Myr Propagator; Myr Propagator; Myr Propagator; Plains
+Bot1.Battlefield.Count = 11

@@ -1,0 +1,98 @@
+# Mr. Foxglove (3 players), the other branch: Bot2 (defending) has 4 cards, Bot1 has 4, so the difference is 0 and nothing is drawn.
+# The creature card in hand (Savannah Lions, drawn on turn 7) is put onto the battlefield instead. Bot3 has 7 cards and must not count.
+# Bot1 library 20 -> 17 (T1, T4, T7 draws), hand 4 -> 3 after the put.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mr. Foxglove
+Island
+Island
+Island
+Savannah Lions
+Island x17
+
+[Bot2 Deck]
+Plains
+Forest
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Island x14
+
+[Bot3 Deck]
+Plains
+Forest
+Swamp
+Mountain
+Island x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mr. Foxglove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Mr. Foxglove > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Library.Count = 17
+Bot1.Hand.Count = 3

@@ -1,0 +1,87 @@
+# Phage the Untouchable is cast from hand on turn 13 with seven Swamps and attacks unblocked on turn 15. Its "Whenever Phage deals combat
+# damage to a player, that player loses the game" trigger makes Bot2 lose (CR 603.2, 104.3e), so Bot1 wins.
+
+[Bot1 Deck]
+Phage the Untouchable
+Swamp x20
+
+[Bot2 Deck]
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Battlefield.Swamp#7.Activate
+Bot1.Hand.Phage the Untouchable.Cast
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Attack(Phage the Untouchable > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won

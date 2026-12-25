@@ -1,0 +1,55 @@
+# Enters with six +1/+1 counters, flying. Its {3} ability adds one counter (CR 602.2, 122.1a); attacking then removes one at end
+# of combat (CR 603.7c). One mana short of {3} is refused first.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Clockwork Dragon
+Sol Ring
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Clockwork Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Clockwork Dragon.Activate(Cost: short)
+? Stack.Count = 0
+? Bot1.Battlefield.Clockwork Dragon.Counters.PlusOnePlusOne = 6
+? Bot1.Battlefield.Clockwork Dragon.Power = 6
+? Bot1.Battlefield.Clockwork Dragon.Toughness = 6
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Clockwork Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clockwork Dragon.Counters.PlusOnePlusOne = 7
+? Bot1.Battlefield.Clockwork Dragon.Power = 7
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Clockwork Dragon > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Clockwork Dragon.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Clockwork Dragon.Power = 6
+Bot2.Life = 13
+Bot1.Battlefield.Clockwork Dragon.Keywords = Flying

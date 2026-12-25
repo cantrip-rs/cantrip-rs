@@ -1,0 +1,45 @@
+# Stature, Young Avenger (2/2, {1}{R/G}, reach): "Whenever you cast a noncreature spell, Stature has base power and toughness 4/4
+# until end of turn" (CR 603.2, 611.2a, 613.4b). Turn 3: Black Lotus (red) pays for Stature with two red and Sol Ring with the third.
+# Casting Sol Ring (noncreature) makes Stature 4/4 on turn 3; on turn 5 its base is 2/2 again.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Stature, Young Avenger
+Sol Ring
+Mountain
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stature, Young Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stature, Young Avenger.Power = 2
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stature, Young Avenger.Power = 4
+? Bot1.Battlefield.Stature, Young Avenger.Toughness = 4
+? Bot1.Battlefield.Stature, Young Avenger.Keywords = Reach
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Stature, Young Avenger.Power = 2
+? Bot1.Battlefield.Stature, Young Avenger.Toughness = 2
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Stature, Young Avenger.Power = 2

@@ -1,0 +1,38 @@
+# Demon's Disciple {2}{B}, 3/1: "When this creature enters, each player sacrifices a creature or planeswalker of their choice."
+# Bot1 casts it with no other creature or planeswalker on any side. Its controller has only the Disciple to sacrifice, so it is
+# taken without a choice (CR 701.21a); Bot2 has no permanent of the kind and sacrifices nothing. Bot1 keeps the Moxen and Swamps.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Demon's Disciple
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demon's Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Demon's Disciple = (absent)
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard = Demon's Disciple
+Bot2.Battlefield.Count = 0

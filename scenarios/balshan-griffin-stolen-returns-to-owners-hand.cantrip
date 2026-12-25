@@ -1,0 +1,55 @@
+# Balshan Griffin's {1}{U}, discard a card return is paid by its stolen controller Bot2: Mox Sapphire (U) and the Island played on turn 2
+# pay the cost and Bot2 discards a Mountain. The Griffin returns to its owner Bot1's hand (CR 108.3, 602.2b). Bot1 casts it on turn 1
+# with Black Lotus (three blue), Mox Sapphire and Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Balshan Griffin
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Mox Sapphire
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Balshan Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Balshan Griffin)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Balshan Griffin.Activate
+Bot2.Choose(Mountain)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Balshan Griffin.Power = 3
+Bot1.Battlefield.Balshan Griffin = (absent)
+Bot2.Battlefield.Balshan Griffin = (absent)

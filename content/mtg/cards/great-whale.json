@@ -1,0 +1,8 @@
+{
+  "name": "Great Whale",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Whale",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When this creature enters, untap up to seven lands."
+}

@@ -1,0 +1,78 @@
+# Tidespout Tyrant's trigger is "whenever you cast a spell": Bot1 casts Mox Jet with the Tyrant on the battlefield and targets its own
+# Mox Ruby, which returns to hand. The Tyrant costs {5}{U}{U}{U} on turn 5, paid with Mox Sapphire, Mox Pearl, Mox Ruby, Mana Crypt's
+# {C}{C} and three Islands (one from hand on turns 1, 3 and 5, drawn in order). Mox Jet is held back so it is not used for mana.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mana Crypt
+Mox Jet
+Tidespout Tyrant
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tidespout Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby = (absent)
+
+[Expect]
+Bot1.Hand.Mox Ruby.Colors.Count = 0
+Bot1.Battlefield.Tidespout Tyrant.Power = 5

@@ -1,0 +1,8 @@
+{
+  "name": "Daring Apprentice",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Sacrifice this creature: Counter target spell."
+}

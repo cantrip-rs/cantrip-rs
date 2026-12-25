@@ -1,0 +1,6 @@
+{
+  "name": "Sideswipe",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "You may change any targets of target Arcane spell."
+}

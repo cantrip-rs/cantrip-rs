@@ -1,0 +1,45 @@
+# Rebound (CR 115.9c): "targets only a player" asks for one target in all. Bot2's Arc Trail has both players as targets, so though neither is
+# a creature, Rebound is refused while Arc Trail is on the stack. Arc Trail deals 2 to Bot1 and 1 to Bot2.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Rebound
+Island x19
+
+[Bot2 Deck]
+Mountain
+Mountain
+Arc Trail
+Mountain x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Arc Trail.Cast
+Bot2.Target(Bot1)
+Bot2.Target(Bot2)
+! Bot1.Hand.Rebound.Cast(Stack.Arc Trail)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Island; Mox Sapphire
+Bot2.Graveyard = Arc Trail
+Bot2.Life = 19
+Stack.Count = 0

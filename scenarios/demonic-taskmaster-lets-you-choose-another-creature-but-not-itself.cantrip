@@ -1,0 +1,29 @@
+# At Bot1's upkeep on turn 3 Demonic Taskmaster, Memnite and Ornithopter are on the battlefield. "Other than this creature"
+# refuses the Taskmaster, and choosing none is refused; Bot1 chooses the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Demonic Taskmaster
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demonic Taskmaster.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Demonic Taskmaster)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield = Demonic Taskmaster; Ornithopter
+Bot1.Graveyard = Memnite; Black Lotus

@@ -1,0 +1,75 @@
+# Mocking Doppelganger in a game of three (CR 614.1c, 707.9a, 701.15b, 201.2a). On Bot3's turn 3 it is cast with flash and enters as a
+# copy of Bot2's Grizzly Bears. The other two Grizzly Bears, Bot2's and Bot3's, are goaded by Bot1; the copy itself and Bot2's Memnite
+# are not. On turn 5 Bot2's Bears must attack, and attack Bot3. When Bot1's Lightning Bolt kills the copy, no creature is goaded any
+# more.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mocking Doppelganger
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mocking Doppelganger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot3.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot1.Battlefield.Grizzly Bears.GoadedBy = (absent)
+? Bot2.Battlefield.Memnite.GoadedBy = (absent)
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Attack(Grizzly Bears > Bot3)
+[T5 Bot2.Main2]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard = Mocking Doppelganger; Lightning Bolt; Black Lotus
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+
+[Expect]
+Turn = 5
+Bot3.Battlefield.Grizzly Bears.GoadedBy = (absent)

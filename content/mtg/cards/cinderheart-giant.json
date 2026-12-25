@@ -1,0 +1,11 @@
+{
+  "name": "Cinderheart Giant",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Giant Berserker",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "Trample\nWhen this creature dies, it deals 7 damage to a creature an opponent controls chosen at random.",
+  "keywords": [
+    "Trample"
+  ]
+}

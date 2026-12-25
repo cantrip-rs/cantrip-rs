@@ -1,0 +1,8 @@
+{
+  "name": "Myojin of Infinite Rage",
+  "manaCost": "{7}{R}{R}{R}",
+  "type": "Legendary Creature — Spirit",
+  "power": 7,
+  "toughness": 4,
+  "oracleText": "Myojin of Infinite Rage enters with a divinity counter on it if you cast it from your hand.\nMyojin of Infinite Rage has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Infinite Rage: Destroy all lands."
+}

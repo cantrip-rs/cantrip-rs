@@ -1,0 +1,59 @@
+# Sifter Wurm's enters trigger scries three: Bot1 sees Lightning Bolt, Plains and Grizzly Bears and puts the Bears on top. The revealed
+# top card is Grizzly Bears (mana value 2), so Bot1 gains 2 life (20 -> 22). Bot2's own top card is an Island, which the trigger never
+# reads; the scry happens before the reveal, so the Bears are the card revealed; the Mountain under them is never seen (CR 701.22a, 701.20a, 202.3).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Forest
+Sifter Wurm
+Island
+Lightning Bolt
+Plains
+Grizzly Bears
+Mountain
+
+[Bot2 Deck]
+Island x7
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sifter Wurm.Cast
+Bot1.Pass
+Bot1.Arrange(Grizzly Bears | Lightning Bolt; Plains)
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Battlefield.Sifter Wurm.Keywords = Trample
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Revealed = Grizzly Bears
+Bot1.Library.Top = Grizzly Bears
+Bot1.Library.Count = 4

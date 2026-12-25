@@ -1,0 +1,55 @@
+# Hammer of Purphoros: "{2}{R}, {T}, Sacrifice a land: Create a 3/3 colorless Golem enchantment artifact creature token." Hammer is cast on
+# turn 3 with Mox Ruby, Mountain and Mountain, which leaves no mana for the ability. On turn 5 Mox Ruby, Island and Mountain#2 pay {2}{R}, and the untapped Mountain is sacrificed.
+# The Golem is made in the main phase and attacks the same turn: Hammer gives creatures you control haste. Five permanents remain (Mox,
+# Mountain, Island, Hammer, Golem) and the graveyard holds one Mountain.
+
+[Bot1 Deck]
+Mox Ruby
+Hammer of Purphoros
+Mountain
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Hammer of Purphoros.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hammer of Purphoros.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Hammer of Purphoros.Activate(Sacrifice: Mountain)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Golem Token > Bot2)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Golem Token.Power = 3
+Bot1.Battlefield.Golem Token.Toughness = 3
+Bot1.Battlefield.Golem Token.Types = Artifact; Enchantment; Creature
+Bot1.Battlefield.Golem Token.Colors = (absent)
+Bot1.Battlefield.Golem Token.Subtypes = Golem
+Bot1.Battlefield.Hammer of Purphoros.Tapped = true
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Mountain
+Bot1.Life = 20

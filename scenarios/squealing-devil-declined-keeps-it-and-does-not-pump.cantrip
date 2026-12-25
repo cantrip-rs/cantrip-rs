@@ -1,0 +1,39 @@
+# Squealing Devil: declining "you may pay {X}" pays nothing and gives no pump (CR 107.3f, 118.12). Bot1 casts it with black
+# spent, so the Devil stays; with the pay question declined it is still 2/1 with Fear and nothing was paid.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Squealing Devil
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Squealing Devil.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Squealing Devil.Power = 2
+Bot1.Battlefield.Squealing Devil.Keywords = Fear
+Bot1.Graveyard.Count = 0

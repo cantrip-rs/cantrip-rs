@@ -1,0 +1,8 @@
+{
+  "name": "Terra Ravager",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Elemental Beast",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of lands defending player controls."
+}

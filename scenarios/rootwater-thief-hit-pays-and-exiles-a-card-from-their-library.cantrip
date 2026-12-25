@@ -1,0 +1,61 @@
+# Rootwater Thief hits Bot2 on turn 5 and Bot1 pays {2} from two of its three Islands (the third stays untapped). Bot1 searches Bot2's
+# library for a Lightning Bolt, which is exiled, and Bot2 shuffles (CR 118.12, 701.23a). Bot2's library holds the Bolt third from the
+# top: two Mountains are drawn on turns 2 and 4. Thief has 1 power, so Bot2 goes to 19 (CR 510.2).
+
+[Bot1 Deck]
+Rootwater Thief
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rootwater Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Rootwater Thief > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+Bot1.Search(Lightning Bolt)
+
+[Expect]
+Bot1.Battlefield = Rootwater Thief; Island; Island; Island
+Bot2.Life = 19
+Exile.Count = 1
+Bot2.Shuffles = 1

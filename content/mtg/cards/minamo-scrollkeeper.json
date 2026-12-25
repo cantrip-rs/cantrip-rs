@@ -1,0 +1,11 @@
+{
+  "name": "Minamo Scrollkeeper",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Defender\nYour maximum hand size is increased by one.",
+  "keywords": [
+    "Defender"
+  ]
+}

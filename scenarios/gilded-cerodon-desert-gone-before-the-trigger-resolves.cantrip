@@ -1,0 +1,53 @@
+# The "if" of an ability that has one is asked again as it resolves (CR 603.4). Bot1 controls Abraded Bluffs, a Desert, as Gilded Cerodon
+# attacks, and Bot2 returns it to its owner's hand with Boomerang in response. Then Bot1 has no Desert there or in the graveyard, so the
+# targeted Ornithopter can block.
+
+[Bot1 Deck]
+Gilded Cerodon
+Black Lotus
+Mox Ruby
+Mox Pearl
+Abraded Bluffs
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Boomerang
+Mox Sapphire
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Abraded Bluffs.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gilded Cerodon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gilded Cerodon > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Abraded Bluffs)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Abraded Bluffs = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter > Gilded Cerodon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter = (absent)

@@ -1,0 +1,49 @@
+# Primal Empathy with Bot1 controlling no creature, against Bot2's Grizzly Bears (2/2): the greatest power is Bot2's, so the
+# draw does not happen, and the "Otherwise" branch has no creature of Bot1's to choose: it puts no counter and asks nothing
+# (CR 609.3). Bot1 draws only in the draw step.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Primal Empathy
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Primal Empathy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 5

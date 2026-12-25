@@ -1,0 +1,46 @@
+# Rebound in a game of three (CR 115.7a): the new target must be a player. Bot2's Lightning Bolt targets Bot1, who controls Memnite. Bot1,
+# who cast Rebound, chooses the new target: Memnite is refused, though the Bolt could target it, and Bot3 is taken.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Rebound
+Memnite
+Island x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rebound.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot3)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 17
+Bot1.Battlefield = Island; Mox Sapphire; Memnite
+Bot1.Graveyard = Rebound
+Bot2.Graveyard = Lightning Bolt

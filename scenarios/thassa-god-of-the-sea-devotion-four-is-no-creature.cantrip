@@ -1,0 +1,53 @@
+# Thassa, God of the Sea ({2}{U}, 5/5) and devotion to blue 4 (Thassa 1 + Coralhelm Commander 2 + Glistener Seer 1): still below
+# five, so Thassa is not a creature. Turn 3 upkeep: Thassa's scry 1 keeps the Island on top. Coralhelm Commander ({U}{U}) and
+# Glistener Seer ({U}) are paid from Mox Sapphire and two Islands. Library: 16, top Plains.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Thassa, God of the Sea
+Coralhelm Commander
+Glistener Seer
+Forest
+Island
+Plains
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thassa, God of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Arrange(Island | )
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Coralhelm Commander.Cast
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thassa, God of the Sea.Types = Enchantment
+Bot1.Battlefield.Coralhelm Commander.Power = 2
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 16

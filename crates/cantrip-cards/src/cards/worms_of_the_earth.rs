@@ -28,7 +28,7 @@ const NEITHER: u8 = 2;
 /// prevented (Vexing Devil's ruling), and a player who chose to sacrifice did it once the lands have left; then this
 /// enchantment is destroyed (CR 701.8a) - not if it is a new object by then (CR 400.7).
 fn any_player_may_sacrifice_two_lands_or_take_five(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let card = g.obj(item.object).card;
+    let card = g.card_id(&CARD);
     let mut damaged: Vec<PlayerId> = Vec::new();
     let mut sacrificing: Vec<(PlayerId, Vec<ObjectId>)> = Vec::new();
     let players: Vec<PlayerId> = g.state().apnap().collect();

@@ -1,0 +1,58 @@
+# Shimian Specter: a flying hit on turn 3 makes Bot2 reveal a hand of two Lightning Bolts, a Memnite and four Mountains; a third
+# Lightning Bolt is second in Bot2's library, under the Mountain that turn 2 draws. Bot2 plays a Mountain on turn 2 so the hand is
+# seven at cleanup. Bot1 may not choose a Mountain (a land), chooses a Lightning Bolt, and every card named Lightning Bolt in Bot2's
+# graveyard, hand and library is exiled: two from the hand and one from the library, leaving the Memnite and the Mountains
+# (CR 701.23, 201.2a).
+
+[Bot1 Deck]
+Black Lotus
+Shimian Specter
+Swamp
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Memnite
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shimian Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Shimian Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mountain)
+Bot1.Choose(Lightning Bolt)
+! Bot1.Search(Memnite)
+Bot1.Search(Lightning Bolt; Lightning Bolt; Lightning Bolt)
+
+[Expect]
+Bot1.Battlefield = Shimian Specter; Swamp
+Bot2.Battlefield = Mountain
+Bot2.Hand = Memnite; Mountain; Mountain; Mountain; Mountain
+Bot2.Life = 18
+Exile.Count = 3

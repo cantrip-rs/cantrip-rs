@@ -1,0 +1,11 @@
+{
+  "name": "Tawnos, Urza's Apprentice",
+  "manaCost": "{U}{R}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Haste\n{U}{R}, {T}: Copy target activated or triggered ability you control from an artifact source. You may choose new targets for the copy. (Mana abilities can't be targeted.)",
+  "keywords": [
+    "Haste"
+  ]
+}

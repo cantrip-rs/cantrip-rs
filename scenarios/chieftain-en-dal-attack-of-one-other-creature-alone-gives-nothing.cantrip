@@ -1,0 +1,32 @@
+# Chieftain en-Dal: "Whenever this creature attacks, attacking creatures gain first strike until end of turn." Turn 1: Black Lotus
+# pays {1}{W}{W}. Turn 3: only Memnite attacks and Chieftain stays home, so its trigger does not fire: Memnite gains no first
+# strike. 20 - 1 = 19. The Ornithopter stays home too.
+
+[Bot1 Deck]
+Black Lotus
+Chieftain en-Dal
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chieftain en-Dal.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 19

@@ -1,0 +1,59 @@
+# Ognis, the Dragon's Lash ({1}{B/R}{R}{R/G}, 3/3, haste): "Whenever a creature you control with haste attacks, create a tapped
+# Treasure token." Turn 1 Bot1 has three mana (Mox Ruby, Mox Jet, one Mountain), one short, so Ognis is refused. Turn 4 Bot1 plays
+# its second Mountain and pays exactly: Jet for {1}, a Mountain for {B/R}, Ruby for {R}, the other Mountain for {R/G}. Ognis has
+# haste, so it attacks the turn it arrives, and the trigger makes one Treasure that enters tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Ognis, the Dragon's Lash
+Mountain
+Island
+Island
+Mountain x6
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Ognis, the Dragon's Lash.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ognis, the Dragon's Lash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+Bot1.Attack(Ognis, the Dragon's Lash > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mountain; Mountain; Ognis, the Dragon's Lash; Treasure Token
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Ognis, the Dragon's Lash.Tapped = true

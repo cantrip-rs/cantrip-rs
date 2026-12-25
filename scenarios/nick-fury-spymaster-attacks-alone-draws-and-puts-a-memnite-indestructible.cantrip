@@ -1,0 +1,57 @@
+# Nick Fury, Spymaster (4/4 first strike) attacks alone on turn 3: the attack trigger draws an Island, then Memnite (mana value 0, a
+# creature card in hand) is put onto the battlefield tapped and attacking Bot2. Nick deals 4 and Memnite 1: Bot2 20 - 5 = 15.
+# Memnite is indestructible until end of turn, so Lightning Bolt (Mox Ruby's red) on it in the second main phase leaves it alive. On turn 4
+# it is not indestructible any more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains
+Nick Fury, Spymaster
+Memnite
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Nick Fury, Spymaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nick Fury, Spymaster > Bot2)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand = Island; Island

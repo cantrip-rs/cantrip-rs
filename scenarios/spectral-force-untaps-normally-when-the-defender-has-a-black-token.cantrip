@@ -1,0 +1,37 @@
+# Spectral Force asks for "no black permanents", and a token is a permanent (CR 111.1, 603.4): Bot2's black Rat token from Lab Rats keeps the
+# trigger from happening, so the Force untaps on turn 5.
+
+[Bot1 Deck]
+Spectral Force
+Mox Emerald
+Mox Emerald
+Black Lotus
+Forest
+Forest x20
+
+[Bot2 Deck]
+Lab Rats
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spectral Force.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Lab Rats.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spectral Force > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Spectral Force.Tapped = false
+
+[Expect]
+Turn = 5
+Bot2.Life = 12

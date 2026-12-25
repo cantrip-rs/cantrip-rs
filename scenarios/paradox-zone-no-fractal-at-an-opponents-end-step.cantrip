@@ -1,0 +1,38 @@
+# Paradox Zone: "At the beginning of YOUR end step". Bot1's turn-1 end step makes one 2/2 Fractal from the doubled growth counters. Bot2's
+# turn-2 end step makes nothing, so Bot1 keeps seven permanents (CR 603.2, 603.10a): five Moxen, the Zone and the one Fractal.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Jet
+Paradox Zone
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Paradox Zone.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Bot1.Battlefield.Fractal Token.Power = 2
+Bot1.Battlefield.Fractal Token.Toughness = 2

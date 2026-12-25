@@ -1,0 +1,29 @@
+# Captain Ripley Vance (third spell, "any target"): Black Lotus is spell 1 and Ripley spell 2, so Bot1's first Memnite is its third
+# spell this turn. Ripley gets a +1/+1 counter (power 4) and deals 4 damage to the player Bot1 chooses, Bot2 (20 -> 16).
+
+[Bot1 Deck]
+Captain Ripley Vance
+Black Lotus
+Memnite
+Memnite
+Mountain x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Captain Ripley Vance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Captain Ripley Vance.Power = 4
+Stack.Count = 0

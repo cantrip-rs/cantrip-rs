@@ -1,0 +1,43 @@
+# Profane Memento ({1}): "Whenever a creature card is put into an opponent's graveyard from anywhere, you gain 1 life." Bot1 casts the Memento on turn 1
+# with Mox Sapphire. On turn 2 Bot2 casts Savannah Lions; on turn 3 Bot1 Bolts the Lions, which goes to Bot2's graveyard, and Bot1 gains 1 (20 -> 21).
+
+[Bot1 Deck]
+Mox Sapphire
+Profane Memento
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Profane Memento.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot1.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

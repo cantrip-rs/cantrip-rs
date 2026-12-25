@@ -1,0 +1,38 @@
+# Ancestor's Chosen (4/4) has first strike: blocked by a 4/4 Obstinate Baloth, it deals its combat damage first and the
+# Baloth dies without dealing any, so the Chosen survives undamaged.
+
+[Bot1 Deck]
+Ancestor's Chosen
+Black Lotus
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Obstinate Baloth
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ancestor's Chosen.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Obstinate Baloth.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ancestor's Chosen > Bot2)
+Bot2.Block(Obstinate Baloth > Ancestor's Chosen)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ancestor's Chosen.Damage = 0
+
+[Expect]
+Bot2.Graveyard = Obstinate Baloth; Black Lotus
+Bot1.Battlefield.Count = 1

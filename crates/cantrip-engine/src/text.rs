@@ -264,12 +264,12 @@ mod tests {
         assert_eq!(
             changed_text(
                 "Whenever Beast attacks, each other Beast and each non-Beast creature, a Cat or Beast, a Cat, Beast, or Elf, two \
-                 Beast tokens, other Beasts, a 2/2 Beast, target Beast, a Beast Warrior, abilities that target Beast. Beast's power.",
+                 Beast tokens, other Beasts, a 2/2 Beast, target Beast, a Beast Warrior, abilities that target Beast. Beast's power. If it was a Cat, Beast gains flying.",
                 "Beast, Erudite Aerialist",
                 goblin
             ),
             "Whenever Beast attacks, each other Goblin and each non-Goblin creature, a Cat or Goblin, a Cat, Goblin, or Elf, two \
-             Goblin tokens, other Goblins, a 2/2 Goblin, target Goblin, a Goblin Warrior, abilities that target Beast. Beast's power."
+             Goblin tokens, other Goblins, a 2/2 Goblin, target Goblin, a Goblin Warrior, abilities that target Beast. Beast's power. If it was a Cat, Beast gains flying."
         );
     }
 
@@ -398,6 +398,7 @@ mod tests {
             "Black Market Connections | \u{2022} Hire a Mercenary | label",
             "Breeches, Eager Pillager | Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn | rules text",
             "Dathon and Picard at El-Adrel | \u{2022} Shaka, When the Walls Fell | label",
+            "Davros, Dalek Creator | At the beginning of your end step, create a 3/3 black Dalek artifact creature token with menace if an opponent lost 3 or more life this turn. Then each opponent who lost 3 or more life this turn faces a villainous choice | rules text",
             "Dread Presence | Whenever a Swamp you control enters, choose one | rules text",
             "Fire Magic | {0} | rules text",
             "Fire Magic | {2} | rules text",
@@ -412,10 +413,13 @@ mod tests {
             "Lizard, Connors's Curse | Lizard Formula | label",
             "Paladin's Arms | Lightbringer and Hero's Shield | label",
             "Quistis Trepe | Blue Magic | label",
+            "Red Death, Shipwrecker | Alluring Eyes | label",
             "Restoration Magic | {0} | rules text",
             "Restoration Magic | {1} | rules text",
             "Restoration Magic | {3}{W} | rules text",
+            "Rose Tyler | Bad Wolf | label",
             "Stegron the Dinosaur Man | Dinosaur Formula | label",
+            "Sycorax Commander | When this creature enters, each opponent faces a villainous choice | rules text",
             "Tataru Taru | Scions' Secretary | label",
             "Test of Identity | \u{2022} I Am Klingon | label",
             "The Unbeatable Squirrel Girl | Do You Like Squirrels? | label",
@@ -432,7 +436,9 @@ mod tests {
             "Vincent's Limit Break | {1} | rules text",
             "Vincent's Limit Break | {3} | rules text",
             "Vincent's Limit Break | \u{2022} Galian Beast | label",
+            "Vislor Turlough | Deal with the Black Guardian | label",
             "White Widow, Free Agent | When White Widow enters, choose one | rules text",
+            "You Find a Cursed Idol | • Steal Its Eyes | label",
         ];
         let (found, labelled, all, instructions) = dashed_starts();
         assert_eq!(found, DECIDED, "\n{}\n", found.iter().map(|l| format!("            {l:?},")).collect::<Vec<_>>().join("\n"));
@@ -531,10 +537,12 @@ mod tests {
         const DECIDED: &[&str] = &[
             "Atog | Atog | not in its text | -",
             "Aurochs | Aurochs | rn for each other attacking [Aurochs]. | type",
+            "Bard, Heir of Girion | Bard | not in its text | -",
             "Bard, King of Dale | Bard | not in its text | -",
             "Beast, Erudite Aerialist | Beast | e or more +1/+1 counters on [Beast] this turn, he has flyin | name",
             "Beast, Erudite Aerialist | Beast | rn, he has flying. / Whenever [Beast] deals combat damage to  | name",
             "Blue, Loyal Raptor | Blue | not in its text | -",
+            "Brushwagg | Brushwagg | not in its text | -",
             "Camel | Camel | not in its text | -",
             "Cockatrice | Cockatrice | not in its text | -",
             "Coward | Coward | ock this turn and becomes a [Coward] in addition to its othe | type",
@@ -550,6 +558,7 @@ mod tests {
             "Lhurgoyf | Lhurgoyf | [Lhurgoyf]'s power is equal to the | name",
             "Lizard, Connors's Curse | Lizard | Trample / [Lizard] Formula \u{2014} When Lizard,  | name",
             "Lizard, Connors's Curse | Lizard | ilities and becomes a green [Lizard] creature with base powe | type",
+            "Minotaur, Roxxon CEO | Minotaur | not in its text | -",
             "Mountain | Mountain | not in its text | -",
             "Nightmare | Nightmare | ures with flying or reach.) / [Nightmare]'s power and toughness a | name",
             "Orgg | Orgg | not in its text | -",

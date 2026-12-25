@@ -1,0 +1,8 @@
+{
+  "name": "Conductor of Cacophony",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Demon",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature enters with two +1/+1 counters on it.\n{B}, Remove a +1/+1 counter from this creature: It deals 1 damage to each other creature and each player."
+}

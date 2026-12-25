@@ -1,0 +1,36 @@
+# Infernal Plunge ("As an additional cost to cast this spell, sacrifice a creature. Add {R}{R}{R}."): on turn 3 Bot1 pays {R} with a Mountain, sacrifices its Memnite as the additional cost (CR 118.8, 701.21), and the spell adds exactly {R}{R}{R} which is still in the pool after it resolves.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Infernal Plunge
+Mountain
+Mountain
+Island
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Infernal Plunge.Cast
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Infernal Plunge; Memnite
+Bot1.Battlefield = Mountain; Mountain

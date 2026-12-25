@@ -1,0 +1,49 @@
+# Liturgy of Blood ("Destroy target creature. Add {B}{B}{B}."): a black creature is a legal target. On turn 2 Bot2 pays {2}{B} for
+# Blacksnag Buzzard with Black Lotus's three black, so the Buzzard is a black creature. On turn 3 Bot1 pays {3}{B}{B} with Black Lotus's
+# three black, Mox Jet's black and a Swamp, and targets the Buzzard. The Buzzard is destroyed (CR 701.8a), and the spell then adds
+# exactly {B}{B}{B}.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Liturgy of Blood
+Swamp
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Black Lotus
+Blacksnag Buzzard
+Swamp x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Blacksnag Buzzard.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Liturgy of Blood.Cast(Bot2.Battlefield.Blacksnag Buzzard)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}{B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Blacksnag Buzzard; Black Lotus
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Liturgy of Blood; Black Lotus

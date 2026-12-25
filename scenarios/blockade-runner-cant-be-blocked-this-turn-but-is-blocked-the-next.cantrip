@@ -1,0 +1,79 @@
+# Blockade Runner ({U}: this creature can't be blocked this turn). Cast on turn 3 with Forest, Island, Mox Pearl and Mox Ruby (4 mana, {3}{U}).
+# On turn 5 the ability is paid with Island (blue) and Blockade Runner attacks: Bot2's Ornithopter block is refused and 2 damage goes through
+# (20 to 18). On turn 7 the ability is not used, the Ornithopter may block, and Bot2 stays at 18.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Blockade Runner
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blockade Runner.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Blockade Runner.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Blockade Runner > Bot2)
+! Bot2.Block(Ornithopter > Blockade Runner)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Blockade Runner > Bot2)
+Bot2.Block(Ornithopter > Blockade Runner)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

@@ -1,0 +1,8 @@
+{
+  "name": "Spectral Lynx",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from green\n{B}: Regenerate this creature."
+}

@@ -1,0 +1,39 @@
+# Essence Feed targeting its own caster: Bot1 loses 3 life and then gains 3 back as the spell resolves, so its life stays 20, while
+# the three Spawn are still made (CR 119.3, 119.1, 111.1). Bot2 stays at 20, untouched by the spell.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Essence Feed
+Swamp x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Essence Feed.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Eldrazi Spawn Token; Eldrazi Spawn Token; Eldrazi Spawn Token; Mox Emerald; Mox Pearl; Mox Sapphire

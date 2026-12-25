@@ -1,0 +1,43 @@
+# Ghirapur Guide without its {2}{G} ability: the same turns, but turn 3 never activates it. The Ornithopter (0/2) blocks the 3/2, no combat
+# damage reaches Bot2, and Bot2 stays on 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ghirapur Guide
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ghirapur Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ghirapur Guide > Bot2)
+Bot2.Block(Ornithopter > Ghirapur Guide)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ghirapur Guide.Power = 3

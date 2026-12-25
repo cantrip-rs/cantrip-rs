@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::explore;
+use cantrip_mechanics::{effects, explore};
 use cantrip_mechanics::triggers::{YOU_GAIN_LIFE, ward_life};
 use cantrip_oracle as oracle;
 
@@ -13,15 +13,7 @@ fn explore_then_maybe_destroy(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     if g.chars(item.object).power != Some(20) {
         return Ok(());
     }
-    let others: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| id != item.object && g.chars(id).is(CardType::Creature))
-        .collect();
-    g.destroy_all(&others);
-    Ok(())
+    effects::destroy_all_other_creatures(g, item)
 }
 
 pub static CARD: CardDef = CardDef {

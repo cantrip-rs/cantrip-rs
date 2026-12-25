@@ -11,6 +11,9 @@ use cantrip_state::{Frame, FrameKind};
 
 const ME: PlayerId = PlayerId(0);
 
+/// {2/R}: a monocolored hybrid symbol, which is generic mana once it is announced as {2} (CR 107.4e, 601.2b).
+static TWOBRID_PROBE: CardDef = CardDef { name: "Route Twobrid Probe", cost: ManaCost { twobrid: [0, 0, 0, 1, 0], ..ManaCost::ZERO }, ..PROBE_SPELL };
+
 static PROBE_SPELL: CardDef = CardDef {
     name: "Route Probe",
     oracle: true,
@@ -147,6 +150,13 @@ static MANA_TOP: CardDef = CardDef {
     name: "Route Library Mana Source",
     types: TypeSet::of(&[CardType::Artifact]),
     play_rules: &[PlayRule::LibraryTopSpells(any_top_spell, None)],
+    ..CardDef::BLANK
+};
+
+static COST_TOP: CardDef = CardDef {
+    name: "Route Library Cost Source",
+    types: TypeSet::of(&[CardType::Artifact]),
+    play_rules: &[PlayRule::LibraryTopSpellsFor(any_top_spell, Cost::sacrifice(1, route_sacrifice_filter))],
     ..CardDef::BLANK
 };
 
@@ -626,7 +636,7 @@ fn table() -> &'static CardTable {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
     TABLE.get_or_init(|| {
         CardTable::new([
-            &PROBE_SPELL,
+            &PROBE_SPELL, &TWOBRID_PROBE,
             &BENDER_SPELL,
             &RED_BEAR,
             &RED_BENDER_SPELL,
@@ -644,6 +654,7 @@ fn table() -> &'static CardTable {
             &SPLIT,
             &LIFE_TOP,
             &MANA_TOP,
+            &COST_TOP,
             &PERMISSION_SOURCE,
             &FILLER,
             &GRANTOR_0,
@@ -819,6 +830,8 @@ fn resolve(game: &mut RulesGame) {
             }
             // The creature a harmonize cost taps (CR 702.180a, 601.2b): the first.
             RequestKind::TapToReduce { cards, .. } => Answer::Cards(vec![cards[0]]),
+            // What a sacrifice in the cost takes (CR 601.2h): the first.
+            RequestKind::ChooseCards { purpose: Purpose::SacrificeCost, cards, .. } => Answer::Cards(vec![cards[0]]),
             RequestKind::PayCosts { options, .. } => {
                 let confirm = options
                     .iter()
@@ -1021,6 +1034,33 @@ fn each_permission_for_the_top_of_the_library_offers_each_split_half_at_its_own_
     resolve(&mut game);
     assert!(game.log.iter().any(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Library && c.value(&game) == 4 && c.granted_by().is_some_and(|g| g.object == mana))));
     assert_eq!(game.state.player(ME).life, 20);
+}
+
+/// CR 118.8, 601.2b, 601.2h: a rule for the top card of the library that adds a cost has the spell owe it besides its mana
+/// cost: with nothing to sacrifice the cast is given up, and with something to sacrifice both are paid.
+#[test]
+fn a_rule_for_the_top_of_the_library_adds_its_cost_to_the_spells_own() {
+    let cast_with = |material: bool, mana: u8| {
+        let (mut game, top) = game_with("Route Probe", Zone::library, mana);
+        game.state.zone_remove(Zone::library(ME), top);
+        game.state.zone_insert(Zone::library(ME), 0, top);
+        let rule = put(&mut game, "Route Library Cost Source", ME);
+        let sacrifice = material.then(|| put(&mut game, "Route Sacrifice Material", ME));
+        game.run();
+        let option = casts_of(&game, top).into_iter().find(|o| by(o) == Some(rule)).expect("the rule offers the cast");
+        assert_eq!(looks(&game, &option), material && mana >= 2, "a sacrifice: {material}, {mana} mana");
+        if material && mana >= 2 {
+            take(&mut game, &option);
+            resolve(&mut game);
+            let sacrificed = sacrifice.unwrap();
+            assert!(game.state.obj(sacrificed).became.is_some_and(|id| game.state.obj(id).zone == Zone::graveyard(ME)));
+            return true;
+        }
+        pays(&mut game, &option)
+    };
+    assert!(cast_with(true, 2));
+    assert!(!cast_with(false, 2), "nothing to sacrifice");
+    assert!(!cast_with(false, 0));
 }
 
 /// CR 118.9, 119.4, 709.3a: an alternative cost of life equal to the spell's mana value is offered for each half of a split
@@ -1810,7 +1850,7 @@ fn every_way_a_permanent_gives_is_a_cast_of_its_own_with_its_own_terms() {
 static FUSED_PLAIN_HALF: CardDef = CardDef { name: "Route Fused Plain Half", ..PROBE_SPELL };
 static FUSED_X_HALF: CardDef = CardDef { name: "Route Fused X Half", cost: ManaCost { x: 1, ..ManaCost::ZERO }, ..PROBE_SPELL };
 static FUSED_MODAL_HALF: CardDef = CardDef { name: "Route Fused Modal Half", modal: Some(&FUSED_MODES), ..PROBE_SPELL };
-static FUSED_MODES: ModalDef = ModalDef { modes: &[], min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0 };
+static FUSED_MODES: ModalDef = ModalDef { modes: &[], min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false };
 static FUSE_WITH_X: CardDef =
     CardDef { name: "Route Fuse With X", oracle: true, split: Some((&FUSED_X_HALF, &FUSED_PLAIN_HALF)), fuse: true, ..CardDef::BLANK };
 static FUSE_WITH_MODES: CardDef =
@@ -2283,6 +2323,46 @@ fn an_overload_or_bestow_cost_is_open_by_each_permission_that_names_no_cost() {
             assert!(offered_way(&game, spell, way, None).is_none(), "{name}: {case}: from exile only by the permission");
         }
     }
+}
+
+/// CR 702.143a, 118.7a, 712.8b: "its foretell cost is its mana cost reduced by {N}" is an alternative cost worked out from the
+/// mana cost of the face cast, less N generic mana and never below nothing; so no overload cost is open beside it (CR 118.9a).
+#[test]
+fn a_foretell_cost_of_the_mana_cost_reduced_is_worked_out_from_the_face_cast() {
+    // Each case: the card, the way it is cast, the reduction, and the mana it then takes.
+    let cases = [
+        ("Route Probe", 0, 0, 2),
+        ("Route Probe", 0, 1, 1),
+        ("Route Probe", 0, 2, 0),
+        ("Route Probe", 0, 3, 0),
+        // Announced as {2} (CR 601.2b, 118.7a): what the reduction then takes off.
+        ("Route Twobrid Probe", 0, 0, 2),
+        ("Route Twobrid Probe", 0, 1, 1),
+        ("Route Twobrid Probe", 0, 2, 0),
+        ("Route Twobrid Probe", 0, 3, 0),
+        ("Route Adventure Probe", 0, 1, 1),
+        ("Route Adventure Probe", WAY_ADVENTURE, 0, 1),
+        ("Route Adventure Probe", WAY_ADVENTURE, 1, 0),
+    ];
+    for (name, way, less, owed) in cases {
+        for pool in 0..=2 {
+            let (mut game, spell) = game_with(name, Zone::exile, pool);
+            let source = put(&mut game, "Route Permission Source", ME);
+            game.state.permission_push(permission(spell, source, PlayGrant { foretell: Foretell::ManaCostLess(less), ..PlayGrant::CAST }));
+            game.run();
+            let option = offered_way(&game, spell, way, Some(source)).expect("offered whatever it costs");
+            assert_eq!(looks(&game, &option), pool >= owed, "{name}, way {way}, less {less}, {pool} mana");
+            assert_eq!(pays(&mut game, &option), pool >= owed, "{name}, way {way}, less {less}, {pool} mana: paid");
+            if pool >= owed {
+                assert_eq!(game.state.player(ME).pool.0[Mana::C as usize], u32::from(pool - owed), "{name}, way {way}, less {less}: what is left");
+            }
+        }
+    }
+    let (mut game, spell) = game_with("Route Overloader", Zone::exile, 4);
+    let source = put(&mut game, "Route Permission Source", ME);
+    game.state.permission_push(permission(spell, source, PlayGrant { foretell: Foretell::ManaCostLess(2), ..PlayGrant::CAST }));
+    game.run();
+    assert!(offered_way(&game, spell, WAY_OVERLOAD, Some(source)).is_none(), "no second alternative cost");
 }
 
 /// CR 118.8, 118.9d, 601.2f: what a permission adds that is no mana is owed with an overload or a bestow cost: without the

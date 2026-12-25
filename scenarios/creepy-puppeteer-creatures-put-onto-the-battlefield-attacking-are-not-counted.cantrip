@@ -1,0 +1,48 @@
+# Creepy Puppeteer attacks with Hero of Bladehold (3/4), whose own trigger makes two Soldiers that are tapped and attacking.
+# Bot1 did not attack with those (CR 508.4), so when the Puppeteer's ability resolves after them, Bot1 still attacked with
+# exactly one other creature: the Hero's base power and toughness become 4/3. Battle cry resolved before it, after the Soldiers
+# came: the Puppeteer is 5/3 and each Soldier 2/1. 20 - 5 - 4 - 2 - 2 = 7.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Mox Pearl
+Creepy Puppeteer
+Hero of Bladehold
+Mountain x21
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Creepy Puppeteer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hero of Bladehold.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Creepy Puppeteer > Bot2; Hero of Bladehold > Bot2)
+Bot1.Triggers(Creepy Puppeteer; Hero of Bladehold; Hero of Bladehold)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#2.Power = 2
+? Stack = Creepy Puppeteer
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Hero of Bladehold.Power = 4
+? Bot1.Battlefield.Hero of Bladehold.Toughness = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 7

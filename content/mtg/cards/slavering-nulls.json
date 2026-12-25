@@ -1,0 +1,8 @@
+{
+  "name": "Slavering Nulls",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Zombie",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, if you control a Swamp, you may have that player discard a card."
+}

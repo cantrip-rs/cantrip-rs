@@ -1,0 +1,52 @@
+# Promise of Bunrei in a two-player game: when a creature Bot1 controls dies, Promise is sacrificed and Bot1 gets four colorless
+# 1/1 Spirit tokens. Bot1 casts Promise on turn 1 with Plains and two Gleemox. On turn 3, Bot1 casts one Llanowar Elves and
+# Pyroclasm, which deals 2 to each creature and kills the Elves alone.
+
+[Bot1 Deck]
+Plains
+Promise of Bunrei
+Llanowar Elves
+Llanowar Elves
+Pyroclasm
+Gleemox
+Gleemox
+Gleemox
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Promise of Bunrei.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pyroclasm.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 7
+? Bot1.Battlefield.Spirit Token#1.Power = 1
+? Bot1.Battlefield.Spirit Token#1.Toughness = 1
+? Bot1.Battlefield.Spirit Token#4.Power = 1

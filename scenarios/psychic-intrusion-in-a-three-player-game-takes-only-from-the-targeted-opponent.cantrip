@@ -1,0 +1,43 @@
+# Psychic Intrusion: "Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand" - with two
+# opponents only the targeted one counts. Bot1 targets Bot3, so Bot2's Lightning Bolt is not offered; Bot3's Giant Growth is taken.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Psychic Intrusion
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Psychic Intrusion.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Giant Growth)
+
+[Expect]
+Exile = Giant Growth
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 6

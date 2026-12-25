@@ -1,0 +1,49 @@
+# While Soul Echo's replacement is in effect (Bot2 said yes at Bot1's upkeep, T3), it replaces only damage dealt to its controller. Bot1's
+# own Shock to Bot2 is dealt in full (CR 614.1a): Bot2 goes to 18 and the two echo counters are untouched.
+
+[Bot1 Deck]
+Soul Echo
+Mox Pearl x2
+Mox Sapphire x2
+Mox Ruby
+Shock
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Soul Echo.Cast(X: 2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Soul Echo.Counters.Echo = 2
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Soul Echo.Counters.Echo = 2

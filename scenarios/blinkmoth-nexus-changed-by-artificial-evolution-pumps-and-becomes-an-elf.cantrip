@@ -1,0 +1,44 @@
+# Artificial Evolution replaces Blinkmoth with Elf in Blinkmoth Nexus's text (CR 612.2). Before that its pump cannot target
+# Llanowar Elves; after it, it can, and the Elves are 2/2. Animated, the Nexus itself is an Elf.
+
+[Bot1 Deck]
+Blinkmoth Nexus
+Artificial Evolution
+Llanowar Elves
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Nexus.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Battlefield.Blinkmoth Nexus.Activate(Llanowar Elves; Ability: #3)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Blinkmoth Nexus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Blinkmoth)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Blinkmoth Nexus.Activate(Llanowar Elves; Ability: #3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Blinkmoth Nexus.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blinkmoth Nexus.Subtypes = Elf
+Bot1.Battlefield.Blinkmoth Nexus.Power = 1

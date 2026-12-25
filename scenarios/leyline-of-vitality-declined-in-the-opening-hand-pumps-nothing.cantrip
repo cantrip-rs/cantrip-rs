@@ -1,0 +1,38 @@
+# Leyline of Vitality: declined in the opening hand, it starts in hand, so nothing is pumped and no creature enter trigger exists. Bot1 casts
+# Grizzly Bears on turn 3 as a 2/2 and stays at 20.
+
+[Bot1 Deck]
+Leyline of Vitality
+Grizzly Bears
+Forest
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Decline
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

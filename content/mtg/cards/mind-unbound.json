@@ -1,0 +1,6 @@
+{
+  "name": "Mind Unbound",
+  "manaCost": "{4}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, put a lore counter on this enchantment, then draw a card for each lore counter on this enchantment."
+}

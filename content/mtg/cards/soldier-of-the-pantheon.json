@@ -1,0 +1,8 @@
+{
+  "name": "Soldier of the Pantheon",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from multicolored\nWhenever an opponent casts a multicolored spell, you gain 1 life."
+}

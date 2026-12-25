@@ -1,0 +1,77 @@
+# Bane's Invoker: "Wind Walk — {8}: Up to two target creatures each get +2/+2 and gain flying until end of turn." Bot2 exiles one
+# of the two targets with Swords to Plowshares in response; the other is still legal and gets the whole effect (CR 608.2b), and
+# the Invoker, not a target, gets nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Bane's Invoker
+Mana Vault
+Black Lotus
+Memnite x2
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bane's Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bane's Invoker.Activate
+Bot1.Target(Bot1.Battlefield.Memnite#1; Bot1.Battlefield.Memnite#2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Bane's Invoker.Power = 2
+? Bot1.Battlefield.Bane's Invoker.Toughness = 2
+? Bot1.Battlefield.Bane's Invoker.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)

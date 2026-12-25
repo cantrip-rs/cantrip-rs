@@ -1,0 +1,53 @@
+# Mage's Attendant's Wizard token asks its opponent for {1} (CR 701.6, 118.12): Bot2 casts Lightning Bolt at the Attendant with
+# its Mountain on turn 4 and has exactly one Island spare, so it pays {1} and the Bolt resolves. The Attendant (3/2) takes 3 and
+# dies, and the token is gone (sacrificed as the cost).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mage's Attendant
+Plains x14
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mage's Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mage's Attendant)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Wizard Token.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Mage's Attendant = (absent)
+Bot1.Battlefield.Wizard Token = (absent)
+Bot1.Life = 20

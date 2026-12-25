@@ -1,0 +1,11 @@
+{
+  "name": "Basri's Lieutenant",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Vigilance, protection from multicolored\nWhen this creature enters, put a +1/+1 counter on target creature you control.\nWhenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

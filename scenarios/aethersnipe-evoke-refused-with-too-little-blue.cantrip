@@ -1,0 +1,30 @@
+# Aethersnipe's evoke cost {1}{U}{U} asks for two blue mana (CR 107.4a, 601.2h, 702.74a). Bot1's untapped sources make three
+# mana, enough in all, but only one of it blue, so the cost can't be paid.
+
+[Bot1 Deck]
+Aethersnipe
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Aethersnipe.Cast(Ability: Evoke; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Aethersnipe = (absent)
+Bot1.Hand.Aethersnipe.Colors = Blue
+Stack.Count = 0

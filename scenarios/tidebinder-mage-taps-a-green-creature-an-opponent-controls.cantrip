@@ -1,0 +1,36 @@
+# Tidebinder Mage: "tap target red or green creature an opponent controls" (CR 115.1, 701.26a). Bot2's only red or green creature is
+# Elvish Mystic (Ornithopter is colorless), so Elvish Mystic is the one legal target: it is chosen without a prompt and tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Tidebinder Mage
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tidebinder Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Tidebinder Mage.Power = 2

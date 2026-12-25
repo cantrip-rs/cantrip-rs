@@ -1,0 +1,43 @@
+# Durable Handicraft: "Whenever a creature you control enters" only. Turn 3: Bot1 casts Durable Handicraft with two Forests.
+# Turn 4: Bot2 casts its own Llanowar Elves. Nothing is asked of Bot1 and no counter appears: the Elves stay 1/1.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Durable Handicraft
+Forest x10
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Durable Handicraft.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Stack.Count = 0

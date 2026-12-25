@@ -1,0 +1,95 @@
+# Level 3 of Fortune Teller's Talent: spells Bot1 casts from anywhere other than its hand cost {2} less (CR 601.2f), generic mana
+# only (CR 118.7a). On turn 5 Think Twice's flashback {2}{U} from the graveyard costs {U}. On turn 7 Alpha Myr from the hand costs
+# {2}, the one on top of the library nothing, and Think Twice there, {1}{U}, still needs its {U}: Sol Ring's {C}{C} stays unspent.
+# Bot2's own flashback on turn 8 costs its full {2}{U}.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Sapphire
+Fortune Teller's Talent
+Think Twice
+Alpha Myr
+Island
+Island
+Island
+Swamp
+Swamp
+Swamp
+Alpha Myr
+Think Twice
+Island x15
+
+[Bot2 Deck]
+Think Twice
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fortune Teller's Talent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Fortune Teller's Talent.Activate(Ability: Level 2)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Think Twice.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Fortune Teller's Talent.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#3.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile = Think Twice
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Library.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Library.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}{C}
+[T8 Bot2.Main1]
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Alpha Myr; Alpha Myr; Fortune Teller's Talent; Island; Island; Island; Mox Sapphire; Sol Ring
+Bot1.Graveyard = Think Twice
+Bot2.Mana =
+Exile = Think Twice; Think Twice

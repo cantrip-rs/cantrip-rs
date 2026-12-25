@@ -1,0 +1,6 @@
+{
+  "name": "Spare Supplies",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters tapped.\nWhen this artifact enters, draw a card.\n{2}, {T}, Sacrifice this artifact: Draw a card."
+}

@@ -1,0 +1,54 @@
+# Desecrated Tomb ({3}): only creature cards leaving YOUR graveyard trigger it. Turn 1: Black Lotus (RRR) pays the Tomb, Mox Emerald
+# pays a Ghost Vacuum. Turn 2: Bot2's Faithless Looting discards a Wall of Stone and an Island; in Bot2's second main Bot1's Vacuum
+# exiles the Wall of Stone from BOT2's graveyard - a creature card leaving the wrong graveyard: no Bat. Bot1's graveyard is empty.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Desecrated Tomb
+Ghost Vacuum
+Faithless Looting
+Grizzly Bears
+Hero of Bladehold
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Island
+Island
+Island
+Island
+Island
+Wall of Stone
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Desecrated Tomb.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghost Vacuum.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Wall of Stone; Island)
+[T2 Bot2.Main2]
+? Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Ghost Vacuum.Activate(Bot2.Graveyard.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bat Token = (absent)
+Bot1.Battlefield.Desecrated Tomb.Types = Artifact
+Bot2.Battlefield.Bat Token = (absent)
+Bot2.Graveyard.Wall of Stone = (absent)
+Exile.Count = 1

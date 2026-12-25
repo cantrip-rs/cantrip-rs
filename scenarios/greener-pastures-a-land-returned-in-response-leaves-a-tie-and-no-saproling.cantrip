@@ -1,0 +1,50 @@
+# Greener Pastures ({2}{G}): "if that player controls more lands than each other player" is asked again as the trigger resolves (the 2004-10-04
+# ruling, CR 603.4). At its turn-5 upkeep Bot1 has two lands to Bot2's one; Bot2 answers with Boomerang on a Forest: one each, no Saproling.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Greener Pastures
+Forest x16
+
+[Bot2 Deck]
+Mox Sapphire
+Boomerang
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Greener Pastures.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Forest#1)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Saproling Token = (absent)

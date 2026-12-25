@@ -1,0 +1,8 @@
+{
+  "name": "Yuan Shao's Infantry",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks alone, this creature can't be blocked this combat."
+}

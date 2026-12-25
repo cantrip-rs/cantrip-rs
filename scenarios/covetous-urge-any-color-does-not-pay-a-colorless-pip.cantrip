@@ -1,0 +1,50 @@
+# Covetous Urge: "you may spend mana as though it were mana of any color to cast that spell" - colorless is not a color (CR 105.1), so
+# the {C} of Eldritch Immunity needs colorless mana (CR 107.4c). Bot1 takes the card from Bot2's hand on turn 1. On turn 3, with the
+# permission still there, Mox Pearl's white is refused and Sol Ring's {C} pays for it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Pearl
+Covetous Urge
+Memnite
+Sol Ring
+Island x15
+
+[Bot2 Deck]
+Eldritch Immunity
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Covetous Urge.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Eldritch Immunity)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Exile.Eldritch Immunity.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Exile.Eldritch Immunity.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot2.Graveyard = Eldritch Immunity

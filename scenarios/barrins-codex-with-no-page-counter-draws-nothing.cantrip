@@ -1,0 +1,45 @@
+# Barrin's Codex: "Draw X cards, where X is the number of page counters on this artifact." (CR 107.3) After Bot1 declines the
+# counter there is none: the ability is activated, the Codex is sacrificed for it, and no card is drawn.
+
+[Bot1 Deck]
+Barrin's Codex
+Black Lotus
+Sol Ring
+Forest
+Plains
+Memnite
+Ornithopter
+Swamp
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Barrin's Codex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Barrin's Codex.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Memnite; Ornithopter; Swamp
+Bot1.Graveyard = Barrin's Codex; Black Lotus

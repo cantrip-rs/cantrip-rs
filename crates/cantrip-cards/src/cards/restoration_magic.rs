@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::{gain_hexproof_and_indestructible_until_end_of_turn as protect, gain_life, target_gains_hexproof_and_indestructible_until_end_of_turn as cure};
+use cantrip_mechanics::effects::{gain_life, permanents_you_control_gain_until_end_of_turn, target_gains_hexproof_and_indestructible_until_end_of_turn as cure};
 use cantrip_mechanics::{targets, tiered};
 use cantrip_oracle as oracle;
 
@@ -13,12 +13,7 @@ fn cura(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// "Permanents you control gain hexproof and indestructible until end of turn. You gain 6 life." The permanents are the
 /// ones there are as this resolves, and only those (CR 611.2c).
 fn curaga(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let permanents = g.permanents_of(item.controller);
-    instruction(g, |g| {
-        for permanent in permanents {
-            protect(g, item.object, permanent);
-        }
-    });
+    permanents_you_control_gain_until_end_of_turn::<{ Keywords::of(&[Keyword::Hexproof, Keyword::Indestructible]).0 }>(g, item)?;
     g.end_sentence();
     gain_life(g, item, 6)
 }

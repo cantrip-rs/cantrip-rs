@@ -1,0 +1,8 @@
+{
+  "name": "Sauron, the Lidless Eye",
+  "manaCost": "{3}{B}{R}",
+  "type": "Legendary Creature — Avatar Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When Sauron enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end of turn.\n{1}{B}{R}: Creatures you control get +2/+0 until end of turn. Each opponent loses 2 life."
+}

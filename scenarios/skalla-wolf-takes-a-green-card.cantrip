@@ -1,0 +1,46 @@
+# Skalla Wolf: of the top five, Grizzly Bears is the one green card; Bot1 takes it. Serra Angel, Mox Ruby and Hill Giant are not green.
+# The library goes from eight cards to seven. The rest go to the bottom in a random order: the expected order is the
+# one the seeded shuffle gives, and it differs from the order Bot1 chose, so putting them in the chosen order fails.
+
+[Bot1 Deck]
+Skalla Wolf
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island
+Serra Angel
+Grizzly Bears
+Island
+Mox Ruby
+Hill Giant
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Skalla Wolf.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Grizzly Bears | Serra Angel; Island; Mox Ruby; Hill Giant)
+
+[Expect]
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Hand.Count = 4
+Bot1.Revealed = Grizzly Bears
+Bot1.Library = Island; Island; Island; Mox Ruby; Island; Serra Angel; Hill Giant
+Bot1.Library.Top = Island

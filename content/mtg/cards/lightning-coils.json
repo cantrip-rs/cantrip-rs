@@ -1,0 +1,6 @@
+{
+  "name": "Lightning Coils",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever a nontoken creature you control dies, put a charge counter on this artifact.\nAt the beginning of your upkeep, if this artifact has five or more charge counters on it, remove all of them from it and create that many 3/1 red Elemental creature tokens with haste. Exile them at the beginning of the next end step."
+}

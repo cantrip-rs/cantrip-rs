@@ -1,0 +1,8 @@
+{
+  "name": "Doomed Dissenter",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create a 2/2 black Zombie creature token."
+}

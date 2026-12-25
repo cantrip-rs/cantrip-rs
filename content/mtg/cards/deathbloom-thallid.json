@@ -1,0 +1,8 @@
+{
+  "name": "Deathbloom Thallid",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Fungus",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature dies, create a 1/1 green Saproling creature token."
+}

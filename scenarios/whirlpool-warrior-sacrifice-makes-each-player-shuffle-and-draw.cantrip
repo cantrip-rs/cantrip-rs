@@ -1,0 +1,42 @@
+# Whirlpool Warrior: "{R}, Sacrifice this creature: each player shuffles the cards from their hand into their library, then draws that
+# many cards." Bot1 holds two cards and Bot2 holds seven, so after the sacrifice Bot1 still has two and Bot2 still has seven
+# (CR 701.24a, 121.1). Only card counts are checked, since the shuffle is random.
+
+[Bot1 Deck]
+Whirlpool Warrior
+Island
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Whirlpool Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Whirlpool Warrior.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 7

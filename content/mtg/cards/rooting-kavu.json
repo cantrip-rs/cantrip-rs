@@ -1,0 +1,8 @@
+{
+  "name": "Rooting Kavu",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Kavu",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature dies, you may exile it. If you do, shuffle all creature cards from your graveyard into your library."
+}

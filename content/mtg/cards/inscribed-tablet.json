@@ -1,0 +1,6 @@
+{
+  "name": "Inscribed Tablet",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}, Sacrifice this artifact: Reveal the top five cards of your library. Put a land card from among them into your hand and the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, draw a card."
+}

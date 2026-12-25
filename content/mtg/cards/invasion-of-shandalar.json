@@ -1,0 +1,15 @@
+{
+  "name": "Invasion of Shandalar",
+  "manaCost": "{3}{G}{G}",
+  "type": "Battle — Siege",
+  "defense": 4,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, return up to three target permanent cards from your graveyard to your hand.",
+  "backFace": {
+    "name": "Leyline Surge",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Enchantment",
+    "oracleText": "At the beginning of your upkeep, you may put a permanent card from your hand onto the battlefield."
+  }
+}

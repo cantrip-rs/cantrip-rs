@@ -1,0 +1,38 @@
+# Defiling Daemogoth: its combat hit gains Bot1 1 life (20 -> 21), then at the beginning of its end step each opponent loses X, the life Bot1 gained this turn (CR 608.2h): Bot2 goes 20 -> 15 -> 14. Daemogoth has menace; its 5 combat damage to Bot2 is unblocked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sol Ring
+Defiling Daemogoth
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Defiling Daemogoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Defiling Daemogoth)
+[T3 Bot1.Main2]
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 14

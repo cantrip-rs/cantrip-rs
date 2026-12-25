@@ -1,0 +1,63 @@
+# Jor Kadeen counts itself: it is one of the equipped creatures you control (CR 301.5a). Turn 3 Skullclamp goes on Jor, making it a
+# 3/1, and X is 1, so Jor attacks as a 4/2 (CR 608.2c). Its power is 4, so the trigger draws one card. Jor deals 4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Sol Ring
+Jor Kadeen, First Goldwarden
+Skullclamp
+Bloodforged Battle-Axe
+Ornithopter
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jor Kadeen, First Goldwarden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skullclamp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Skullclamp.Activate(Bot1.Battlefield.Jor Kadeen, First Goldwarden; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jor Kadeen, First Goldwarden > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jor Kadeen, First Goldwarden.Power = 4
+? Bot1.Battlefield.Jor Kadeen, First Goldwarden.Toughness = 2
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Skullclamp.AttachedTo = Jor Kadeen, First Goldwarden

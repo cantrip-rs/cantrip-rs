@@ -1,0 +1,64 @@
+# Nantuko Shrine ({1}{G}{G}): "X is the number of cards in all graveyards with the same name as that spell", counted as the trigger resolves. Bot2's
+# Lightning Bolt triggers it; Bot1 counters the Bolt before that resolves. Counterspell's own trigger finds none. The Bolt is then in a
+# graveyard with its own name: one 1/1 green Squirrel for Bot2, who cast it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Nantuko Shrine
+Counterspell
+Forest x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Nantuko Shrine.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Hand.Counterspell.Cast(Lightning Bolt)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Graveyard = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot1.Battlefield.Squirrel Token = (absent)
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Squirrel Token.Token = true
+Bot2.Battlefield.Squirrel Token.Power = 1
+Bot2.Battlefield.Squirrel Token.Toughness = 1
+Bot2.Battlefield.Squirrel Token.Colors = Green

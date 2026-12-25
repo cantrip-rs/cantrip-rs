@@ -1,0 +1,45 @@
+# Love Song of Night and Day read ahead choosing chapter II (CR 702.155a-b): chapter I, skipped, draws nobody (Bot1 keeps its three Islands,
+# Bot2 its seven). Chapter II: "Create a 1/1 white Bird creature token with flying" (CR 111.1).
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Love Song of Night and Day
+Island
+Island
+Island
+Plains
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Love Song of Night and Day.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bird Token.Token = true
+Bot1.Battlefield.Bird Token.Power = 1
+Bot1.Battlefield.Bird Token.Toughness = 1
+Bot1.Battlefield.Bird Token.Keywords = Flying
+Bot1.Battlefield.Bird Token.Colors = White
+Bot1.Hand = Island; Island; Island
+Bot2.Hand.Count = 7

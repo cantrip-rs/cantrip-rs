@@ -1,0 +1,59 @@
+# Bladecoil Serpent: "for each {R}{R} spent to cast it, it gets +1/+0 and gains trample and haste until end of turn." Six
+# red are three pairs: 8/4, it attacks the turn it enters and tramples over a chump-blocking Memnite for 7. On turn 5 it is
+# 5/4 with neither keyword (CR 514.2).
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Island x6
+Bladecoil Serpent
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bladecoil Serpent.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bladecoil Serpent.Power = 8
+? Bot1.Battlefield.Bladecoil Serpent.Toughness = 4
+? Bot1.Battlefield.Bladecoil Serpent.Keywords = Haste; Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bladecoil Serpent > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Bladecoil Serpent)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Bladecoil Serpent.Power = 5
+Bot1.Battlefield.Bladecoil Serpent.Keywords = (absent)

@@ -1,0 +1,50 @@
+# Rubblebelt Rioters {1}{R}{G}, 0/4, haste: "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest power
+# among creatures you control." Bot1 casts a Llanowar Elves (1 power) on turn 3 and attacks with the Rioters: X = 1, so the Rioters is 1/4
+# and deals 1 (20 -> 19). The Elves does not attack and does not change; the Rioters itself is 0 power before the trigger, so the Elves is what counts.
+
+[Bot1 Deck]
+Rubblebelt Rioters
+Forest
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rubblebelt Rioters.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rubblebelt Rioters > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rubblebelt Rioters.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Rubblebelt Rioters.Keywords = Haste
+Bot1.Battlefield.Rubblebelt Rioters.Power = 1

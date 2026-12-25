@@ -1,0 +1,108 @@
+# Myojin of Cleansing Fire ({5}{W}{W}{W}), cast from Bot1's hand on turn nine with Black Lotus's white and five Plains, enters with a divinity counter and
+# is not activated. Bot2's Wrath of God on turn ten (Mox Pearl and Plains for WW, Mox Sapphire and Mox Ruby) destroys every creature, but the Myojin is
+# indestructible while it has its counter: it survives, with its five Plains beside it.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Plains
+Plains
+Plains
+Plains
+Myojin of Cleansing Fire
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Mox Sapphire
+Mox Ruby
+Wrath of God
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Myojin of Cleansing Fire.Cast
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Plains; Plains; Plains; Plains; Myojin of Cleansing Fire
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 20
+Bot2.Graveyard = Wrath of God
+Bot2.Life = 20

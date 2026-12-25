@@ -1,0 +1,6 @@
+{
+  "name": "Liturgy of Blood",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. Add {B}{B}{B}."
+}

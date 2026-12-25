@@ -1,0 +1,52 @@
+# Courier's Capsule: "{1}{U}, {T}, Sacrifice this artifact: Draw two cards." (CR 107.4a, 121.2) {B}{R} can't pay it on turn 1;
+# {U}{G} pays it exactly on turn 3, the Capsule going tapped as a cost.
+
+[Bot1 Deck]
+Courier's Capsule
+Mox Sapphire
+Forest
+Mox Ruby
+Mox Jet
+Memnite
+Ornithopter
+Swamp
+Storm Crow
+Grizzly Bears
+Watchwolf
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Courier's Capsule.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}{R}
+! Bot1.Battlefield.Courier's Capsule.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Courier's Capsule.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Courier's Capsule = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Memnite; Ornithopter; Storm Crow; Swamp
+LeftBattlefield = Courier's Capsule (tapped)

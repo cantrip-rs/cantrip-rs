@@ -1,0 +1,54 @@
+# Plasm Capture {G}{G}{U}{U} (CR 603.7, 608.2h): Bot2 casts Dragonrage (mana value 3) on turn 2 and Bot1 counters it with Forest, Mox
+# Emerald and Black Lotus (blue) paying the cost. At the beginning of Bot1's next first main phase (turn 3) three mana in any
+# combination of colors are added: Bot1 chooses red, green and blue.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Plasm Capture
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Dragonrage
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragonrage.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plasm Capture.Cast(Stack.Dragonrage)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Colors(Red; Green; Blue)
+? Bot1.Mana = {U}{R}{G}
+
+[Expect]
+Bot1.Graveyard = Plasm Capture; Black Lotus
+Bot2.Graveyard = Dragonrage

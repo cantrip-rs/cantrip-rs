@@ -1,0 +1,51 @@
+# Frontier Warmonger: menace goes to creatures that attack "one of your opponents or a planeswalker they control" (CR 611.2c).
+# Bot1 casts Liliana of the Veil (loyalty 3) on turn 5 and attacks Bot2 with the Warmonger alone: 20 - 4 = 16. On turn 6 Bot2's
+# Memnite attacks Liliana, a planeswalker Bot1 itself controls: nothing triggers, Memnite gains no menace, and loyalty goes from
+# 3 to 2. The Warmonger is tapped and can't block.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Frontier Warmonger
+Liliana of the Veil
+Swamp
+Swamp
+Swamp
+Plains x25
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frontier Warmonger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Attack(Frontier Warmonger > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Frontier Warmonger.Keywords = Menace
+? Bot2.Life = 16
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1.Battlefield.Liliana of the Veil)
+[T6 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+
+[Expect]
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Life = 16

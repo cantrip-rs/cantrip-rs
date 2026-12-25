@@ -6,12 +6,11 @@
 //! word with another" alone is Sleight of Mind's (and Alter Reality's), "one basic land type with another"
 //! alone Magical Hack's (and Spectral Shift's).
 
+use crate::lands::BASIC_LAND_TYPES;
 use cantrip_api::*;
 
 /// What a "color word or basic land type" choice offers first, as the card's `labels`.
 pub const LABELS: &[&str] = &["Replace a color word", "Replace a basic land type"];
-
-const BASIC_LAND_TYPES: [Subtype; 5] = [Subtype::Plains, Subtype::Island, Subtype::Swamp, Subtype::Mountain, Subtype::Forest];
 
 /// One color word to be replaced with another, or one basic land type with another (CR 612.2), chosen by `player`: the
 /// kind of word, the word, then the word it becomes, which is a different one.

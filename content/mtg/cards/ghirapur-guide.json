@@ -1,0 +1,8 @@
+{
+  "name": "Ghirapur Guide",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Scout",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{2}{G}: Target creature you control can't be blocked by creatures with power 2 or less this turn."
+}

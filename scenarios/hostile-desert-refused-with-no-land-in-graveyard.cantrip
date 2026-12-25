@@ -1,0 +1,27 @@
+# On turn 5 Hostile Desert (on the battlefield since turn 1) has two Forests of mana for its {2} cost, but there is no land card
+# in Bot1's graveyard to exile, so the animation is refused.
+
+[Bot1 Deck]
+Hostile Desert
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hostile Desert.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Hostile Desert.Activate(Ability: {2}; Cost: short)
+? Bot1.Battlefield.Hostile Desert.Types = Land
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Hostile Desert.Types = Land
+Bot2.Life = 20

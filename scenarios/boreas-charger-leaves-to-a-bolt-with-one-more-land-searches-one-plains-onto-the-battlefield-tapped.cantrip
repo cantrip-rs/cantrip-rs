@@ -1,0 +1,52 @@
+# Boreas Charger leaves the battlefield with Bot2 controlling two lands and Bot1 one. The difference is one, so Bot1 searches for one
+# Plains; a single card found goes onto the battlefield tapped, nothing goes to hand, and the library is shuffled once.
+
+[Bot1 Deck]
+Black Lotus
+Boreas Charger
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boreas Charger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Boreas Charger)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 18
+Bot1.Shuffles = 1
+Bot1.Graveyard = Boreas Charger; Black Lotus
+Bot2.Life = 20
+Bot1.Revealed = Plains

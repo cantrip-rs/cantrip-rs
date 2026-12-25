@@ -1,0 +1,51 @@
+# Satyr Piper, "{3}{G}: Target creature must be blocked this turn if able." In Bot2's upkeep of turn 4 it targets
+# Bot2's Memnite. The Memnite and an Ornithopter attack; Bot1 can't decline to block, nor block only the Ornithopter
+# (CR 509.1c). Phyrexian Walker blocks the Memnite.
+
+[Bot1 Deck]
+Mox Emerald x2
+Mox Jet x2
+Satyr Piper
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Satyr Piper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Satyr Piper.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+! Bot1.Block(Count: 0)
+! Bot1.Block(Phyrexian Walker > Ornithopter)
+Bot1.Block(Phyrexian Walker > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20

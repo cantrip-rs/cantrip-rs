@@ -1,0 +1,29 @@
+# Robber Fly (1/1 flying) attacks Bot2 on turn 3. Bot2's Memnite (no flying) cannot block it, so the block is refused (CR 702.9b).
+# The attack is unblocked, so the blocked trigger does not fire: Bot2 keeps its 7 cards and takes the 1 combat damage (19 life).
+
+[Bot1 Deck]
+Black Lotus
+Robber Fly
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Robber Fly.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Robber Fly > Bot2)
+! Bot2.Block(Memnite > Robber Fly)
+? Bot2.Hand.Count = 7
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Life = 19
+Bot2.Hand.Count = 7

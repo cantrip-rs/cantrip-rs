@@ -1,0 +1,8 @@
+{
+  "name": "Keskit, the Flesh Sculptor",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Phyrexian Human Artificer",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice three other artifacts and/or creatures: Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard.\nPartner (You can have two commanders if both have partner.)"
+}

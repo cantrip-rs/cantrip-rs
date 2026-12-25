@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::tokens;
 use cantrip_oracle as oracle;
 
 const fn golem(keyword: Keyword, text: &'static str) -> CardDef {
@@ -20,10 +21,7 @@ pub static TRAMPLE_GOLEM: CardDef = golem(Keyword::Trample, "Trample");
 /// One instruction creating three differently keyworded tokens, so they are created together (CR 101.4, 111.1) and a
 /// "one or more" creation trigger sees one event (CR 603.2c).
 fn golems(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let tokens = [g.card_id(&FLYING_GOLEM), g.card_id(&VIGILANCE_GOLEM), g.card_id(&TRAMPLE_GOLEM)];
-    let tokens: Vec<(CardId, PlayerId)> = tokens.into_iter().map(|t| (t, item.controller)).collect();
-    g.create_tokens_together(&tokens)?;
-    Ok(())
+    tokens::create_one_of_each(g, item, &[&FLYING_GOLEM, &VIGILANCE_GOLEM, &TRAMPLE_GOLEM])
 }
 
 pub static CARD: CardDef = CardDef {

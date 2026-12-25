@@ -1,0 +1,61 @@
+# Ertai, Wizard Adept: "{2}{U}{U}, {T}: Counter target spell." needs two blue. On turn 4 Bot1 has four untapped sources (Island,
+# Mountain, Mox Ruby, Mox Emerald): one blue only. Ertai's activation against Bot2's Lightning Bolt is refused, Ertai stays
+# untapped, and the Bolt resolves (Bot1 at 17). Turn 3 Mox Sapphire is tapped for nothing so it is not untapped on turn 4.
+[Bot1 Deck]
+Island x2
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Ertai, Wizard Adept
+Island x14
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ertai, Wizard Adept.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Ertai, Wizard Adept.Activate(Stack.Lightning Bolt; Mana: short)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Ertai, Wizard Adept.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = true

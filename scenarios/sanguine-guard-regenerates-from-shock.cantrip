@@ -1,0 +1,48 @@
+# Sanguine Guard: "{1}{B}: Regenerate this creature." (CR 701.19a). Bot2's Shock deals lethal damage on turn 4 and Bot1 answers it with the
+# ability, paying {1}{B} from two Mox Jets. The shield replaces the destruction: the Sanguine Guard stays on the battlefield, tapped, with its damage removed.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Sanguine Guard
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Sanguine Guard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Sanguine Guard)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Sanguine Guard.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Sanguine Guard.Tapped = true
+Bot1.Battlefield.Sanguine Guard.Damage = 0
+Bot1.Graveyard.Count = 0

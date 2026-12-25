@@ -1,0 +1,8 @@
+{
+  "name": "Furnace Brood",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{R}: Target creature can't be regenerated this turn."
+}

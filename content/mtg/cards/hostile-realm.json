@@ -1,0 +1,6 @@
+{
+  "name": "Hostile Realm",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: Target creature can't block this turn.\""
+}

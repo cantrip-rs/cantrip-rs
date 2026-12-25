@@ -1,0 +1,59 @@
+# Kyoshi Warrior Exemplars (4/3): "Whenever this creature attacks, if you control eight or more lands, creatures you control get
+# +2/+2 until end of turn." (CR 603.4, 611.2c). On turn 13 Bot1 has seven lands and nothing triggers: 20 - 4 - 1 = 15. On turn
+# 15 it has eight: the Exemplars is 6/5 and Memnite 3/3, while Bot2's Memnite stays 1/1. 15 - 6 - 3 = 6. On turn 16 both are
+# back to base (CR 514.2).
+
+[Bot1 Deck]
+Forest
+Memnite
+Kyoshi Warrior Exemplars
+Forest x25
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Kyoshi Warrior Exemplars.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Kyoshi Warrior Exemplars > Bot2; Memnite > Bot2)
+? Stack.Count = 0
+[T13 Bot1.Main2]
+? Bot1.Battlefield.Kyoshi Warrior Exemplars.Power = 4
+? Bot1.Battlefield.Kyoshi Warrior Exemplars.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Life = 15
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Kyoshi Warrior Exemplars > Bot2; Memnite > Bot2)
+[T15 Bot1.Main2]
+? Bot1.Battlefield.Kyoshi Warrior Exemplars.Power = 6
+? Bot1.Battlefield.Kyoshi Warrior Exemplars.Toughness = 5
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Life = 6
+[T16 Bot2.Main1]
+? Bot1.Battlefield.Kyoshi Warrior Exemplars.Power = 4
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 6

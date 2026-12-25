@@ -1,0 +1,8 @@
+{
+  "name": "Minotaur, Roxxon CEO",
+  "manaCost": "{4}{B}{B}",
+  "type": "Legendary Creature — Minotaur Villain",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever Minotaur, Roxxon CEO or another nontoken creature dies, you create a 2/1 black Villain creature token with menace. (It can't be blocked except by two or more creatures.)"
+}

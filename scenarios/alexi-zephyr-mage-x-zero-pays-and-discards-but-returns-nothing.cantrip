@@ -1,0 +1,59 @@
+# Alexi, Zephyr Mage with X = 0: "Return X target creatures" returns none, so no target is asked for. Before the Island is played
+# on turn 3 Bot1 has only Mox Jet (black) and Forest (green) untapped, so the {U} of the cost cannot be paid and the activation is
+# refused. With the Island played the same activation is paid exactly by its {U} (CR 107.4a, 602.2b), discarding the Island and
+# the Mountain drawn this turn (two cards, CR 701.9a). Bot1's Memnite and Bot2's Ornithopter and Memnite stay on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Alexi, Zephyr Mage
+Memnite
+Forest
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Alexi, Zephyr Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Alexi, Zephyr Mage.Activate(X: 0; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Alexi, Zephyr Mage.Activate(X: 0)
+Bot1.Battlefield.Island.Activate
+Bot1.Choose(Island; Mountain)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield = Alexi, Zephyr Mage; Memnite; Mox Jet; Forest; Island
+Bot2.Battlefield = Ornithopter; Memnite

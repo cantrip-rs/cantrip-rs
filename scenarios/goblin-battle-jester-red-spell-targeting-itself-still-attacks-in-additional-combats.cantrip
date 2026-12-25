@@ -1,0 +1,91 @@
+# Goblin Battle Jester's trigger fires when Bot1 casts Full Throttle, a red spell (CR 603.2c), and the only legal target is the Jester
+# itself, chosen automatically: "can't block this turn" (CR 509.1b). Blocking is all that stops, so the Jester attacks in each of the
+# three combats Full Throttle gives (CR 500.8) and hits three times for 2, from 20 to 18, 16 and 14.
+
+[Bot1 Deck]
+Goblin Battle Jester
+Mountain x3
+Plains
+Swamp
+Mox Ruby
+Full Throttle
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Goblin Battle Jester.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Full Throttle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Goblin Battle Jester)
+[T9 Bot1.EndCombat]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Battle Jester.Tapped = false
+Bot1.Attack(Goblin Battle Jester)
+[T9 Bot1.EndCombat]
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Battle Jester.Tapped = false
+Bot1.Attack(Goblin Battle Jester)
+[T9 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Goblin Battle Jester.Tapped = true

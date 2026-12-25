@@ -1,0 +1,34 @@
+# Kuldotha Cackler: with no permanent its controller owns that has an oil counter, X is 0, so it attacks as the 2/3 it is (Bot2 20 -> 18).
+
+[Bot1 Deck]
+Black Lotus
+Kuldotha Cackler
+Urabrask's Forge
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kuldotha Cackler.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kuldotha Cackler > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Kuldotha Cackler.Power = 2
+Bot1.Battlefield.Kuldotha Cackler.Toughness = 3
+Bot1.Battlefield.Kuldotha Cackler.Keywords = Trample

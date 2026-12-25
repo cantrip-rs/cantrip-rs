@@ -1,0 +1,61 @@
+# Snakeskin Veil puts a +1/+1 counter on the first of two Goblin Tokens and Giant Growth gives it +3/+3, so it is 5/5. Wake the
+# Reflections copies that Goblin: a copy takes the copiable values only, so the new token is a plain 1/1 (CR 701.36a, 707.2).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Dragon Fodder
+Wake the Reflections
+Snakeskin Veil
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Power = 5
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Wake the Reflections.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1)
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Goblin Token#1.Power = 5
+Bot1.Battlefield.Goblin Token#3.Power = 1
+Bot1.Battlefield.Goblin Token#3.Toughness = 1
+Bot1.Battlefield.Goblin Token#3.Counters.PlusOnePlusOne = (absent)

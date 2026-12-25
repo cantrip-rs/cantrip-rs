@@ -1,0 +1,46 @@
+# Two animations of one land in one turn: Disturbed Slumber makes Hostile Desert a 4/4 Dinosaur, then its own ability makes it a
+# 3/4 Elemental. The later timestamp sets power and toughness (CR 613.7), and "It's still a land" leaves it every subtype it had
+# (CR 205.1b): Desert, Dinosaur and Elemental. Entomb put the Swamp it exiles into the graveyard.
+
+[Bot1 Deck]
+Hostile Desert
+Disturbed Slumber
+Entomb
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Forest
+Swamp
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hostile Desert.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disturbed Slumber.Cast(Bot1.Battlefield.Hostile Desert)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hostile Desert.Power = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Swamp)
+Bot1.Battlefield.Hostile Desert.Activate(Ability: {2})
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Swamp
+Bot1.Battlefield.Hostile Desert.Types = Land; Creature
+Bot1.Battlefield.Hostile Desert.Subtypes = Desert; Dinosaur; Elemental
+Bot1.Battlefield.Hostile Desert.Power = 3
+Bot1.Battlefield.Hostile Desert.Toughness = 4

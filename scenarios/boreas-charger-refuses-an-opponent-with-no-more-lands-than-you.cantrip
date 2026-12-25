@@ -1,0 +1,48 @@
+# Three players: Bot1 and Bot2 control one land each and Bot3 two, so only Bot3 controls more lands than Bot1. Bot2 is not a
+# legal choice (CR 608.2d); the difference with Bot3 is one, and two Plains are refused.
+
+[Bot1 Deck]
+Gleemox x4
+Boreas Charger
+Swords to Plowshares
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Exploration
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Boreas Charger.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Exploration.Cast
+Bot3.Hand.Forest.Play
+Bot3.Hand.Forest.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Boreas Charger)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.ChoosePlayer(Bot2)
+! Bot1.Search(Plains; Plains)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Revealed = Plains
+Bot1.Shuffles = 1
+Bot1.Battlefield.Count = 6

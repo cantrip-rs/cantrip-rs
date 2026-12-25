@@ -1,0 +1,61 @@
+# Vindictive Flamestoker with no oil counters (no noncreature spell cast after it) costs its full {6}{R}, seven mana. On turn 11 Bot1
+# has six lands untapped (two Mountains, two Forests, an Island, a Swamp): six mana, with red, is refused. A cost reduced by one
+# for zero counters would be payable at six, so this refusal fails if the reduction goes below zero.
+[Bot1 Deck]
+Mountain
+Mountain
+Forest
+Forest
+Island
+Swamp
+Vindictive Flamestoker
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vindictive Flamestoker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Vindictive Flamestoker.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 5

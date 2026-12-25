@@ -1,0 +1,6 @@
+{
+  "name": "Wellspring",
+  "manaCost": "{1}{G}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nWhen this Aura enters, gain control of enchanted land until end of turn.\nAt the beginning of your upkeep, untap enchanted land. You gain control of that land until end of turn."
+}

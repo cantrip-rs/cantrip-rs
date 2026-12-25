@@ -1,0 +1,45 @@
+# Pathbreaker Ibex: "creatures you control gain trample and get +X/+X until end of turn, where X is the greatest power among
+# creatures you control" (CR 611.2c, 702.19b). Bot2's Leatherback Baloth (4/5) is neither counted nor pumped: X is 3, the Ibex's
+# own power, so the Ibex is 6/6 and the Baloth stays 4/5 without trample. The Baloth blocks, and the Ibex tramples over it for
+# 1: 20 - 1 = 19. The Ornithopter Bot1 casts after combat keeps power 0 and gains no trample.
+
+[Bot1 Deck]
+Black Lotus x2
+Pathbreaker Ibex
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pathbreaker Ibex.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Pathbreaker Ibex > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pathbreaker Ibex.Power = 6
+? Bot1.Battlefield.Pathbreaker Ibex.Toughness = 6
+? Bot2.Battlefield.Leatherback Baloth.Power = 4
+? Bot2.Battlefield.Leatherback Baloth.Keywords = (absent)
+Bot2.Block(Leatherback Baloth > Pathbreaker Ibex)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Bot2.Life = 19

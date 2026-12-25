@@ -1,0 +1,64 @@
+# Blessed Sanctuary ({3}{W}{W}): "you and creatures you control" leaves out planeswalkers, so Bot2's Lightning Bolt kills Bot1's Liliana of the
+# Veil. Bot2's Ornithopter entering makes no Unicorn; Bot1's Memnite makes one, and that Unicorn, a token, makes no other.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Blessed Sanctuary
+Liliana of the Veil
+Memnite
+Forest
+Black Lotus
+Forest x12
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Blessed Sanctuary.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Liliana of the Veil)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Liliana of the Veil; Black Lotus; Black Lotus
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Unicorn Token.Token = true
+Bot1.Battlefield.Unicorn Token.Power = 2
+Bot1.Battlefield.Unicorn Token.Toughness = 2
+Bot1.Battlefield.Unicorn Token.Colors = White
+Bot2.Battlefield.Unicorn Token = (absent)

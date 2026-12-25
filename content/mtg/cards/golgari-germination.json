@@ -1,0 +1,6 @@
+{
+  "name": "Golgari Germination",
+  "manaCost": "{1}{B}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a nontoken creature you control dies, create a 1/1 green Saproling creature token."
+}

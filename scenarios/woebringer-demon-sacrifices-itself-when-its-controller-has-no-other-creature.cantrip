@@ -1,0 +1,37 @@
+# Woebringer Demon is Bot1's only creature, so at the beginning of Bot1's upkeep (turn 3) Bot1 sacrifices the Demon itself, without a prompt.
+# The graveyard holds both Lotuses and the Demon.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Woebringer Demon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Woebringer Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Woebringer Demon; Black Lotus; Black Lotus

@@ -1,0 +1,11 @@
+{
+  "name": "Raphael, Tag Team Tough",
+  "manaCost": "{4}{R}{R}",
+  "type": "Legendary Creature — Mutant Ninja Turtle",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever Raphael deals combat damage to a player for the first time each turn, untap all attacking creatures. After this combat phase, there is an additional combat phase.",
+  "keywords": [
+    "Menace"
+  ]
+}

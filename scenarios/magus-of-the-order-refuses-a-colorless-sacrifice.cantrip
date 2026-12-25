@@ -1,0 +1,61 @@
+# Magus of the Order: "another green creature" - at the cost question, Memnite (colorless) is refused as the sacrifice, and the
+# ability is then paid with Llanowar Elves (green). Memnite stays on the battlefield; only Llanowar Elves and Magus are sacrificed.
+# Llanowar Elves and Memnite are cast on turn 1; Magus of the Order on turn 7 with four Forests; activated on turn 9.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Memnite
+Magus of the Order
+Forest
+Forest
+Forest
+Island
+Forest x12
+Dawntreader Elk
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Magus of the Order.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Magus of the Order.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Choose(Memnite)
+Bot1.Choose(Llanowar Elves)
+Bot1.Search(Dawntreader Elk)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Dawntreader Elk.Power = 2

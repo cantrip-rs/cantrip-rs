@@ -1,0 +1,24 @@
+# Teferi's Isle enters tapped (CR 614.1d) and has phasing (CR 702.26): it phases out in its controller's untap step (CR 502.1)
+# on turn 3, and phases in on turn 5, when it untaps. On turn 5 its {T}: Add {U}{U} ability adds two blue mana.
+
+[Bot1 Deck]
+Teferi's Isle
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Teferi's Isle.Play
+? Bot1.Battlefield.Teferi's Isle.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.PhasedOut = Teferi's Isle
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Teferi's Isle.Tapped = false
+Bot1.Battlefield.Teferi's Isle.Activate
+? Bot1.Mana = {U}{U}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Teferi's Isle.Tapped = true
+Bot1.PhasedOut =

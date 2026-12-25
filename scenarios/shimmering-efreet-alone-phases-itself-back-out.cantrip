@@ -1,0 +1,36 @@
+# Shimmering Efreet with no other creature on the battlefield is the only legal target of its own trigger, so each time it phases in
+# it phases itself back out (its ruling). It phases in on turn 5 in the untap step, and the trigger is on the stack in the upkeep
+# (CR 502.4).
+
+[Bot1 Deck]
+Black Lotus
+Shimmering Efreet
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shimmering Efreet.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Bot1.PhasedOut = Shimmering Efreet
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield = Shimmering Efreet
+? Bot1.Battlefield.Shimmering Efreet.Keywords = Flying; Phasing
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Shimmering Efreet
+
+[Expect]
+Turn = 5
+Step = Upkeep
+Bot1.Battlefield.Count = 0

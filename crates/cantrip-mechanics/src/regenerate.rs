@@ -48,3 +48,14 @@ pub fn target_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     target(g, item, 0);
     Ok(())
 }
+
+/// "Target creature can't be regenerated this turn" (CR 701.19c, 611.2a): the first target's regeneration shields are not
+/// applied until end of turn. The abilities that make the shields can still be activated. Furnace Brood, Hurr Jackal and
+/// Orcish Healer print it.
+pub fn target_creature_cant_be_regenerated(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    instruction(g, |g| {
+        g.add_effect(item.object, target, EffectKind::CantBeRegenerated, Duration::EndOfTurn);
+    });
+    Ok(())
+}

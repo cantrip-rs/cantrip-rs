@@ -1,0 +1,38 @@
+# Gemini Engine attacks Bot2; Twin enters attacking what its controller chooses (CR 508.4), here Bot3. Each opponent takes 3.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Gemini Engine
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gemini Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Gemini Engine > Bot2)
+Bot1.Target(Bot3)
+? Combat.Attackers = Gemini Engine > Bot2; Twin > Bot3
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Battlefield.Twin = (absent)

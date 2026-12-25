@@ -1,0 +1,30 @@
+# Hissing Quagmire is animated on turn 3 and attacks for 2. On turn 5 it is only a land again, without deathtouch.
+
+[Bot1 Deck]
+Hissing Quagmire
+Black Lotus
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hissing Quagmire.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Hissing Quagmire.Activate(Ability: {1}{B}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hissing Quagmire > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hissing Quagmire.Types = Land
+? Bot1.Battlefield.Hissing Quagmire.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Hissing Quagmire.Types = Land
+Bot2.Life = 18

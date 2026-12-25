@@ -1,0 +1,39 @@
+# Took Reaper is Bot1's only creature, and Lightning Bolt kills it on turn 3. The Ring tempts Bot1 with no creature to choose (CR 701.54d):
+# nothing is asked, the emblem is made, and RingTempted reads 1.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Emerald
+Took Reaper
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Took Reaper.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Took Reaper)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.RingTempted = 1
+
+[Expect]
+Bot1.Emblems = The Ring
+Bot1.Battlefield = Mountain; Mox Pearl; Mox Emerald

@@ -1,0 +1,42 @@
+# Whirlpool Warrior: "When this creature enters, shuffle the cards from your hand into your library, then draw that many cards."
+# Two cards (Lightning Bolt and Shock) are in hand, so the hand is still two cards afterwards (CR 121.1, 608.2h). The shuffle
+# is set to reverse the library, so two other cards are drawn: Bolt and Shock went back.
+
+[Bot1 Deck]
+Whirlpool Warrior
+Island
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Whirlpool Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Hand != Lightning Bolt; Shock
+Bot1.Battlefield.Whirlpool Warrior.Power = 2

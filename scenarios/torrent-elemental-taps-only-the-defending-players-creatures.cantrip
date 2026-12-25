@@ -1,0 +1,50 @@
+# Three players: Torrent Elemental attacks Bot3 while Bot2 and Bot3 each control a Memnite. "Defending player" is Bot3 (CR 508.5): Bot3's
+# Memnite is tapped, Bot2's and Bot1's own are not.
+
+[Bot1 Deck]
+Torrent Elemental
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Torrent Elemental.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Torrent Elemental > Bot3)
+? Stack.Count = 1
+[T4 Bot1.Main2]
+? Bot3.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Turn = 4
+Bot3.Life = 17
+Bot2.Life = 20

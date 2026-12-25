@@ -1,0 +1,46 @@
+# Pooling Venom on Bot1's Swamp#1 (turn 3). On turn 7 Bot1 activates its "{3}{B}: Destroy enchanted land" paying with four Swamps. Tapping the
+# enchanted Swamp#1 for that mana makes its controller lose 2 life (life 20 to 18). The destroy resolves: Swamp#1 and Pooling Venom go to the graveyard.
+
+[Bot1 Deck]
+Swamp
+Pooling Venom
+Swamp
+Swamp x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Pooling Venom.Cast(Bot1.Battlefield.Swamp#1)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Pooling Venom.Activate(Ability: Destroy enchanted land)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Battlefield.Count = 3
+? Bot1.Graveyard.Count = 2

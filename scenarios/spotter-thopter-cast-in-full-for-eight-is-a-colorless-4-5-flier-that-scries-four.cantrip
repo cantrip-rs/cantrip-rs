@@ -1,0 +1,64 @@
+# Spotter Thopter cast in full for {8}: Mana Crypt (CC), three moxes and Black Lotus (three blue) make exactly eight. Before the Lotus there
+# are five mana and no blue, so the Prototype cost {3}{U} is not payable either and the cast is refused. The permanent is the printed
+# 4/5 colourless flier with mana value 8, not prototyped. Its enters trigger scries four: Forest and Swamp stay on top (Forest first),
+# Mountain and Plains go to the bottom; the Forest is the card drawn on turn 3.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Spotter Thopter
+Island
+Mountain
+Plains
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Hand.Spotter Thopter.Cast(Mana: short)
+! Bot1.Hand.Spotter Thopter.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spotter Thopter.Cast
+? Stack.Spotter Thopter.ManaValue = 8
+? Stack.Spotter Thopter.Prototyped = (absent)
+Bot1.Pass
+Bot1.Arrange(Forest; Swamp | Mountain; Plains)
+Bot2.Pass
+? Bot1.Battlefield.Spotter Thopter.Power = 4
+? Bot1.Battlefield.Spotter Thopter.Toughness = 5
+? Bot1.Battlefield.Spotter Thopter.Colors = (absent)
+? Bot1.Battlefield.Spotter Thopter.ManaValue = 8
+? Bot1.Battlefield.Spotter Thopter.Prototyped = (absent)
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Forest
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Pearl; Mox Jet; Mox Ruby; Spotter Thopter
+Bot1.Battlefield.Spotter Thopter.Power = 4
+Bot1.Battlefield.Spotter Thopter.Toughness = 5
+Bot1.Battlefield.Spotter Thopter.Colors = (absent)
+Bot1.Battlefield.Spotter Thopter.ManaValue = 8
+Bot1.Battlefield.Spotter Thopter.Prototyped = (absent)
+Bot1.Battlefield.Spotter Thopter.Keywords = Flying
+Bot1.Hand = Island; Forest
+Bot1.Library.Count = 23

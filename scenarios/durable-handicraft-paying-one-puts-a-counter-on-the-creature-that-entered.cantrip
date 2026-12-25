@@ -1,0 +1,45 @@
+# Durable Handicraft: "Whenever a creature you control enters, you may pay {1}. If you do, put a +1/+1 counter on that creature."
+# Turn 3: Bot1 casts Durable Handicraft with two Forests. Turn 5: Bot1 casts Llanowar Elves with one Forest, then pays {1} with a
+# second Forest when the entering trigger asks: the Elves get a +1/+1 counter and become 2/2.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Durable Handicraft
+Llanowar Elves
+Forest x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Durable Handicraft.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Stack.Count = 0

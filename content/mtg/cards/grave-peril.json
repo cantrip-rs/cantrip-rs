@@ -1,0 +1,6 @@
+{
+  "name": "Grave Peril",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "When a nonblack creature enters, sacrifice this enchantment. If you do, destroy that creature."
+}

@@ -1,0 +1,54 @@
+# Arcum Dagsson: "that player" is the artifact creature's controller, not its owner. Bot1 takes Bot2's Memnite with Control Magic
+# and taps Arcum for it: Bot1 sacrifices it (it goes to its owner's graveyard, CR 701.21a) and Bot1 searches
+# Bot1's own library for Sol Ring. Bot2's library is not shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Arcum Dagsson
+Black Lotus
+Control Magic
+Island
+Island
+Island x5
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Memnite
+Swamp x9
+Mana Vault
+Swamp x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Arcum Dagsson)
+Bot2.Choose(Memnite)
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Arcum Dagsson.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Sol Ring)
+
+[Expect]
+Bot1.Battlefield = Arcum Dagsson; Island; Sol Ring
+Bot1.Shuffles = 1
+Bot2.Battlefield =
+Bot2.Graveyard = Memnite
+Bot2.Shuffles = 0

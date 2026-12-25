@@ -1,0 +1,59 @@
+# Razor Hippogriff: the same game as the Mind Stone scenario, but Bot1 chooses Black Lotus, whose mana value is 0, so Bot1 returns it
+# and gains no life (20 stays 20). Mind Stone, sacrificed on turn 5, stays in the graveyard.
+
+[Bot1 Deck]
+Plains
+Plains
+Mind Stone
+Black Lotus
+Razor Hippogriff
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mind Stone.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Razor Hippogriff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Plains; Black Lotus
+Bot1.Graveyard = Mind Stone
+Bot1.Battlefield.Razor Hippogriff.Power = 3
+Bot1.Life = 20

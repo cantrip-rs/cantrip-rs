@@ -1,0 +1,47 @@
+# Took Reaper (2/1, {1}{W} from Mox Pearl and Mox Emerald) dies to Lightning Bolt (Mountain) on turn 3: "when this creature dies, the
+# Ring tempts you" asks Bot1 for a Ring-bearer among its creatures, and Memnite is the only one (RingTempted 1, Memnite the Ring-bearer).
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Emerald
+Took Reaper
+Memnite
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Took Reaper.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Took Reaper)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.RingBearer = true
+
+[Expect]
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Took Reaper = (absent)

@@ -1,0 +1,6 @@
+{
+  "name": "Spawning Pit",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Sacrifice a creature: Put a charge counter on this artifact.\n{1}, Remove two charge counters from this artifact: Create a 2/2 colorless Spawn artifact creature token."
+}

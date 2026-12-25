@@ -1,0 +1,49 @@
+# Gideon's Intervention ({2}{W}{W}; as it enters, choose a card name; prevent all damage that would be dealt to you and permanents you control by
+# sources with the chosen name): Bot1 names Savannah Lions on turn 3, Bot2's Lions were already on the battlefield. Bot2's Lions attack Bot1 on
+# turn 4 and their combat damage is prevented: Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Gideon's Intervention
+Mox Pearl
+Mox Pearl
+Plains
+Island x16
+[Bot2 Deck]
+Plains
+Savannah Lions
+Savannah Lions
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gideon's Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Savannah Lions.Power = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Explosive Welcome",
+  "manaCost": "{7}{R}",
+  "type": "Instant",
+  "oracleText": "Explosive Welcome deals 5 damage to any target and 3 damage to any other target. Add {R}{R}{R}."
+}

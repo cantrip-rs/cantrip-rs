@@ -1,0 +1,53 @@
+# Resolute Archangel: "it becomes equal to your starting life total" is a gain of the difference (CR 119.5). Bot1 began at 25
+# and Bot2's Lightning Bolt took it to 22: it goes back to 25, not to 20, and its Ajani's Pridemate sees one gain.
+
+[Variant]
+Bot1: life 25
+
+[Bot1 Deck]
+Resolute Archangel
+Ajani's Pridemate
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Pridemate.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Life = 22
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Resolute Archangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 20
+Bot1.Battlefield.Ajani's Pridemate.Power = 3

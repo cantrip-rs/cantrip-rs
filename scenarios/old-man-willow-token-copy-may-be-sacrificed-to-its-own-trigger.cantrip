@@ -1,0 +1,49 @@
+# "Another creature or a token": "another" goes with "creature" only, so a token copy of Old Man Willow may be sacrificed to its own
+# trigger. Bot1 copies Willow with Electroduplicate and keeps the token (CR 704.5j). The token attacks, is sacrificed as its trigger
+# resolves, and the -2/-2 kills Bot2's Memnite.
+
+[Bot1 Deck]
+Old Man Willow
+Forest
+Mox Jet
+Mox Emerald
+Mox Ruby
+Electroduplicate
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Old Man Willow.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Electroduplicate.Cast(Bot1.Battlefield.Old Man Willow)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Old Man Willow#2)
+? Bot1.Battlefield.Old Man Willow.Token = true
+? Bot1.Battlefield.Old Man Willow.Power = 2
+Bot1.Attack(Old Man Willow > Bot2)
+Bot1.Choose(Old Man Willow)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Old Man Willow = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20

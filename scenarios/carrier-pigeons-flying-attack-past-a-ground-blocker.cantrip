@@ -1,0 +1,42 @@
+# Carrier Pigeons has flying, so a creature without flying or reach can't block it (CR 702.9b).
+
+[Bot1 Deck]
+Carrier Pigeons
+Black Lotus
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Shock
+Forest x10
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carrier Pigeons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Carrier Pigeons > Bot2)
+! Bot2.Block(Memnite > Carrier Pigeons)
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 19

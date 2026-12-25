@@ -1,0 +1,11 @@
+{
+  "name": "Psychic Membrane",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender (This creature can't attack.)\nWhenever this creature blocks, you may draw a card.",
+  "keywords": [
+    "Defender"
+  ]
+}

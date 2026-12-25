@@ -1,0 +1,68 @@
+# Rigo, Streetwise Mentor: one trigger per player or planeswalker attacked with a power 1 or less creature (CR 603.2). Rigo (2/2) attacks
+# Ajani Resolute alone and Memnite (1/1) attacks Bot2. Ajani is attacked only by Rigo (power 2), so it draws nothing; Bot2 is attacked by
+# Memnite (power 1), so it draws one card. Bot2 takes 1: Life 19. Bot1's hand: Jet and Bolt, the turn 3 draw Island, and the one attack
+# draw: 4 cards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Rigo, Streetwise Mentor
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Ajani Resolute
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rigo, Streetwise Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rigo, Streetwise Mentor > Ajani Resolute; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 4

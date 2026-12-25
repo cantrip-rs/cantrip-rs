@@ -1,0 +1,8 @@
+{
+  "name": "Wayfaring Temple",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Elemental",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Wayfaring Temple's power and toughness are each equal to the number of creatures you control.\nWhenever this creature deals combat damage to a player, populate. (Create a token that's a copy of a creature token you control.)"
+}

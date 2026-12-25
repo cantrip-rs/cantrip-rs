@@ -1,0 +1,43 @@
+# Vermin Gorger ({1}{B} 2/2): "{T}, Sacrifice another creature: Each opponent loses 2 life and you gain 2 life." Turn 1: Mox Jet and a Swamp pay {1}{B}. Turn 3: Bile Urchin
+# is cast with a Swamp, then the Gorger taps to sacrifice the Urchin (the only other creature, so no choice is asked): Bot2 20 -> 18, Bot1 20 -> 22.
+
+[Bot1 Deck]
+Mox Jet
+Vermin Gorger
+Bile Urchin
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vermin Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vermin Gorger.Activate(Ability: Each opponent loses 2 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Vermin Gorger.Tapped = true
+Bot1.Battlefield.Bile Urchin = (absent)

@@ -1,0 +1,40 @@
+# Fauna Shaman: {G}, {T}, discard a creature card (a Forest is refused) - the discarded Dawntreader Elk is in the graveyard, and a creature card (a second Dawntreader Elk) is searched into the hand.
+
+[Bot1 Deck]
+Forest
+Forest
+Fauna Shaman
+Dawntreader Elk
+Forest x12
+Dawntreader Elk
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fauna Shaman.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Fauna Shaman.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Choose(Forest)
+Bot1.Choose(Dawntreader Elk)
+Bot1.Search(Dawntreader Elk)
+
+[Expect]
+Bot1.Graveyard = Dawntreader Elk
+Bot1.Battlefield.Fauna Shaman.Tapped = true
+Bot1.Revealed = Dawntreader Elk

@@ -1,0 +1,65 @@
+# Zombie Scavengers: "Exile the top creature card of your graveyard: Regenerate this creature." (CR 404.2, 701.19a). On turn 4 Memnite dies, then Ornithopter, then Bot1's Dark Ritual goes
+# on top. In response to a third Shock Bot1 activates: the Ritual is no creature card and is passed over, and the upper of the two creature cards, Ornithopter, is exiled without a choice.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Memnite
+Ornithopter
+Zombie Scavengers
+Dark Ritual
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Shock
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zombie Scavengers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Zombie Scavengers)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Battlefield.Zombie Scavengers.Activate
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+? Bot1.Graveyard = Dark Ritual; Memnite
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Zombie Scavengers.Tapped = true
+Bot1.Battlefield.Zombie Scavengers.Damage = 0
+Bot1.Graveyard = Dark Ritual; Memnite
+Bot1.Exile.Ornithopter.Power = 0

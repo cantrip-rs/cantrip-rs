@@ -99,6 +99,11 @@ pub struct MillResult {
 pub enum Together {
     /// `player` sacrifices `permanent` (CR 701.21a), judged as `Game::sacrifice_each` judges it.
     Sacrifice { player: PlayerId, permanent: ObjectId },
+    /// `permanent` is destroyed (CR 701.8a), judged as `Game::destroy_all` judges it: an indestructible one isn't (CR 702.12b), and
+    /// a regeneration shield may replace it. Named twice, it is destroyed once. `by_rules` when it stands for a destruction the
+    /// game's rules caused (lethal damage, CR 704.5g-h): it is then not "the result of an effect", so no shield counter replaces it
+    /// (CR 122.1c).
+    Destroy { permanent: ObjectId, by_rules: bool },
     /// `card` is discarded by its owner (CR 701.9), judged as `Game::discard_together` judges it.
     Discard { card: ObjectId },
     /// `player`'s life changes by `amount`, signed (CR 119.3). Each is its own occurrence, never added to another: a player who
@@ -258,7 +263,11 @@ pub enum Event {
     /// a prevention effect is applied to a damage event and prevents some or all of it, before what is left is dealt;
     /// what "if damage is prevented this way" (CR 615.5) would ask. `combat` says whether it would have been combat damage.
     DamagePrevented { source: ObjectId, target: Target, amount: u32, combat: bool, by: ObjectId },
-    LifeChange { player: PlayerId, delta: i32 },
+    /// A player's life total changed (CR 119.3): `delta` is above zero for life gained, below for life lost. `paid` is how much life
+    /// the player paid by it (CR 119.4, 118.3), for a cost or as a resolving instruction asked, and zero of any other change:
+    /// "whenever you pay life" is about such a loss alone, "whenever you lose life" about every loss, a payment among them. It is
+    /// the amount the payment was of, whatever an effect made of the loss (CR 118.11: "they lose twice that much life instead").
+    LifeChange { player: PlayerId, delta: i32, paid: u32 },
     Drew { player: PlayerId, card: ObjectId },
     /// A card was discarded (CR 701.9a): `card` is the object it became where it went. `undefined` when a replacement put it
     /// into a hidden zone instead of its owner's graveyard without its being revealed (Library of Leng): every value of its
@@ -612,10 +621,15 @@ pub enum Event {
     /// (Power Surge; `History::untapped_lands_as_turn_began`). A count, and the active player's alone: every printed
     /// card that asks about the beginning of the turn asks about the player whose turn it is, and this one only how many.
     TurnBegan { player: PlayerId, extra: bool, untapped_lands: u32 },
-    /// `player` completed a dungeon (CR 309.7): its card was removed from the game with their venture marker on its bottommost
-    /// room, by the state-based action (CR 704.5t) or by venturing on from it (CR 701.49c). What triggers "whenever you complete a
-    /// dungeon" (Varis, Silverymoon Ranger).
-    DungeonCompleted { player: PlayerId },
+    /// `player` completed the dungeon `dungeon` (CR 309.7): its card was removed from the game with their venture marker on its
+    /// bottommost room, by the state-based action (CR 704.5t) or by venturing on from it (CR 701.49c). What triggers "whenever you
+    /// complete a dungeon" (Varis, Silverymoon Ranger); which one it was is what "if you haven't completed Tomb of Annihilation"
+    /// (Acererak the Archlich) reads.
+    DungeonCompleted { player: PlayerId, dungeon: CardId },
+    /// `player` ventured into the dungeon (CR 701.49), into Undercity as the initiative has them do too (CR 701.49d): recorded once
+    /// their marker is in the room it moved to. No printed ability triggers on it; "can't venture into the dungeon more than once
+    /// each turn" (Keen-Eared Sentry) counts it.
+    Ventured { player: PlayerId },
     /// `player` committed a crime (CR 700.13): as they cast a spell, activated an ability or put a triggered ability on
     /// the stack, it targeted at least one opponent; at least one permanent, spell or ability an opponent controls; and/or
     /// at least one card in an opponent's graveyard. One event for the spell or ability however many of its targets are
@@ -640,14 +654,26 @@ pub enum Event {
     /// is what the reveal showed, judged as the card was revealed whatever became of it after (Nicanzil, Current
     /// Conductor's ruling): a land card, a nonland card, or nothing for an empty library.
     Explored { permanent: ObjectId, player: PlayerId, revealed: ExploreReveal },
+    /// `permanent` connived (CR 701.50a), recorded once the process is complete, even if some or all of it was impossible (CR
+    /// 701.50f), by `player`, who controlled it (CR 701.50b: as it last was, if it has left the battlefield). One event for
+    /// each connive, whatever its number; never for connive 0 (CR 701.50e).
+    Connived { permanent: ObjectId, player: PlayerId },
     /// `player` discovered `n` (CR 701.57a), recorded once the process is complete (CR 701.57a-b): the card cast or put into the hand,
     /// or none when the library ran out first (CR 701.57b: it has still been discovered). `n` is the discover value (Curator of Sun's
     /// Creation's "for the same value").
     Discovered { player: PlayerId, n: u32 },
+    /// `player` clashed (CR 701.30), recorded for each clashing player once the revealed cards are where those players put them,
+    /// an empty library included: `won` is whether they revealed a card with a higher mana value than every other card revealed
+    /// in that clash (CR 701.30d). "Whenever you clash" and "whenever you win a clash" listen for it.
+    Clashed { player: PlayerId, won: bool },
     /// `player` proliferated (CR 701.34a), recorded once each proliferate is complete - one in which nothing was chosen, or
     /// nothing had a counter to choose, included ("whenever you proliferate" triggers then too, the ruling). A proliferate a
     /// replacement effect replaced did not happen (CR 614.6) and is not recorded; each proliferate it made in its place is.
     Proliferated { player: PlayerId },
+    /// `creature` fought `other` (CR 701.14a), recorded as the fight begins to deal its damage: one for each of the two, in one
+    /// batch, so an ability about one creature sees its own and a "one or more" ability both together (CR 603.2c). A creature
+    /// that fights itself fought once (CR 701.14c), and an instruction to fight that did nothing (CR 701.14b) is not recorded.
+    Fought { creature: ObjectId, other: ObjectId },
     /// `player` bent (CR 701.67c, 701.65b, 701.66b, 702.189b): paid a waterbend cost, however it was paid; exiled one or more
     /// objects as an airbend; earthbent, once the earthbend's actions are done even if some were impossible; or had a
     /// firebending ability resolve. Recorded as each is done, for "whenever you waterbend, earthbend, firebend, or airbend" and
@@ -678,7 +704,8 @@ pub enum Event {
     /// searched, an opponent's hand chosen from): from then on `player` knows what it is. Recorded only, as the answer
     /// is replayed, so the history says who has seen which hidden card.
     Shown { player: PlayerId, card: ObjectId },
-    /// `player`'s library was shuffled (CR 701.24): whatever anyone knew of where its cards were is gone. Recorded only.
+    /// `player`'s library was shuffled (CR 701.24): whatever anyone knew of where its cards were is gone.
+    /// "Whenever an opponent shuffles their library" (Psychic Surgery) triggers on it.
     /// `with_move` is a shuffle that happened at the same time as a move (CR 701.24g: a replacement shuffling a card in):
     /// how many records before this one the move's records begin - relative, never a place in the history, so the same
     /// action records the same event wherever it is recorded. The cards that move put on an end of the library
@@ -909,12 +936,15 @@ impl Event {
             | Event::Done { player, .. }
             | Event::TurnEnded { player }
             | Event::TurnBegan { player, .. }
-            | Event::DungeonCompleted { player }
+            | Event::DungeonCompleted { player, .. }
+            | Event::Ventured { player }
             | Event::Scried { player, .. }
             | Event::Surveilled { player, .. }
             | Event::ManifestedDread { player, .. }
             | Event::Explored { player, .. }
+            | Event::Connived { player, .. }
             | Event::Discovered { player, .. }
+            | Event::Clashed { player, .. }
             | Event::Proliferated { player }
             | Event::Bent { player, .. }
             | Event::Foraged { player, .. }
@@ -977,7 +1007,7 @@ impl Event {
             Event::CrimeCommitted { by, .. } => by == object,
             Event::Chose { source, choice, .. } => source == object || choice == ChoiceMade::Object(object),
             Event::ManifestedDread { graveyard, .. } => graveyard.contains(&Some(object)),
-            Event::Explored { permanent, .. } => permanent == object,
+            Event::Explored { permanent, .. } | Event::Connived { permanent, .. } => permanent == object,
             Event::Attacks { attacker, .. } | Event::AttackAssigned { attacker, .. }
             | Event::Unblocked { attacker, .. } | Event::BecameBlocked { attacker } => attacker == object,
             Event::PaidToAttack { attacker, tapped, .. } => attacker == object || tapped == object,
@@ -1001,6 +1031,7 @@ impl Event {
             | Event::ControlChanged { permanent, .. }
             | Event::DoorUnlocked { permanent, .. }
             | Event::BecameSaddled { permanent } => permanent == object,
+            Event::Ventured { .. } => false,
             Event::Mutated { permanent, spell, .. } => permanent == object || spell == object,
             Event::Melded { permanent, card } => permanent == object || card == object,
             Event::Unattached { attachment, from, .. } => attachment == object || from == object,
@@ -1008,9 +1039,10 @@ impl Event {
             Event::ManaSpent { source, on, .. } => source == object || on == object,
             Event::SpentOnX { on, .. } => on == object,
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
+            Event::Fought { creature, other } => creature == object || other == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
+            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
         }
     }
 }
@@ -1088,16 +1120,19 @@ impl EventMask {
     /// A land was played (CR 305.1).
     pub const LAND_PLAYED: EventMask = EventMask(1 << 49);
     pub const TOOK_INITIATIVE: EventMask = EventMask(1 << 50);
+    /// A player ventured into the dungeon (CR 701.49).
+    pub const VENTURED: EventMask = EventMask(1 << 87);
     /// A turn began (CR 502): recorded only, for the history.
     pub const TURN_BEGAN: EventMask = EventMask(1 << 51);
     /// A dungeon was completed (CR 309.7).
     pub const DUNGEON_COMPLETED: EventMask = EventMask(1 << 52);
-    /// What a seat was shown, a library shuffled, a card put on the bottom at random: recorded only, for what each
-    /// player knows of the hidden zones.
+    /// What a seat was shown, a card put on the bottom at random (`RANDOMIZED`): recorded only, for what each player knows
+    /// of the hidden zones.
     pub const SHOWN: EventMask = EventMask(1 << 53);
+    /// A library was shuffled (CR 701.24a), which an ability may trigger on.
     pub const SHUFFLED: EventMask = EventMask(1 << 54);
     pub const RANDOMIZED: EventMask = EventMask(1 << 55);
-    /// A permanent phased out (CR 702.26): recorded in the history; no ability triggers on it yet.
+    /// A permanent phased out (CR 702.26b): what "when [it] phases out" triggers on, looking back (CR 603.10b).
     pub const PHASED_OUT: EventMask = EventMask(1 << 56);
     /// An optional cost to attack was paid (CR 508.1g, 508.1j).
     pub const PAID_TO_ATTACK: EventMask = EventMask(1 << 57);
@@ -1128,6 +1163,8 @@ impl EventMask {
     pub const MANIFESTED_DREAD: EventMask = EventMask(1 << 67);
     /// A permanent explored (CR 701.44b).
     pub const EXPLORED: EventMask = EventMask(1 << 74);
+    /// A permanent connived (CR 701.50f).
+    pub const CONNIVED: EventMask = EventMask(1 << 86);
     /// A player discovered (CR 701.57a).
     pub const DISCOVERED: EventMask = EventMask(1 << 75);
     /// A player waterbent, earthbent, firebent or airbent (CR 701.65b, 701.66b, 701.67c, 702.189b).
@@ -1149,12 +1186,18 @@ impl EventMask {
     /// Counters were put on a player (CR 122.6, `Event::PlayerCountersPut`): a bit of its own, apart from the counters put
     /// on and taken off objects, so the abilities listening for those are not asked about a player's.
     pub const PLAYER_COUNTERS: EventMask = EventMask(1 << 82);
+    /// A creature fought (CR 701.14a).
+    pub const FOUGHT: EventMask = EventMask(1 << 89);
     /// A choice made as a spell or ability resolved (CR 101.4b, `Event::Chose`): recorded only, for what the players know.
     pub const CHOSE: EventMask = EventMask(1 << 83);
     /// Day became night or night became day (CR 732.1a).
     pub const DAY_NIGHT_CHANGED: EventMask = EventMask(1 << 84);
+    /// A player clashed (CR 701.30).
+    pub const CLASHED: EventMask = EventMask(1 << 85);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
+    /// A permanent phased in (CR 702.26c): what "when [it] phases in" triggers on.
+    pub const PHASED_IN: EventMask = EventMask(1 << 88);
 
     /// An event's kind as the history files it: every event has one. `of` is what triggers listen for, which leaves
     /// out the records no ability triggers on.
@@ -1179,9 +1222,7 @@ impl EventMask {
             Event::Convoked { .. } => EventMask::CONVOKED,
             Event::Entered { .. } => EventMask::ENTERED,
             Event::Shown { .. } => EventMask::SHOWN,
-            Event::Shuffled { .. } => EventMask::SHUFFLED,
             Event::Randomized { .. } => EventMask::RANDOMIZED,
-            Event::PhasedOut { .. } => EventMask::PHASED_OUT,
             Event::PlayerControlled { .. } => EventMask::PLAYER_CONTROLLED,
             Event::CouldAttack { .. } => EventMask::COULD_ATTACK,
             Event::Chose { .. } => EventMask::CHOSE,
@@ -1190,8 +1231,7 @@ impl EventMask {
     }
 
     /// The events a triggered ability can look back on (CR 603.10, `CardTable::looks_back`): every kind `looks_back` says
-    /// yes to, so an ability listening for one is among the permanents taken as they were before (`settle::Then`). Phasing
-    /// out is filed in the history only (`of_history`); no ability triggers on it yet.
+    /// yes to, so an ability listening for one is among the permanents taken as they were before (`settle::Then`).
     pub const LOOKS_BACK: EventMask = EventMask(
         EventMask::ZONE_CHANGE.0
             | EventMask::CONTROL_CHANGED.0
@@ -1224,8 +1264,11 @@ impl EventMask {
             Event::Resolved { .. } => EventMask::RESOLVED,
             Event::PaidToAttack { .. } => EventMask::PAID_TO_ATTACK,
             Event::Exerted { .. } => EventMask::EXERTED,
+            Event::PhasedOut { .. } => EventMask::PHASED_OUT,
+            Event::PhasedIn { .. } => EventMask::PHASED_IN,
             Event::ClassLevel { .. } => EventMask::CLASS_LEVEL,
             Event::Searched { .. } => EventMask::SEARCHED,
+            Event::Shuffled { .. } => EventMask::SHUFFLED,
             Event::Drew { .. } => EventMask::DREW,
             Event::AttackersDeclared { .. } => EventMask::ATTACKERS_DECLARED,
             Event::Unblocked { .. } => EventMask::UNBLOCKED,
@@ -1257,6 +1300,7 @@ impl EventMask {
             Event::BecameMonarch { .. } => EventMask::BECAME_MONARCH,
             Event::TookInitiative { .. } => EventMask::TOOK_INITIATIVE,
             Event::DungeonCompleted { .. } => EventMask::DUNGEON_COMPLETED,
+            Event::Ventured { .. } => EventMask::VENTURED,
             Event::CoinFlipped { .. } => EventMask::COIN_FLIPPED,
             Event::DieRolled { .. } => EventMask::DIE_ROLLED,
             Event::ChosenAtRandom { .. } => EventMask::CHOSEN_AT_RANDOM,
@@ -1281,8 +1325,11 @@ impl EventMask {
             Event::Surveilled { .. } => EventMask::SURVEILLED,
             Event::ManifestedDread { .. } => EventMask::MANIFESTED_DREAD,
             Event::Explored { .. } => EventMask::EXPLORED,
+            Event::Connived { .. } => EventMask::CONNIVED,
             Event::Discovered { .. } => EventMask::DISCOVERED,
+            Event::Clashed { .. } => EventMask::CLASHED,
             Event::Proliferated { .. } => EventMask::PROLIFERATED,
+            Event::Fought { .. } => EventMask::FOUGHT,
             Event::Bent { .. } => EventMask::BENT,
             Event::Foraged { .. } => EventMask::FORAGED,
             Event::CollectedEvidence { .. } => EventMask::COLLECTED_EVIDENCE,

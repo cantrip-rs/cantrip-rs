@@ -1,0 +1,6 @@
+{
+  "name": "Runed Halo",
+  "manaCost": "{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a card name.\nYou have protection from the chosen card name. (You can't be targeted, dealt damage, or enchanted by anything with that name.)"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Hellkite Igniter",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, haste\n{1}{R}: This creature gets +X/+0 until end of turn, where X is the number of artifacts you control.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

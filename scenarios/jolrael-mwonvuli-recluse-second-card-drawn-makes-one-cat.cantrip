@@ -1,0 +1,51 @@
+# Jolrael, Mwonvuli Recluse: "Whenever you draw your second card each turn, create a 2/2 green Cat creature token." On turn 7
+# Harmonize draws the second, third and fourth card of the turn, and one Cat is made. The one draw of turn 9 makes none.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Jolrael, Mwonvuli Recluse
+Harmonize
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Jolrael, Mwonvuli Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Harmonize.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cat Token.Power = 2
+? Bot1.Battlefield.Cat Token.Colors = Green
+? Bot1.Battlefield.Cat Token.Toughness = 2
+? Bot1.Battlefield.Count = 6
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Cat Token.Power = 2
+Bot1.Battlefield.Count = 7

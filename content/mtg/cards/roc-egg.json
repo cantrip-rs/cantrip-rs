@@ -1,0 +1,11 @@
+{
+  "name": "Roc Egg",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird Egg",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender (This creature can't attack.)\nWhen this creature dies, create a 3/3 white Bird creature token with flying.",
+  "keywords": [
+    "Defender"
+  ]
+}

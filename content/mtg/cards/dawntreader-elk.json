@@ -1,0 +1,8 @@
+{
+  "name": "Dawntreader Elk",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{G}, Sacrifice this creature: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+}

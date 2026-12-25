@@ -1,0 +1,55 @@
+# "Any opponent may have it deal 5 damage to them. If a player does, sacrifice this creature." Bot2, asked first, declines; Bot3 takes 5 (20 to 15)
+# and the Firebeast is sacrificed.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Longhorn Firebeast
+Mountain x15
+
+[Bot2 Deck]
+Island x15
+
+[Bot3 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Longhorn Firebeast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Decline
+Bot3.Accept
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 15
+Bot1.Graveyard = Longhorn Firebeast

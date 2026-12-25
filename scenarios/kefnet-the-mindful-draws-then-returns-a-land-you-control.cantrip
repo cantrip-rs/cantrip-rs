@@ -1,0 +1,50 @@
+# Kefnet the Mindful: "{3}{U}: Draw a card, then you may return a land you control to its owner's hand." On turn 3 it is refused
+# with three mana and paid with exactly four. Hill Giant is drawn and in hand before the land is chosen. Bot1's Memnite and Bot2's
+# Swamp are no choices; Bot1's Island returns.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sol Ring
+Memnite
+Kefnet the Mindful
+Island
+Forest
+Forest
+Hill Giant
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kefnet the Mindful.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Kefnet the Mindful.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Kefnet the Mindful.Activate
+? Bot1.Mana =
+? Bot1.Hand = Forest; Forest
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Forest; Hill Giant
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Island)
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest; Forest; Hill Giant; Island
+Bot1.Battlefield = Kefnet the Mindful; Memnite; Mox Sapphire; Sol Ring
+Bot2.Battlefield = Swamp

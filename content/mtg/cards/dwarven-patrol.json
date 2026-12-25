@@ -1,0 +1,8 @@
+{
+  "name": "Dwarven Patrol",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Dwarf",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "This creature doesn't untap during your untap step.\nWhenever you cast a nonred spell, untap this creature."
+}

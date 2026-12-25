@@ -1,0 +1,44 @@
+# Brain Weevil costs {3}{B}: with four untapped moxen and none of them black the cast is refused, and with Mox Jet it is paid
+# exactly. "Sacrifice this creature: Target player discards two cards": on turn 3 Bot1 targets itself and discards the only two
+# cards it holds.
+[Bot1 Deck]
+Brain Weevil
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Plains
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Brain Weevil.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain Weevil.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Brain Weevil.Activate(Bot1)
+? Bot1.Graveyard = Brain Weevil
+? Bot1.Hand = Memnite; Plains
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Plains)
+? Bot1.Hand =
+? Bot1.Graveyard = Plains; Memnite; Brain Weevil
+? Bot2.Hand.Count = 7

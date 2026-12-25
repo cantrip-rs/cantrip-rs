@@ -1,0 +1,48 @@
+# Alora, Merry Thief: "up to one target attacking creature" (CR 115.1: the chosen objects are its targets). On turn 3 Alora attacks alone. Memnite stays home (not
+# attacking) and Bot2's Ornithopter is not attacking: both are refused as targets of Alora's attack trigger. Only the attacking Alora
+# is chosen, so it can't be blocked: Bot2's Ornithopter may not block it, and Bot2 takes 3 (17 life).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Alora, Merry Thief
+Memnite
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Alora, Merry Thief.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Alora, Merry Thief > Bot2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Alora, Merry Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Alora, Merry Thief.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false

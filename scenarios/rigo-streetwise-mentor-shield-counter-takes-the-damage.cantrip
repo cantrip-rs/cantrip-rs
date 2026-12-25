@@ -1,0 +1,53 @@
+# Rigo, Streetwise Mentor enters with a shield counter (CR 614.1c, 122.1c). Bot2's Memnite (1/1) attacks Bot1 on turn 4 and Rigo
+# blocks it. The 1 damage Memnite would deal to Rigo removes the shield counter instead of being dealt (CR 122.1c), so Rigo has no
+# damage. Rigo deals 2 to Memnite, which dies. Bot1 takes nothing. Rigo never attacks, so no draw.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Rigo, Streetwise Mentor
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rigo, Streetwise Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Rigo, Streetwise Mentor > Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Rigo, Streetwise Mentor.Damage = 0
+Bot2.Graveyard = Memnite

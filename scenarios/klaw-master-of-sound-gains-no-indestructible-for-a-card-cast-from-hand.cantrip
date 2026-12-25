@@ -1,0 +1,31 @@
+# Klaw, Master of Sound: "Whenever you play a card from exile, Klaw gains indestructible until end of turn" (CR 603.2). A card cast
+# from hand is not played from exile, so Klaw keeps only its deathtouch on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Klaw, Master of Sound
+Gravecrawler
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Klaw, Master of Sound.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Klaw, Master of Sound.Keywords = Deathtouch
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Klaw, Master of Sound.Keywords = Deathtouch
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Klaw, Master of Sound.Keywords = Deathtouch

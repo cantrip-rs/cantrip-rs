@@ -1,0 +1,8 @@
+{
+  "name": "Smoldering Efreet",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Efreet Monk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, it deals 2 damage to you."
+}

@@ -1,0 +1,48 @@
+# Wandering Fumarole animated on turn 9 is switched twice with its {0} ability: the second switch restores the 1/4 base. It attacks
+# as a 1/4 and Bot2 takes 1 (20 to 19).
+
+[Bot1 Deck]
+Wandering Fumarole
+Island
+Mountain
+Island
+Mountain
+Island
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wandering Fumarole.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Wandering Fumarole.Activate(Ability: {2}{U}{R})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wandering Fumarole.Activate(Ability: {0})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wandering Fumarole.Activate(Ability: {0})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wandering Fumarole.Power = 1
+? Bot1.Battlefield.Wandering Fumarole.Toughness = 4
+Bot1.Attack(Wandering Fumarole > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Turn = 9
+Bot2.Life = 19

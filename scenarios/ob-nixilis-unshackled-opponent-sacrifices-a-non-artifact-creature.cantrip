@@ -1,0 +1,54 @@
+# Ob Nixilis, Unshackled: Bot2 controls Llanowar Elves (a creature that is not an artifact) and Ornithopter (an artifact creature).
+# On turn 4 Bot2 searches its library with Evolving Wilds; the opponent-search trigger makes it sacrifice a creature of its choice.
+# Bot2 chooses Llanowar Elves, so the sacrifice is the non-artifact creature. Bot2 loses 10 life and Ornithopter stays.
+[Bot1 Deck]
+Gleemox x6
+Ob Nixilis, Unshackled
+Island x13
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Evolving Wilds
+Forest x10
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ob Nixilis, Unshackled.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Search(Forest)
+Bot2.Choose(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Life = 10
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ob Nixilis, Unshackled.Power = 5
+Bot1.Life = 20

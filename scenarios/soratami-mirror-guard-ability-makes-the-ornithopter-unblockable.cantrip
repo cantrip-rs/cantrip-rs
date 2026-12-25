@@ -1,0 +1,72 @@
+# Soratami Mirror-Guard ({2}, return a land you control to its owner's hand: target creature with power 2 or less
+# can't be blocked this turn). Mirror-Guard is cast on turn 1 with two Black Lotus, and the Moxes stay untapped. On
+# turn 3 Mox Sapphire and Mox Jet pay {2}, the Island goes back to hand, and the Ornithopter (power 0) is targeted.
+# The Ornithopter attacks and Bot2's flying Ornithopter is refused as a blocker. In turn 5 the effect is over:
+# Ornithopter attacks again and the Ornithopter blocks it, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Soratami Mirror-Guard
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Soratami Mirror-Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Soratami Mirror-Guard.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+! Bot2.Block(Ornithopter > Ornithopter)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Block(Ornithopter > Ornithopter)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20

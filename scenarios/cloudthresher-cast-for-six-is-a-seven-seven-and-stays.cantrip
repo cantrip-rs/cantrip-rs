@@ -1,0 +1,44 @@
+# Cloudthresher cast for {2}{G}{G}{G}{G} (CR 601.2): Black Lotus (green) plus Mox Emerald, Mox Jet and Mox Ruby pay exactly six,
+# with four green from the Lotus and the Emerald. Not evoked, it stays as a 7/7 with flash and reach; its enters trigger still
+# deals 2 to each player.
+
+[Bot1 Deck]
+Cloudthresher
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cloudthresher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Cloudthresher
+Bot1.Battlefield.Cloudthresher.Power = 7
+Bot1.Battlefield.Cloudthresher.Toughness = 7
+Bot1.Battlefield.Cloudthresher.Keywords = Flash; Reach
+Bot1.Life = 18
+Bot2.Life = 18
+Stack.Count = 0

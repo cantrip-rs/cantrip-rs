@@ -1,0 +1,8 @@
+{
+  "name": "Chaos Harlequin",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "{R}: Exile the top card of your library. If that card is a land card, this creature gets -4/-0 until end of turn. Otherwise, this creature gets +2/+0 until end of turn."
+}

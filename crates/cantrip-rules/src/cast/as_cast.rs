@@ -13,7 +13,8 @@ use crate::permissions::{
     flash_permissions, Given, has_granted_way_as_cast, MOST_MANA_VALUE_TRIED, way_changes_spell, way_of_spell,
 };
 use crate::pay::offer::spell_measured_most;
-use crate::targets::{offer_spell, targets_with_cast};
+use crate::cast::payable::offer_begun;
+use crate::targets::targets_with_way;
 
 /// The face of `card` a cast by the way `way` casts, as `ops::as_cast` names it: `None` for the card itself (CR 709.3,
 /// 716.3, 721.3, 712.6a, 702.103b).
@@ -382,17 +383,14 @@ pub(crate) struct WithWords<'a> {
 
 impl<'a> WithWords<'a> {
     /// `q` read as the lasting effect `e`'s functions read it: its source's text through the words it was made with, and
-    /// the recipient a redirection effect names and the number it fixed (`EffectKind::Replacement`'s `into` and `value`).
+    /// the recipient a redirection effect names and the number it fixed (`EffectKind::Replacement`'s `into` and `value`),
+    /// or the number a resolved rule's words fixed (`EffectKind::LastingRule`'s `value`).
     pub(crate) fn effect(q: &'a dyn Query, e: &ContinuousEffect) -> WithWords<'a> {
         let into = match e.kind {
             EffectKind::Replacement { into, .. } => into,
             _ => Target::None,
         };
-        let player = match e.kind {
-            EffectKind::ReplacementRule { player, .. } => player,
-            _ => None,
-        };
-        WithWords { q, source: e.source, words: e.words, into, value: e.kind.replacement_value(), player }
+        WithWords { q, source: e.source, words: e.words, into, value: e.kind.replacement_value(), player: e.kind.replacement_player() }
     }
 }
 
@@ -711,9 +709,10 @@ pub(crate) fn casts_judged_on_the_stack(cx: &mut Cx, player: PlayerId, options: 
         o.kind == ActionKind::CastSpell
             && o.index != WAY_OVERLOAD
             && o.source.is_some_and(|card| {
-                let face = cast_face(cx.card(cx.s().obj(card).card), o.index);
+                let printed = cx.s().obj(card).card;
+                let face = cast_face(cx.card(printed), o.index);
                 !matches!(cx.s().obj(card).zone.kind(), ZoneKind::Battlefield | ZoneKind::Stack)
-                    && (face.modal.is_some() || !cx.cards().spell_targets_of(face).is_empty())
+                    && (face.modal.is_some() || !cx.cards().spell_targets_by_way(printed, face, o.index).is_empty())
             })
     };
     if !options.iter().any(|o| judged(o, cx)) {
@@ -728,7 +727,7 @@ pub(crate) fn casts_judged_on_the_stack(cx: &mut Cx, player: PlayerId, options: 
             let whole = cx.card(cx.s().obj(card).card);
             let face = cast_face(whole, o.index);
             let face_id = (!std::ptr::eq(face, whole)).then(|| cx.card_id(face));
-            let (way, announced) = (o.index, targets_with_cast(cx.cards(), face));
+            let (way, announced) = (o.index, targets_with_way(cx.cards(), cx.s().obj(card).card, face, o.index));
             // Targets announced with the cast, none of which anything refuses for the spell targeting it, are its own there.
             if announced && !o.target_candidates.iter().any(|&t| readers.read_by(t)) {
                 kept.push(o);
@@ -737,7 +736,7 @@ pub(crate) fn casts_judged_on_the_stack(cx: &mut Cx, player: PlayerId, options: 
             let by = way_of_spell(cx, cx.cards(), o.granted_by, player);
             let (legal, candidates) = ops::as_cast(cx, card, face_id, by, player, |cx| {
                 let mut there = ActionOption::on(ActionKind::CastSpell, card, way);
-                let legal = offer_spell(cx, &Asker::spell(card, player), face, &mut there);
+                let legal = offer_begun(cx, &Asker::spell(card, player), face, &mut there);
                 (legal, there.target_candidates)
             });
             if !legal {
@@ -942,7 +941,7 @@ pub(crate) fn cast_face(whole: &'static CardDef, way: u8) -> &'static CardDef {
     if let Some(values) = face_down_values_of(whole, way) {
         return values;
     }
-    let back = if way == WAY_BACK_FACE || way == WAY_TRANSFORMED { whole.back } else { None };
+    let back = back_face_of(whole, way);
     let bestow = if way == WAY_BESTOW { whole.bestow } else { None };
     let half = match (way, whole.split) {
         (WAY_SPLIT_LEFT, Some((left, _))) => Some(left),
@@ -951,6 +950,13 @@ pub(crate) fn cast_face(whole: &'static CardDef, way: u8) -> &'static CardDef {
     };
     let prototyped = if way == WAY_PROTOTYPE { cantrip_api::prototyped_face(whole) } else { None };
     whole.inset_face(way).or(back).or(bestow).or(half).or(prototyped).or_else(|| mutating_face_of(whole, way)).unwrap_or(whole)
+}
+
+/// The back face the card `whole` cast by the way `way` is cast as: a modal double-faced card's (CR 712.8b), one cast
+/// transformed as an effect resolves (CR 712.8a), or one cast transformed by its own disturb (CR 702.146a, 712.8a).
+pub(super) fn back_face_of(whole: &'static CardDef, way: u8) -> Option<&'static CardDef> {
+    let own = || (way as usize).checked_sub(1).and_then(|n| whole.ways.get(n));
+    if way == WAY_BACK_FACE || way == WAY_TRANSFORMED || own().is_some_and(|w| w.kind == WayKind::Disturb) { whole.back } else { None }
 }
 
 /// The mutating face the card `whole` cast by its own way `way` is cast as, where that way is its mutate (CR 702.140a): the
@@ -1283,7 +1289,7 @@ mod view_text_tests {
         let face = g.cards.id_of(&BEAR);
         let mut c = cx(&mut g);
         c.own_text(true, |cx| {
-            cx.g.effect_words.set(Some((source, Words::NONE, 0)));
+            cx.g.effect_words.set(Some((source, Words::NONE, 0, None)));
             let cx: &Cx = cx;
             let watching = Watching { alike: Default::default(), told: Default::default(), reads_x: Default::default() };
             let link = Linked { object: source, text: face, acquired: Acquired::OWN };

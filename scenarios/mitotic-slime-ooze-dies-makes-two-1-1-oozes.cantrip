@@ -1,0 +1,76 @@
+# Mitotic Slime's 2/2 green Ooze tokens each carry the dies ability. Bot2's Lightning Bolt kills one 2/2 Ooze, and its trigger makes two
+# 1/1 green Ooze tokens for Bot1 (CR 603.6c, 111.1). The other 2/2 Ooze stays, so Bot1 ends with one 2/2 and two 1/1 Oozes.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Plains
+Mitotic Slime
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mitotic Slime.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Mitotic Slime)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ooze Token#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Mitotic Slime; Black Lotus
+Bot1.Battlefield.Ooze Token#1.Power = 2
+Bot1.Battlefield.Ooze Token#2.Token = true
+Bot1.Battlefield.Ooze Token#2.Power = 1
+Bot1.Battlefield.Ooze Token#2.Toughness = 1
+Bot1.Battlefield.Ooze Token#2.Colors = Green
+Bot1.Battlefield.Ooze Token#2.Types = Creature
+Bot1.Battlefield.Ooze Token#3.Power = 1
+Bot1.Battlefield.Ooze Token#3.Toughness = 1
+Bot1.Battlefield.Ooze Token#4 = (absent)
+Bot2.Graveyard = Lightning Bolt; Murder; Black Lotus

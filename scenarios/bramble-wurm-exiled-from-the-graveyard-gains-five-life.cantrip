@@ -1,0 +1,74 @@
+# Bramble Wurm: "{2}{G}, Exile this card from your graveyard: You gain 5 life." The Wurm enters on turn 1 (20 to 25) and Bot2
+# kills it on turn 2 with two Lightning Bolts. On turn 3 the ability is refused with {U}{U}{U}. With {U}{U}{U}{G} the Wurm
+# alone is exiled, {U} is left over, and Bot1 goes from 25 to 30.
+
+[Bot1 Deck]
+Bramble Wurm
+Black Lotus
+Black Lotus
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bramble Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bramble Wurm)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bramble Wurm)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+! Bot1.Graveyard.Bramble Wurm.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Bramble Wurm.Activate
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 30
+Exile = Bramble Wurm
+Bot1.Graveyard = Black Lotus; Black Lotus

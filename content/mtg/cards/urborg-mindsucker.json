@@ -1,0 +1,8 @@
+{
+  "name": "Urborg Mindsucker",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Horror",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{B}, Sacrifice this creature: Target opponent discards a card at random. Activate only as a sorcery."
+}

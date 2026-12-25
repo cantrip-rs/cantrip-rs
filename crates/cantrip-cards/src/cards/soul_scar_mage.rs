@@ -11,17 +11,8 @@ fn noncombat_damage_to_an_opponents_creature(q: &dyn Query, asker: &Asker, p: &P
         && d.target.object().is_some_and(|id| q.is_on_battlefield(id) && q.chars(id).is(CardType::Creature))
 }
 
-/// "... put that many -1/-1 counters on that creature instead" (CR 614.1a, 614.6): the damage is not dealt, so it is replaced by
-/// nothing (no damage dealt, no lifelink, no damage trigger) and the counters are put (`put_minus_one_counters`), by the
-/// replacement effect's controller (CR 609.1). The effect is not a prevention effect (damage that can't be prevented is
-/// replaced all the same).
-fn damage_is_not_dealt(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
-    if let Proposal::Damage(d) = proposal {
-        d.amount = 0;
-    }
-}
-
-/// The counters put in place of the damage: as many -1/-1 counters as the damage was, on each creature. Those of several sources
+/// "... put that many -1/-1 counters on that creature instead" (CR 614.1a, 614.6), in place of the damage and by the replacement
+/// effect's controller (CR 609.1): as many -1/-1 counters as the damage was, on each creature. Those of several sources
 /// that would deal one creature damage at once are one placement (`Together::PutCounters`), as Vizier of Remedies' ruling has
 /// several sources with wither put them.
 fn put_minus_one_counters(_: &mut dyn Game, _: &Asker, damage: &[Replaced]) -> Vec<Together> {
@@ -39,7 +30,7 @@ pub static CARD: CardDef = CardDef {
     replacements: &[replacement(
         ReplacementKind::Damage,
         noncombat_damage_to_an_opponents_creature,
-        damage_is_not_dealt,
+        replacements::damage_is_not_dealt,
         "puts that many -1/-1 counters on that creature instead",
     )
     .then(put_minus_one_counters)],

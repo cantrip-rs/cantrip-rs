@@ -1,0 +1,42 @@
+# Cellar Door: Bot2's library bottom is an Island, a land and not a creature card. It still goes to Bot2's graveyard, but Bot1 creates
+# no Zombie. Bot1 keeps four Moxen and Cellar Door, five permanents, and no token.
+# Bot2 draws on turn 2 and plays nothing, so it discards one Island to hand size at cleanup: that is the second graveyard card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Cellar Door
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cellar Door.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cellar Door.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Zombie Token = (absent)
+Bot2.Graveyard = Island; Island
+Bot2.Library.Count = 11

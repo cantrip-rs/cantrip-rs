@@ -1,0 +1,46 @@
+# Cho-Arrim Bruiser attacks with one target (Bot2's Elvish Mystic): the "you may" is asked on resolution, so declined leaves the Mystic untapped (CR 603.5, 701.26a); Cho deals 3 (CR 115.1).
+[Bot1 Deck]
+Cho-Arrim Bruiser
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Mox Pearl#5.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cho-Arrim Bruiser.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cho-Arrim Bruiser > Bot2)
+Bot1.Target(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Battlefield.Elvish Mystic.Tapped = false
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 17

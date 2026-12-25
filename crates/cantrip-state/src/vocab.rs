@@ -447,17 +447,28 @@ pub const fn hybrid_index(a: Mana, b: Mana) -> Option<usize> {
 /// its types as the rules write them. Exact at any count: a multikicker {W/U} kicked any number of times (CR 702.33c) is
 /// that many symbols, each a 32-bit count. There are fifteen kinds, so fifteen places hold every cost. Equal where they have
 /// as many of each kind in the same order.
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub struct Hybrids {
-    /// The kinds it has, by their places in `HYBRID`, in the order they came: the first `kinds`, the rest 0.
-    order: [u8; 15],
-    kinds: u8,
-    /// How many of each kind `order` lists, at the same place: never 0 below `kinds`, always 0 past it.
+    /// The kinds it has, by their places in `HYBRID`, in the order they came, four bits each (`kind_at`: a place is below
+    /// fifteen): the first `kind_count`, the rest 0. The last four bits are how many kinds there are. Packed, for a cost is
+    /// copied with every question and every judgement of a payment.
+    order: [u8; 8],
+    /// How many of each kind `order` lists, at the same place: never 0 below `kind_count`, always 0 past it.
     counts: [u32; 15],
 }
 
 impl Hybrids {
-    pub const NONE: Hybrids = Hybrids { order: [0; 15], kinds: 0, counts: [0; 15] };
+    pub const NONE: Hybrids = Hybrids { order: [0; 8], counts: [0; 15] };
+
+    /// The place in `HYBRID` of its `i`th kind.
+    const fn kind_at(&self, i: usize) -> usize {
+        (self.order[i / 2] >> (4 * (i % 2)) & 0xF) as usize
+    }
+
+    /// How many kinds it has.
+    const fn kind_count(&self) -> usize {
+        self.kind_at(15)
+    }
 
     /// These symbols, in this order: `{G/W}{G/U}` is `of(&[(Mana::G, Mana::W), (Mana::G, Mana::U)])`. Each is a hybrid
     /// symbol of two types (`HYBRID`).
@@ -477,17 +488,17 @@ impl Hybrids {
             return;
         }
         let mut i = 0;
-        while i < self.kinds as usize {
-            if self.order[i] as usize == kind {
+        while i < self.kind_count() {
+            if self.kind_at(i) == kind {
                 self.counts[i] += n;
                 return;
             }
             i += 1;
         }
         // Fifteen places hold every kind: `i` is one.
-        self.order[i] = kind as u8;
+        self.order[i / 2] |= (kind as u8) << (4 * (i % 2));
         self.counts[i] = n;
-        self.kinds += 1;
+        self.order[7] += 1 << 4;
     }
 
     /// `n` more of the symbol paid with either of `a` and `b`. False, adding nothing, where they are one type, which is no
@@ -505,8 +516,8 @@ impl Hybrids {
     /// These symbols and `other`'s: each kind of `other`'s with this one's, those it has not after its own.
     pub const fn plus(mut self, other: &Hybrids) -> Hybrids {
         let mut i = 0;
-        while i < other.kinds as usize {
-            self.add_kind(other.order[i] as usize, other.counts[i]);
+        while i < other.kind_count() {
+            self.add_kind(other.kind_at(i), other.counts[i]);
             i += 1;
         }
         self
@@ -518,7 +529,7 @@ impl Hybrids {
             return Hybrids::NONE;
         }
         let mut i = 0;
-        while i < self.kinds as usize {
+        while i < self.kind_count() {
             self.counts[i] *= n;
             i += 1;
         }
@@ -529,7 +540,7 @@ impl Hybrids {
     pub const fn len(&self) -> u32 {
         let mut n = 0;
         let mut i = 0;
-        while i < self.kinds as usize {
+        while i < self.kind_count() {
             n += self.counts[i];
             i += 1;
         }
@@ -537,12 +548,12 @@ impl Hybrids {
     }
 
     pub const fn is_empty(&self) -> bool {
-        self.kinds == 0
+        self.kind_count() == 0
     }
 
     /// Each kind it has, in its order, with how many: a kind as the two types that pay it, as `HYBRID` writes them.
     pub fn kinds(&self) -> impl Iterator<Item = ((Mana, Mana), u32)> + '_ {
-        (0..self.kinds as usize).map(|i| (HYBRID[self.order[i] as usize], self.counts[i]))
+        (0..self.kind_count()).map(|i| (HYBRID[self.kind_at(i)], self.counts[i]))
     }
 
     /// Each symbol, in its order: the symbols of a kind together.
@@ -564,7 +575,7 @@ impl Hybrids {
     /// Where the kind paid with either of `a` and `b` is in `order`, if it has one.
     fn place(&self, (a, b): (Mana, Mana)) -> Option<usize> {
         let kind = hybrid_index(a, b)?;
-        (0..self.kinds as usize).find(|&i| usize::from(self.order[i]) == kind)
+        (0..self.kind_count()).find(|&i| self.kind_at(i) == kind)
     }
 
     /// How many symbols paid with either of `a` and `b` it has.
@@ -584,12 +595,13 @@ impl Hybrids {
         let taken = n.min(self.counts[i]);
         self.counts[i] -= taken;
         if self.counts[i] == 0 {
-            let k = usize::from(self.kinds);
-            self.order.copy_within(i + 1..k, i);
+            let k = self.kind_count();
+            let order = u64::from_le_bytes(self.order) & (1 << 60) - 1;
+            let before = order & (1 << (4 * i)) - 1;
+            let after = order >> (4 * (i + 1)) << (4 * i);
+            self.order = (before | after | (k as u64 - 1) << 60).to_le_bytes();
             self.counts.copy_within(i + 1..k, i);
-            self.order[k - 1] = 0;
             self.counts[k - 1] = 0;
-            self.kinds -= 1;
         }
         taken
     }
@@ -608,6 +620,16 @@ impl Hybrids {
 impl Default for Hybrids {
     fn default() -> Hybrids {
         Hybrids::NONE
+    }
+}
+
+/// As it hashed with a byte for each place and one for how many kinds there are, so a cost hashes as it always has.
+impl std::hash::Hash for Hybrids {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        let order: [u8; 15] = std::array::from_fn(|i| self.kind_at(i) as u8);
+        order.hash(state);
+        (self.kind_count() as u8).hash(state);
+        self.counts.hash(state);
     }
 }
 
@@ -671,6 +693,14 @@ pub struct ManaCost {
     /// of that color or two generic mana, chosen as the cost is announced (CR 601.2b, 118.13a); each counts 2 toward the
     /// mana value (CR 202.3f) and is its color (CR 202.2d).
     pub twobrid: [u32; 5],
+    /// Generic mana a reduction of this cost still takes off what monocolored hybrid symbols of it announced as {2} become
+    /// (CR 601.2b, 601.2f, 118.7a): what "its mana cost reduced by {2}" (Ethereal Valkyrie, Aminatou, Veil Piercer) leaves once
+    /// the cost's own generic mana is gone (`reduced_by_generic`), for {2/R} is generic mana only once announced as {2}. It
+    /// reaches the symbols `less_on` counts and no other generic mana, and is 0 once every symbol is announced.
+    pub less: u8,
+    /// How many of `twobrid`, by color, `less` reaches: those of the cost that was reduced, not those an additional cost adds
+    /// beside them (`plus`). Symbols of one color are alike, so the payer pays those with {2} first.
+    pub less_on: [u8; 5],
     /// Phyrexian symbols (CR 107.4f) of each color, W U B R G: each paid with that color or 2 life.
     pub phyrexian: [u32; 5],
     /// How many {X} symbols it has (CR 107.3): {X}{X} is 2.
@@ -715,15 +745,18 @@ impl fmt::Debug for ManaCost {
         if self.x_defined {
             s.field("x_defined", &self.x_defined);
         }
+        if self.less > 0 {
+            s.field("less", &self.less).field("less_on", &self.less_on);
+        }
         s.finish()
     }
 }
 
 /// As the derived form would hash it, with `x_defined` only where it is set: a cost whose X is not defined hashes as it
-/// always has.
+/// always has, and so does one with no `less`.
 impl std::hash::Hash for ManaCost {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        let ManaCost { generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x, hybrid_phyrexian, x_defined } = self;
+        let ManaCost { generic, snow, symbols, hybrid, twobrid, less, less_on, phyrexian, x, x_mana, not_x, hybrid_phyrexian, x_defined } = self;
         generic.hash(state);
         snow.hash(state);
         symbols.hash(state);
@@ -737,12 +770,15 @@ impl std::hash::Hash for ManaCost {
         if *x_defined {
             x_defined.hash(state);
         }
+        if *less > 0 {
+            (less, less_on).hash(state);
+        }
     }
 }
 
 impl ManaCost {
     pub const ZERO: ManaCost =
-        ManaCost { generic: 0, snow: 0, symbols: [0; 6], hybrid: Hybrids::NONE, twobrid: [0; 5], phyrexian: [0; 5], x: 0, x_mana: XMana::ANY, not_x: 0, hybrid_phyrexian: [0; 10], x_defined: false };
+        ManaCost { generic: 0, snow: 0, symbols: [0; 6], hybrid: Hybrids::NONE, twobrid: [0; 5], less: 0, less_on: [0; 5], phyrexian: [0; 5], x: 0, x_mana: XMana::ANY, not_x: 0, hybrid_phyrexian: [0; 10], x_defined: false };
 
     /// How many Phyrexian symbols it has (CR 107.4f, 107.4g: any of the fifteen), each paid with mana or 2 life: of one
     /// color and hybrid ones alike.
@@ -961,17 +997,62 @@ impl ManaCost {
         let mut out = *self;
         let mut at = 0;
         for (i, &n) in self.twobrid.iter().enumerate() {
-            for _ in 0..n {
-                if generic.get(at).copied().unwrap_or(false) {
-                    out.add_generic(2);
-                } else {
-                    out.symbols[Color::ALL[i].mana() as usize] += 1;
-                }
-                at += 1;
+            let as_generic = (at..at + n as usize).filter(|&k| generic.get(k).copied().unwrap_or(false)).count() as u32;
+            out.announce_twobrids(i, n - as_generic, as_generic);
+            at += n as usize;
+        }
+        out
+    }
+
+    /// Of its monocolored hybrid symbols of the color `color` (W U B R G), `as_color` announced as that color's symbol and
+    /// `as_generic` as {2} (CR 601.2b, 118.13a), the rest left: the one place such a symbol becomes mana, so what a reduction of
+    /// the cost has left comes off the {2}s it reaches and nothing else (`less`, CR 601.2f, 118.7a).
+    pub fn announce_twobrids(&mut self, color: usize, as_color: u32, as_generic: u32) {
+        self.twobrid[color] -= as_color + as_generic;
+        self.symbols[color] += as_color;
+        let mut owed = 2 * as_generic;
+        if self.less > 0 {
+            let reached = as_generic.min(u32::from(self.less_on[color]));
+            let off = (2 * reached).min(u32::from(self.less));
+            owed -= off;
+            self.less -= off as u8;
+            self.less_on[color] = (u32::from(self.less_on[color]) - reached).min(self.twobrid[color]) as u8;
+            if self.less == 0 || self.less_on == [0; 5] {
+                (self.less, self.less_on) = (0, [0; 5]);
             }
         }
-        out.twobrid = [0; 5];
-        out
+        self.add_generic(owed);
+    }
+
+    /// The cost reduced by `less` generic mana (CR 118.7a): its generic mana comes off first, never below nothing, and what
+    /// is left of the reduction off what its monocolored hybrid symbols announced as {2} become (`less`). Beside it what is
+    /// left for an {X} in the cost, once X is announced (`XCost::less`): 0 without one. No printed cost has both, so in one
+    /// with an {X} it is all X's.
+    pub fn reduced_by_generic(self, less: u32) -> (ManaCost, u32) {
+        let off = less.min(self.generic);
+        let (mut cost, left) = (ManaCost { generic: self.generic - off, ..self }, less - off);
+        if cost.x > 0 {
+            return (cost, left);
+        }
+        if left > 0 && cost.twobrid != [0; 5] {
+            // No more than its symbols come to as {2}, so a printed cost's fits.
+            cost.less_on = cost.twobrid.map(|n| u8::try_from(n).unwrap_or(u8::MAX));
+            cost.less = u8::try_from(left.min(2 * cost.twobrids())).unwrap_or(u8::MAX);
+        }
+        (cost, 0)
+    }
+
+    /// `reached` monocolored hybrid symbols that `less` reaches, paid where any mana pays each (CR 609.4b): one mana each as its
+    /// color, or nothing for one announced as {2} that `less` takes whole. How many cost nothing, that much of `less` used.
+    fn free_twobrids(&mut self, reached: u32) -> u32 {
+        let free = reached.min(u32::from(self.less) / 2);
+        self.less -= 2 * free as u8;
+        free
+    }
+
+    /// How many of its monocolored hybrid symbols `less` reaches.
+    pub fn twobrids_reduced(&self) -> u32 {
+        self.less_on.iter().map(|&n| u32::from(n)).sum()
     }
 
     /// The cost as a player who "may spend mana as though it were mana of any color" pays it (CR 609.4b): each colored
@@ -988,9 +1069,10 @@ impl ManaCost {
             paid.symbols[i] = 0;
         }
         // A hybrid symbol has a colored half, which any mana may now pay.
-        generic += paid.hybrid.len() + self.twobrids();
+        generic += paid.hybrid.len() + self.twobrids() - paid.free_twobrids(self.twobrids_reduced());
         paid.hybrid = Hybrids::NONE;
         paid.twobrid = [0; 5];
+        (paid.less, paid.less_on) = (0, [0; 5]);
         paid.generic = generic;
         // Mana spent on X as though it were black is black mana spent on X (Celestial Dawn's ruling: white mana spent as
         // though it were another color pays what only that color may).
@@ -1023,10 +1105,11 @@ impl ManaCost {
     pub fn paid_with_any_type(&self) -> ManaCost {
         let mut paid = *self;
         let symbols: u32 = self.symbols.iter().sum();
-        let hybrid = self.hybrid.len() + self.twobrids();
+        let hybrid = self.hybrid.len() + self.twobrids() - paid.free_twobrids(self.twobrids_reduced());
         paid.symbols = [0; 6];
         paid.hybrid = Hybrids::NONE;
         paid.twobrid = [0; 5];
+        (paid.less, paid.less_on) = (0, [0; 5]);
         paid.generic = self.generic + symbols + hybrid;
         paid.lift_x(self);
         paid
@@ -1053,7 +1136,12 @@ impl ManaCost {
         for c in 0..5 {
             let n = part.twobrid[c].min(self.twobrid[c]);
             paid.twobrid[c] -= n;
-            moved += n;
+            let reached = n.min(u32::from(self.less_on[c]));
+            paid.less_on[c] -= reached as u8;
+            moved += n - paid.free_twobrids(reached);
+        }
+        if paid.less_on == [0; 5] {
+            paid.less = 0;
         }
         paid.generic = self.generic + moved;
         if part.x > 0 && (any_type || self.x_mana.types & 0b1_1111 != 0) {
@@ -1076,7 +1164,7 @@ impl ManaCost {
     /// count a game reaches: 32-bit counts, plain arithmetic; the bytes (X symbols, hybrid Phyrexian ones) only printed mana
     /// costs and the {X} of a cost add to (KI-181).
     pub const fn plus(&self, other: &ManaCost) -> ManaCost {
-        let ManaCost { generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x: _, hybrid_phyrexian, x_defined } = *other;
+        let ManaCost { generic, snow, symbols, hybrid, twobrid, less, less_on, phyrexian, x, x_mana, not_x: _, hybrid_phyrexian, x_defined } = *other;
         // An {X} the text defines is added only to others it defines (costs to attack, each with its own X): one beside an X
         // still to be announced would leave the sum's X neither.
         debug_assert!(self.x == 0 || x == 0 || self.x_defined == x_defined, "a defined X added to one announced");
@@ -1092,6 +1180,7 @@ impl ManaCost {
         }
         sum.snow += snow;
         sum.x += x;
+        sum.less += less;
         let mut i = 0;
         while i < 6 {
             sum.symbols[i] += symbols[i];
@@ -1100,6 +1189,7 @@ impl ManaCost {
         let mut i = 0;
         while i < 5 {
             sum.twobrid[i] += twobrid[i];
+            sum.less_on[i] += less_on[i];
             sum.phyrexian[i] += phyrexian[i];
             i += 1;
         }
@@ -1117,13 +1207,15 @@ impl ManaCost {
     /// field named as in `plus`. `None` where a count kept in a byte would pass it - {X} symbols, or hybrid Phyrexian ones
     /// of one pair - which no printed cost paid over comes to (KI-181): never a smaller cost than `n` payments.
     pub fn times(&self, n: u32) -> Option<ManaCost> {
-        let ManaCost { generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x, hybrid_phyrexian, x_defined } = *self;
+        let ManaCost { generic, snow, symbols, hybrid, twobrid, less, less_on, phyrexian, x, x_mana, not_x, hybrid_phyrexian, x_defined } = *self;
         let mut out = ManaCost {
             generic: generic * n,
             snow: snow * n,
             symbols: symbols.map(|s| s * n),
             hybrid: hybrid.times(n),
             twobrid: twobrid.map(|s| s * n),
+            less: u8::try_from(u32::from(less) * n).ok()?,
+            less_on: [0; 5],
             phyrexian: phyrexian.map(|s| s * n),
             x: u8::try_from(u32::from(x) * n).ok()?,
             x_mana,
@@ -1132,6 +1224,9 @@ impl ManaCost {
             x_defined,
         };
         for (out, &k) in out.hybrid_phyrexian.iter_mut().zip(&hybrid_phyrexian) {
+            *out = u8::try_from(u32::from(k) * n).ok()?;
+        }
+        for (out, &k) in out.less_on.iter_mut().zip(&less_on) {
             *out = u8::try_from(u32::from(k) * n).ok()?;
         }
         Some(out)
@@ -2281,8 +2376,8 @@ pub enum Keyword {
     /// abilities" takes it from a creature, and one granted later is kept. It changes the damage assigned and nothing else:
     /// everything that reads power, a fight included, reads its real power (Streetwise Negotiator's ruling). Where it is no
     /// ability of the creature - "each creature you control assigns", "equipped creature assigns" - it is that permanent's
-    /// `CardDef::damage_by_toughness`, or a player's `EffectKind::CreaturesAssignDamageByToughness`; `static_rules::combat_damage_of`
-    /// reads all three.
+    /// `CardDef::damage_by_toughness`, a player's `EffectKind::CreaturesAssignDamageByToughness`, or a resolved rule about the
+    /// creature, `LastingRuleKind::AssignsDamageByToughness`; `static_rules::combat_damage_of` reads all four.
     AssignsDamageByToughness = 60,
     /// Suspend (CR 702.62a): a card has it by the suspend it prints (`CardDef::suspend`, which holds its number and cost, for
     /// the static ability that exiles it from the hand), or gains it - Delay's "if it doesn't have suspend, it gains suspend",
@@ -2347,6 +2442,10 @@ pub enum Keyword {
     /// not their planeswalkers and battles. Where it is no ability of the creature - "it can't attack you" for as long as an
     /// effect lasts - it is `EffectKind::CantAttackPlayer`, which holds whatever abilities it loses.
     CantAttackItsOwner = 94,
+    /// "Untap this land during each other player's untap step" (CR 502.3), granted with "has" (Urban Burgeoning; CR 113.1a), so the
+    /// layers decide whether the permanent has it (CR 613.1f) and "loses all abilities" takes it. A permanent's printed one, and
+    /// a rule about other permanents (Seedborn Muse), is `CardDef::untap_in_others_untap_steps`.
+    UntapsInOthersUntapSteps = 95,
 }
 
 impl Keyword {
@@ -3127,6 +3226,12 @@ impl AbilityRef {
     /// [this]" (`Playable::ExiledWith`), as a play or cast by it is made by (`Grant`). One ability may give that beside a permission
     /// for one card (Court of Locthwain's, CR 601.3), and a card both cover is cast by the one its caster chooses (CR 601.2b).
     pub const AMONG_EXILED: u8 = 159;
+    /// Before it, no card's delayed ability either: a permission to cast a foretold card for its foretell cost (CR 702.143a,
+    /// `Foretell::Printed`), as a cast by it is made by (`Grant`), which is how "if this spell was foretold" knows it.
+    pub const FORETOLD: u8 = 158;
+    /// And one to cast it for the other foretell cost an effect gave it (`Foretell::ManaCostLess`): a card may have both, and
+    /// its owner chooses which to cast it for (CR 601.2b).
+    pub const FORETOLD_FOR_LESS: u8 = 157;
     /// The band a card's rules beside its abilities are named in, each a static ability of the card (or, for a list of
     /// what a resolved spell or ability of it does for a duration, that effect's rule) with no place in an ability list:
     /// the kth of them, counted through the kinds of `cantrip_api::RuleList` in order and each kind's list in order
@@ -3299,7 +3404,22 @@ impl AbilityRef {
     }
 
     pub fn is_delayed(self) -> bool {
-        self.index >= AbilityRef::DELAYED && self.index != AbilityRef::AMONG_EXILED && self.as_rule().is_none()
+        self.index >= AbilityRef::DELAYED && !(AbilityRef::FORETOLD_FOR_LESS..=AbilityRef::AMONG_EXILED).contains(&self.index) && self.as_rule().is_none()
+    }
+
+    /// The permission an ability of `card` gave to cast a foretold card for its own foretell cost (`FORETOLD`).
+    pub fn foretold(card: CardId) -> AbilityRef {
+        AbilityRef { card, index: AbilityRef::FORETOLD }
+    }
+
+    /// The permission an ability of `card` gave to cast a foretold card for its mana cost reduced (`FORETOLD_FOR_LESS`).
+    pub fn foretold_for_less(card: CardId) -> AbilityRef {
+        AbilityRef { card, index: AbilityRef::FORETOLD_FOR_LESS }
+    }
+
+    /// Whether this is a permission to cast a foretold card for a foretell cost (CR 702.143a).
+    pub fn is_foretold(self) -> bool {
+        matches!(self.index, AbilityRef::FORETOLD | AbilityRef::FORETOLD_FOR_LESS)
     }
 
     /// The permission an ability of `card` gave to play cards exiled with an object (`AMONG_EXILED`).
@@ -3419,7 +3539,7 @@ mod tests {
         };
         let derived = {
             use std::hash::{Hash, Hasher};
-            let ManaCost { generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x, hybrid_phyrexian, x_defined: _ } = undefined;
+            let ManaCost { generic, snow, symbols, hybrid, twobrid, less: _, less_on: _, phyrexian, x, x_mana, not_x, hybrid_phyrexian, x_defined: _ } = undefined;
             let mut h = std::collections::hash_map::DefaultHasher::new();
             (generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x, hybrid_phyrexian).hash(&mut h);
             h.finish()
@@ -3768,6 +3888,46 @@ mod tests {
         let colorless_white = ManaCost { hybrid: Hybrids::of(&[(Mana::C, Mana::W)]), ..ManaCost::ZERO };
         assert_eq!((colorless_white.mana_value(), colorless_white.colors()), (1, ColorSet::NONE.with(Color::White)));
         assert_eq!(colorless_white.to_string(), "{C/W}");
+    }
+
+    /// CR 118.7a, 601.2b, 601.2f: a cost reduced by generic mana takes what its own generic mana leaves off its {2/C} symbols
+    /// announced as {2}, and off no mana added beside it - a symbol of another cost, a tax - for every way to announce them; and
+    /// where any mana pays the symbols (CR 609.4b), it comes to the cheapest of those ways.
+    #[test]
+    fn a_generic_reduction_reaches_the_symbols_of_its_cost_announced_as_generic() {
+        for (generic, base) in [(0, [0, 0, 0, 3, 0]), (1, [0, 1, 0, 1, 1]), (0, [1, 0, 0, 0, 0]), (3, [0, 0, 2, 0, 0])] {
+            for beside in [[0u32; 5], [0, 1, 0, 1, 0], [0, 0, 0, 2, 0]] {
+                for less in 0..=8 {
+                    let cost = ManaCost { generic, twobrid: base, ..ManaCost::ZERO };
+                    let (reduced, for_x) = cost.reduced_by_generic(less);
+                    assert_eq!((for_x, reduced.mana_value() + generic - reduced.generic), (0, cost.mana_value()));
+                    let total = reduced.plus(&ManaCost { generic: 1, twobrid: beside, ..ManaCost::ZERO });
+                    let left = less.saturating_sub(generic);
+                    let own = generic.saturating_sub(less) + 1;
+                    let n = total.twobrids() as usize;
+                    let colors: Vec<usize> = (0..5).flat_map(|c| std::iter::repeat_n(c, total.twobrid[c] as usize)).collect();
+                    let mut cheapest = u32::MAX;
+                    for mask in 0u32..1 << n {
+                        let ways: Vec<bool> = (0..n).map(|i| mask & 1 << i != 0).collect();
+                        let mut as_generic = [0u32; 5];
+                        ways.iter().zip(&colors).filter(|&(&way, _)| way).for_each(|(_, &c)| as_generic[c] += 1);
+                        let reached: u32 = (0..5).map(|c| as_generic[c].min(base[c])).sum();
+                        let mut expected = ManaCost { generic: own + 2 * as_generic.iter().sum::<u32>() - left.min(2 * reached), ..ManaCost::ZERO };
+                        for c in 0..5 {
+                            expected.symbols[c] = total.twobrid[c] - as_generic[c];
+                        }
+                        assert_eq!(total.with_twobrids_paid(&ways), expected, "{total:?} {ways:?}");
+                        cheapest = cheapest.min(expected.mana_value());
+                    }
+                    let cheapest = ManaCost { generic: cheapest, ..ManaCost::ZERO };
+                    assert_eq!(total.paid_with_any_color(), cheapest, "{total:?}");
+                    assert_eq!(total.paid_with_any_type(), cheapest);
+                    assert_eq!(total.paid_with_any_on(&total, true), cheapest);
+                }
+            }
+        }
+        // With an {X} the rest of the reduction is given beside the cost, for X.
+        assert_eq!(ManaCost { generic: 1, x: 1, ..ManaCost::ZERO }.reduced_by_generic(3), (ManaCost { x: 1, ..ManaCost::ZERO }, 2));
     }
 
     /// CR 122.1: every kind of counter is named once, as Oracle text writes it, and the scenario dump's token for it is its

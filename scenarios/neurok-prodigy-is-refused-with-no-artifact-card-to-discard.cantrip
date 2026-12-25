@@ -1,0 +1,44 @@
+# Neurok Prodigy's ability needs an artifact card to discard: with only lands in hand on turn 7, the ability is not offered.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Neurok Prodigy
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Neurok Prodigy.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Neurok Prodigy.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Neurok Prodigy

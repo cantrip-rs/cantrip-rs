@@ -1,0 +1,83 @@
+# Heartless Conscription exiles a creature land and lets Bot1 play it. Mutavault is played on turn 3, then on turn 5 Mox Emerald's green pays
+# for "{1}: Mutavault becomes a 2/2 creature until end of turn", which resolves before Heartless Conscription is cast. Black Lotus, Sol
+# Ring, Mox Jet, Mox Ruby and a Swamp pay the eight mana of Heartless Conscription, as in the other Heartless scenario. Heartless exiles the
+# creature Mutavault and itself. Bot1 then plays Mutavault from exile on turn 7 as its land drop: the permission covers a land play, which
+# is refused if the permission is only for casting.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Sol Ring
+Black Lotus
+Heartless Conscription
+Mutavault
+Swamp
+Mountain x30
+
+[Bot2 Deck]
+Mountain x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mutavault.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes a 2/2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Heartless Conscription.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Exile.Heartless Conscription.Cast
+Bot1.Exile.Mutavault.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Pearl; Mox Emerald; Sol Ring; Swamp; Mutavault
+Bot1.Graveyard = Black Lotus
+Exile.Count = 1

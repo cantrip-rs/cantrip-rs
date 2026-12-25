@@ -1,0 +1,11 @@
+{
+  "name": "Centaur Veteran",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Centaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\n{G}, Discard a card: Regenerate this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

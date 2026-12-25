@@ -1,0 +1,52 @@
+# Knight of Dawn's Light's replacement (CR 614.1a) makes Kjeldoran Gargoyle's damage gain 4 instead of 3: "you gain that much life plus 1". Cast on
+# turn 3 (drawn that turn), the Knight does not attack. The Gargoyle attacks alone and deals 3 first-strike damage (20 -> 24); Bot2 goes to 17.
+
+[Bot1 Deck]
+Kjeldoran Gargoyle
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Gleemox
+Knight of Dawn's Light
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kjeldoran Gargoyle.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Knight of Dawn's Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kjeldoran Gargoyle)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 17
+Bot1.Battlefield.Knight of Dawn's Light.Power = 2

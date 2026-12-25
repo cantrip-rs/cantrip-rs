@@ -1,0 +1,41 @@
+# Bitterheart Witch dies and Bot1 declines "you may search": no search, no shuffle, and no Curse enters.
+
+[Bot1 Deck]
+Gleemox x5
+Bitterheart Witch
+Murder
+Island x3
+Curse of Predation
+Control Magic
+Curse of Opulence
+Grievous Wound
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Bitterheart Witch.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Bitterheart Witch)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Target(Bot2)
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot1.Library.Count = 15

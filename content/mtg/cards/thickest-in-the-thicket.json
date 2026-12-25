@@ -1,0 +1,6 @@
+{
+  "name": "Thickest in the Thicket",
+  "manaCost": "{3}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, put X +1/+1 counters on target creature, where X is that creature's power.\nAt the beginning of your end step, draw two cards if you control the creature with the greatest power or tied for the greatest power."
+}

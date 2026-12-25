@@ -1,0 +1,43 @@
+# Angel of Destiny's end-step trigger needs at least 15 life more than the starting life total: Bot1 starts at 30 (starting life
+# 20) and its double-strike hits gain 4 to 34, 14 above, so the beginning of its end step passes with nothing happening and the
+# game goes on (Result = InProgress).
+
+[Life]
+Bot1: 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Angel of Destiny
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Angel of Destiny)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 34
+Bot2.Life = 20

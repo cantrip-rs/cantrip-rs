@@ -1,0 +1,56 @@
+# Fallaji Dragon Engine cast in full for {8} (no Prototype): Mana Crypt (CC), three moxes (W, B, R) and Black Lotus (3 blue) make exactly
+# eight. With only Mana Crypt's two mana the cast is refused, and with four mana but no red
+# the prototype cast ({2}{R}) is refused. The permanent is the printed 5/5 colourless flier with mana value 8; it is not prototyped (CR 719.3).
+
+[Bot1 Deck]
+Mana Crypt
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Fallaji Dragon Engine
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+! Bot1.Hand.Fallaji Dragon Engine.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Fallaji Dragon Engine.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Fallaji Dragon Engine.Cast
+? Stack.Fallaji Dragon Engine.ManaValue = 8
+? Stack.Fallaji Dragon Engine.Prototyped = (absent)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fallaji Dragon Engine.Power = 5
+? Bot1.Battlefield.Fallaji Dragon Engine.Toughness = 5
+? Bot1.Battlefield.Fallaji Dragon Engine.Colors = (absent)
+? Bot1.Battlefield.Fallaji Dragon Engine.ManaValue = 8
+? Bot1.Battlefield.Fallaji Dragon Engine.Prototyped = (absent)
+? Bot1.Battlefield.Fallaji Dragon Engine.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Ruby; Mox Pearl; Mox Jet; Fallaji Dragon Engine
+Bot1.Battlefield.Fallaji Dragon Engine.Power = 5
+Bot1.Battlefield.Fallaji Dragon Engine.Toughness = 5
+Bot1.Battlefield.Fallaji Dragon Engine.Colors = (absent)
+Bot1.Battlefield.Fallaji Dragon Engine.ManaValue = 8
+Bot1.Battlefield.Fallaji Dragon Engine.Prototyped = (absent)
+Bot1.Battlefield.Fallaji Dragon Engine.Keywords = Flying
+Bot1.Mana =

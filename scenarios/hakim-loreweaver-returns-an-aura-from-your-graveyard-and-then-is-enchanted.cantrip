@@ -1,0 +1,64 @@
+# Hakim, Loreweaver ({U}{U}: Return target Aura card from your graveyard to the battlefield attached to Hakim) in Bot1's
+# upkeep: the Careful Study in that graveyard is no Aura and Bot2's Pacifism is in another graveyard, so neither is a target.
+# Holy Strength comes back attached to Hakim (2/4), now 3/6. Hakim is then enchanted, so with {U}{U} left and Flight still in
+# the graveyard the ability is refused.
+
+[Bot1 Deck]
+Hakim, Loreweaver
+Black Lotus x3
+Careful Study
+Holy Strength
+Flight
+Island x20
+
+[Bot2 Deck]
+Careful Study
+Mox Sapphire
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hakim, Loreweaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength; Flight)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Pacifism; Island)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Hakim, Loreweaver.Activate(Bot1.Graveyard.Careful Study; Ability: Return target Aura)
+! Bot1.Battlefield.Hakim, Loreweaver.Activate(Bot2.Graveyard.Pacifism; Ability: Return target Aura)
+Bot1.Battlefield.Hakim, Loreweaver.Activate(Bot1.Graveyard.Holy Strength; Ability: Return target Aura)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hakim, Loreweaver.Power = 3
+? Bot1.Battlefield.Hakim, Loreweaver.Toughness = 6
+? Bot1.Mana = {U}{U}
+! Bot1.Battlefield.Hakim, Loreweaver.Activate(Bot1.Graveyard.Flight; Ability: Return target Aura)
+
+[Expect]
+Bot1.Battlefield = Island; Hakim, Loreweaver; Holy Strength
+Bot1.Graveyard = Black Lotus; Careful Study; Flight; Black Lotus; Black Lotus

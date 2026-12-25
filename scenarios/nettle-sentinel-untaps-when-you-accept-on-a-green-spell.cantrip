@@ -1,0 +1,51 @@
+# Nettle Sentinel: "This creature doesn't untap during your untap step." and "Whenever you cast a green spell, you may untap this
+# creature." Nettle attacks on turn 3 and is still tapped at turn 5's untap step (CR 502.3). Casting Llanowar Elves (green) asks
+# whether to untap it on resolution of the trigger, and accepting untaps it (CR 603.3, 608.2d).
+
+[Bot1 Deck]
+Nettle Sentinel
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Nettle Sentinel.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nettle Sentinel > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Nettle Sentinel.Tapped = true
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Nettle Sentinel.Tapped = true
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nettle Sentinel.Tapped = false
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Nettle Sentinel.Tapped = false

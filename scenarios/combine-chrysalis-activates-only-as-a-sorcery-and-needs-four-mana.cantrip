@@ -1,0 +1,61 @@
+# Combine Chrysalis: "Activate only as a sorcery." and {2}{G}{U} needs four mana. On turn 7 Plains, Forest and Island (three) are not
+# enough and the ability is refused. On turn 8, the opponent's turn, four lands are untapped and the ability is still refused, as a
+# sorcery. On turn 9 it is paid exactly and makes the 4/4 Beast, and the Clue is sacrificed.
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Forest
+Island
+Combine Chrysalis
+Forest
+Island
+Forest
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Combine Chrysalis.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Combine Chrysalis.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+! Bot1.Battlefield.Combine Chrysalis.Activate(Sacrifice: Clue Token)
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Combine Chrysalis.Activate(Sacrifice: Clue Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Beast Token.Power = 4
+Bot1.Battlefield.Beast Token.Toughness = 4
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Combine Chrysalis.Tapped = true
+Bot1.Life = 20

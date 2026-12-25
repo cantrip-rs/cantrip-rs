@@ -1,0 +1,6 @@
+{
+  "name": "Origin Spellbomb",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}, Sacrifice this artifact: Create a 1/1 colorless Myr artifact creature token.\nWhen this artifact is put into a graveyard from the battlefield, you may pay {W}. If you do, draw a card."
+}

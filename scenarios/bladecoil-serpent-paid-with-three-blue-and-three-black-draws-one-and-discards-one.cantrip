@@ -1,0 +1,41 @@
+# Bladecoil Serpent: "for each {U}{U} spent to cast it, draw a card" and "for each {B}{B} spent to cast it, each opponent
+# discards a card." {U}{U}{U}{B}{B}{B} holds one pair of each color, the odd mana counting for nothing: Bot1 draws one card
+# and Bot2 discards one. No {R}{R} was spent, so it gets no bonus and no keyword.
+
+[Bot1 Deck]
+Bladecoil Serpent
+Black Lotus
+Black Lotus
+Shock x4
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bladecoil Serpent.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mountain; Shock; Shock; Shock; Shock
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Bladecoil Serpent.Power = 5
+Bot1.Battlefield.Bladecoil Serpent.Keywords = (absent)

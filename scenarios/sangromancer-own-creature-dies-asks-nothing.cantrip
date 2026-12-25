@@ -1,0 +1,43 @@
+# Sangromancer, "Whenever a creature an opponent controls dies, you may gain 3 life." Bot1 casts Memnite on turn 1 and Sangromancer on turn 3
+# (Black Lotus BBB and a Swamp, {2}{B}{B}), then Bolts its own Memnite with the Mountain on turn 3. Its controller's creature dying gives no
+# trigger, so there is no question and Bot1 stays at 20; Black Lotus, Lightning Bolt and Memnite are in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Lightning Bolt
+Mountain
+Sangromancer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sangromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Sangromancer.Keywords = Flying

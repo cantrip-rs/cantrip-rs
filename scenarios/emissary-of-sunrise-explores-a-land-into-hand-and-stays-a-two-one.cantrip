@@ -1,0 +1,44 @@
+# Emissary of Sunrise (2/1, first strike): "When this creature enters, it explores." (CR 701.44a) Three Moxen pay {2}{W}; the Emissary
+# enters, and the Plains on top of Bot1's library is a land card, so it goes into the hand and the Emissary gets no +1/+1 counter:
+# it stays a 2/1 with first strike, and nothing is asked of Bot1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Emissary of Sunrise
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Emissary of Sunrise.Cast
+! Bot1.Accept
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Emissary of Sunrise.Power = 2
+Bot1.Battlefield.Emissary of Sunrise.Toughness = 1
+Bot1.Battlefield.Emissary of Sunrise.Keywords = FirstStrike
+Bot1.Battlefield.Emissary of Sunrise.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand = Island; Island; Island; Plains
+Bot1.Revealed = Plains
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 0
+Stack.Count = 0

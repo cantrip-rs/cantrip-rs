@@ -8,11 +8,9 @@ use cantrip_oracle as oracle;
 fn delayed_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(&it) = g.event_objects(item).first() else { return Ok(()) };
     let mut doomed = history::creatures_blocked_by_this_turn(g, it);
-    for record in g.history().select(EventQuery::kind(EventMask::BLOCKS).object(it).this_turn()) {
-        if let Event::Blocks { blocker, attacker, .. } = record.event {
-            if attacker == it && !doomed.contains(&blocker) && g.state().battlefield().contains(&blocker) && g.chars(blocker).is(CardType::Creature) {
-                doomed.push(blocker);
-            }
+    for blocker in history::creatures_that_blocked_this_turn(g, it) {
+        if !doomed.contains(&blocker) {
+            doomed.push(blocker);
         }
     }
     g.destroy_all(&doomed);

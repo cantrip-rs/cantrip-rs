@@ -1,0 +1,8 @@
+{
+  "name": "Tyrant of Discord",
+  "manaCost": "{4}{R}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "When this creature enters, target opponent chooses a permanent they control at random and sacrifices it. If a nonland permanent is sacrificed this way, repeat this process."
+}

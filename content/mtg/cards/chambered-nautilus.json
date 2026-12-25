@@ -1,0 +1,8 @@
+{
+  "name": "Chambered Nautilus",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Nautilus Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes blocked, you may draw a card."
+}

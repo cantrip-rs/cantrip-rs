@@ -1,0 +1,51 @@
+# Smelt-Ward Minotaur's trigger fires when Bot1 casts Shock, an instant, during Bot2's turn 6, and targets Bot2's Ornithopter (the only
+# creature Bot2 controls): "can't block this turn" (CR 509.1b). Blocking is all that is stopped, so Ornithopter still attacks Bot1 on
+# turn 6 (CR 508.1a) and is tapped by it. Shock deals 2 to Bot2, from 20 to 18.
+
+[Bot1 Deck]
+Smelt-Ward Minotaur
+Mox Ruby
+Shock
+Mountain x2
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smelt-Ward Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Attack(Ornithopter > Bot1)
+[T6 Bot2.EndCombat]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Ornithopter.Tapped = true

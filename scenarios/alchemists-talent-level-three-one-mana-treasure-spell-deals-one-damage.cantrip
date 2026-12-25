@@ -1,0 +1,67 @@
+# At level 3 a spell cast with mana from a Treasure deals damage equal to its mana value (CR 603.2, 120.3a), even when that value is
+# only 1. Bot1 reaches level 3 on turn 5, paying the level 3 cost with lands and Mox, then casts Llanowar Elves (mana value 1) with
+# one mana from a Treasure; Bot2 loses 1 life.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Alchemist's Talent
+Forest
+Forest
+Forest
+Island
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Alchemist's Talent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Alchemist's Talent.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alchemist's Talent.ClassLevel = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Alchemist's Talent.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alchemist's Talent.ClassLevel = 3
+Bot1.Battlefield.Treasure Token#2.Activate(Ability: Add two; Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Alchemist's Talent.ClassLevel = 3
+Bot1.Battlefield.Llanowar Elves.Power = 1

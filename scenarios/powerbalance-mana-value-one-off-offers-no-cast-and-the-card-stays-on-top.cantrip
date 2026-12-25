@@ -1,0 +1,35 @@
+# Powerbalance: Bot2 casts Llanowar Elves (mana value 1). Bot1's top card is Grizzly Bears, mana value 2 - one off - so the reveal
+# is made but nothing is offered to be cast, and the revealed Grizzly Bears stays on top of Bot1's library.
+[Bot1 Deck]
+Black Lotus
+Powerbalance
+Mountain
+Island x4
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x6
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Powerbalance.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Powerbalance
+Bot1.Library.Top = Grizzly Bears
+Bot1.Revealed = Grizzly Bears

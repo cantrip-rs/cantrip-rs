@@ -1,0 +1,50 @@
+# Arcum Dagsson: the search doesn't depend on the sacrifice (the 2020-08-07 ruling). Bot2's Tamiyo, Collector of Tales keeps abilities
+# Bot2's opponents control from making Bot2 sacrifice permanents, so the Memnite stays, and Bot2 may still search and finds Sol Ring.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Arcum Dagsson
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Sapphire
+Tamiyo, Collector of Tales
+Swamp x6
+Sol Ring
+Swamp x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Arcum Dagsson)
+Bot2.Choose(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tamiyo, Collector of Tales.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arcum Dagsson.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot2.Search(Sol Ring)
+
+[Expect]
+Bot2.Battlefield = Memnite; Mox Sapphire; Sol Ring; Tamiyo, Collector of Tales
+Bot2.Graveyard = Black Lotus

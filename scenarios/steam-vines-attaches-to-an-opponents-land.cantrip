@@ -1,0 +1,41 @@
+# Steam Vines: the destroyed land's controller chooses any land, including one an opponent controls (CR 303.4). Bot1 attaches the Aura
+# to Bot2's Island; Bot1 takes 1 damage from the Aura, and the Island is then under Bot1's Aura, not Bot2's.
+
+[Bot1 Deck]
+Steam Vines
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Steam Vines.Cast(Bot1.Battlefield.Mountain#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Bot2.Battlefield.Island)
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot1.Battlefield.Steam Vines.AttachedTo = Island
+
+[Expect]
+Bot1.Battlefield.Steam Vines.AttachedTo = Island

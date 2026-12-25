@@ -1,0 +1,28 @@
+# Urban Utopia's granted "{T}: Add one mana of any color" is a tap ability (CR 602.2, 605.1a): once the enchanted Forest is tapped for
+# it, the Forest cannot tap again that turn.
+
+[Bot1 Deck]
+Urban Utopia
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Urban Utopia.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: Add one mana of any color; Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Forest.Activate(Ability: Add one mana of any color; Color: Blue)
+! Bot1.Battlefield.Forest.Activate(Ability: Add {G})
+
+[Expect]
+Bot1.Battlefield.Urban Utopia.AttachedTo = Forest

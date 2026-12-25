@@ -1,0 +1,51 @@
+# Frodo Baggins enters first (Bot1's Ring-bearer: Frodo, the only creature). Turn 3 Bot1 plays Belladonna Took, a legendary creature,
+# paid by two Plains: Frodo's trigger ("another legendary creature you control enters") asks Bot1 for the Ring-bearer, and Belladonna
+# is chosen, so it is the Ring-bearer and RingTempted reads 2. Belladonna's own token trigger is not involved.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Emerald
+Mox Pearl
+Frodo Baggins
+Belladonna Took
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Frodo Baggins.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Frodo Baggins)
+? Bot1.RingTempted = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Belladonna Took.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Belladonna Took)
+? Bot1.RingTempted = 2
+? Bot1.Battlefield.Belladonna Took.RingBearer = true
+
+[Expect]
+Bot1.Battlefield.Belladonna Took.RingBearer = true
+Bot1.Emblems = The Ring

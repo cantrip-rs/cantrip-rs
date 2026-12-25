@@ -1,0 +1,33 @@
+# Death Cultist ({B} 1/1): "Sacrifice this creature: Target player loses 1 life and you gain 1 life." Turn 1: a Swamp pays {B}. Turn 3: the Cultist is sacrificed to
+# drain Bot2 (20 -> 19) and Bot1 gains 1 (20 -> 21). The Cultist is gone.
+
+[Bot1 Deck]
+Death Cultist
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Death Cultist.Activate(Ability: loses 1 life and you gain 1; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot1.Battlefield.Death Cultist = (absent)

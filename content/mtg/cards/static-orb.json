@@ -1,0 +1,6 @@
+{
+  "name": "Static Orb",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "As long as this artifact is untapped, players can't untap more than two permanents during their untap steps."
+}

@@ -1,0 +1,82 @@
+# Foe-Razer Regent and Ulvenwald Tracker ("{1}{G}, {T}: Target creature you control fights another target creature"). In
+# turn 5's end step Bot1's Memnite (1/1) fights its own Phyrexian Walker (0/3). Bot1 controls both, so each is to get two
+# counters at the beginning of the next end step: this one has begun, so that is turn 6's (CR 603.7b). Bot2 returns the
+# Walker to hand on turn 6 first, so only Memnite gets them. The Regent did not fight.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Foe-Razer Regent
+Mox Emerald
+Mox Emerald
+Ulvenwald Tracker
+Memnite
+Phyrexian Walker
+Forest x12
+
+[Bot2 Deck]
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Foe-Razer Regent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Ulvenwald Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Ulvenwald Tracker.Activate
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Foe-Razer Regent; Foe-Razer Regent)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Damage = 1
+? Turn = 5
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Phyrexian Walker)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Foe-Razer Regent.Counters.PlusOnePlusOne = (absent)

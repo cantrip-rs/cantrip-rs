@@ -1,0 +1,49 @@
+# Greel, Mind Raker with X = 0 costs {B}, the tap and two cards. With one card in hand on turn 3 the cost cannot be paid (CR
+# 118.3); with two on turn 5 it can, and the target discards nothing.
+[Bot1 Deck]
+Greel, Mind Raker
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Memnite
+Ornithopter
+Shock
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Greel, Mind Raker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Hand = Shock
+! Bot1.Battlefield.Greel, Mind Raker.Activate(X: 0; Bot2; Cost: short)
+? Turn = 3
+? Step = Main1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Greel, Mind Raker.Activate(X: 0; Bot2)
+Bot1.Choose(Shock; Unsummon)
+? Bot1.Hand =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+? Turn = 5
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard =

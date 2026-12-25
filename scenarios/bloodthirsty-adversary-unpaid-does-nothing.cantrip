@@ -1,0 +1,32 @@
+# Bot1 could pay and doesn't: no counter, nothing exiled, no second ability.
+
+[Bot1 Deck]
+Black Lotus x3
+Lightning Bolt
+Bloodthirsty Adversary
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodthirsty Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Bloodthirsty Adversary.Power = 2
+Exile.Count = 0
+Bot1.Graveyard.Count = 3
+Bot2.Life = 17

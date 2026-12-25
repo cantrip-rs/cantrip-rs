@@ -1,0 +1,8 @@
+{
+  "name": "Elektra, Femme Fatale",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human Assassin Hero",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When Elektra enters, you may have her deal 2 damage to you. When you do, she deals 4 damage to target creature."
+}

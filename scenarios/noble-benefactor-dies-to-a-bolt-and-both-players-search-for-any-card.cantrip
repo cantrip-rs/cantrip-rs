@@ -1,0 +1,59 @@
+# Noble Benefactor dies to Bot2's Lightning Bolt on turn 2 (Bot2 is the active player). Bot2 is asked first and finds a
+# Mountain, then Bot1 finds the Lightning Bolt (CR 101.4). While Bot1 is choosing, Bot2 has not yet shuffled: the cards go to
+# the hands together, and then each player who searched shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Noble Benefactor
+Island
+Island
+Island
+Island
+Island
+Island x10
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Noble Benefactor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Noble Benefactor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Search(Mountain)
+? Bot2.Shuffles = 0
+Bot1.Accept
+Bot1.Search(Lightning Bolt)
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Graveyard = Noble Benefactor; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Lightning Bolt
+Bot1.Shuffles = 1
+Bot2.Battlefield = Mountain
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Shuffles = 1
+Bot1.Revealed = (absent)
+Bot2.Revealed = (absent)

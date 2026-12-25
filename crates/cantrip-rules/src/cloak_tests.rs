@@ -15,13 +15,15 @@ static BEAST: CardDef = CardDef {
     ..CardDef::BLANK
 };
 static BOLT: CardDef = CardDef { name: "Cloak Test Bolt", cost: generic(1), types: TypeSet::of(&[CardType::Instant]), ..CardDef::BLANK };
+/// What an effect that lists the characteristics of a face-down permanent says it is (CR 708.2a).
+static PERFORMER: CardDef = CardDef { name: "", has_cost: false, types: TypeSet::of(&[CardType::Creature]), power: Some(3), toughness: Some(3), face_down: true, ..CardDef::BLANK };
 
 const YOU: PlayerId = PlayerId(0);
 const THEM: PlayerId = PlayerId(1);
 
 /// Your precombat main phase, with a Beast and a Bolt on top of your library and a Bolt of theirs in their hand.
 fn game() -> (Game, ObjectId, ObjectId, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAST, &BOLT])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAST, &BOLT, &PERFORMER])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let put = |game: &mut Game, def: &'static CardDef, owner: PlayerId, zone: Zone| {
         let id = game.state.push_obj(Obj::new(table.id_of(def), owner, zone));
@@ -219,4 +221,23 @@ fn only_face_down_values_with_the_action_are_turned_face_up_and_losing_abilities
     cx.st().zone_push(Zone::BATTLEFIELD, humbler);
     cx.st().see_statics();
     assert!(turns_face_up(&cx, manifested) && !turns_face_up(&cx, turned));
+}
+
+#[test]
+fn a_card_put_onto_the_battlefield_face_down_as_an_effect_says_is_that_until_it_leaves() {
+    let (mut game, beast, bolt, _) = game();
+    let values = game.cards.id_of(&PERFORMER);
+    let mut cx = cx(&mut game);
+    for card in [beast, bolt] {
+        let down = cantrip_api::Game::put_onto_battlefield_face_down_as(&mut cx, card, YOU, values).expect("nothing is asked").expect("it enters face down");
+        let c = cx.chars(down);
+        assert_eq!((c.power, c.toughness, cx.chars(down).name), (Some(3), Some(3), ""));
+        assert!(c.is(CardType::Creature) && !c.is(CardType::Instant) && c.colors.is_empty());
+        assert_eq!(cantrip_api::Query::mana_value(&cx, down), 0);
+        assert!(cx.s().obj(down).face_down && !cx.s().obj(down).tapped);
+        assert!(!offered_face_up(&mut cx, down), "only cloak and manifest let a creature card be turned up for its mana cost");
+        cantrip_api::Game::exile(&mut cx, down);
+        let exiled = cx.s().obj(down).became.expect("it was exiled");
+        assert_ne!(cx.chars(exiled).name, "", "it is its card again");
+    }
 }

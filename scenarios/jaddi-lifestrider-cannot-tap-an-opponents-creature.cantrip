@@ -1,0 +1,49 @@
+# Jaddi Lifestrider: "you may tap any number of untapped creatures you control" (CR 701.26a). Bot2's untapped Ornithopter is not among the
+# creatures Bot1 can choose, so choosing it is refused; Bot1 then chooses Memnite alone: Bot1 gains 2 (20 -> 22), Memnite taps, and
+# Bot2's Ornithopter stays untapped. Jaddi costs {4}{G}: Black Lotus (GGG) and two Forests pay 5.
+
+[Bot1 Deck]
+Jaddi Lifestrider
+Black Lotus
+Memnite
+Forest x3
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Jaddi Lifestrider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false

@@ -1,0 +1,42 @@
+# Whirlwind, Killer Cyclone {2}{R} (CR 508.1m, 603.2): "Whenever one or more creatures YOU control that entered this turn attack a player".
+# An opponent's attack does not trigger it. Turn 1: Whirlwind is cast (Mountain, Mox Ruby, Mox Pearl). Turn 2: Bot2 casts Memnite. Turn 4: Bot2's
+# Memnite (not entered this turn) attacks Bot1. Whirlwind's trigger must not fire, so Bot1's only creature can block: Whirlwind blocks the Memnite
+# and Bot1 stays at 20.
+
+[Bot1 Deck]
+Whirlwind, Killer Cyclone
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Whirlwind, Killer Cyclone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Whirlwind, Killer Cyclone > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20

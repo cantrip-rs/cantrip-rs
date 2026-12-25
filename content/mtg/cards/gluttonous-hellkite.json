@@ -1,0 +1,12 @@
+{
+  "name": "Gluttonous Hellkite",
+  "manaCost": "{X}{X}{B}{R}{G}",
+  "type": "Creature — Dragon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When you cast this spell, each player sacrifices X creatures. This creature enters with two +1/+1 counters on it for each creature sacrificed this way.\nFlying, trample",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

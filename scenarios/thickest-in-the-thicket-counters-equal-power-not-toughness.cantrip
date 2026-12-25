@@ -1,0 +1,43 @@
+# Thickest in the Thicket puts one counter per point of POWER. Savannah Lions (2/1) is Bot1's only creature, so the enters trigger targets it
+# and puts two counters on it: it becomes 4/3. A toughness-based count would give one counter and a 3/2.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Plains
+Forest
+Savannah Lions
+Thickest in the Thicket
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thickest in the Thicket.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Savannah Lions.Toughness = 3

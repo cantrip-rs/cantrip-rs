@@ -1,0 +1,36 @@
+# Furnace Scamp: "Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, this creature deals 3
+# damage to that player." Bot1 casts the 1/1 on turn 1 with a Mountain; on turn 3 it attacks Bot2 unblocked, and Bot1 accepts the
+# sacrifice. Bot2 takes 1 combat damage, then 3 from the sacrificed Scamp (20 to 16), and the Scamp is in Bot1's graveyard.
+
+[Bot1 Deck]
+Mountain
+Furnace Scamp
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Furnace Scamp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Furnace Scamp > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot1.Graveyard = Furnace Scamp

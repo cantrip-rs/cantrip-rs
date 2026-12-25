@@ -1,0 +1,42 @@
+# Compleated Huntmaster's ability (CR 602.1, 701.21a) sacrifices another creature, Grizzly Bears, which is not an artifact. Bot1 casts
+# Black Lotus's three black mana into the Huntmaster on turn 1, then Mox Emerald and Mox Jet pay for the Bears. On turn 3 the Swamp
+# pays {1} and the Bears are chosen as the sacrifice, so Incubate 3 makes an Incubator with three counters.
+# The Huntmaster itself ("another") and the Swamp (no creature or artifact) are refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Compleated Huntmaster
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Compleated Huntmaster.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Compleated Huntmaster.Activate
+! Bot1.Choose(Compleated Huntmaster)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3

@@ -1,0 +1,39 @@
+# Gahiji (4/4, five moxes on turn 1): Gahiji attacks Bot2 and gets +2/+0 from its own trigger, so it is 6/4 and deals 6 (Bot2 20 -> 14).
+# On turn 4 it is 4/4 again.
+
+[Bot1 Deck]
+Gahiji, Honored One
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gahiji, Honored One.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gahiji, Honored One)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Gahiji, Honored One.Power = 6
+? Bot1.Battlefield.Gahiji, Honored One.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Gahiji, Honored One.Power = 4
+Bot1.Battlefield.Gahiji, Honored One.Toughness = 4
+Bot2.Life = 14

@@ -1,0 +1,73 @@
+# Tribute to the World Tree: "Whenever a creature you control enters, draw a card if its power is 3 or greater." Bot1 casts Tribute
+# on turn 5 with three Forests, then casts Centaur Courser (3/3) on turn 7. Its power is 3, so Bot1 draws one card (CR 603.6a, 121.1).
+# Hand: Courser, Grizzly Bears, Island x3 after casting it; the trigger's draw makes five.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Tribute to the World Tree
+Centaur Courser
+Grizzly Bears
+Forest
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Tribute to the World Tree.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Centaur Courser.Power = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0

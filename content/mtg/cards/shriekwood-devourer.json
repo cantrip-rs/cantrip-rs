@@ -1,0 +1,11 @@
+{
+  "name": "Shriekwood Devourer",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Treefolk",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "Trample\nWhenever you attack with one or more creatures, untap up to X lands, where X is the greatest power among those creatures.",
+  "keywords": [
+    "Trample"
+  ]
+}

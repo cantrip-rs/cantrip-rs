@@ -1,0 +1,36 @@
+# Nessian Game Warden: Bot1 plays an Island, not a Forest, so X is 0 and the trigger looks at nothing. The library keeps its three cards.
+
+[Bot1 Deck]
+Nessian Game Warden
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island
+Grizzly Bears
+Serra Angel
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Nessian Game Warden.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Nessian Game Warden.Power = 4
+Bot1.Library = Grizzly Bears; Serra Angel; Island

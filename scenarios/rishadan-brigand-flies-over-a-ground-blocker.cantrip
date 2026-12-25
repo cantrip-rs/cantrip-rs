@@ -1,0 +1,56 @@
+# Rishadan Brigand has flying (its Oracle text). Bot2 has two Forests, too few to pay {3}, so it declines and sacrifices its Ornithopter
+# (CR 118.12a). Its Grizzly Bears stays. On turn 11 the Brigand attacks Bot2 and the Bears, with no flying or reach, may not block it:
+# Bot2 takes 3 and goes to 17.
+
+[Bot1 Deck]
+Island x6
+Rishadan Brigand
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Grizzly Bears
+Forest
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rishadan Brigand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot2.Choose(Ornithopter)
+[T11 Bot1.Main1]
+Bot1.Attack(Rishadan Brigand > Bot2)
+! Bot2.Block(Grizzly Bears > Rishadan Brigand)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rishadan Brigand.Power = 3
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 17

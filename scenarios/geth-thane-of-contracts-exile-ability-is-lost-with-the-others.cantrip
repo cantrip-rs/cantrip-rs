@@ -1,0 +1,66 @@
+# Geth, Thane of Contracts: the returned creature "gains 'If this creature would leave the battlefield, exile it instead ...'", an
+# ability of its own (CR 613.1f). Turn to Frog takes it with the others; the 1/1 is 0/0 under Geth's -1/-1 and dies (CR 704.5f), and
+# with nothing left to replace that it goes to the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Ornithopter
+Geth, Thane of Contracts
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Turn to Frog
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ornithopter
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Geth, Thane of Contracts.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Geth, Thane of Contracts.Activate(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T6 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Exile.Count = 0

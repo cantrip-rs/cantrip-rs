@@ -1,0 +1,11 @@
+{
+  "name": "Skywing Aven",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nDiscard a card: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

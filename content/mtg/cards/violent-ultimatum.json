@@ -1,0 +1,6 @@
+{
+  "name": "Violent Ultimatum",
+  "manaCost": "{B}{B}{R}{R}{R}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy three target permanents."
+}

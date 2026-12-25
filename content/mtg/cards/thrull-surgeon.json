@@ -1,0 +1,8 @@
+{
+  "name": "Thrull Surgeon",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Thrull",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{B}, Sacrifice this creature: Look at target player's hand and choose a card from it. That player discards that card. Activate only as a sorcery."
+}

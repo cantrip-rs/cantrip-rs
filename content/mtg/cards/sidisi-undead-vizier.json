@@ -1,0 +1,11 @@
+{
+  "name": "Sidisi, Undead Vizier",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Zombie Snake",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Deathtouch\nExploit (When this creature enters, you may sacrifice a creature.)\nWhen Sidisi exploits a creature, you may search your library for a card, put it into your hand, then shuffle.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

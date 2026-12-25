@@ -1,0 +1,65 @@
+# Spiteful Banditry ({X}{R}{R}) with X of 0. Bot1's own Memnite dying makes no Treasure. Then two of Bot2's creatures die one after the other in one
+# turn: the first makes a Treasure, and the second triggers nothing ("only once each turn").
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Spiteful Banditry
+Memnite
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Forest x11
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Spiteful Banditry.Cast(X: 0)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+[T5 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Treasure Token#2.Token = true

@@ -1,0 +1,52 @@
+# Nylea, Keen-Eyed's own {G} is one green pip; Nylea's Disciple ({2}{G}{G}) and Grizzly Bears ({1}{G}) add three more, so green devotion
+# is four on turn 5 and Nylea stays an enchantment, not a creature (it is a creature only at devotion five). Black Lotus supplies the mana.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Black Lotus
+Nylea, Keen-Eyed
+Nylea's Disciple
+Grizzly Bears
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nylea, Keen-Eyed.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nylea's Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nylea's Disciple.Power = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Nylea, Keen-Eyed.Types = Enchantment

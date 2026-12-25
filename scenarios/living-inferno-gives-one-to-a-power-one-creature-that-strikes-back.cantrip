@@ -1,0 +1,55 @@
+# Living Inferno (8/5) divides its power, 8, as 1 to Bot2's Ancient Crab (1/5) and 7 to its Ornithopter (0/2): the Ornithopter dies, the Crab survives with 1 damage and deals its power, 1, back, so Living Inferno takes 1. A creature dealt a share of 1 still strikes back (CR 601.2d, 120.3, 608.2h).
+[Bot1 Deck]
+Living Inferno
+Black Lotus x2
+Mox Ruby x2
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Ancient Crab
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Living Inferno.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancient Crab.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Living Inferno.Activate
+Bot1.Divide(Bot2.Battlefield.Ancient Crab: 1; Bot2.Battlefield.Ornithopter: 7)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Ancient Crab.Damage = 1
+Bot1.Battlefield.Living Inferno.Damage = 1
+Bot1.Battlefield.Living Inferno.Tapped = true

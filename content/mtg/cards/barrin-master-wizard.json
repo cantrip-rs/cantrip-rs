@@ -1,0 +1,8 @@
+{
+  "name": "Barrin, Master Wizard",
+  "manaCost": "{1}{U}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}, Sacrifice a permanent: Return target creature to its owner's hand."
+}

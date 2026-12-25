@@ -1,0 +1,52 @@
+# Phyrexian Dreadnought: the sacrifice offers only creatures, so a Gleemox (an artifact, not a creature) cannot be chosen to pay.
+# Bot1 pays with Gleemox on the battlefield, Bot1 cannot choose it, and the Dreadnought pays for itself with its own 12 power.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Alpine Grizzly
+Phyrexian Dreadnought
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Gleemox#2)
+Bot1.Choose(Phyrexian Dreadnought)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Phyrexian Dreadnought = (absent)
+Bot1.Graveyard = Phyrexian Dreadnought

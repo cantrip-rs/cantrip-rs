@@ -1,0 +1,44 @@
+# With no nonland card in the library Goblin Machinist's ability reveals the whole library, X is 0, and every card is put back
+# in the order Bot1 chooses. Before that, four green mana do not pay "{2}{R}"; with a red one it is paid.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Goblin Machinist
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Mountain
+Island
+Forest
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Machinist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Goblin Machinist.Activate(Cost: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Goblin Machinist.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Island; Forest; Swamp
+Bot1.Arrange(Swamp; Island; Forest)
+? Bot1.Library = Swamp; Island; Forest
+? Bot1.Battlefield.Goblin Machinist.Power = 0
+? Bot1.Battlefield.Goblin Machinist.Toughness = 5

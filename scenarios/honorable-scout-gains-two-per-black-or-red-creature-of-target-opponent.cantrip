@@ -1,0 +1,50 @@
+# Honorable Scout (1/1 for W): "gain 2 life for each black and/or red creature target opponent controls" (CR 119.3, 608.2c). Bot2 controls
+# two black/red creatures (Asphodel Wanderer, Agent of Stromgald) and a colourless Memnite that is not counted: 2 x 2 = 4 (20 -> 24). The
+# Scout is white, not counted by anything, and targets Bot2 (not Bot1 itself).
+
+[Bot1 Deck]
+Honorable Scout
+Plains x20
+
+[Bot2 Deck]
+Asphodel Wanderer
+Agent of Stromgald
+Memnite
+Swamp
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Asphodel Wanderer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Agent of Stromgald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Honorable Scout.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20

@@ -1,0 +1,11 @@
+{
+  "name": "Yuan-Ti Fang-Blade",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Snake Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nWhenever this creature deals combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

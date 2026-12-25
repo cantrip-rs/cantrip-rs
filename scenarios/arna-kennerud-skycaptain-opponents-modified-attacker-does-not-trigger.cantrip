@@ -1,0 +1,68 @@
+# Arna, Kennerüd, Skycaptain is on Bot1's battlefield. "Whenever a modified creature YOU control attacks" (CR 603.2): Bot2's Gyrus, cast
+# with X = 0 for {B}{R}{G}, paid with three Moxes, enters with three +1/+1 counters, so it is modified. Bot2 controls it, so Arna's
+# trigger does not fire. Gyrus attacks Bot1 on turn 4 and keeps its three counters (nothing is doubled, no token is copied). Bot1
+# blocks with nothing and takes three: 20 -> 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Arna Kennerüd, Skycaptain
+Island x20
+
+[Bot2 Deck]
+Gyrus, Waker of Corpses
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forest
+Island x20
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arna Kennerüd, Skycaptain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Gyrus, Waker of Corpses.Cast(X: 0)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Gyrus, Waker of Corpses > Bot1)
+Bot1.Block()
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Arna Kennerüd, Skycaptain.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Gyrus, Waker of Corpses.Counters.PlusOnePlusOne = 3
+Bot1.Life = 17

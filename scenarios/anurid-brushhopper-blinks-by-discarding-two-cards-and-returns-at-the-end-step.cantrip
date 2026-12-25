@@ -1,0 +1,51 @@
+# "Discard two cards: Exile this creature. Return it to the battlefield under its owner's control at the beginning of the next end
+# step." Bot1 casts Anurid Brushhopper on its second turn and discards two Islands to blink it during its own main phase (CR 701.13).
+# The delayed return is created as the ability resolves and returns the creature as a new object at the beginning of that turn's
+# end step (CR 603.7a, 400.7), so it is on the battlefield again at the start of Bot2's next turn.
+[Bot1 Deck]
+Anurid Brushhopper
+Mox Pearl
+Forest
+Plains
+Island
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Anurid Brushhopper.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Anurid Brushhopper.Activate
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Anurid Brushhopper.Power = 3
+Bot1.Graveyard = Island; Island

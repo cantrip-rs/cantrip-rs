@@ -1,0 +1,88 @@
+# Neyith of the Dire Hunt: "It must be blocked this combat if able", while its power stays doubled until end of turn. On turn
+# 5 World at War gives a second combat. In the first, Bot1 pays for Memnite, which must be blocked and is, by Phyrexian
+# Walker. In the second, Bot1 declines: Bot2 may leave Memnite unblocked and takes its doubled 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Neyith of the Dire Hunt
+Memnite
+Black Lotus
+Sol Ring
+World at War
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Neyith of the Dire Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.World at War.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Memnite.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Phyrexian Walker.Damage = 2
+[T5 Bot1.BeginCombat]
+Bot1.Triggers(Neyith of the Dire Hunt; World at War)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block()
+[T5 Bot1.EndCombat]
+? Bot2.Life = 18
+
+[Expect]
+Turn = 5
+Bot2.Life = 18

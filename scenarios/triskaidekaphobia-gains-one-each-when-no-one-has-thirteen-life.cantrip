@@ -1,0 +1,44 @@
+# Triskaidekaphobia ({3}{B}): "At the beginning of your upkeep, choose one - Each player with exactly 13 life loses the game, then each
+# player gains 1 life; or each player with exactly 13 life loses the game, then each player loses 1 life." (CR 603.2, 700.2, 104.3e).
+# Bot1 casts it on turn 1 with Black Lotus (BBB) and Mox Jet (B). Nobody is at 13 at turn 3's upkeep, so mode one takes both players
+# 20 -> 21 (the 13-life loss does not happen).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mountain
+Mountain
+Triskaidekaphobia
+Lightning Bolt
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Triskaidekaphobia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 21

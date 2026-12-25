@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Locksmith",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, creatures with defender can't block this turn."
+}

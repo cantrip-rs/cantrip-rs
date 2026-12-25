@@ -1,0 +1,84 @@
+# Defeated by Ball Lightning, Invasion of Theros is cast as Ephara, Ever-Sheltering, 4/4. Its own entering draws nothing,
+# and two Leylines of Sanctity are not three other enchantments. Bot2's Honor of the Pure neither counts nor draws. Bot1's
+# Pacifism is the third: it draws a card (CR 603.6a), and Ephara has lifelink and indestructible (CR 611.3a), so attacking
+# for 4 gains 4.
+
+[Bot1 Deck]
+Invasion of Theros
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Pearl
+Leyline of Sanctity
+Leyline of Sanctity
+Mountain
+Pacifism
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Memnite
+Honor of the Pure
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Accept
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Theros.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Search(Pacifism)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Theros)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand = Pacifism
+? Bot1.Battlefield.Ephara, Ever-Sheltering.Power = 4
+? Bot1.Battlefield.Ephara, Ever-Sheltering.Toughness = 4
+? Bot1.Battlefield.Ephara, Ever-Sheltering.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Honor of the Pure.Cast
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Ephara, Ever-Sheltering.Keywords = (absent)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Ephara, Ever-Sheltering.Keywords = Indestructible; Lifelink
+Bot1.Attack(Ephara, Ever-Sheltering > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16

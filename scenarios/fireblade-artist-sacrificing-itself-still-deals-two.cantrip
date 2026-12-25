@@ -1,0 +1,30 @@
+# Bot1's only creature is Fireblade Artist, and it may be the creature sacrificed. The reflexive trigger still deals its 2
+# damage to Bot2 from the graveyard, using the creature as it last existed (CR 113.7a, 603.12).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Fireblade Artist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireblade Artist.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fireblade Artist)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Fireblade Artist

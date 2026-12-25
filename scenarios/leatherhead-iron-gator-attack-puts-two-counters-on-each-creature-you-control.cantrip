@@ -1,0 +1,51 @@
+# Leatherhead's attack trigger puts two +1/+1 counters on each creature its controller controls, all at once (CR 122.1, 608.2):
+# Memnite gets two and so does Leatherhead; the Walker Bot2 controls gets none (CR 109.5 "you control"), and it is not blocking so it survives to be checked.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Leatherhead, Iron Gator
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Leatherhead, Iron Gator.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Leatherhead, Iron Gator > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Leatherhead, Iron Gator.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Bot1.Battlefield.Leatherhead, Iron Gator.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Leatherhead, Iron Gator.Power = 7
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Life = 10

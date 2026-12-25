@@ -1,0 +1,75 @@
+# Promise of Aclazotz with Artificial Evolution cast on it, changing "Demon" to "Bird" (CR 612.2, 612.4): its end-step choice reads the
+# Demon word through the card's own text, so the Birds from Eyes in the Skies are refused and the Demon Wall (a Demon) is the choice.
+# Turn 3: Eyes in the Skies makes a Bird and populates it, so two Birds. Turn 5: Demon Wall is cast, then Artificial Evolution (U) changes
+# Promise's text. At the end step the Birds are refused (Promise now reads "non-Bird"), so the only legal sacrifice is the Demon Wall,
+# which Bot1 chooses; populate then copies a Bird (two Birds remain, so it asks which to copy).
+# Nine permanents remain: five Gleemox, Promise, three Birds.
+# The deck order matters: the fifth Gleemox is drawn on turn 3 and Artificial Evolution on turn 5, when the lines below use them.
+
+[Bot1 Deck]
+Promise of Aclazotz
+Eyes in the Skies
+Demon Wall
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Promise of Aclazotz.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Eyes in the Skies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Demon Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Promise of Aclazotz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Demon)
+Bot1.Modes(Bird)
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bird Token#1)
+Bot1.Choose(Demon Wall)
+Bot1.Choose(Bird Token#1)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Demon Wall = (absent)
+Bot1.Battlefield.Count = 9

@@ -1,0 +1,8 @@
+{
+  "name": "Flourishing Hunter",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Wolf Spirit",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When this creature enters, you gain life equal to the greatest toughness among other creatures you control."
+}

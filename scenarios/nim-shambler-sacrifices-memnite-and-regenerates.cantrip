@@ -1,0 +1,66 @@
+# Nim Shambler: "+1/+0 for each artifact you control" (CR 613.4c) and "Sacrifice a creature: Regenerate this creature." (CR 701.19a, 118.3). Four Moxen and Memnite
+# are artifacts: Nim is 2/1 + 5 = 7/1 once Memnite is out. On turn 4 Bot2's Shock is answered by sacrificing Memnite; Nim is then 6/1 (four Moxen), tapped and undamaged.
+# Bot2's Mox Ruby is not an artifact Bot1 controls, and is not counted. A Mox is no creature and cannot be sacrificed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Swamp
+Nim Shambler
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mox Ruby
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nim Shambler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Nim Shambler)
+Bot1.Battlefield.Nim Shambler.Activate
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Nim Shambler.Tapped = true
+Bot1.Battlefield.Nim Shambler.Damage = 0
+Bot1.Battlefield.Nim Shambler.Power = 6
+Bot1.Graveyard = Memnite

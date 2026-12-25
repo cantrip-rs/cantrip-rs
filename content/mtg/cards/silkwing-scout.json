@@ -1,0 +1,11 @@
+{
+  "name": "Silkwing Scout",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Faerie Scout",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\n{G}, Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}

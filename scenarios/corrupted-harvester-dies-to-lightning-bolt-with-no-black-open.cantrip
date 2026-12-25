@@ -1,0 +1,54 @@
+# Corrupted Harvester without its regeneration: all six Mox Jets are tapped for nothing on turn 3, so on turn 4 Bot2's Lightning Bolt is lethal (3 damage on a 3-toughness creature) and no mana can pay {B}.
+# The refused activation shows the cost is unpayable; the Harvester goes to the graveyard (CR 704.5g).
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Corrupted Harvester
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Jet#6.Activate
+Bot1.Hand.Corrupted Harvester.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Jet#6.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Corrupted Harvester)
+! Bot1.Battlefield.Corrupted Harvester.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Corrupted Harvester = (absent)
+Bot1.Graveyard = Corrupted Harvester

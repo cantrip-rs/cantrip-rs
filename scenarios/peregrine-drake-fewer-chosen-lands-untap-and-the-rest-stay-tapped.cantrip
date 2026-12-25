@@ -1,0 +1,53 @@
+# Peregrine Drake: "untap up to five lands" is "up to": Bot1 chooses one of its tapped Islands as it resolves, and the other three
+# Islands and Bot2's Forest#1 stay tapped (CR 701.26b). Only the chosen land untaps.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Island
+Island
+Island
+Island
+Peregrine Drake
+Island x10
+
+[Bot2 Deck]
+Forest x7
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Peregrine Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Island#1)
+
+[Expect]
+Bot1.Battlefield.Peregrine Drake.Tapped = false
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = true
+Bot1.Battlefield.Island#3.Tapped = true
+Bot1.Battlefield.Island#4.Tapped = true
+Bot2.Battlefield.Forest#1.Tapped = true

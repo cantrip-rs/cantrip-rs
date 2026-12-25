@@ -1,0 +1,11 @@
+{
+  "name": "Defiler of Souls",
+  "manaCost": "{3}{B}{B}{R}",
+  "type": "Creature — Demon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nAt the beginning of each player's upkeep, that player sacrifices a monocolored creature of their choice.",
+  "keywords": [
+    "Flying"
+  ]
+}

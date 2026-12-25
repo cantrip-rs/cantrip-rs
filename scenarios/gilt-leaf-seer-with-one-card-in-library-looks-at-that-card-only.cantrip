@@ -1,0 +1,42 @@
+# Gilt-Leaf Seer looks at the top two cards, but the library holds only one card by then (Mountain, after the turn-3 draw).
+# Nothing is asked to be ordered, the card stays on top, and the rest of the library is untouched.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Gilt-Leaf Seer
+Plains
+Plains
+Plains
+Island
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gilt-Leaf Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gilt-Leaf Seer.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Looked = Mountain
+Bot1.Library = Mountain
+Bot1.Hand = Plains; Plains; Plains; Island
+Bot1.Battlefield.Gilt-Leaf Seer.Tapped = true

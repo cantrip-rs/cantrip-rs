@@ -1,0 +1,39 @@
+# Squirrel Nest on Bot2's Forest (turn 5, paid by Bot1's three Forests). The granted ability belongs to the Forest, so Bot2 taps it on
+# its turn 6 and makes the 1/1 green Squirrel. Bot1 makes nothing.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Squirrel Nest
+Forest
+Forest
+Forest
+Forest x30
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Squirrel Nest.Cast(Target: Bot2.Battlefield.Forest)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate(Ability: Create a 1/1 green Squirrel)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Squirrel Token.Power = 1

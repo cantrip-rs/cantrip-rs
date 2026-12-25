@@ -1,0 +1,20 @@
+# Hall Monitor (1/1, haste): "{1}{R}, {T}: Target creature can't block this turn." Turn 1: a Mountain pays {R} for the Monitor, and haste
+# lets it attack at once; Bot2 has no creatures, so it goes 20 to 19.
+
+[Bot1 Deck]
+Hall Monitor
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hall Monitor.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Hall Monitor > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

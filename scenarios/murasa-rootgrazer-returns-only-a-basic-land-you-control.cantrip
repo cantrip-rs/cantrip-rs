@@ -1,0 +1,35 @@
+# Murasa Rootgrazer's second ability refuses Bot1's nonbasic Ancient Spring and Bot2's Island; Bot1's Forest returns to hand.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Murasa Rootgrazer
+Ancient Spring
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Murasa Rootgrazer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ancient Spring.Play
+! Bot1.Battlefield.Murasa Rootgrazer.Activate(Bot1.Battlefield.Ancient Spring; Ability: #2)
+! Bot1.Battlefield.Murasa Rootgrazer.Activate(Bot2.Battlefield.Island; Ability: #2)
+Bot1.Battlefield.Murasa Rootgrazer.Activate(Bot1.Battlefield.Forest; Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Ancient Spring; Murasa Rootgrazer
+Bot1.Hand = Forest; Plains; Plains; Plains
+Bot1.Battlefield.Murasa Rootgrazer.Tapped = true

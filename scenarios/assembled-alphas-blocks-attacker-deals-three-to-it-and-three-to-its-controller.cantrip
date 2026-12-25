@@ -1,0 +1,44 @@
+# Alphas blocks Hill Giant, so its trigger deals 3 to the Giant and 3 to Bot2, which goes from 20 to 17. Alphas takes 3 combat damage from
+# the Giant and survives as a 5/5 with 3 damage; the Giant dies to 5 + 3 (CR 509.1h, 120.3, 704.5g).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Assembled Alphas
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Assembled Alphas.Cast
+[T3 Bot1.Main2]
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T4 Bot2.Blockers]
+Bot1.Block(Assembled Alphas > Bot2.Battlefield.Hill Giant)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Hill Giant; Black Lotus

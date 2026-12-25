@@ -1,0 +1,6 @@
+{
+  "name": "Runic Repetition",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return target exiled card with flashback you own to your hand."
+}

@@ -1,0 +1,47 @@
+# Sporoloth Ancient, granting to itself: on turn 7 its own upkeep gives it its second spore counter and it makes a Saproling with the granted ability.
+# Thallid (three counters) uses its printed ability instead when activated; that is not asked here, so the Thallid stays put.
+# Turn 3 mana for Sporoloth ({3}{G}{G}): two Forests plus Black Lotus (three green).
+[Bot1 Deck]
+Forest
+Black Lotus
+Thallid
+Sporoloth Ancient
+Forest x20
+
+[Bot2 Deck]
+Thallid
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thallid.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Thallid.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sporoloth Ancient.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Thallid.Counters.Spore = 2
+? Bot1.Battlefield.Sporoloth Ancient.Counters.Spore = 1
+
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Sporoloth Ancient.Counters.Spore = 2
+Bot1.Battlefield.Sporoloth Ancient.Activate
+? Bot1.Battlefield.Sporoloth Ancient.Counters.Spore = (absent)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Toughness = 1
+Bot1.Battlefield.Sporoloth Ancient.Power = 4
+Bot1.Battlefield.Thallid.Counters.Spore = 3
+Bot1.Battlefield.Count = 5

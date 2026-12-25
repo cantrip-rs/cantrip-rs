@@ -1,0 +1,39 @@
+# Bot2 controls two lands and Bot1 none, but Bot1's library has only one Plains card: Bot1 finds as many as there are (CR
+# 701.23b), and that one enters tapped. Unsummon returns the Charger to hand, which is leaving the battlefield too (CR 603.6c).
+
+[Bot1 Deck]
+Gleemox x4
+Boreas Charger
+Unsummon
+Island
+Island x2
+Plains
+Island x5
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Boreas Charger.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Boreas Charger)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.ChoosePlayer(Bot2)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Revealed = Plains
+Bot1.Shuffles = 1
+Bot1.Hand = Boreas Charger; Island; Island; Island

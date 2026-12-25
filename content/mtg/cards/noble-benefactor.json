@@ -1,0 +1,8 @@
+{
+  "name": "Noble Benefactor",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, each player may search their library for a card and put that card into their hand. Then each player who searched their library this way shuffles."
+}

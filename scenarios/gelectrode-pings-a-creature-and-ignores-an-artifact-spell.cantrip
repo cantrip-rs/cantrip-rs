@@ -1,0 +1,45 @@
+# Gelectrode: "This creature deals 1 damage to any target" may target a creature (CR 115.4): it kills Bot2's Memnite. "Whenever you cast
+# an instant or sorcery spell" does not see Bot1's Mox Jet, an artifact spell, so nobody is asked and Gelectrode stays tapped.
+
+[Bot1 Deck]
+Black Lotus x2
+Gelectrode
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gelectrode.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gelectrode.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Turn = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Gelectrode.Tapped = true

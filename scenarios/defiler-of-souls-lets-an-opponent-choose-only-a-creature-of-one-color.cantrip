@@ -1,0 +1,44 @@
+# At its upkeep on turn 4 Bot2 controls creatures of one color (Llanowar Elves, Savannah Lions), of two (Watchwolf) and of
+# none (Memnite). Memnite and Watchwolf are refused (CR 105.2a); Bot2 chooses the Lions.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Defiler of Souls
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Llanowar Elves
+Savannah Lions
+Watchwolf
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Defiler of Souls.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Watchwolf.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Memnite)
+! Bot2.Choose(Watchwolf)
+Bot2.Choose(Savannah Lions)
+
+[Expect]
+Bot2.Battlefield = Llanowar Elves; Memnite; Watchwolf
+Bot2.Graveyard = Savannah Lions; Black Lotus; Black Lotus
+Bot1.Battlefield = Defiler of Souls

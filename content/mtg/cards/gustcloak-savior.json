@@ -1,0 +1,11 @@
+{
+  "name": "Gustcloak Savior",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever a creature you control becomes blocked, you may untap that creature and remove it from combat.",
+  "keywords": [
+    "Flying"
+  ]
+}

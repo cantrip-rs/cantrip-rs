@@ -1,0 +1,25 @@
+# Ajani's Last Stand, second ability with no Plains: Bot1 controls only Islands. Bot2's Duress takes Ajani's Last Stand, which is
+# discarded, but the "if you control a Plains" condition is false, so no trigger goes on the stack and no Avatar is created.
+
+[Bot1 Deck]
+Ajani's Last Stand
+Island x10
+Plains
+
+[Bot2 Deck]
+Duress
+Swamp
+Forest x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Ajani's Last Stand)
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 0

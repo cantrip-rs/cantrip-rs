@@ -1,0 +1,56 @@
+# Tainted Sigil: "the total life lost by all players this turn" is what each of the three players lost, and life gained takes nothing off it. On
+# turn 4 Bot1 Bolts Bot2 and Bot3 (3 each) and casts Lightning Helix on itself (loses 3, gains 3): nine lost in all, so Bot1 gains 9 (20 -> 29).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Tainted Sigil
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Lightning Helix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tainted Sigil.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot2.Life = 17
+? Bot3.Life = 17
+Bot1.Battlefield.Tainted Sigil.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 29
+
+[Expect]
+Bot1.Life = 29

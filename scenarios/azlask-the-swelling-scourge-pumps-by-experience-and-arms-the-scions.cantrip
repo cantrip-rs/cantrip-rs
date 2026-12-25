@@ -1,0 +1,126 @@
+# Azlask, the Swelling Scourge: "{W}{U}{B}{R}{G}: Creatures you control get +X/+X until end of turn, where X is the number of
+# experience counters you have. Scions and Spawns you control gain indestructible and annihilator 1 until end of turn." Spawning
+# Bed makes three Eldrazi Scions. On turn 7 five mana with no green is refused. In the upkeep of turn 9 one Scion is sacrificed
+# for mana: a colorless creature of Bot1's died, so Bot1 gets an experience counter, and X is 1. The Scions are 2/2 with
+# indestructible; Azlask and Memnite get only +1/+1. Another Scion dying afterwards adds a counter but not to X (CR 608.2h). The
+# last Scion attacks, and annihilator 1 makes Bot2, the defending player, sacrifice a permanent of its choice (CR 702.86a).
+
+[Bot1 Deck]
+Spawning Bed
+Black Lotus x3
+Azlask, the Swelling Scourge
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Spawning Bed.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Spawning Bed.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Azlask, the Swelling Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Azlask, the Swelling Scourge.Activate(Mana: short)
+[T9 Bot1.Upkeep]
+Bot1.Battlefield.Eldrazi Scion Token#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Azlask, the Swelling Scourge.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Scion Token#1.Power = 2
+? Bot1.Battlefield.Eldrazi Scion Token#1.Toughness = 2
+? Bot1.Battlefield.Eldrazi Scion Token#1.Keywords = Indestructible
+? Bot1.Battlefield.Eldrazi Scion Token#2.Power = 2
+? Bot1.Battlefield.Eldrazi Scion Token#2.Toughness = 2
+? Bot1.Battlefield.Eldrazi Scion Token#2.Keywords = Indestructible
+? Bot1.Battlefield.Azlask, the Swelling Scourge.Power = 3
+? Bot1.Battlefield.Azlask, the Swelling Scourge.Toughness = 3
+? Bot1.Battlefield.Azlask, the Swelling Scourge.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Eldrazi Scion Token#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 2
+? Bot1.Battlefield.Eldrazi Scion Token.Power = 2
+? Bot1.Battlefield.Eldrazi Scion Token.Toughness = 2
+? Bot1.Battlefield.Eldrazi Scion Token.Keywords = Indestructible
+[T9 Bot1.Attackers]
+Bot1.Attack(Eldrazi Scion Token > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mox Jet)
+[T9 Bot1.Main2]
+? Bot2.Battlefield = Island
+? Bot2.Life = 18
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot1.Battlefield.Eldrazi Scion Token.Toughness = 1
+Bot1.Battlefield.Eldrazi Scion Token.Keywords = (absent)
+Bot1.Battlefield.Azlask, the Swelling Scourge.Power = 2
+Bot1.Battlefield.Azlask, the Swelling Scourge.Toughness = 2
+Bot1.Battlefield.Azlask, the Swelling Scourge.Keywords = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)

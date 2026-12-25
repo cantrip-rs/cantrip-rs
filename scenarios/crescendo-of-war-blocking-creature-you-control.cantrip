@@ -1,0 +1,49 @@
+# Crescendo of War gives +1/+0 per strife counter to a blocking creature its controller controls, and the bonus is still on it when the block is declared (CR 509.1g, 613.4c).
+[Bot1 Deck]
+Crescendo of War
+Black Lotus
+Savannah Lions
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Crescendo of War.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Mana =
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = 3
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Grizzly Bears > Bot1)
+? Bot2.Battlefield.Grizzly Bears.Power = 5
+Bot1.Block(Savannah Lions > Grizzly Bears)
+? Bot1.Battlefield.Savannah Lions.Power = 5
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard.Count = 2

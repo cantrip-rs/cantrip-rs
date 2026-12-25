@@ -1,0 +1,52 @@
+# Spider Umbra on Savannah Lions, made an artifact by Liquimetal Torque, gets a regeneration shield from Welding Jar in response to Pest
+# Control, which destroys both. Umbra armor saves the Lions, and the Aura, destroyed in two ways at the same time, is destroyed once
+# (the ruling), which its one shield replaces: it stays, tapped (CR 701.19a). Bot1's Memnite is the control.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Savannah Lions
+Spider Umbra
+Welding Jar
+Liquimetal Torque
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Pest Control
+Swamp x20
+
+[Actions]
+Bot1.Hand.Welding Jar.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Liquimetal Torque.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spider Umbra.Cast(Bot1.Battlefield.Savannah Lions)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Pest Control.Cast
+Bot2.Pass
+Bot1.Battlefield.Liquimetal Torque.Activate(Bot1.Battlefield.Spider Umbra; Ability: becomes an artifact)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Welding Jar.Activate(Bot1.Battlefield.Spider Umbra)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Spider Umbra.Tapped = true

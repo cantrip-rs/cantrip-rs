@@ -1,0 +1,8 @@
+{
+  "name": "Samurai Enforcers",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Human Samurai",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)"
+}

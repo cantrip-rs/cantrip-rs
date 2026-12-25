@@ -1,0 +1,44 @@
+# Carmen, Cruel Skymarcher: Bot1 sacrifices its second Black Lotus (a permanent, as the cost of its mana ability), so Carmen gets a +1/+1
+# counter and Bot1 gains 1 life (a player sacrifices a permanent, CR 603.2, 701.21a). Carmen is cast with a Black Lotus for WWW, Plains and Swamp.
+
+[Bot1 Deck]
+Plains
+Swamp
+Black Lotus
+Black Lotus
+Carmen, Cruel Skymarcher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Carmen, Cruel Skymarcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Carmen, Cruel Skymarcher.Power = 3
+Bot1.Battlefield.Carmen, Cruel Skymarcher.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Black Lotus; Black Lotus

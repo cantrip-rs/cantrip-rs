@@ -1,0 +1,26 @@
+# Bola Warrior has no haste, so its {R}, {T}, Discard a card ability is refused on the turn it enters: the Warrior is still untapped
+# and one Mox Ruby's {R} is left in the pool.
+
+[Bot1 Deck]
+Mox Ruby x3
+Bola Warrior
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Bola Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Bola Warrior.Activate(Ability: {R}, {T}, Discard a card; Bot1.Battlefield.Bola Warrior; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Bola Warrior.Tapped = false

@@ -1,0 +1,57 @@
+# Kami of Jealous Thirst: "This ability costs {4}{B} less if you've drawn three or more cards this turn. Activate only once each turn." Turn 5: Mox Sapphire pays {U} for
+# Ancestral Recall, which draws three (so the Kami's ability costs nothing), then the Kami drains Bot2 for two (20 -> 18). A second activation the same turn is refused.
+
+[Bot1 Deck]
+Black Lotus
+Kami of Jealous Thirst
+Ancestral Recall
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kami of Jealous Thirst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kami of Jealous Thirst.Activate(Ability: Each opponent loses 2 life)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kami of Jealous Thirst.Activate(Ability: Each opponent loses 2 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22

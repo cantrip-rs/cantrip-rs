@@ -1,0 +1,6 @@
+{
+  "name": "Wild Swing",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose three target nonenchantment permanents. Destroy one of them at random."
+}

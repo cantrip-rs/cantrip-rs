@@ -1,0 +1,56 @@
+# Snake Pit: "Whenever an opponent casts a blue or black spell". Bot2's Baleful Strix is both colors and one spell: one trigger. Bot1's own Ancestral
+# Recall: none.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Snake Pit
+Ancestral Recall
+Forest x13
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Baleful Strix
+Forest x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Snake Pit.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Baleful Strix.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 1
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Snake Token.Token = true
+Bot1.Battlefield.Snake Token.Power = 1
+Bot1.Battlefield.Snake Token.Toughness = 1
+Bot1.Battlefield.Snake Token.Colors = Green

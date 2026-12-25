@@ -1,0 +1,63 @@
+# Tomb Robber: "{1}, Discard a card: This creature explores." Bot1 pays the cost and the ability is on the stack; Bot2 answers with Lightning Bolt
+# on Tomb Robber, which dies. The ability still resolves: the Plains on top is a land, so it goes to hand (CR 701.44c: the creature explores
+# even though it has left the battlefield), and no +1/+1 counter can go on it. Robber's graveyard holds it, and the discarded Island is there too.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Tomb Robber
+Island
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tomb Robber.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tomb Robber.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tomb Robber)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Revealed = Plains
+Bot1.Hand = Island; Island; Island; Plains
+Bot1.Library.Count = 12
+Bot2.Life = 20
+Stack.Count = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Halo-Charged Skaab",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Zombie",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, each player mills two cards. Then you may put an instant, sorcery, or battle card from your graveyard on top of your library. (To mill two cards, a player puts the top two cards of their library into their graveyard.)"
+}

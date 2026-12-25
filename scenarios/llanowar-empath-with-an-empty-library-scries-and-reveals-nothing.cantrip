@@ -1,0 +1,39 @@
+# Llanowar Empath's enters trigger with an empty library: scry 2 looks at nothing, and there is no top card to reveal (CR 701.22d, 701.20a),
+# so no card goes to Bot1's hand. The seven-card deck is all in hand or play when Llanowar Empath enters.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Llanowar Empath
+Plains
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Llanowar Empath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Battlefield = Llanowar Empath; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Hand = Island; Plains
+Bot1.Library.Count = 0

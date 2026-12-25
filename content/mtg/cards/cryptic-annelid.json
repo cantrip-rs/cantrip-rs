@@ -1,0 +1,8 @@
+{
+  "name": "Cryptic Annelid",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Worm Beast",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "When this creature enters, scry 1, then scry 2, then scry 3. (To scry X, look at the top X cards of your library, then put any number of them on the bottom and the rest on top in any order.)"
+}

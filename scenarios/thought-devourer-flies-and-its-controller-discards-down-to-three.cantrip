@@ -1,0 +1,40 @@
+# Thought Devourer: "Your maximum hand size is reduced by four" (CR 402.2): seven less four, so Bot1 discards down to 3 in its
+# own cleanup step (CR 514.1) of turn 3, and Bot2, who holds seven cards, discards none. "Flying" (CR 702.9b): Bot2's untapped
+# Memnite cannot block it, and it deals 4. {2}{U}{U} is paid exactly.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Thought Devourer
+Island x4
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thought Devourer > Bot2)
+! Bot2.Block(Memnite > Thought Devourer)
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 3

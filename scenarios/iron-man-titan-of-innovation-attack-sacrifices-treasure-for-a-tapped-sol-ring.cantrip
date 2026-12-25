@@ -1,0 +1,46 @@
+# Iron Man, Titan of Innovation: when it attacks it creates a Treasure, then may sacrifice a noncreature artifact. Bot1 sacrifices
+# the Treasure (mana value 0), so the search is for an artifact card with mana value 1: Sol Ring, put onto the battlefield tapped
+# (CR 701.21a, 202.3). The library is shuffled by the search.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Iron Man, Titan of Innovation
+Island
+Island
+Sol Ring
+Island x8
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Iron Man, Titan of Innovation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Iron Man, Titan of Innovation > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Treasure Token)
+Bot1.Search(Sol Ring)
+
+[Expect]
+Bot1.Battlefield = Iron Man, Titan of Innovation; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sol Ring
+Bot1.Battlefield.Sol Ring.Tapped = true
+Bot1.Shuffles = 1

@@ -1,0 +1,57 @@
+# Demon's Herald: the three sacrificed creatures pay the cost and the search finds a card named Prince of Thralls. Two copies are in
+# the library: both at once are refused ("a card"), one enters untapped, and the library is shuffled (CR 701.23).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island
+Demon's Herald
+Spectral Sailor
+Fanatical Firebrand
+Island x5
+Prince of Thralls
+Prince of Thralls
+Island x10
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Demon's Herald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Demon's Herald.Activate(Ability: Search your library)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Prince of Thralls; Prince of Thralls)
+Bot1.Search(Prince of Thralls)
+
+[Expect]
+Bot1.Battlefield.Prince of Thralls.Tapped = false
+Bot1.Battlefield.Prince of Thralls#2 = (absent)
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 3
+Bot1.Shuffles = 1

@@ -1,0 +1,29 @@
+# Ingot Chewer's evoke cost {R} asks for one red mana (CR 107.4a, 601.2h, 702.74a). Bot1's untapped sources make two mana,
+# enough in all, but none of it red, so the cost can't be paid.
+
+[Bot1 Deck]
+Ingot Chewer
+Mox Pearl
+Mox Sapphire
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ingot Chewer.Cast(Ability: Evoke; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Ingot Chewer = (absent)
+Bot1.Hand.Ingot Chewer.Colors = Red
+Stack.Count = 0

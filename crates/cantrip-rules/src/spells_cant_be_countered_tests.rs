@@ -239,7 +239,7 @@ fn other_spells_leaves_out_the_source() {
     let gain = on_stack(&mut g, &GAIN, P0);
     let theirs = on_stack(&mut g, &GAIN, P1);
     let timestamp = g.state.timestamp();
-    let kind = EffectKind::LastingRule { card: g.cards.id_of(&DETERMINED), index: 0, about: Target::None };
+    let kind = EffectKind::LastingRule { card: g.cards.id_of(&DETERMINED), index: 0, about: Target::None, value: 0 };
     g.state.effect_push(ContinuousEffect { source: determined, controller: P0, timestamp, affected: determined, kind, duration: Duration::EndOfTurn, words: Words::NONE });
     let mut cx = cx(&mut g);
     let at = |cx: &Cx, id: ObjectId| cx.s().stack.iter().position(|i| i.object == id).unwrap();
@@ -264,7 +264,7 @@ fn a_counter_unless_question_says_what_declining_does() {
     g.state.update_obj(marked, |o| o.marks.cant_be_countered = true);
     let veiled = on_stack(&mut g, &GAIN, P0);
     let timestamp = g.state.timestamp();
-    let kind = EffectKind::LastingRule { card: g.cards.id_of(&VEIL), index: 0, about: Target::None };
+    let kind = EffectKind::LastingRule { card: g.cards.id_of(&VEIL), index: 0, about: Target::None, value: 0 };
     g.state.effect_push(ContinuousEffect { source: veiled, controller: P0, timestamp, affected: veiled, kind, duration: Duration::EndOfTurn, words: Words::NONE });
     let card = g.cards.id_of(&FILLER);
     let land = g.state.push_obj(Obj::new(card, P1, Zone::BATTLEFIELD));
@@ -315,7 +315,7 @@ fn a_rule_about_spells_takes_in_only_spells() {
     let mut g = game([&[&GAIN], &[]]);
     let spell = on_stack(&mut g, &GAIN, P0);
     let timestamp = g.state.timestamp();
-    let kind = EffectKind::LastingRule { card: g.cards.id_of(&VEIL), index: 0, about: Target::None };
+    let kind = EffectKind::LastingRule { card: g.cards.id_of(&VEIL), index: 0, about: Target::None, value: 0 };
     g.state.effect_push(ContinuousEffect { source: spell, controller: P0, timestamp, affected: spell, kind, duration: Duration::EndOfTurn, words: Words::NONE });
     let effect = *g.state.effects.last().unwrap();
     let in_hand = g.state.zone(Zone::hand(P0))[0];

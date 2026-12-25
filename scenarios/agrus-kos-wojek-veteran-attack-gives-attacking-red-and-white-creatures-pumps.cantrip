@@ -1,0 +1,38 @@
+# Agrus Kos, Wojek Veteran: "Whenever Agrus Kos attacks, attacking red creatures get +2/+0 and attacking white creatures get +0/+2
+# until end of turn." (CR 611.2c, 105.2). Turn 1: Black Lotus (Red) and Black Lotus (White) pay {3}{R}{W}. Turn 3: Agrus Kos (3/3,
+# red and white) and Memnite (colorless) attack. Agrus gets both: 5/5. Memnite gets nothing: 1/1. 20 - 5 - 1 = 14.
+
+[Bot1 Deck]
+Black Lotus x2
+Agrus Kos, Wojek Veteran
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Agrus Kos, Wojek Veteran.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Agrus Kos, Wojek Veteran > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Agrus Kos, Wojek Veteran.Power = 5
+? Bot1.Battlefield.Agrus Kos, Wojek Veteran.Toughness = 5
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Life = 14
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 14
+Bot1.Battlefield.Agrus Kos, Wojek Veteran.Power = 3

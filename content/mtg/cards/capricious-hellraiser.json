@@ -1,0 +1,11 @@
+{
+  "name": "Capricious Hellraiser",
+  "manaCost": "{3}{R}{R}{R}",
+  "type": "Creature — Phyrexian Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This spell costs {3} less to cast if you have nine or more cards in your graveyard.\nFlying\nWhen this creature enters, exile three cards at random from your graveyard. Choose a noncreature, nonland card from among them and copy it. You may cast the copy without paying its mana cost.",
+  "keywords": [
+    "Flying"
+  ]
+}

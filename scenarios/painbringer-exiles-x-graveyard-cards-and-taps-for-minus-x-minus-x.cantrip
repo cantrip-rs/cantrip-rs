@@ -1,0 +1,59 @@
+# "{T}, Exile any number of cards from your graveyard: Target creature gets -X/-X until end of turn, where X is the number of cards
+# exiled this way" (CR 107.3a, 602.2b, 118.3): on turn 5 Bot1 exiles one of its two Dark Rituals and Bot2's Grizzly Bears (2/2) is
+# 1/1, and Painbringer is tapped. On turn 7 Painbringer exiles nothing (X = 0, CR 107.1b) and the Bears are back to 2/2.
+
+[Bot1 Deck]
+Painbringer
+Dark Ritual x2
+Swamp x6
+Island x12
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x6
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Painbringer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Painbringer.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Painbringer.Activate(X: 1; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+? Bot1.Graveyard.Count = 1
+? Bot1.Battlefield.Painbringer.Tapped = true
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Painbringer.Activate(X: 0; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Graveyard.Count = 1

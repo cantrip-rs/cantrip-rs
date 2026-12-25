@@ -1,0 +1,42 @@
+# Ornery Dilophosaur (2/2, {3}{G}, deathtouch): "Whenever this creature attacks, if you control a creature with power 4 or greater, it gets +2/+2 until end
+# of turn." Dilophosaur is cast on turn 1; Eel-Hounds (power 4) is cast on turn 3, then Dilophosaur attacks as 4/4 and Bot2 takes 4 (20 to 16).
+# On turn 4 it is 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Ornery Dilophosaur
+Eel-Hounds
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ornery Dilophosaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Eel-Hounds.Cast
+Bot1.Attack(Ornery Dilophosaur > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ornery Dilophosaur.Power = 4
+? Bot1.Battlefield.Ornery Dilophosaur.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornery Dilophosaur.Power = 2
+Bot1.Battlefield.Ornery Dilophosaur.Toughness = 2
+Bot2.Life = 16

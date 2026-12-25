@@ -1,0 +1,51 @@
+# Abbot of Keral Keep: "When this creature enters, exile the top card of your library. Until end of turn, you may play that card." and
+# prowess. Turn 1 Bot1 casts Abbot with two Moxes and exiles Lightning Bolt (Bot2's top card is a Mountain and stays put). Bot1 then
+# casts the Bolt from exile at Bot2, which is a noncreature spell: prowess makes Abbot 3/2 until end of turn. On turn 3 the pump has ended
+# (2/1) and the exiled Bolt is gone (Exile.Count = 0).
+
+[Bot1 Deck]
+Abbot of Keral Keep
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Island
+Island
+Lightning Bolt
+Island x8
+
+[Bot2 Deck]
+Island x7
+Mountain
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abbot of Keral Keep.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Abbot of Keral Keep.Toughness = 2
+? Bot1.Battlefield.Abbot of Keral Keep.Power = 3
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Abbot of Keral Keep.Power = 2
+
+[Expect]
+Bot1.Battlefield.Abbot of Keral Keep.Power = 2
+Bot1.Battlefield.Abbot of Keral Keep.Toughness = 1
+Bot2.Life = 17
+Exile.Count = 0

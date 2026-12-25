@@ -1,0 +1,8 @@
+{
+  "name": "Blood Hypnotist",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature can't block.\nWhenever you sacrifice one or more Blood tokens, target creature can't block this turn. This ability triggers only once each turn."
+}

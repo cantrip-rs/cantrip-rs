@@ -1,0 +1,44 @@
+# Bot2's Clone enters as a copy of Bot1's Wan Shi Tong, All-Knowing (CR 707.2), and its enters ability targets Bot1's Mox Emerald.
+# Its owner, Bot1, is asked in Wan Shi Tong's words where it goes, and puts it on the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Wan Shi Tong, All-Knowing
+Mox Pearl
+Island x3
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Clone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wan Shi Tong, All-Knowing.Cast
+Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Modes(On the bottom)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Accept
+Bot2.Target(Bot1.Battlefield.Wan Shi Tong, All-Knowing)
+Bot2.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Modes(On the bottom)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library = Island; Mox Pearl; Mox Emerald

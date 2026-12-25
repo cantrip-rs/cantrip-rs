@@ -1,0 +1,6 @@
+{
+  "name": "Scroll of Origins",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}: Draw a card if you have seven or more cards in hand."
+}

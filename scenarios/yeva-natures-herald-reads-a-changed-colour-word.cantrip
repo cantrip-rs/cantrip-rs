@@ -1,0 +1,45 @@
+# Yeva, Nature's Herald: Sleight of Mind changes her "green creature spells" to "red creature spells" (CR 612.2). On Bot2's turn
+# 4 Llanowar Elves, green, with {G} in the pool, is refused, and Raging Goblin, red, is cast as though it had flash (CR
+# 601.3b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Yeva, Nature's Herald
+Sleight of Mind
+Llanowar Elves
+Raging Goblin
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yeva, Nature's Herald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Yeva, Nature's Herald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+? Turn = 4
+? Step = Main1
+
+[Expect]
+Bot1.Hand = Llanowar Elves
+Bot1.Battlefield.Raging Goblin.Power = 1

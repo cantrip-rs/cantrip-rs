@@ -1,0 +1,49 @@
+# Tattermunge Duo (2/3, {2}{R/G}): "Whenever you cast a red spell, this creature gets +1/+1 until end of turn." Turn 5: the Duo is cast
+# with Mountain, Forest and Swamp. Turn 7: Capital Guard ({1}{R}, red) is cast with Mountain and Swamp and the Duo is 3/4 until end of
+# turn.
+
+[Bot1 Deck]
+Mountain
+Forest
+Swamp
+Tattermunge Duo
+Capital Guard
+Mountain
+Forest
+Mountain x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tattermunge Duo.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tattermunge Duo.Power = 2
+? Bot1.Battlefield.Tattermunge Duo.Toughness = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Capital Guard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tattermunge Duo.Power = 3
+? Bot1.Battlefield.Tattermunge Duo.Toughness = 4
+? Bot1.Battlefield.Tattermunge Duo.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Tattermunge Duo.Power = 3

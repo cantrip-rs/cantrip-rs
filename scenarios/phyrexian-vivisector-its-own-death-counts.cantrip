@@ -1,0 +1,39 @@
+# Phyrexian Vivisector: "Whenever a creature you control dies, scry 1." Bot2's Lightning Bolt kills the Vivisector on turn 2. It
+# was a creature Bot1 controlled as it died, so its own ability triggers (CR 603.10a) and the scry puts the Forest on the
+# bottom.
+[Bot1 Deck]
+Black Lotus
+Phyrexian Vivisector
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x22
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Vivisector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Vivisector)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Forest)
+[Expect]
+Bot1.Graveyard = Phyrexian Vivisector; Black Lotus
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 17

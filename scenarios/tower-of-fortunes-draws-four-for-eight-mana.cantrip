@@ -1,0 +1,63 @@
+# Tower of Fortunes: "{8}, {T}: Draw four cards." (CR 602.2b, 121.2) Seven mana is too little; eight pays it exactly and the top
+# four cards are drawn.
+
+[Bot1 Deck]
+Tower of Fortunes
+Black Lotus
+Sol Ring
+Sol Ring
+Forest
+Mox Pearl
+Mox Ruby
+Swamp
+Storm Crow
+Watchwolf
+Grizzly Bears
+Eager Cadet
+Savannah Lions
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Tower of Fortunes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}{G}{C}{C}{C}{C}
+! Bot1.Battlefield.Tower of Fortunes.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tower of Fortunes.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Tower of Fortunes.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Eager Cadet; Grizzly Bears; Storm Crow; Watchwolf

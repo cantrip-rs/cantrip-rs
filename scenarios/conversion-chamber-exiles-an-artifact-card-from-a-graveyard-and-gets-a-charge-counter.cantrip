@@ -1,0 +1,37 @@
+# Conversion Chamber: "{2}, {T}: Exile target artifact card from a graveyard. Put a charge counter on this artifact." Turn 1 Black Lotus
+# (three mana) casts it and goes to the graveyard. On turn 3 two Swamps pay {2} to exile Black Lotus from Bot1's own graveyard: Black Lotus
+# is exiled, and Conversion Chamber is tapped with one charge counter.
+
+[Bot1 Deck]
+Black Lotus
+Conversion Chamber
+Swamp
+Swamp
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Conversion Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Conversion Chamber.Activate(Ability: Exile; Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Conversion Chamber.Tapped = true
+Bot1.Battlefield.Conversion Chamber.Counters.Charge = 1
+Bot1.Graveyard.Black Lotus = (absent)
+Exile = Black Lotus
+Bot2.Battlefield.Count = 0

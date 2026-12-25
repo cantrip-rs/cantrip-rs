@@ -1,0 +1,59 @@
+# Chain Devil {3}{B}: "each player sacrifices a nontoken creature of their choice." In a game of three Bot2 has two Goblin
+# tokens and no other creature: it is asked nothing and keeps both. Bot3 has a Memnite and an Ornithopter and chooses one of
+# them, not both. Bot1's only nontoken creature is the Devil, which goes, together with Bot3's choice and not before it (CR
+# 101.4).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Chain Devil
+Swamp x24
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Dragon Fodder
+Mountain x24
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chain Devil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Chain Devil.Power = 4
+! Bot3.Choose(Memnite; Ornithopter)
+Bot3.Choose(Memnite)
+
+[Expect]
+Bot1.Graveyard = Chain Devil
+Bot2.Battlefield = Goblin Token; Goblin Token; Mox Jet; Mox Ruby
+Bot3.Battlefield = Ornithopter
+Bot3.Graveyard = Memnite

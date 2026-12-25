@@ -1,0 +1,66 @@
+# Goblin Racketeer: the same board as the accepting scenario, but on turn 7 Bot1 declines the "you may" in the attack trigger. Nothing is
+# goaded: Bot2's Memnite is the only legal target and keeps its freedom to attack, and the damage still goes through.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Goblin Racketeer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Racketeer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Goblin Racketeer > Bot2)
+Bot1.Decline
+Bot2.Block(Count: 0)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 16
+Bot2.Battlefield.Memnite.GoadedBy = (absent)
+Bot3.Battlefield.Ornithopter.GoadedBy = (absent)

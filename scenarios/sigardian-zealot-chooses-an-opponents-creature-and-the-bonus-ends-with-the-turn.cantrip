@@ -1,0 +1,42 @@
+# Sigardian Zealot (CR 608.2d): "choose any number of creatures with different powers" is any creatures, not only yours. On
+# turn 3 Bot1 chooses the Zealot (3/3) and Bot2's Llanowar Elves (1/1): X is 3, so they are 6/6 and 4/4 with vigilance until
+# end of turn. On turn 4 the Elves are 1/1 without vigilance again.
+
+[Bot1 Deck]
+Sigardian Zealot
+Mox Emerald
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sigardian Zealot.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sigardian Zealot; Llanowar Elves)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Sigardian Zealot.Power = 6
+? Bot2.Battlefield.Llanowar Elves.Power = 4
+? Bot2.Battlefield.Llanowar Elves.Toughness = 4
+? Bot2.Battlefield.Llanowar Elves.Keywords = Vigilance
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Battlefield.Sigardian Zealot.Power = 3

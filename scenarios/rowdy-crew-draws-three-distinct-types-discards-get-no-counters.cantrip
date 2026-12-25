@@ -1,0 +1,58 @@
+# Rowdy Crew: on turn 3 the only cards in Bot1's hand after the enters trigger draws three are Mox Pearl (artifact), Island (land),
+# Lightning Bolt (instant), Grizzly Bears (creature) and Divination (sorcery): five cards, one of each type. Two discards at random
+# from them can never share a card type, so Rowdy Crew gets no counters and stays 3/3. Bot1's first Bolt (turn 1, Ruby) is in the graveyard.
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Rowdy Crew
+Lightning Bolt
+Island
+Lightning Bolt
+Grizzly Bears
+Divination
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rowdy Crew.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 3
+Bot2.Life = 17
+Bot1.Battlefield.Rowdy Crew.Power = 3
+Bot1.Battlefield.Rowdy Crew.Toughness = 3

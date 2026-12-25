@@ -1,0 +1,54 @@
+# Yennett, Cryptic Sovereign: "... if its mana value is odd. If you don't cast it, draw a card." The 9th card, Grizzly Bears, has mana
+# value 2, which is even: it is not offered for a cast (no question is asked, the card is shown to every player), so it is drawn.
+# Hand: Plains, Memnite, the Island drawn on turn 3, and the Bears: 4 cards; Yennett's 3 damage takes Bot2 to 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Yennett, Cryptic Sovereign
+Plains
+Memnite
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yennett, Cryptic Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yennett, Cryptic Sovereign > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 4
+Bot1.Hand.Grizzly Bears.Power = 2

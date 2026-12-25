@@ -1,0 +1,59 @@
+# Kari Zev, Skyship Raider attacks Bot2 on turn 5 and again on turn 7. Each attack creates a new Ragavan tapped and attacking, and it
+# is exiled at that combat's end (CR 603.7, 400.7): the first Ragavan is gone before the second attack, so after turn 7's combat
+# Bot1 has its Mountains and Kari Zev only (no Ragavan left over). Bot2 takes (1 + 2) twice: 20 to 14.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Kari Zev, Skyship Raider
+Mountain
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kari Zev, Skyship Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Kari Zev, Skyship Raider > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Kari Zev, Skyship Raider > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ragavan.Tapped = true
+? Bot1.Battlefield.Ragavan.Colors = Red
+? Bot1.Battlefield.Ragavan.Subtypes = Monkey
+? Bot1.Battlefield.Ragavan.Supertypes = Legendary
+? Bot1.Battlefield.Ragavan.Supertypes.Count = 1
+? Bot1.Battlefield.Ragavan.Power = 2
+? Bot1.Battlefield.Ragavan.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Ragavan = (absent)
+Bot1.Battlefield.Kari Zev, Skyship Raider.Keywords = FirstStrike; Menace

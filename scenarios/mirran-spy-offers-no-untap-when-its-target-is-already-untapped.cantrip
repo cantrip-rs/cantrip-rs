@@ -1,0 +1,35 @@
+# Mirran Spy: "Whenever you cast an artifact spell, you may untap target creature." On turn 3 the Spy is untapped (it did not attack), and
+# Bot1 casts Memnite (an artifact spell). The only creature that could be targeted, the Spy, is already untapped, so no untap is
+# offered: Bot1's Accept is refused (CR 603.3, 701.26b). The Spy stays untapped and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mirran Spy
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirran Spy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirran Spy.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Mirran Spy.Tapped = false
+Bot2.Life = 20

@@ -1,0 +1,63 @@
+# Flourishing Hunter (6/6): "the greatest toughness among other creatures you control". Bot1's others are Giant Spider (2/4)
+# and Ornithopter (0/2); Bot2's Jaddi Lifestrider (2/8) is not Bot1's. Bot1 gains 4 (20 -> 24).
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Flourishing Hunter
+Giant Spider
+Ornithopter
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Jaddi Lifestrider
+Black Lotus
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Jaddi Lifestrider.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Flourishing Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20

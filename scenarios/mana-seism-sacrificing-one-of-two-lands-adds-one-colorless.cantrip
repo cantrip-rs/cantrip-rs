@@ -1,0 +1,36 @@
+# Mana Seism: "any number of lands" - Bot1 sacrifices one of its two lands and adds {C}, "that much". The Island and Mox Ruby, which is no
+# land and can't be chosen, stay on the battlefield.
+
+[Bot1 Deck]
+Mountain
+Island
+Mox Ruby
+Mox Pearl
+Mana Seism
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Seism.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Ruby)
+Bot1.Choose(Mountain)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Mana Seism; Mountain

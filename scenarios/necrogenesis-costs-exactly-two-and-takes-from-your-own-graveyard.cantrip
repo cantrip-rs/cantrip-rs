@@ -1,0 +1,60 @@
+# Necrogenesis's cost is {2} (CR 118.3): on turn 3 Bot1 taps three sources in the first main phase, and the pool empties when that phase
+# ends. With only Mox Ruby's one mana left, the ability is refused for Bot1's own Ornithopter in Bot1's graveyard. On turn 5, with every
+# source untapped again, it is paid, the card is exiled, and Bot1 makes the Saproling as the ability's controller.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Mox Ruby
+Necrogenesis
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necrogenesis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Necrogenesis.Activate(Bot1.Graveyard.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Necrogenesis.Activate(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Ornithopter
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Colors = Green

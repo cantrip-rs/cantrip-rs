@@ -1,25 +1,11 @@
 use cantrip_api::*;
+use cantrip_mechanics::library::look_at_top_put_back_in_any_order;
 use cantrip_mechanics::targets;
-use cantrip_mechanics::top_of_library;
 use cantrip_oracle as oracle;
 
 /// Look at the top three cards of your library, then put them back in any order (no shuffle).
 fn look(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let player = item.controller;
-    let looked = top_of_library(g, player, 3);
-    if looked.is_empty() {
-        return Ok(());
-    }
-    let ask = RequestKind::DistributeCards {
-        source: item.object,
-        cards: looked.clone(),
-        destinations: vec![Destination { kind: DestinationKind::LibraryTop, min: 0, max: u32::MAX, eligible: looked }],
-        may_shuffle: false,
-    };
-    if let Answer::Placements { placements, .. } = g.ask(player, ask)? {
-        g.arrange_library(player, &placements[0], &[]);
-    }
-    Ok(())
+    look_at_top_put_back_in_any_order(g, item.controller, item.controller, item.object, 3)
 }
 
 /// Draw a card, then put this artifact on top of its owner's library. The ability resolves independently if the Top

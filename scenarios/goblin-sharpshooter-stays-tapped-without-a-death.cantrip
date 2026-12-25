@@ -1,0 +1,29 @@
+# Goblin Sharpshooter: "This creature doesn't untap during your untap step." On turn 3 it pings Bot2 (19) with no creature dying, so
+# no death trigger untaps it, and it is still tapped in turn 5's main phase after the untap step (CR 502.3, 611.3a).
+
+[Bot1 Deck]
+Black Lotus
+Goblin Sharpshooter
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Sharpshooter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Sharpshooter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Goblin Sharpshooter.Tapped = true
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Goblin Sharpshooter.Tapped = true

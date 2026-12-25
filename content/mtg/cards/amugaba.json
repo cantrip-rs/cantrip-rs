@@ -1,0 +1,11 @@
+{
+  "name": "Amugaba",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Illusion",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\n{2}{U}, Discard a card: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

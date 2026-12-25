@@ -1,0 +1,11 @@
+{
+  "name": "Graven Dominator",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Gargoyle",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nHaunt (When this creature dies, exile it haunting target creature.)\nWhen this creature enters or the creature it haunts dies, each other creature has base power and toughness 1/1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

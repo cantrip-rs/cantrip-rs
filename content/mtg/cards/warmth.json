@@ -1,0 +1,6 @@
+{
+  "name": "Warmth",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent casts a red spell, you gain 2 life."
+}

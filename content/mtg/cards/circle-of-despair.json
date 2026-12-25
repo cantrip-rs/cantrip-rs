@@ -1,0 +1,6 @@
+{
+  "name": "Circle of Despair",
+  "manaCost": "{1}{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "{1}, Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Jangling Automaton",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, untap all creatures defending player controls."
+}

@@ -1,0 +1,66 @@
+# Jurati (3/3 artifact creature) and Memnite (1/1 artifact creature) both hit Bot2 on turn 5 in one combat damage step, for 4. Jurati's
+# trigger is one trigger for the batch: one copy of Bot1's only artifact token (the Treasure from Strike It Rich on turn 3), so the
+# stack holds one trigger and Bot1 has two Treasures at the end. Bot2 at 20 - 4 = 16.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Jurati, Cordial Queen
+Strike It Rich
+Memnite
+Mountain
+Island x12
+
+[Bot2 Deck]
+Strike It Rich
+Mountain
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jurati, Cordial Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Jurati, Cordial Queen; Memnite > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 16
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Island; Mountain; Jurati, Cordial Queen; Memnite; Treasure Token; Treasure Token

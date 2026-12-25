@@ -1,0 +1,41 @@
+# "Attached to target player": any player, so Bot1 targets itself and Curse of Opulence enters attached to Bot1, under Bot1's
+# control (CR 303.4f).
+
+[Bot1 Deck]
+Gleemox x5
+Bitterheart Witch
+Murder
+Island x3
+Curse of Predation
+Control Magic
+Curse of Opulence
+Grievous Wound
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Bitterheart Witch.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Bitterheart Witch)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Target(Bot1)
+Bot1.Accept
+Bot1.Search(Curse of Opulence)
+
+[Expect]
+Bot1.Battlefield.Curse of Opulence.AttachedTo = Bot1
+Bot1.Shuffles = 1

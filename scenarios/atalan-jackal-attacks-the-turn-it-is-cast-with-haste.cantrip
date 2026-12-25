@@ -1,0 +1,32 @@
+# Atalan Jackal (2/2 trample haste, {1}{R}{G}): cast and attacked on turn 1 with Gleemox, so the attack is possible only with haste.
+# 2 combat damage reaches Bot2 (18), the search is accepted for a Mountain, which enters tapped. The library holds five cards before
+# any draw (Plains, Mountain x2, Island x2); the search leaves four.
+[Bot1 Deck]
+Gleemox x3
+Atalan Jackal
+Plains x4
+Mountain x2
+Island x2
+[Bot2 Deck]
+Forest x12
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Atalan Jackal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Atalan Jackal > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Mountain)
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 4
+Bot1.Shuffles = 1
+Bot1.Battlefield.Mountain.Tapped = true

@@ -1,0 +1,67 @@
+# Three players. Bot2, at 15 life, is hit on turn 4, which one creature can't block (menace), discards their hand, draws seven and gets
+# a contract counter. The hit on turn 7 triggers nothing, since Bot2 has the counter. The one on turn 10 makes Bot2 lose the game: Bot1 gets a
+# token copy of Llanowar Elves and of Mox Pearl, not of the Forest.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Miss Highwater
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Mox Pearl
+Forest
+Forest x30
+
+[Bot3 Deck]
+Forest x20
+
+[Life]
+Bot2: 15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Miss Highwater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Pearl.Cast
+? Bot2.Hand.Count = 5
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+! Bot2.Block(Llanowar Elves > Miss Highwater)
+[T4 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard.Count = 5
+? Bot2.Contract = 1
+? Bot2.Life = 10
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T7 Bot1.CombatDamage]
+? Bot2.Life = 5
+? Stack.Count = 0
+[T10 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T10 Bot1.CombatDamage]
+? Bot2.Status = Lost
+Bot1.Pass
+Bot3.Pass
+[T10 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Miss Highwater; Llanowar Elves; Mox Pearl
+Bot1.Battlefield.Llanowar Elves.Token = true
+Bot1.Battlefield.Mox Pearl.Token = true
+Stack.Count = 0

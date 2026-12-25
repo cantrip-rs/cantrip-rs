@@ -1,0 +1,58 @@
+# Reaper of the Wilds {2}{B}{G}, "{1}{G}: Hexproof until end of turn" (and "{B}: Deathtouch"). Turn 5: Mountain is played, then
+# Swamp pays {B} for deathtouch, and Forest plus Mountain pay {1}{G} for hexproof. No other mana is made.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Forest
+Reaper of the Wilds
+Mountain
+Lightning Bolt
+Ornithopter
+Plains
+Forest
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Reaper of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Reaper of the Wilds.Activate(Ability: {B})
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Reaper of the Wilds.Activate(Ability: {1}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reaper of the Wilds.Keywords = Deathtouch; Hexproof
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Reaper of the Wilds.Power = 4

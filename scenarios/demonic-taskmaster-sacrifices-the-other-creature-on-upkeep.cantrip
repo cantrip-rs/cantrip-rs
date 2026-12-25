@@ -1,0 +1,50 @@
+# Demonic Taskmaster's upkeep trigger (CR 701.21a, 101.3): Bot1 has one other creature, Mortician Beetle (not an artifact), so it is the only
+# choice and is sacrificed without a prompt. Demonic Taskmaster itself stays on the battlefield with its power of 4. Bot1 is still at 20.
+# Taskmaster is paid for with a Swamp and the second Black Lotus (the first pays for the Beetle).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Mortician Beetle
+Demonic Taskmaster
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mortician Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demonic Taskmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Demonic Taskmaster.Power = 4
+Bot1.Battlefield.Mortician Beetle = (absent)

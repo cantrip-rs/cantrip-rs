@@ -1,0 +1,48 @@
+# Greel, Mind Raker costs {3}{B}{B}: five moxen of which only Mox Jet is black refuse the cast, and with a Swamp the five mana
+# are exact. On turn 5 the two black sources are spent in the upkeep, and four untapped moxen refuse X = 1 although Bot1 holds
+# two cards to discard.
+[Bot1 Deck]
+Greel, Mind Raker
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Swamp
+Shock
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Greel, Mind Raker.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Greel, Mind Raker.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+? Bot1.Mana =
+? Bot1.Hand = Shock; Unsummon
+! Bot1.Battlefield.Greel, Mind Raker.Activate(X: 1; Bot2; Mana: short)
+? Turn = 5
+? Step = Main1

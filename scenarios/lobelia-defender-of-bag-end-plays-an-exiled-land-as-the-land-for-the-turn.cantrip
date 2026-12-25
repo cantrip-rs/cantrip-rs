@@ -1,0 +1,39 @@
+# Lobelia, Defender of Bag End: "you may play a card exiled with Lobelia" covers a land (CR 305.1), and it is Bot1's land
+# play for the turn: after the exiled Forest is played, the Island in hand is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Lobelia, Defender of Bag End
+Island x16
+
+[Bot2 Deck]
+Mountain x7
+Forest
+Mountain x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lobelia, Defender of Bag End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lobelia, Defender of Bag End.Activate(Sacrifice: Ornithopter)
+Bot1.Modes(Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.LandsPlayed = 1
+Exile.Count = 0

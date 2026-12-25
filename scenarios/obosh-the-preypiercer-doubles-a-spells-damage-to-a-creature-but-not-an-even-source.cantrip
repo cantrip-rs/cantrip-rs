@@ -1,0 +1,50 @@
+# Obosh, the Preypiercer doubles damage from a source with an odd mana value to a permanent as well as to a player (CR 614.1a): on
+# turn 3 Lightning Bolt (mana value 1) deals 6 to Aegis Turtle (0/5) and kills it. Goblin Piker (mana value 2, even) attacks on
+# turn 5 for its own 2: 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Mountain
+Obosh, the Preypiercer
+Lightning Bolt
+Goblin Piker
+Mountain x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Obosh, the Preypiercer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Aegis Turtle
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Piker > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18

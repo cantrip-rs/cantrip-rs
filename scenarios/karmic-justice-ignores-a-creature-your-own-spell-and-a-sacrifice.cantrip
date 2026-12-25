@@ -1,0 +1,69 @@
+# Karmic Justice triggers only for a noncreature permanent of its controller's that an opponent's spell or ability destroys (CR 603.2, 701.8b).
+# Bot1 sacrifices its Seal of Cleansing to destroy its own Mox Jet: a sacrifice, and a destruction by its own ability, so nothing triggers.
+# Bot2's Shatter destroys Bot1's Ornithopter, an artifact but a creature too, so nothing triggers; nor does Bot2 destroying its own Mox Emerald.
+# One more pass after each shows that no trigger waits for its target.
+
+[Bot1 Deck]
+Black Lotus
+Karmic Justice
+Mox Jet
+Mox Pearl
+Plains
+Seal of Cleansing
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Shatter
+Shatter
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Karmic Justice.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seal of Cleansing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seal of Cleansing.Activate(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Mox Jet; Seal of Cleansing; Black Lotus
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Ornithopter; Mox Jet; Seal of Cleansing; Black Lotus
+? Stack.Count = 0
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shatter.Cast(Bot2.Battlefield.Mox Emerald)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Karmic Justice; Mox Pearl; Plains
+Bot2.Battlefield = Mountain; Mox Ruby; Mox Ruby

@@ -1,0 +1,54 @@
+# Erratic Cyclops (CR 202.3e, 608.2h): the mana value of a spell on the stack counts the X chosen for it. Bot1 casts
+# Disintegrate ({X}{R}, a sorcery) with X = 2, mana value 3, and Bot2 counters it while the trigger is on the stack: the
+# trigger uses the mana value the spell last had there, and the Cyclops is 3/8. On turn 4 it is 0/8 again.
+
+[Bot1 Deck]
+Erratic Cyclops
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Disintegrate
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Erratic Cyclops.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disintegrate.Cast(Bot2; X: 2)
+Bot1.Choose(Confirm X)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Disintegrate)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Erratic Cyclops.Power = 3
+? Bot1.Battlefield.Erratic Cyclops.Toughness = 8
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Erratic Cyclops.Power = 0

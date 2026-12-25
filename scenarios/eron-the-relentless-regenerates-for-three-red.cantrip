@@ -1,0 +1,51 @@
+# Eron the Relentless: "{R}{R}{R}: Regenerate Eron." (CR 701.19a). Five Mox Rubies cast Eron on turn 1. Its three Rubies stay untapped through turn 4; Bot2's Shock
+# is lethal to the 5/2. Three red mana pay {R}{R}{R} for the shield: Eron stays, tapped, with its damage removed.
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Eron the Relentless
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Mox Ruby#5.Activate
+Bot1.Hand.Eron the Relentless.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Eron the Relentless)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Eron the Relentless.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Eron the Relentless.Tapped = true
+Bot1.Battlefield.Eron the Relentless.Damage = 0
+Bot1.Battlefield.Mox Ruby#4.Tapped = false
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,11 @@
+{
+  "name": "Skywarp Skaab",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Zombie Drake",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, you may exile two creature cards from your graveyard. If you do, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

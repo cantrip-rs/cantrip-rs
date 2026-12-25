@@ -1,0 +1,42 @@
+# Psychic Surgery: Bot2 takes the last card of its library with Evolving Wilds and then shuffles. The ability triggers (CR
+# 701.24c, a library with no cards is still shuffled), and there is no card to look at, so nothing is asked.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Psychic Surgery
+Evolving Wilds
+Island x16
+
+[Bot2 Deck]
+Evolving Wilds
+Island x7
+Swamp
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychic Surgery.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Swamp)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Looked = (absent)
+Bot2.Library.Count = 0

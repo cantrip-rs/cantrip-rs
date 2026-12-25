@@ -1,0 +1,46 @@
+# Tonic Peddler's target is Bot2: Bot2 goes from 20 to 23 and Bot1 stays at 20; Bot1 still discards a Plains as the cost.
+# With only {U} in the pool the ability is refused; with {U}{W} the {U} is left over.
+
+[Bot1 Deck]
+Black Lotus
+Tonic Peddler
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Tonic Peddler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Tonic Peddler.Activate(Bot2; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Tonic Peddler.Activate(Bot2)
+Bot1.Choose(Plains)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 23
+
+[Expect]
+Bot2.Life = 23
+Bot1.Life = 20
+Bot1.Hand.Count = 3

@@ -1,0 +1,36 @@
+# Chakra Meditation's enters ability has "up to one" target (CR 115.6): with Lightning Bolt in the graveyard Bot1 chooses none, and the
+# Bolt stays there. Bot1's hand is the one Island.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Chakra Meditation
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chakra Meditation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand.Count = 1

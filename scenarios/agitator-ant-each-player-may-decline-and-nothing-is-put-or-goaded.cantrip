@@ -1,0 +1,60 @@
+# Agitator Ant: "each player may put two +1/+1 counters on a creature they control" (CR 101.4, 608.2c). Both players choose none at Bot1's
+# end step: nothing gets counters and nothing is goaded. Both players still had two legal creatures each to choose from.
+[Bot1 Deck]
+Mountain
+Forest
+Forest
+Agitator Ant
+Grizzly Bears
+Plains x13
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Agitator Ant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Choose()
+? Stack.Count = 0
+? Bot1.Battlefield.Agitator Ant.Power = 2
+? Bot1.Battlefield.Agitator Ant.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Llanowar Elves#1.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Llanowar Elves#2.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = (absent)

@@ -1,0 +1,66 @@
+# Phage the Untouchable: "Whenever Phage deals combat damage to a creature, destroy that creature. It can't be regenerated" (CR
+# 701.19c). On turn 3 Phage attacks and Bot2's Drudge Skeletons (1/1) block with two regeneration shields up. The four damage uses
+# the first shield (CR 704.5g, 701.19a); the second is still there when Phage's trigger resolves and does not save the Skeletons.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Phage the Untouchable
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Drudge Skeletons
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Phage the Untouchable.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phage the Untouchable > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Drudge Skeletons > Phage the Untouchable)
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Drudge Skeletons.Tapped = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Drudge Skeletons; Black Lotus
+Bot2.Life = 20
+Result = InProgress

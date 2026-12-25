@@ -1,0 +1,100 @@
+# Phage the Untouchable (4/4) is cast from hand on turn 13 with seven Swamps, then attacks on turn 15. Bot2's Aegis Turtle (0/5) blocks.
+# Phage's 4 damage does not kill the 0/5 Turtle, so only "Whenever Phage deals combat damage to a creature, destroy that creature" can
+# put it into Bot2's graveyard (CR 510.2, 603.2). Phage takes 0 damage, stays on the battlefield, and Bot2 keeps playing.
+
+[Bot1 Deck]
+Phage the Untouchable
+Swamp x20
+
+[Bot2 Deck]
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Battlefield.Swamp#7.Activate
+Bot1.Hand.Phage the Untouchable.Cast
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 2
+[T15 Bot1.Main1]
+Bot1.Attack(Phage the Untouchable > Bot2)
+Bot2.Block(Aegis Turtle > Phage the Untouchable)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot2.Battlefield = Island
+Bot1.Battlefield.Phage the Untouchable.Power = 4
+Bot1.Battlefield.Phage the Untouchable.Toughness = 4

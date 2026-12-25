@@ -1,0 +1,41 @@
+# Perimeter Captain (0/4 defender) blocks Bot2's Memnite; its own block triggers it once, and Bot1 accepts the "may gain 2 life", going
+# 20 -> 22 (CR 509.3a, 603.2, 119.3). Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Perimeter Captain
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Perimeter Captain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Perimeter Captain > Memnite)
+Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,76 @@
+# Chronosavant costs {5}{W}: five Moxes and a Plains cast it on turn 1. Bot2's Diabolic Edict on turn 4 makes Bot1 sacrifice it
+# (its only creature), and it is in the graveyard. The ability works only there (CR 113.6): from the graveyard, for {1}{W}, it
+# returns tapped and Bot1 skips its next turn (CR 500.11). Bot1 taps Plains and Mox Pearl (the only white) on turn 3 so that on
+# turn 4 the ability is refused for want of white (CR 602.2b), though blue and black remain. On turn 5 Plains and Mox Sapphire pay.
+# Bot1's turn 7 is skipped, so Bot2 takes turn 7 and Bot1 turn 8.
+
+[Bot1 Deck]
+Chronosavant
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains x5
+
+[Bot2 Deck]
+Diabolic Edict
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Chronosavant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Diabolic Edict.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Chronosavant.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Chronosavant
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Chronosavant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronosavant.Tapped = true
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot2.Main1]
+? ActivePlayer = Bot2
+[T8 Bot1.Main1]
+
+[Expect]
+Turn = 8
+ActivePlayer = Bot1
+Bot1.Battlefield.Chronosavant.Tapped = false

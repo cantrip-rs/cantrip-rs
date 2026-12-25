@@ -1,0 +1,49 @@
+# Only the second spell each turn triggers Incursion Specialist (CR 603.1). Turn 5 casts one Opt, its first spell of the turn, so the
+# Specialist stays 1/3 and can be blocked: Ornithopter #1 may block (CR 509.1b) and takes 1 damage without dying. Bot2 stays at 20.
+
+[Bot1 Deck]
+Incursion Specialist
+Mox Sapphire
+Opt
+Opt
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Incursion Specialist.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Incursion Specialist > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter#1 > Incursion Specialist)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 2

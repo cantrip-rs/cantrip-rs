@@ -1,0 +1,8 @@
+{
+  "name": "Purple Pentapus",
+  "manaCost": "{B}",
+  "type": "Creature — Octopus Starfish",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\n{2}{B}, Tap an untapped creature you control: Return this card from your graveyard to the battlefield tapped."
+}

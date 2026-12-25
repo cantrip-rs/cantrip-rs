@@ -1,0 +1,41 @@
+# Dreadful as the Storm ({2}{U}, CR 613.4b, 611.2a, 701.54): Bot1's own Memnite (1/1) has base power and toughness 5/5 until end of
+# turn, and the Ring then tempts Bot1; Memnite is the only creature Bot1 controls, so it is chosen as Ring-bearer.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Dreadful as the Storm
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dreadful as the Storm.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring

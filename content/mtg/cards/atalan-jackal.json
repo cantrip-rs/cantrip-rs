@@ -1,0 +1,12 @@
+{
+  "name": "Atalan Jackal",
+  "manaCost": "{1}{R}{G}",
+  "type": "Creature — Human Tyranid Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample, haste\nSkilled Outrider — Whenever this creature deals combat damage to a player, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

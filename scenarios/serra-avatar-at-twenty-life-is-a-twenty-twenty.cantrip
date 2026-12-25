@@ -1,0 +1,49 @@
+# Serra Avatar {4}{W}{W}{W}: "Serra Avatar's power and toughness are each equal to your life total." At 20 life it is 20/20.
+# Bot1 pays 7 with Mox Pearl (for Sol Ring's {1}), Black Lotus (WWW), Sol Ring, Mox Jet and Mox Emerald, the same mana Platinum Angel
+# takes in the Last Ride's scenario.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Mox Jet
+Mox Emerald
+Serra Avatar
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serra Avatar.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 20
+Bot1.Battlefield.Serra Avatar.Power = 20
+Bot1.Battlefield.Serra Avatar.Toughness = 20

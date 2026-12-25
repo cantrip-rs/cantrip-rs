@@ -1,0 +1,98 @@
+# Evershrike is cast on turn 5 for {3}{W/B}{W/B} with Mox Jet, Mox Pearl and three lands, and a Lightning Bolt kills the 2/2 on
+# turn 6 (CR 120.3, 704.5g). Its ability is "{X}{W/B}{W/B}: Return this card from your graveyard to the battlefield. You may put an
+# Aura card with mana value X or less from your hand onto the battlefield attached to it. If you don't, exile this creature." (CR
+# 113.6m, 107.3a). On turn 7 Bot1 pays X = 2 (four mana, {2}{W/B}{W/B}) from Plains and three Swamps, leaving both moxes untapped.
+# Pacifism (mana value 2) is the one Aura offered, and it enters attached to the returned creature (CR 303.4i). Pacifism adds no
+# power or toughness, so Evershrike is a 2/2 with one Aura attached, +2/+2 for it (CR 613.4c), a 4/4. Evershrike is refused from the
+# battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Evershrike
+Pacifism
+Swamp
+Plains
+Swamp
+Swamp
+Swamp
+Swamp
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x4
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Evershrike.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Evershrike)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Graveyard.Evershrike.Activate(X: 2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pacifism)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 0
+? Bot1.Battlefield.Pacifism.AttachedTo = Evershrike
+? Bot1.Battlefield.Evershrike.Power = 4
+? Bot1.Battlefield.Evershrike.Toughness = 4
+? Bot1.Battlefield.Evershrike.Keywords = Flying
+? Bot1.Battlefield.Evershrike.Tapped = False
+! Bot1.Battlefield.Evershrike.Activate
+? Bot1.Battlefield.Mox Jet.Tapped = False
+? Bot1.Battlefield.Mox Pearl.Tapped = False
+? Bot1.Hand.Count = 2
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Swamp; Plains; Swamp; Swamp; Evershrike; Pacifism
+Bot1.Battlefield.Pacifism.AttachedTo = Evershrike
+Bot1.Graveyard.Count = 0
+Bot1.Mana =

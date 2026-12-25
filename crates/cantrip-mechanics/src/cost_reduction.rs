@@ -79,6 +79,13 @@ pub fn less_if_a_creature_died_this_turn<const N: u32>(q: &dyn Query, _: ObjectI
     if crate::history::creatures_died_this_turn(q, None) > 0 { CostDelta::less(N) } else { CostDelta::NONE }
 }
 
+/// "This spell costs {1} less to cast for each attacking creature" (CR 601.2f, 118.7a, 508.1k): counted as the cost is determined, the
+/// attackers of every player, generic mana only, and nothing outside combat. A creature that has died or left combat is no longer
+/// among `attackers` (CR 506.4). Ancient Stone Idol and Stone Idol Trap print it.
+pub fn for_each_attacking_creature(q: &dyn Query, _: ObjectId, _: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::less(q.state().attackers.len() as u32)
+}
+
 /// "[Type] spells you cast cost {N} less to cast" (CR 601.2f, 118.7): Planar Gate
 /// reduces its controller's creature spells by {2}; Shuri, Wakandan Inventor reduces artifact spells by {1}.
 pub fn spells_you_cast(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, card_type: CardType, amount: u32) -> CostDelta {
@@ -174,6 +181,15 @@ pub fn colored_spells_you_cast_cost_one_less<const COLOR: u8>(q: &dyn Query, sou
     if player == q.controller(source) && q.chars(spell).colors.has(q.words(source).color(Color::ALL[COLOR as usize])) { CostDelta::less(1) } else { CostDelta::NONE }
 }
 
+/// "[Color] creature spells you cast cost {1} less to cast" (CR 601.2f, 118.7a): `colored_spells_you_cast_cost_one_less` for a
+/// spell that is a creature spell as it is cast besides. Bontu's Monument (black) and Kefnet's Monument (blue) print it.
+pub fn colored_creature_spells_you_cast_cost_one_less<const COLOR: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {
+    match costed {
+        Costed::Spell(spell) if q.chars(spell).is(CardType::Creature) => colored_spells_you_cast_cost_one_less::<COLOR>(q, source, player, costed, targets),
+        _ => CostDelta::NONE,
+    }
+}
+
 /// "[Color] spells and [color] spells you cast cost {1} less to cast" (CR 601.2f, 118.7a): a spell of the source's controller that is
 /// either color, or both, costs {1} less once (the Familiars' ruling of 2022-12-08: a blue and red spell costs {1} less, not {2});
 /// the colors are read through the words of the source's text (CR 612). Nightscape Familiar (blue and red), Sunscape Familiar (green
@@ -199,6 +215,14 @@ pub const fn color(color: Color) -> u8 {
 pub fn ability_cheaper_per_subtype_you_control<const TYPE: u16>(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
     let wanted = crate::lands::word(q, asker.source, TYPE);
     CostDelta::less(crate::permanents_with_subtype_you_control(q, asker.controller, wanted) as u32)
+}
+
+/// "This ability costs {1} less to activate for each [kind] counter on this [permanent]" (CR 601.2f by way of 602.2b): the activated
+/// ability's own cost change (`ActivatedDef::cost_change`), asked as it is activated and counting the counters its source has then.
+/// Generic mana only, never below zero of it (CR 107.1b). `KIND` is `CounterKind::X as usize`, as `effects::counters_on_self` reads it.
+/// Vindictive Flamestoker (oil counters) and Diary of Dreams (page counters) print it.
+pub fn ability_cheaper_per_counter_on_this<const KIND: usize>(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::less(q.state().obj(asker.source).counters(CounterKind::ALL[KIND]).max(0) as u32)
 }
 
 /// "This spell costs {N} less to cast if you've cast another spell this turn" (CR 601.2f, 118.7a): asked of the event history, so a

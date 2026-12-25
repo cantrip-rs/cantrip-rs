@@ -1,0 +1,57 @@
+# Children of Korlis: "Sacrifice this creature: You gain life equal to the life you've lost this turn." On turn 2 Lightning
+# Bolt takes Bot1 from 20 to 17, Bottle Gnomes gives 3 back (20), and a second Bolt takes 3 (17). Bot1 lost 6 life this turn,
+# so Children gives 6 (23), not the 3 it is short of 20.
+
+[Bot1 Deck]
+Children of Korlis
+Black Lotus
+Bottle Gnomes
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Children of Korlis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bottle Gnomes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Pass
+Bot1.Battlefield.Bottle Gnomes.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T2 Bot2.Main2]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Pass
+Bot1.Battlefield.Children of Korlis.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard = Children of Korlis; Bottle Gnomes; Black Lotus
+Bot2.Life = 20

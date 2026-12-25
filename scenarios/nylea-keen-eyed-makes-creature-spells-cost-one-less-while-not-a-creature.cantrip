@@ -1,0 +1,41 @@
+# Nylea, Keen-Eyed is an enchantment, not a creature, with devotion to green at one; while it is out, Bot1's Grizzly Bears (a creature
+# spell) costs {G}, so a single Forest pays for it on turn 3.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Jet
+Nylea, Keen-Eyed
+Plains
+Mountain
+Grizzly Bears
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nylea, Keen-Eyed.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Nylea, Keen-Eyed.Types = Enchantment
+Bot1.Battlefield.Nylea, Keen-Eyed.Keywords = Indestructible
+Bot1.Hand = Plains; Mountain

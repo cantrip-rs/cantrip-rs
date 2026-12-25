@@ -1,0 +1,49 @@
+# Rosecot Knight: of the top six, Mox Ruby (an artifact) and Pacifism (an enchantment) are eligible. Taking both is refused, since it takes
+# one at most. Bot1 can decline: all six go to the bottom, Rosecot gets its counter (it is 4/5), and the card on top is an Island.
+
+[Bot1 Deck]
+Rosecot Knight
+Black Lotus
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Island
+Mox Ruby
+Grizzly Bears
+Pacifism
+Hill Giant
+Serra Angel
+Forest
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Rosecot Knight.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Mox Ruby; Pacifism | Grizzly Bears; Hill Giant; Serra Angel; Forest)
+Bot1.Arrange( | Mox Ruby; Grizzly Bears; Pacifism; Hill Giant; Serra Angel; Forest)
+
+[Expect]
+Bot1.Battlefield.Rosecot Knight.Power = 4
+Bot1.Battlefield.Rosecot Knight.Toughness = 5
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 11
+Bot1.Library.Top = Island

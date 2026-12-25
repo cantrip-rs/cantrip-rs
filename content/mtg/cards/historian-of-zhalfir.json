@@ -1,0 +1,8 @@
+{
+  "name": "Historian of Zhalfir",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, if you control a Teferi planeswalker, draw a card."
+}

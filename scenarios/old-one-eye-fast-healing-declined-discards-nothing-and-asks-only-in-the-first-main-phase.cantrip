@@ -1,0 +1,30 @@
+# Bot1 declines in the first main phase of turn 3: nothing is discarded and Old One Eye stays in the graveyard. The second main phase of the
+# turn triggers nothing.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Lightning Bolt
+Shock
+Island x20
+Old One Eye
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Old One Eye)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand.Count = 6
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Entomb; Old One Eye

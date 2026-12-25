@@ -784,6 +784,7 @@ fn noncreature_permanent_pt(state: &GameState, id: ObjectId, stop: Layer, chars:
         chars.power = None;
         chars.toughness = None;
         chars.base_power = None;
+        chars.base_toughness = None;
     }
 }
 
@@ -1391,14 +1392,16 @@ fn starting(cx: &Ctx, o: &ObjCtx, li: usize, snap: &mut Snap) {
     if layer == Layer::Ability && chars.is(CardType::Battle) {
         intrinsic_siege(cx.cards, chars);
     }
-    // CR 613.4a, 613.4b: layers 7a and 7b are done, and nothing of 7c has applied: this is its base power. A creature neither
-    // they nor its card gave a value is 0/0 (CR 208.5), which its counters and the rest of 7c modify.
+    // CR 613.4a, 613.4b: layers 7a and 7b are done, and nothing of 7c has applied: these are its base power and base
+    // toughness. A creature neither they nor its card gave a value is 0/0 (CR 208.5), which its counters and the rest of 7c
+    // modify.
     if layer == Layer::PtModify {
         if chars.is(CardType::Creature) {
             chars.power.get_or_insert(0);
             chars.toughness.get_or_insert(0);
         }
         chars.base_power = chars.power;
+        chars.base_toughness = chars.toughness;
     }
     if o.has_counters && layer == Layer::PtModify {
         counters(o.obj, chars);
@@ -1817,6 +1820,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         toughness: pt.map(|(_, t)| t).or(def.toughness),
         // Until layer 7c notes what 7a and 7b made it (`starting`), and for good on an object nothing acts on (`bare`).
         base_power: pt.map(|(p, _)| p).or(def.power),
+        base_toughness: pt.map(|(_, t)| t).or(def.toughness),
         // CR 612.4: the land type of a token's landwalk is the text's that made it (CR 612.2).
         keywords: Keywords(words.keywords(printed_keywords).0 | extra_keywords.0),
         // CR 612.4: a color word of a token's text is the text's that made it.
@@ -1826,9 +1830,12 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_players: 0,
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
+        protection_creatures_without: SubtypeSet::NONE,
         protection_mana_value: None,
+        protection_name: None,
         spell: false,
         protection_colored_spells: false,
+        protection_multicolored: false,
         protection_everything: false,
         hexproof_from: worded_hexproof(def.hexproof_from, words),
         must_attack: 0,
@@ -3232,7 +3239,7 @@ enum Field {
     Plain(u64),
 }
 
-fn fields(c: &Chars) -> [(&'static str, Field); 23] {
+fn fields(c: &Chars) -> [(&'static str, Field); 24] {
     use std::hash::{Hash, Hasher};
     let plain = |v: &dyn Fn(&mut std::collections::hash_map::DefaultHasher)| {
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -3240,6 +3247,11 @@ fn fields(c: &Chars) -> [(&'static str, Field); 23] {
         Field::Plain(h.finish())
     };
     let bits = |v: u64| Field::Bits(vec![v]);
+    let name_bits = |name: Option<&str>| {
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        name.hash(&mut h);
+        h.finish()
+    };
     [
         ("types", bits(c.types.0.into())),
         ("supertypes", bits(u64::from(c.supertypes.basic) | u64::from(c.supertypes.legendary) << 1 | u64::from(c.supertypes.snow) << 2)),
@@ -3253,8 +3265,10 @@ fn fields(c: &Chars) -> [(&'static str, Field); 23] {
         ("protection sparing Auras", Field::Bits(c.protection_spared.bits())),
         ("protection from types", bits(c.protection_types.0.into())),
         ("protection from subtypes", Field::Bits(c.protection_subtypes.0.to_vec())),
+        ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
         ("protection from mana value", Field::Number(c.protection_mana_value.map(|v| v as i32))),
-        ("protection from players", bits(c.protection_players.into())),
+        // The card name (CR 702.16a) as a hash.
+        ("protection from players and a name", Field::Bits(vec![c.protection_players.into(), name_bits(c.protection_name)])),
         ("hexproof from", bits(c.hexproof_from.0.into())),
         ("abilities", Field::Abilities(c.abilities.iter().flatten().copied().collect())),
         ("name", plain(&|h| c.name.hash(h))),
@@ -3263,7 +3277,8 @@ fn fields(c: &Chars) -> [(&'static str, Field); 23] {
             bits(
                 u64::from(c.protection_colorless)
                     | u64::from(c.protection_colored_spells) << 1
-                    | u64::from(c.protection_everything) << 2,
+                    | u64::from(c.protection_everything) << 2
+                    | u64::from(c.protection_multicolored) << 3,
             ),
         ),
         // A count: the same change is the same instances added (an audit's field).
@@ -3399,7 +3414,9 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protect_sparing(ColorSet::NONE, TypeSet::of(&[CardType::Enchantment]), Spares::Auras));
     vary(&|c| c.protection_types = TypeSet::of(&[CardType::Creature]));
     vary(&|c| c.protection_subtypes = SubtypeSet::of(&[Subtype::Demon]));
+    vary(&|c| c.protection_creatures_without = SubtypeSet::of(&[Subtype::Demon]));
     vary(&|c| c.protection_mana_value = Some(3));
+    vary(&|c| c.protection_name = Some("Another Name"));
     vary(&|c| c.protection_players = 0b10);
     vary(&|c| c.hexproof_from = HexproofFrom(1));
     // abilities
@@ -3414,6 +3431,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     // the other protections and attack requirement
     vary(&|c| c.protection_colorless = !c.protection_colorless);
     vary(&|c| c.protection_colored_spells = !c.protection_colored_spells);
+    vary(&|c| c.protection_multicolored = !c.protection_multicolored);
     vary(&|c| c.protection_everything = !c.protection_everything);
     vary(&|c| c.must_attack += 1);
     vary(&|c| c.toxic += 1);
@@ -3688,6 +3706,12 @@ pub(crate) fn absorb_given_possible(cards: &CardTable, state: &GameState) -> boo
     given_possible(cards, state, &cards.grants_absorb, |a| matches!(a, AbilityDef::Absorb(_)))
 }
 
+/// Whether an object could now have an exile replacement it was given (`AbilityDef::ExileOnLeave`, CR 613.1f). The guard of
+/// `replace::unearth_applies`' look at what a permanent leaving the battlefield has.
+pub(crate) fn exile_on_leave_given_possible(cards: &CardTable, state: &GameState) -> bool {
+    given_possible(cards, state, &cards.grants_exile_on_leave, |a| matches!(a, AbilityDef::ExileOnLeave(_)))
+}
+
 /// Whether an ability in the game could now trigger on an event of the kind `of` is about (CR 603.2): the guard of an event few
 /// cards listen for, so a game with none (nearly every one) doesn't look for what it triggers - a triggered ability being put
 /// on the stack (`Event::TriggerOnStack`, CR 603.3b), which is recorded too only while one could, and a spell or ability
@@ -3751,7 +3775,7 @@ fn listener_given_possible(cards: &CardTable, state: &GameState, of: &Listeners,
 }
 
 /// Whether an object could now have one of the abilities of kind `kind` that only a card's list to give has (`CardDef::delayed`,
-/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, absorb, none of which a card prints among its
+/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, absorb, an exile replacement, none of which a card prints among its
 /// `abilities`: a resolved effect gave one, or a static ability whose card (`grants`) lists one to give functions, or a granted
 /// static ability could give one. A static ability that lends another object's abilities lends activated and triggered ones
 /// (Koh, the Face Stealer, Marvin, Murderous Mimic), never one of these; a triggered one is `listened`'s.
@@ -3995,8 +4019,10 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::ProtectionFromColorless
         | EffectKind::ProtectionFromTypes(_)
         | EffectKind::ProtectionFromSubtype(_)
+        | EffectKind::ProtectionFromCreaturesWithout(_)
         | EffectKind::ProtectionFromManaValueAtLeast(_)
         | EffectKind::ProtectionFromColoredSpells
+        | EffectKind::ProtectionFromMulticolored
         | EffectKind::HexproofFrom(_)
         | EffectKind::ProtectionFromEverything
         | EffectKind::ProtectionFromPlayer(_)
@@ -4138,8 +4164,10 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::ProtectionFromColorless) => chars.protection_colorless = true,
             (Layer::Ability, EffectKind::ProtectionFromTypes(types)) => chars.protection_types = TypeSet(chars.protection_types.0 | types.0),
             (Layer::Ability, EffectKind::ProtectionFromSubtype(t)) => chars.protection_subtypes = chars.protection_subtypes.with(t),
+            (Layer::Ability, EffectKind::ProtectionFromCreaturesWithout(t)) => chars.protection_creatures_without = chars.protection_creatures_without.with(t),
             (Layer::Ability, EffectKind::ProtectionFromManaValueAtLeast(least)) => chars.protect_from_mana_value_at_least(least),
             (Layer::Ability, EffectKind::ProtectionFromColoredSpells) => chars.protection_colored_spells = true,
+            (Layer::Ability, EffectKind::ProtectionFromMulticolored) => chars.protection_multicolored = true,
             (Layer::Ability, EffectKind::HexproofFrom(qualities)) => chars.hexproof_from = chars.hexproof_from.and(qualities),
             (Layer::Ability, EffectKind::ProtectionFromEverything) => chars.protection_everything = true,
             (Layer::Ability, EffectKind::ProtectionFromPlayer(p)) => chars.protection_players |= 1 << p.0,
@@ -4333,6 +4361,7 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
             for e in state.effects.iter().filter(|e| e.controller == p) {
                 match e.kind {
                     EffectKind::PlayerProtectionFromEverything => return false,
+                    EffectKind::PlayerProtectionFromPlayer(from) if from == asker.controller => return false,
                     EffectKind::PlayerHexproof if opponent => return false,
                     EffectKind::PlayerHexproofFrom(qualities) if opponent => hexproof_from = hexproof_from.and(qualities),
                     _ => {}
@@ -4688,9 +4717,31 @@ pub fn player_static_protection(cards: &CardTable, state: &GameState, log: &[Rec
     given
 }
 
+/// The names static abilities of permanents on the battlefield with their abilities give `player` protection from now (CR
+/// 702.16a, 201.2a), each once, in the permanents' order: `player_static_protection` holds one name, as one permanent's text
+/// chose, and two Runed Halos may have chosen two.
+pub fn player_protection_names(cards: &CardTable, state: &GameState, log: &[Record], player: PlayerId) -> Vec<&'static str> {
+    let view = View::new(cards, state, log, Layer::Ability);
+    let mut names = Vec::new();
+    for &source in state.battlefield() {
+        // A permanent that has lost all its abilities has no static abilities (CR 613.1f).
+        if gives_players_abilities(cards, state, source) && !lost_all_abilities(cards, state, log, source) {
+            let mut given = None;
+            add_player_protection(&view, source, player, &mut given);
+            if let Some(name) = given.and_then(|given: Chars| given.protection_name)
+                && !names.contains(&name)
+            {
+                names.push(name);
+            }
+        }
+    }
+    names
+}
+
 /// What gives `player` protection from an object (CR 702.16), if anything: a resolved effect giving them protection from
-/// everything (CR 702.16j: Teferi's Protection, The One Ring), or a static ability giving them protection from what the
-/// object is (CR 702.16a) or from who controls it (CR 702.16k: Absolute Virtue). The one question damage (CR 702.16e) and
+/// everything (CR 702.16j: Teferi's Protection, The One Ring) or from who controls it (CR 702.16k: Eon Frolicker), or a static
+/// ability giving them protection from what the object is (CR 702.16a) or from who controls it (Absolute Virtue). The one
+/// question damage (CR 702.16e) and
 /// enchanting (CR 702.16c) ask, and targeting asks in its look at the battlefield (`player_statics_forbid_targeting`). The
 /// answer is the object whose protection it is, for ordering it with replacement effects (CR 616.1) and recording a
 /// prevention.
@@ -4700,7 +4751,9 @@ pub fn player_static_protection(cards: &CardTable, state: &GameState, log: &[Rec
 /// (`Object::controller`). `read` gives the object's characteristics, as a source of what it does, and its mana value: asked
 /// only where a protection reads them.
 pub fn player_protection(cards: &CardTable, state: &GameState, log: &[Record], player: PlayerId, controller: PlayerId, read: impl Fn() -> (Chars, u32)) -> Option<ObjectId> {
-    if let Some(e) = state.effects.iter().find(|e| e.kind == EffectKind::PlayerProtectionFromEverything && e.controller == player) {
+    if let Some(e) = state.effects.iter().find(|e| {
+        e.controller == player && (e.kind == EffectKind::PlayerProtectionFromEverything || e.kind == EffectKind::PlayerProtectionFromPlayer(controller))
+    }) {
         return Some(e.source);
     }
     let view = View::new(cards, state, log, Layer::Ability);
@@ -4777,6 +4830,7 @@ mod tests {
             power: Some(1),
             toughness: Some(4),
             base_power: Some(1),
+            base_toughness: Some(4),
             keywords: Keywords::NONE,
             protection: ColorSet::NONE,
             protection_spared: SparedProtection::NONE,
@@ -4784,9 +4838,12 @@ mod tests {
             protection_players: 0,
             protection_types: TypeSet::NONE,
             protection_subtypes: SubtypeSet::NONE,
+            protection_creatures_without: SubtypeSet::NONE,
             protection_mana_value: None,
+            protection_name: None,
             spell: false,
             protection_colored_spells: false,
+            protection_multicolored: false,
             protection_everything: false,
             hexproof_from: HexproofFrom::NONE,
             must_attack: 0,

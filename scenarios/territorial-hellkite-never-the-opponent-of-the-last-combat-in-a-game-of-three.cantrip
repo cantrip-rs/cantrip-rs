@@ -1,0 +1,68 @@
+# "Choose an opponent at random that this creature didn't attack during your last combat", in a game of three. Turn 1: the roll (2 of 2)
+# chooses Bot3, and attacking Bot2 instead is refused. Turn 4: Bot3 was attacked in the last combat, so it is Bot2. Overpowering Attack
+# adds a combat to turn 4: its last combat is the one just fought, so it is Bot3 again. Turn 7: the last combat is that added one, in which
+# only Bot3 was attacked, so it is Bot2 although Bot1's last turn had an attack on each of them.
+
+[Bot1 Deck]
+Territorial Hellkite
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Overpowering Attack
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Territorial Hellkite.Cast
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack(Territorial Hellkite > Bot2)
+Bot1.Attack(Territorial Hellkite > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 20
+? Bot3.Life = 14
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack(Territorial Hellkite > Bot3)
+Bot1.Attack(Territorial Hellkite > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 14
+? Bot3.Life = 14
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Overpowering Attack.Cast
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack(Territorial Hellkite > Bot2)
+Bot1.Attack(Territorial Hellkite > Bot3)
+[T4 Bot1.Main2]
+? Bot2.Life = 14
+? Bot3.Life = 8
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Territorial Hellkite > Bot3)
+Bot1.Attack(Territorial Hellkite > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 8
+Bot3.Life = 8

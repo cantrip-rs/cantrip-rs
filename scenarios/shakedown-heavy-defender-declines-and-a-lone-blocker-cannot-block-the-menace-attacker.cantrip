@@ -1,0 +1,50 @@
+# Shakedown Heavy: the defending player declines ("Don't"), so no draw and the Heavy stays in combat. Menace (CR 702.111b) needs two or more
+# blockers, so Bot2's lone Memnite may not block it (refused '!'). The Heavy deals 6: Bot2 Life 20 - 6 = 14; Bot1 hand 4 with no draw.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Sapphire
+Shakedown Heavy
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shakedown Heavy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Shakedown Heavy > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+!Bot2.Block(Memnite > Shakedown Heavy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Life = 14
+Bot1.Battlefield.Shakedown Heavy.Tapped = true

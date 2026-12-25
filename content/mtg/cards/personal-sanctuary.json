@@ -1,0 +1,6 @@
+{
+  "name": "Personal Sanctuary",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "During your turn, prevent all damage that would be dealt to you."
+}

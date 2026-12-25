@@ -1,0 +1,8 @@
+{
+  "name": "Cho-Arrim Bruiser",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Ogre Rebel",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, you may tap up to two target creatures."
+}

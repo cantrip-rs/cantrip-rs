@@ -1,0 +1,11 @@
+{
+  "name": "Advanced Stitchwing",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Zombie Horror",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\n{2}{U}, Discard two cards: Return this card from your graveyard to the battlefield tapped.",
+  "keywords": [
+    "Flying"
+  ]
+}

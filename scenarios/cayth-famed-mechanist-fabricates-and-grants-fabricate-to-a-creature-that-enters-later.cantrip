@@ -1,0 +1,57 @@
+# Cayth, Famed Mechanist ({1}{U}{R}{W}) on turn 1, paid with four Gleemox. Bot1 accepts its own fabricate 1 (a +1/+1 counter, 4/4).
+# On turn 3 Grizzly Bears enters: "Other nontoken creatures you control have fabricate 1" grants it a fabricate trigger, which asks
+# (CR 702.123a) and Bot1 accepts, so the Bears get a counter (3/3). Cayth's own static does not give itself a second fabricate.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Cayth, Famed Mechanist
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Cayth, Famed Mechanist.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Cayth, Famed Mechanist.Power = 4
+Bot1.Battlefield.Cayth, Famed Mechanist.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1

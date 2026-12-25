@@ -1,0 +1,11 @@
+{
+  "name": "Zephyr Winder",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, untap up to one target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

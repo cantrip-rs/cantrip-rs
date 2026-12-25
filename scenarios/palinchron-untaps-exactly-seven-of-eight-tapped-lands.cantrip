@@ -1,0 +1,108 @@
+# Palinchron: with eight Islands tapped, the enter trigger untaps exactly the seven chosen on resolution, so one Island stays tapped
+# (seven untapped Islands are activated and the eighth activation is refused). Palinchron is a 4/5 flyer: on turn 17 it attacks
+# Bot2 and Bot2's Memnite (ground) block is refused, so Bot2 goes 20 -> 16.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Palinchron
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Palinchron.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Island#6.Activate
+Bot1.Battlefield.Island#7.Activate
+Bot1.Battlefield.Island#8.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island; Island; Island; Island; Island; Island; Island; Island)
+Bot1.Choose(Island; Island; Island; Island; Island; Island; Island)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Main1]
+Bot1.Attack(Palinchron > Bot2)
+! Bot2.Block(Memnite > Palinchron)
+[T17 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20

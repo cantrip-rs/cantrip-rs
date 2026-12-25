@@ -1,0 +1,43 @@
+# "The player with the most life or tied for most life", in a game of three with 10, 15 and 20 life. Turn 4: Bot2 has more than Bot1 but
+# less than Bot3, so attacking Bot2 triggers nothing and the Butler is blocked. Turn 7: attacking Bot3, it can't be blocked.
+
+[Bot1 Deck]
+Undercover Butler
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Phyrexian Walker
+Island x20
+
+[Life]
+Bot1: 10
+Bot2: 15
+Bot3: 20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Undercover Butler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Undercover Butler > Bot2)
+? Stack.Count = 0
+Bot2.Block(Phyrexian Walker > Undercover Butler)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Undercover Butler > Bot3)
+? Stack.Count = 1
+! Bot3.Block(Phyrexian Walker > Undercover Butler)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot3.Life = 18

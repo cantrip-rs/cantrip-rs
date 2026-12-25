@@ -14,17 +14,10 @@ fn shadow_creature_connects(q: &dyn Query, me: &Asker, event: &Event) -> Option<
     }
 }
 
-/// "Put a shadow counter on another target creature" (CR 122.1b): nothing if the target is no longer legal (CR 608.2b).
-fn shadow_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    g.add_counters(creature, CounterKind::Shadow, 1);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(when_asked(EventMask::DAMAGE, shadow_creature_connects), |g, item| effects::draw(g, item, 1), "Whenever a creature you control with shadow deals combat damage to a player, draw a card."),
-        ability(cost("{3}"), shadow_counter, "{3}: Put a shadow counter on another target creature. Activate only as a sorcery.")
+        ability(cost("{3}"), effects::put_counters_on_target::<{ CounterKind::Shadow as usize }, 1>, "{3}: Put a shadow counter on another target creature. Activate only as a sorcery.")
             .sorcery_speed()
             .targets(&[targets::OTHER_CREATURE]),
     ],

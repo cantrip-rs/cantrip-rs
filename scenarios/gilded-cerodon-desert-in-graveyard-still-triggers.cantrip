@@ -1,0 +1,68 @@
+# Gilded Cerodon {4}{R} (CR 603.4): "if ... there is a Desert card in your graveyard". Abraded Bluffs is played on turn 1 and then
+# destroyed by Stone Rain (cast on turn 3 with Mox Ruby, Mox Pearl and Mountain) so no Desert is on the battlefield at the attack; the
+# Desert card in the graveyard makes the intervening "if" true. Bot2's Ornithopter is the target and is refused as a blocker; Cerodon is
+# unblocked for 4: Bot2 goes 19 -> 15.
+
+[Bot1 Deck]
+Gilded Cerodon
+Black Lotus
+Mox Ruby
+Mox Pearl
+Abraded Bluffs
+Stone Rain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Abraded Bluffs.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gilded Cerodon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stone Rain.Cast(Bot1.Battlefield.Abraded Bluffs)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Stone Rain; Abraded Bluffs; Black Lotus
+? Bot1.Battlefield.Abraded Bluffs = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gilded Cerodon > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter > Gilded Cerodon)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Stone Rain; Abraded Bluffs; Black Lotus

@@ -1,0 +1,50 @@
+# Rotwidow Pack: "{3}{B}{G}, Exile a creature card from your graveyard: Create a 1/2 green Spider creature token with reach, then each opponent
+# loses 1 life for each Spider you control." Turn 1 Bot1 plays a Swamp, taps Black Lotus for {3}{B} to cast Rank Officer and discards Grizzly
+# Bears to its trigger. Turn 3 Bot1 plays a Forest and casts Rotwidow Pack ({2}{B}{G}) with a second Lotus and the Forest. Turn 5 Bot1 pays
+# {3}{B}{G} with the third Lotus (green), the Swamp and the Forest, exiling the Bears: a Spider appears and Bot2 loses 2 (20 to 18): the Pack is itself a Spider, so it counts with the token.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rank Officer
+Grizzly Bears
+Rotwidow Pack
+Swamp
+Forest
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rank Officer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rotwidow Pack.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Rotwidow Pack.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spider Token.Power = 1
+? Bot2.Life = 18
+? Bot1.Life = 20

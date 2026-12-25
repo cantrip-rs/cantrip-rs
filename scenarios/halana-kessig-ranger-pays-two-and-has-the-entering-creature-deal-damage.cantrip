@@ -1,0 +1,47 @@
+# Halana, Kessig Ranger (3/4 Reach, {3}{G}): on turn 3 Bot1 casts Grizzly Bears, another creature Bot1 controls, and pays {2} when Halana's trigger
+# asks. The reflexive trigger makes the Bears, with power 2, deal 2 damage to Bot2's 0/2 Ornithopter, which dies.
+[Bot1 Deck]
+Halana, Kessig Ranger
+Grizzly Bears
+Black Lotus x3
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Halana, Kessig Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Grizzly Bears.Damage = 0

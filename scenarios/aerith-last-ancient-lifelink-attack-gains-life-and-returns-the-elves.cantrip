@@ -1,0 +1,53 @@
+# Aerith, Last Ancient has lifelink: on turn 3 it attacks Bot2 unblocked for 3 and Bot1 gains 3 (20 to 23). Raise's end-step
+# trigger then sees life gained this turn and returns the Llanowar Elves (killed by Lightning Bolt on turn 1) to hand. Without
+# lifelink no life is gained, so the Elves would stay in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Aerith, Last Ancient
+Llanowar Elves
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Aerith, Last Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Aerith, Last Ancient > Bot2)
+[T3 Bot1.CombatDamage]
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Battlefield = Aerith, Last Ancient
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 4

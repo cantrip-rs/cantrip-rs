@@ -1,0 +1,52 @@
+# Assimilate Essence counters Bot2's Memnite (a creature spell, cost {0}) unless Bot2 pays {4}. Bot2 pays exactly {4} with Mox Jet, Mox Ruby,
+# Mox Pearl and an Island, so the Memnite resolves onto the battlefield and Bot1 (the Essence's controller) incubates 2. Bot1 pays {1}{U}
+# with Mox Sapphire and an Island.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Assimilate Essence
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Assimilate Essence.Cast(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Assimilate Essence
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Count = 6

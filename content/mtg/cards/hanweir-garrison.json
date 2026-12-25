@@ -1,0 +1,22 @@
+{
+  "name": "Hanweir Garrison",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, create two 1/1 red Human creature tokens that are tapped and attacking.\n(Melds with Hanweir Battlements.)",
+  "meld": {
+    "with": "Hanweir Battlements",
+    "into": {
+      "name": "Hanweir, the Writhing Township",
+      "type": "Legendary Creature — Eldrazi Ooze",
+      "power": 7,
+      "toughness": 4,
+      "oracleText": "Trample, haste\nWhenever Hanweir attacks, create two 3/2 colorless Eldrazi Horror creature tokens that are tapped and attacking.",
+      "keywords": [
+        "Trample",
+        "Haste"
+      ]
+    }
+  }
+}

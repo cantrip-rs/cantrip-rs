@@ -1,0 +1,42 @@
+# Vigilant Martyr ({W}; Sacrifice this creature: Regenerate target creature; {W}{W}, {T}, Sacrifice: counter a spell that targets an enchantment).
+# Memnite (a 1/1 artifact creature, cost {0}) and the Martyr are on the battlefield on turn 1. On turn 2 Bot2's Lightning Bolt targets the Memnite;
+# in response Bot1 sacrifices the Martyr to regenerate the Memnite (CR 701.19a). The shield replaces the destruction, so the Memnite survives
+# with its power of 1, and the Martyr goes to the graveyard. The sacrifice needs no tap, so it is not refused by summoning sickness.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Vigilant Martyr
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vigilant Martyr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Battlefield.Vigilant Martyr.Activate(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Vigilant Martyr
+Bot1.Life = 20

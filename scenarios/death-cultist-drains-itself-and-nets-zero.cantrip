@@ -1,0 +1,32 @@
+# Death Cultist: "Target player" may be its controller. Targeting Bot1 the lose-and-gain nets zero: Bot1 stays at 20, Bot2 stays at 20 and the Cultist is gone.
+
+[Bot1 Deck]
+Death Cultist
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Death Cultist.Activate(Ability: loses 1 life and you gain 1; Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Death Cultist = (absent)

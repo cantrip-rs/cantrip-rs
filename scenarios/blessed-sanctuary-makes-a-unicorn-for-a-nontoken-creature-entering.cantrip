@@ -1,0 +1,54 @@
+# Blessed Sanctuary's second ability: with Blessed Sanctuary out on turn 3, Bot1 casts Llanowar Elves on turn 5. The nontoken
+# creature entering makes a 2/2 white Unicorn creature token, and the Elves are still there.
+
+[Bot1 Deck]
+Plains
+Plains
+Gleemox
+Gleemox
+Gleemox
+Blessed Sanctuary
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Blessed Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Unicorn Token.Power = 2
+? Bot1.Battlefield.Unicorn Token.Toughness = 2
+? Bot1.Battlefield.Unicorn Token.Colors = White
+? Bot1.Battlefield.Llanowar Elves.Power = 1

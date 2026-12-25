@@ -1,0 +1,6 @@
+{
+  "name": "Fable of Wolf and Owl",
+  "manaCost": "{3}{G/U}{G/U}{G/U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a green spell, you may create a 2/2 green Wolf creature token.\nWhenever you cast a blue spell, you may create a 1/1 blue Bird creature token with flying."
+}

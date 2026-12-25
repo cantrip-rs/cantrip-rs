@@ -109,6 +109,35 @@ pub fn all_combat_damage_dealt_by_target_this_turn(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// The player the spell last had as a target (CR 601.2c), as recorded when it was cast or copied or its targets were changed
+/// (CR 115.7), so an effect can still tell who it was after the spell has left the stack. A spell resolves in the turn it is cast.
+fn player_targeted_by(q: &dyn Query, spell: ObjectId) -> Option<PlayerId> {
+    q.history().this_turn().iter().rev().find_map(|r| match r.event {
+        Event::BecameTarget { target: Target::Player(player), by, ability: false, .. } if by == spell => Some(player),
+        _ => None,
+    })
+}
+
+fn combat_by_creatures_target_player_controls(q: &dyn Query, _: &Asker, spell: ObjectId, d: &DamageEvent) -> bool {
+    d.combat && damage_by_a_creature(q, d) && player_targeted_by(q, spell) == Some(q.controller(d.source))
+}
+
+/// Combat damage (CR 510.2) dealt by creatures the player the resolving spell targeted controls (CR 615.1). It changes no object's
+/// characteristics, so it is asked as the damage would be dealt: a creature that came under that player's control later is
+/// one of them, and one they no longer control is not (CR 611.2c). Encircling Fissure prints it; the card gives its own words
+/// (`.text(..)`).
+pub const COMBAT_DAMAGE_BY_CREATURES_TARGET_PLAYER_CONTROLS: GrantedPreventionDef = GrantedPreventionDef { hint: "prevents all combat damage by that player's creatures", damage: "combat damage", of_it: None, applies: combat_by_creatures_target_player_controls, portion: None, then: None, gain_prevented: false, text: "" };
+
+/// "Prevent all combat damage that would be dealt this turn by creatures target opponent controls" (CR 615.1, 611.2a), for a spell
+/// whose first target is that player, if they are still a legal target (CR 608.2b). The card lists
+/// `COMBAT_DAMAGE_BY_CREATURES_TARGET_PLAYER_CONTROLS` first in its `granted_preventions`.
+pub fn all_combat_damage_by_target_players_creatures_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::targets::player(g, item, 0).is_some() {
+        this_turn(g, item, Target::None, 0, Shield::All);
+    }
+    Ok(())
+}
+
 /// "Prevent all damage that would be dealt by target creature this turn. That creature gets +0/+X until end of turn, where X is
 /// its mana value" (CR 615.1, 608.2h, 611.2a), for the creature the resolving ability or spell targeted in slot 0, if it is
 /// still a legal target (CR 608.2b): the prevention, then (CR 608.2c) the toughness. The card lists its prevention (all damage,
@@ -158,6 +187,14 @@ pub fn next_1_damage_to_this_this_turn(g: &mut dyn Game, item: &StackItem) -> Re
     Ok(())
 }
 
+/// "Prevent the next N damage that would be dealt to you this turn" (CR 615.7): a shield of N on the ability's controller, until end
+/// of turn. Shield of the Ages, Reinforced Bulwark and Palliation Accord (1), Conservator and Esper Battlemage (2) print it; the card
+/// lists `ANY_DAMAGE` first in its `granted_preventions`.
+pub fn next_damage_to_you_this_turn<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_turn(g, item, Target::Player(item.controller), 0, Shield::Next(N));
+    Ok(())
+}
+
 /// "Prevent all combat damage that would be dealt this turn" (CR 615.1): Fog, Holy Day, Moment's Peace. The card lists
 /// `COMBAT_DAMAGE` `index`th in its `granted_preventions`.
 pub fn all_combat_damage_this_turn(g: &mut dyn Game, item: &StackItem, index: u8) {
@@ -173,6 +210,14 @@ pub fn next_damage_to_target(g: &mut dyn Game, item: &StackItem, slot: usize, in
     }
     let target = g.state().target(item, slot);
     this_turn(g, item, target, index, Shield::Next(n));
+}
+
+/// "Prevent the next `N` damage that would be dealt to any target this turn" as a spell's, a mode's or an ability's whole effect (CR
+/// 615.7): `next_damage_to_target` for its first target, under the card's granted prevention 0. Healing Salve, Candles' Glow and
+/// Dawnfluke (3) print it.
+pub fn prevent_the_next_damage_to_first_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    next_damage_to_target(g, item, 0, 0, N);
+    Ok(())
 }
 
 /// The sources of damage a player may choose for "a source of your choice" (CR 609.7a): every permanent; every spell on the
@@ -326,6 +371,23 @@ pub fn next_time_source_would_damage_you(g: &mut dyn Game, item: &StackItem, ind
     let to = Target::Player(item.controller);
     g.add_effect(item.object, source, EffectKind::Prevention { card: item.ability.card, index, to, shield: Shield::NextTime }, Duration::EndOfTurn);
     Ok(Some(source))
+}
+
+/// "The next time a source of your choice would deal damage to any target this turn, prevent that damage" (CR 609.7a, 615.8), as the
+/// whole of a resolving ability's effect: "any target" is the ability's first target, chosen as it was activated (CR 602.2b, 601.2c),
+/// and with it illegal the ability does nothing (CR 608.2b); the source is no target, but chosen as the ability resolves
+/// (`choose_source`). The next damage that source would deal to that permanent or player is prevented; its damage to anything else
+/// is dealt. The card lists `FROM_CHOSEN_SOURCE` first (index 0) in its `granted_preventions`. Circle of Despair and Martyr's Cause
+/// print it.
+pub fn next_time_chosen_source_would_damage_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if !g.target_legal(item, 0) {
+        return Ok(());
+    }
+    let to = g.state().target(item, 0);
+    if let Some(source) = choose_source(g, item, SOURCE)? {
+        g.add_effect(item.object, source, EffectKind::Prevention { card: item.ability.card, index: 0, to, shield: Shield::NextTime }, Duration::EndOfTurn);
+    }
+    Ok(())
 }
 
 /// What a source of each set of colors (a `ColorSet`'s bits) is called in the question: "black or red source of damage".

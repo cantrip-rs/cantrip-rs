@@ -1,0 +1,28 @@
+# Moriok Replica's ability costs {1}{B}: right after the Replica is cast for {3} with a Swamp, Mox Pearl and Mox Ruby, the {B} of a Mox Jet
+# is all the mana Bot1 can make, one short, and the activation is refused. The Replica stays on the battlefield and Bot1 keeps 20 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Moriok Replica
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Moriok Replica.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Moriok Replica.Activate(Mana: short)
+? Bot1.Battlefield.Moriok Replica.Power = 2
+? Bot1.Life = 20

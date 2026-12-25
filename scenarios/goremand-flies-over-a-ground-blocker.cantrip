@@ -1,0 +1,59 @@
+# Goremand has flying (its Oracle text). Bot2 has a Grizzly Bears and an Ornithopter; when Goremand enters Bot2 sacrifices the Ornithopter and keeps
+# its Bears. On turn 13 Goremand attacks and the Bears, with no flying or reach, may not block it: Bot2 takes 5 and goes to 15.
+
+[Bot1 Deck]
+Ornithopter
+Goremand
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Ornithopter
+Forest
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Goremand.Cast
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter)
+[T13 Bot1.Main1]
+Bot1.Attack(Goremand > Bot2)
+! Bot2.Block(Grizzly Bears > Goremand)
+[T13 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Goremand.Power = 5
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 15

@@ -1,0 +1,29 @@
+# Naya Soulbeast put onto the battlefield with Show and Tell was not cast, so no card is revealed, it has no counters and it
+# dies as a 0/0.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Naya Soulbeast
+Island x4
+Serra Angel
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Naya Soulbeast)
+Bot2.Choose()
+
+[Expect]
+Bot1.Graveyard = Naya Soulbeast; Show and Tell; Black Lotus
+Bot1.Revealed = (absent)
+Bot1.Battlefield.Count = 0

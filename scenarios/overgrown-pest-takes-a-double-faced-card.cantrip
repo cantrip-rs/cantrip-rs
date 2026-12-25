@@ -1,0 +1,36 @@
+# Overgrown Pest: Delver of Secrets is a double-faced card, so it can be taken. Serra Angel is refused (neither a land nor double-faced).
+
+[Bot1 Deck]
+Overgrown Pest
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Delver of Secrets
+Serra Angel
+Memnite
+Lightning Bolt
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Overgrown Pest.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Serra Angel)
+Bot1.Choose(Delver of Secrets)
+
+[Expect]
+Bot1.Hand.Delver of Secrets.Power = 1
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 6

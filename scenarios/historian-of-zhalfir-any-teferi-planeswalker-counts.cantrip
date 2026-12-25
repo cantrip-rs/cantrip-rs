@@ -1,0 +1,41 @@
+# Historian of Zhalfir: "Whenever this creature attacks, if you control a Teferi planeswalker, draw a card." The
+# planeswalker is asked for by its type, Teferi (CR 205.3j), not by a card name: Teferi, Hero of Dominaria serves as
+# well as any other. Library 13 -> 12 (turn 3) -> 11 (the ability).
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Historian of Zhalfir
+Teferi, Hero of Dominaria
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Historian of Zhalfir.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi, Hero of Dominaria.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Historian of Zhalfir > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot2.Life = 17

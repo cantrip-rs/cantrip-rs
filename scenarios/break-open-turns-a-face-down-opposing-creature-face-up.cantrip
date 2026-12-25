@@ -1,0 +1,53 @@
+# CR 708.2, 708.7, 708.8, 115.1. Break Open targets Bot2's face-down creature (Towering Baloth, cast face down for {3} from Black Lotus on
+# Bot2's turn 2) and turns it face up under Bot2's control, so it is the card again: 7/6. Bot1 casts it with two Mountains.
+
+[Bot1 Deck]
+Break Open
+Mountain
+Mountain
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Towering Baloth
+Memnite
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Towering Baloth.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield..FaceDown = true
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Break Open.Cast(Bot2.Battlefield.#1)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Towering Baloth.Power = 7
+Bot2.Battlefield.Towering Baloth.Toughness = 6
+Bot1.Graveyard = Break Open
+Bot1.Life = 20
+Stack.Count = 0

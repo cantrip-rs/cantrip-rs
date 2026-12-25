@@ -1,0 +1,44 @@
+# Frontier Warmonger (4/4): "Whenever one or more creatures attack one of your opponents or a planeswalker they control, those
+# creatures gain menace until end of turn." (CR 611.2c, 702.111b). On turn 3 it attacks Bot2 with Memnite and both gain menace:
+# Bot2 may not block Memnite with one creature, but may with two. 20 - 4 = 16, and Memnite dies. On turn 4 the Warmonger's
+# menace is gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Frontier Warmonger
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frontier Warmonger.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Frontier Warmonger > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Menace
+! Bot2.Block(Memnite > Memnite)
+Bot2.Block(Memnite > Memnite; Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Frontier Warmonger.Keywords = Menace
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 16
+Bot1.Battlefield.Frontier Warmonger.Keywords = (absent)

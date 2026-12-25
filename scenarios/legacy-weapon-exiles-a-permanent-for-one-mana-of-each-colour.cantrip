@@ -1,0 +1,55 @@
+# Legacy Weapon: "{W}{U}{B}{R}{G}: Exile target permanent" (CR 107.4a, 701.13a). On turn 3 Bot1 has white, blue, black and two red mana: five, but no
+# green, and the ability is refused as short against Bot2's Island. On turn 5 a Mox Emerald gives the green, the cost is paid exactly, and the
+# Island, not Bot2's Memnite, is exiled. There is no tap in the cost.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Legacy Weapon
+Mountain
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Legacy Weapon.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Legacy Weapon.Activate(Bot2.Battlefield.Island; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Legacy Weapon.Activate(Bot2.Battlefield.Island)
+? Bot1.Mana =
+? Bot1.Battlefield.Legacy Weapon.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Island
+Bot2.Battlefield = Memnite

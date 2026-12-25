@@ -1,0 +1,44 @@
+# Nightsky Mimic (2/1, {1}{W/B}): "Whenever you cast a spell that's both white and black" (CR 105.2b, 603.2, 613.4b). Turn 3: Plains and
+# Swamp pay for the Mimic. Turn 5: Savannah Lions ({W}) is cast: it is white and not black, so no trigger goes on the stack and the Mimic
+# stays 2/1 with no flying (a white-only spell does not satisfy "both white and black").
+
+[Bot1 Deck]
+Plains
+Swamp
+Nightsky Mimic
+Savannah Lions
+Plains
+Swamp
+Plains
+Plains x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nightsky Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nightsky Mimic.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nightsky Mimic.Power = 2
+? Bot1.Battlefield.Nightsky Mimic.Toughness = 1
+? Bot1.Battlefield.Nightsky Mimic.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Nightsky Mimic.Power = 2
+Bot1.Battlefield.Nightsky Mimic.Keywords = (absent)

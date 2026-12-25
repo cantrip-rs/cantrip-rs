@@ -1,0 +1,29 @@
+# Grixis Battlemage has no haste, so its {R}, {T} ability is refused on the turn it enters: the Battlemage stays untapped, and the spare
+# Mox Ruby's {R} is still in the pool (four moxes pay for the Battlemage's {2}{B} and leave one {R}).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby x3
+Grixis Battlemage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Grixis Battlemage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Grixis Battlemage.Activate(Ability: {R}, {T}; Bot1.Battlefield.Grixis Battlemage; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Grixis Battlemage.Tapped = false

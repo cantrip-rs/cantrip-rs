@@ -1,0 +1,6 @@
+{
+  "name": "March of the Canonized",
+  "manaCost": "{X}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create X 1/1 white Vampire creature tokens with lifelink.\nAt the beginning of your upkeep, if your devotion to white and black is seven or greater, create a 4/3 white and black Vampire Demon creature token with flying."
+}

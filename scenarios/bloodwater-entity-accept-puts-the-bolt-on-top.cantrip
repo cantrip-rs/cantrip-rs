@@ -1,0 +1,48 @@
+# Bloodwater Entity: Bot1 bolts Bot2 on turn 1, so the Lightning Bolt is the only instant or sorcery in its graveyard. On turn 3, Bot1
+# pays {1}{U}{R} with Black Lotus and Mountain, and accepts the may: the Bolt goes on top of the library (library 13 = 12 + the Bolt).
+
+[Bot1 Deck]
+Mountain
+Island
+Lightning Bolt
+Black Lotus
+Bloodwater Entity
+Grizzly Bears
+Ornithopter
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bloodwater Entity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Ornithopter; Forest
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 13
+Bot1.Battlefield.Bloodwater Entity.Power = 2
+Bot1.Battlefield.Bloodwater Entity.Toughness = 2
+Bot2.Life = 17
+Bot2.Graveyard.Count = 1

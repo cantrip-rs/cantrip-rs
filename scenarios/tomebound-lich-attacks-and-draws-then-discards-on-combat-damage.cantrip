@@ -1,0 +1,58 @@
+# Tomebound Lich deals combat damage to Bot2 on turn 5 with no blocker, so the trigger draws an Island and Bot1 discards Lightning Bolt (CR 510.2,
+# 603.2). Bot2 loses 1 life and Bot1 gains 1 from lifelink (CR 510.2, 702.15b). Turns 1 to 3 are as in the enters scenario.
+
+[Bot1 Deck]
+Tomebound Lich
+Mox Sapphire
+Mox Jet
+Island
+Swamp
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tomebound Lich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Giant Growth)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Tomebound Lich > Bot2)
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot1.Battlefield = Island; Island; Mox Jet; Mox Sapphire; Swamp; Tomebound Lich
+Bot1.Graveyard.Count = 2
+Bot1.Hand = Island; Island; Island
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield.Tomebound Lich.Keywords = Deathtouch; Lifelink

@@ -1,0 +1,6 @@
+{
+  "name": "Mysterio's Mirage",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, if you discarded a card this turn, create a 3/3 blue Illusion Villain creature token."
+}

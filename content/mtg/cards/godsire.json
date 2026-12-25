@@ -1,0 +1,11 @@
+{
+  "name": "Godsire",
+  "manaCost": "{4}{R}{G}{G}{W}",
+  "type": "Creature — Beast",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Vigilance\n{T}: Create an 8/8 Beast creature token that's red, green, and white.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

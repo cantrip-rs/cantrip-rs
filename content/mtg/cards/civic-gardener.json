@@ -1,0 +1,8 @@
+{
+  "name": "Civic Gardener",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Citizen",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, untap target creature or land."
+}

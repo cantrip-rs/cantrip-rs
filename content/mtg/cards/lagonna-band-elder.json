@@ -1,0 +1,8 @@
+{
+  "name": "Lagonna-Band Elder",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Centaur Advisor",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, if you control an enchantment, you gain 3 life."
+}

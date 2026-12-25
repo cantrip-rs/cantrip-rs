@@ -388,6 +388,11 @@ targets are judged again (Preacher's "target creature of an opponent's choice th
 whether the slot has a legal choice asks every opponent in turn. A spell's or an activated ability's slot; no triggered
 ability implemented prints it.
 
+"Target [thing] chosen at random" is `TargetSpec::chosen_at_random`: as the triggered ability is put on the stack
+(`settle::choose_trigger_targets`) the game picks one of the slot's legal targets with `Game::choose_at_random`, which a
+scenario fixes under `[Dice]`, and asks no player (Scab-Clan Giant). It is a target like any other after that. A triggered
+ability's slot of one target; no spell or activated ability implemented prints it.
+
 A spell's text that bounds or defines the X of its mana cost is `CardDef::x_rule` (`XRule`, CR 107.3, 601.2b), read by
 the cast's announcement and by what judges whether it may be cast, never by a test in its effect. `XRule::AtMost`
 bounds the X announced ("X can't be greater than the number of snow lands you control": Winter's Chill). `XRule::OfPlayer`
@@ -436,6 +441,8 @@ searches only the values those players have. An activated ability's defined X is
   untap step" is the permanent's own `Keyword::DoesNotUntap` (Mana Vault, Bombur), or another permanent's
   `CardDef::untap_bans` (Intruder Alarm, Infinite Coursework): a rule of that source, no ability of the permanent (CR 113.1a),
   so losing its abilities leaves it and no keyword of the permanent says it ("creatures with no abilities", CR 613.1f).
+  "Untap [these] during each other player's untap step" is `CardDef::untap_in_others_untap_steps` (Seedborn Muse), and as an ability
+  another permanent gives (Urban Burgeoning's "enchanted land has ...") `Keyword::UntapsInOthersUntapSteps`, a layer-6 grant.
   "Can't become untapped" is `CardDef::cant_become_untapped` (Frozen in Ice): the same kind of rule, but it holds in every untap, an
   effect's and a stun counter's too (`ops::untap`, CR 101.2, 122.1d).
   Untapping is one planned simultaneous instruction (`Game::untap_together`, CR 502.3, 701.26b, 603.2c): every
@@ -519,7 +526,8 @@ searches only the values those players have. An activated ability's defined X is
   "protection from [color]" (`CardDef::protection`, White Knight) and a basic landwalk (`Keyword::Islandwalk` ...,
   702.14: Bog Wraith's swampwalk to Magical Hack's plainswalk); an ability another permanent grants reads the word through
   its source's text instead (Lord of Atlantis's islandwalk). Protection (702.16) is a set of qualities on `Chars`: colors,
-  colorless, card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons), a least mana value
+  colorless, card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons),
+  creatures without a type (`protection_creatures_without`: Harbinger of Spring's non-Spirit creatures), a least mana value
   (`protection_mana_value`: Mistmeadow Skulk), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
   when the protection reads it) at each of those sites. Protection whose effect "doesn't remove this Aura" or "doesn't
@@ -701,7 +709,9 @@ searches only the values those players have. An activated ability's defined X is
   nothing else (`Chars::PLAYER`), as a static ability writes a permanent's, so one question, `Chars::protected_from_by`,
   decides what either covers. A source's characteristics are read only where a protection reads them
   (`Chars::protection_reads_source`), and such a player is one of `layers::targeting_readers`, so a spell not yet cast is
-  judged as the spell it would be on the stack. Boards with no such permanent pay a table lookup a permanent.
+  judged as the spell it would be on the stack. Boards with no such permanent pay a table lookup a permanent. A resolved
+  effect's protection of a player is an `EffectKind` about them: `PlayerProtectionFromEverything`, or
+  `PlayerProtectionFromPlayer`, from all that one player controls (702.16k, Eon Frolicker).
 - **The order of a permanent's entering replacements (CR 616.1c-e)**: a replacement that has it enter as a copy applies
   first, then one that has it enter back face up (daybound at night, judged on the copy, `ops::enters_by_daybound`), then
   the rest. A card's own copy replacement is its typed `CardDef::enters_as_copy` (built with
@@ -750,7 +760,8 @@ searches only the values those players have. An activated ability's defined X is
   it would exist on the battlefield (`ops::attached_entry`, `attach::enters_attachable`, the per-object test `aura_hosts` offers by)
   - an Aura stays where it is if the host is not a legal object for it, an Equipment enters attached to a creature it could equip
   and unattached to anything else (an Equipment that would be a creature there among them, CR 301.5c). Only the card's own entry is
-  made. `Game::could_enter_attached(card, controller, host)` asks the same judgement before the move, for an effect whose player
+  made. `Game::put_onto_battlefield_attached_to_player(card, controller, player)` is the same move with a player as the host
+  (Bitterheart Witch's Curse). `Game::could_enter_attached(card, controller, host)` asks the same judgement before the move, for an effect whose player
   chooses the Auras and their hosts (Storm Herald): only its own entering replacements (`prepare_entry`) are left out, as their
   choices are made as it moves. `can_attach` is the question for an attachment already on the battlefield. An Aura spell resolving
   is judged the same way (`ops::attached_entry`, for an object or a player it targeted): its target is still legal (608.3b, the
@@ -1425,7 +1436,7 @@ constructor accepts step variants only; event-delayed subject/list retention rem
 existing subject-only and list-only constructors keep their previous behavior.
 
 `Game::delayed_trigger_carrying` gives a delayed ability a value the resolution that created it chose for it to refer to
-(`Delayed::chosen`, a `ChosenValue`: a card name, a color or a number; CR 607.2d, 603.7): The Clone Saga's "Choose a card
+(`Delayed::chosen`, a `ChosenValue`: a card name, a color, a number or a subtype; CR 607.2d, 603.7): The Clone Saga's "Choose a card
 name. Whenever a creature with the chosen name deals combat damage to a player this turn". The value is the delayed
 ability's, not its source's: the ability exists apart from the source (CR 113.7a), so a source that has left or chosen
 again changes nothing, and a copy of the creating ability makes its own choice and its own delayed ability (CR 707.10).
@@ -1664,6 +1675,7 @@ A permanent conniving (CR 701.50) is an event of its own, `Proposal::Connive` (`
 before it draws; connive 0 is no event, CR 701.50e): "instead you draw a card, then that creature connives" (Leader, Super-Genius)
 leaves the event as it was and draws in its `then`, the card meeting the draw replacements, so the connive that follows draws and
 discards after it. The creature is read as it was if it has left the battlefield (CR 701.50b).
+Once it is carried out `Event::Connived` is recorded, for "whenever a creature you control connives" (CR 701.50f).
 
 A permanent exploring (CR 701.44) is the same: `Proposal::Explore` (`cantrip_mechanics::explore` asks `Game::would_explore` before it
 reveals), "if a creature you control would explore, instead you scry 1, then that creature explores" (Twists and Turns) leaves the
@@ -1740,7 +1752,9 @@ life instead", "that player loses that much life instead") are `ReplacementKind:
 119.7) and ordered by the player whose life it is (CR 616.1, `RequestKind::ChooseReplacement`'s `life`, which the host words as
 "You would gain 3 life"). Each is judged again on the event as the one before left it (CR 616.1f), so a gain turned into a loss
 meets the effects on losing life; an amount left at zero is no event (CR 119.10). The `LifeChange` event records the life that
-actually changed, so the history's `life_gained`/`life_lost` count it. Damage is replaced as damage before its life
+actually changed, so the history's `life_gained`/`life_lost` count it. Its `paid` is how much life was paid by it (CR 119.4,
+118.11: the amount of the payment, whatever an effect made of the loss; zero of any other change), for "whenever
+you pay life" (Font of Agonies). Damage is replaced as damage before its life
 results are prepared; the life lost to it is a distinct result of the same simultaneous event (Bloodletter of Aclazotz
 doubles the loss, not the damage nor its lifelink). Lifelink is one gain
 per source of a simultaneous damage event, however many recipients (`ops::DamageBatch`, CR 120.3f and Angel of Vitality's
@@ -1923,6 +1937,9 @@ A spell cast by a permission may be paid for with life equal to its mana value r
 the cost a permission names instead may be defined the same way (`PlayGrant::x_is_mana_value`, `PlayGrant::instead_for`: Hama,
 the Bloodbender's "waterbending {X} rather than paying its mana cost, where X is its mana value"): read of the face cast as its
 total cost is determined (CR 601.2f, 709.3a, 716.3a), never of the card where it is, so a split card's half costs its own.
+A permission for a foretold card says so (`PlayGrant::foretell`, CR 702.143a) and is named as one (`AbilityRef::is_foretold`), which
+is what "if this spell was foretold" asks of the cast. Its cost is the card's own foretell cost, or the mana cost of the face
+cast reduced (`Foretell::ManaCostLess`, Ethereal Valkyrie); a card with both has a permission for each.
 A permission may give harmonize (`PlayGrant::harmonize`, CR 702.180a: Songcrafter Mage): the card's mana cost, or the one `instead` names, with
 the creature to tap for its power chosen as the cost is chosen (`pay::chosen::HARMONIZE`, as a printed harmonize way's is), and the spell
 exiled as it leaves the stack, as flashback is; it is an alternative cost, so no other goes with it.
@@ -1946,7 +1963,9 @@ too, asked of the permanent with its controller as "you", and not while the perm
 it has left (CR 113.7a), and a granted cost is read for the face being cast (a Room's door, CR 709.3a). A grant's
 `less` ("its mana cost reduced by {4}") is part of what the cost is (`reduced_by`): it takes the cost's generic mana, never
 colored, before anything increases it (CR 601.2f), and what is left of it comes off what an {X} adds once X is announced
-(`CastTerms::less`, CR 118.7a); the spell's mana value is unchanged. The battlefield is
+(`CastTerms::less`, CR 118.7a), or off its monocolored hybrid symbols announced as {2}, which the cost carries itself
+(`ManaCost::less`, and `less_on` for the symbols it reaches), so the offer, the advice and the payment, which all announce
+such a symbol by `ManaCost::announce_twobrids`, come to the same total; the spell's mana value is unchanged. The battlefield is
 searched on every draw a player makes after the first turn begins, before the history is asked whether it is the first.
 The question is the drawing player's alone (`Session::held` and `poses_as_stop` in the host): the other seats are shown them
 as if stopped in their draw step, or still answering the question before (docs/host-protocol.md, "A question nobody else may
@@ -2002,7 +2021,9 @@ opponent] would begin an extra turn, that player skips that turn instead" (Troub
 turn (`TurnBeginning::extra`, from `Turn::extra` - the rotation's turn taken because an extra turn was skipped is not
 one), and is never used up. The permanent's abilities are read as the turn would begin, so one that left after the extra
 turn was created skips nothing. With two or more that apply, the player whose turn it is chooses which (CR 616.1), and
-one not chosen skips nothing: a "skips their next turn" waits on (614.10a). A skipped turn never began: it is not counted,
+one not chosen skips nothing: a "skips their next turn" waits on (614.10a). "Skips all combat phases of their next turn"
+(False Peace) is `EffectKind::SkipCombatPhases` for `Duration::DuringNextTurnOf`: it waits for that turn to begin, then each
+combat phase of the turn is passed over whole as its first step would begin (`turn::begin_step`). A skipped turn never began: it is not counted,
 nothing "at the beginning of" it triggers, nothing waiting for that player's "next turn" is used up, and the next turn
 takes its place, under its number. What the skip does instead (Time Vault's "If you do, untap this artifact") happens in no
 step of the skipped turn - it had no untap step, so the untap is none "during your untap step" (The Millennium Calendar) -
@@ -2011,6 +2032,12 @@ Vault's ruling), with the skipping player as the active player. So neither a rec
 which turn a player took: "their last turn" is the last that began for them, from its `Event::TurnBegan` to its end
 (`cantrip_mechanics::history::last_turn_of`: Giant Turtle, Goblin Rock Sled, Halls of Mist, Tangle Kelp, Arboria, Weathered
 Sentinels).
+
+"[That player] skips their next untap step" (Yosei, Avizoa) or "their next combat phase" (Blinding Angel, Stonehorn
+Dignitary) is one `EffectKind::SkipNext` with its `SkippedPart` (`Game::skip_next`), read in `turn::begin_step` as the step,
+or the first step of the combat phase, would begin. The oldest is used up by it; a second one skips the one after (CR
+614.10a), and so does one made during a combat phase that has begun. A static "players skip their untap steps" is asked
+first and leaves it waiting. A combat phase skipped so begins none of its steps, like one that was ended.
 
 "On your next turn" is named the same way, by the turn's number: `DelayedWhen::NextTurnStep { step, player, after }`
 triggers at that step of the first turn of `player` numbered past `after`, the turn it was made in, and is dropped as that
@@ -2124,7 +2151,9 @@ resolved effect never includes a phased-out permanent (702.26e, `add_effect`). C
 permanents too (514.2). Events: `PhasedOut`, `PhasedIn` (recorded; nothing triggers on them). The phasing keyword itself
 (`Keyword::Phasing`, 702.26a) is the core's: Breezekeeper, Merfolk Raiders, Sandbar Crocodile, Teferi's Drake and Tolarian
 Drake print it. Teferi's Protection (`Game::phase_out`) and Oubliette
-(`Game::phase_out_until_leaves`) use it; the host shows a phased-out permanent with the battlefield, marked
+(`Game::phase_out_until_leaves`) use it. "It can't phase in for as long as ..." of one permanent is `EffectKind::CantPhaseIn` (The Phasing of Zhalfir), made just
+before the permanent phases out because no effect begins on one already out (702.26e); a static "Permanents can't phase in" is
+`CardDef.phase_in_bans`. The host shows a phased-out permanent with the battlefield, marked
 `ObjectView::phased_out`, and the script dump lists them as `BotN.PhasedOut`.
 
 Counters and phasing (CR 702.26b-d): `counters::put_together` excludes phased-out recipients before replacements and rechecks
@@ -2955,7 +2984,8 @@ play a land (CR 116.2a, 305.1) - and an offered action (`ActionOption`) names fo
   Chromatic Lantern's mana ability on a land, an Equipment's on the creature), with the ability.
 
 **Every open combination is its own option.** `castable_ways` (`Offer`) offers each card by each `Route` that lets it be
-cast from where it is - the rules for the hand; each play permission; each permanent's permission to cast from exile; the
+cast from where it is - the rules for the hand; each resolved "you may play lands and cast spells from that player's hand"
+(`EffectKind::PlayFromHandOf`, Sen Triplets, whose land plays `land_plays` offers too); each play permission; each permanent's permission to cast from exile; the
 card's own say-so or Yawgmoth's Will for the graveyard, retrace beside them; each way a permanent gives that is a permission
 (`GrantedWay::permission`: Lurrus, Serra Paragon); each rule for the top of the library (Bolas's Citadel's for life, Mystic
 Forge's, Case of the Locked Hothouse's) - and by each route, each face it allows (judged as that face, CR 601.3e), for the
@@ -3150,7 +3180,7 @@ Zombie creature spells you cast" (Rooftop Storm), "you may cast spells from your
 (Omniscience) and "you may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If
 you cast a spell this way, you may cast it as though it had flash" (Primal Prayers) are `CardDef::spell_alternatives`
 (`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
-107.14) or life equal to the mana value of the face cast (Access Maze, CR 119.4), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
+107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4) or an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
 cast the player may already make of a face for that face's mana cost - from a hand, a graveyard (Yawgmoth's Will, the card's
 own say-so, aftermath, retrace, Lurrus), exile (an Adventure, `ExileCast`, a `PlayPermission`), a library's top - as an
 option of its own (`paid_by`), and the cast goes on as that face's own with that cost as `instead`. A `flash` one's casts are
@@ -3576,7 +3606,11 @@ A static ability that lets a class of abilities be activated more times than its
 `applies` for the object whose ability it is ("permanents you control", "creatures you control ... during each of your
 turns"). `limit_reached` asks `static_rules::activations_allowed` only of an ability of such a class that its object has
 already activated in the limit's span, and holds it to the same count of that object's activations of that instance
-(CR 602.5b-c), whoever controlled it.
+(CR 602.5b-c), whoever controlled it. `LimitedAbilities::Loyalty` is the class whose limit is not each ability's but its
+permanent's, one loyalty ability a turn (CR 606.3): `activate::loyalty_available` asks
+`static_rules::loyalty_activations_allowed` once the turn's activation is used, so Urza, Planeswalker's "twice each turn
+rather than only once" is the same ability twice or two of them, and what a resolved ability allows
+(`Game::allow_extra_loyalty_activations`, Comet, Stellar Pup) is added to it.
 
 Activation identity is separate from the grouping of linked abilities. `AbilityAcquisition` records the actual grant
 entry, physical donor and equal occurrence within that grant; it is captured before costs on `StackItem::instance`
@@ -3745,9 +3779,11 @@ card types (Mishra's Workshop, Great Hall of the Biblioplex, Gideon's Memorial),
 (`ManaRestriction::SPELLS`: Klauth, Unrivaled Ancient, Leyline Immersion and Piracy's "only to cast spells" - the total
 cost of casting it, never an ability, a special action or a cost paid as something resolves), `Abilities(types)` only for activating
 an ability whose source has one of them, or any source (Sunken Citadel, Steelswarm Operator, Omen Hawker),
-`SpellsFrom(zone)` only for casting a spell cast from that kind of zone and `NotSpellsFrom(zone)` for anything but that
-(CR 601.2a: `ManaPayment::Spell::from` is the zone the card was in, `Obj::cast_from` once on the stack; Interdimensional Web
-Watch's "spells from exile", Heartwood Crafter's "can't be spent to cast spells from your hand"),
+`SpellsFrom(zone)` only for casting a spell cast from that kind of zone, `NotSpellsFrom(zone)` for anything but one cast from the
+payer's own zone of the kind, and `SpellsNotFrom(zone)` for a spell alone, cast from anywhere but there
+(CR 601.2a: `ManaPayment::Spell::from` is the zone the card was in, `Obj::cast_from` once on the stack, and `own_card` whether
+that hand is the payer's, CR 400.3; Interdimensional Web Watch's "spells from exile", Heartwood Crafter's "can't be spent to cast
+spells from your hand", Mm'menon's "only to cast a spell from anywhere other than your hand"),
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
 uncounterable where it says so, and where it says so also for activating an ability of a source with one of them
 (`SubtypeSpells::abilities`: Flamebraider's Elementals, Eclipsed Realms' chosen type; `ManaPayment::Ability` carries the
@@ -3763,7 +3799,8 @@ out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`),
 only for casting a spell whose mana value on the stack is N or greater, X counted as announced and a split card's cast
 half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 4; Troyan, Gutsy Explorer's 5 or {X}),
 `LegendarySpells` only for casting a legendary spell (Plaza of Heroes), `CumulativeUpkeep` only for the keyword cost (Adarkar Unicorn and Snowfall; CR 702.24a), `XCosts` only on a cost that
-contains {X} (Rosheen Meanderer; CR 107.3), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
+contains {X} (Rosheen Meanderer; CR 107.3), `ClassLevels` only on activating a class level ability (`ActivatedDef::class_level`, CR 717.2c;
+Sorcerer Class, in a union with instant and sorcery spells), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
 `SubtypeGainsHaste(subtypes)` limits nothing and gives haste only to a creature spell with one of the subtypes (Carnelian
 Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana, no trigger, so what it does is judged
 per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). `InstantOrSorceryUncounterable`
@@ -4087,6 +4124,13 @@ journal, and is inherited by advice copies; no persistent capability cache can b
 Exotic Orchard filters opponents' lands before asking; Squandered Resources asks the same core operation of the land
 selected for its sacrifice cost. Controller identity and continuous effects remain the rules host's authority.
 
+A permanent that has left the battlefield or phased out has the types it could produce as it last existed there, judged on the board
+just before the event that took it (CR 608.2h) and kept in its last-known row (`LastKnown::producible`): what it made, and what the
+board has become since, say nothing of it. They are worked out only where something could still ask (`mana::yields::producible_as_it_leaves`):
+a triggered ability about that permanent whose text says "could produce" (`TriggeredDef::asks_what_its_subject_could_produce`, Mana
+Web) waits or is on the stack, or the permanent leaves during a mana ability while something in play could have such an ability.
+One asked about with nothing recorded panics under `CANTRIP_VERIFY`; a real game judges its last-known abilities on the present board.
+
 An activated stack ability that can add mana declares `.produces_mana()` (Deathrite Shaman's targeted land ability).
 This metadata does not make it a mana ability (CR 605.1a). The capability query chooses legal targets and effect
 answers, then runs the ordinary stack resolver on each advice copy; mana added there is recorded and remains in
@@ -4174,9 +4218,9 @@ made has its number still (`GameState::carry`); then a
 each mana of its rider spent to cast that spell, when its own matcher accepts the spell as cast - wherever the source has
 gone; once none of its mana is left in a pool (spent, or lost as a step ends) it is dropped (`drop_spent_mana_riders`).
 
-Every triggered mana ability states what it adds (`TriggeredDef::mana_yield`, a `TriggeredMana`: one mana of a type, one
-of a type the permanent produced, one of its source's chosen color, one of any color), since its effect is code. The advice of what a
-player can pay (`mana::available::available_without`) counts it: while some permanent's or delayed triggered mana ability waits
+Every triggered mana ability states what it adds (`TriggeredDef::mana_yield`, a `TriggeredMana`: one mana of a type, several of it,
+one of a type the permanent produced, one of its source's chosen color, one of any color, several in any combination of
+colors), since its effect is code. The advice of what a player can pay (`mana::available::available_without`) counts it: while some permanent's or delayed triggered mana ability waits
 (`waiting_mana_triggers`, empty and unallocated otherwise), each mana source the player could tap is asked whether its
 tap would trigger it (`tap_triggers`, the ability's own matcher on a `TappedForMana` of that source), and each permanent a
 mana ability's cost could sacrifice whether that sacrifice would (`sacrifice_triggers`: Crime Novelist's, with a Treasure,
@@ -4450,7 +4494,9 @@ abilities (CR 613.1f) leaves it and the source's losing its own ends it. "Can't 
 gained, `Keyword::CantBeBlocked`; another permanent's (Cryptic Coat; Wrecking Ball Arm's "by creatures with power 2 or
 less"), that permanent's `CardDef::block_rules`; a resolved "it can't be blocked this turn" (Escape Tunnel, Manifold Key,
 Creeping Tar Pit), `EffectKind::CantBeBlocked`, an effect on the creature that `turn::can_block` reads (CR 611.2c), as
-`EffectKind::CantBlock` is; and a resolved "can't be blocked this turn except by ..." (Gingerbrute's "except by creatures with
+`EffectKind::CantBlock` is; a resolved "target creature can't block this creature this turn" (Duct Crawler, Shrewd Hatchling),
+`EffectKind::CantBlockAttacker(attacker)`, an effect on the blocker that names the one attacker it may not block, as the object
+it is; and a resolved "can't be blocked this turn except by ..." (Gingerbrute's "except by creatures with
 haste"), `EffectKind::BlockRestriction { card, index }`, which names the `index`th of the `CardDef::lasting_block_rules` of the
 card that made it - a `BlockRule` asked of each possible block, with the effect's `affected` object as its source, while the
 effect lasts, as `EffectKind::SpellCostChange` names a `lasting_cost_changes` entry. It is read beside the
@@ -4522,12 +4568,14 @@ the game, and reaches objects that weren't there as it began) is `EffectKind::La
 `index`th of the `CardDef::lasting_rules` of the card that made it, made by `Game::add_lasting_rule`: a `LastingRule { text,
 rule, applies }`, whose `rule` (`LastingRuleKind`) is one of the per-object rules above - can't block, attacks if able,
 attacks if able and attacks a player other than the rule's controller if able (goad's two requirements without the goaded
-designation: Maximum Carnage, Kardur, Doomscourge), doesn't untap; another joins it with the first printed card that says it of a set - and whose `applies` (`OpenSet`) is asked
+designation: Maximum Carnage, Kardur, Doomscourge), doesn't untap, can attack as though it didn't have defender; another joins it with the first printed card that says it of a set - and whose `applies` (`OpenSet`) is asked
 of a permanent each time that rule is read, so Falter's "creatures without flying can't block this turn" bars a creature that
 enters later and frees one that gains flying. It is the one system for such rules: Aragorn, King of Gondor's "creatures can't
 block this turn" and Headliner Scarlett's "creatures target player controls can't block this turn" are lasting rules too.
 `about` is what the words named as it resolved ("target opponent", for Exhaustion's "creatures and lands target opponent
-controls don't untap during their next untap step"; "target player", for Headliner Scarlett), handed to `applies`. It is read
+controls don't untap during their next untap step"; "target player", for Headliner Scarlett), handed to `applies`. A number the
+words fixed (`Game::add_lasting_rule_with_value`: Droning Bureaucrats' "mana value X") is the effect's `value`, which `applies`
+reads as `Query::replacement_value`. It is read
 beside each per-object effect (`static_rules::lasting_rules_on`: `turn::attack_rules`, `cant_block`, `untap_step`), from the effects and not from any object's abilities, so neither the source's nor the permanent's losing
 abilities ends it, and it outlives its source. `LastingRule` also captures its creation-time `Words`, read through `WithWords` by both `lasting_rules_on` and
 `lasting_rules_barring_attacks`. The objects' characteristics remain live; only the rule's words are fixed.
@@ -4537,6 +4585,14 @@ abilities ends it, and it outlives its source. `LastingRule` also captures its c
 `AttackingDoesntCauseTap` (CR 508.1f) is read as a declaration taps its attackers, of each of them before any is tapped, beside
 vigilance (CR 702.20b) but no ability: Johan's "attacking doesn't cause creatures you control to tap this combat if Johan is
 untapped", whose set asks whether Johan is still the untapped permanent it was.
+Two kinds are about what the player named may do (`LastingRuleKind::about_plays`), and so are shown beside that player and on no
+object. `CantBeCast` (CR 101.2, 601.3e) is read by `static_rules::spell_bans` beside the static `CardDef::spell_rules`, its set
+asked of the spell as it would be cast, face and face-down form included: Ranger-Captain of Eos's and Hope of Ghirapur's
+"can't cast noncreature spells". `CantBePlayedAsLand` (CR 305.1) is read as a land play is offered (`static_rules::land_play_barred`),
+of the face that would be played, so a modal double-faced card is still cast: Pardic Miner's "can't play lands".
+`AtMostOneBlocks` (CR 509.1b) is about its whole set at once and so on no one object: as blocks are declared, `static_rules::combat_groups`
+makes one group of the eligible blockers its set takes in, at most one of which may block, beside the static group rules (Mirri,
+Weatherlight Duelist's "each opponent can't block with more than one creature this combat", one rule for each opponent).
 Two kinds are about cards rather than permanents. `CantBePlayed` (CR 101.2, 701.18b) forbids the player its words named (`about`;
 every player for none) every cast and land play of a card its set takes in, with priority or as an effect resolves, whatever
 permits it (`static_rules::play_forbidden`, asked by `permissions::cast_only_if_met` of every cast and by each land-play offer);
@@ -4565,7 +4621,9 @@ blocked if able", obeyed once however many block it). Lure's "all creatures able
 `CardDef::block_requirements` entry (`BlockRequirement`), asked of each block the restrictions allow with the permanent as its
 source (`static_rules::block_requirements`, only while a permanent with one is on the battlefield with its abilities); "this creature
 must be blocked if able" is a `CardDef::must_be_blocked` entry (`MustBeBlocked`), asked of each attacker some block is allowed for,
-true making one requirement with no blocker (Raphael, Ninja Destroyer); "target
+true making one requirement with no blocker (Raphael, Ninja Destroyer); "must be blocked by exactly one creature if able" is a
+`CardDef::must_be_blocked_by_exactly_one` entry, asked alike, whose requirement (`RequiredBlock::exactly_one`) a second blocker
+leaves unobeyed again and which restricts nothing (Nacatl War-Pride: with menace, two may block it or none); "target
 creature blocks this turn if able" is a resolved effect, `EffectKind::MustBlock` (an effect, not an ability: a creature that
 loses its abilities still must), one requirement per effect of a creature that may block something; provoke's "blocks this creature
 this combat if able" is `EffectKind::MustBlockAttacker(attacker)` with `Duration::EndOfCombat`, one requirement naming the blocker and
@@ -4588,9 +4646,10 @@ that costs something. `turn::block_rules` puts the requirements, each attacker's
 blockers (`limits`), the costs and the bands in the question, and `BlockRequirements::solve` (`crates/cantrip-state/src/blocks.rs`)
 finds the most of them any declaration that breaks no restriction obeys by a cut search over the blocks of the attackers a
 requirement can be obeyed through, with one such declaration (`suggested`). A branch is bounded by what the creatures still
-to come could obey and by what the attackers' room for blockers lets them obey, whichever is less, and the search ends once a
-declaration reaches the bound - so Lured attackers that can't be blocked by more than one creature each stay quick at any
-size hand play builds.
+to come could obey and by what the attackers' room for blockers lets them obey, whichever is less, with the attackers that must
+be blocked those creatures can be matched to; the search ends once a declaration reaches the bound - so Lured attackers that
+can't be blocked by more than one creature each, and attackers that must be blocked and outnumber the blockers, stay quick at
+any size hand play builds.
 
 One validator judges every declaration: `BlockRequirements::judge` gives a `BlockVerdict` - `complete` (it may be declared as it
 is), `issue` (why not: the creature, the words, the other creature, the CR rule, for a caption), `cost` and, when asked,
@@ -4686,13 +4745,21 @@ The quantity assigned is read by the core (`static_rules::combat_damage_of`, CR 
 and assignment choices. `CardDef::damage_by_absolute_power` selects creatures that assign as though negative power
 were positive (CR 609.4, Loot, the Anomaly); only this combat calculation uses the unsigned magnitude, with actual
 power unchanged everywhere else (CR 107.1b). A rule assigning by toughness uses toughness instead, without applying
-an exception about power to it. Three things say so, as they do for "can't be sacrificed": the creature has the ability
+an exception about power to it. Four things say so, as they do for "can't be sacrificed": the creature has the ability
 (`Keyword::AssignsDamageByToughness`, printed or granted - backup gives Streetwise Negotiator's - so the layers decide it
 and "loses all abilities" takes it in timestamp order), another permanent's static ability does
-(`CardDef::damage_by_toughness`, read while that permanent has its abilities), or a resolved effect about the player does
-(`EffectKind::CreaturesAssignDamageByToughness`). A rule in a `CardDef` list is its source's, found by walking the battlefield
+(`CardDef::damage_by_toughness`, read while that permanent has its abilities), a resolved effect about the player does
+(`EffectKind::CreaturesAssignDamageByToughness`), or a resolved rule about the creature does, which is no ability and stays
+when it loses them all (`LastingRuleKind::AssignsDamageByToughness`: Plagon, Lord of the Beach). A rule in a `CardDef` list
+is its source's, found by walking the battlefield
 (`static_rules::sources`), which sees a card's text and nothing granted; an ability that is about its holder alone is a
 characteristic of the holder, so a grant needs no such walk.
+
+"You may have that creature assign its combat damage as though it weren't blocked" (CR 510.1b-c, 609.4, Zilortha, Apex of
+Ikoria) is `CardDef::damage_as_though_unblocked`, which selects the creatures. `turn::attackers_as_they_assign` asks the
+controller of each blocked attacker it selects, before any damage is divided, and hands the assignment a list in which a
+creature so chosen is unblocked; the combat state keeps it blocked, so nothing else sees a change and its blockers deal it
+their damage. The question is the usual `May`. All of the damage goes one way or the other.
 
 Combat assignments themselves leave out a departed player (CR 800.4e), not merely the later damage operation.
 `turn::combat_defender_present` and `combat_assignments` exclude that defender from an unblocked or blocker-free
@@ -4821,7 +4888,8 @@ choose it), and nothing else that stops an attack is lifted - tapped, summoning 
 attack (CR 508.1c). `static_rules::may_attack_despite_defender` is the one place it is asked, of a creature and one thing it
 could attack (a player, planeswalker or battle, CR 508.1b), by the declaration of attackers (`turn::declare_attackers`, last
 among the checks, so only of a creature that could otherwise attack) and by the host (`Game::attackable_despite_defender`):
-a resolved effect about the creature (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability), which permits
+a resolved effect about the creature (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability) or a resolved rule
+about an open set that takes it in (`LastingRuleKind::CanAttackDespiteDefender`, CR 611.2c: Wakestone Gargoyle), which permit
 every attack, or a static ability of a permanent on the battlefield with its abilities (`CardDef::attacks_despite_defender`,
 an `AttackDespiteDefenderRule` asked of the creature and the attack: Demon Wall's "as long as this creature has a counter on
 it", of every attack; Rolling Stones' "Wall creatures", High Alert's and Ghalta's "creatures you control", Animate Wall's
@@ -4832,7 +4900,7 @@ defender is offered as an attacker when some attack is permitted, and every atta
 it is able to make (CR 508.1d). It is judged as attackers are declared: a creature whose permission ends after it attacks
 stays attacking (CR 506.4). The host lists "Can attack as though it didn't have defender" with the creature's granted
 abilities while it applies to everything its controller could attack (with the effect's duration), and "Can attack Bot2 as
-though it didn't have defender" naming them where it applies to only some; the tactical bot reads the first where it
+though it didn't have defender" naming them where it applies to only some, a lasting rule being shown in its card's words instead; the tactical bot reads the first where it
 guesses who can attack. The benchmark is unchanged within the noise (2026-12-07, the permission asked per defender, on a
 loaded machine: 26.52 us before and 26.97 us after per decision).
 
@@ -4851,7 +4919,8 @@ counts the nonland cards among those the mill returns - the ones in a graveyard 
 comparison of the active player's count at the beginning of each precombat main phase. The engine has no shared team turns,
 so the ruling's one trigger for each player of the active team does not arise. The host sends rad counters among a player's
 named counters (`PlayerSummaryView::counters`, "rad"), which the client draws beside the life total; the dump key is
-`BotN.Rad`.
+`BotN.Rad`. Contract counters (Miss Highwater; `Player::contract`, `PlayerCounter::Contract`, `Game::give_contract`, "contract",
+`BotN.Contract`) go the same ways, with no rule of their own: only the card's ability asks about them.
 
 ### Speed
 
@@ -5007,6 +5076,17 @@ Ulamog). A companion is below. The
 benchmark is unchanged within the noise (2026-10-16, alternating: 57.4 (an outlier), 12.06, 14.10 us before and 13.87,
 12.45, 11.12 us after).
 
+### Actions with an opening hand
+
+After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR
+103.6; `turn::opening`). `CardDef::opening_hand` is a card that may begin the game on the battlefield (CR 103.6a: the
+Leylines, Gemstone Caverns). `CardDef::opening_reveal` is a card that may be revealed (CR 103.6b: the Chancellors, Sphinx of
+Foresight, Devourer of Destiny): each copy is asked about once, shown to every player, and stays in the hand, and the function
+it names sets up what the card says. That is a delayed triggered ability controlled by the player who revealed the card (CR
+603.7g), which doesn't look at the card again. `cantrip_mechanics::opening_hand` has the four the cards print. "When each
+opponent casts their first spell of the game" is one `DelayedWhen::WhenEvent` ability for each opponent, made about that player
+(`Delayed::watched_player`) and used up by the spell.
+
 ### Companion
 
 Companion (CR 702.139) is a keyword ability that functions outside the game. A card with it declares its condition,
@@ -5129,7 +5209,7 @@ find them all from the permanent (CR 731.3c), read from the history. Not built, 
 a permanent face down (CR 731.2f, 731.2j: no card does), flip cards (CR 731.2h), and the relative timestamp order of exiled
 components (CR 731.3b), which nothing in exile reads.
 
-Meld (CR 701.42, 713.1) is built on the same merge. A meld card's `CardDef::meld` names its counterpart and the pair's combined back face, a `CardDef` registered in the card table by itself so it can be named (CR 201.4e), and never a back face (`back`): a meld card is no double-faced card (CR 713.1), so neither it nor the melded permanent is one to what asks (`Query::double_faced`), nor is a token copy of either, and it can't transform or convert (CR 713.1c). `Game::meld` (`ops::meld`) checks that the two objects are the two cards of one pair - no token, no copy of a card (CR 701.42b-c) - and puts the first onto the battlefield entering as the combined face (`Entering::copy`, so its own "enters" replacements are that face's, CR 614.12) with `Entering::melded` naming the second. As the first arrives (CR 713.6) `merge::meld_with` makes the second a `MergedPart` with `melded` set - no object any more, followed to the permanent by `became` (CR 400.7) - and gives the permanent a `Merge` whose own face is the combined face, recorded as `Event::Melded` after the one zone change. The permanent has only that face's characteristics (CR 713.5c), and its mana value is the sum of its two cards' front faces' (`mana_value_of`), while it has them - and as it is judged before it enters, too. Leaving, it is a merged permanent leaving: one permanent, two cards (CR 713.8). The host shows the meld card, not either card, while nothing is placed over it.
+Meld (CR 701.42, 713.1) is built on the same merge. A meld card's `CardDef::meld` names its counterpart and the pair's combined back face, a `CardDef` registered in the card table by itself so it can be named (CR 201.4e), and never a back face (`back`): a meld card is no double-faced card (CR 713.1), so neither it nor the melded permanent is one to what asks (`Query::double_faced`), nor is a token copy of either, and it can't transform or convert (CR 713.1c). `Game::meld` (`ops::meld`) checks that the two objects are the two cards of one pair - no token, no copy of a card (CR 701.42b-c) - and puts the first onto the battlefield entering as the combined face (`Entering::copy`, so its own "enters" replacements are that face's, CR 614.12) with `Entering::melded` naming the second. As the first arrives (CR 713.6) `merge::meld_with` makes the second a `MergedPart` with `melded` set - no object any more, followed to the permanent by `became` (CR 400.7) - and gives the permanent a `Merge` whose own face is the combined face, recorded as `Event::Melded` after the one zone change. The permanent has only that face's characteristics (CR 713.5c), and its mana value is the sum of its two cards' front faces' (`mana_value_of`), while it has them - and as it is judged before it enters, too. Leaving, it is a merged permanent leaving: one permanent, two cards (CR 713.8). The host shows the meld card, not either card, while nothing is placed over it. `Game::meld_attacking` is the same meld, the permanent entering tapped and attacking what its controller chose (CR 508.4): Mishra, Claimed by Gix.
 
 ### Speculative resolution
 
@@ -5450,6 +5530,10 @@ actions; PhaseSpec::Only creates the containing phase and skips its other steps 
 beginning phase therefore neither untaps nor draws. A whole additional beginning phase does untap and draw but does
 not start another turn or reset land plays. Main phases after the first are postcombat main phases (CR 505.1a).
 
+"An additional upkeep step after this step" (The Ninth Doctor, CR 500.9) is a step of the phase the turn is in, so no part of
+that schedule: `Game::add_upkeep_step` counts them in `Turn::extra_upkeep_steps`, they follow the step that ends, and the turn
+then goes on from the step they were added after (`Turn::upkeep_added_after`).
+
 Game::add_phases accepts the current phase, a main-phase ordinal (CR 505.1b), or an individual phase identity.
 Returned identities support DelayedWhen::PhaseStep, such as World at War's "at the beginning of that combat".
 Game::add_combat_phase uses the same schedule. Combat boundaries expire combat-duration effects and mana before
@@ -5621,7 +5705,9 @@ The cumulative-upkeep factory tags its `TriggeredDef` with a compact
 `KeywordFamily` (Balduvian Shaman's "doesn't have cumulative upkeep"). Queries inspect current layered ability references;
 labels and callback identity are never classifiers. Shared factories also tag
 instances granted from a card's delayed list. An Oracle-consistency test holds
-all implemented printed keywords to those tags. No historical counts or
+all implemented printed keywords to those tags. Bushido's tag is its number, `TriggeredDef::bushido`, a function of the state
+and the creature: the ability's effect and what counts "each point of bushido it has" (`bushido::points`; Takeno, Samurai
+General, in layer 7c) read the one number. No historical counts or
 per-object family collections are stored.
 ### Random discard as a cost
 

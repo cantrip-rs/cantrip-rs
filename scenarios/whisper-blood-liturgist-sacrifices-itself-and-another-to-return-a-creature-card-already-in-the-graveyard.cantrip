@@ -1,0 +1,66 @@
+# Whisper, Blood Liturgist: "{T}, Sacrifice two creatures: Return target creature card from your graveyard to the battlefield."
+# Bot2's Lightning Bolt kills Diregraf Ghoul (a creature that is not an artifact) on turn 2. Bot1 casts Afterthought Sentry on turn 3
+# and Whisper on turn 7 with four Swamps. Whisper is summoning sick on turn 7, so its {T} ability is refused (CR 302.6). On turn 9
+# Bot1 controls exactly Afterthought Sentry and Whisper, and the ability sacrifices both. Targets are chosen before costs are paid
+# (CR 601.2c, 602.2b), so the Sentry that is about to be sacrificed is not in the graveyard yet and is refused as a target. Diregraf
+# Ghoul is the target: an artifact-only filter would refuse it. It returns tapped, because it enters tapped.
+
+[Bot1 Deck]
+Swamp x4
+Diregraf Ghoul
+Afterthought Sentry
+Whisper, Blood Liturgist
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Diregraf Ghoul)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Diregraf Ghoul
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Afterthought Sentry.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Whisper, Blood Liturgist.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Whisper, Blood Liturgist.Activate(Cost: short)
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Whisper, Blood Liturgist.Activate(Target: Afterthought Sentry)
+Bot1.Battlefield.Whisper, Blood Liturgist.Activate(Target: Diregraf Ghoul)
+Bot1.Choose(Afterthought Sentry; Whisper, Blood Liturgist)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Diregraf Ghoul.Tapped = True
+? Bot1.Graveyard.Count = 2
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Swamp; Swamp; Diregraf Ghoul
+Bot1.Graveyard = Whisper, Blood Liturgist; Afterthought Sentry
+Bot1.Mana =

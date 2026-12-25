@@ -1,0 +1,54 @@
+# Savannah Lions has a Spider Umbra with a shield counter (Captain America's, moved by Nesting Grounds). Lightning Bolt deals it lethal
+# damage: the Umbra is destroyed instead, by the game's rules and not by an effect (the 2024-06-07 ruling), so the shield counter does not
+# replace that (CR 122.1c). The Lions stay, a 2/1 again, and the Umbra is in the graveyard.
+
+[Bot1 Deck]
+Captain America, Super-Soldier
+Nesting Grounds
+Savannah Lions
+Spider Umbra
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Swamp x20
+
+[Actions]
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Captain America, Super-Soldier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spider Umbra.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Captain America, Super-Soldier)
+Bot1.Target(Spider Umbra)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spider Umbra.Counters.Shield = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Spider Umbra = (absent)

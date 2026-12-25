@@ -1,0 +1,12 @@
+{
+  "name": "Dragonlord Atarka",
+  "manaCost": "{5}{R}{G}",
+  "type": "Legendary Creature — Elder Dragon",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Flying, trample\nWhen Dragonlord Atarka enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

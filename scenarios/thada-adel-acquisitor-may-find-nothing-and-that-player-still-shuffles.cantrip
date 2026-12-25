@@ -1,0 +1,31 @@
+# A search for an artifact card may find none though one is there (CR 701.23b): Bot1 takes nothing, nothing is exiled, and Bot2
+# shuffles.
+
+[Bot1 Deck]
+Gleemox x3
+Thada Adel, Acquisitor
+Island x20
+
+[Bot2 Deck]
+Mountain x9
+Memnite
+Mountain x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Thada Adel, Acquisitor.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Attack(Thada Adel, Acquisitor > Bot2)
+! Bot1.Search(Mountain)
+Bot1.Search()
+
+[Expect]
+Bot2.Life = 18
+Exile.Count = 0
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0

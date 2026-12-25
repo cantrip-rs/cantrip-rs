@@ -1,0 +1,53 @@
+# Churning Reservoir: "another target nontoken artifact or creature you control". At Bot1's turn-3 upkeep these can't be
+# targeted (CR 115.1): the Reservoir itself, the Servo token, a Plains, and Bot2's Ornithopter. Savannah Lions, a
+# creature that is no artifact, can, and gets one oil counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Churning Reservoir
+Cogworker's Puzzleknot
+Savannah Lions
+Plains
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Churning Reservoir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cogworker's Puzzleknot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Churning Reservoir)
+! Bot1.Target(Bot1.Battlefield.Servo Token)
+! Bot1.Target(Bot1.Battlefield.Plains)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Savannah Lions.Counters.Oil = 1

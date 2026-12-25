@@ -1,0 +1,11 @@
+{
+  "name": "Soaring Show-Off",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, each player draws a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

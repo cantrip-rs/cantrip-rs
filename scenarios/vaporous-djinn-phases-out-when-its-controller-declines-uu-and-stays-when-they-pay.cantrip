@@ -1,0 +1,86 @@
+# At the beginning of your upkeep, this creature phases out unless you pay {U}{U}. Vaporous Djinn is cast on turn 7 with four
+# Islands ({2}{U}{U}, CR 601.2f). On turn 9 Bot1 declines to pay, so the trigger resolves and the Djinn phases out (CR 702.26b,
+# 118.12a). It is treated as not existing through Bot2's turn 10 and phases in before Bot1 untaps during turn 11
+# (CR 502.1). On turn 11 Bot1 pays {U}{U} from two Islands in the upkeep, so the Djinn stays, and it attacks over Bot2's
+# Savannah Lions, which cannot block a flyer (refused): 3 damage, 20 to 17 (CR 702.9b).
+
+[Bot1 Deck]
+Vaporous Djinn
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Vaporous Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vaporous Djinn.Power = 3
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.PhasedOut = Vaporous Djinn
+[T10 Bot2.Main1]
+? Bot1.PhasedOut = Vaporous Djinn
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.PhasedOut.Count = 0
+[T11 Bot1.Main1]
+Bot1.Attack(Vaporous Djinn > Bot2)
+! Bot2.Block(Savannah Lions > Vaporous Djinn)
+[Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Turn = 11
+ActivePlayer = Bot1
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Vaporous Djinn.Power = 3
+Bot2.Life = 17

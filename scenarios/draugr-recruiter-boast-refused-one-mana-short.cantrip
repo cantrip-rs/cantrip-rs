@@ -1,0 +1,62 @@
+# Draugr Recruiter's boast costs {3}{B}. Turn 1 casts the Recruiter with a Swamp and three Moxes (4 mana). Bot2's Lightning Bolt
+# kills the Walker on turn 2. Turn 5: Mox Jet #1 is tapped into the pool in Main1 and the mana drains unspent at the end of
+# the phase. After the attack only Swamp and two Moxes remain: three sources, one short of {3}{B}, so the boast is refused.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Draugr Recruiter
+Phyrexian Walker
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x2
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Draugr Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot2.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Draugr Recruiter#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Attack(Draugr Recruiter#1 > Bot2)
+! Bot1.Battlefield.Draugr Recruiter#1.Activate(Bot1.Graveyard.Phyrexian Walker; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard.Count = 1

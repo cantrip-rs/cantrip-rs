@@ -1,0 +1,54 @@
+# Guardian of Faith: "any number of other target creatures you control". On turn 3 Bot2's Ornithopter, the Guardian itself and
+# Bot1's Plains are refused as targets (CR 601.2c); Bot1 targets Eager Cadet alone, so Savannah Lions stays. The Cadet is back in
+# Bot1's untap step of turn 5.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Eager Cadet
+Savannah Lions
+Guardian of Faith
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Guardian of Faith.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Ornithopter)
+! Bot1.Target(Guardian of Faith)
+! Bot1.Target(Plains)
+Bot1.Target(Eager Cadet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Eager Cadet
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+? Bot2.Battlefield = Ornithopter
+[T5 Bot1.Upkeep]
+? Bot1.PhasedOut.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Eager Cadet.Tapped = false

@@ -1,0 +1,65 @@
+# The graveyard ability costs {2}{G}{G}{W}{W}{U}{U} (CR 602.2b, 601.2f): eight mana. Bot1 has four lands on T9, and Bot2's Lightning Bolt
+# (with Mox Ruby) kills Tocasia on T8, so Tocasia is in the graveyard. Bot1's activation is refused for the short mana, and Tocasia
+# stays in the graveyard with its exile cost unpaid.
+
+[Bot1 Deck]
+Forest
+Plains
+Island
+Swamp
+Tocasia, Dig Site Mentor
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tocasia, Dig Site Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tocasia, Dig Site Mentor)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Tocasia, Dig Site Mentor
+[T9 Bot1.Main1]
+! Bot1.Graveyard.Tocasia, Dig Site Mentor.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Tocasia, Dig Site Mentor
+Bot2.Life = 20

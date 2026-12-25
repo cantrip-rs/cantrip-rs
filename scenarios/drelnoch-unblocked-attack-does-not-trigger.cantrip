@@ -1,0 +1,46 @@
+# Drelnoch {4}{U} 3/3: "becomes blocked" (CR 509.1h). Bot2 has no creature, so the attack is unblocked: no question is asked
+# (the refused !Bot1.Accept proves it), nothing is drawn (hand 2, library 12), and Drelnoch's 3 damage goes through (20 -> 17).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Drelnoch
+Island x14
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Drelnoch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Drelnoch > Bot2)
+Bot1.Pass
+Bot2.Pass
+!Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 12
+Bot2.Life = 17

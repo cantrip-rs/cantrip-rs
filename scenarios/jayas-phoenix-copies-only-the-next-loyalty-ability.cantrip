@@ -1,0 +1,60 @@
+# Jaya's Phoenix hits Bot2 on turn 1, then Bot1 activates Chandra's "Add {R}{R}": it is a loyalty ability that uses the stack, and
+# the copy adds two more, with one loyalty counter put on Chandra, not two. Ajani's ability afterwards is not the next one, so it
+# is not copied: the Phoenix gets one counter.
+
+[Bot1 Deck]
+Black Lotus x4
+Jaya's Phoenix
+Chandra, Torch of Defiance
+Ajani, Caller of the Pride
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jaya's Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra, Torch of Defiance.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Jaya's Phoenix > Bot2)
+[T1 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Battlefield.Chandra, Torch of Defiance.Activate(Ability: Add)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}
+? Bot1.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 5
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Bot1.Battlefield.Jaya's Phoenix; Ability: counter on up to one)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jaya's Phoenix.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ajani, Caller of the Pride.Counters.Loyalty = 5
+Stack.Count = 0

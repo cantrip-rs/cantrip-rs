@@ -1,0 +1,32 @@
+# "The highest life total among your opponents" (CR 102.3): Bot2 is at 13 and Bot3 at 9, so Malignus is 7/7, half of 13 rounded up. Bot1's own
+# 20 isn't counted, and neither are the two totals added.
+
+[Life]
+Bot2: 13
+Bot3: 9
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Malignus
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Malignus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Malignus.Power = 7
+Bot1.Battlefield.Malignus.Toughness = 7

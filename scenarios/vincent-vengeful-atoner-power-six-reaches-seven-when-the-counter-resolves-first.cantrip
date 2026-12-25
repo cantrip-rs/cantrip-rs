@@ -1,0 +1,53 @@
+# Vincent, Vengeful Atoner: "it deals that much damage to each other opponent if Vincent's power is 7 or greater" - read only as the ability
+# resolves (the card's ruling, CR 608.2h). Of three players, Vincent hits Bot2 for 6 with Giant Growth. Bot1 puts Chaos on the stack first,
+# so the +1/+1 counter comes first: Vincent has power 7 as Chaos resolves, and Bot3 is dealt "that much", the 6 damage dealt and not 7 (20
+# to 14).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Vincent, Vengeful Atoner
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vincent, Vengeful Atoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Vincent, Vengeful Atoner > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Vincent, Vengeful Atoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Triggers(Chaos; put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 14
+Bot1.Battlefield.Vincent, Vengeful Atoner.Power = 7

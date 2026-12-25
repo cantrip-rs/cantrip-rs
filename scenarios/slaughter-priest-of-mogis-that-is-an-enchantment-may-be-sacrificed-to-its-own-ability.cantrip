@@ -1,0 +1,40 @@
+# "Sacrifice another creature or an enchantment": "another" is said of the creature alone. With Enchanted Evening out
+# Slaughter-Priest of Mogis is an enchantment, so it may be the one sacrificed for its own ability (CR 118.3, 701.21a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Slaughter-Priest of Mogis
+Enchanted Evening
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Slaughter-Priest of Mogis.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Enchanted Evening.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Slaughter-Priest of Mogis.Activate
+Bot1.Choose(Slaughter-Priest of Mogis)
+
+[Expect]
+Bot1.Graveyard = Slaughter-Priest of Mogis

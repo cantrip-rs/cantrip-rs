@@ -1,0 +1,74 @@
+# Crypt Champion: "each player puts a creature card with mana value 3 or less from their graveyard onto the battlefield" (CR 101.4,
+# 110.2a, 202.3) and "sacrifice it unless {R} was spent to cast it" (CR 601.2h, 701.21a). Bot1 entombs Llanowar Elves and Bot2
+# entombs Grizzly Bears (mana value 2). Bot1 casts Crypt Champion with four Gleemoxen (black, red, green, blue) so red is spent
+# for its generic cost; it stays, and each player returns the creature they entombed.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Crypt Champion
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Llanowar Elves
+Swamp x12
+
+[Bot2 Deck]
+Swamp
+Entomb
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Swamp x11
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Crypt Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot2.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crypt Champion.Power = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Entomb
+Bot2.Graveyard = Entomb

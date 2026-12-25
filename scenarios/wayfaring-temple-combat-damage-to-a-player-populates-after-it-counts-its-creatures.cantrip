@@ -1,0 +1,54 @@
+# Lingering Souls (turn 1) gives Bot1 two Spirits. Wayfaring Temple ({1}{G}{W}, Forest for G) is cast on turn 3 and is 3/3 (two Spirits and
+# itself). On turn 5 it attacks unblocked: the 3 combat damage goes to Bot2 (17), then populate asks which Spirit to copy (CR 701.36a),
+# so the Temple is 4/4 after the copy (its power counts the four creatures Bot1 controls, CR 604.3).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Forest
+Lingering Souls
+Wayfaring Temple
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wayfaring Temple.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Wayfaring Temple > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spirit Token)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Wayfaring Temple.Power = 4
+Bot1.Battlefield.Wayfaring Temple.Toughness = 4
+Bot1.Battlefield.Count = 9

@@ -1,0 +1,6 @@
+{
+  "name": "Dragonrage",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Add {R} for each attacking creature you control. Until end of turn, attacking creatures you control gain \"{R}: This creature gets +1/+0 until end of turn.\""
+}

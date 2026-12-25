@@ -1,0 +1,69 @@
+# Sequence Engine: "Activate only as a sorcery" (CR 602.5d) and "from a graveyard", which may be your own. With X = 2 payable and Bot1's Grizzly
+# Bears a legal target, the ability is refused on Bot2's turn 2, and on turn 3 while Bot1's Memnite is on the stack. When the Memnite has resolved
+# it is allowed and exiles the Grizzly Bears.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Black Lotus
+Black Lotus
+Sequence Engine
+Wheel of Fortune
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Runeclaw Bear
+Centaur Courser
+Counterspell
+Memnite
+Ornithopter
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Sequence Engine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+! Bot1.Battlefield.Sequence Engine.Activate(Ability: {X}; X: 2; Bot1.Graveyard.Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack = Memnite
+! Bot1.Battlefield.Sequence Engine.Activate(Ability: {X}; X: 2; Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sequence Engine.Activate(Ability: {X}; X: 2)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Grizzly Bears
+Bot1.Battlefield.Fractal Token.Power = 2
+Bot2.Graveyard.Count = 7

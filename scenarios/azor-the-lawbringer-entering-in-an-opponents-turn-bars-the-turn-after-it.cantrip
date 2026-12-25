@@ -1,0 +1,37 @@
+# "That player's next turn" is not the turn under way (CR 611.2a). Bot2's own Show and Tell puts Azor onto the battlefield for Bot1 in
+# turn 2: Bot2 still casts Lightning Bolt that turn, can't cast one in turn 4, and does in turn 6.
+
+[Bot1 Deck]
+Azor, the Lawbringer
+Island x19
+
+[Bot2 Deck]
+Black Lotus
+Show and Tell
+Mountain
+Lightning Bolt x3
+Mountain x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Show and Tell.Cast
+Bot2.Choose()
+Bot1.Choose(Azor, the Lawbringer)
+[T2 Bot2.Main2]
+? Bot1.Battlefield = Azor, the Lawbringer
+? Stack.Count = 0
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot2.Main1]
+? Bot1.Life = 17
+! Bot2.Hand.Lightning Bolt.Cast
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+
+[Expect]
+Turn = 6
+Bot1.Life = 14

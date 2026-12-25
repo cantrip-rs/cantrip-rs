@@ -1,0 +1,45 @@
+# Protection Racket: "That player may pay life equal to that card's mana value. If they do, exile that card." The same board as the
+# declining scenario, but Bot2 pays the 4 life Juggernaut's mana value asks for. Bot2 goes from 20 to 16 life, and Juggernaut is exiled
+# and never reaches Bot1's hand (Bot1's library loses only the Juggernaut it revealed).
+
+[Bot1 Deck]
+Protection Racket
+Swamp
+Mox Jet
+Mox Ruby
+Island
+Island
+Island
+Juggernaut
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Protection Racket.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot2.Life = 16
+? Bot1.Library.Top = Island
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 16
+Exile.Count = 1
+Bot1.Battlefield.Count = 4
+Bot1.Revealed = Juggernaut

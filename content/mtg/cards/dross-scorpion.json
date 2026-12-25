@@ -1,0 +1,8 @@
+{
+  "name": "Dross Scorpion",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Scorpion",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature or another artifact creature dies, you may untap target artifact."
+}

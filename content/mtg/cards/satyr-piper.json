@@ -1,0 +1,8 @@
+{
+  "name": "Satyr Piper",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Satyr Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{3}{G}: Target creature must be blocked this turn if able."
+}

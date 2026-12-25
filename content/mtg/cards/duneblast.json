@@ -1,0 +1,6 @@
+{
+  "name": "Duneblast",
+  "manaCost": "{4}{W}{B}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose up to one creature. Destroy the rest."
+}

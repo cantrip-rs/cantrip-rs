@@ -1,0 +1,8 @@
+{
+  "name": "Embodiment of Spring",
+  "manaCost": "{U}",
+  "type": "Creature — Elemental",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{1}{G}, {T}, Sacrifice this creature: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+}

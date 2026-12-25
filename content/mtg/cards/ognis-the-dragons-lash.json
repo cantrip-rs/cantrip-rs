@@ -1,0 +1,11 @@
+{
+  "name": "Ognis, the Dragon's Lash",
+  "manaCost": "{1}{B/R}{R}{R/G}",
+  "type": "Legendary Creature — Lizard Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\nWhenever a creature you control with haste attacks, create a tapped Treasure token.",
+  "keywords": [
+    "Haste"
+  ]
+}

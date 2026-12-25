@@ -1,0 +1,11 @@
+{
+  "name": "Palinchron",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Illusion",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, untap up to seven lands.\n{2}{U}{U}: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

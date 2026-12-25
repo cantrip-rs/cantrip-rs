@@ -1,0 +1,53 @@
+# Claim the Precious ({1}{B}{B}, CR 701.8, 701.54): "Destroy target creature. The Ring tempts you." Bot1 pays {1}{B}{B} with Black
+# Lotus (Black), Mox Jet (Black) and Mox Sapphire (generic). Bot2's Ornithopter is destroyed, and then the Ring tempts Bot1: its only
+# creature is Memnite, so Bot1 gets The Ring emblem and Memnite becomes the Ring-bearer.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Memnite
+Claim the Precious
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Claim the Precious.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.RingBearer = true
+
+[Expect]
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Claim the Precious; Black Lotus

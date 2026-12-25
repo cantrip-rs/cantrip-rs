@@ -1,0 +1,43 @@
+# Discordant Piper {1}{B} (2/1): "When this creature dies, create a 0/1 white Goat creature token." Bot1 casts it on turn 1 with Mox Jet and Mox Pearl.
+# Bot2's Lightning Bolt kills it on turn 2. Bot1 gets one 0/1 white Goat (CR 111.1, 111.4).
+
+[Bot1 Deck]
+Discordant Piper
+Mox Jet
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Discordant Piper.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Discordant Piper)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Discordant Piper
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield = Mox Jet; Mox Pearl; Goat Token
+Bot1.Battlefield.Goat Token.Token = true
+Bot1.Battlefield.Goat Token.Power = 0
+Bot1.Battlefield.Goat Token.Toughness = 1
+Bot1.Battlefield.Goat Token.Colors = White
+Bot1.Battlefield.Goat Token.Subtypes = Goat
+Bot2.Battlefield = Mountain
+Stack.Count = 0

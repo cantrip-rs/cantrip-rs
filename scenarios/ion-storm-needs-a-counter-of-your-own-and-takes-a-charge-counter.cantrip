@@ -1,0 +1,62 @@
+# Ion Storm: only a counter on a permanent you control pays for it (CR 118.3). On turn 3 the one +1/+1 counter is on
+# Bot2's Walking Ballista, and the ability can't be paid for. Then Bot1 casts Chalice of the Void with a charge counter,
+# and on turn 5 that counter pays for 2 damage to Bot2's Yoked Ox (0/4).
+
+[Bot1 Deck]
+Black Lotus
+Ion Storm
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Chalice of the Void
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Walking Ballista
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ion Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ion Storm.Activate(Bot2; Cost: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chalice of the Void.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chalice of the Void.Counters.Charge = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ion Storm.Activate(Bot2.Battlefield.Yoked Ox)
+Bot1.RemoveCounters(Chalice of the Void: 1)
+? Bot1.Battlefield.Chalice of the Void.Counters.Charge = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot2.Life = 20
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1

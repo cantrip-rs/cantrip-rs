@@ -1,0 +1,45 @@
+# Thran Vigil: the trigger needs "during your turn" (CR 603.2c). Bot1 casts Llanowar Elves on turn 1 and Bot2 bolts it on
+# turn 2. Bot1 casts Thran Vigil, Ornithopter and Tormod's Crypt on its turn 3 but does not activate the Crypt. On Bot2's turn
+# 4 Bot1 activates the Crypt on its own graveyard: the Elves (a creature) and the Crypt (an artifact) leave Bot1's graveyard,
+# but it is not Bot1's turn, so Thran Vigil does not trigger. The Ornithopter gets no counter.
+
+[Bot1 Deck]
+Forest
+Forest
+Swamp
+Llanowar Elves
+Thran Vigil
+Ornithopter
+Tormod's Crypt
+Forest x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thran Vigil.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+[T4 Bot2.Main1]
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = 

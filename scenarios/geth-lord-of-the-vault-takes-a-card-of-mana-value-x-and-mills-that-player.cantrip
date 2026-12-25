@@ -1,0 +1,68 @@
+# "Put target artifact or creature card with mana value X from an opponent's graveyard onto the battlefield tapped under your control. Then
+# that player mills X cards." For X = 2 ({2}{B}) Bot1 takes Bot2's Grizzly Bears. Refused: Bot1's own Grizzly Bears, Bot2's Black Lotus
+# (mana value 0) and Bot3's Crusade (mana value 2, neither type). Only Bot2 mills, two cards.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Entomb
+Geth, Lord of the Vault
+Swamp x2
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Entomb
+Island x6
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Entomb
+Island x6
+Crusade
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Geth, Lord of the Vault.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Grizzly Bears)
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Entomb.Cast
+Bot3.Search(Crusade)
+[T4 Bot1.Main1]
+? Bot2.Library.Count = 20
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Geth, Lord of the Vault.Activate(X: 2)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+! Bot1.Target(Bot3.Graveyard.Crusade)
+Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Geth, Lord of the Vault.Tapped = false
+Bot2.Library.Count = 18
+Bot2.Graveyard = Island; Island; Entomb; Black Lotus
+Bot3.Graveyard = Entomb; Crusade

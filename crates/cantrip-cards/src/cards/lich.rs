@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, select, statics, triggers};
+use cantrip_mechanics::{choose, effects, select, statics, triggers};
 use cantrip_oracle as oracle;
 
 /// "As this enchantment enters, you lose life equal to your life total. You don't lose the game for having 0 or less life. If you would gain life, draw that many cards instead. Whenever you're dealt damage, sacrifice that many nontoken permanents. If you can't, you lose the game. When this enchantment is put into a graveyard from the battlefield, you lose the game." (CR 614.1c, 119.3).
@@ -63,12 +63,6 @@ fn sacrifice_many_nontoken_permanents_if(g: &mut dyn Game, item: &StackItem) -> 
     Ok(())
 }
 
-/// "When this enchantment is put into a graveyard from the battlefield, you lose the game." (CR 608.2).
-fn lose_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_game(item.controller);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -78,7 +72,7 @@ pub static CARD: CardDef = CardDef {
             ).damage_amount(),
         triggered(
             triggers::THIS_DIES,
-            lose_game,
+            effects::you_lose_the_game,
             "When this enchantment is put into a graveyard from the battlefield, you lose the game.",
         ),
     ],

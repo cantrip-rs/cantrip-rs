@@ -1,6 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::{self, THIS_ENTERS};
-use cantrip_mechanics::{effects, history, library};
+use cantrip_mechanics::triggers::{THIS_ENTERS, YOU_PLAY_A_LAND_OR_CAST_A_SPELL_FROM_EXILE};
+use cantrip_mechanics::{effects, library};
 use cantrip_oracle as oracle;
 
 /// "When Gwen Stacy enters, exile the top card of your library. You may play that card for as long as you control this
@@ -11,15 +11,6 @@ fn exile_top_play_while_you_control(g: &mut dyn Game, item: &StackItem) -> Resul
     Ok(())
 }
 
-/// "Whenever you play a land from exile or cast a spell from exile" (CR 305.1, 601.2a, 603.2): a spell its controller cast
-/// from exile (a copy cast from exile counts), or a land they played (`triggers::land_played_by`) from exile.
-fn you_play_a_land_or_cast_a_spell_from_exile(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match triggers::land_played_by(me.controller, event) {
-        Some(land) if history::land_played_from(q, land).is_some_and(|from| from.is(ZoneKind::Exile)) => Fired::PLAIN,
-        _ => triggers::you_cast_a_spell_from_exile(q, me, event),
-    }
-}
-
 fn put_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_counters(item.object, CounterKind::PlusOne, 1);
     Ok(())
@@ -28,7 +19,7 @@ fn put_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static BACK: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::LAND_PLAYED.0), you_play_a_land_or_cast_a_spell_from_exile),
+            YOU_PLAY_A_LAND_OR_CAST_A_SPELL_FROM_EXILE,
             put_counter,
             "Whenever you play a land from exile or cast a spell from exile, put a +1/+1 counter on Ghost-Spider.",
         ),

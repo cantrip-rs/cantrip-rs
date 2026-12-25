@@ -18,7 +18,7 @@ use crate::mana::available::{
     activation_covered, affordable_with, Available, available, available_in_public, available_without, Tap, TapFor,
 };
 use crate::pay::mana::{
-    ability_payment, activation_any, any_type_part, as_paid_on, convoked, mana_cost_share_judged, spell_payment,
+    ability_payment, activation_any, activation_any_of, activation_payment, any_type_part, as_paid_on, convoked, mana_cost_share_judged, spell_payment,
 };
 use crate::pay::offer::{
     activating, activation_takes, can_pay_other, imposed_takes, life_payable_fed, mana_feed, spell_takes,
@@ -27,7 +27,7 @@ use crate::cast::cost::{most_less, tapped_less};
 use crate::pay::window::ManaWindow;
 use crate::permissions::MOST_MANA_VALUE_TRIED;
 use crate::targets::{
-    candidates, divided_slots, eligible_modes, mode_specs, offer_spell, within_together,
+    candidates, divided_slots, eligible_modes, mode_specs, offer_spell, slots_satisfiable, within_together,
 };
 
 /// How many steps - target announcements, choices toward one, and announcements made before the targets - the search for a
@@ -652,9 +652,17 @@ fn mode_masks(cx: &Cx, asker: &Asker, modal: &ModalDef, range: (u8, u8)) -> Vec<
 
 /// Whether a cast may be begun (CR 601.2a-c): where its modes and targets could be announced (`offer_spell`), whatever its cost
 /// (the owner's decision of 2026-12-14). Overloaded, it has no targets and no modes to announce (CR 702.96b): offered though
-/// there is nothing the card could target.
+/// there is nothing the card could target. For its awaken cost, a land its caster controls must be there to target beside its own
+/// targets (CR 702.113b, 601.2c).
 pub(crate) fn offer_begun(cx: &Cx, asker: &Asker, def: &'static CardDef, option: &mut ActionOption) -> bool {
-    option.index == WAY_OVERLOAD || offer_spell(cx, asker, def, option)
+    if option.index == WAY_OVERLOAD {
+        return true;
+    }
+    let card = cx.s().obj(asker.source).card;
+    if cx.cards().awakens(card, option.index) {
+        return slots_satisfiable(cx, asker, cx.cards().spell_targets_by_way(card, def, option.index));
+    }
+    offer_spell(cx, asker, def, option)
 }
 
 /// Whether the life the cost changes add to casting `card` as `def` with these targets (CR 118.8, 601.2f: "cost an
@@ -704,6 +712,11 @@ pub(crate) fn defined_x_payable(cx: &Cx, player: PlayerId, source: ObjectId, pai
     x_payable(cx, &x_available(cx, player, source, paid, n), player, source, paid, n)
 }
 
+/// The way the spell `spell` is being cast by (`StackItem::way`).
+fn cast_by(cx: &Cx, spell: ObjectId) -> u8 {
+    cx.s().stack.iter().rev().find(|i| i.kind == StackKind::Spell && i.object == spell).map_or(0, |i| i.way)
+}
+
 /// `defined_x_payable` by `a`, what there is to pay with.
 pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &XCost, n: u32) -> bool {
     let (costed, by, spell, ability, asks) = match paid.costed {
@@ -733,8 +746,9 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
     // What mana may pay for the activation (CR 609.4b), as its payment asks, its cost having the {X} being announced; for a
     // spell, what the permission it is cast by lets be spent, a static ability's being asked of it on the stack
     // (`covers_spell`).
-    let any = match paid.costed {
-        XCosted::Ability(instance, _) => activation_any(cx, player, source, ability.is_some_and(|d| d.equip), true, instance),
+    let any = match (paid.costed, ability) {
+        (XCosted::Ability(instance, _), Some(def)) => activation_any_of(cx, player, source, def, true, instance),
+        (XCosted::Ability(instance, _), None) => activation_any(cx, player, source, false, true, instance),
         _ => paid.any,
     };
     let changes = !a.changers.is_empty()
@@ -783,7 +797,12 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
                 Some(def) => covers_spell(cx, a, player, source, def, total, paid.exiled, any, share, x_cost, n, &|| paid.takes, None),
                 None => match paid.costed {
                     XCosted::Ability(..) if total.mana_value() > 0 => {
-                        activation_covered(a, &total, &ability_payment(cx, source, &cx.chars(source), false, x_cost), any, &|| false)
+                        let chars = cx.chars(source);
+                        let payment = match ability {
+                            Some(def) => activation_payment(cx, source, &chars, def, x_cost),
+                            None => ability_payment(cx, source, &chars, false, x_cost),
+                        };
+                        activation_covered(a, &total, &payment, any, &|| false)
                     }
                     _ => affordable_with(cx, a, player, source, &total, x_cost, any),
                 },
@@ -834,7 +853,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         }
         let chosen = mask.or(paid.modes).unwrap_or(0);
         let (own, divide) = match (card, ability) {
-            (Some(def), _) => (cx.cards().spell_targets_of(def), def.divide),
+            (Some(def), _) => (cx.cards().spell_targets_by_way(obj.card, def, cast_by(cx, source)), def.divide),
             (None, Some(def)) => (def.targets, def.divide),
             (None, None) => (&[][..], None),
         };
@@ -879,9 +898,10 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     // Cast from where the card is (CR 601.2a). The payer's own commander (CR 903.3, 903.3d): the card was designated a commander
     // and the payer owns it.
     let from = cx.s().obj(card).zone.kind();
-    let commander = cx.s().obj(card).commander && cx.s().obj(card).owner == player;
+    let own_card = cx.s().obj(card).owner == player;
+    let commander = cx.s().obj(card).commander && own_card;
     if !a.reads_subtypes_or_colors() {
-        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, commander, card, face_down, x_cost };
+        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, face_down, x_cost };
     }
     let mut subtypes = def.subtypes;
     // Those of the spell it would be on the stack, where they could be other than the card's where it is (`SpellsAsCast`):
@@ -914,7 +934,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     if def.keywords.has(Keyword::Changeling) && (def.types.has(CardType::Creature) || def.types.has(CardType::Kindred)) {
         subtypes = Subtype::CREATURE_TYPES.into_iter().fold(subtypes, SubtypeSet::with);
     }
-    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, commander, card, face_down, x_cost }
+    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, face_down, x_cost }
 }
 
 /// The mana value the spell `def` (the card `card`) has with X announced as `x`, or as the least it may be (CR 202.3e): the

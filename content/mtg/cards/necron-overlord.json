@@ -1,0 +1,8 @@
+{
+  "name": "Necron Overlord",
+  "manaCost": "{2}{B}{B}",
+  "type": "Artifact Creature — Necron Noble",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Relentless March — {X}, {T}, Tap X untapped artifacts you control: Target opponent loses X life."
+}

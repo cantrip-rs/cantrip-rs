@@ -1,0 +1,6 @@
+{
+  "name": "Candles of Leng",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}: Reveal the top card of your library. If it has the same name as a card in your graveyard, put it into your graveyard. Otherwise, draw a card."
+}

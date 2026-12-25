@@ -4,6 +4,26 @@ use cantrip_api::*;
 
 use crate::{choose, select, targets};
 
+/// "That player attaches this Aura to a land of their choice" (Steam Vines, `count` exactly one) and "That land's controller may
+/// attach this Aura to a land of their choice" (Kudzu, `count` up to one): `player` chooses among the lands on the battlefield
+/// this Aura may enchant (CR 303.4d, 701.3a) and it is attached to the one chosen. With none to choose, it stays unattached,
+/// and state-based actions put it into its owner's graveyard (CR 704.5m).
+pub fn attach_to_a_land_of_their_choice(g: &mut dyn Game, item: &StackItem, player: PlayerId, count: select::Count) -> Result<(), Suspend> {
+    let aura = item.object;
+    if !g.is_on_battlefield(aura) {
+        return Ok(());
+    }
+    let mut lands = g.state().battlefield().to_vec();
+    lands.retain(|&land| g.chars(land).is(CardType::Land) && g.can_attach_to(aura, land));
+    if let Some(&host) = choose::select(g, player, aura, Purpose::Choose, lands, select::land_cards(count))?.first() {
+        instruction(g, |g| {
+            g.attach(aura, host);
+        });
+        g.end_sentence();
+    }
+    Ok(())
+}
+
 /// "Attach this to target creature you control": the effect of equip, and of an attach ability at any speed.
 pub fn attach_to_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.target_legal(item, 0)
@@ -179,6 +199,18 @@ pub fn equipment_attached_to(q: &dyn Query, creature: ObjectId) -> Vec<ObjectId>
     q.state().battlefield().iter().copied().filter(|&id| q.attached_to(id) == Some(creature) && q.chars(id).has_subtype(Subtype::Equipment)).collect()
 }
 
+/// "Enchanted or equipped" (CR 303.4b, 301.5a): an Aura or an Equipment is attached to `permanent`, whoever controls it. Asked by
+/// a look-back ability (CR 603.10a), `q` is the game as it was just before the event, so what left together with the permanent
+/// counts and what had left it earlier does not. Koll, the Forgemaster and Reyav, Master Smith print it.
+pub fn is_enchanted_or_equipped(q: &dyn Query, permanent: ObjectId) -> bool {
+    q.state().seats().flat_map(|p| q.permanents_of(p)).any(|id| {
+        q.attached_to(id) == Some(permanent) && {
+            let chars = q.chars(id);
+            chars.has_subtype(Subtype::Aura) || chars.has_subtype(Subtype::Equipment)
+        }
+    })
+}
+
 /// The Equipment attached to `permanent` as an ability about it asks when it resolves (CR 608.2h, 113.7a): those attached now
 /// while it is on the battlefield, or, once it has left, those that were as it last was there, wherever they have gone since:
 /// the ones that left with it included, one that had moved or left before it not (`Event::Unattached::equipped_left`). A
@@ -260,6 +292,16 @@ pub fn equipped_creature_cant_be_blocked(q: &dyn Query, source: ObjectId, _: Obj
     q.obj(source).attached_to != Some(attacker)
 }
 
+/// "All creatures able to block enchanted creature do so." (CR 509.1c) as a `CardDef::block_requirements` entry: a requirement on every
+/// creature that the restrictions let block the creature this enchants - one able to block it, which is the core's to judge (CR
+/// 509.1b: a tapped creature, one that can't block, or one its evasion keeps out is not able, the rulings). It gives no creature
+/// the ability to block it (the ruling). The defending player obeys as many such requirements as any legal declaration could: with
+/// menace, two creatures able to block it both must, and one alone need not. The Aura's rule, no ability of the creature. Lure and
+/// Indrik Umbra print it.
+pub fn creatures_able_to_block_enchanted_creature_do_so(q: &dyn Query, source: ObjectId, _: ObjectId, attacker: ObjectId) -> bool {
+    q.attached_to(source) == Some(attacker)
+}
+
 /// "Enchanted creature can't block" (CR 509.1b) as a `CardDef::block_rules` entry: no "has", so a rule of the Aura's, not an
 /// ability the creature gains (CR 113.1a). A creature that loses all its abilities is still under it (CR 613.1f). De-evolve,
 /// Convulsing Licid, Sluggishness and Visions of Brutality print it.
@@ -309,6 +351,18 @@ pub fn exile_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
+/// "Destroy enchanted land" (CR 701.8a): the land the Aura is attached to as the ability resolves, or, if the Aura has left the
+/// battlefield by then, the one it was attached to as it left (CR 608.2h), destroyed only if it is still on the battlefield
+/// (CR 400.7). Orcish Mine and Pooling Venom print it.
+pub fn destroy_enchanted_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(land) = g.obj(item.object).attached_to
+        && targets::permanent(g, land)
+    {
+        g.destroy(land);
+    }
+    Ok(())
+}
+
 /// "Enchanted creature" / "equipped creature" as a rule of the source's own that is no ability of the creature (CR 113.1a,
 /// 301.5, 303.4): the `CardDef::untap_bans`, `cant_become_untapped`, `sacrifice_bans`, `face_up_bans`, `suspect_bans`,
 /// `attack_requirements` and `attacks_despite_defender` of an Aura or Equipment, true of exactly the permanent the source is attached to. It is no
@@ -319,6 +373,31 @@ pub fn exile_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<()
 /// "can't become suspected" (CR 701.60) and Mogis's Warhound's "attacks each combat if able" (CR 508.1d), print it.
 pub fn attached_to_it(q: &dyn Query, asker: &Asker, affected: ObjectId) -> bool {
     q.obj(asker.source).attached_to == Some(affected)
+}
+
+/// "... must be blocked if able" (CR 509.1c) as a `CardDef::must_be_blocked` entry, for an Equipment or Aura: the requirement is on
+/// the creature it is attached to, and only while that creature attacks. An Equipment's or Aura's own rule, not an ability the
+/// creature gains (it has no "has"), so the creature losing its abilities leaves it in force (CR 613.1f). The Masamune and
+/// Predatory Impetus print it.
+pub fn attached_attacker_must_be_blocked_if_able(q: &dyn Query, source: ObjectId, attacker: ObjectId) -> bool {
+    q.obj(source).attached_to == Some(attacker) && q.is_attacking(attacker)
+}
+
+/// "When this Aura enters, suspect enchanted creature" (CR 701.60a, 303.4): the creature the Aura is attached to as the
+/// trigger resolves, or, if the Aura has left the battlefield by then, the one it was attached to as it left (CR 608.2h).
+/// A creature that has left the battlefield is a new object nothing reaches (CR 400.7). Convenient Target and Incriminating
+/// Impetus print it.
+pub fn suspect_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(enchanted) = g.obj(item.object).attached_to {
+        g.suspect(enchanted);
+    }
+    Ok(())
+}
+
+/// "Enchanted by an Aura you control" (CR 303.4b): an Aura that `you` control is attached to `creature`, whoever controls the
+/// creature. Eriette of the Charmed Apple, Kaima, the Fractured Calm and Killian, Decisive Mentor print it.
+pub fn enchanted_by_an_aura_you_control(q: &dyn Query, you: PlayerId, creature: ObjectId) -> bool {
+    q.state().battlefield().iter().any(|&a| q.attached_to(a) == Some(creature) && q.controller(a) == you && q.chars(a).has_subtype(Subtype::Aura))
 }
 
 /// "Enchanted permanent's activated abilities can't be activated" (CR 602.5, 605.1a) as a `CardDef::activation_rules` entry: every

@@ -1,0 +1,146 @@
+# Urza, Lord Protector: "Artifact, instant, and sorcery spells you cast cost {1} less to cast": Sol Ring costs nothing, The
+# Mightstone and Weakstone {4}. His {7} is an ability's cost, no spell's, and takes seven mana. Melded (CR 701.42a, 713.1a) he
+# is Urza, Planeswalker, with 7 loyalty and mana value 8 (CR 713.5c, 202.3c). "You may activate the loyalty abilities of Urza
+# twice each turn rather than only once" (CR 606.3): +2 twice, not a third time. Each makes artifact, instant and sorcery spells
+# cost {2} less this turn, {4} together: Gilded Lotus, too much for two mana after the first, costs {1} after the
+# second, and Divination costs {U}, while Silvercoat Lion takes its two. On turn 7 that is over, and Divination takes three. 0
+# makes two Soldiers, then -10 has artifacts and planeswalkers gain indestructible first and destroys the rest: Silvercoat Lion
+# and all of Bot2's but its Island. Urza, indestructible, is left with 1 loyalty.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Urza, Lord Protector
+Sol Ring
+The Mightstone and Weakstone
+Island
+Island
+Gilded Lotus
+Divination
+Silvercoat Lion
+Divination
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Mox Jet
+Memnite
+Island
+Glorious Anthem
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Urza, Lord Protector.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.The Mightstone and Weakstone.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.The Mightstone and Weakstone.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Urza, Lord Protector.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Exile =
+? Bot1.Battlefield = Island; Island; Island; Mox Pearl; Mox Sapphire; Sol Ring; Urza, Planeswalker
+? Bot1.Battlefield.Urza, Planeswalker.Counters.Loyalty = 7
+? Bot1.Battlefield.Urza, Planeswalker.ManaValue = 8
+? Bot1.Battlefield.Urza, Planeswalker.Types = Planeswalker
+? Bot1.Battlefield.Urza, Planeswalker.Subtypes = Urza
+? Bot1.Battlefield.Urza, Planeswalker.Supertypes = Legendary
+? Bot1.Battlefield.Urza, Planeswalker.Colors = Blue; White
+Bot1.Battlefield.Urza, Planeswalker.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+! Bot1.Hand.Gilded Lotus.Cast(Mana: short)
+Bot1.Battlefield.Urza, Planeswalker.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot1.Battlefield.Urza, Planeswalker.Counters.Loyalty = 11
+! Bot1.Battlefield.Urza, Planeswalker.Activate(Ability: +2)
+! Bot1.Battlefield.Urza, Planeswalker.Activate(Ability: +1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gilded Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gilded Lotus.Activate(Color: White)
+Bot1.Hand.Silvercoat Lion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gilded Lotus.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+Bot1.Battlefield.Urza, Planeswalker.Activate(Ability: Create two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#1.Types = Artifact; Creature
+? Bot1.Battlefield.Soldier Token#1.Power = 1
+? Bot1.Battlefield.Soldier Token#2.Colors = (absent)
+Bot1.Battlefield.Urza, Planeswalker.Activate(Ability: Destroy all nonland)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gilded Lotus; Island; Island; Island; Mox Pearl; Mox Sapphire; Sol Ring; Soldier Token; Soldier Token; Urza, Planeswalker
+? Bot2.Battlefield = Island
+? Bot1.Battlefield.Urza, Planeswalker.Keywords = Indestructible
+? Bot1.Battlefield.Soldier Token#1.Keywords = Indestructible
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Urza, Planeswalker.Counters.Loyalty = 1
+Bot1.Battlefield.Urza, Planeswalker.Keywords = (absent)
+Bot1.Battlefield.Soldier Token#1.Keywords = (absent)
+Bot1.Graveyard = Silvercoat Lion; Divination; Divination
+Bot2.Graveyard = Liliana of the Veil; Memnite; Mox Jet; Black Lotus

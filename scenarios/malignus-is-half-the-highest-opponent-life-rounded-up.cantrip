@@ -1,0 +1,73 @@
+# Malignus: "power and toughness are each equal to half the highest life total among your opponents, rounded up" (CR 613.4a).
+# Bot1 casts Lightning Bolt at Bot2 on turn 5 (20 -> 17); Malignus cast on turn 7 is 9/9, half of 17 rounded up. Bot1's own life
+# (20) is not what it counts. The refusal on turn 3 is two Mountains against a {3}{R}{R} cost (CR 601.2h).
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Forest
+Sol Ring
+Lightning Bolt
+Malignus
+Forest x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Malignus.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Malignus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Malignus.Power = 9
+Bot1.Battlefield.Malignus.Toughness = 9

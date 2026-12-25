@@ -1135,7 +1135,7 @@ mod tests {
         legendary: false,
         mana_value: 2,
         x: false,
-        from: ZoneKind::Hand,
+        from: ZoneKind::Hand, own_card: true,
         commander: false,
         card: ObjectId::NONE,
         face_down: false,

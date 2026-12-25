@@ -1,0 +1,81 @@
+# Screeching Phoenix (4/4, {4}{R}{R}): "{2}{R}: Creatures you control get +1/+0 until end of turn." Bot1 casts the Phoenix
+# on turn 11 with all six Mountains (all tapped afterwards), so the activation is refused. On turn 13 it is paid with three
+# Mountains: Bot1's Phoenix and Ornithopter get +1/+0, Bot2's Ornithopter does not. An Ornithopter cast after the pump
+# resolves stays 0/2, and the bonus is gone on turn 15.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Ornithopter
+Ornithopter
+Screeching Phoenix
+Mountain x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Hand.Screeching Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Screeching Phoenix.Power = 4
+! Bot1.Battlefield.Screeching Phoenix.Activate(Mana: short)
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Screeching Phoenix.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Screeching Phoenix.Power = 5
+? Bot1.Battlefield.Screeching Phoenix.Toughness = 4
+? Bot1.Battlefield.Screeching Phoenix.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+[T15 Bot1.Main1]
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Screeching Phoenix.Power = 4
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0

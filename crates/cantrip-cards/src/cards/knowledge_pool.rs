@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{cast_from_your_hand, choose, top_of_library, triggers};
+use cantrip_mechanics::{choose, top_of_library, triggers};
 use cantrip_oracle as oracle;
 
 /// "Each player exiles the top three cards of their library" (CR 101.4, 607.2a): all together, linked to this artifact.
@@ -8,16 +8,6 @@ fn each_player_exiles_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     let tops: Vec<ObjectId> = players.into_iter().flat_map(|p| top_of_library(g, p, 3)).collect();
     g.exile_with(&tops, g.linked(item), false);
     Ok(())
-}
-
-/// "Whenever a player casts a spell from their hand" (CR 603.2, 601.2a): about the spell, with the player who cast it.
-fn a_player_casts_from_their_hand(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::SpellCast { spell, player, .. } if cast_from_your_hand(q, *spell, *player) => {
-            Some(Fired { subject: Target::Object(*spell), data: [u32::from(player.0), 0] })
-        }
-        _ => None,
-    }
 }
 
 /// "That player exiles it. If the player does, they may cast a spell from among other cards exiled with this artifact without
@@ -42,7 +32,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(triggers::THIS_ENTERS, each_player_exiles_three, "Imprint \u{2014} When this artifact enters, each player exiles the top three cards of their library."),
         triggered(
-            when(EventMask::SPELL_CAST, a_player_casts_from_their_hand),
+            when(EventMask::SPELL_CAST, triggers::a_player_casts_a_spell_from_their_hand),
             exile_it_and_cast_another,
             "Whenever a player casts a spell from their hand, that player exiles it. If the player does, they may cast a spell from among other cards exiled with this artifact without paying its mana cost.",
         ),

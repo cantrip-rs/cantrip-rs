@@ -1,0 +1,6 @@
+{
+  "name": "Mark of Asylum",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Prevent all noncombat damage that would be dealt to creatures you control."
+}

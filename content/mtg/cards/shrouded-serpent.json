@@ -1,0 +1,8 @@
+{
+  "name": "Shrouded Serpent",
+  "manaCost": "{4}{U}{U}{U}",
+  "type": "Creature — Serpent",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, defending player may pay {4}. If that player doesn't, this creature can't be blocked this turn."
+}

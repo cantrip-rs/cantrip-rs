@@ -1,0 +1,115 @@
+# Komainu Battle Armor: "Equipped creature gets +2/+2 and has menace", "Reconfigure {4}" (CR 702.151a, 301.5c, 702.111),
+# and the equipped-creature half of its goad trigger (CR 510.2, 701.15a). Turn 9: Bot1 pays {4} to attach Komainu to Hill Giant;
+# a second attach aimed at Bot2's Grizzly Bears is refused (target creature you control). Hill Giant becomes 5/5 with menace and
+# deals 5 to Bot2 (15), goading all three Bot2 creatures. Turn 11: Komainu unattaches for {4}: Hill Giant is 3/3 again and the
+# goads have ended (until Bot1's next turn).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Komainu Battle Armor
+Hill Giant
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Alpine Grizzly
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Komainu Battle Armor.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Komainu Battle Armor.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Attach)
+Bot1.Battlefield.Komainu Battle Armor.Activate(Bot1.Battlefield.Hill Giant; Ability: Attach)
+? Bot1.Battlefield.Forest#2.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 5
+? Bot1.Battlefield.Hill Giant.Toughness = 5
+? Bot1.Battlefield.Hill Giant.Keywords = Menace
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+[T9 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Life = 15
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot2.Battlefield.Alpine Grizzly.GoadedBy = Bot1
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Komainu Battle Armor.Activate(Ability: Unattach)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Bot1.Battlefield.Hill Giant.Toughness = 3
+? Bot1.Battlefield.Komainu Battle Armor.Power = 2
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = (absent)
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+? Bot2.Battlefield.Alpine Grizzly.GoadedBy = (absent)

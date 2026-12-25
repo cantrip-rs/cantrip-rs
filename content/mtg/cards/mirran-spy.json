@@ -1,0 +1,11 @@
+{
+  "name": "Mirran Spy",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Drone",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast an artifact spell, you may untap target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

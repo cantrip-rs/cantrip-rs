@@ -1,0 +1,52 @@
+# "{3}{G}: Target creature gets +X/+X until end of turn, where X is the number of creatures you control" (CR 608.2h, 115.1):
+# the target may be an opponent's creature. Bot1 controls two creatures (Elder and Memnite) and Bot2's Llanowar Elves (1/1) is
+# the target, so it becomes 3/3 until end of turn, and it is back to 1/1 on the next turn.
+
+[Bot1 Deck]
+Elder of Laurels
+Memnite
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elder of Laurels.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Elder of Laurels.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 3
+? Bot2.Battlefield.Llanowar Elves.Toughness = 3
+[T13 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves.Power = 1

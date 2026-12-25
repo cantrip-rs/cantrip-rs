@@ -1,0 +1,56 @@
+# Wild Swing (CR 115.3, 701.8a): "Choose three target nonenchantment permanents. Destroy one of them at random." Bot2's Pacifism enchants
+# Bot1's Llanowar Elves, so the Pacifism is not a legal target. Nor may one permanent be chosen twice, or only two or four be chosen. Bot1 targets its Mox Jet, Bot2's Mox Pearl and its own Elves;
+# the one destroyed is drawn at random from the three legal targets, in target order, by the game's generator.
+# Here the draw is the second target, Bot2's Mox Pearl; the two sibling scenarios reorder the targets for the other two outcomes.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Forest
+Wild Swing
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Pacifism
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wild Swing.Cast
+! Bot1.Target(Bot2.Battlefield.Pacifism)
+! Bot1.Target(Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot1.Battlefield.Mox Jet; Bot2.Battlefield.Mox Pearl; Bot1.Battlefield.Llanowar Elves; Bot1.Battlefield.Forest)
+Bot1.Target(Bot1.Battlefield.Mox Jet; Bot2.Battlefield.Mox Pearl; Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Wild Swing
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Llanowar Elves; Forest
+Bot2.Battlefield = Plains; Pacifism
+Bot2.Graveyard = Mox Pearl
+Stack.Count = 0

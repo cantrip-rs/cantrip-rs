@@ -1,0 +1,39 @@
+# Unsettled Mariner is a permanent its controller controls, so a Bolt aimed at it fires the trigger (CR 115.1, 603.2c). On turn 3 Bot2
+# declines to pay {1}, the Bolt is countered, and the 2/2 Mariner is still on the battlefield with Power 2.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Unsettled Mariner
+Island x4
+Island x14
+
+[Bot2 Deck]
+Mountain
+Mox Jet
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unsettled Mariner.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Unsettled Mariner)
+Bot2.Decline
+
+[Expect]
+Bot1.Battlefield.Unsettled Mariner.Power = 2
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,62 @@
+# Incubation Sac: "Activate only as a sorcery." On turn 1 its {4} is refused with only three Moxen untapped (Mana:
+# short). With four Moxen untapped it is still refused on Bot2's turn 4, in Bot1's upkeep on turn 5, and in Bot1's main
+# phase with Opt on the stack (CR 602.5d). With the stack empty it is activated: one 3/3 Golem, and two oil counters
+# remain.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Incubation Sac
+Island
+Opt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Incubation Sac.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Incubation Sac.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Incubation Sac.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Incubation Sac.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+! Bot1.Battlefield.Incubation Sac.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Incubation Sac.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Turn = 5
+Bot1.Battlefield.Incubation Sac.Tapped = true
+Bot1.Battlefield.Incubation Sac.Counters.Oil = 2
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot2.Battlefield.Count = 0

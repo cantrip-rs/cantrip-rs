@@ -1,0 +1,11 @@
+{
+  "name": "Defiling Daemogoth",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Menace\nWhenever a creature you control deals combat damage to a player, you gain 1 life.\nAt the beginning of your end step, each opponent loses X life, where X is the amount of life you gained this turn.",
+  "keywords": [
+    "Menace"
+  ]
+}

@@ -1,0 +1,68 @@
+# Pygmy Kavu: "black" is a color word of its ability, so Sleight of Mind can change it to green while the Kavu is on the
+# stack (CR 612.1). Bot1 then draws for Bot2's two Llanowar Elves, not for Bot2's black Banehound or its own green Kavu.
+
+[Bot1 Deck]
+Pygmy Kavu
+Sleight of Mind
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Swamp x2
+Shock
+Mountain
+Plains
+Forest x20
+
+[Bot2 Deck]
+Banehound
+Llanowar Elves
+Llanowar Elves
+Mox Jet
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Banehound.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pygmy Kavu.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Pygmy Kavu)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mountain; Plains; Shock; Swamp; Swamp

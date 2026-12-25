@@ -1,0 +1,32 @@
+# Vedalken Mesmerist's -2/-0 on Bot2's Memnite lasts until end of turn 3 only: Memnite is -1/1 in turn 3 and back to 1/1 on turn 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Vedalken Mesmerist
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vedalken Mesmerist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vedalken Mesmerist)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Vedalken Mesmerist.Power = 2

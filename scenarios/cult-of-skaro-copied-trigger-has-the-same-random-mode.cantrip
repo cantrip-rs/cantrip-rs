@@ -1,0 +1,61 @@
+# Cult of Skaro: the mode is chosen at random as the trigger is put on the stack (CR 603.3c, 700.2b), and Strionic Resonator's copy of it
+# has the same one (CR 707.10). One die is rolled, a 2: Caan twice, so four cards are drawn and nobody gets a counter. A second roll
+# would be the 1 of Thay.
+
+[Bot1 Deck]
+Island
+Swamp
+Mountain
+Black Lotus
+Cult of Skaro
+Memnite
+Strionic Resonator
+Island x21
+
+[Bot2 Deck]
+Island x24
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Strionic Resonator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cult of Skaro.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Cult of Skaro > Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Cult of Skaro)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Cult of Skaro.Power = 4
+Bot1.Library.Count = 14

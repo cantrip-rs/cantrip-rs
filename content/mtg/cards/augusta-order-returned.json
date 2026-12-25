@@ -1,0 +1,12 @@
+{
+  "name": "Augusta, Order Returned",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Spirit Advisor",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying, vigilance\nWhenever Augusta attacks, each player exiles a card from their graveyard. When one or more nonland cards are exiled this way, put that many +1/+1 counters on target attacking creature.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

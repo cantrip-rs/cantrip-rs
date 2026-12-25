@@ -1,0 +1,58 @@
+# Two Topography Trackers (CR 614.5, 616.1): each replaces the Map's explore of Memnite once. The first makes it two explores, and the second,
+# which has not applied to either of them yet, makes each of those two: four explores, not three. They reveal a Plains, a Swamp, a Mountain (all
+# into the hand) and a Lightning Bolt (a counter, and Bot1 puts it into the graveyard); the Forest beneath is not reached.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Topography Tracker
+Topography Tracker
+Memnite
+Island
+Plains
+Swamp
+Mountain
+Lightning Bolt
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Topography Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Topography Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Map Token#1.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Turn = 3
+
+[Expect]
+Bot1.Revealed = Plains; Swamp; Mountain; Lightning Bolt
+Bot1.Hand = Island; Plains; Swamp; Mountain
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Library.Top = Forest
+Stack.Count = 0

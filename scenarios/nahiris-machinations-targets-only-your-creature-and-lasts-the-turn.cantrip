@@ -1,0 +1,42 @@
+# Nahiri's Machinations, "At the beginning of combat on your turn, target creature you control gains indestructible until
+# end of turn." On turn 3 Bot2's Memnite is refused as the target, and Bot1's Savannah Lions gains indestructible, Bot1's
+# Ornithopter not. By turn 4 it has worn off (CR 514.2), and nothing triggers in Bot2's combat.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Nahiri's Machinations
+Savannah Lions
+Ornithopter
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nahiri's Machinations.Cast
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Indestructible
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T4 Bot2.BeginCombat]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)

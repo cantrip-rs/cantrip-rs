@@ -1,0 +1,64 @@
+# Crawling Sensation: "land cards". On turn 5 Bot1's token copy of Dryad Arbor dies: a token isn't a card (CR 111.6), so it makes no Insect and is
+# no "first time" this turn. Thought Scour then mills two Forests, the first land cards of the turn: one Insect.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Crawling Sensation
+Dryad Arbor
+Quasiduplicate
+Cut Down
+Thought Scour
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Crawling Sensation.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Quasiduplicate.Cast(Dryad Arbor)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dryad Arbor#2.Token = true
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Hand.Cut Down.Cast(Bot1.Battlefield.Dryad Arbor#2)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Cut Down; Quasiduplicate
+? Bot1.Battlefield.Dryad Arbor.Token = (absent)
+? Stack.Count = 0
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield = Crawling Sensation; Dryad Arbor; Gleemox; Gleemox; Gleemox; Insect Token

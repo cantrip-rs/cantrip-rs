@@ -1,0 +1,52 @@
+# Argothian Wurm {3}{G}: "any player may sacrifice a land of their choice. If a player does, put this creature on top of its
+# owner's library." Each player is asked in turn order, the Wurm goes as soon as one does, and the players after them are asked
+# all the same (the 2007-02-01 ruling). Bot1 declines and the Wurm is still there while Bot2 is asked; Bot2 sacrifices an
+# Island and the Wurm is on top of Bot1's library while Bot3 is asked; Bot3 sacrifices an Island all the same.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Argothian Wurm
+Forest x24
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Argothian Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose()
+? Bot1.Battlefield.Argothian Wurm.Power = 6
+Bot2.Choose(Island)
+? Bot1.Battlefield.Argothian Wurm = (absent)
+? Bot1.Library.Top = Argothian Wurm
+Bot3.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Ruby
+Bot1.Library.Top = Argothian Wurm
+Bot2.Graveyard = Island
+Bot3.Graveyard = Island

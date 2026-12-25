@@ -1,0 +1,93 @@
+# Sigurd's boast and trigger. Turn 1: Kumano Faces Kakkazan enters with a lore counter Bot1 puts on it, so Sigurd triggers: Sigurd
+# himself is no target, Memnite is. Turn 3: the counter the turn puts on the Saga triggers him again. His boast is refused before he
+# attacks, with the Saga there and mana in the pool. He attacks and stays untapped (vigilance); Bot2's Memnite blocks him, 2 damage
+# tramples over and lifelink gains 3. The boast targets the Saga; whether to put or remove is asked as it resolves. A third
+# counter goes on: chapter III returns the Saga transformed, and Memnite gets its third +1/+1 counter. A second boast is refused.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Sigurd, Jarl of Ravensthorpe
+Kumano Faces Kakkazan
+Kumano Faces Kakkazan
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sigurd, Jarl of Ravensthorpe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kumano Faces Kakkazan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Kumano Faces Kakkazan; Sigurd, Jarl of Ravensthorpe)
+! Bot1.Target(Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Triggers(Kumano Faces Kakkazan; Sigurd, Jarl of Ravensthorpe)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 2
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Activate
+Bot1.Attack(Sigurd, Jarl of Ravensthorpe > Bot2)
+? Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Tapped = false
+Bot2.Block(Memnite > Sigurd, Jarl of Ravensthorpe)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Life = 23
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Activate(Bot1.Battlefield.Kumano Faces Kakkazan)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a lore counter on it)
+Bot1.Triggers(Kumano Faces Kakkazan; Sigurd, Jarl of Ravensthorpe)
+? Turn = 3
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Etching of Kumano.Power = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kumano Faces Kakkazan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Kumano Faces Kakkazan; Sigurd, Jarl of Ravensthorpe)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Activate
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 1

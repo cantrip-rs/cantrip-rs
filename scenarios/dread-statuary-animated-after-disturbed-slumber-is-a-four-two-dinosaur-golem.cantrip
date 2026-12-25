@@ -1,0 +1,33 @@
+# Two animations of one land in one turn: Disturbed Slumber makes Dread Statuary a 4/4 Dinosaur, then its own ability makes it a
+# 4/2 Golem artifact creature. The later timestamp sets power and toughness (CR 613.7), and "It's still a land" leaves it every
+# type and subtype it had (CR 205.1b): it is a Dinosaur too.
+
+[Bot1 Deck]
+Dread Statuary
+Disturbed Slumber
+Black Lotus
+Black Lotus
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dread Statuary.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Disturbed Slumber.Cast(Bot1.Battlefield.Dread Statuary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dread Statuary.Toughness = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Dread Statuary.Activate(Ability: {4})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dread Statuary.Types = Land; Artifact; Creature
+Bot1.Battlefield.Dread Statuary.Subtypes = Dinosaur; Golem
+Bot1.Battlefield.Dread Statuary.Power = 4
+Bot1.Battlefield.Dread Statuary.Toughness = 2

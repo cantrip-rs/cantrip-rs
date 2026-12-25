@@ -1,0 +1,46 @@
+# Bot2 answers Spikeshot Elder's ability with Giant Growth on the Elder: it is a 4/4 when the ability resolves, so it deals 4 to Bot2 (CR 608.2h). Bot2 goes from 20 to 16.
+[Bot1 Deck]
+Spikeshot Elder
+Mox Ruby x3
+Mountain x20
+
+[Bot2 Deck]
+Giant Growth
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Spikeshot Elder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Spikeshot Elder.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Spikeshot Elder)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spikeshot Elder.Power = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Spikeshot Elder.Damage = 0

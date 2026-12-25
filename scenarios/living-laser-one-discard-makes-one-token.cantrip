@@ -1,0 +1,73 @@
+# Living Laser is cast on turn 3. On turn 5 Bot1 casts Mind Twist for X = 1: it makes Bot1 discard one card at random, and the only card
+# in hand is the Island drawn that turn. One discard this turn: one token, a copy of Living Laser that is tapped and attacking
+# (CR 508.4, 707.2). Living Laser deals four and the token four: Bot2 is at 12. The token is exiled at the end step.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Living Laser
+Mind Twist
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Living Laser.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mind Twist.Cast(Bot1; X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Living Laser > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 2
+? Bot1.Battlefield.Living Laser#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 20
+Bot1.Hand.Count = 0
+Exile =
+Bot1.Battlefield.Living Laser.Tapped = true

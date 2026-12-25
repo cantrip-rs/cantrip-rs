@@ -1,0 +1,31 @@
+# Assimilate Essence on a battle spell: Bot2 casts Invasion of Gobakhan with a Black Lotus and has one mana left, so it can't pay {4} and the
+# Invasion is countered. Nothing was paid, so Bot1 incubates nothing.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Assimilate Essence
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Invasion of Gobakhan
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Invasion of Gobakhan.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Assimilate Essence.Cast(Invasion of Gobakhan)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Invasion of Gobakhan; Black Lotus
+Bot1.Battlefield = Island; Mox Sapphire

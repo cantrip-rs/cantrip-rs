@@ -1,0 +1,6 @@
+{
+  "name": "Cindervines",
+  "manaCost": "{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent casts a noncreature spell, this enchantment deals 1 damage to that player.\n{1}, Sacrifice this enchantment: Destroy target artifact or enchantment. This enchantment deals 2 damage to that permanent's controller."
+}

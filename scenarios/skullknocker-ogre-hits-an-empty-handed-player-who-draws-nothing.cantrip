@@ -1,0 +1,43 @@
+# Skullknocker Ogre hits Bot2 on turn 3 after Bot2 has cast all eight Memnites it drew. "If the player does, they draw a
+# card": Bot2 has no card to discard, so it doesn't draw one either and its hand stays empty.
+
+[Bot1 Deck]
+Black Lotus
+Skullknocker Ogre
+Mountain x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skullknocker Ogre.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Hand.Count = 0
+Bot1.Attack(Skullknocker Ogre > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 0

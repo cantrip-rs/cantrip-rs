@@ -1,0 +1,63 @@
+# Katara, Waterbending Master {1}{U} 1/3: "Whenever you cast a spell during an opponent's turn, you get an experience counter." (CR 603.2)
+# "Whenever Katara attacks, you may draw a card for each experience counter you have. If you do, discard a card." (CR 508.1m)
+# Bot1 casts Katara on turn 1. Two Lightning Bolts cast in Bot2's upkeep give two experience counters on the player.
+# On turn 3 Katara attacks: Bot1 accepts, draws two (hand 1 -> 3), discards one (-> 2). Bot2 takes Katara's 1 damage (the Bolts 20 -> 14, Katara -> 13).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Katara, Waterbending Master
+Lightning Bolt
+Lightning Bolt
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Katara, Waterbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Katara, Waterbending Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Experience = 2
+Bot1.Hand.Count = 2
+Bot2.Life = 13

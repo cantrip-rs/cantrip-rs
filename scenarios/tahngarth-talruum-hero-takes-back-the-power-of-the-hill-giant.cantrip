@@ -1,0 +1,58 @@
+# Tahngarth deals 4 to Bot2's 3/3 Hill Giant, which dies, and the Hill Giant deals its power, 3, back to Tahngarth, which survives with 3 damage (CR 608.2b, 608.2h).
+[Bot1 Deck]
+Tahngarth, Talruum Hero
+Black Lotus
+Mox Ruby x3
+Mountain x2
+Forest x20
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Tahngarth, Talruum Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Tahngarth, Talruum Hero.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant = (absent)
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Tahngarth, Talruum Hero.Tapped = true
+Bot1.Battlefield.Tahngarth, Talruum Hero.Damage = 3

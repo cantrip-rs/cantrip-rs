@@ -1,0 +1,6 @@
+{
+  "name": "Tamiyo's Logbook",
+  "manaCost": "{2}{U}",
+  "type": "Artifact — Book",
+  "oracleText": "{5}{U}, {T}: Draw a card. This ability costs {1} less to activate for each other artifact you control."
+}

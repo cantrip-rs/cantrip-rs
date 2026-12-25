@@ -1,0 +1,37 @@
+# Mishra, Artificer Prodigy: Bot1 casts an Ornithopter with no other card named Ornithopter in the graveyard, hand, or library. Bot1
+# chooses to search the library too, which finds nothing, but the library is still searched and so shuffled (CR 701.23, Shuffles 1);
+# the Memnite in the library is no card with that name, so it cannot be searched for and stays there (Library 21).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mishra, Artificer Prodigy
+Ornithopter
+Plains
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mishra, Artificer Prodigy.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 21
+Bot1.Shuffles = 1

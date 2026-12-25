@@ -1,0 +1,58 @@
+# Uktabi Wildcats: when Frozen in Ice takes its abilities, the number of Forests no longer sets its size, and both values are 0 (CR 208.5). Glorious Anthem (+1/+1) keeps it alive to show it: with
+# one Forest it is 2/2 before and 1/1 afterwards.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Uktabi Wildcats
+Glorious Anthem
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Frozen in Ice
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Uktabi Wildcats.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glorious Anthem.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Uktabi Wildcats.Power = 2
+? Bot1.Battlefield.Uktabi Wildcats.Toughness = 2
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Frozen in Ice.Cast(Bot1.Battlefield.Uktabi Wildcats)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Uktabi Wildcats.Power = 1
+Bot1.Battlefield.Uktabi Wildcats.Toughness = 1

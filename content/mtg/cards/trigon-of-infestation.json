@@ -1,0 +1,6 @@
+{
+  "name": "Trigon of Infestation",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with three charge counters on it.\n{G}{G}, {T}: Put a charge counter on this artifact.\n{2}, {T}, Remove a charge counter from this artifact: Create a 1/1 green Phyrexian Insect creature token with infect."
+}

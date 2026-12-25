@@ -1,0 +1,68 @@
+# Stoic Builder {2}{G} 2/3: "return target land card from your graveyard to your hand." Each limiting word gets its own refusal on the same graveyards: the
+# Lightning Bolt (not a land) and Bot2's Strip Mine (not in Bot1's graveyard). Bot1 then chooses the Plains and accepts. Mox Emerald, Pearl and Jet pay
+# {2}{G} exactly.
+
+[Bot1 Deck]
+Stoic Builder
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Plains
+Lightning Bolt
+Strip Mine
+Island x12
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stoic Builder.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Target(Bot2.Graveyard.Strip Mine)
+Bot1.Target(Bot1.Graveyard.Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Plains.Colors.Count = 0
+Bot1.Battlefield.Stoic Builder.Power = 2
+Bot2.Graveyard = Strip Mine
+? Stack.Count = 0
+? Bot1.Mana =

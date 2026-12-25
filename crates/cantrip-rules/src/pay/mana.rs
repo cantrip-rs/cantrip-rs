@@ -723,7 +723,18 @@ fn record_spent(cx: &mut Cx, player: PlayerId, on: ObjectId, cast: bool, taken: 
 /// `x_cost`: whether its activation cost contains {X} (CR 602.2b, 107.3).
 pub(crate) fn ability_payment(cx: &Cx, source: ObjectId, chars: &Chars, equip: bool, x_cost: bool) -> ManaPayment {
     let on_battlefield = cx.s().obj(source).zone.is(ZoneKind::Battlefield);
-    ManaPayment::Ability { source: chars.types, subtypes: chars.subtypes, colors: chars.colors, on_battlefield, equip, x_cost }
+    ManaPayment::Ability { source: chars.types, subtypes: chars.subtypes, colors: chars.colors, on_battlefield, equip, class_level: false, x_cost }
+}
+
+/// `ability_payment` for the ability `def`, which says itself whether it is an equip ability or a class level ability (CR
+/// 717.2a, 717.2c).
+pub(crate) fn activation_payment(cx: &Cx, source: ObjectId, chars: &Chars, def: &ActivatedDef, x_cost: bool) -> ManaPayment {
+    match ability_payment(cx, source, chars, def.equip, x_cost) {
+        ManaPayment::Ability { source, subtypes, colors, on_battlefield, equip, x_cost, .. } => {
+            ManaPayment::Ability { source, subtypes, colors, on_battlefield, equip, class_level: def.class_level, x_cost }
+        }
+        other => other,
+    }
 }
 
 /// What mana `player` may spend on the activation of the ability `instance` of `source` as though it were mana of another kind
@@ -731,6 +742,11 @@ pub(crate) fn ability_payment(cx: &Cx, source: ObjectId, chars: &Chars, equip: b
 /// (`spend_any_now`). `equip` and `x_cost` as `ability_payment` has them.
 pub(crate) fn activation_any(cx: &Cx, player: PlayerId, source: ObjectId, equip: bool, x_cost: bool, instance: AbilityInstance) -> AnyMana {
     static_rules::spend_any_mana_for(cx, player, source, || SpendingFor::Activating(ability_payment(cx, source, &cx.chars(source), equip, x_cost), instance))
+}
+
+/// `activation_any` for the ability `def`, as `activation_payment` has it.
+pub(crate) fn activation_any_of(cx: &Cx, player: PlayerId, source: ObjectId, def: &ActivatedDef, x_cost: bool, instance: AbilityInstance) -> AnyMana {
+    static_rules::spend_any_mana_for(cx, player, source, || SpendingFor::Activating(activation_payment(cx, source, &cx.chars(source), def, x_cost), instance))
 }
 
 /// What paying for `source` is, as far as restricted mana is concerned (CR 106.6): casting it, when it is a spell on the
@@ -783,6 +799,7 @@ pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subt
         mana_value: cx.mana_value(spell),
         x: cx.mana_cost(spell).x > 0,
         from: cx.s().obj(spell).cast_from.unwrap_or(ZoneKind::Stack),
+        own_card: cx.s().obj(spell).owner == payer,
         commander: cx.s().obj(spell).commander && cx.s().obj(spell).owner == payer,
         card: cast_card(cx, payer, spell),
         face_down: cx.s().obj(spell).face_down,
@@ -1666,9 +1683,7 @@ pub(crate) fn symbols_paid_with_life(cost: &ManaCost, rules: &static_rules::Symb
         let n = cost.twobrid[c];
         return (0..=n).rev().any(|k| {
             let mut next = *cost;
-            next.twobrid[c] = 0;
-            next.symbols[Color::ALL[c].mana() as usize] += k;
-            next.add_generic(2 * (n - k));
+            next.announce_twobrids(c, k, n - k);
             symbols_paid_with_life(&next, rules, budget, f)
         });
     }
@@ -1716,13 +1731,12 @@ pub(crate) fn pool_announcements_pay(owed: &ManaCost, life_room: i32, any: AnyMa
         // `other` of them paid the other way: with 2 life, or with {2}.
         (0..=n).any(|other| {
             let mut next = rest;
-            next.symbols[mana] += n - other;
             let room = if phyrexian {
                 next.phyrexian[color] = 0;
+                next.symbols[mana] += n - other;
                 life_room - 2 * other as i32
             } else {
-                next.twobrid[color] = 0;
-                next.add_generic(2 * other);
+                next.announce_twobrids(color, n - other, other);
                 life_room
             };
             room >= 0 && go(next, room, any, at + 1, pays)

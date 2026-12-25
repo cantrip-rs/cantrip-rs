@@ -1,0 +1,33 @@
+# Sustainer of the Realm (2/3 flying): the block bonus does not apply when it attacks. Bot2 has no creature, so Sustainer hits for 2 on turn 3 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sustainer of the Realm
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sustainer of the Realm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sustainer of the Realm > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Sustainer of the Realm.Toughness = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Sustainer of the Realm.Power = 2
+Bot1.Battlefield.Sustainer of the Realm.Toughness = 3

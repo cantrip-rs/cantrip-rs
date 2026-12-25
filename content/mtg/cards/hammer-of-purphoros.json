@@ -1,0 +1,6 @@
+{
+  "name": "Hammer of Purphoros",
+  "manaCost": "{1}{R}{R}",
+  "type": "Legendary Enchantment Artifact",
+  "oracleText": "Creatures you control have haste.\n{2}{R}, {T}, Sacrifice a land: Create a 3/3 colorless Golem enchantment artifact creature token."
+}

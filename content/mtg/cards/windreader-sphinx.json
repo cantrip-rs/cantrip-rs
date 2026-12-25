@@ -1,0 +1,11 @@
+{
+  "name": "Windreader Sphinx",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 3,
+  "toughness": 7,
+  "oracleText": "Flying\nWhenever a creature with flying attacks, you may draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

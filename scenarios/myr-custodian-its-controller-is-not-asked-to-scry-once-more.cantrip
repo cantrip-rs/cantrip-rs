@@ -1,0 +1,30 @@
+# Myr Custodian: "When this creature enters, scry 2. Then each opponent may scry 1." Bot1 scries 2 and bottoms the Forest and
+# the Mountain. Bot1 is not its own opponent (CR 102.2), so it is not asked whether to scry 1; Bot2 is, and does not. The Swamp
+# stays on top.
+[Bot1 Deck]
+Black Lotus
+Myr Custodian
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Myr Custodian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest; Mountain)
+! Bot1.Accept
+[Expect]
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 17

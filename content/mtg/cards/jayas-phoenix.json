@@ -1,0 +1,12 @@
+{
+  "name": "Jaya's Phoenix",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Phoenix",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, haste\nWhenever this creature deals combat damage to a player or planeswalker, copy the next loyalty ability you activate this turn when you activate it. You may choose new targets for the copy.\nWhenever you cast a planeswalker spell, you may return this card from your graveyard to the battlefield.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

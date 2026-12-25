@@ -1,0 +1,45 @@
+# Warkite Marauder's trigger sets base power and toughness (CR 613.4b), so Iron Apprentice's +1/+1 counter still counts: 1/2.
+# Bot2's Giant Growth on it after that makes it 4/5.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Warkite Marauder
+Island x24
+
+[Bot2 Deck]
+Mox Emerald x2
+Iron Apprentice
+Giant Growth
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Warkite Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Hand.Iron Apprentice.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Warkite Marauder > Bot2)
+? Bot2.Battlefield.Iron Apprentice.Power = 1
+? Bot2.Battlefield.Iron Apprentice.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Iron Apprentice.Power = 1
+? Bot2.Battlefield.Iron Apprentice.Toughness = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Iron Apprentice)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Iron Apprentice.Power = 4
+? Bot2.Battlefield.Iron Apprentice.Toughness = 5

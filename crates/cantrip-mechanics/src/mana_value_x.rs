@@ -3,6 +3,7 @@
 //! Distortion), "Exile one or more other artifacts you control with total mana value X" (Fabrication Foundry). A card gives one
 //! with `measured(&mana_value_x::SACRIFICE, filter)`, the filter saying what else the objects must be ("a creature", "other").
 //! "Exile a blue card with mana value X from your hand" (Disrupting Shoal) is one of a spell's alternative cost (CR 118.9).
+//! "Exile an artifact card with mana value X from your graveyard" (Osgir, the Reconstructor) takes a card of the graveyard.
 //!
 //! X is announced with the rest of the activation or the cast (CR 107.3a, 601.2b, 602.2b), up to the most what there is could pay it
 //! (`PayRule::most`: the greatest mana value there is, or the total of them all); what pays it is chosen as the cost is paid,
@@ -35,7 +36,11 @@ pub static SACRIFICE: PayRule = PayRule {
 
 /// The hand of the payer, the source apart, to take one card from that passes the filter and has mana value X.
 fn one_of_the_hand(q: &dyn Query, p: &Payment) -> Take {
-    let from = p.hand(q);
+    one_of(q, p, p.hand(q))
+}
+
+/// One card of `from`, a whole zone of the payer's that is shown, that passes the filter and has mana value X.
+fn one_of(q: &dyn Query, p: &Payment, from: Vec<ObjectId>) -> Take {
     let eligible: Vec<ObjectId> = from.iter().copied().filter(|&c| p.passes(q, c)).collect();
     let mut rule = p.exactly(1).with(mana_value_exactly(p.n));
     rule.among = (eligible != from).then_some(eligible);
@@ -50,6 +55,18 @@ pub static EXILE_FROM_HAND: PayRule = PayRule {
     takes: one_of_the_hand,
     pay: chosen::EXILE_FROM_HAND.pay,
     words: |_, p| format!("Exile a card with mana value {} from your hand", p.n),
+    governs: "the mana value of the card you exile",
+    most: Some(greatest),
+    ..PayRule::NOTHING
+};
+
+/// "Exile a [kind of] card with mana value X from your graveyard" (CR 118.3, 202.3): one card of the payer's graveyard, the source
+/// apart, that passes the filter and has mana value X. Osgir, the Reconstructor prints it.
+pub static EXILE_FROM_GRAVEYARD: PayRule = PayRule {
+    does: Does::new(Act::Remove, Zones::GRAVEYARD, Zones::EXILE),
+    takes: |q, p| one_of(q, p, p.graveyard(q)),
+    pay: chosen::EXILE_FROM_GRAVEYARD.pay,
+    words: |_, p| format!("Exile a card with mana value {} from your graveyard", p.n),
     governs: "the mana value of the card you exile",
     most: Some(greatest),
     ..PayRule::NOTHING

@@ -1,0 +1,63 @@
+# Earsplitting Rats: "When this creature enters, each player discards a card." and "Discard a card: Regenerate this creature." (CR 603.6a, 701.19a, 118.3).
+# Bot1 casts the Rats on turn 1 with four Moxen; its ETB makes Bot1 discard an Island and Bot2 discard an Island. On turn 2 Bot2's Shock is answered by
+# discarding Bot1's last Island: the Rats survive tapped with no damage, and Bot1's hand is empty.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Earsplitting Rats
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Shock
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Earsplitting Rats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Choose(Island)
+? Bot1.Hand.Count = 2
+Bot2.Choose(Island)
+? Bot1.Hand.Count = 1
+? Bot2.Hand.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Earsplitting Rats)
+Bot1.Battlefield.Earsplitting Rats.Activate
+Bot1.Choose(Island)
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Earsplitting Rats.Tapped = true
+Bot1.Battlefield.Earsplitting Rats.Damage = 0
+Bot1.Battlefield.Earsplitting Rats.Power = 2
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 2

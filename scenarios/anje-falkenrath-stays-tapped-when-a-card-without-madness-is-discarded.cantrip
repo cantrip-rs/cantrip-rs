@@ -1,0 +1,29 @@
+# Anje Falkenrath's ability taps it and discards an Island, which has no madness; the discard does not untap Anje (CR 603.4), so it
+# stays tapped and cannot pay the cost again (CR 602.2, 602.5a). Anje has haste, so it can tap on the turn it enters.
+[Bot1 Deck]
+Black Lotus
+Anje Falkenrath
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Anje Falkenrath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Anje Falkenrath.Activate
+Bot1.Choose(Island)
+? Turn = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Anje Falkenrath.Tapped = true
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 4

@@ -1,0 +1,39 @@
+# Lobber Crew: "Whenever you cast a multicolored spell, untap this creature." A mono-red Lightning Bolt is not multicolored, so
+# after Lobber Crew pings Bot2 on turn 3 and Bot1 casts Bolt at Bot2, Lobber Crew stays tapped (CR 105.2c).
+
+[Bot1 Deck]
+Black Lotus x2
+Lobber Crew
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lobber Crew.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lobber Crew.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Battlefield.Lobber Crew.Tapped = true
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Lobber Crew.Tapped = true

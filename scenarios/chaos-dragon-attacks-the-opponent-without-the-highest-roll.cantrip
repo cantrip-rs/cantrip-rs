@@ -1,0 +1,50 @@
+# Chaos Dragon (4/4, flying, haste; attacks each combat if able). Two combats, two rolls. Turn 3: Bot1 rolls 12, Bot2 rolls 19, so Bot2 alone
+# had the highest and the Dragon can't attack it (see the turn-3 scenario: Bot2 stays at 20). Turn 5: Bot1 rolls 20, Bot2 rolls 6. No opponent
+# had the highest result, so nothing is barred: the Dragon must attack Bot2 (it attacks each combat if able), and its 4 damage goes through
+# with no blockers: 20 -> 16. Bot2's Island deck has no creatures.
+
+[Bot1 Deck]
+Chaos Dragon
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+12; 19; 20; 6
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Chaos Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.DiceRolled = d20: 12; d20: 20
+? Bot2.DiceRolled = d20: 19; d20: 6
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Chaos Dragon.Tapped = true

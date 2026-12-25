@@ -6,8 +6,7 @@ use cantrip_oracle as oracle;
 /// (CR 608.2b).
 fn renew(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    g.add_counters(creature, CounterKind::PlusOne, 1);
-    g.add_counters(creature, CounterKind::Trample, 1);
+    g.add_counters_together(&[(creature, CounterKind::PlusOne, 1), (creature, CounterKind::Trample, 1)]);
     Ok(())
 }
 

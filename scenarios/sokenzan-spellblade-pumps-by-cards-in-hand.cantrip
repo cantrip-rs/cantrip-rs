@@ -1,0 +1,32 @@
+# Sokenzan Spellblade: "{1}{R}: This creature gets +X/+0 until end of turn, where X is the number of cards in your hand."
+# (CR 611.2a) The opening hand is Lotus, Lotus, Spellblade, Mountain x4; after two Lotus, a Mountain and the Spellblade are
+# used, 3 cards remain, so the pump makes it 5/3 (base 2/3). The pump ends at the end of turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sokenzan Spellblade
+Mountain x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sokenzan Spellblade.Cast
+Bot1.Battlefield.Sokenzan Spellblade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sokenzan Spellblade.Power = 5
+? Bot1.Battlefield.Sokenzan Spellblade.Toughness = 3
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sokenzan Spellblade.Power = 2
+Bot1.Battlefield.Sokenzan Spellblade.Toughness = 3

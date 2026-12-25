@@ -1,0 +1,61 @@
+# Tawnos, Solemn Survivor: "{2}, {T}: Create a token that's a copy of up to one target artifact token you control. Mill two cards."
+# (CR 707.2, 111.1). Turn 3: Mox Ruby is an artifact but not a token, so it is refused as the target while the ability is payable
+# from Mox Pearl and Mox Sapphire; the Clue Token made by Thraben Inspector is copied, and Bot1 mills the Thraben Inspector and a
+# Plains. Tawnos is tapped afterwards, so a second activation is refused.
+
+[Bot1 Deck]
+Tawnos, Solemn Survivor
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Thraben Inspector
+Plains
+Plains
+Plains
+Thraben Inspector
+Plains x12
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tawnos, Solemn Survivor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {2}; Bot1.Battlefield.Mox Ruby)
+Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {2}; Bot1.Battlefield.Clue Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Tawnos, Solemn Survivor.Tapped = true
+! Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {2}; Cost: short)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Clue Token; Clue Token; Mox Pearl; Mox Ruby; Mox Sapphire; Tawnos, Solemn Survivor; Thraben Inspector
+Bot1.Battlefield.Count = 7

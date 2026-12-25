@@ -1,0 +1,56 @@
+# Bot1 web-slings Scarlet Spider, Ben Reilly by returning Spider-Man, Web-Slinger, and Bot2 counters it. Reanimate then puts
+# the card onto the battlefield: it is another object than the spell (CR 400.7), which was not cast using web-slinging, so it
+# enters 4/3 with no counters.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Spider-Man, Web-Slinger
+Scarlet Spider, Ben Reilly
+Reanimate
+Mox Jet
+Plains x13
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Essence Scatter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spider-Man, Web-Slinger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Attack(Spider-Man, Web-Slinger > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Scarlet Spider, Ben Reilly.Cast(Ability: Web-slinging)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Choose(Spider-Man, Web-Slinger)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Essence Scatter.Cast(Stack.Scarlet Spider, Ben Reilly)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Scarlet Spider, Ben Reilly)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Essence Scatter
+Bot1.Battlefield.Scarlet Spider, Ben Reilly.Power = 4
+Bot1.Battlefield.Scarlet Spider, Ben Reilly.Toughness = 3

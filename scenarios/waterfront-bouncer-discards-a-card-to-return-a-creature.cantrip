@@ -1,0 +1,42 @@
+# Waterfront Bouncer ({U}, {T}, discard a card: return target creature to its owner's hand). Cast on turn 1 with Mox Sapphire and the
+# Island played that turn. On turn 3 the Island pays {U}, the Bouncer taps, an Island from hand is discarded as a cost, and Bot2's
+# Elvish Mystic returns to Bot2's hand (CR 602.2, 701.9, 118.3).
+
+[Bot1 Deck]
+Mox Sapphire
+Waterfront Bouncer
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Waterfront Bouncer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Waterfront Bouncer.Activate(Bot2.Battlefield.Elvish Mystic)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic = (absent)
+Bot1.Battlefield.Waterfront Bouncer.Tapped = true
+Bot2.Hand.Elvish Mystic.Power = 1

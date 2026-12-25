@@ -1,0 +1,47 @@
+# Cabal Conditioning (CR 202.3, 701.9): Bot1 controls Grizzly Bears (mana value 2) and Savannah Lions (mana value 1). The greatest is 2, not
+# the total of 3, so Bot2, with eight cards less the Island it played, discards two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Swamp
+Grizzly Bears
+Savannah Lions
+Cabal Conditioning
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cabal Conditioning.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2

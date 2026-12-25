@@ -1,0 +1,53 @@
+# Lead Golem attacks on turn 3 and its trigger names "its controller's next untap step" (CR 502.3, 611.2a). Bot2 takes the tapped Golem with
+# Control Magic on turn 4, so the untap step it misses is Bot2's on turn 6; it untaps on turn 8.
+
+[Bot1 Deck]
+Lead Golem
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Control Magic
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lead Golem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lead Golem > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Lead Golem)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Lead Golem.Tapped = true
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Lead Golem.Tapped = false
+
+[Expect]
+Turn = 8
+Bot2.Life = 17

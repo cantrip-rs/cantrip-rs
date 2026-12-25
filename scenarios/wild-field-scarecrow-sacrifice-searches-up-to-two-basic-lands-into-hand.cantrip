@@ -1,0 +1,45 @@
+# Wild-Field Scarecrow: {2}, sacrifice it - up to two basic lands (a Forest and an Island) are searched into the hand, and the Scarecrow is in the graveyard.
+# The Scarecrow is cast on turn 5 with three lands and sacrificed on turn 7.
+
+[Bot1 Deck]
+Forest
+Forest
+Wild-Field Scarecrow
+Island
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Wild-Field Scarecrow.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Wild-Field Scarecrow.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Search(Forest; Island)
+
+[Expect]
+Bot1.Graveyard = Wild-Field Scarecrow
+Bot1.Revealed = Forest; Island

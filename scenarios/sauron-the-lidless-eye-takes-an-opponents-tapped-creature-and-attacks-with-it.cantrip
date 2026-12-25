@@ -1,0 +1,66 @@
+# Sauron, the Lidless Eye: only a creature an opponent controls may be the target; Bot1's own Bears and Sauron itself may not. The Memnite
+# that attacked on Bot2's turn is taken, untapped and given haste, and attacks Bot2 at once; it is Bot2's again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sauron, the Lidless Eye
+Forest
+Mox Emerald
+Grizzly Bears
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sauron, the Lidless Eye.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Sauron, the Lidless Eye)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Life = 19

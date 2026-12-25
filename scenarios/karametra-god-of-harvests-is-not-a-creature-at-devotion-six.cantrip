@@ -1,0 +1,75 @@
+# Karametra is not a creature while devotion to green and white is below seven (CR 700.5, 613.1d). At devotion six it is still not
+# one: Karametra {3}{G}{W} gives 2 and Oakhame Ranger's four hybrid {G/W} symbols give 4, so 6 (turn 7). The threshold is seven,
+# so Karametra is a non-creature and stays an Enchantment with no power. Bot2 has only Islands.
+
+[Bot1 Deck]
+Forest
+Forest
+Plains
+Black Lotus
+Karametra, God of Harvests
+Llanowar Elves
+Oakhame Ranger
+Forest x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Karametra, God of Harvests.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Oakhame Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Karametra, God of Harvests.Types = Enchantment
+Bot1.Battlefield.Karametra, God of Harvests.Power = (absent)
+Bot1.Shuffles = 0
+Bot2.Life = 20

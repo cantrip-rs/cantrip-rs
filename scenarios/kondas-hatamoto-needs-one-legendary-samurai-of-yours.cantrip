@@ -1,0 +1,70 @@
+# Konda's Hatamoto: "a legendary Samurai" is one permanent that is both, and "you control" it. Isamaru, Hound of Konda
+# (legendary, a Dog), Devoted Retainer (a Samurai, not legendary) and Bot2's Isao (both, but Bot2's) leave it a 1/2. Bot1's
+# own Isao makes it a 2/4 with vigilance, until Bot2's Swords to Plowshares exiles that Isao (CR 611.3a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Konda's Hatamoto
+Isamaru, Hound of Konda
+Devoted Retainer
+Isao, Enlightened Bushi
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Isao, Enlightened Bushi
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Konda's Hatamoto.Cast
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Devoted Retainer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Isao, Enlightened Bushi.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Isao, Enlightened Bushi.Power = 2
+? Bot1.Battlefield.Konda's Hatamoto.Power = 1
+? Bot1.Battlefield.Konda's Hatamoto.Toughness = 2
+? Bot1.Battlefield.Konda's Hatamoto.Keywords = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Isao, Enlightened Bushi.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Konda's Hatamoto.Power = 2
+? Bot1.Battlefield.Konda's Hatamoto.Toughness = 4
+? Bot1.Battlefield.Konda's Hatamoto.Keywords = Vigilance
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Isao, Enlightened Bushi)
+Bot2.Pass
+Bot1.Pass
+? Exile = Isao, Enlightened Bushi
+
+[Expect]
+Bot1.Battlefield.Konda's Hatamoto.Power = 1
+Bot1.Battlefield.Konda's Hatamoto.Toughness = 2
+Bot1.Battlefield.Konda's Hatamoto.Keywords = (absent)

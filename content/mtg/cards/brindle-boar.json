@@ -1,0 +1,8 @@
+{
+  "name": "Brindle Boar",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Boar",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice this creature: You gain 4 life."
+}

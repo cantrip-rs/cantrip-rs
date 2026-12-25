@@ -36,11 +36,19 @@ static MUSE: CardDef = CardDef {
 };
 static LAND: CardDef = CardDef { name: "Untap Test Land", types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 
+/// "Enchanted land has 'Untap this land during each other player's untap step.'" (Urban Burgeoning).
+static BURGEONING: CardDef = CardDef {
+    name: "Untap Test Burgeoning",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    untap_in_others_untap_steps: &[|q, asker, land| q.state().obj(asker.source).attached_to == Some(land)],
+    ..CardDef::BLANK
+};
+
 const YOU: PlayerId = PlayerId(0);
 const THEM: PlayerId = PlayerId(1);
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&SKIN, &FROZEN_SKIN, &OPTIONAL_SKIN, &MUSE, &LAND])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&SKIN, &FROZEN_SKIN, &OPTIONAL_SKIN, &MUSE, &LAND, &BURGEONING])));
     Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() })
 }
 
@@ -178,4 +186,17 @@ fn exert_also_prohibits_an_others_untap_ability_in_the_exerting_players_next_ste
     assert_eq!(game.state.obj(skin).marks.exerted_by, 0, "exert expires in that step");
     untap_step_of(&mut game, YOU);
     assert!(!is_tapped(&game, skin), "the following special untap proceeds");
+}
+
+#[test]
+fn a_rule_on_another_players_land_untaps_it_in_your_untap_step() {
+    let mut game = game();
+    let their_land = tapped(&mut game, &LAND, THEM);
+    let their_other_land = tapped(&mut game, &LAND, THEM);
+    let aura = tapped(&mut game, &BURGEONING, YOU);
+    game.state.update_obj(aura, |o| o.attached_to = Some(their_land));
+    // The land has the ability, so each player other than the land's controller is one of the "other players" (CR 109.5).
+    untap_step_of(&mut game, YOU);
+    assert!(!is_tapped(&game, their_land));
+    assert!(is_tapped(&game, their_other_land));
 }

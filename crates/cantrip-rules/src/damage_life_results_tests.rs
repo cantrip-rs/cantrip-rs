@@ -125,7 +125,7 @@ fn awe_strike(cx: &mut Cx, strike: ObjectId, creature: ObjectId) {
 
 fn changes(cx: &Cx, player: PlayerId) -> Vec<i32> {
     cx.g.log.iter().filter_map(|r| match r.event {
-        Event::LifeChange { player: p, delta } if p == player => Some(delta),
+        Event::LifeChange { player: p, delta, .. } if p == player => Some(delta),
         _ => None,
     }).collect()
 }

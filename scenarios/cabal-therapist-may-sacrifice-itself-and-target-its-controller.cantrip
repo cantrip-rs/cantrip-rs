@@ -1,0 +1,36 @@
+# Cabal Therapist may be the creature sacrificed, and "target player" may be Bot1: naming Lightning Bolt, Bot1 discards its
+# own and keeps the Memnite in its hand. Bot2 loses nothing but the Island it discarded to hand size on turn 2.
+
+[Bot1 Deck]
+Mox Jet
+Cabal Therapist
+Lightning Bolt
+Memnite
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Therapist.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Cabal Therapist)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Lightning Bolt)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Cabal Therapist
+Bot1.Battlefield = Memnite; Mox Jet
+Bot2.Graveyard = Island

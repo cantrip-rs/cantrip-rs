@@ -1,0 +1,39 @@
+# A creature with no power deals itself nothing (CR 120.8): Bot1 casts Wrack with Madness on Bot2's Aegis Turtle (0/5, blue). Nothing is dealt,
+# the Turtle stays on the battlefield undamaged, and no life changes hands.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Wrack with Madness
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Aegis Turtle
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wrack with Madness.Cast(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Damage = 0
+Bot2.Battlefield.Aegis Turtle.Power = 0
+Bot2.Life = 20
+Bot1.Life = 20

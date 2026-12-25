@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::lasting_rules;
 use cantrip_oracle as oracle;
 
 /// "Cast this spell only during an opponent's upkeep." (CR 601.3).
@@ -17,17 +18,8 @@ fn lasting_rule_0(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature)
 }
 
-/// "Cast this spell only during an opponent's upkeep. Creatures can't attack this turn." (CR 608.2, 611.2c).
-fn cast_spell_only_during_opponents(
-    g: &mut dyn Game,
-    item: &StackItem,
-) -> Result<(), Suspend> {
-    g.add_lasting_rule(item, 0, Target::None, Duration::EndOfTurn);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[], cast_spell_only_during_opponents),
+    spell: spell(&[], lasting_rules::lasting_rule_this_turn),
     cast_only_if: Some(cast_spell_only_during_opponents_if),
     lasting_rules: &[
         LastingRule {

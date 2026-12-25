@@ -1,0 +1,47 @@
+# Conversion Chamber: "Exile target artifact card from a graveyard" takes one from any player's. On turn 2 Bot2 puts
+# Black Lotus, an artifact card, and Dark Ritual, an instant, into its graveyard. On turn 3 Bot1's Chamber can't target
+# Dark Ritual (CR 115.1) and exiles Black Lotus from Bot2's graveyard instead. Its {2} is refused before, with only one
+# Swamp untapped (Mana: short).
+
+[Bot1 Deck]
+Black Lotus
+Conversion Chamber
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Dark Ritual
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Conversion Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Dark Ritual; Black Lotus
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Conversion Chamber.Activate(Ability: Exile; Bot2.Graveyard.Black Lotus; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Conversion Chamber.Activate(Ability: Exile; Bot2.Graveyard.Dark Ritual)
+Bot1.Battlefield.Conversion Chamber.Activate(Ability: Exile; Bot2.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Black Lotus
+Bot2.Graveyard = Dark Ritual
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Conversion Chamber.Counters.Charge = 1

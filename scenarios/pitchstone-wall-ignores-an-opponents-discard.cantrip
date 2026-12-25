@@ -1,0 +1,31 @@
+# "Whenever you discard a card": Bot1's own Duress makes Bot2 discard, and Bot1's Wall does not trigger.
+
+[Bot1 Deck]
+Black Lotus
+Pitchstone Wall
+Mox Jet
+Duress
+Island x20
+
+[Bot2 Deck]
+Brush with Death
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Pitchstone Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Brush with Death)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Graveyard = Brush with Death
+Bot1.Battlefield = Mox Jet; Pitchstone Wall

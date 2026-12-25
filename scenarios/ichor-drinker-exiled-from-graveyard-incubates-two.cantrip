@@ -1,0 +1,38 @@
+# Ichor Drinker's graveyard ability (CR 113.6, 602.5a) exiles it as a cost and makes an Incubator Token with two +1/+1
+# counters (CR 701.53a). Bot2's Lightning Bolt kills the 1/1 on turn 2; the Swamp pays {B} on turn 3, a sorcery.
+
+[Bot1 Deck]
+Ichor Drinker
+Swamp
+Swamp
+Island x18
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ichor Drinker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ichor Drinker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Ichor Drinker.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Ichor Drinker
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2

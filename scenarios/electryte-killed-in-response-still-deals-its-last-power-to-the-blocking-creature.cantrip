@@ -1,0 +1,65 @@
+# Electryte's trigger is on the stack when Bot2 kills it with Lightning Bolt: it still deals damage equal to its power as it
+# last was on the battlefield, 3 (CR 608.2h, 113.7a), to Ancient Crab, which blocked Memnite and has 1 + 3 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Memnite
+Electryte
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Ancient Crab
+Mountain
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Electryte.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancient Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Electryte > Bot2; Memnite > Bot2)
+Bot2.Block(Ancient Crab > Memnite)
+[T3 Bot1.CombatDamage]
+? Stack = Electryte
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Electryte)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Electryte; Memnite; Black Lotus
+? Stack = Electryte
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ancient Crab.Damage = 4
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 3

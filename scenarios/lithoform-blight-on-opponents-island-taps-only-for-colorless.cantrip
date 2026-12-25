@@ -1,0 +1,33 @@
+# Lithoform Blight on Bot2's Island: the Island loses its Island type and its {U} ability (CR 305.7, 613.1f). Bot2 taps it for {C}
+# only; the {U} ability is refused.
+
+[Bot1 Deck]
+Lithoform Blight
+Forest
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Lithoform Blight.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Island.Subtypes = (absent)
+! Bot2.Battlefield.Island.Activate(Ability: Add {U})
+Bot2.Battlefield.Island.Activate(Ability: Add {C})
+? Bot2.Mana = {C}

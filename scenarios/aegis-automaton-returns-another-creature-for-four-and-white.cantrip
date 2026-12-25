@@ -1,0 +1,47 @@
+# Aegis Automaton's {4}{W} on turn 3: Bot1 pays with Black Lotus (3 white) and its two Plains, and returns the Memnite it targeted. The
+# Automaton stays on the battlefield; Black Lotus is in the graveyard; the Memnite is back in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Aegis Automaton
+Memnite
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Aegis Automaton.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Aegis Automaton.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Pearl; Plains; Plains; Aegis Automaton
+Bot1.Hand.Count = 3

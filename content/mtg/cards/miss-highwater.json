@@ -1,0 +1,11 @@
+{
+  "name": "Miss Highwater",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Demon Advisor",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Menace\nWhenever Miss Highwater deals combat damage to a player who doesn't have a contract counter, they may discard their hand. If they do, they draw seven cards and get a contract counter. For as long as they have a contract counter, when they lose the game, for each artifact and creature they controlled, create a token that's a copy of it.",
+  "keywords": [
+    "Menace"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Whirlpool Warrior",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, shuffle the cards from your hand into your library, then draw that many cards.\n{R}, Sacrifice this creature: Each player shuffles the cards from their hand into their library, then draws that many cards."
+}

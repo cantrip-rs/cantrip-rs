@@ -1,0 +1,52 @@
+# Thrull Surgeon costs {1}{B}, and so does its ability with the Surgeon itself: two moxen that are not black refuse both; with
+# Mox Jet the cast is exact, with a Swamp the ability is. Bot1 looks at Bot2's hand, which is not revealed (CR 701.20e), and has
+# to choose a card from it.
+[Bot1 Deck]
+Thrull Surgeon
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Swamp
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Memnite
+Ornithopter
+Dark Ritual
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Thrull Surgeon.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thrull Surgeon.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+? Bot1.Mana =
+! Bot1.Battlefield.Thrull Surgeon.Activate(Bot2; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Thrull Surgeon.Activate(Bot2)
+? Bot1.Mana =
+? Bot1.Graveyard = Thrull Surgeon
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Shock; Unsummon; Memnite; Ornithopter; Dark Ritual; Island; Island
+? Bot2.Revealed = (absent)
+! Bot1.Choose()
+Bot1.Choose(Unsummon)
+? Bot2.Graveyard = Unsummon
+? Bot2.Hand.Count = 6
+? Turn = 3

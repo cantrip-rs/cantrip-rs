@@ -1,0 +1,53 @@
+# Boreas Charger leaves the battlefield with Bot1 and Bot2 each controlling one land. No opponent controls more lands than Bot1,
+# so none is chosen, but the rest of the ability still happens (CR 608.2c, 609.3): Bot1 searches for no card and shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Boreas Charger
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boreas Charger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Boreas Charger)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Search(Plains)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Plains
+Bot1.Battlefield.Count = 1
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 19
+Bot1.Searches = 1
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
+Bot1.Graveyard = Boreas Charger; Black Lotus
+Bot2.Life = 20

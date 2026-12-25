@@ -1,0 +1,53 @@
+# Magus of the Arena: Bot1 cannot choose an opponent's creature as the creature it controls, and the opponent cannot choose a creature Bot1 controls for the opponent's-choice slot. Only Bot2's Ornithopter, chosen by Bot2, fights.
+[Bot1 Deck]
+Magus of the Arena
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Memnite
+Mountain x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magus of the Arena.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Magus of the Arena.Activate
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot2.Target(Bot1.Battlefield.Memnite)
+! Bot2.Target(Bot1.Battlefield.Magus of the Arena)
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Memnite.Tapped = true
+Stack.Count = 0

@@ -1,0 +1,55 @@
+# Palazzo Archers trigger as well when a flyer attacks a planeswalker Bot1 controls, here Liliana of the Veil. Bot2 returns
+# the Archers to hand in response: they still deal 2, the power they last had on the battlefield (CR 113.7a, 608.2h). The
+# Ornithopter dies and Liliana keeps her 3 loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Palazzo Archers
+Liliana of the Veil
+Forest x12
+
+[Bot2 Deck]
+Ornithopter
+Mox Sapphire
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Palazzo Archers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1.Battlefield.Liliana of the Veil)
+? Stack = Palazzo Archers
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Palazzo Archers)
+Bot2.Pass
+Bot1.Pass
+? Stack = Palazzo Archers
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+
+[Expect]
+Bot2.Graveyard = Ornithopter; Unsummon
+Bot1.Hand.Palazzo Archers.Power = 2
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 3

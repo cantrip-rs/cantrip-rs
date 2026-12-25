@@ -1,0 +1,32 @@
+# Origin Spellbomb: the same sacrifice, but Bot1 declines to pay {W} ("you may pay"): the Myr token is still made, and no card is drawn.
+# Library 21 - 7 (opening hand) - 1 (turn 3 draw) = 13.
+
+[Bot1 Deck]
+Origin Spellbomb
+Plains x10
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Origin Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Origin Spellbomb.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Myr Token.Tapped = false
+Bot1.Graveyard = Origin Spellbomb
+Bot1.Library.Count = 13

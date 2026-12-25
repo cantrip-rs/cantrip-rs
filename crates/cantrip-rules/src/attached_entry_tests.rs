@@ -37,6 +37,19 @@ static AURA: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn a_player(_: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Player(_))
+}
+
+/// An Aura with "enchant player".
+static PLAYER_AURA: CardDef = CardDef {
+    name: "Attached Entry Player Aura",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    subtypes: SubtypeSet::of(&[Subtype::Aura]),
+    enchant: Some(target(a_player)),
+    ..CardDef::BLANK
+};
+
 static EQUIPMENT: CardDef = CardDef {
     name: "Attached Entry Equipment",
     types: TypeSet::of(&[CardType::Artifact]),
@@ -150,7 +163,7 @@ static HEXPROOF_BEAR: CardDef = CardDef {
 static ARTIFACT: CardDef = CardDef { name: "Attached Entry Artifact", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&LAND, &BEAR, &AURA, &EQUIPMENT, &ARTIFACT, &WARDING_AURA, &COSTLY_AURA, &WATCHER, &YOUR_AURA, &ANIMATOR, &HEXPROOF_BEAR, &EQUIPMENT_ANIMATOR])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&LAND, &BEAR, &AURA, &EQUIPMENT, &ARTIFACT, &WARDING_AURA, &COSTLY_AURA, &WATCHER, &YOUR_AURA, &ANIMATOR, &HEXPROOF_BEAR, &EQUIPMENT_ANIMATOR, &PLAYER_AURA])));
     let deck = || vec![table.id_of(&LAND); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -181,6 +194,10 @@ fn cx(game: &mut Game) -> Cx<'_> {
 
 fn put_attached(g: &mut Game, card: ObjectId, host: ObjectId) -> Option<ObjectId> {
     cantrip_api::Game::put_onto_battlefield_attached(&mut cx(g), card, YOU, host).expect("nothing is asked: the host is named")
+}
+
+fn put_attached_to_player(g: &mut Game, card: ObjectId, player: PlayerId) -> Option<ObjectId> {
+    cantrip_api::Game::put_onto_battlefield_attached_to_player(&mut cx(g), card, YOU, player).expect("nothing is asked: the player is named")
 }
 
 fn put_all_attached(g: &mut Game, entries: &[(ObjectId, ObjectId)]) -> Vec<Option<ObjectId>> {
@@ -481,4 +498,44 @@ fn an_equipment_that_would_be_a_creature_enters_unattached() {
     let equipment = put_attached(&mut g, card, bear).expect("it entered");
     assert_eq!(g.state.obj(equipment).attached_to, None);
     assert!(!g.log.iter().any(|r| matches!(r.event, Event::Attached { .. })), "it never became attached");
+}
+
+/// "Attached to target player": the Aura enters under its controller attached to the player named, though it could enchant either.
+#[test]
+fn an_aura_enters_attached_to_the_player_named() {
+    let mut g = game();
+    for player in [OPPONENT, YOU] {
+        let card = put(&mut g, &PLAYER_AURA, YOU, Zone::library(YOU));
+        let aura = put_attached_to_player(&mut g, card, player).expect("it entered");
+        assert!(g.state.obj(aura).zone.is(ZoneKind::Battlefield));
+        assert_eq!(g.state.obj(aura).attached_player, Some(player));
+        assert_eq!(g.state.obj(aura).attached_to, None);
+        assert_eq!(g.state.obj(aura).controller, YOU);
+    }
+}
+
+/// "Enchant creature" does not allow a player, and "enchant player" does not allow one who has left the game: the Aura stays where it
+/// is, a card that did not move (CR 303.4i).
+#[test]
+fn an_aura_that_cannot_enchant_the_player_named_stays() {
+    let mut g = game();
+    let card = put(&mut g, &AURA, YOU, Zone::library(YOU));
+    assert_eq!(put_attached_to_player(&mut g, card, OPPONENT), None);
+    let other = put(&mut g, &PLAYER_AURA, YOU, Zone::library(YOU));
+    g.state.update_player(OPPONENT, |p| p.lost = true);
+    assert_eq!(put_attached_to_player(&mut g, other, OPPONENT), None);
+    for id in [card, other] {
+        assert!(g.state.obj(id).zone.is(ZoneKind::Library));
+        assert!(g.state.obj(id).became.is_none(), "the card did not move");
+    }
+}
+
+/// An object that is neither an Aura nor an Equipment enters attached to nobody (CR 303.4h).
+#[test]
+fn an_artifact_named_a_player_enters_unattached() {
+    let mut g = game();
+    let card = put(&mut g, &ARTIFACT, YOU, Zone::library(YOU));
+    let artifact = put_attached_to_player(&mut g, card, OPPONENT).expect("it entered");
+    assert!(g.state.obj(artifact).zone.is(ZoneKind::Battlefield));
+    assert_eq!(g.state.obj(artifact).attached_player, None);
 }

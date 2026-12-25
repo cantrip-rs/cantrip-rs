@@ -27,6 +27,20 @@ pub fn at_next_end_step(g: &mut dyn Game, item: &StackItem, ability: u8, subject
     );
 }
 
+/// "Draw a card at the beginning of the next turn's upkeep" (CR 603.7): sets up the card's delayed ability 0, the draw, to trigger
+/// at the beginning of the next turn's upkeep, whoever's turn it is, under the resolving ability's controller. Pyknite and
+/// Carrier Pigeons print it as they enter.
+pub fn draw_at_next_turns_upkeep(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.delayed_trigger(
+        DelayedWhen::StepOfNextTurn { step: Step::Upkeep, of: None },
+        item.object,
+        item.controller,
+        AbilityRef::delayed(item.ability.card, 0),
+        Target::None,
+    );
+    Ok(())
+}
+
 /// Sets up the card's delayed ability number `ability` to trigger at the beginning of the end of combat step (CR 513.1, 603.7),
 /// about `subject`, controlled by the resolving ability's controller. Cockatrice and Abomination ("destroy that creature at end of
 /// combat") use it, with `DESTROY_THAT_CREATURE_AT_END_OF_COMBAT`.
@@ -38,6 +52,24 @@ pub fn at_end_of_combat(g: &mut dyn Game, item: &StackItem, ability: u8, subject
         item.controller,
         AbilityRef::delayed(this, ability),
         subject,
+    );
+}
+
+/// `at_end_of_combat` about each of `created`, the tokens the resolving ability has just made: "Exile that token at end of combat",
+/// "Sacrifice that token at end of combat" (CR 603.7, 603.7c), with `exile_subject` or `sacrifice_created` as the card's delayed
+/// ability number `ability`. Nothing is set up when no token was made. Geist of Saint Traft, Kari Zev, Skyship Raider, Gemini
+/// Engine, Kavaron Harrier, Mirror-Style Master and U.S.S. Stargazer print it.
+pub fn at_end_of_combat_about(g: &mut dyn Game, item: &StackItem, ability: u8, created: &[ObjectId]) {
+    if created.is_empty() {
+        return;
+    }
+    let this = ability_card(g, item);
+    g.delayed_trigger_about(
+        DelayedWhen::Step { step: Step::EndOfCombat, on_turn_of: None },
+        item.object,
+        item.controller,
+        AbilityRef::delayed(this, ability),
+        created,
     );
 }
 
@@ -92,6 +124,17 @@ pub fn exile_target_then_return_at_next_end_step_0(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "Exile this [permanent]. Return it to the battlefield under its owner's control at the beginning of the next end step" (CR
+/// 701.13, 603.7): the card's delayed ability number 0 (`return_exiled_to_battlefield`) is set up as this resolves whether or not
+/// anything was exiled (CR 603.7a), about the object exiled (CR 603.7c). If this had left the battlefield already - sacrificed for
+/// the ability's own cost, say - nothing is exiled and nothing returns (CR 400.7). Aetherling, Anurid Brushhopper, Fleeting Spirit
+/// and Ghost Council of Orzhova print it.
+pub fn exile_this_then_return_at_next_end_step_0(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let exiled = g.exile_all(&[item.object]);
+    at_next_end_step_about(g, item, 0, &exiled);
+    Ok(())
+}
+
 /// "Exile those targets. Return those cards to the battlefield under their owner's control at the beginning of the next end
 /// step." (CR 603.7, 400.7): the targets still legal as the spell resolves are exiled together, and the card's delayed ability
 /// number 0 is set up about the cards exiled - a token has ceased to exist and does not return, and a card that left exile in
@@ -142,6 +185,14 @@ pub fn through_your_next_turn(g: &mut dyn Game, item: &StackItem, ability: u8, s
 pub fn this_turn_watching(g: &mut dyn Game, item: &StackItem, watched: ObjectId) {
     let card = ability_card(g, item);
     g.delayed_trigger(DelayedWhen::WatchingThisTurn, item.object, item.controller, AbilityRef::delayed(card, 0), Target::Object(watched));
+}
+
+/// "Choose target creature. When that creature dies this turn, ..." (CR 603.7a-c): `this_turn_watching` about the target in slot 0
+/// as an ability's whole effect. Nothing if it is no longer a legal target (CR 608.2b). Reincarnation and Cryptek print it.
+pub fn this_turn_watching_target_0(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(watched) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    this_turn_watching(g, item, watched);
+    Ok(())
 }
 
 /// "Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn" (CR 603.7b,
@@ -272,6 +323,15 @@ pub fn at_next_upkeep_about(g: &mut dyn Game, item: &StackItem, ability: u8, cre
     );
 }
 
+/// "Return it [that card] to its owner's hand at the beginning of the next end step" (CR 603.7c, 400.3): the carried cards
+/// (`at_next_end_step_about_what_it_became`) that are still where they were. One that left the graveyard first is a new
+/// object and stays where it went (CR 400.7). The Scarab God and Liesa, Forgotten Archangel print it.
+pub fn return_carried_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let carried = g.event_objects(item).to_vec();
+    g.return_to_hand(&carried);
+    Ok(())
+}
+
 /// "Destroy it at the beginning of the next end step": destroy the carried objects that are still
 /// permanents (CR 603.7c, 400.7, 701.8). Glyph of Destruction and Old Hob, Alleycat Blues use it.
 pub fn destroy_carried(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -389,14 +449,8 @@ pub fn extra_turn_then_lose(g: &mut dyn Game, item: &StackItem, ability: u8) {
     );
 }
 
-/// "You lose the game" (CR 104.3e): the body of `LOSE_AT_THAT_END_STEP`.
-fn lose_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_game(item.controller);
-    Ok(())
-}
-
 /// The delayed ability `extra_turn_then_lose` sets up; a card lists it among its `delayed` abilities.
-pub const LOSE_AT_THAT_END_STEP: AbilityDef = delayed_trigger(lose_the_game, "At the beginning of that turn's end step, you lose the game.");
+pub const LOSE_AT_THAT_END_STEP: AbilityDef = delayed_trigger(crate::effects::you_lose_the_game, "At the beginning of that turn's end step, you lose the game.");
 
 /// `at_next_end_step_about` for "at the beginning of the [step] on your next turn" (CR 603.7): that step of the ability's
 /// controller's first turn to begin after this one, never this turn's, even when this turn is theirs. If that turn ends

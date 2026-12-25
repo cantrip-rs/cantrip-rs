@@ -1,0 +1,71 @@
+# Grim Reaper's Scythe: "{3}{B}, {T}, Sacrifice two creatures: Return target creature card from your graveyard to the battlefield with a
+# finality counter on it. Activate only as a sorcery." Turn 1: Black Lotus (BBB) pays the Scythe; Faithless Looting (Mox Ruby) discards
+# Grizzly Bears and Hero of Bladehold - the Scythe's trigger does not fire, the cards leave the hand. Mox Emerald pays a Llanowar Elves.
+# Turn 3: with one Elves the cost can't be paid; a second comes. Bot2's turn 4 and Bot1's upkeep are no sorcery time. Turn 5: Mox Jet, Mox Ruby, Island and Mox Emerald pay {3}{B}; the two Elves are sacrificed and Hero returns
+# with a finality counter. Hero leaves Bot1's graveyard - a creature card leaving it - so the Scythe makes one 2/2 black Zombie.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grim Reaper's Scythe
+Faithless Looting
+Grizzly Bears
+Hero of Bladehold
+Llanowar Elves
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grim Reaper's Scythe.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Grizzly Bears; Hero of Bladehold)
+? Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Grim Reaper's Scythe.Activate(Bot1.Graveyard.Hero of Bladehold; Cost: short)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Grim Reaper's Scythe.Activate(Bot1.Graveyard.Hero of Bladehold; Sacrifice: Llanowar Elves; Sacrifice: Llanowar Elves)
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Grim Reaper's Scythe.Activate(Bot1.Graveyard.Hero of Bladehold; Sacrifice: Llanowar Elves; Sacrifice: Llanowar Elves)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Battlefield.Grim Reaper's Scythe.Activate(Bot1.Graveyard.Hero of Bladehold; Sacrifice: Llanowar Elves; Sacrifice: Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hero of Bladehold.Counters.Finality = 1
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Graveyard.Count = 5
+Bot1.Graveyard.Hero of Bladehold = (absent)
+Bot1.Battlefield.Grim Reaper's Scythe.Tapped = true

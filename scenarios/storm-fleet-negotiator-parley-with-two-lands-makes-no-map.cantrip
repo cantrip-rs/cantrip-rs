@@ -1,0 +1,41 @@
+# Storm Fleet Negotiator: when both players reveal a land there is no Map, but the draws still happen. Bot1 reveals an Island under
+# the turn-3 draw filler, Bot2 reveals an Island: no tokens. Bot1's library drops by two (the turn-3 draw and the parley draw): 22 cards, 13 left.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Storm Fleet Negotiator
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Storm Fleet Negotiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Storm Fleet Negotiator > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Pearl; Storm Fleet Negotiator
+Bot1.Library.Count = 13

@@ -1,0 +1,76 @@
+# Phyrexian Dreadnought (12/12, Trample): kept by sacrificing Phyrexian Soulgorger and Alpine Grizzly (total power 12), cast on
+# turn 3. On turn 5 it attacks Bot2, which blocks with Grizzly Bears (toughness 2). Trample assigns 2 to the Bears and 10 to
+# Bot2: 20 -> 10.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Alpine Grizzly
+Phyrexian Soulgorger
+Phyrexian Dreadnought
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Soulgorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Phyrexian Soulgorger; Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Dreadnought > Bot2)
+Bot2.Block(Grizzly Bears > Phyrexian Dreadnought)
+Bot1.AssignDamage(Phyrexian Dreadnought > Grizzly Bears: 2; Phyrexian Dreadnought > Bot2: 10)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 10
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield.Phyrexian Dreadnought.Power = 12

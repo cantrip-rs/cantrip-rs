@@ -1,0 +1,52 @@
+# Yuan Shao's Infantry (CR 506.5): it attacks with Memnite, so it does not attack alone and the trigger does not happen. Bot2's
+# Ornithopter blocks the Infantry (2 damage kills the 0/2), and Memnite is unblocked for 1, so Bot2 is at 19.
+
+[Bot1 Deck]
+Yuan Shao's Infantry
+Black Lotus
+Mox Ruby
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yuan Shao's Infantry.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yuan Shao's Infantry > Bot2; Memnite > Bot2)
+Bot2.Block(Ornithopter > Yuan Shao's Infantry)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Ornithopter

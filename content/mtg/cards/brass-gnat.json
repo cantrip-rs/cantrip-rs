@@ -1,0 +1,11 @@
+{
+  "name": "Brass Gnat",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {1}. If you do, untap this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

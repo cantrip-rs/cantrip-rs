@@ -1,15 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::choose;
 use cantrip_mechanics::library::searched_cards;
-use cantrip_api::select::{part, Part, SelectFn};
-use cantrip_mechanics::select::{creature_cards, up_to, DIFFERENT_NAMES};
+use cantrip_mechanics::select::{creature_cards, up_to, DIFFERENT_NAMES, LEGENDARY};
 use cantrip_oracle as oracle;
-
-fn legendary(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    Verdict::each(choice, |card| q.chars(card).supertypes.legendary)
-}
-
-const LEGENDARY: Part = part(&(legendary as SelectFn), 0, "legendary");
 
 /// "Search your library and/or outside the game for exactly four legendary creature cards you own with different names
 /// (CR 701.23, 701.23j), then reveal those cards. An opponent chooses two of them. Put the chosen cards into your hand and
@@ -23,7 +16,7 @@ fn search_reveal_and_split(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     let may_search = g.may_search(you, you);
     let library = if may_search { searched_cards(g, you) } else { Vec::new() };
     let outside = g.outside_the_game(you);
-    let rule = creature_cards(up_to(4)).with(LEGENDARY).with(DIFFERENT_NAMES);
+    let rule = creature_cards(up_to(4)).with(LEGENDARY).with(DIFFERENT_NAMES).called("legendary creature");
     let shown: Vec<ObjectId> = outside.iter().copied().chain(library).collect();
     // The player is told what they search: the cards they own outside the game, and the library unless it can't be searched.
     let zones = if may_search { ZoneKinds::of(&[ZoneKind::Sideboard, ZoneKind::Library]) } else { ZoneKinds::of(&[ZoneKind::Sideboard]) };

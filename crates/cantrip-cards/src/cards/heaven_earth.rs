@@ -1,40 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::effects;
 use cantrip_oracle as oracle;
 
-/// "Heaven deals X damage to each creature with flying." (CR 120.3): one damage event for each such creature, all together.
-fn heaven(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let amount = item.x as u32;
-    let hits: Vec<(ObjectId, Target, u32)> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| targets::has_flying_creature(g, id))
-        .map(|id| (item.object, Target::Object(id), amount))
-        .collect();
-    g.damage_together(&hits);
-    Ok(())
-}
+/// "Heaven deals X damage to each creature with flying." (CR 107.3a, 120.3).
+pub static HEAVEN: CardDef = CardDef { spell: spell(&[], |g, item| effects::damage_each_creature_with_flying(g, item, item.x)), ..oracle::HEAVEN };
 
-pub static HEAVEN: CardDef = CardDef { spell: spell(&[], heaven), ..oracle::HEAVEN };
-
-/// "Earth deals X damage to each creature without flying." (CR 120.3): creatures on the battlefield that do not have flying.
-fn earth(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let amount = item.x as u32;
-    let hits: Vec<(ObjectId, Target, u32)> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && !targets::has_flying_creature(g, id))
-        .map(|id| (item.object, Target::Object(id), amount))
-        .collect();
-    g.damage_together(&hits);
-    Ok(())
-}
-
-pub static EARTH: CardDef = CardDef { spell: spell(&[], earth), ..oracle::EARTH };
+/// "Earth deals X damage to each creature without flying." (CR 107.3a, 120.3).
+pub static EARTH: CardDef = CardDef { spell: spell(&[], |g, item| effects::damage_each_creature_without_flying_n(g, item, item.x)), ..oracle::EARTH };
 
 pub static CARD: CardDef = CardDef { split: Some((&HEAVEN, &EARTH)), ..oracle::HEAVEN_EARTH };
 pub static EXTRA: &[&CardDef] = &[&HEAVEN, &EARTH];

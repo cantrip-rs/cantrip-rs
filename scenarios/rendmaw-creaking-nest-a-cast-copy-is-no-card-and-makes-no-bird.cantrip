@@ -1,0 +1,57 @@
+# Rendmaw, Creaking Nest, "whenever you play a card with two or more card types": Shiko, Paragon of the Way exiles Ornithopter from
+# Bot1's graveyard and Bot1 casts the copy. A copy is no card (CR 108.2, 707.12), so no card was played: each player still has the one
+# Bird Rendmaw made as it entered.
+
+[Bot1 Deck]
+Entomb
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Rendmaw, Creaking Nest
+Shiko, Paragon of the Way
+Swamp
+Ornithopter
+Swamp x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Ornithopter)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rendmaw, Creaking Nest.Cast
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shiko, Paragon of the Way.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Token = true
+? Bot2.Battlefield.Count = 1
+
+[Expect]
+Turn = 7

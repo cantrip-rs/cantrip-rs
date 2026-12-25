@@ -1,0 +1,48 @@
+# Tunneler Wurm: "Discard a card: Regenerate this creature." (CR 118.3). Bot1 casts its whole hand on turn 1, so on turn 2 there is no card to discard: the regeneration is refused and Bot2's Murder destroys
+# the 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Jet
+Memnite
+Tunneler Wurm
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tunneler Wurm.Cast
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 0
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Tunneler Wurm)
+! Bot1.Battlefield.Tunneler Wurm.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Tunneler Wurm = (absent)

@@ -1,0 +1,55 @@
+# Unifying Theory: "Whenever a player casts a spell, that player may pay {2}. If the player does, they draw a card."
+# The controller is also the caster here: on turn 5 Bot1 casts Mox Jet (no mana cost), the trigger asks Bot1 to pay {2} from two of
+# its three Islands, and Bot1 pays and draws (5 cards in hand). The payment is the caster's, whoever controls the enchantment (CR 603.2).
+
+[Bot1 Deck]
+Island
+Island
+Unifying Theory
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unifying Theory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0

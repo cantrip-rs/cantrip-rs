@@ -1,0 +1,8 @@
+{
+  "name": "Conclave Mentor",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Centaur Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on that creature instead.\nWhen this creature dies, you gain life equal to its power."
+}

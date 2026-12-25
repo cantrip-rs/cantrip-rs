@@ -1,0 +1,6 @@
+{
+  "name": "Dungeon Map",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C}.\n{3}, {T}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)"
+}

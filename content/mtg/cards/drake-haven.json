@@ -1,0 +1,6 @@
+{
+  "name": "Drake Haven",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cycle or discard a card, you may pay {1}. If you do, create a 2/2 blue Drake creature token with flying."
+}

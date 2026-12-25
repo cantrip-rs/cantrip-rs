@@ -1,0 +1,51 @@
+# Lurking Informant targeting its own controller: on turn 3 Bot1 pays {2} from Mox Sapphire and Mox Jet, targets itself, and accepts.
+# Bot1's top card, an Island, goes to Bot1's graveyard and the library loses that one card (CR 608.2b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Lurking Informant
+Plains
+Island
+Forest
+Mountain
+Swamp
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Mountain
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lurking Informant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lurking Informant.Activate(Target: Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Looked = Island
+Bot1.Revealed = (absent)
+Bot1.Graveyard = Island
+Bot1.Library.Count = 19

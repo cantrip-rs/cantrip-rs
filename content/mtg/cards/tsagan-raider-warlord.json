@@ -1,0 +1,11 @@
+{
+  "name": "Tsagan, Raider Warlord",
+  "manaCost": "{R}{W}{B}",
+  "type": "Legendary Creature — Dinosaur Berserker",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Double strike\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nWhenever Tsagan attacks, creatures you control get +1/+0 until end of turn for each creature you control with first strike or double strike.\nMax speed — Tsagan has deathtouch and other creatures you control have first strike.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

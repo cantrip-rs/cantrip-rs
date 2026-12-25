@@ -1,0 +1,36 @@
+# Militia Rallier "can't attack alone" (CR 508.1c): attacking by itself is refused, so no attack happens and it stays untapped.
+[Bot1 Deck]
+Militia Rallier
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Militia Rallier.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Militia Rallier > Bot2; Alone: yes)
+Bot1.Attack()
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Militia Rallier.Tapped = false

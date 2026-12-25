@@ -1,0 +1,47 @@
+# Shield Mare: "becomes the target of a spell or ability an opponent controls". Bot2 targets it with Icy Manipulator's
+# activated ability: Bot1 gains 3 again (20 -> 23 -> 26), before the ability resolves and taps the Mare.
+
+[Bot1 Deck]
+Shield Mare
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Icy Manipulator
+Black Lotus
+Mox Ruby
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shield Mare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Icy Manipulator.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Icy Manipulator.Activate(Bot1.Battlefield.Shield Mare)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 26
+? Bot1.Battlefield.Shield Mare.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Shield Mare.Tapped = true

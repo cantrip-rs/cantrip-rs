@@ -1,0 +1,36 @@
+# Frost Titan: an ability is countered too (CR 701.6a). Bot2's Telekinetic Sliver aims "{T}: Tap target permanent" at the Titan
+# and Bot2 declines to pay {2}: the Titan stays untapped, and the Sliver has paid its cost.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Show and Tell
+Frost Titan
+Island x20
+
+[Bot2 Deck]
+Telekinetic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Frost Titan)
+Bot2.Choose(Telekinetic Sliver)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Battlefield.Telekinetic Sliver.Activate(Bot1.Battlefield.Frost Titan)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Telekinetic Sliver.Tapped = true
+Bot1.Battlefield.Frost Titan.Tapped = false

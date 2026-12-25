@@ -1,0 +1,44 @@
+# Under Leyline of Punishment ("Players can't gain life") Arbiter of Knollridge can't raise Bot1's life total of 7 to Bot2's
+# 20 (CR 119.7), and no life total is lowered.
+
+[Life]
+Bot1: 7
+
+[Bot1 Deck]
+Arbiter of Knollridge
+Black Lotus
+Black Lotus
+Mox Pearl
+Leyline of Punishment
+Black Lotus
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Decline
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Leyline of Punishment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arbiter of Knollridge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 7
+Bot2.Life = 20

@@ -1,0 +1,76 @@
+# He Who Hungers: "{1}, Sacrifice a Spirit: Target opponent reveals their hand. You choose a card from it. That player discards that
+# card. Activate only as a sorcery." In a game of three it is refused with no mana, in Bot1's upkeep, and with Bot1 as the target. Of Bot1's
+# permanents Memnite is no Spirit, and Bot2's Wandering Ones is not Bot1's to sacrifice (CR 701.21a). Bot2 discards the
+# Lightning Bolt Bot1 chooses among lands; Bot3 discards nothing.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Black Lotus
+Mox Sapphire
+Wandering Ones
+Memnite
+He Who Hungers
+Swamp x20
+
+[Bot2 Deck]
+Island
+Wandering Ones
+Lightning Bolt
+Swamp x20
+
+[Bot3 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.He Who Hungers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.He Who Hungers.Activate(Bot2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.He Who Hungers.Activate(Bot2)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.He Who Hungers.Activate(Bot1)
+Bot1.Battlefield.He Who Hungers.Activate(Bot2)
+! Bot1.Choose(Bot1.Battlefield.Memnite)
+! Bot1.Choose(Bot2.Battlefield.Wandering Ones)
+Bot1.Choose(Bot1.Battlefield.Wandering Ones)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Lightning Bolt)
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Wandering Ones; Black Lotus
+Bot2.Graveyard = Lightning Bolt
+Bot3.Graveyard.Count = 0
+Bot3.Hand.Count = 7
+Bot2.Hand.Count = 5

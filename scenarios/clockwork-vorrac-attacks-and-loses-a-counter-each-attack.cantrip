@@ -1,0 +1,40 @@
+# Enters with four +1/+1 counters (CR 614.1c). Attacking removes one counter at end of combat, each attack (CR 603.7c).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Clockwork Vorrac
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clockwork Vorrac.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clockwork Vorrac.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Clockwork Vorrac.Power = 4
+? Bot1.Battlefield.Clockwork Vorrac.Toughness = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Clockwork Vorrac > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Clockwork Vorrac.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Clockwork Vorrac.Power = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Clockwork Vorrac > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Clockwork Vorrac.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Bot1.Battlefield.Clockwork Vorrac.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Clockwork Vorrac.Power = 2
+Bot2.Life = 13
+Bot1.Battlefield.Clockwork Vorrac.Keywords = Trample

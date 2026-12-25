@@ -1,0 +1,52 @@
+# Raggadragga, Goreguts Boss: "untap target creature" is any creature. Bot2's Memnite attacked on turn 4 and is still tapped on turn 5;
+# Bot1 spends seven mana on a Fireball (X = 6) and targets the Memnite, which untaps and is 8/8 (CR 701.26b, 611.2a) until end of turn.
+
+[Bot1 Deck]
+Raggadragga, Goreguts Boss
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Forest
+Fireball
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Raggadragga, Goreguts Boss.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fireball.Cast(X: 6)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Memnite.Power = 8
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 14

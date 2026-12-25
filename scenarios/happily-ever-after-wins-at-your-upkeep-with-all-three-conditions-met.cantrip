@@ -1,0 +1,70 @@
+# Happily Ever After ({2}{W}). It enters and each player gains 5 life and draws a card. At Bot1's turn 5 upkeep everything
+# holds: Transguild Courier is all five colors; artifact, creature, enchantment and land among Bot1's permanents with an
+# instant and a sorcery in its graveyard are six card types; and Bot1's life is exactly its starting 20 (25 less a Shock and a
+# Lightning Bolt). Bot1 wins the game (CR 104.2b). At turn 3's upkeep neither the Courier nor a land was there and nothing
+# triggered.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Happily Ever After
+Transguild Courier
+Lightning Bolt
+Volcanic Hammer
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Happily Ever After.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+? Bot2.Life = 25
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Transguild Courier.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Bot1.Life = 20

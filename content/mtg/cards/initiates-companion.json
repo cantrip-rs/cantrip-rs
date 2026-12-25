@@ -1,0 +1,8 @@
+{
+  "name": "Initiate's Companion",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Cat",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, untap target creature or land."
+}

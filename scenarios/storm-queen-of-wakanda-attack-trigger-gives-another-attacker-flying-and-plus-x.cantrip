@@ -1,0 +1,59 @@
+# Storm, Queen of Wakanda (4/5 flying): when she attacks, another target attacking creature gains flying and gets +X/+0 until end of
+# turn, X being Storm's power (4). Memnite (1/1) and Ornithopter (0/2) attack with her, so Bot1 has two legal targets. Bot1 chooses
+# Memnite: it becomes 5/1 with flying, and Ornithopter is unchanged. Bot2 has no blockers and takes 4 + 5 + 0 = 9 (20 to 11). On turn 7
+# the bonus has ended and Memnite is back to power 1.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Ornithopter
+Storm, Queen of Wakanda
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Storm, Queen of Wakanda.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Storm, Queen of Wakanda > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Memnite.Power = 1

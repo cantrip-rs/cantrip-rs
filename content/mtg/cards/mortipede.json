@@ -1,0 +1,8 @@
+{
+  "name": "Mortipede",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Insect",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "{2}{G}: All creatures able to block this creature this turn do so."
+}

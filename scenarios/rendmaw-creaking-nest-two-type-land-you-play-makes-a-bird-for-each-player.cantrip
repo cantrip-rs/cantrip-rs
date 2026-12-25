@@ -1,0 +1,42 @@
+# Rendmaw, Creaking Nest: a land with two card types counts as "a card with two or more card types". Dryad Arbor is a Land Creature
+# (two types). Bot1 draws it on turn 3 and plays it on turn 5 with Rendmaw on the battlefield: the trigger makes a Bird for each player.
+[Bot1 Deck]
+Forest
+Swamp
+Black Lotus
+Rendmaw, Creaking Nest
+Steel Overseer
+Island
+Black Lotus
+Dryad Arbor
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rendmaw, Creaking Nest.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Dryad Arbor.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 2
+? Bot2.Battlefield.Bird Token#1.GoadedBy = Bot1
+? Bot2.Battlefield.Bird Token#2.GoadedBy = Bot1

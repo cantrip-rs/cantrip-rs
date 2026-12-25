@@ -1,0 +1,52 @@
+# Thraximundar attacks Bot2 with its own haste: Bot2's only creature, Llanowar Elves (not an artifact), is the defending player's to sacrifice (CR 508.1m).
+# That sacrifice is a player sacrificing a creature, so Bot1 is asked (may, CR 603.5) and accepts: Thraximundar is 7/7 with one counter.
+# Three Black Lotuses pay its 7 mana: BBB, UUU and RRR cover the {U}{B}{R}.
+
+[Bot1 Deck]
+Black Lotus x3
+Thraximundar
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thraximundar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Thraximundar > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Thraximundar.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Thraximundar.Power = 7
+Bot1.Battlefield.Thraximundar.Counters.PlusOnePlusOne = 1

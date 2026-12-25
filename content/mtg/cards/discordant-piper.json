@@ -1,0 +1,8 @@
+{
+  "name": "Discordant Piper",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Satyr",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create a 0/1 white Goat creature token."
+}

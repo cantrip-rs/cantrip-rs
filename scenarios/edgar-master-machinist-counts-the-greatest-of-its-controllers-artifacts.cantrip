@@ -1,0 +1,49 @@
+# Edgar, Master Machinist (CR 202.3, 608.2h): X is "the greatest mana value among artifacts you control". Bot1 has Mox Pearl
+# (0), Sol Ring (1) and Mind Stone (2); Bot2 has Worn Powerstone (3), which Bot1 does not control. X is 2, neither the sum nor
+# Bot2's 3: Edgar attacks as a 4/4 and Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Edgar, Master Machinist
+Mox Pearl
+Black Lotus
+Sol Ring
+Mind Stone
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Worn Powerstone
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Edgar, Master Machinist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Worn Powerstone.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Edgar, Master Machinist > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Edgar, Master Machinist.Power = 4
+Bot2.Battlefield.Worn Powerstone.ManaValue = 3

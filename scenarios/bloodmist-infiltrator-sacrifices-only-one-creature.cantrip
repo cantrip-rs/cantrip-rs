@@ -1,0 +1,58 @@
+# Bloodmist Infiltrator {2}{B} (CR 608.2d): "you may sacrifice another creature" is one creature. Bot1 has two Memnites besides the
+# Infiltrator; choosing both is refused, and choosing one is accepted, so the Infiltrator is unblockable: Bot2 takes 3 (20 -> 17).
+
+[Bot1 Deck]
+Bloodmist Infiltrator
+Memnite
+Memnite
+Mox Jet
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bloodmist Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodmist Infiltrator > Bot2)
+Bot1.Pass
+! Bot1.Choose(Memnite; Memnite)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17

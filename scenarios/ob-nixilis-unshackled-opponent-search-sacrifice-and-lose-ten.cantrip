@@ -1,0 +1,49 @@
+# Ob Nixilis, Unshackled ({4}{B}{B}, 4/4 flying trample): "Whenever an opponent searches their library, that player sacrifices a
+# creature of their choice and loses 10 life." Bot1 casts it on turn 1 with six Gleemox (two black). On turn 2 Bot2 casts
+# Ornithopter (its only creature) and plays Evolving Wilds, which it sacrifices to search its own library for a Forest. The
+# search is by an opponent of Ob's controller, so Bot2 sacrifices the Ornithopter (the only creature, taken without a choice)
+# and loses 10 life, Bot2 goes to 10. The Ornithopter dying is another creature dying: Ob gets a +1/+1 counter (power 5).
+
+[Bot1 Deck]
+Gleemox x6
+Ob Nixilis, Unshackled
+Evolving Wilds
+Forest x8
+
+[Bot2 Deck]
+Ornithopter
+Evolving Wilds
+Forest x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ob Nixilis, Unshackled.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 10
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Ob Nixilis, Unshackled.Power = 5
+Bot1.Life = 20

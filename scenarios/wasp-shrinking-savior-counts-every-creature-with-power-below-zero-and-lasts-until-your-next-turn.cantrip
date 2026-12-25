@@ -1,0 +1,53 @@
+# Wasp, Shrinking Savior: "up to one other target creature gets -3/-0 until your next turn. Then draw a card for each
+# creature with power less than 0 on the battlefield." Bot2's Savannah Lions becomes -1/1, and Bot1's Phyrexian Walker
+# is already -2/2 under Weakness: two cards (library 12 -> 10). The effect lasts through Bot2's turn 4 and ends as turn
+# 5 begins (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Wasp, Shrinking Savior
+Phyrexian Walker
+Mox Jet
+Weakness
+Island x15
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wasp, Shrinking Savior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wasp, Shrinking Savior > Bot2)
+! Bot1.Target(Bot1.Battlefield.Wasp, Shrinking Savior)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 10
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Power = -1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Life = 19
+Bot1.Battlefield.Phyrexian Walker.Power = -2

@@ -1,0 +1,41 @@
+# Ballroom Brawlers: with its attack trigger on the stack, targeting Memnite, Bot2 returns Memnite to its owner's hand with
+# Unsummon. The ability's only target is illegal, so it doesn't resolve (CR 608.2b): Bot1 is asked for no choice and the
+# Brawlers gains nothing. 20 - 3 = 17.
+
+[Bot1 Deck]
+Black Lotus x2
+Ballroom Brawlers
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ballroom Brawlers.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Ballroom Brawlers > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ballroom Brawlers.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 17

@@ -1,0 +1,24 @@
+# Hostile Desert is an untapped land from turn 1 and taps for {C} as an ordinary land.
+
+[Bot1 Deck]
+Hostile Desert
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hostile Desert.Play
+? Bot1.Battlefield.Hostile Desert.Tapped = False
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hostile Desert.Activate(Ability: {T})
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Hostile Desert.Types = Land
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana = 
+Bot1.Battlefield.Hostile Desert.Types = Land
+Bot2.Life = 20

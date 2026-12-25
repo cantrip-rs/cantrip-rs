@@ -1,0 +1,45 @@
+# Torrent Elemental was exiled by Bot2's Path to Exile. In Bot1's beginning of combat on turn 3, with the five mana its ability costs in Bot1's
+# pool, the ability can't be activated: "Activate only as a sorcery" means a main phase (CR 602.5d, 307.5). It stays in exile.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Torrent Elemental
+Island
+Forest x14
+
+[Bot2 Deck]
+Path to Exile
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Torrent Elemental.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Path to Exile.Cast(Bot1.Battlefield.Torrent Elemental)
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Torrent Elemental.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Exile.Torrent Elemental.Power = 3

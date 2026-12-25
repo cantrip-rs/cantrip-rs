@@ -1,0 +1,23 @@
+# Needle Spires is on the battlefield from turn 1 and taps for {R} as an ordinary land on turn 3 (red).
+
+[Bot1 Deck]
+Needle Spires
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Needle Spires.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Needle Spires.Activate(Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Needle Spires.Types = Land
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana = 
+Bot1.Battlefield.Needle Spires.Types = Land
+Bot2.Life = 20

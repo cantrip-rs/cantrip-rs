@@ -1,0 +1,32 @@
+# {2}{G} needs green (CR 107.4a): with three black mana from Black Lotus Bot1 cannot pay, and Grizzly Bears stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Buried Alive
+Black Lotus
+Island x20
+Genesis
+Grizzly Bears
+Llanowar Elves
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Genesis; Grizzly Bears; Llanowar Elves)
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Upkeep]
+Bot1.Target(Grizzly Bears)
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 6

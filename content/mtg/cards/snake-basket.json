@@ -1,0 +1,6 @@
+{
+  "name": "Snake Basket",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{X}, Sacrifice this artifact: Create X 1/1 green Snake creature tokens. Activate only as a sorcery."
+}

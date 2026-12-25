@@ -1,0 +1,51 @@
+# Sleight of Mind changes Impelled Giant's "red" to "green" (CR 612.2): the red Crimson Kobolds can no longer be tapped for it,
+# and the green Llanowar Elves can, so the Giant is 4/3.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Impelled Giant
+Crimson Kobolds
+Llanowar Elves
+Sleight of Mind
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Impelled Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Impelled Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+! Bot1.Battlefield.Impelled Giant.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Impelled Giant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Battlefield.Impelled Giant.Power = 4

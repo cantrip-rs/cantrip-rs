@@ -1,0 +1,44 @@
+# The word "white" in Ghost Hounds' text can be changed (CR 612.2). Bot1 changes it to "black" with Sleight of Mind, and the
+# Hounds, blocked by Muck Rats (black), gain first strike.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Ghost Hounds
+Mox Sapphire
+Sleight of Mind
+Swamp x22
+
+[Bot2 Deck]
+Mox Jet
+Muck Rats
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ghost Hounds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Ghost Hounds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Black)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ghost Hounds > Bot2)
+Bot2.Block(Muck Rats > Ghost Hounds)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghost Hounds.Keywords = FirstStrike; Vigilance

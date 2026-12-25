@@ -1,0 +1,71 @@
+# Legolas, Master Archer: on turn 2 Bot2's Lightning Bolt targets Legolas; Bot1 did not cast it and Legolas gets no counter.
+# On turn 3 Bot1's Giant Growth targets Bot1's own Memnite: neither Legolas nor a creature Bot1 doesn't control, so only the
+# spell is on the stack. On turn 3 a second Growth on Bot2's Ornithopter does trigger, and Bot2, a player, is refused as the
+# target.
+
+[Bot1 Deck]
+Black Lotus
+Legolas, Master Archer
+Memnite
+Mox Emerald
+Giant Growth
+Forest
+Giant Growth
+Forest x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Legolas, Master Archer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Legolas, Master Archer)
+? Stack = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Legolas, Master Archer.Damage = 3
+? Bot1.Battlefield.Legolas, Master Archer.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+? Stack = Giant Growth
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Stack.Count = 0
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Legolas, Master Archer.Power = 1
+Bot2.Life = 20

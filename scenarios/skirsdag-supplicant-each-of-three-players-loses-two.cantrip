@@ -1,0 +1,39 @@
+# Skirsdag Supplicant in a game of three: "Each player loses 2 life." Bot1 activates it on turn 3 with a Swamp and a discard; all three
+# players lose 2 life (Bot1 18, Bot2 18, Bot3 18).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Skirsdag Supplicant
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skirsdag Supplicant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Skirsdag Supplicant.Activate
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 18
+? Bot2.Life = 18
+? Bot3.Life = 18

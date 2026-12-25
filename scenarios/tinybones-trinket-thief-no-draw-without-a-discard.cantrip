@@ -1,0 +1,26 @@
+# Tinybones, Trinket Thief: with no discard by anyone this turn the end step trigger does nothing. Bot1 casts Tinybones on turn 1 and takes
+# no other action; at the turn 3 and turn 5 end steps the condition is false, so Bot1 and Bot2 both stay at 20.
+
+[Bot1 Deck]
+Black Lotus
+Tinybones, Trinket Thief
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tinybones, Trinket Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 20

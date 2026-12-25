@@ -1,0 +1,45 @@
+# Possibility Storm: the same Mox Ruby cast, but Bot2 declines to cast Ornithopter (CR 118.9: the cast is optional). Ornithopter was
+# exiled with Mox Ruby and Grizzly Bears, so all three go to the bottom of Bot2's library in a random order and none is cast
+# (CR 607.2a). Bot2 has nothing on the battlefield, and the library holds 23 cards again (the 20 Islands and those three).
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Possibility Storm
+Mox Sapphire
+Island x3
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x6
+Island
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Possibility Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+? Stack.Count = 2
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Possibility Storm
+Bot2.Battlefield =
+Bot2.Graveyard =
+Bot2.Library.Count = 23
+Exile.Count = 0

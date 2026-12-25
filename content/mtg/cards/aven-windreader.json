@@ -1,0 +1,11 @@
+{
+  "name": "Aven Windreader",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Bird Soldier Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\n{1}{U}: Target player reveals the top card of their library.",
+  "keywords": [
+    "Flying"
+  ]
+}

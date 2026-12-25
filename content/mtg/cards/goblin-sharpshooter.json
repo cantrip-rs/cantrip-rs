@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Sharpshooter",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature doesn't untap during your untap step.\nWhenever a creature dies, untap this creature.\n{T}: This creature deals 1 damage to any target."
+}

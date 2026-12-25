@@ -1,0 +1,28 @@
+# Ox Drover: "Whenever this creature enters or attacks, target opponent creates a 2/4 white Ox creature token and you draw a card." Cast with
+# Black Lotus (three white) and Mox Sapphire (one generic) for {3}{W}. The Ox goes to Bot2, the draw to Bot1. Bot1 keeps four Islands in
+# hand, then draws one: five. Bot2 has the one Ox token and no lands.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Ox Drover
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ox Drover.Cast
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Battlefield.Count = 1

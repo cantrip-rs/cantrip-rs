@@ -1,0 +1,39 @@
+# Eager Construct {2}, 2/2: "When this creature enters, each player may scry 1." Bot1, the active player, chooses first and
+# scries, putting the Forest on the bottom. Bot2 declines, and the Plains stays on top of its library (CR 101.4, 701.22a).
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Eager Construct
+Plains
+Plains
+Plains
+Plains
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Island x7
+Plains
+Forest
+Island x15
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eager Construct.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Decline
+Bot1.Arrange( | Forest)
+! Bot2.Arrange
+[Expect]
+Bot1.Library.Top = Mountain
+Bot2.Library.Top = Plains
+Bot1.Library.Count = 17
+Bot2.Library.Count = 17
+Bot1.Battlefield.Eager Construct.Power = 2

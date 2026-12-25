@@ -1,0 +1,50 @@
+# Old Man Willow (P/T = lands you control, CR 604.3) on turn 5 with three lands. On turn 7 Bot1 casts Abigale, Eloquent First-Year, whose
+# ETB makes Willow (the other target, Bot2's Memnite being the second) lose all abilities (CR 113.10, 613.1f). Willow's characteristic-
+# defining ability is gone, so its P/T is the lost value 0/0 and it dies (CR 208.5, 704.5f). The Memnite stays a 1/1.
+
+[Bot1 Deck]
+Old Man Willow
+Forest
+Island
+Island
+Mox Jet
+Mox Pearl
+Abigale, Eloquent First-Year
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Old Man Willow.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Old Man Willow)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Old Man Willow = (absent)
+Bot1.Graveyard = Old Man Willow
+Bot1.Battlefield.Abigale, Eloquent First-Year.Power = 1
+Bot2.Battlefield.Memnite.Power = 1

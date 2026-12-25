@@ -1,0 +1,45 @@
+# Exalted Flamer of Tzeentch (CR 120.3, 603.2c): "Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent."
+# and "At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand." Turn 1 Bot1 casts the Flamer
+# with Black Lotus and Mountain. On turn 3 Bot1 casts a Lightning Bolt at Bot2: the cast trigger deals 1 (19), then the Bolt deals 3 (16). The Bolt
+# is the only instant in the graveyard, so turn 5's upkeep returns it to hand.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Lightning Bolt
+Exalted Flamer of Tzeentch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Exalted Flamer of Tzeentch.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exalted Flamer of Tzeentch.Power = 2
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Black Lotus

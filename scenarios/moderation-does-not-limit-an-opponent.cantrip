@@ -1,0 +1,38 @@
+# Moderation's "You can't cast more than one spell each turn" binds its controller, Bot1, alone (CR 109.5): on turn 2 Bot2 casts
+# Mox Ruby and then Mox Jet.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Moderation
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Moderation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Moderation
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Ruby
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Mox Ruby; Mox Jet

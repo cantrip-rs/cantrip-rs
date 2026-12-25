@@ -1,0 +1,6 @@
+{
+  "name": "Protective Sphere",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "{1}, Pay 1 life: Prevent all damage that would be dealt to you this turn by a source of your choice that shares a color with the mana spent on this activation cost. (Colorless mana prevents no damage.)"
+}

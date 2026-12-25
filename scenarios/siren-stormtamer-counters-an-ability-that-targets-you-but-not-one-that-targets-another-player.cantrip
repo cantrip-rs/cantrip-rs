@@ -1,0 +1,53 @@
+# Siren Stormtamer, "Counter target spell or ability that targets you or a creature you control" (CR 115.1, 701.6a): on turn 4
+# Prodigal Sorcerer's ability targets its own controller, Bot2, and the Stormtamer is refused for it; on turn 6 it targets Bot1,
+# and is countered. Bot2 lost 1 life and Bot1 none.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Siren Stormtamer
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Ruby
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot2.Pass
+! Bot1.Battlefield.Siren Stormtamer.Activate(Stack.Prodigal Sorcerer)
+[T6 Bot2.Main1]
+? Bot2.Life = 19
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Siren Stormtamer.Activate(Stack.Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Graveyard = Siren Stormtamer
+Bot2.Battlefield.Prodigal Sorcerer.Tapped = true

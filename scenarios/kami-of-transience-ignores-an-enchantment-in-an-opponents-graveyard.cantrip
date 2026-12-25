@@ -1,0 +1,35 @@
+# "Into your graveyard": Bot2 sacrifices its own Gaea's Touch on turn 2. It goes to Bot2's graveyard, so Bot1's Kami does not trigger.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Island x20
+Kami of Transience
+
+[Bot2 Deck]
+Black Lotus
+Gaea's Touch
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Kami of Transience)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Gaea's Touch.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gaea's Touch.Activate(Ability: Sacrifice)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Gaea's Touch; Black Lotus
+Bot1.Graveyard = Entomb; Kami of Transience

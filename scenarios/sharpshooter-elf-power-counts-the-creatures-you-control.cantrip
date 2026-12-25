@@ -1,0 +1,37 @@
+# Sharpshooter Elf (power = creatures you control): Bot1 controls two Memnites and the Elf, so the Elf's power is 3 when its enters
+# trigger resolves. Its 3 damage kills the Ornithopter (0/2 flying) that Bot1 chose, and the other Ornithopter is untouched.
+
+[Bot1 Deck]
+Sharpshooter Elf
+Black Lotus
+Memnite
+Memnite
+Island x20
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sharpshooter Elf.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter#2)
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Sharpshooter Elf.Power = 3

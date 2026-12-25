@@ -1,0 +1,8 @@
+{
+  "name": "Chase Stein, Runaway",
+  "manaCost": "{1}{R}",
+  "type": "Legendary Creature — Human Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Discard a card: Exile the top card of your library. Until the end of your next turn, you may play that card."
+}

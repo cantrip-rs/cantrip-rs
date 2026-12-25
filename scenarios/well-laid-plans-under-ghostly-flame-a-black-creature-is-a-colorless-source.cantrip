@@ -1,0 +1,45 @@
+# Well-Laid Plans and Ghostly Flame ("Black and/or red permanents and spells are colorless sources of damage"): two Gutter Skulks fight, both
+# black, but as sources they are colorless and share no color with the creature they damage, so both die.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Well-Laid Plans
+Ghostly Flame
+Gutter Skulk
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ghostly Flame.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Well-Laid Plans.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gutter Skulk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Gutter Skulk.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Gutter Skulk > Bot2)
+Bot2.Block(Gutter Skulk > Gutter Skulk)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Gutter Skulk
+Bot1.Battlefield = Ghostly Flame; Well-Laid Plans; Mox Jet; Mox Ruby

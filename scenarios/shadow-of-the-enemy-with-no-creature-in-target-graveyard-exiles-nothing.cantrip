@@ -1,0 +1,55 @@
+# Shadow of the Enemy: "Exile all creature cards from target player's graveyard. You may cast spells from among those cards for as long as
+# they remain exiled, and mana of any type can be spent to cast them." (CR 608.2b, 400.7). Bot2 never plays a land, so at its turn 2
+# cleanup it discards a Mountain (CR 514.1) and that Mountain is its only card in the graveyard. Bot1 casts Shadow of the Enemy on turn
+# 3 targeting Bot2: a Mountain is not a creature card, so nothing is exiled and nothing is given a permission. The spell itself is
+# still legal (its target is a player) and goes to Bot1's graveyard after it resolves.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Sol Ring
+Black Lotus
+Shadow of the Enemy
+Mountain
+Mountain x30
+
+[Bot2 Deck]
+Mountain x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shadow of the Enemy.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Shadow of the Enemy; Black Lotus
+Bot2.Graveyard = Mountain

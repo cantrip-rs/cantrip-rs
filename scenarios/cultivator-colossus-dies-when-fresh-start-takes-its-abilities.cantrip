@@ -1,0 +1,43 @@
+# Cultivator Colossus: "power and toughness are each equal to the number of lands you control." With one Forest it is a 1/1 on turn 1 (Colossus
+# paid with two green Black Lotus and Mox; the put-a-land trigger is declined). On turn 3 an Island makes two lands, and Fresh Start ({1}{U}, flash
+# aura: -5/-0 and loses all abilities) is cast on the Colossus. Without its ability the Colossus is 0/0 and dies (its lost-ability P/T, 0/0):
+# Battlefield: Mox Sapphire, Forest, Island.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Cultivator Colossus
+Fresh Start
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cultivator Colossus.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Choose()
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fresh Start.Cast(Bot1.Battlefield.Cultivator Colossus)
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3

@@ -1,0 +1,48 @@
+# Naya Soulbeast has trample: a 7/7 from Serra Angel (5) and Grizzly Bears (2), blocked by Bot2's Memnite (toughness 1) on
+# turn 3, deals 6 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Naya Soulbeast
+Island
+Island
+Serra Angel
+Island x5
+
+[Bot2 Deck]
+Memnite
+Island x6
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Naya Soulbeast.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Naya Soulbeast > Bot2)
+Bot2.Block(Bot2.Battlefield.Memnite > Bot1.Battlefield.Naya Soulbeast)
+Bot1.AssignDamage(Naya Soulbeast > Memnite: 1; Naya Soulbeast > Bot2: 6)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Naya Soulbeast.Power = 7

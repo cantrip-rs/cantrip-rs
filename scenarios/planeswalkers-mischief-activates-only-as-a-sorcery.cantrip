@@ -1,0 +1,46 @@
+# Planeswalker's Mischief: "Activate only as a sorcery" (CR 602.5d, 307.5). With mana for {3}{U} on the battlefield Bot1 is refused in its own combat, in Bot2's
+# main phase, and in its own main phase while its Ornithopter is on the stack; on turn 7, with nothing on the stack, the same activation is legal.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Jet
+Planeswalker's Mischief
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Planeswalker's Mischief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Planeswalker's Mischief.Activate(Bot2)
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Planeswalker's Mischief.Activate(Bot2)
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Planeswalker's Mischief.Activate(Bot2)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Planeswalker's Mischief.Activate(Bot2)
+? Stack.Count = 1
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Mox Sapphire.Tapped = true

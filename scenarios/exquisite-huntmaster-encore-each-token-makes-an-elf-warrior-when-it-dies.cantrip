@@ -1,0 +1,79 @@
+# Encore {4}{B} (CR 702.141a), three players: Mox Jet pays for Entomb, which puts Exquisite Huntmaster into Bot1's graveyard. One Black
+# Lotus and two more Mox Jet give exactly five black mana for the encore, with no spare. Two hasty 4/2 tokens attack each opponent for four.
+# At the end step both are sacrificed, and each token dying makes its own 1/1 Elf Warrior (the card's "dies" ability, once per token).
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Entomb
+Black Lotus
+Island
+Island
+Island x18
+Exquisite Huntmaster
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Exquisite Huntmaster)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+? Bot1.Mana = {B}{B}{B}{B}{B}
+Bot1.Graveyard.Exquisite Huntmaster.Activate(Ability: Encore)
+? Exile = Exquisite Huntmaster
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Exquisite Huntmaster#1.Token = true
+? Bot1.Battlefield.Exquisite Huntmaster#2.Token = true
+? Bot1.Battlefield.Exquisite Huntmaster#1.Keywords = Haste
+? Bot1.Battlefield.Elf Warrior Token = (absent)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Exquisite Huntmaster#1 > Bot2; Exquisite Huntmaster#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+? Bot3.Life = 16
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Exquisite Huntmaster = (absent)
+Bot1.Triggers(Exquisite Huntmaster; Exquisite Huntmaster)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Delayed.Count = 0
+Exile = Exquisite Huntmaster
+Bot1.Battlefield = Mox Jet; Mox Jet; Mox Jet; Elf Warrior Token; Elf Warrior Token
+Bot1.Graveyard = Black Lotus; Entomb
+Bot2.Life = 16
+Bot3.Life = 16

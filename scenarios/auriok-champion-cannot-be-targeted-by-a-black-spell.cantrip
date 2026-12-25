@@ -1,0 +1,49 @@
+# Auriok Champion (1/1, protection from black and from red) is cast on turn 1 with Plains and Mox Pearl ({W}{W}). On turn 2 Bot2 plays
+# a Swamp and taps it for {B}, then tries Cut Down ("Destroy target creature with total power and toughness 5 or less") on the Champion:
+# protection from black makes it an illegal target (CR 702.16b), so the cast is refused and the Champion stays a 1/1.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Auriok Champion
+Island x20
+
+[Bot2 Deck]
+Swamp
+Cut Down
+Island x21
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Auriok Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+! Bot2.Hand.Cut Down.Cast(Bot1.Battlefield.Auriok Champion)
+? Bot1.Battlefield.Auriok Champion.Power = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Battlefield.Auriok Champion.Power = 1

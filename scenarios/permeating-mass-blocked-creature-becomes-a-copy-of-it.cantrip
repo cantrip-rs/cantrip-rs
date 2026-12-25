@@ -1,0 +1,39 @@
+# Permeating Mass (1/3) attacks on turn 3 and Bot2 blocks with its Ornithopter (0/2, so it survives the 1 damage). Permeating Mass
+# deals combat damage to that creature, so the Ornithopter becomes a copy of Permeating Mass: Bot2 shows the copy under the name
+# Permeating Mass, and Bot1's Permeating Mass is unchanged.
+
+[Bot1 Deck]
+Forest
+Permeating Mass
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Permeating Mass.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Permeating Mass > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Ornithopter > Permeating Mass)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Permeating Mass
+Bot1.Battlefield = Forest; Permeating Mass

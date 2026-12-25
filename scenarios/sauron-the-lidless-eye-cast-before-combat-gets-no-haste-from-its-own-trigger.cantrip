@@ -1,0 +1,45 @@
+# Sauron, the Lidless Eye: "When Sauron enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end
+# of turn." Bot1 casts Sauron in its first main phase on turn 3, before combat, with no opponent creature to take. Its own creature is no target, and
+# Sauron itself is not one either: its enters trigger does nothing, so Sauron is summoning sick and cannot attack (refused). Bot1 attacks with the
+# Grizzly Bears alone: Bot2 drops to 18. Bot1 stays at 20.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain
+Grizzly Bears
+Sauron, the Lidless Eye
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sauron, the Lidless Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Attack(Sauron, the Lidless Eye > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 20

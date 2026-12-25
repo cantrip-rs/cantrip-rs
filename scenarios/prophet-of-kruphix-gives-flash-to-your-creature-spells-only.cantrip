@@ -1,0 +1,38 @@
+# Prophet of Kruphix (CR 702.8a, 601.3b): "You may cast creature spells as though they had flash." On Bot2's turn 2 Bot1 can't cast Mox Jet, an
+# artifact that is no creature, and casts Ornithopter. On Bot1's turn 3 Bot2 can't cast its own Ornithopter: "you" is Bot1.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Prophet of Kruphix
+Mox Jet
+Ornithopter
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Prophet of Kruphix.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+! Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter = (absent)

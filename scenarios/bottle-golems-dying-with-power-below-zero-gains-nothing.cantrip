@@ -1,0 +1,33 @@
+# Grasp of Darkness gives Bottle Golems -4/-4, so it dies as a -1/-1. Life equal to a negative power is 0 (CR 107.1b): Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Bottle Golems
+Black Lotus
+Grasp of Darkness
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bottle Golems.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grasp of Darkness.Cast(Bottle Golems)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Bottle Golems; Grasp of Darkness; Black Lotus; Black Lotus

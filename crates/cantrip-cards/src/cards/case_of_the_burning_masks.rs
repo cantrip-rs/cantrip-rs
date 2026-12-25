@@ -21,13 +21,6 @@ fn three_sources_you_controlled_dealt_damage(q: &dyn Query, asker: &Asker) -> bo
     sources.len() >= 3
 }
 
-/// "Exile the top three cards of your library. Choose one of them. You may play that card this turn" (CR 406, 305.1, 601.3).
-fn exile_top_three_play_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let grant = PlayGrant { lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
-    library::exile_top_choose_one_may_play(g, item.controller, item.object, 3, grant)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(triggers::THIS_ENTERS, effects::damage_first_target::<3>, "When this Case enters, it deals 3 damage to target creature an opponent controls.")
@@ -36,7 +29,7 @@ pub static CARD: CardDef = CardDef {
             three_sources_you_controlled_dealt_damage,
             "To solve \u{2014} Three or more sources you controlled dealt damage this turn. (If unsolved, solve at the beginning of your end step.)",
         ),
-        solved::ability(SACRIFICE_THIS, exile_top_three_play_one, "Solved \u{2014} Sacrifice this Case: Exile the top three cards of your library. Choose one of them. You may play that card this turn."),
+        solved::ability(SACRIFICE_THIS, library::exile_top_choose_one_play_this_turn::<3>, "Solved \u{2014} Sacrifice this Case: Exile the top three cards of your library. Choose one of them. You may play that card this turn."),
     ],
     ..oracle::CASE_OF_THE_BURNING_MASKS
 };

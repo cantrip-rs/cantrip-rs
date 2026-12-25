@@ -1,0 +1,8 @@
+{
+  "name": "Fire Snake",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Snake",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature dies, destroy target land."
+}

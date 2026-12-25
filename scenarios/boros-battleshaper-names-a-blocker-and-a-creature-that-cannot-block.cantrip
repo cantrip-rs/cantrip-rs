@@ -1,0 +1,43 @@
+# Boros Battleshaper on its controller's own turn (CR 509.1b, 509.1c): Bot1 names Bot2's Memnite and Ornithopter in turn 3, and attacks
+# with Battleshaper. Bot2 must block and can't block with the Ornithopter, so the Memnite blocks and dies. Phyrexian Walker, named by
+# neither, could block beside it.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x2
+Boros Battleshaper
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boros Battleshaper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Target(Memnite)
+Bot1.Target(Ornithopter)
+Bot1.Attack(Boros Battleshaper > Bot2)
+? Turn = 3
+! Bot2.Block(Count: 0)
+! Bot2.Block(Phyrexian Walker > Boros Battleshaper)
+! Bot2.Block(Ornithopter > Boros Battleshaper)
+Bot2.Block(Memnite > Boros Battleshaper)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Life = 20

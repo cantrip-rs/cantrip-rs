@@ -1,0 +1,6 @@
+{
+  "name": "Fountain of Renewal",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your upkeep, you gain 1 life.\n{3}, Sacrifice this artifact: Draw a card."
+}

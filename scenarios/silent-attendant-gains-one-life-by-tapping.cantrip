@@ -1,0 +1,37 @@
+# Silent Attendant {2}{W} (0/2): "{T}: You gain 1 life." Black Lotus pays {2}{W} on turn 1; on turn 3 the Attendant taps for 1 (20 to 21) and stays 0/2.
+# On turn 1 it came under Bot1's control that turn, so the {T} ability is refused (CR 302.6).
+
+[Bot1 Deck]
+Black Lotus
+Silent Attendant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Silent Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Silent Attendant.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Silent Attendant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Silent Attendant.Toughness = 2
+Bot1.Battlefield.Silent Attendant.Tapped = true

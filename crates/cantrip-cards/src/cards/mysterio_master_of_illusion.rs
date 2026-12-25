@@ -2,16 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{lands, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// The 3/3 blue Illusion Villain creature token Mysterio makes.
-pub static ILLUSION_VILLAIN: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Blue)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(3),
-    toughness: Some(3),
-    subtypes: SubtypeSet::of(&[Subtype::Illusion, Subtype::Villain]),
-    ..token!(Illusion Villain)
-};
-
 /// "Create a 3/3 blue Illusion Villain creature token for each nontoken Villain you control" (CR 111.1, 608.2c): counted as it
 /// resolves, Mysterio himself among them while he is still there, the tokens made together. Then the delayed triggered ability
 /// (CR 603.7) is set up, about Mysterio and carrying the tokens made (CR 603.7c): if he left the battlefield before this
@@ -23,7 +13,7 @@ fn create_illusions(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         .into_iter()
         .filter(|&id| !g.obj(id).token && g.chars(id).has_subtype(villain))
         .count() as u32;
-    let made = tokens::create(g, item.controller, &ILLUSION_VILLAIN, count)?;
+    let made = tokens::create(g, item.controller, &tokens::ILLUSION_VILLAIN, count)?;
     g.delayed_trigger_about(DelayedWhen::WhenEvent, item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), &made);
     Ok(())
 }
@@ -45,4 +35,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::MYSTERIO_MASTER_OF_ILLUSION
 };
 
-pub static EXTRA: &[&CardDef] = &[&ILLUSION_VILLAIN];
+pub static EXTRA: &[&CardDef] = &[&tokens::ILLUSION_VILLAIN];

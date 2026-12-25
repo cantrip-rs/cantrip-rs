@@ -1,0 +1,8 @@
+{
+  "name": "Scattershot Archer",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Archer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: This creature deals 1 damage to each creature with flying."
+}

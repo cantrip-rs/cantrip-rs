@@ -1,0 +1,69 @@
+# Flummoxed Cyclops {3}{R} (CR 509.1b, 500.8, 514.2): "can't block this combat" ends with the combat it was made in. Turn 4 is Bot2's turn:
+# Memnite and Ornithopter attack together, so the Cyclops trigger fires and the Cyclops is refused (Bot1 goes 20 -> 19). Bot2 then casts
+# Overpowering Attack in its Main 2 (Black Lotus + Mox Ruby), untapping its attackers and adding a combat (CR 500.8). Memnite attacks alone,
+# which does not fire the trigger again. The Cyclops blocks it and Memnite dies. An EndOfTurn duration would still refuse the block.
+
+[Bot1 Deck]
+Flummoxed Cyclops
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Overpowering Attack
+Memnite
+Ornithopter
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flummoxed Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+! Bot1.Block(Flummoxed Cyclops > Memnite)
+! Bot1.Block(Flummoxed Cyclops > Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Overpowering Attack.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Flummoxed Cyclops > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Memnite = (absent)

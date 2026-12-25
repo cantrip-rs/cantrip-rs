@@ -1,0 +1,59 @@
+# Verity Circle (CR 603.5): "you may draw a card" is a choice made as the trigger resolves. The same turn-5 tap of Bot2's Memnite
+# by Verity Circle's {4}{U} ability as the accepting scenario, but Bot1 declines: the Memnite is tapped, the library stays at 16
+# (18 after the opening hand, 17 after turn 3's draw, 16 after turn 5's draw) and Bot1's life is unchanged.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Verity Circle
+Icy Manipulator
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Verity Circle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Verity Circle.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Library.Count = 16
+
+[Expect]
+Bot1.Library.Count = 16
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Life = 20

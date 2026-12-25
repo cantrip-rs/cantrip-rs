@@ -1,0 +1,50 @@
+# Lurking Predators: "Otherwise, you may put that card on the bottom of your library." Line 8 is an Island and Bot1 accepts, so the
+# Island goes to the bottom (CR 401.4). The turn-3 draw step then draws line 9, Lightning Bolt, into Bot1's hand; the Island is not in
+# the hand or the graveyard. Bot2's Mox Pearl is cast on turn 2 as in the creature scenario.
+
+[Bot1 Deck]
+Lurking Predators
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Mox Pearl
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lurking Predators.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt
+Bot1.Graveyard.Count = 0

@@ -15,14 +15,8 @@ pub static PREPARE: CardDef = CardDef {
     ..oracle::PREPARE
 };
 
-/// "Target creature you control fights target creature an opponent controls." (CR 701.14a). Aftermath (CR 702.127).
-fn fight_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    fight::targets_fight(g, item, 0, 1);
-    Ok(())
-}
-
 pub static FIGHT: CardDef = CardDef {
-    spell: spell(&[targets::CREATURE_YOU_CONTROL, targets::CREATURE_AN_OPPONENT_CONTROLS], fight_spell),
+    spell: spell(&[targets::CREATURE_YOU_CONTROL, targets::CREATURE_AN_OPPONENT_CONTROLS], fight::first_target_fights_second),
     ..oracle::FIGHT
 };
 

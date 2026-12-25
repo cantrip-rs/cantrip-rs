@@ -1,0 +1,49 @@
+# With Eladamri, Korvecdal on the battlefield Bot1 sees the top card of the library and Bot2 does not. Memnite, a creature
+# card, is cast from there; Sol Ring under it is not a creature card, and on turn 3 neither is Forest, which is refused
+# though Bot1 has played no land that turn.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Eladamri, Korvecdal
+Island
+Island
+Island
+Memnite
+Sol Ring
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eladamri, Korvecdal.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Memnite
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Library.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Sol Ring
+! Bot1.Library.Sol Ring.Cast
+[T3 Bot1.Main1]
+? Bot1.Sees.Bot1.LibraryTop = Forest
+! Bot1.Library.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Library.Top = Forest
+Bot1.Hand = Island; Island; Island; Sol Ring

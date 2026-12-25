@@ -1,0 +1,11 @@
+{
+  "name": "Jokulmorder",
+  "manaCost": "{4}{U}{U}{U}",
+  "type": "Creature — Leviathan",
+  "power": 12,
+  "toughness": 12,
+  "oracleText": "Trample\nThis creature enters tapped.\nWhen this creature enters, sacrifice it unless you sacrifice five lands.\nThis creature doesn't untap during your untap step.\nWhenever you play an Island, you may untap this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

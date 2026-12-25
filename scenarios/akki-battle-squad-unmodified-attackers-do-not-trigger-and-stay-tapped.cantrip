@@ -1,0 +1,121 @@
+# Akki Battle Squad: "Whenever one or more modified creatures you control attack, untap all modified creatures you control."
+# Bot1 has two creatures: Savannah Lions, which gets a +1/+1 counter (modified) from Pileated Provisioner on turn 9, and an
+# unmodified Eager Cadet. On turn 11 Bot1 casts Akki and attacks with Cadet alone: no modified creature attacks, so no trigger.
+# On turn 13 Lions and Cadet attack together: the trigger fires and untaps only the modified Lions. Cadet, unmodified, stays tapped.
+
+[Bot1 Deck]
+Plains
+Plains
+Savannah Lions
+Eager Cadet
+Mountain
+Mountain
+Mountain
+Mountain
+Akki Battle Squad
+Pileated Provisioner
+Plains
+Mountain
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Pileated Provisioner.Cast
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Akki Battle Squad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Eager Cadet > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2; Eager Cadet > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eager Cadet.Tapped = true
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Eager Cadet.Tapped = true
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,11 @@
+{
+  "name": "Mordant Dragon",
+  "manaCost": "{3}{R}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\n{1}{R}: This creature gets +1/+0 until end of turn.\nWhenever this creature deals combat damage to a player, you may have it deal that much damage to target creature that player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}

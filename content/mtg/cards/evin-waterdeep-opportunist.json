@@ -1,0 +1,11 @@
+{
+  "name": "Evin, Waterdeep Opportunist",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Menace\nWard—Sacrifice a creature.\nEvin gets +2/+0 for each Treasure you control.\nWhenever one or more players sacrifice one or more creatures, you create a tapped Treasure token. This ability triggers only once each turn.",
+  "keywords": [
+    "Menace"
+  ]
+}

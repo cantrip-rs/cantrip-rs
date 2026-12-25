@@ -1,0 +1,41 @@
+# Plow Through Reito (Sweep, CR 608.2d): Bot1 returns two Plains as the spell resolves, and the target creature gets +1/+1 for
+# each Plains returned this way. Savannah Lions (2/1) is the target and becomes 4/3 until end of turn.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Savannah Lions
+Plow Through Reito
+Plains
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Plow Through Reito.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains#1; Plains#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Savannah Lions.Toughness = 3

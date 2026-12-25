@@ -1,0 +1,50 @@
+# Soul Scourge's enters ability took 3 from Bot1 (20 -> 17). Bot2 gains control of it with Act of Treason and kills it, so Bot2 controls the
+# leaves ability; "that player" is still the player that was targeted, Bot1 (17 -> 20), and Bot2 gains nothing (CR 607.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Soul Scourge
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Act of Treason
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Soul Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Soul Scourge)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Soul Scourge)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Soul Scourge; Black Lotus

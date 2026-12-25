@@ -1,0 +1,6 @@
+{
+  "name": "Steamclaw",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{3}, {T}: Exile target card from a graveyard.\n{1}, Sacrifice this artifact: Exile target card from a graveyard."
+}

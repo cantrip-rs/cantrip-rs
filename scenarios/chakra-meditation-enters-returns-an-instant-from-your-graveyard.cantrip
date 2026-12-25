@@ -1,0 +1,40 @@
+# Lightning Bolt goes to the graveyard on turn 1 (Bot1's Mountain). Then Chakra Meditation is cast with three Moxen and its
+# enters trigger targets Lightning Bolt in the graveyard and returns it to hand. Hand: Island and Lightning Bolt; graveyard empty.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Chakra Meditation
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chakra Meditation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 0

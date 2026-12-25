@@ -1,0 +1,32 @@
+# Sunder the Gateway's second mode: on turn 1 Bot1 casts it for Mox Pearl and an Island, and it incubates 2 and then transforms the only Incubator, so a 2/2 Phyrexian stands.
+
+[Bot1 Deck]
+Mox Pearl
+Sunder the Gateway
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sunder the Gateway.Cast
+Bot1.Modes(Incubate 2, then transform)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Phyrexian Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Phyrexian Token.Power = 2
+Bot1.Battlefield.Phyrexian Token.Toughness = 2

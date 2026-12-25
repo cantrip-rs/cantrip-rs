@@ -1,0 +1,53 @@
+# "Exile target creature or enchantment an opponent controls" (CR 115.1, 303.4): Bot2's Authority of the Consuls is an opponent's
+# enchantment, so it is a legal target and is exiled. Bot2's Mox Pearl (an artifact that is neither creature nor enchantment) is refused.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Mox Pearl
+Mox Ruby
+Ornithopter
+Isolation Zone
+Disenchant
+Plains x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Authority of the Consuls
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Isolation Zone.Cast
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Authority of the Consuls)
+Bot1.Pass
+Bot1.Pass
+? Exile = Authority of the Consuls
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Authority of the Consuls
+Bot1.Battlefield = Plains; Plains; Mox Pearl; Mox Ruby; Ornithopter; Isolation Zone

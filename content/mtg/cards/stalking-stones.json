@@ -1,0 +1,5 @@
+{
+  "name": "Stalking Stones",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{6}: This land becomes a 3/3 Elemental artifact creature that's still a land. (This effect lasts indefinitely.)"
+}

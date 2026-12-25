@@ -1,0 +1,47 @@
+# Serum Raker has flying (CR 702.9b): a creature with flying can be blocked only by creatures with flying or reach. Bot1 attacks with
+# Serum Raker and its own Memnite; Bot2's Memnite (no flying) could block the Memnite but not the Raker, so the refusal holds and the
+# Raker's damage gets through. Bot1 casts Serum Raker on turn 1, Memnite on turn 3 (so it can attack on turn 5).
+
+[Bot1 Deck]
+Black Lotus
+Serum Raker
+Island x5
+Memnite
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Serum Raker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Serum Raker; Memnite > Bot2)
+! Bot2.Block(Memnite > Serum Raker)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Battlefield.Count = 4

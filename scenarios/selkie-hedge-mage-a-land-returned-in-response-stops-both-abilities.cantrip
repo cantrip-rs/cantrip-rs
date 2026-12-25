@@ -1,0 +1,59 @@
+# Both of Selkie Hedge-Mage's conditions are asked again as the abilities resolve (CR 603.4). Both trigger with two Tropical
+# Islands; Bot1 answers by returning one to its hand with Boomerang. One Forest and one Island are left, so neither ability
+# asks anything: Bot1 stays at 19 and Memnite stays.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Selkie Hedge-Mage
+Mox Emerald
+Mox Ruby
+Mox Jet
+Tropical Island
+Tropical Island
+Boomerang
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Tropical Island.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selkie Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Tropical Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Power = 1

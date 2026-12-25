@@ -1,21 +1,11 @@
 use cantrip_api::select::{part, Choice, SelectFn, Verdict};
 use cantrip_api::*;
-use cantrip_mechanics::{choose, cloak, select, targets};
+use cantrip_mechanics::{choose, cloak, effects, select, targets};
 use cantrip_oracle as oracle;
 
 /// "Target face-down creature" (CR 115.1, 708.2): a face-down permanent on the battlefield is a 2/2 creature, whoever controls it.
 fn face_down_creature(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if targets::permanent(q, id) && q.obj(id).face_down && q.chars(id).is(CardType::Creature))
-}
-
-/// "Turn target face-down creature face up" (CR 708.2, 708.7, 708.8; a manifested or cloaked instant or sorcery card is revealed
-/// and stays face down, CR 701.40g, 701.58g): the spell's controller turns it up, even where the
-/// creature is an opponent's. Nothing happens if the target is no longer a legal target, one already turned up included
-/// (CR 608.2b).
-fn turn_it_face_up(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
-    g.turn_face_up(permanent, item.controller);
-    Ok(())
 }
 
 /// "Face-up ... with disguise" (CR 702.168a, 708.2): a permanent that is face up and has disguise. Only this card asks it.
@@ -44,7 +34,7 @@ fn exile_disguise_creatures_face_down_and_cloak_them(g: &mut dyn Game, item: &St
 /// "Choose one or both" (CR 700.2): the modes are carried out in the order printed (CR 608.2c), so a creature turned face up by the
 /// first can be exiled and cloaked by the second.
 static MODAL: ModalDef = modes(&[
-    mode(turn_it_face_up, "Turn target face-down creature face up.").targets(&[target(face_down_creature)]),
+    mode(effects::turn_first_target_face_up, "Turn target face-down creature face up.").targets(&[target(face_down_creature)]),
     mode(
         exile_disguise_creatures_face_down_and_cloak_them,
         "Exile any number of face-up creatures you control with disguise in a face-down pile, shuffle that pile, then cloak them.",

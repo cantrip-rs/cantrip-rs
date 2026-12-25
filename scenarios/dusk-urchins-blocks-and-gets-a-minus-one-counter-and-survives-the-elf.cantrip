@@ -1,0 +1,44 @@
+# Dusk Urchins: blocking puts a -1/-1 counter on it, so it is a 3/2 blocker; it takes 1 from Llanowar Elves and survives, and the Elf dies (Bot1 stays at 20).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Dusk Urchins
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Dusk Urchins.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Block(Dusk Urchins > Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Dusk Urchins.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Dusk Urchins.Power = 3

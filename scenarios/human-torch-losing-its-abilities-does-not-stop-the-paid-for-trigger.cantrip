@@ -1,0 +1,60 @@
+# Human Torch: paying {R}{G}{W}{U} sets up a delayed trigger; he does not gain an ability (CR 603.7a). After Bot1 pays, Bot2 casts
+# Turn to Frog on him, so he is a 1/1 with no abilities. His 1 combat damage to Bot2 still makes him deal 1 to Bot3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Human Torch
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Jet
+Turn to Frog
+Swamp x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Human Torch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Human Torch > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Human Torch)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Human Torch.Power = 1
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19

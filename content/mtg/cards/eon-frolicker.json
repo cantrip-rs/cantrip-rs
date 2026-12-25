@@ -1,0 +1,11 @@
+{
+  "name": "Eon Frolicker",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Elemental Otter",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, if you cast it, target opponent takes an extra turn after this one. Until your next turn, you and planeswalkers you control gain protection from that player. (You and planeswalkers you control can't be targeted, dealt damage, or enchanted by anything controlled by that player.)",
+  "keywords": [
+    "Flying"
+  ]
+}

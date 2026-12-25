@@ -1,0 +1,43 @@
+# Ruin Processor and face-down exiled cards its caster may look at (CR 406.4): Outrageous Robbery lets Bot1 look at the two
+# cards it exiled from Bot2's library, so Bot1 chooses exactly Grizzly Bears of the two, not a random one. (Bot2's Island
+# was discarded to hand size.)
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Outrageous Robbery
+Ruin Processor
+Swamp x14
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Serra Angel
+Island x10
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Outrageous Robbery.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ruin Processor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot2.Graveyard = Grizzly Bears; Island
+Exile.FaceDown = Serra Angel

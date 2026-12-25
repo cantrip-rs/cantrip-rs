@@ -1,0 +1,32 @@
+# "{1}{W}: This creature gets +0/+X until end of turn, where X is the number of cards in your hand" (CR 608.2h): on turn 5 Bot1
+# holds five cards (Plains x3, Island x2) when the ability resolves, so Kitsune Loreweaver (2/1) becomes 2/6. It wears off by turn 7.
+
+[Bot1 Deck]
+Kitsune Loreweaver
+Plains x6
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kitsune Loreweaver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kitsune Loreweaver.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Kitsune Loreweaver.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kitsune Loreweaver.Power = 2
+? Bot1.Battlefield.Kitsune Loreweaver.Toughness = 6
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Kitsune Loreweaver.Toughness = 1

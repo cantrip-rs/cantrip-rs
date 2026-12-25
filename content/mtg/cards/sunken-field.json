@@ -1,0 +1,6 @@
+{
+  "name": "Sunken Field",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: Counter target spell unless its controller pays {1}.\""
+}

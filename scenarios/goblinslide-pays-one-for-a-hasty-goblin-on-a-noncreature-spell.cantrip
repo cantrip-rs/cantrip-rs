@@ -1,0 +1,47 @@
+# Goblinslide ({2}{R}): "Whenever you cast a noncreature spell, you may pay {1}. If you do, create a 1/1 red Goblin creature token with
+# haste." On turn 1 Bot1 casts Goblinslide with its three moxes. On turn 3 Bot1 casts Healing Salve (a noncreature spell): the trigger
+# goes on the stack above it, and as it resolves Bot1 pays {1} from Mox Ruby, so a 1/1 red Goblin with haste arrives. Bot1 gains 3 (20 -> 23).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Goblinslide
+Healing Salve
+Plains x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goblinslide.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Stack.Count = 0
+? Bot1.Battlefield.Goblin Token.Power = 1
+? Bot1.Battlefield.Goblin Token.Colors = Red
+? Bot1.Battlefield.Goblin Token.Keywords = Haste
+? Bot1.Battlefield.Goblin Token.Toughness = 1

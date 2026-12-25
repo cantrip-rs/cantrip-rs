@@ -1,0 +1,52 @@
+# The effects on a maximum hand size apply in timestamp order (CR 613.11, 613.7). The Advisor is older than the Cursed Rack
+# that Bot2 casts on turn 2 for Bot1: seven plus two, then set to four. Bot1 keeps the Advisor at its upkeep by returning
+# the Merfolk, has five cards at the end of turn 3 and discards one.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Trusted Advisor
+Merfolk of the Pearl Trident
+Plains x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Cursed Rack
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trusted Advisor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Cursed Rack.Cast
+Bot2.ChoosePlayer(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Merfolk of the Pearl Trident)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Trusted Advisor.Power = 1
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Hand.Count = 4

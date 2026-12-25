@@ -1,0 +1,45 @@
+# Oran-Rief Ooze: its enter trigger puts a +1/+1 counter on Grizzly Bears (the other creature); on turn 5 Oran attacks with Bears, and Bears, the attacker with a counter, gets another, so Bears is 4/4 (Bot2 20 -> 14).
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Oran-Rief Ooze
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Oran-Rief Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Oran-Rief Ooze > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Oran-Rief Ooze.Counters.PlusOnePlusOne = (absent)

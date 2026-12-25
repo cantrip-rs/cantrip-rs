@@ -1,0 +1,48 @@
+# Ophidian: "Whenever this creature attacks and isn't blocked, you may draw a card. If you do, this creature assigns no
+# combat damage this turn." It attacks Bot2's Liliana of the Veil. On turn 3 Bot1 draws (library 12 -> 11) and Liliana
+# stays at loyalty 3; on turn 5 Bot1 declines, and the damage is dealt again: loyalty 2.
+
+[Bot1 Deck]
+Black Lotus
+Ophidian
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ophidian.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ophidian > Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+? Bot1.Library.Count = 11
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ophidian > Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 10
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2

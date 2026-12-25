@@ -1,0 +1,48 @@
+# Fertilid: its ability costs {1}{G} as well as removing a counter. Right after Fertilid is cast on turn 5 every land is tapped
+# and only Mox Emerald is left: {G} alone does not pay for it, so the activation is refused for the mana (Mana: short), and no
+# counter is removed and no land is searched. Fertilid keeps both counters. (A Fertilid with no counter left is a 0/0 and dies, so
+# a no-counter refusal cannot be shown with it on the battlefield.)
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Fertilid
+Forest
+Mox Emerald
+Island
+Forest x12
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fertilid.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Fertilid.Activate(Bot1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fertilid.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 0

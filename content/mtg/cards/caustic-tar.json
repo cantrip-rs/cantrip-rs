@@ -1,0 +1,6 @@
+{
+  "name": "Caustic Tar",
+  "manaCost": "{4}{B}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: Target player loses 3 life.\""
+}

@@ -1,0 +1,6 @@
+{
+  "name": "On the Trail",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you draw your second card each turn, you may put a land card from your hand onto the battlefield tapped."
+}

@@ -1,0 +1,44 @@
+# Radiant Solar: "{W}, Discard this card: Venture into the dungeon and you gain 3 life." Three of them walk the Tomb of
+# Annihilation: Trapped Entry (each player loses 1), Oubliette (discard a card; there is no permanent to sacrifice, CR
+# 101.3) and Cradle of the Death God, and the dungeon is completed as that ability leaves the stack (CR 704.5t).
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Mountain x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+? Bot1.Graveyard = Radiant Solar; Black Lotus
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar.Activate
+? Bot1.Mana =
+Bot1.Modes(Tomb of Annihilation)
+? Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+? Bot1.DungeonsCompleted = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Mountain; Mountain
+? Bot1.Battlefield.The Atropal.Power = 4
+? Bot1.Battlefield.The Atropal.Toughness = 4
+? Bot1.Battlefield.The Atropal.Keywords = Deathtouch
+? Bot1.Battlefield.The Atropal.Subtypes = God; Horror
+? Bot1.Battlefield.The Atropal.Colors = Black
+? Bot1.Battlefield.The Atropal.Supertypes = Legendary
+
+[Expect]
+Bot1.DungeonsCompleted = 1
+Bot1.Dungeon = (absent)
+Bot1.Life = 28
+Bot2.Life = 19

@@ -1,0 +1,36 @@
+# Crew 2 (CR 702.122a) taps creatures with total power 2 or more to make the Vehicle an artifact creature until end of turn.
+# The Incubator from Marauding Dreadship's trigger is paid to transform on turn 3 into a 2/2 Phyrexian Token, which alone
+# has the power to crew it.
+
+[Bot1 Deck]
+Black Lotus
+Marauding Dreadship
+Mountain
+Mountain
+Mountain
+Island x2
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Marauding Dreadship.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Battlefield.Marauding Dreadship.Activate(Ability: Crew 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Phyrexian Token.Power = 2
+Bot1.Battlefield.Marauding Dreadship.Types = Artifact; Creature

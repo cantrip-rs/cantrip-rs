@@ -1,0 +1,57 @@
+# Hypochondria, the discard mode ({W}, discard a card: prevent the next 3 damage to any target this turn). On Bot2's turn 6 a shield of 3 on Bot1 is
+# made in response to Lightning Bolt, which deals 3 and is fully prevented, so the shield is spent. Bot2's Shock then deals 2 and is not prevented:
+# Bot1 goes from 20 to 18. A shield of 4 would prevent the Shock too and Bot1 would stay at 20.
+
+[Bot1 Deck]
+Plains
+Plains
+Hypochondria
+Plains
+Island
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Shock
+Mountain
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hypochondria.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Hypochondria.Activate(Bot1; Ability: Discard)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Hypochondria.Tapped = false

@@ -1,0 +1,59 @@
+# Somnophore (CR 611.2b, 608.2h): "tap target creature that player controls. That creature doesn't untap ... for as long as this creature
+# remains on the battlefield." On turn 3 it hits Bot2; its trigger can't target Bot1's Memnite, a creature "that player" doesn't control, and
+# targets Bot2's. Bot2 kills Somnophore with Lightning Bolt in response. The trigger still taps Memnite, but its duration is already over, so
+# Memnite untaps in Bot2's turn-4 untap step. Bot2's Ornithopter, not the target, is never tapped.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Somnophore
+Memnite
+Island x20
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Somnophore.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Somnophore > Bot2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Somnophore)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Somnophore
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Tapped = false

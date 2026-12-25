@@ -1,0 +1,39 @@
+# Pardic Miner may target any player. Bot1 sacrifices one Miner for itself and one for Bot2 in turn 1: Bot1's Mountain is
+# refused that turn. The effect ends with turn 1, so Bot2 plays an Island in turn 2 and Bot1 its Mountain in turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Pardic Miner x2
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pardic Miner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Pardic Miner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pardic Miner#1.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pardic Miner.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Island
+Bot1.Battlefield = Mox Ruby; Mountain

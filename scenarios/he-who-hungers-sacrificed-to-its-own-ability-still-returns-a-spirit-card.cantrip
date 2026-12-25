@@ -1,0 +1,60 @@
+# He Who Hungers is a Spirit and pays for its own ability. It dies as the cost is paid, so its soulshift trigger goes on the stack above the
+# ability and resolves first, returning Echo of Dusk. The ability is on the stack on its own (CR 113.7a), and Bot2
+# still discards the card Bot1 chooses.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Pearl
+Sol Ring
+Black Lotus
+He Who Hungers
+Memnite
+Swamp
+Echo of Dusk
+Swamp x20
+
+[Bot2 Deck]
+Island
+Lightning Bolt
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Echo of Dusk)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.He Who Hungers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.He Who Hungers.Activate(Bot2)
+Bot1.Choose(He Who Hungers)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Echo of Dusk.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = He Who Hungers; Black Lotus; Entomb
+Bot2.Graveyard = Lightning Bolt

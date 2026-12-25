@@ -1,0 +1,44 @@
+# Creepy Puppeteer (4/3, haste): "if you attacked with exactly one other creature this combat, you may have that creature's base
+# power and toughness become 4/3 until end of turn" (CR 613.4b). On turn 1 it attacks alone, thanks to haste, and does not
+# trigger: 4 damage. On turn 3 it attacks with Memnite and Bot1 accepts: Memnite is 4/3, while the Ornithopter that stays home
+# is still 0/2. 16 - 4 - 4 = 8. On turn 4 Memnite is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Creepy Puppeteer
+Memnite
+Ornithopter
+Mountain x21
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Creepy Puppeteer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Attack(Creepy Puppeteer > Bot2)
+? Stack.Count = 0
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+[T3 Bot1.Main1]
+Bot1.Attack(Creepy Puppeteer > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

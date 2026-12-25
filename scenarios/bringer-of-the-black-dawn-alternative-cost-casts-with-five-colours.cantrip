@@ -1,0 +1,33 @@
+# Bringer of the Black Dawn: "You may pay {W}{U}{B}{R}{G} rather than pay this spell's mana cost" (CR 118.9). Bot1 has five
+# mana, one of each colour from five Moxes: too few for {7}{B}{B}, but they pay the alternative cost, and Bringer enters as a
+# 5/5.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bringer of the Black Dawn
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bringer of the Black Dawn.Cast(Ability: {W}{U}{B}{R}{G})
+
+[Expect]
+Bot1.Battlefield.Bringer of the Black Dawn.Power = 5
+Bot1.Battlefield.Bringer of the Black Dawn.Toughness = 5
+Bot1.Life = 20

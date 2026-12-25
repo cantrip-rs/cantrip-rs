@@ -1,0 +1,48 @@
+# Dreamscape Artist: its search finds up to two basic lands, so naming three (a Forest, an Island and a Mountain) is refused and no land
+# is found by that line; then a Forest and an Island are searched, and the Artist stays: four lands less one sacrificed plus two found,
+# and the Artist, make six. The Artist is cast on turn 3 and activated on turn 7 with four lands in play.
+
+[Bot1 Deck]
+Island
+Island
+Dreamscape Artist
+Forest
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+Mountain
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dreamscape Artist.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Dreamscape Artist.Activate(Ability: Search your library; Sacrifice: Forest)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Choose(Forest)
+! Bot1.Search(Forest; Island; Mountain)
+Bot1.Search(Forest; Island)
+
+[Expect]
+Bot1.Battlefield.Count = 6

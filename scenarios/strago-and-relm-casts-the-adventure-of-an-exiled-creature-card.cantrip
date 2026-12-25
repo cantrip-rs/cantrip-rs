@@ -1,0 +1,59 @@
+# Strago and Relm's ability exiles Bonecrusher Giant, and Bot1 casts its Adventure, Stomp, for nothing at Bot2. Stomp is an
+# instant spell, not a creature spell, so nothing is given haste, and the card is on an adventure in exile, from which Bot1
+# may cast the Giant for its mana cost: that Giant is not sacrificed.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Strago and Relm
+Black Lotus
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x8
+Bonecrusher Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Strago and Relm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Strago and Relm.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonecrusher Giant)
+Bot1.Modes(Stomp)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Exile = Bonecrusher Giant
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Exile.Bonecrusher Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonecrusher Giant.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Bonecrusher Giant.Power = 4

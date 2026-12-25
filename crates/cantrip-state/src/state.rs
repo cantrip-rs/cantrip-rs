@@ -1343,6 +1343,12 @@ impl GameState {
         self.obj(by.object).marks.choices.card(by)
     }
 
+    /// Every card name chosen for `by`'s object by abilities that keep them all, to `by` (`chosen_color`): "a name chosen for this
+    /// enchantment" (Day of the Moon), in the order chosen (`Game::remember_another_chosen_name`).
+    pub fn chosen_cards(&self, by: Linked) -> Vec<CardId> {
+        self.obj(by.object).marks.choices.cards(by)
+    }
+
     /// The word chosen for `by`'s object (CR 607.2f), to `by` (`chosen_color`).
     pub fn chosen_option(&self, by: Linked) -> Option<ChosenOption> {
         self.obj(by.object).marks.choices.option(by)
@@ -1369,13 +1375,16 @@ impl GameState {
     }
 
     /// Whether `p` lets `card` be played from where it is now, as far as what it covers goes (`Playable`): the card it was
-    /// given for, or a card in exile linked to the object it names (CR 607.2a, 611.2c).
+    /// given for, or a card in exile linked to the object it names (CR 607.2a, 611.2c), and `p`'s player's own if it says so.
     pub fn permission_covers(&self, p: &PlayPermission, card: ObjectId) -> bool {
         match p.what {
             Playable::Card(c) => c == card,
-            Playable::ExiledWith { by, .. } => {
+            Playable::ExiledWith { by, owned, .. } => {
                 let obj = self.obj(card);
-                obj.zone.is(ZoneKind::Exile) && !obj.card_copy && obj.exiled.is_some_and(|l| l.is_by(by))
+                obj.zone.is(ZoneKind::Exile)
+                    && !obj.card_copy
+                    && (!owned || obj.owner == p.player)
+                    && obj.exiled.is_some_and(|l| l.is_by(by))
             }
         }
     }

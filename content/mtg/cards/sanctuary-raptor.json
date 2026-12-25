@@ -1,0 +1,11 @@
+{
+  "name": "Sanctuary Raptor",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Bird",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature attacks, if you control three or more tokens, this creature gets +2/+0 and gains first strike until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

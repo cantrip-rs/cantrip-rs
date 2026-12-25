@@ -1,0 +1,61 @@
+# Viridian Revel looks at whose graveyard the artifact goes to, not at who controlled it. Bot1 takes Bot2's Mox Sapphire with Steal
+# Artifact and destroys it with Shatter: it goes to its owner Bot2's graveyard (CR 400.3), so Bot1 may draw (accept).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Forest
+Viridian Revel
+Black Lotus
+Steal Artifact
+Shatter
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viridian Revel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Steal Artifact.Cast(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 1
+Bot2.Graveyard = Mox Sapphire

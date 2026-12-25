@@ -1,0 +1,37 @@
+# Silverglade Pathfinder: its search is for a basic land card - Volcanic Island is not offered - and the discarded Forest is the only card in the graveyard.
+
+[Bot1 Deck]
+Forest
+Forest
+Silverglade Pathfinder
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Silverglade Pathfinder.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Silverglade Pathfinder.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Choose(Forest)
+! Bot1.Search(Volcanic Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Forest

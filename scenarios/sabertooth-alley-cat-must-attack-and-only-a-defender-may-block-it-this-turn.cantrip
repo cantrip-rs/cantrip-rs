@@ -1,0 +1,56 @@
+# Sabertooth Alley Cat attacks each combat if able: in turn 3 Bot1 is refused a declaration without it (CR 508.1d).
+# Its "{1}{R}: Creatures without defender can't block this creature this turn" is refused on black and blue mana and
+# paid with the blue and a Mox Ruby's red. Bot2's Ornithopter can't block the Cat, but Crashing Drawbridge, with defender, does.
+# In turn 5, unused, the Ornithopter may.
+
+[Bot1 Deck]
+Black Lotus
+Sabertooth Alley Cat
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Crashing Drawbridge
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sabertooth Alley Cat.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Crashing Drawbridge.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Sabertooth Alley Cat.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sabertooth Alley Cat.Activate(Spend: U, R)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Sabertooth Alley Cat > Bot2)
+! Bot2.Block(Ornithopter > Sabertooth Alley Cat)
+Bot2.Block(Crashing Drawbridge > Sabertooth Alley Cat)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sabertooth Alley Cat > Bot2)
+Bot2.Block(Ornithopter > Sabertooth Alley Cat)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter; Black Lotus

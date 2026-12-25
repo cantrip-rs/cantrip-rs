@@ -1,0 +1,31 @@
+# Brushwagg blocked by one Ornithopter: it gets -2/+2 until end of turn, so it is 1/4 while blocked and back to 3/2 at cleanup (CR 509.3c, 611.2a, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Brushwagg
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Brushwagg.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Brushwagg > Bot2)
+Bot2.Block(Ornithopter > Brushwagg)
+? Bot1.Battlefield.Brushwagg.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brushwagg.Power = 1
+? Bot1.Battlefield.Brushwagg.Toughness = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Brushwagg.Power = 3
+? Bot1.Battlefield.Brushwagg.Toughness = 2

@@ -1,0 +1,42 @@
+# "White creatures you control": Bot2's Savannah Lions, white and untapped since Bot2's last turn, has no ability to activate. The Mentor's own
+# ability has {T} in its cost, so it can't be used the turn the Mentor came (CR 302.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Resplendent Mentor
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Resplendent Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Resplendent Mentor.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Resplendent Mentor.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Savannah Lions.Activate
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

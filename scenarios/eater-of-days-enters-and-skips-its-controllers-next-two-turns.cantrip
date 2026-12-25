@@ -1,0 +1,56 @@
+# Eater of Days, {4}: "When this creature enters, you skip your next two turns" (CR 500.11, 614.10). Bot1 pays four with a Black
+# Lotus (blue) and an Island on turn 1. Its next turn would be turn 3, and it is skipped: turn 3 goes to Bot2, and so does turn 4,
+# which is Bot1's second skipped turn. Bot1 has turn 5: the 9/8 flies over
+# Memnite (refused as a blocker) and tramples over Ornithopter (0/2) for 7. Only two turns are skipped, so turn 6 is Bot2's.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Eater of Days
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Eater of Days.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+? ActivePlayer = Bot2
+[T3 Bot2.Main1]
+? ActivePlayer = Bot2
+[T4 Bot2.Main1]
+? ActivePlayer = Bot2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Eater of Days.Keywords = Flying; Trample
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Eater of Days > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Eater of Days)
+Bot2.Block(Ornithopter > Eater of Days)
+Bot1.AssignDamage(Eater of Days > Ornithopter: 2; Eater of Days > Bot2: 7)
+[T5 Bot1.Main2]
+? Bot2.Life = 13
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+ActivePlayer = Bot2
+Bot2.Battlefield = Memnite

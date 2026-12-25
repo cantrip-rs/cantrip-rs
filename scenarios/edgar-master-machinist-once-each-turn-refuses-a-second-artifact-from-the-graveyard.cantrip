@@ -1,0 +1,68 @@
+# Edgar, Master Machinist (CR 601.3): "Once during each of your turns, you may cast an artifact spell from your graveyard."
+# Memnite and Ornithopter are in the graveyard on turn 5. After Memnite is cast from there, Ornithopter is refused for the
+# rest of that turn. On turn 7 the permission is new: Ornithopter is cast and enters tapped. The two Bolts stay.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Edgar, Master Machinist
+Mox Pearl
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Edgar, Master Machinist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Memnite.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Ornithopter.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Graveyard.Ornithopter.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Battlefield.Edgar, Master Machinist.Power = 2

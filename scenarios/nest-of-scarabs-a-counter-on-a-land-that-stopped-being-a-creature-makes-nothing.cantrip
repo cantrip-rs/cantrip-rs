@@ -1,0 +1,59 @@
+# Nest of Scarabs: "on a creature". On turn 3 Contagion Clasp puts a -1/-1 counter on Bot1's animated Mishra's Factory: one Insect. On turn 5 the
+# Factory is only a land, and proliferating gives it a second -1/-1 counter: no Insect.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Nest of Scarabs
+Mishra's Factory
+Contagion Clasp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Nest of Scarabs.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Contagion Clasp.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Factory.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Insect Token.Token = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mishra's Factory.Types = Land
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Contagion Clasp.Activate(Ability: Proliferate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mishra's Factory)
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mishra's Factory.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield = Contagion Clasp; Forest; Insect Token; Mishra's Factory; Mox Jet; Mox Pearl; Mox Ruby; Nest of Scarabs

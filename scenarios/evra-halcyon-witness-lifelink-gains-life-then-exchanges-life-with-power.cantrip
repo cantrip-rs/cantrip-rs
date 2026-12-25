@@ -1,0 +1,49 @@
+# Evra, Halcyon Witness {4}{W}{W} 4/4 Legendary Creature with lifelink and "{4}: Exchange your life total with Evra's power."
+# Bot1 pays for Evra on turn 1 with two Black Lotuses (six mana). On turn 3 Evra attacks unblocked, lifelink gains 4 (20 to 24).
+# After combat, Evra's ability costs {4}: a third Lotus (three mana) alone is refused; with a Plains as the fourth mana it resolves,
+# and Bot1's life total becomes Evra's power (4) while Evra's power becomes the old life total (24).
+
+[Bot1 Deck]
+Evra, Halcyon Witness
+Black Lotus x3
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Evra, Halcyon Witness.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Evra, Halcyon Witness > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 24
+? Bot2.Life = 16
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Evra, Halcyon Witness.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Evra, Halcyon Witness.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 4
+Bot1.Battlefield.Evra, Halcyon Witness.Power = 24
+Bot2.Life = 16

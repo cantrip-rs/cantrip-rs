@@ -1,0 +1,29 @@
+# Psychic Membrane has defender, so it can't attack (CR 702.3b). It has been under Bot1's control since turn 1, as has
+# Memnite, which can.
+
+[Bot1 Deck]
+Black Lotus
+Psychic Membrane
+Memnite
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Psychic Membrane.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Psychic Membrane > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Psychic Membrane.Tapped = false
+Bot2.Life = 19

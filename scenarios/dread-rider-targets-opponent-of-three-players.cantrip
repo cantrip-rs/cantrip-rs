@@ -1,0 +1,49 @@
+# Dread Rider in a game of three: "Target opponent" is Bot3. Bot1 pays {1}{B} with two Swamps and exiles Moriok Replica from the graveyard;
+# Bot3 loses 3 (20 to 17), while Bot2 stays at 20. The Replica was put into the graveyard by a sacrifice paid on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Moriok Replica
+Dread Rider
+Swamp
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Moriok Replica.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Moriok Replica.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dread Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Dread Rider.Activate(Bot3)
+Bot1.Choose(Moriok Replica)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 17
+? Bot2.Life = 20

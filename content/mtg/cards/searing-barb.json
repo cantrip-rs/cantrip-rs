@@ -1,0 +1,6 @@
+{
+  "name": "Searing Barb",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Searing Barb deals 2 damage to any target. If it's a creature, it can't block this turn. Incubate 1. (Create an Incubator token with a +1/+1 counter on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)"
+}

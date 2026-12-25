@@ -1,0 +1,8 @@
+{
+  "name": "Cleric of the Forward Order",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you gain 2 life for each creature you control named Cleric of the Forward Order."
+}

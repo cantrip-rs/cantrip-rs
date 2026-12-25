@@ -1,0 +1,11 @@
+{
+  "name": "Cinder Wall",
+  "manaCost": "{R}",
+  "type": "Creature — Wall",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Defender\nWhen this creature blocks, destroy it at end of combat.",
+  "keywords": [
+    "Defender"
+  ]
+}

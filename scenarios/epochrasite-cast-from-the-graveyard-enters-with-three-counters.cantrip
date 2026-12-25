@@ -1,0 +1,42 @@
+# Epochrasite, "This creature enters with three +1/+1 counters on it if you didn't cast it from your hand." Bot2's Thoughtseize makes
+# Bot1 discard Epochrasite on turn 2. On turn 3 Bot1 casts Yawgmoth's Will and then casts Epochrasite from the graveyard. Not cast
+# from the hand, it enters with three +1/+1 counters: a 1/1 becomes a 4/4 (CR 614.1c).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Yawgmoth's Will
+Epochrasite
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Thoughtseize
+Swamp x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Thoughtseize.Cast(Bot1)
+Bot2.Choose(Epochrasite)
+[T3 Bot1.Main1]
+Bot1.Hand.Yawgmoth's Will.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Epochrasite.Cast
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Epochrasite.Power = 4
+Bot1.Battlefield.Epochrasite.Toughness = 4

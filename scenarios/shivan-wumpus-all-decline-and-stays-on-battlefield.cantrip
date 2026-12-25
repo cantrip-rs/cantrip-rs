@@ -1,0 +1,41 @@
+# Shivan Wumpus {3}{R} 6/6 Trample: "When this creature enters, any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library."
+# Bot1 controls it and Bot2 also has lands, and both decline, so nothing is sacrificed and the Wumpus stays on the battlefield (CR 101.4, 608.2d).
+
+[Bot1 Deck]
+Mountain x5
+Shivan Wumpus
+Mountain x20
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shivan Wumpus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Choose()
+
+[Expect]
+Bot1.Battlefield.Shivan Wumpus.Power = 6
+Bot2.Battlefield.Count = 3

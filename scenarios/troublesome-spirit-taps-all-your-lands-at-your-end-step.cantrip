@@ -1,0 +1,51 @@
+# Troublesome Spirit: Bot1 casts it on turn 3 with two Islands and two Mox Sapphires and it attacks in the air on turn 5 (flying).
+# Bot2's Island stays untapped through Bot2's own turn-4 end step, where the Spirit's trigger does not fire (it is "your end
+# step"). At Bot1's turn-5 end step both of Bot1's Islands are tapped, while its Mox Sapphires (not lands) stay untapped and
+# Bot2's Island, which Bot1 does not control, is left alone.
+[Bot1 Deck]
+Troublesome Spirit
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Troublesome Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Troublesome Spirit.Keywords = Flying
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+? Bot2.Battlefield.Island.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Attack(Troublesome Spirit > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Island#1.Tapped = true
+Bot1.Battlefield.Island#2.Tapped = true
+Bot1.Battlefield.Mox Sapphire#1.Tapped = false
+Bot1.Battlefield.Mox Sapphire#2.Tapped = false
+Bot2.Battlefield.Island.Tapped = false

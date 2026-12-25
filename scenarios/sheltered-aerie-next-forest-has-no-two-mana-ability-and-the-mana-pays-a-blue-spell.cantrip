@@ -1,0 +1,37 @@
+# Sheltered Aerie: "Enchanted land has '{T}: Add two mana of any one color.'" (CR 613.1f, 106.4). The Forest next to the enchanted one
+# has no such ability: refused on turn 3. The enchanted Forest taps for two blue mana, and they pay exactly for a blue Plated
+# Seastrider ({U}{U}), leaving the pool empty.
+
+[Bot1 Deck]
+Sheltered Aerie
+Black Lotus
+Plated Seastrider
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sheltered Aerie.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Forest#2.Activate(Ability: Add two mana of any one color)
+Bot1.Battlefield.Forest#1.Activate(Ability: Add two mana of any one color; Color: Blue)
+? Bot1.Mana = {U}{U}
+Bot1.Hand.Plated Seastrider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sheltered Aerie.AttachedTo = Forest
+Bot1.Battlefield.Plated Seastrider.Power = 1

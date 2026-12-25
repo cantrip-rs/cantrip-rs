@@ -1,0 +1,51 @@
+# Angel of Destiny has flying (CR 702.9b): Bot2's Grizzly Bears cannot block it, so both of its double-strike hits reach Bot2. Each hit gains
+# Bot1 2 and Bot2 2 (CR 510.2): Bot1 goes 20 -> 24 and Bot2 stays at 20. If the Bears could block, Bot1 would stay at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Angel of Destiny
+Plains x16
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Angel of Destiny)
+! Bot2.Block(Grizzly Bears > Angel of Destiny)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20

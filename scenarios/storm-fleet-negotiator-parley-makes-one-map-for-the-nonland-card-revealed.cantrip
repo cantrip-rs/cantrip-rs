@@ -1,0 +1,45 @@
+# Storm Fleet Negotiator (2/2 flier, {2}{U}): Parley on attack. Turn 1 Bot1 casts it with three moxen. Turn 3 it attacks an empty
+# board: each player reveals a top card. Bot1's reveal (under the turn-3 draw filler) is a Lightning Bolt, nonland: one Map token.
+# Bot2's reveal is an Island, a land: no Map for it. Then each player draws: Bot1 draws the Bolt, Bot2 draws its Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Storm Fleet Negotiator
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Storm Fleet Negotiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Storm Fleet Negotiator > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Pearl; Storm Fleet Negotiator; Map Token
+Bot1.Battlefield.Map Token.Tapped = false
+Bot1.Revealed = Lightning Bolt
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 5

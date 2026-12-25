@@ -1,0 +1,57 @@
+# "{2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power": on Bot1's turn 15 five of its eight Forests are
+# tapped for mana that empties at the end of the main phase, leaving three untapped: one mana short of {2}{G}{G}, so the ability is
+# refused. On turn 17 eight Forests pay for it; X is 4 as it resolves, so Chameleon Colossus is 8/8. The pump is over on turn 19.
+
+[Bot1 Deck]
+Chameleon Colossus
+Forest x14
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chameleon Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chameleon Colossus.Power = 4
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Chameleon Colossus.Activate(Cost: short)
+? Bot1.Battlefield.Chameleon Colossus.Power = 4
+[T17 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Chameleon Colossus.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chameleon Colossus.Power = 8
+? Bot1.Battlefield.Chameleon Colossus.Toughness = 8
+[T19 Bot1.Main1]
+? Bot1.Battlefield.Chameleon Colossus.Power = 4

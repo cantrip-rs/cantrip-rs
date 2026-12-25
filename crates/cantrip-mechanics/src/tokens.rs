@@ -236,6 +236,25 @@ pub static YOUNG_HERO_ROLE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// A Virtuous Role token (CR 111.10p, 303.7): "a colorless Aura Role enchantment token named Virtuous with enchant creature and
+/// 'Enchanted creature gets +1/+1 for each enchantment you control.'" Ellivere of the Wild Court makes it, attached to a creature
+/// (`create_role`). The count is the enchantments its controller controls, the Role itself among them (CR 613.4c).
+pub static VIRTUOUS_ROLE: CardDef = CardDef {
+    name: "Virtuous",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Enchantment]),
+    subtypes: SubtypeSet::of(&[Subtype::Aura, Subtype::Role]),
+    enchant: Some(crate::targets::CREATURE),
+    statics: &[static_ability(
+        Layer::PtModify,
+        crate::attach::attached_object,
+        crate::statics::plus_one_plus_one_per_enchantment_you_control,
+        "Enchanted creature gets +1/+1 for each enchantment you control.",
+    )],
+    text: "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control.",
+    ..CardDef::BLANK
+};
+
 /// "Create a [Role] token attached to [a creature]" (CR 111.10j-r, 303.7, 303.4): a Role token `role` under `controller`,
 /// entering attached to `creature`, which the effect names and does not target; not created if the Role could not
 /// enchant it (CR 303.4i). If `controller` already controls a Role on it, the state-based action puts the older one into
@@ -254,15 +273,19 @@ pub fn create_roles(g: &mut dyn Game, role: &'static CardDef, controller: Player
     g.create_tokens_attached(&tokens)
 }
 
-fn draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.draw(item.controller, 1);
+/// "Create a [Role] token attached to [target creature]" (CR 111.10j-r, 303.7): `create_role` for the item's controller on the creature
+/// its first target names; none when no target was chosen or it is no longer legal (CR 608.2b). Ellivere of the Wild Court, Giant
+/// Inheritance, Syr Armont, the Redeemer and Guard Change (Ferocious Werefox) print it.
+pub fn create_role_on_first_target(g: &mut dyn Game, item: &StackItem, role: &'static CardDef) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    create_role(g, role, item.controller, creature)?;
     Ok(())
 }
 
 /// A colorless Clue artifact token with "{2}, Sacrifice this token: Draw a card." (CR 111.10f).
 pub static CLUE: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact]),
-    abilities: &[ability(cost("{2}").and(SACRIFICE_THIS), draw_a_card, "{2}, Sacrifice this token: Draw a card.")],
+    abilities: &[ability(cost("{2}").and(SACRIFICE_THIS), crate::effects::draw_a_card, "{2}, Sacrifice this token: Draw a card.")],
     text: "{2}, Sacrifice this token: Draw a card.",
     ..token!(Clue)
 };
@@ -287,6 +310,14 @@ pub static TREASURE: CardDef = CardDef {
 pub fn create_treasure(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend> {
     create_by_rule(g, controller, &TREASURE, 1, false)?;
     Ok(())
+}
+
+/// "You lose 1 life and create a Treasure token" (CR 119.3): the life is lost, not damage dealt, and the Treasure is made after it.
+/// `controller` is the ability's controller, whoever the "you" of the card is. Namazu Trader, Lotho, Corrupt Shirriff and Life
+/// Insurance print it.
+pub fn lose_one_life_and_create_a_treasure(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend> {
+    g.lose_life(controller, 1);
+    create_treasure(g, controller)
 }
 
 /// The Treasures `player` controls, token or not (CR 205.3g: Treasure is an artifact type), through the layers. Smaug the
@@ -320,7 +351,7 @@ pub fn create_tapped_powerstone(g: &mut dyn Game, controller: PlayerId) -> Resul
 /// A colorless Blood artifact token with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card." (CR 111.10g).
 pub static BLOOD: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact]),
-    abilities: &[ability(cost("{1}, {T}").and(SACRIFICE_THIS).and(discard_cards(1)), draw_a_card, "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")],
+    abilities: &[ability(cost("{1}, {T}").and(SACRIFICE_THIS).and(discard_cards(1)), crate::effects::draw_a_card, "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")],
     text: "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.",
     ..token!(Blood)
 };
@@ -329,6 +360,13 @@ pub static BLOOD: CardDef = CardDef {
 pub fn investigate(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend> {
     create_by_rule(g, controller, &CLUE, 1, false)?;
     Ok(())
+}
+
+/// "Investigate twice" as an effect (CR 701.16a): two investigations, one after the other, each making one Clue. Detective's Satchel,
+/// Ezrim, Agency Chief, Constable Odo and Wavesifter print it.
+pub fn investigate_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    investigate(g, item.controller)?;
+    investigate(g, item.controller)
 }
 
 fn put_plus_one_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -435,6 +473,15 @@ pub static SNAKE_DEATHTOUCH: CardDef = CardDef {
     ..token!(Snake)
 };
 
+/// The 1/1 green Snake creature token (CR 111.1). Cobra Trap and Snake Basket make it; the card files list it in their `EXTRA`.
+pub static SNAKE_1_1: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Snake)
+};
+
 /// A 1/1 blue Squid creature token with islandwalk (CR 111.4, 702.14). Chasm Skulker and Coral Barrier make it.
 pub static SQUID_ISLANDWALK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Blue)),
@@ -468,6 +515,26 @@ pub static DJINN_MONK: CardDef = CardDef {
     ..token!(Djinn Monk)
 };
 
+/// The 2/2 blue Drake creature token with flying (CR 111.4, 702.9). Drake Hatcher and Drake Haven make it.
+pub static DRAKE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Drake)
+};
+
+/// The 3/3 blue Illusion Villain creature token (CR 111.4). Mysterio, Master of Illusion and Mysterio's Mirage make it.
+pub static ILLUSION_VILLAIN: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Illusion Villain)
+};
+
 /// A 2/2 white Knight creature token (CR 111.4). Battle Menu and Dion, Bahamut's Dominant make it.
 pub static KNIGHT_2_2_WHITE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
@@ -477,10 +544,29 @@ pub static KNIGHT_2_2_WHITE: CardDef = CardDef {
     ..token!(Knight)
 };
 
+/// "Create a 2/2 white Knight creature token with vigilance." (CR 111.1, 702.20): one `KNIGHT` under `item`'s controller, the card
+/// file listing it in its `EXTRA`. Gallant Cavalry, Valorous Steed and Basri's Lieutenant print it.
+pub fn create_a_knight(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &KNIGHT, 1)?;
+    Ok(())
+}
+
 /// A 2/2 white Knight creature token with vigilance (CR 111.4). Doom Foretold, Gallant Cavalry, Hopeful Vigil, Valorous Steed and
 /// Banish into Fable make it.
 pub static KNIGHT: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Vigilance]),
+    text: "Vigilance",
+    ..token!(Knight)
+};
+
+/// A 2/2 white and blue Knight creature token with vigilance (CR 111.4). Invasion of Belenon and Invasion of New Phyrexia make
+/// it. It shares its name with the white [`KNIGHT`].
+pub static KNIGHT_WHITE_BLUE: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Blue).0)),
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(2),
     toughness: Some(2),
@@ -527,6 +613,13 @@ pub static FIREBENDING_SOLDIER: CardDef = CardDef {
     ..token!(Soldier)
 };
 
+/// "Create a 2/2 red Soldier creature token with firebending 1." (CR 111.1) as an effect: one `FIREBENDING_SOLDIER` under `item`'s
+/// controller, the card file listing it in its `EXTRA`. Cruel Administrator, Firebender Ascension and Fire Nation Occupation print it.
+pub fn create_a_firebending_soldier(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &FIREBENDING_SOLDIER, 1)?;
+    Ok(())
+}
+
 /// A 1/1 red Monk creature token with prowess. Crescent Island Temple and Jaya, Fiery Negotiator make it.
 pub static RED_MONK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
@@ -571,12 +664,39 @@ pub static DOOMBOT: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// The 2/2 colorless Robot Villain artifact creature token (CR 111.4: named for its subtypes). Ultron Drone and Ultron, Unlimited
+/// make it.
+pub static ROBOT_VILLAIN: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Robot Villain)
+};
+
 /// A colorless 3/3 Golem artifact creature token. Legion Extruder and Sandstorm Salvager make it.
 pub static GOLEM: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
     power: Some(3),
     toughness: Some(3),
     ..token!(Golem)
+};
+
+/// The 3/3 colorless Phyrexian Golem artifact creature token. Phyrexian Triniform and Splicer's Skill make it.
+pub static PHYREXIAN_GOLEM: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Phyrexian Golem)
+};
+
+/// The 4/3 blue Salamander Warrior creature token. Amphin Mutineer makes it.
+pub static SALAMANDER_WARRIOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(3),
+    ..token!(Salamander Warrior)
 };
 
 /// The 1/1 colorless Gnome artifact creature token. Cosmium Kiln and The Golden-Gear Colossus make it.
@@ -642,6 +762,15 @@ pub static GREEN_DINOSAUR_TRAMPLE: CardDef = CardDef {
     ..GREEN_DINOSAUR
 };
 
+/// The 3/3 green Centaur creature token (CR 111.1, 111.4). Vitu-Ghazi Guildmage, Coursers' Accord and Alive // Well make it.
+pub static GREEN_CENTAUR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Centaur)
+};
+
 /// The 3/2 colorless Vehicle artifact token with crew 1 (CR 111, 301.7, 702.122). Chandra, Spark Hunter and Mu Yanling, Wind Rider
 /// make it.
 pub static VEHICLE_CREW_1: CardDef = CardDef {
@@ -695,6 +824,21 @@ pub static CONSTRUCT: CardDef = CardDef {
     ..token!(Construct)
 };
 
+/// The 1/1 colorless Construct artifact creature token (CR 111.4). Oni-Cult Anvil and Nimblewright Schematic make it.
+pub static CONSTRUCT_1_1: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Construct)
+};
+
+/// "Create a 1/1 colorless Construct artifact creature token." (CR 111.1) as an effect: one `CONSTRUCT_1_1` under the controller of the
+/// resolving ability or trigger, as it resolves (CR 603.3a). Oni-Cult Anvil and Nimblewright Schematic print it.
+pub fn create_a_construct_1_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &CONSTRUCT_1_1, 1)?;
+    Ok(())
+}
+
 /// The 0/0 colorless Phyrexian artifact creature an Incubator transforms into (CR 111.10i).
 pub static PHYREXIAN: CardDef = CardDef {
     name: "Phyrexian Token",
@@ -709,6 +853,17 @@ pub static PHYREXIAN: CardDef = CardDef {
 fn transform_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.transform_by(item.object, item)
 }
+
+/// The 6/12 colorless Construct artifact creature token with trample (CR 111.1). Ancient Stone Idol and Stone Idol Trap make it.
+pub static CONSTRUCT_6_12_TRAMPLE: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(6),
+    toughness: Some(12),
+    keywords: Keywords::of(&[Keyword::Trample]),
+    text: "Trample",
+    ..token!(Construct)
+};
 
 /// The double-faced Incubator artifact token (CR 111.10i, 701.53b): "{2}: Transform this token." Its counters are
 /// those it was created with (`incubate`). A user lists this and `PHYREXIAN` in its `EXTRA`.
@@ -729,19 +884,44 @@ pub fn incubate(g: &mut dyn Game, controller: PlayerId, n: i32) -> Result<(), Su
     Ok(())
 }
 
-/// "When this token dies, you gain 1 life."
-fn gain_a_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.gain_life(item.controller, 1);
-    Ok(())
+/// "Incubate N" for a card whose effect names its number once (CR 701.53a): `incubate` with the N a constant, so the card's
+/// file reads `incubate_n::<3>`. The number is the one the ability prints; the controller is the ability's (CR 608.2c).
+/// Compleated Huntmaster, Merciless Repurposing and Eyes of Gitaxias print three; Converter Beast five.
+pub fn incubate_n<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    incubate(g, item.controller, N)
 }
 
-/// The 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+/// "An Incubator token" (CR 111.10i, 111.1): a token with the Incubator subtype, as it is now. A card that became a copy of an
+/// Incubator is no token, and a transformed Incubator shows its back face, a Phyrexian artifact creature that is no Incubator (CR
+/// 701.53b). Elvish Vatkeeper, Progenitor Exarch and Sunder the Gateway print it.
+pub fn is_incubator_token(q: &dyn Query, id: ObjectId) -> bool {
+    q.obj(id).token && q.chars(id).has_subtype(Subtype::Incubator)
+}
+
+/// "Target Incubator token you control" (CR 115.1): `is_incubator_token` on the battlefield, under the ability's controller.
+/// Elvish Vatkeeper and Progenitor Exarch print it.
+fn incubator_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if crate::targets::permanent(q, id) && q.controller(id) == asker.controller && is_incubator_token(q, id))
+}
+
+pub const INCUBATOR_YOU_CONTROL: TargetSpec = target(incubator_you_control_filter);
+
+/// "Transform target Incubator token you control" (CR 701.27a): the target, if it is still a legal target as this resolves
+/// (CR 608.2b), transforms. Nothing when it has left or has already transformed; the Incubator that is not there is no
+/// Phyrexian to make.
+pub fn transform_target_incubator(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(incubator) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.transform_by(incubator, item)
+}
+
+/// "When this token dies, you gain 1 life."
+/// The 1/1 black and green Pest creature token with that ability.
 pub static PEST: CardDef = CardDef {
     colors: Some(ColorSet(0b10100)),
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),
-    abilities: &[triggered(crate::triggers::THIS_DIES, gain_a_life, "When this token dies, you gain 1 life.")],
+    abilities: &[triggered(crate::triggers::THIS_DIES, crate::effects::gain_life_amount::<1>, "When this token dies, you gain 1 life.")],
     text: "When this token dies, you gain 1 life.",
     ..token!(Pest)
 };
@@ -764,12 +944,6 @@ pub static WIZARD: CardDef = CardDef {
     ..token!(Wizard)
 };
 
-/// "Whenever this token attacks, you gain 1 life."
-fn gain_a_life_on_attack(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.gain_life(item.controller, 1);
-    Ok(())
-}
-
 /// The 1/1 black and green Pest creature token with "Whenever this token attacks, you gain 1 life." Moseo, Vein's New Dean makes
 /// it; the Pest with "When this token dies, you gain 1 life" is `PEST`.
 pub static PEST_THAT_GAINS_LIFE_ON_ATTACK: CardDef = CardDef {
@@ -777,7 +951,7 @@ pub static PEST_THAT_GAINS_LIFE_ON_ATTACK: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),
-    abilities: &[triggered(crate::triggers::THIS_ATTACKS, gain_a_life_on_attack, "Whenever this token attacks, you gain 1 life.")],
+    abilities: &[triggered(crate::triggers::THIS_ATTACKS, crate::effects::gain_life_amount::<1>, "Whenever this token attacks, you gain 1 life.")],
     text: "Whenever this token attacks, you gain 1 life.",
     ..token!(Pest)
 };
@@ -848,6 +1022,15 @@ pub fn create_equal_to_its_power(g: &mut dyn Game, item: &StackItem, def: &'stat
     if power > 0 {
         create(g, item.controller, def, power)?;
     }
+    Ok(())
+}
+
+/// "Create a [token], a [token], and a [token]" (CR 111.1, 111.2): one of each of `defs`, all different, under `item`'s controller.
+/// One instruction makes them, so they are created together and what looks at "one or more tokens" sees one event (CR 603.2c, 614.1a).
+/// Wurmcoil Engine, Triplicate Titan and Polukranos Reborn print it with two or three.
+pub fn create_one_of_each(g: &mut dyn Game, item: &StackItem, defs: &[&'static CardDef]) -> Result<(), Suspend> {
+    let tokens: Vec<(CardId, PlayerId)> = defs.iter().map(|def| (g.card_id(def), item.controller)).collect();
+    g.create_tokens_together(&tokens)?;
     Ok(())
 }
 
@@ -1015,6 +1198,18 @@ pub static RHINO_WARRIOR: CardDef = CardDef {
     ..token!(Rhino Warrior)
 };
 
+/// The 4/4 green Rhino creature token with trample. Horncaller's Chant and Ghired, Conclave Exile make it. It is not the 4/4 Rhino
+/// Warrior of [`RHINO_WARRIOR`], which has no trample.
+pub static RHINO: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(4),
+    keywords: Keywords::of(&[Keyword::Trample]),
+    text: "Trample",
+    ..token!(Rhino)
+};
+
 /// The 2/2 white Ox creature token. Bovine Intervention and Bruse Tarl, Roving Rancher make it.
 pub static OX: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
@@ -1078,12 +1273,35 @@ pub static BLACK_RED_GOBLIN: CardDef = CardDef {
     ..token!(Goblin)
 };
 
+/// The 1/1 red Satyr creature token with "This token can't block." (CR 111.1, 509.1b). Satyr's Cunning and Anax, Hardened in the
+/// Forge make it.
+pub static SATYR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::CantBlock]),
+    text: "This token can't block.",
+    ..token!(Satyr)
+};
+
 /// The 1/1 red Phyrexian Goblin creature token. Charforger, Chimney Rabble and Gleeful Demolition make it.
 pub static PHYREXIAN_GOBLIN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),
+    ..token!(Phyrexian Goblin)
+};
+
+/// The 1/1 red Phyrexian Goblin creature token with haste (CR 111.1, 111.4). Chancellor of the Forge makes it.
+pub static PHYREXIAN_GOBLIN_HASTE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Haste]),
+    text: "Haste",
     ..token!(Phyrexian Goblin)
 };
 
@@ -1126,6 +1344,15 @@ pub static ZOMBIE_ROGUE: CardDef = CardDef {
     power: Some(2),
     toughness: Some(2),
     ..token!(Zombie Rogue)
+};
+
+/// The 2/2 black Zombie Berserker creature token (CR 111.4). Rise of the Dread Marn and Deathknell Berserker make it.
+pub static ZOMBIE_BERSERKER: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Zombie Berserker)
 };
 
 /// The 2/2 black Zombie Druid creature token (CR 111.1, 111.4). Essence Anchor, Adorned Crocodile, Sultai Monument, Teval's
@@ -1189,6 +1416,14 @@ pub static VILLAIN_2_1_BLACK_MENACE: CardDef = CardDef {
     ..token!(Villain)
 };
 
+/// "Create a 2/1 black Villain creature token with menace" / "create `COUNT` 2/1 black Villain creature tokens with menace" (CR 111.1):
+/// `COUNT` of `VILLAIN_2_1_BLACK_MENACE` at once under `item`'s controller, the card file listing it in its `EXTRA`. Agents of HYDRA,
+/// Madame Hydra and Minotaur, Roxxon CEO print one; Avengers Under Siege two.
+pub fn create_villains<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &VILLAIN_2_1_BLACK_MENACE, COUNT)?;
+    Ok(())
+}
+
 /// The 3/3 black Wraith creature token with menace. In the Darkness Bind Them and Lord of the Nazgûl make it.
 pub static WRAITH_3_3_BLACK_MENACE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
@@ -1198,6 +1433,17 @@ pub static WRAITH_3_3_BLACK_MENACE: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::Menace]),
     text: "Menace",
     ..token!(Wraith)
+};
+
+/// The 1/3 white Wall creature token with defender. Rampart Architect makes it.
+pub static WALL_1_3_WHITE_DEFENDER: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(3),
+    keywords: Keywords::of(&[Keyword::Defender]),
+    text: "Defender",
+    ..token!(Wall)
 };
 
 /// The 0/4 colorless Wall creature token with defender. Doctor Spectrum, Super-Skrull, The Fantastic Four, Wall Off and
@@ -1221,6 +1467,24 @@ pub static SOLDIER: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Soldier)
 };
+
+/// The 1/1 white Soldier creature token with lifelink (CR 111.4, 702.15). Merry, Warden of Isengard and Haazda Marshal make it
+/// (`create_a_soldier_with_lifelink`).
+pub static SOLDIER_LIFELINK: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Lifelink]),
+    text: "Lifelink",
+    ..token!(Soldier)
+};
+
+/// "Create a 1/1 white Soldier creature token with lifelink" (CR 111.1): one `SOLDIER_LIFELINK` under the ability's controller.
+/// Merry, Warden of Isengard and Haazda Marshal print it; each lists `tokens::SOLDIER_LIFELINK` in its `EXTRA`.
+pub fn create_a_soldier_with_lifelink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SOLDIER_LIFELINK, 1).map(drop)
+}
 
 /// The 1/1 colorless Soldier artifact creature token (CR 111.4). Scrapwork Cohort ("When this creature enters, create a 1/1
 /// colorless Soldier artifact creature token") and Platoon Dispenser ("{3}{W}: Create a 1/1 colorless Soldier artifact creature
@@ -1294,6 +1558,15 @@ pub fn create_a_3_3_elephant(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     Ok(())
 }
 
+/// The 3/2 colorless Eldrazi Horror creature token (CR 111.4). Wharf Infiltrator and Hanweir, the Writhing Township make it.
+pub static ELDRAZI_HORROR: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(2),
+    ..token!(Eldrazi Horror)
+};
+
 /// The 10/10 colorless Eldrazi creature token. Idol of Oblivion, Desolation Twin and Ulamog's Dreadsire make it.
 pub static ELDRAZI_10_10: CardDef = CardDef {
     colors: Some(ColorSet::NONE),
@@ -1318,9 +1591,35 @@ pub static ELDRAZI_SPAWN: CardDef = CardDef {
 /// ability (CR 111.1): one `ELDRAZI_SPAWN` under `item`'s controller, the card file listing it in its `EXTRA`. Glaring
 /// Fleshraker, Nest Invader, Idol of False Gods and Propagator Drone print it.
 pub fn create_an_eldrazi_spawn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    create(g, item.controller, &ELDRAZI_SPAWN, 1)?;
+    create_eldrazi_spawns::<1>(g, item)
+}
+
+/// "Create `COUNT` 0/1 colorless Eldrazi Spawn creature tokens. They have "Sacrifice this token: Add {C}."" (CR 111.1, 111.4): all
+/// made at once under `item`'s controller. Corpsehatch makes two, Essence Feed three and Skittering Invasion five;
+/// `create_an_eldrazi_spawn` is the one-token case.
+pub fn create_eldrazi_spawns<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ELDRAZI_SPAWN, COUNT)?;
     Ok(())
 }
+
+/// "Create `COUNT` 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."" (CR 111.1, 111.4): all
+/// made at once under `item`'s controller. Eldrazi Confluence makes one and Spawning Bed three.
+pub fn create_eldrazi_scions<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ELDRAZI_SCION, COUNT)?;
+    Ok(())
+}
+
+/// The 1/1 colorless Eldrazi Scion creature token with "Sacrifice this token: Add {C}." (CR 111.4, 605.1a). Spawning Bed and
+/// Eldrazi Confluence make it.
+pub static ELDRAZI_SCION: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::C), "Sacrifice this token: Add {C}.")],
+    text: "Sacrifice this token: Add {C}.",
+    ..token!(Eldrazi Scion)
+};
 
 /// The 2/2 red Mutant creature token. Jennika, Bad Apple Big Sister, Mighty Mutanimals, Sally Pride, Slash, Turtle Blimp, Wooden
 /// Cane, Old Hob and Splinter & Leo make it.
@@ -1394,6 +1693,13 @@ pub static ANGEL: CardDef = CardDef {
     ..token!(Angel)
 };
 
+/// "Create a 4/4 white Angel creature token with flying and vigilance." (CR 111.1) as an effect: one `ANGEL` under `item`'s controller, the
+/// card file listing it in its `EXTRA`. Resplendent Angel and Historian's Boon print it.
+pub fn create_an_angel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ANGEL, 1)?;
+    Ok(())
+}
+
 /// The 4/4 white Angel creature token with flying (CR 111.4), no vigilance: it shares its name with [`ANGEL`]. Ob Nixilis, the
 /// Ascended and Court of Grace make it.
 pub static WHITE_FLYING_ANGEL: CardDef = CardDef {
@@ -1404,6 +1710,13 @@ pub static WHITE_FLYING_ANGEL: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::Flying]),
     ..token!(Angel)
 };
+
+/// "Create a 4/4 white Angel creature token with flying." (CR 111.1) as an effect: one `WHITE_FLYING_ANGEL` under `item`'s controller,
+/// the card file listing it in its `EXTRA`. Sigil of the Empty Throne and Angelic Accord print it.
+pub fn create_a_white_flying_angel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WHITE_FLYING_ANGEL, 1)?;
+    Ok(())
+}
 
 /// The 2/1 green Spider creature token with reach. Spiders-Man, Heroic Horde and Peter Parker make it.
 pub static SPIDER: CardDef = CardDef {
@@ -1435,6 +1748,13 @@ pub static SPIDER_1_2: CardDef = CardDef {
     ..token!(Spider)
 };
 
+/// "Create a 1/2 green Spider creature token with reach." (CR 111.1, 702.17): one `SPIDER_1_2` under `item`'s controller, the card
+/// file listing it in its `EXTRA`. Arasta of the Endless Web and Brood Weaver print it.
+pub fn create_a_1_2_spider(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SPIDER_1_2, 1)?;
+    Ok(())
+}
+
 /// The 1/1 green and white Human Citizen creature token. Silk, Web Weaver and News Helicopter make it.
 pub static HUMAN_CITIZEN: CardDef = CardDef {
     colors: Some(ColorSet(0b10001)),
@@ -1447,6 +1767,15 @@ pub static HUMAN_CITIZEN: CardDef = CardDef {
 /// The 1/1 white Human creature token. Adeline, Resplendent Cathar and Castle Ardenvale make it.
 pub static HUMAN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Human)
+};
+
+/// The 1/1 red Human creature token (CR 111.4). Hanweir Garrison makes it, and Thatcher Revolt and Stensia Uprising print it.
+pub static HUMAN_1_1_RED: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),
@@ -1482,6 +1811,15 @@ pub static CAT: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// A 2/2 green Cat creature token (CR 111). Esika's Chariot and Jolrael, Mwonvuli Recluse create this exact token.
+pub static CAT_GREEN: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Cat)
+};
+
 /// "Create [COUNT] 1/1 white Cat creature tokens with lifelink" (CR 701.7, 111.1): every token is made at once, as one event,
 /// under the ability's controller, the card file listing `CAT_LIFELINK` in its `EXTRA`. Basri, Tomorrow's Champion makes one;
 /// Cubwarden and Regal Caracal make two.
@@ -1501,6 +1839,15 @@ pub static CAT_LIFELINK: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// A 3/3 green Raccoon creature token (CR 111). Gourmand's Talent's level 2 ability creates this exact token.
+pub static RACCOON: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Raccoon)
+};
+
 /// A 1/1 white Vampire creature token with lifelink (CR 111). Preacher of the Schism and Charismatic Conqueror create this exact
 /// token (Legion's Landing, Martyr of Dusk, Mavren Fein, Paladin of the Bloodstained and Squire's Devotion print it too).
 pub static VAMPIRE_LIFELINK: CardDef = CardDef {
@@ -1511,6 +1858,13 @@ pub static VAMPIRE_LIFELINK: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::Lifelink]),
     ..token!(Vampire)
 };
+
+/// "Create a 1/1 white Vampire creature token with lifelink." (CR 111.1): one `VAMPIRE_LIFELINK` under `item`'s controller, the card
+/// file listing it in its `EXTRA`. Preacher of the Schism and Martyr of Dusk print it.
+pub fn create_a_vampire_lifelink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &VAMPIRE_LIFELINK, 1)?;
+    Ok(())
+}
 
 /// A 1/1 white and black Vampire creature token with lifelink (CR 111). Edgar Markov's Coffin and Glass-Cast Heart create this
 /// exact token. It shares its name with the white-only [`VAMPIRE_LIFELINK`] but is another token definition.
@@ -1543,6 +1897,18 @@ pub fn create_a_vampire_2_2_with_flying(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+/// The 4/3 white and black Vampire Demon creature token with flying (CR 111.4). Vito, Fanatic of Aclazotz, Canonized in Blood and
+/// Promise of Aclazotz make it.
+pub static VAMPIRE_DEMON: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Black).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(3),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Vampire Demon)
+};
+
 /// A 1/2 white Moogle creature token with lifelink (CR 111). Moogles' Valor and Mog, Moogle Warrior create this exact token.
 pub static MOOGLE_1_2_LIFELINK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
@@ -1567,6 +1933,14 @@ pub static AXE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Create a 1/1 white Human Soldier creature token" / "create `COUNT` 1/1 white Human Soldier creature tokens" (CR 111.1): `COUNT` of
+/// `HUMAN_SOLDIER` at once under `item`'s controller, the card file listing it in its `EXTRA`. Garrison Cat, Protector of Gondor and
+/// Daysquad Marshal print one; Faramir, Steward of Gondor and Cosmogrand Zenith two.
+pub fn create_human_soldiers<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &HUMAN_SOLDIER, COUNT)?;
+    Ok(())
+}
+
 /// The 1/1 white Human Soldier creature token. Cosmogrand Zenith makes it, and recruit (CR 701.70a: The Queen of Dale) does.
 pub static HUMAN_SOLDIER: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
@@ -1575,6 +1949,23 @@ pub static HUMAN_SOLDIER: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Human Soldier)
 };
+
+/// The 2/1 red Dwarf Berserker creature token (CR 111.4, 205.3m). Dwarven Reinforcements creates two; Fearless Liberator's boast creates one.
+pub static DWARF_BERSERKER: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(1),
+    ..token!(Dwarf Berserker)
+};
+
+/// "Create [COUNT] 2/1 red Dwarf Berserker creature tokens" (CR 111.1) as an ability's or spell's whole effect: every token is made
+/// at once under the controller of the resolving object, the card file listing `DWARF_BERSERKER` in its `EXTRA`. Dwarven
+/// Reinforcements makes two; Fearless Liberator's boast makes one.
+pub fn create_dwarf_berserkers<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &DWARF_BERSERKER, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 green Forest Dryad land creature token (CR 111, 305.6: its Forest subtype gives it "{T}: Add {G}"). Autumn Willow,
 /// Harmony, Awaken the Woods, Jyoti, Moag Ancient and Staff of Titania create this exact token.
@@ -1750,6 +2141,21 @@ pub static CADET: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// The 0/1 white Goat creature token (CR 111.1). Woe Strider's enters ability and Trading Post's second ability make it.
+pub static GOAT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(1),
+    ..token!(Goat)
+};
+
+/// "Create a 0/1 white Goat creature token" (CR 111.1): one `GOAT` under `item`'s controller.
+pub fn create_a_goat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &GOAT, 1)?;
+    Ok(())
+}
+
 /// A 1/1 black Bat creature token with flying. Sanguine Evangelist and Aclazotz, Deepest Betrayal make it.
 pub static BAT: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
@@ -1759,6 +2165,14 @@ pub static BAT: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::Flying]),
     ..token!(Bat)
 };
+
+/// "Create `COUNT` 1/1 black Bat creature tokens with flying" (CR 111.1) for the ability's controller: the card file lists
+/// `tokens::BAT` in its `EXTRA`. Lunar Convocation, Sanguine Evangelist and Aclazotz, Deepest Betrayal (one) and Belfry Spirit
+/// (two) print it.
+pub fn create_bats<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &BAT, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 black Rat creature token (CR 111.1). Rat King, Verminister and Revenge of the Rats make it; the card file lists it
 /// in its `EXTRA`.
@@ -1868,6 +2282,14 @@ pub static WHITE_BLACK_FLYING_SPIRIT: CardDef = CardDef {
     ..token!(Spirit)
 };
 
+/// "Create a 1/1 white and black Spirit creature token with flying" (CR 111.1) for the ability's controller: the card file lists
+/// `tokens::WHITE_BLACK_FLYING_SPIRIT` in its `EXTRA`. Teysa, Opulent Oligarch, Kaya, Spirits' Justice and Knight of the Last
+/// Breath print it; afterlife's are the keyword's own (`afterlife::trigger`).
+pub fn create_a_white_and_black_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WHITE_BLACK_FLYING_SPIRIT, 1)?;
+    Ok(())
+}
+
 /// The X/X blue Spirit creature token with flying, its size given as it is made (`create_sized`). Unwilling Vessel and Misty
 /// Salon make it.
 pub static BLUE_FLYING_SPIRIT: CardDef = CardDef {
@@ -1901,6 +2323,13 @@ pub fn create_a_white_flying_spirit(g: &mut dyn Game, item: &StackItem) -> Resul
     Ok(())
 }
 
+/// "Create `COUNT` 1/1 white Spirit creature tokens with flying." (CR 111.1): `COUNT` of `WHITE_FLYING_SPIRIT` at once under `item`'s
+/// controller, the card file listing it in its `EXTRA`. Lingering Souls and Mausoleum Guard print two.
+pub fn create_white_flying_spirits<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WHITE_FLYING_SPIRIT, COUNT)?;
+    Ok(())
+}
+
 /// The 1/1 white Bird creature token with flying. Wingblade Disciple, Seller of Songbirds, Emeria Angel and Aether Channeler
 /// make it.
 pub static BIRD: CardDef = CardDef {
@@ -1912,6 +2341,13 @@ pub static BIRD: CardDef = CardDef {
     text: "Flying",
     ..token!(Bird)
 };
+
+/// "Create `COUNT` 1/1 white Bird creature tokens with flying" as an effect (CR 111.1): `BIRD`s under the controller of the resolving
+/// spell or ability. Jeskai Monument and Soul of Migration (two), Wingblade Disciple and Knight of Doves (one) print it.
+pub fn create_birds<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &BIRD, COUNT)?;
+    Ok(())
+}
 
 /// The 2/2 blue Bird creature token with flying. Swan Song, Strix Serenade, Radagast, Wizard of Wilds and Song of Eärendil
 /// make it. It shares its name with the 1/1 white [`BIRD`].
@@ -1932,6 +2368,18 @@ pub static BLUE_BIRD_1_1: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Bird)
+};
+
+/// The 2/2 black Bird creature token with flying. Rendmaw, Creaking Nest makes it; it shares its name with the 1/1 white
+/// [`BIRD`] and the 2/2 blue [`BLUE_BIRD`].
+pub static BLACK_BIRD: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
     keywords: Keywords::of(&[Keyword::Flying]),
     text: "Flying",
     ..token!(Bird)
@@ -2002,8 +2450,8 @@ pub static FAERIE_BLUE_BLACK: CardDef = CardDef {
     ..token!(Faerie)
 };
 
-/// The 1/1 black Faerie Rogue creature token with flying (CR 111.1, 111.4). Bitterblossom, Alela, Cunning Conqueror and
-/// Violet Pall make it.
+/// The 1/1 black Faerie Rogue creature token with flying (CR 111.1, 111.4). Bitterblossom, Alela, Cunning Conqueror,
+/// Notorious Throng and Shadow Puppeteers make it.
 pub static FAERIE_ROGUE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -2013,6 +2461,13 @@ pub static FAERIE_ROGUE: CardDef = CardDef {
     text: "Flying",
     ..token!(Faerie Rogue)
 };
+
+/// "Create [COUNT] 1/1 black Faerie Rogue creature token[s] with flying" (CR 701.7a, 111.2): all of them at once, as one event,
+/// under the ability's controller. Alela, Cunning Conqueror makes one, Shadow Puppeteers two.
+pub fn create_faerie_rogues<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &FAERIE_ROGUE, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 blue Merfolk creature token. Namora, the Sea Queen, Namor, the Sub-Mariner, A Killer Among Us, Daughter of the Deep,
 /// Emperor Mihail II, Grandmother Goby and Lullmage Mentor make it.
@@ -2245,6 +2700,16 @@ pub static RED_AND_GREEN_WORM: CardDef = CardDef {
     ..token!(Worm)
 };
 
+/// The 1/1 black and green Worm creature token (CR 111.1). Lluwen, Imperfect Naturalist and Wriggling Grub make it.
+pub static BLACK_AND_GREEN_WORM: CardDef = CardDef {
+    // Black (bit 2) and green (bit 4).
+    colors: Some(ColorSet(0b10100)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Worm)
+};
+
 /// The 2/2 black Romulan creature token (CR 111.1, 111.4). Cloak and Phaser and In the Pale Moonlight make it.
 pub static ROMULAN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
@@ -2264,6 +2729,25 @@ pub static BEAR: CardDef = CardDef {
     toughness: Some(2),
     ..token!(Bear)
 };
+
+/// The 2/2 green and white Elf Knight creature token with vigilance (CR 111.1, 702.20a). Assure // Assemble and Conclave Cavalier
+/// make it.
+pub static ELF_KNIGHT: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Green).0 | ColorSet::of(Color::White).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Vigilance]),
+    text: "Vigilance",
+    ..token!(Elf Knight)
+};
+
+/// "Create `COUNT` 2/2 green and white Elf Knight creature tokens with vigilance." (CR 111.1): `COUNT` of `ELF_KNIGHT` at once under
+/// `item`'s controller, the card file listing it in its `EXTRA`. Conclave Cavalier prints two, Assemble (Assure // Assemble) three.
+pub fn create_elf_knights<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ELF_KNIGHT, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 green Elf creature token (CR 111.1, 111.4). Down in the Valley's Saga, Thranduil the Strategist and Thranduil,
 /// Sindarin Liege make it.
@@ -2291,6 +2775,24 @@ pub fn create_an_elf_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     Ok(())
 }
 
+const MAY_CREATE_AN_ELF_WARRIOR: Question = Question::new(
+    "CreateToken",
+    "create a 1/1 green Elf Warrior token?",
+    "A 1/1 green Elf Warrior creature token",
+    "Create an Elf Warrior",
+    "Don't",
+);
+
+/// "You may create a 1/1 green Elf Warrior creature token" (CR 603.5, 608.2d, 111.1, 701.7a): the ability's controller chooses as it
+/// resolves. The token's colour and types come from the source's words (CR 612.4). Lys Alana Huntmaster, Flourishing Defenses and
+/// Nath of the Gilt-Leaf print it.
+pub fn may_create_an_elf_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_CREATE_AN_ELF_WARRIOR))? {
+        create_an_elf_warrior(g, item)?;
+    }
+    Ok(())
+}
+
 /// The 2/2 black and green Elf creature token (CR 111.1, 111.4). Morcant's Eyes and Unforgiving Aim make it.
 pub static ELF_BLACK_GREEN: CardDef = CardDef {
     colors: Some(ColorSet(0b10100)),
@@ -2307,6 +2809,16 @@ pub static TREEFOLK: CardDef = CardDef {
     power: Some(3),
     toughness: Some(4),
     keywords: Keywords::of(&[Keyword::Reach]),
+    ..token!(Treefolk)
+};
+
+/// The X/X green Treefolk creature token (CR 111.4): the generic definition, 0/0, its size given as it is made with `create_sized` or
+/// `sized_values` (CR 707.2), so it is never a 0/0 for a moment. Assemble the Entmoot and Arboreal Alliance make it.
+pub static TREEFOLK_X_X_GREEN: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(0),
     ..token!(Treefolk)
 };
 
@@ -2575,6 +3087,13 @@ pub fn create_a_cat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+/// "Create a 1/1 blue Merfolk creature token." (CR 111.1): one `MERFOLK` under `item`'s controller, the card file listing it in its
+/// `EXTRA`. Daughter of the Deep and Namor, Atlantean King print it.
+pub fn create_a_merfolk(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &MERFOLK, 1)?;
+    Ok(())
+}
+
 /// "Create a 1/1 white Soldier creature token." (CR 111.1): one `SOLDIER` under `item`'s controller, the card file listing it in
 /// its `EXTRA`. Black Panther Vanguard's first mode and Resolute Reinforcements print it.
 pub fn create_a_soldier(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -2659,3 +3178,21 @@ pub static SLIVER_ARMY: CardDef = CardDef {
     toughness: Some(0),
     ..token!(Sliver Army)
 };
+
+/// The 5/5 black Demon creature token with flying (CR 111.1, 111.4). Skirsdag High Priest and Bloodsoaked Altar make it.
+pub static DEMON: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(5),
+    toughness: Some(5),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Demon)
+};
+
+/// "Create a 5/5 black Demon creature token with flying." (CR 111.1, 111.2) as an effect: one `DEMON` under the controller of the
+/// resolving ability, as it resolves. Skirsdag High Priest and Bloodsoaked Altar print it.
+pub fn create_a_demon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &DEMON, 1)?;
+    Ok(())
+}

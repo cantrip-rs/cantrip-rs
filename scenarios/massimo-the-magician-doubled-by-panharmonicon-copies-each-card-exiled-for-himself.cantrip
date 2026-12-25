@@ -1,0 +1,80 @@
+# Panharmonicon has Massimo's own enters trigger happen twice: it exiles Lightning Bolt and Shock, and he gains the ability twice. The
+# ability is of his own text, so "the exiled card" is each card he exiled for himself (CR 607.1a, 607.3). On turn 7 he hits for 3 (12
+# left); the first trigger copies both and Bot1 casts both (7 left); for the second Bot1 casts only the Shock (5 left).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Lightning Bolt
+Shock
+Panharmonicon
+Massimo, the Magician
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Massimo, the Magician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Massimo, the Magician > Bot2)
+[T7 Bot1.CombatDamage]
+? Bot2.Life = 12
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 7
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Exile = Lightning Bolt; Shock
+Bot2.Life = 5

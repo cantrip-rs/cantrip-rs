@@ -104,6 +104,14 @@ pub fn search_for_a_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
+/// "Search your library for a card, put that card into your hand, then shuffle. You lose N life." (CR 701.23, 119.3): the life is
+/// lost after the search, as the second sentence, whatever was found. Grim Tutor and The Cruelty of Gix print it of 3.
+pub fn search_for_a_card_to_hand_then_lose_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    search_for_a_card_to_hand(g, item)?;
+    g.lose_life(item.controller, N);
+    Ok(())
+}
+
 /// "Search your library for an instant card or a card with flash, reveal it, put it into your hand, then shuffle" (CR 701.23): the
 /// spell effect itself, the search free to find nothing (CR 701.23b). Mystical Teachings and Waterlogged Teachings print it.
 pub fn search_for_an_instant_or_flash_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -124,6 +132,27 @@ pub fn find_to_battlefield(g: &mut dyn Game, player: PlayerId, source: ObjectId,
 /// Dragonstorm, New Generations Technique and Ordeal of Nylea print it.
 pub fn search_for_two_basic_lands_onto_the_battlefield_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     find_to_battlefield(g, item.controller, item.object, crate::select::basic_land_cards(crate::select::up_to(2)), true)?;
+    Ok(())
+}
+
+/// "Search your library for a card named [`card`], put it onto the battlefield [tapped], then shuffle." (CR 701.23, 701.24) as an
+/// ability's whole effect: a card with that name (CR 201.2a), which may be left unfound (CR 701.23b); the library is shuffled either
+/// way. Angel's Herald, Behemoth's Herald, Demon's Herald and Dragon's Herald print it, and Magitek Infantry with "tapped".
+pub fn search_for_a_card_named_to_battlefield(g: &mut dyn Game, item: &StackItem, card: &'static CardDef, tapped: bool) -> Result<(), Suspend> {
+    let rule = crate::select::cards(crate::select::up_to(1)).with(crate::select::named(g.card_id(card)));
+    find_to_battlefield(g, item.controller, item.object, rule, tapped)?;
+    Ok(())
+}
+
+/// "Search your library for [`kind`] with mana value equal to 1 plus the sacrificed [permanent]'s mana value, put it onto the
+/// battlefield, then shuffle." (CR 701.23, 202.3) as the effect of an ability whose cost sacrificed one permanent: that permanent is
+/// read as it last was on the battlefield (CR 608.2h), so a token that copies nothing counts as 0 and a copy as what it copied. The
+/// search may find nothing (CR 701.23b); the library is shuffled either way. Birthing Pod and Prime Speaker Vannifar (a creature
+/// card), Repurposing Bay and Oswald Fiddlebender (an artifact card) print it.
+pub fn search_for_one_more_than_the_sacrificed_to_battlefield(g: &mut dyn Game, item: &StackItem, kind: Selection) -> Result<(), Suspend> {
+    let Some(&sacrificed) = g.cost_objects(item).first() else { return Ok(()) };
+    let wanted = g.mana_value(sacrificed) + 1;
+    find_to_battlefield(g, item.controller, item.object, kind.with(crate::select::mana_value_exactly(wanted)), false)?;
     Ok(())
 }
 
@@ -380,6 +409,18 @@ pub fn ask_may_search(g: &mut dyn Game, player: PlayerId, source: ObjectId, ques
     crate::effects::ask_may(g, player, source, Purpose::Ask(question))
 }
 
+/// "You may search your library for a card named [name], reveal it, put it into your hand, then shuffle" (CR 701.23): asked
+/// first with `ask`, and declining skips the search and the shuffle. `card` is the card that has the name (`g.card_id(&CARD)`).
+/// Tempest Hawk, Wretched Throng and Welkin Hawk print it, each for its own name.
+pub fn may_search_named_to_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, card: CardId, ask: &'static Question) -> Result<(), Suspend> {
+    if !ask_may_search(g, player, source, ask)? {
+        return Ok(());
+    }
+    let rule = crate::select::cards(crate::select::up_to(1)).with(crate::select::named(card));
+    find_to_hand(g, player, source, rule, true)?;
+    Ok(())
+}
+
 /// "Search [`owner`]'s graveyard, hand, and library for [`count`, or all] cards with [a name `named` accepts] and exile them. That
 /// player shuffles" (CR 701.23, 406.2): how many of the cards found reached exile from the hand, for what "for each card
 /// exiled from their hand this way" gives after the shuffle. One search of the three zones (CR 701.23a): `searcher` looks
@@ -604,10 +645,11 @@ pub enum Rest {
 }
 
 /// "Search your library for up to two [cards matching `rule`], reveal them, put one onto the battlefield tapped and the other into
-/// your hand, then shuffle" (CR 701.23, 701.20, 701.24): the player finds none, one or two. A lone card found goes onto the
-/// battlefield tapped (the ruling); of two, the player says which one does, and the other goes into the hand, revealed. The library
+/// your hand, then shuffle" (CR 701.23, 701.20, 701.24): the player finds none, one or two, or as many as `rule` allows (Boreas
+/// Charger's "put one of them onto the battlefield tapped and the rest into your hand"). A lone card found goes onto the
+/// battlefield tapped (the ruling); of more, the player says which one does, and the others go into the hand, revealed. The library
 /// is shuffled whether or not anything was found, unless the search could not be made (CR 101.2). `rule` is what the cards must be
-/// and how many (up to two). Bloomvine Regent's Claim Territory (basic Forest cards) and Troop of Ponies (basic land cards) print it.
+/// and how many. Bloomvine Regent's Claim Territory (basic Forest cards) and Troop of Ponies (basic land cards) print it.
 pub fn search_two_one_onto_battlefield_tapped_other_into_hand(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
     let you = item.controller;
     let found = search(g, you, you, item.object, SearchDestination::Found, rule)?;
@@ -743,6 +785,21 @@ pub fn look_at_top(
 pub fn look_for_an_artifact<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     look_at_top(g, item.controller, item.object, N, (0, 1), true, |c| c.is(CardType::Artifact), Rest::BottomRandom)?;
     Ok(())
+}
+
+/// "Look at the top `N` cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the
+/// rest on the bottom of your library in any order." (CR 401.4, 701.20e) as an ability's whole effect (`look_at_top`):
+/// `look_for_an_artifact` with the order of the cards put on the bottom the player's choice. Faerie Mechanist (3) and
+/// Glint-Nest Crane (4) print it.
+pub fn look_for_an_artifact_rest_on_the_bottom_in_any_order<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    look_at_top(g, item.controller, item.object, N, (0, 1), true, |c| c.is(CardType::Artifact), Rest::BottomChosen)?;
+    Ok(())
+}
+
+/// Whether `player` may see what an exiled card is (CR 406.3): a face-up one, or a face-down one they were let look at.
+pub fn may_look_at_exiled(q: &dyn Query, player: PlayerId, card: ObjectId) -> bool {
+    let card = q.obj(card);
+    !card.face_down_card() || card.seen_by & (1 << player.0) != 0
 }
 
 /// "Look at the top `N` cards of your library. You may reveal a creature card from among them and put it into your hand. Put the
@@ -1161,6 +1218,66 @@ pub fn look_at_top_two_take_one_other_on_bottom(g: &mut dyn Game, player: Player
     Ok(())
 }
 
+/// "{1}: Look at the top card of your library." (CR 701.20e): the card is looked at, not revealed, and stays on top. An ability
+/// effect for `CardDef`, the way `look_at_target_players_top` is for a target player. Four Deceivers print it.
+pub fn look_at_your_top_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let top = top_of_library(g, item.controller, 1);
+    g.look_at(item.controller, &top);
+    Ok(())
+}
+
+/// "Look at the top `N` cards of target player's library" (CR 701.20e, 608.2b): the cards are looked at, not revealed, and stay
+/// where they are. Rootwater Mystic (one) and Orcish Spy (three) print it. No target, no look.
+pub fn look_at_target_players_top<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let cards = top_of_library(g, player, N);
+    g.look_at(item.controller, &cards);
+    Ok(())
+}
+
+/// "{2}: Reveal the top card of your library. If it's a land card, this creature gets +`power`/+`toughness` and gains `keyword`
+/// until end of turn. Activate only once each turn." (CR 701.20a, 611.2a): revealing moves nothing, so the card stays on top.
+/// Brutal, Callous and Feral Deceiver print it.
+pub fn reveal_top_card_pump_and_gain_if_land(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
+    let top = top_of_library(g, item.controller, 1);
+    g.reveal(item.controller, &top);
+    if top.first().is_some_and(|&card| g.chars(card).is(CardType::Land)) {
+        instruction(g, |g| {
+            crate::pump(g, item.object, item.object, power, toughness);
+            crate::effects::gain_until_end_of_turn(g, item.object, item.object, keyword);
+        });
+    }
+    Ok(())
+}
+
+/// "Reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put it into your hand."
+/// (CR 701.20a, 608.2c): a land card enters untapped under the ability's controller's control, and one that can't enter stays on
+/// top of the library, since "otherwise" is about a card that is no land. An empty library does nothing. Skyward Eye Prophets and
+/// Nadu, Winged Wisdom print it.
+pub fn reveal_top_land_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let Some(&top) = top_of_library(g, you, 1).first() else { return Ok(()) };
+    g.reveal(you, &[top]);
+    if g.chars(top).is(CardType::Land) {
+        g.put_onto_battlefield(top, you, false)?;
+    } else {
+        g.return_to_hand_revealed(&[top]);
+    }
+    Ok(())
+}
+
+/// "Look at the top `count` cards of [`owner`'s] library, then put them back in any order." (CR 701.20e, 401.4): `looker` alone
+/// sees the cards and orders them. A smaller library shows what it has (CR 609.3), and fewer than two cards ask nothing.
+/// Gilt-Leaf Seer (two), Descendant of Soramaro (as many as the cards in your hand) and Elemental Augury (three, target player's)
+/// print it.
+pub fn look_at_top_put_back_in_any_order(g: &mut dyn Game, looker: PlayerId, owner: PlayerId, source: ObjectId, count: usize) -> Result<(), Suspend> {
+    let looked = top_of_library(g, owner, count);
+    g.look_at(looker, &looked);
+    let order = ask_library_order(g, looker, source, &looked, DestinationKind::LibraryTop)?;
+    g.arrange_library(owner, &order, &[]);
+    Ok(())
+}
+
 /// "Look at the top `count` cards of your library. Put one of those cards into your hand and the rest into your graveyard"
 /// (CR 701.20e, 400.3): the card is not revealed and taking it is not optional, so a library with any card shows the player
 /// what it has and one is taken (CR 609.3 for a short library); the rest go together, in the order their owner arranges them
@@ -1184,8 +1301,19 @@ pub fn look_at_top_take_some_rest_to_graveyard(g: &mut dyn Game, player: PlayerI
 /// on top in the order the player chooses, the first highest (CR 401.4). "You may put one of those cards back" is `BACK` of 1: Gurmag
 /// Nightwatch, Gutless Plunderer and Sage of Days (3 looked at) print it. Rowan's Grim Search is 4 and 2.
 pub fn look_at_top_put_up_to_back_rest_to_graveyard<const N: usize, const BACK: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    look_at_top_put_up_to_back(g, item, N, BACK, DestinationKind::Graveyard)
+}
+
+/// "Look at the top `N` cards of your library. You may put [up to `BACK`] of those cards back on top of your library. Exile the
+/// rest." (CR 701.20, 701.13a) as an ability's whole effect: `look_at_top_put_up_to_back_rest_to_graveyard` with the rest exiled
+/// together, face up. Devourer of Destiny (4 and 1) prints it.
+pub fn look_at_top_put_up_to_back_rest_exiled<const N: usize, const BACK: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    look_at_top_put_up_to_back(g, item, N, BACK, DestinationKind::Exile)
+}
+
+fn look_at_top_put_up_to_back(g: &mut dyn Game, item: &StackItem, count: usize, back: u32, rest_to: DestinationKind) -> Result<(), Suspend> {
     let player = item.controller;
-    let looked = top_of_library(g, player, N);
+    let looked = top_of_library(g, player, count);
     if looked.is_empty() {
         return Ok(());
     }
@@ -1194,8 +1322,8 @@ pub fn look_at_top_put_up_to_back_rest_to_graveyard<const N: usize, const BACK: 
         source: item.object,
         cards: looked.clone(),
         destinations: vec![
-            Destination { kind: DestinationKind::LibraryTop, min: 0, max: BACK, eligible: looked.clone() },
-            Destination { kind: DestinationKind::Graveyard, min: 0, max: u32::MAX, eligible: looked.clone() },
+            Destination { kind: DestinationKind::LibraryTop, min: 0, max: back, eligible: looked.clone() },
+            Destination { kind: rest_to, min: 0, max: u32::MAX, eligible: looked.clone() },
         ],
         may_shuffle: false,
     };
@@ -1204,7 +1332,11 @@ pub fn look_at_top_put_up_to_back_rest_to_graveyard<const N: usize, const BACK: 
         kept = placements[0].clone();
     }
     let rest: Vec<ObjectId> = looked.into_iter().filter(|c| !kept.contains(c)).collect();
-    g.put_into_graveyard(&rest);
+    if rest_to == DestinationKind::Exile {
+        g.exile_all(&rest);
+    } else {
+        g.put_into_graveyard(&rest);
+    }
     g.arrange_library(player, &kept, &[]);
     Ok(())
 }
@@ -1373,6 +1505,26 @@ pub fn ask_library_order(
     })
 }
 
+/// "Reveal the top [`count`] cards of your library. Put all [`qualifies`] cards revealed this way into your hand and the rest on the
+/// bottom of your library in any order" (CR 701.20a, 401.4), for the controller of the ability: every card revealed is shown, all
+/// that qualify go to the hand together with nothing chosen (none may be left), and the player orders the rest, as
+/// `ask_library_order` does. With fewer cards in the library all of them are revealed. A creature type among the qualities is
+/// read by the caller through the source's words (CR 612.2). Tidal Courier (Merfolk) and Elder Pine of Jukai (land) print it.
+pub fn reveal_top_all_to_hand_rest_to_bottom_in_any_order(
+    g: &mut dyn Game,
+    item: &StackItem,
+    count: usize,
+    qualifies: &dyn Fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    let revealed = top_of_library(g, item.controller, count);
+    g.reveal(item.controller, &revealed);
+    let (taken, rest): (Vec<ObjectId>, Vec<ObjectId>) = revealed.iter().partition(|&&c| qualifies(&g.chars(c)));
+    g.return_to_hand_revealed(&taken);
+    let order = ask_library_order(g, item.controller, item.object, &rest, DestinationKind::LibraryBottom)?;
+    g.arrange_library(item.controller, &[], &order);
+    Ok(())
+}
+
 /// "Reveal the top card of your library and put it into your hand" (CR 701.20, 400.3): a move, not a draw. The card's mana
 /// value as it was revealed (CR 608.2h), wherever a replacement then sends it (a commander to the command zone, CR 903.9b);
 /// nothing from an empty library. Dark Confidant, Ad Nauseam and Caustic Bronco make the player lose life equal to it.
@@ -1382,6 +1534,29 @@ pub fn reveal_top_to_hand(g: &mut dyn Game, player: PlayerId) -> Option<u32> {
     g.reveal(player, &[top]);
     g.return_to_hand_revealed(&[top]);
     Some(value)
+}
+
+/// "Put `objects` on top of their owners' libraries" or "on the bottom of their owners' libraries" (`place` is `Top` or `Bottom`,
+/// CR 401.4): the objects go at once. Each owner orders their own, in turn order from the active player (CR 101.4), as
+/// `ask_library_order` asks, and the first of an owner's cards is the topmost for `Top`. Rebuking Ceremony and Harmonic
+/// Convergence put them on top; `put_all_creatures_on_the_bottom` puts them on the bottom.
+pub fn put_on_owners_libraries(g: &mut dyn Game, source: ObjectId, objects: &[ObjectId], place: LibraryPlace) -> Result<(), Suspend> {
+    let end = if matches!(place, LibraryPlace::Top) { DestinationKind::LibraryTop } else { DestinationKind::LibraryBottom };
+    let owners: Vec<PlayerId> = g.state().apnap().collect();
+    let mut order = Vec::new();
+    for owner in owners {
+        let theirs: Vec<ObjectId> = objects.iter().copied().filter(|&c| g.obj(c).owner == owner).collect();
+        order.extend(ask_library_order(g, owner, source, &theirs, end)?);
+    }
+    g.put_into_library(&order, place);
+    Ok(())
+}
+
+/// "Put all creatures on the bottom of their owners' libraries" (CR 401.4): every creature on the battlefield as the spell
+/// resolves, by `put_on_owners_libraries`. Terminus and Hallowed Burial print it.
+pub fn put_all_creatures_on_the_bottom(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures = crate::effects::creatures_on_the_battlefield(g);
+    put_on_owners_libraries(g, item.object, &creatures, LibraryPlace::Bottom)
 }
 
 /// Whether `card` is still the card it was and in exile (CR 400.7): "if it's still exiled", after it may have been cast or
@@ -1521,6 +1696,15 @@ pub fn exile_top_two_choose_one_play_until_end_of_next_turn(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "Exile the top `N` cards of your library, then choose one of them. You may play that card this turn" (CR 701.13a, 514.2): the
+/// chosen card, a land under the ordinary land-play rules, until the cleanup step. Magmatic Channeler and Fireglass Mentor print
+/// it with two; Case of the Burning Masks with three.
+pub fn exile_top_choose_one_play_this_turn<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let grant = PlayGrant { lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+    exile_top_choose_one_may_play(g, item.controller, item.object, N, grant)?;
+    Ok(())
+}
+
 /// "Exile the top `count` cards of your library. You may play [it / those cards] this turn" (`exile_top_may_play`): the grant
 /// is to play, not only cast, a land among them under the ordinary land-play rules, until the cleanup step (CR 514.2). The
 /// cards still in exile. Laelia, the Blade Reforged, Emberheart Challenger and Experimental Synthesizer (one card each) print it.
@@ -1588,6 +1772,22 @@ pub fn random_of<T: Copy>(g: &mut dyn Game, items: &[T]) -> Option<T> {
     }
 }
 
+/// "Return an instant or sorcery card at random from your graveyard to your hand" (CR 400.7): the candidates are the instant and
+/// sorcery cards in your graveyard as the ability resolves, one picked by `random_of`; with none, nothing. Charmbreaker Devils and
+/// Exalted Flamer of Tzeentch print it, each at the beginning of your upkeep.
+pub fn return_an_instant_or_sorcery_at_random_from_your_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let cards: Vec<ObjectId> = g
+        .graveyard_of(you)
+        .into_iter()
+        .filter(|&card| instant_or_sorcery_card(&*g, card))
+        .collect();
+    if let Some(card) = random_of(g, &cards) {
+        g.return_to_hand(&[card]);
+    }
+    Ok(())
+}
+
 /// Whether `card` has the name `wanted`, the name of a card (CR 201.2a). A split card has the name of each half in
 /// common with a card of that name (CR 201.2a, 201.4b: a player naming a split card names one of its halves).
 pub fn card_has_name(q: &dyn Query, card: CardId, wanted: CardId) -> bool {
@@ -1648,6 +1848,27 @@ pub fn reveal_until(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn 
     (found.first().copied(), rest)
 }
 
+/// "Reveal cards from the top of your library until you reveal a nonland card. [`then`, given X], where X is that card's mana value.
+/// Put the revealed cards on the bottom of your library in any order" (CR 701.20a, 202.3, 401.4): X is read before the cards move,
+/// and is 0 when the whole library is revealed without finding a nonland card. Erratic Mutation and Goblin Machinist print it.
+pub fn reveal_until_nonland_for_its_mana_value_then_bottom(
+    g: &mut dyn Game,
+    item: &StackItem,
+    then: impl FnOnce(&mut dyn Game, i32),
+) -> Result<(), Suspend> {
+    let you = item.controller;
+    // The first nonland card revealed; the cards revealed before it (all lands) are the rest.
+    let (found, rest) = reveal_until(g, you, &|q, c| !q.chars(c).is(CardType::Land));
+    let x = found.map_or(0, |card| g.mana_value(card) as i32);
+    then(g, x);
+    g.end_sentence();
+    let mut revealed = rest;
+    revealed.extend(found);
+    let bottom = ask_library_order(g, you, item.object, &revealed, DestinationKind::LibraryBottom)?;
+    g.arrange_library(you, &[], &bottom);
+    Ok(())
+}
+
 /// "Reveal cards from the top of your library until you reveal `n` cards that `qualifies`" (CR 701.20, 400.3): the cards
 /// are revealed together from the top down to the `n`th that qualifies, or the whole library when it holds fewer (nothing
 /// from an empty one, and nothing at all for `n` of 0). The cards that qualified, in the order revealed, and every other
@@ -1677,6 +1898,34 @@ pub fn reveal_until_n(
         g.reveal(player, &shown);
     }
     (found, rest)
+}
+
+/// "Reveal cards from the top of your library until you reveal a card that `qualifies`. Put that card into your hand and exile
+/// all other cards revealed this way" (CR 701.20a): two actions in the order written (CR 608.2c), the others going to exile
+/// together. A miss reveals and exiles the whole library. Sacred Guide (a white card), and Demonic Consultation and Divining
+/// Witch (the named card), print it.
+pub fn reveal_until_to_hand_rest_exiled(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool) {
+    let (found, rest) = reveal_until(g, player, qualifies);
+    if let Some(card) = found {
+        g.return_to_hand_revealed(&[card]);
+    }
+    let moves: Vec<(ObjectId, Zone)> = rest.into_iter().map(|card| (card, Zone::exile(player))).collect();
+    g.move_together_revealed(&moves, MoveReason::Other);
+}
+
+/// "Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal
+/// a card with the chosen name. Put that card into your hand and exile all other cards revealed this way" (CR 201.3): the
+/// name comes first (CR 608.2c), and one of its cards among the six is exiled with them. Never a shuffle. Demonic
+/// Consultation and Divining Witch print it.
+pub fn choose_name_exile_top_six_reveal_until_name_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let Answer::Name(Some(wanted)) = g.ask(you, RequestKind::ChooseName { source: item.object, looked_at: Vec::new(), suggestion: None, kind: NameKind::ANY })? else {
+        return Ok(());
+    };
+    let top: Vec<ObjectId> = g.state().zone(Zone::library(you)).iter().take(6).copied().collect();
+    g.exile_all(&top);
+    reveal_until_to_hand_rest_exiled(g, you, &|q, card| card_has_name(q, q.chars(card).card, wanted));
+    Ok(())
 }
 
 /// The order "all other cards revealed this way" go to the bottom of the library in: the order the player chooses ("in any
@@ -1836,6 +2085,15 @@ pub fn object_has_an_adventure(obj: &Obj, printing: &CardDef) -> bool {
     !obj.face_down_card() && printing.adventure.is_some()
 }
 
+/// "Shuffle all creature cards from your graveyard into your library" (Barishi, Rooting Kavu): only the creature cards of
+/// `player`'s own graveyard (CR 404.1, by the characteristics they have there) go into the library, and it is shuffled
+/// (CR 701.24). The other cards stay in the graveyard, and the library is shuffled even when no creature card moves (CR 701.24d).
+pub fn shuffle_creature_cards_from_graveyard_into_library(g: &mut dyn Game, player: PlayerId) {
+    let creatures: Vec<ObjectId> = g.state().graveyard_cards(player).filter(|&card| g.chars(card).is(CardType::Creature)).collect();
+    g.put_into_library(&creatures, LibraryPlace::Top);
+    g.shuffle(player);
+}
+
 /// "[Player] shuffles their graveyard into their library" (CR 701.24c): every card in the graveyard goes into the library
 /// at once and the library is shuffled, which it is even when no card arrives. Emrakul, the Aeons Torn, Spirit Water
 /// Revival and Quest for Ancient Secrets print it.
@@ -1845,14 +2103,47 @@ pub fn shuffle_graveyard_into_library(g: &mut dyn Game, player: PlayerId) {
     g.shuffle(player);
 }
 
+const SHUFFLE_TARGETS_IN: Question = Question::new(
+    "ShuffleIntoLibrary",
+    "shuffle the targeted cards from your graveyard into your library?",
+    "If you don't, they stay in your graveyard",
+    "Shuffle them in",
+    "Leave them",
+);
+
+/// "You may shuffle up to [N] target cards from your graveyard into your library": every target from slot `first` on that is
+/// still in the graveyard goes in at once. The "may" is asked as it resolves, and a yes shuffles the library even when none was
+/// targeted or, with another target still legal, none is there any more (CR 701.24c-d). Cathartic Parting and Ghostly
+/// Castigator (the back of Covetous Castaway) print it.
+pub fn may_shuffle_targets_into_your_library(g: &mut dyn Game, item: &StackItem, first: usize) -> Result<(), Suspend> {
+    let you = item.controller;
+    let cards: Vec<ObjectId> = (first..item.target_count as usize).filter_map(|slot| crate::targets::object(g, item, slot)).collect();
+    if !crate::effects::ask_may(g, you, item.object, Purpose::Ask(&SHUFFLE_TARGETS_IN))? {
+        return Ok(());
+    }
+    g.put_into_library(&cards, LibraryPlace::Top);
+    g.shuffle(you);
+    Ok(())
+}
+
 /// "Put target card from a graveyard on the bottom of its owner's library" (CR 400.3): the first target goes there as the
 /// ability resolves, if it is still the card that was targeted (CR 608.2b); the library it joins is its owner's, whatever
 /// graveyard it was in. Paradox Shaper (a card from your graveyard) and Sundering Archaic (from a graveyard) print it, Blade of
-/// the Swarm the same of "target exiled card with warp", from exile, and Hide // Seek of an artifact or enchantment.
+/// the Swarm the same of "target exiled card with warp", from exile, Hide // Seek of an artifact or enchantment, and Nantuko
+/// Tracer as a "you may".
 pub fn put_first_target_on_the_bottom(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(card) = crate::targets::object(g, item, 0) {
         g.put_into_library(&[card], LibraryPlace::Bottom);
     }
+    Ok(())
+}
+
+/// "Shuffle target [permanent] into its owner's library" (CR 701.24a, 400.3), or "its owner shuffles it into their library": the
+/// first target, if it is still legal as the ability resolves (CR 608.2b). Ice Magic, Living Library and Teferi Akosa of
+/// Zhalfir print it.
+pub fn shuffle_first_target_in(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.put_into_library(&[permanent], LibraryPlace::ShuffledIn);
     Ok(())
 }
 
@@ -1926,6 +2217,18 @@ pub fn return_a_card_from_your_graveyard(g: &mut dyn Game, item: &StackItem, rul
     Ok(())
 }
 
+/// "You may put a [kind of] card from your graveyard on top of your library" (CR 608.2d): `return_a_card_from_your_graveyard`, the
+/// card put on top of the library instead of into the hand. It is not a target, and the choice is made from the whole graveyard as
+/// it stands, so a card milled by the sentence before may be chosen. Glowspore Shaman (a land card) and Halo-Charged Skaab (an
+/// instant, sorcery, or battle card) print it after a mill.
+pub fn put_a_card_from_your_graveyard_on_top(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    let you = item.controller;
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
+    let chosen = crate::choose::select(g, you, item.object, Purpose::PutOnTop, graveyard, rule)?;
+    g.put_into_library(&chosen, LibraryPlace::Top);
+    Ok(())
+}
+
 /// "Mill `count` cards, then return a [kind of] card from your graveyard to the battlefield tapped" as a whole ability effect
 /// (CR 701.17a, 608.2c, 400.7): the graveyard is read after the mill, so a card just milled may be chosen. The card does not target;
 /// one is chosen, by `rule` (`select::land_cards(select::as_many_as_can(1))`), whenever the graveyard holds a card it allows, unless
@@ -1987,7 +2290,29 @@ static MILL: pay::PayRule = pay::PayRule {
 };
 
 /// "Mill a card" or "Mill `n` cards" as a cost (CR 701.17b, 118.3), joined to the rest of it with `Cost::and`. The Warring
-/// Triad prints it.
+/// Triad ("Mill a card") and Rot Farm Skeleton ("Mill four cards") print it.
 pub const fn mill_cost(n: u32) -> Cost {
     Cost { parts: pay::PayParts::of(pay::PayPart::new(&MILL, n)), ..Cost::NONE }
+}
+
+/// Exiles the payer's top cards as a part of a cost (CR 118.3): nothing is chosen for it, and it can't be paid with fewer cards in
+/// the library. Paid after the other parts, so the cards aren't seen before the rest is paid (CR 401.2, 601.2h).
+static EXILE_TOP: pay::PayRule = pay::PayRule {
+    does: pay::Does { last: true, ..pay::Does::new(pay::Act::Remove, pay::Zones::LIBRARY, pay::Zones::EXILE) },
+    able: |q, p| q.state().zone(Zone::library(p.payer())).len() >= p.n as usize,
+    pay: |g, p, _| {
+        let top = crate::top_of_library(g, p.payer(), p.n as usize);
+        if top.len() < p.n as usize {
+            return Ok(None);
+        }
+        Ok(Some(p.exile(g, &top)))
+    },
+    words: |_, p| if p.n == 1 { "Exile the top card of your library".into() } else { format!("Exile the top {} cards of your library", p.n) },
+    ..pay::PayRule::NOTHING
+};
+
+/// "Exile the top card of your library" or "Exile the top `n` cards of your library" as a cost (CR 118.3, 601.2h), joined to the
+/// rest of it with `Cost::and`. Royal Herbalist and Storm Elemental print it.
+pub const fn exile_top_cost(n: u32) -> Cost {
+    Cost { parts: pay::PayParts::of(pay::PayPart::new(&EXILE_TOP, n)), ..Cost::NONE }
 }

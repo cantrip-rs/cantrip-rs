@@ -1,0 +1,38 @@
+# Fblthp, the Lost: "your library" is the library of the player who controls the trigger. Bot1's Inevitable Betrayal puts
+# Bot2's Fblthp onto the battlefield under Bot1's control from Bot2's library, so Bot1 draws one card, not two.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Inevitable Betrayal
+Island x24
+
+[Bot2 Deck]
+Mountain x15
+Fblthp, the Lost
+Mountain x7
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Inevitable Betrayal.Suspend
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Fblthp, the Lost)
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Battlefield.Fblthp, the Lost.Power = 1

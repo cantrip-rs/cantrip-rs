@@ -1,0 +1,50 @@
+# Dying to Serve ({2}{B}): "Whenever you discard one or more cards, create a tapped 2/2 black Zombie creature token. This ability
+# triggers only once each turn." The once-each-turn limit resets: a discard on turn 2 and another on turn 4 each make a Zombie
+# (CR 603.2: "each turn" limits reset at each new turn). Each Duress takes one Mox Pearl, and Bot1 ends with six
+# permanents: three Moxen, Dying to Serve and the two Zombies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Dying to Serve
+Mox Pearl
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Duress
+Duress
+Swamp x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Dying to Serve.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 6
+
+[Expect]
+Bot1.Graveyard = Mox Pearl; Mox Pearl

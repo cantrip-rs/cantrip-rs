@@ -1,0 +1,58 @@
+# Bot2 controls Vislor, goaded by Bot1. Goaded, he attacks Bot1 on turn 2. Act of Treason gives him to Bot1 for
+# turn 3, whose end step draws Bot1 a third card and costs it 3 life; the goad ends for good (CR 611.2b), so on turn 4, back with
+# Bot2, he isn't goaded and may stay home.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Vislor Turlough
+Mox Ruby
+Mox Pearl
+Act of Treason
+Mountain x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vislor Turlough.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.ChoosePlayer(Bot2)
+? Bot2.Battlefield.Vislor Turlough.GoadedBy = Bot1
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Vislor Turlough > Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Vislor Turlough)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vislor Turlough.GoadedBy = (absent)
+[T4 Bot2.DeclareAttackers]
+? Bot2.Battlefield.Vislor Turlough.GoadedBy = (absent)
+Bot2.Attack()
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Battlefield = Vislor Turlough

@@ -1,0 +1,32 @@
+# Nevermaker's mana cost and its evoke cost, {3}{U} both, ask for one blue mana (CR 107.4a, 601.2h, 702.74a). Bot1's
+# untapped sources make four mana, enough in all, but none of it blue, so neither can be paid.
+
+[Bot1 Deck]
+Nevermaker
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Nevermaker.Cast(Ability: #1; Mana: short)
+! Bot1.Hand.Nevermaker.Cast(Ability: Evoke; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Nevermaker = (absent)
+Bot1.Hand.Nevermaker.Colors = Blue
+Stack.Count = 0

@@ -1,0 +1,53 @@
+# Stormchaser Chimera's {2}{U}{R} ability is paid with Mox Sapphire for the blue and the rest from Mox Ruby, Mox Emerald and Mountain: no
+# black source is on the battlefield, so a black-for-blue cost could not be paid. The Forest stays on top and the Chimera stays at 2 power.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Plains
+Mox Emerald
+Mountain
+Stormchaser Chimera
+Island
+Island
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Stormchaser Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Stormchaser Chimera.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+
+[Expect]
+Bot1.Battlefield.Stormchaser Chimera.Power = 2
+Bot1.Library.Top = Forest

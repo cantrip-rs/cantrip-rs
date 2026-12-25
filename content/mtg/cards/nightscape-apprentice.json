@@ -1,0 +1,8 @@
+{
+  "name": "Nightscape Apprentice",
+  "manaCost": "{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}, {T}: Put target creature you control on top of its owner's library.\n{R}, {T}: Target creature gains first strike until end of turn."
+}

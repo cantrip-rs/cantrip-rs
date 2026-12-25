@@ -228,7 +228,13 @@ fn str_of(card: &Card, key: &str) -> String {
     card.get(key).and_then(Value::as_str).unwrap_or("").to_string()
 }
 
-/// The names the `Subtype` enum has, read from its `name()` arms.
+/// `name` with straight apostrophes. The type lines of the content and the names in subtypes.rs each print some subtypes with a
+/// curly one (C’tan, Shi’ar) and others with a straight one (Na'kuhl, Urza's), so they are compared in one spelling.
+fn straight(name: &str) -> String {
+    name.replace('\u{2019}', "'")
+}
+
+/// The names the `Subtype` enum has, read from its `name()` arms, each with straight apostrophes (`straight`).
 fn known_subtypes(path: &Path) -> HashSet<String> {
     let text = std::fs::read_to_string(path).unwrap();
     let mut known = HashSet::new();
@@ -236,7 +242,7 @@ fn known_subtypes(path: &Path) -> HashSet<String> {
         if let Some(rest) = line.trim().strip_prefix("Subtype::") {
             if let Some((_, name)) = rest.split_once(" => \"") {
                 if let Some(name) = name.strip_suffix("\",") {
-                    known.insert(name.to_string());
+                    known.insert(straight(name));
                 }
             }
         }
@@ -427,7 +433,7 @@ fn face_fields(card: &Card, is_back: bool, source: &str, known: &HashSet<String>
     };
     let (words, subs) = split_type(&str_of(card, "type"));
     for s in &subs {
-        if !known.contains(s) {
+        if !known.contains(&straight(s)) {
             panic!("{source}: {name} has the subtype {s}, which is not in cantrip-state/src/subtypes.rs (CR 205.3); add it there");
         }
     }

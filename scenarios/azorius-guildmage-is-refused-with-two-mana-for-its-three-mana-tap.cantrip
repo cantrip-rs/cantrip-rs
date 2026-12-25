@@ -1,0 +1,36 @@
+# Azorius Guildmage's "{2}{W}: Tap target creature" costs three mana (CR 602.2). Bot1 has only Island and Mox Pearl on turn 3 (the Guildmage
+# is cast on turn 1 with Island and Mox Pearl, and nothing else is on the battlefield), so the activation is refused and Bot2's
+# Ornithopter stays untapped.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Azorius Guildmage
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Azorius Guildmage.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Azorius Guildmage.Activate(Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false

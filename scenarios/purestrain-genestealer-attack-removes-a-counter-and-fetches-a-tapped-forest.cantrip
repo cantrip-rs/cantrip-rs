@@ -1,0 +1,46 @@
+# Purestrain Genestealer enters with two +1/+1 counters (3/3 is its power with both; 2/2 with one). Vanguard Species: on attack, Bot1
+# accepts the may, removes one counter, searches for a basic land card, and puts the Forest onto the battlefield tapped. The
+# Genestealer's 2 combat damage then lands on Bot2 (18).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Purestrain Genestealer
+Island x5
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Purestrain Genestealer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Purestrain Genestealer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Forest; Island; Mox Emerald; Mox Pearl; Purestrain Genestealer
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Purestrain Genestealer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Purestrain Genestealer.Power = 2
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1

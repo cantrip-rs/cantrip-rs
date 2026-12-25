@@ -1,0 +1,30 @@
+# "Enchant Swamp" names a land type (CR 612.2): after Magical Hack changes Swamp to Island, the Aura enchants an illegal permanent and
+# is put into its owner's graveyard (CR 704.5m). The Swamp stays, so nothing triggers and the Aura is not returned.
+
+[Bot1 Deck]
+Swamp
+Genju of the Fens
+Mox Sapphire
+Magical Hack
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Genju of the Fens.Cast(Bot1.Battlefield.Swamp)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Genju of the Fens.AttachedTo = Swamp
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Genju of the Fens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+? Stack.Count = 0
+? Bot1.Graveyard = Genju of the Fens; Magical Hack
+? Bot1.Battlefield = Mox Sapphire; Swamp

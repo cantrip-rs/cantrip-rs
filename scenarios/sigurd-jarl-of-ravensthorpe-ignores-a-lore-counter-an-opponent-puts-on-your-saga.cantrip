@@ -1,0 +1,51 @@
+# "Whenever YOU put a lore counter": Kumano Faces Kakkazan enters under Bot1's control and Memnite gets a +1/+1 counter. On turn 2 Bot2
+# proliferates that Saga (Experimental Augury): it has two lore counters, but Bot2 put the second, so nothing more happens to Memnite.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Sigurd, Jarl of Ravensthorpe
+Kumano Faces Kakkazan
+Forest x20
+
+[Bot2 Deck]
+Gleemox x2
+Experimental Augury
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sigurd, Jarl of Ravensthorpe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kumano Faces Kakkazan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Kumano Faces Kakkazan; Sigurd, Jarl of Ravensthorpe)
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Experimental Augury.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island | Island; Island)
+! Bot2.Target(Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe)
+Bot2.Target(Bot1.Battlefield.Kumano Faces Kakkazan)
+? Stack.Count = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 2
+Bot1.Battlefield.Memnite.Power = 2

@@ -1,0 +1,56 @@
+# Flame Elemental, a 3/2, pays {R}, taps and is sacrificed (CR 602.2b, 701.21a) to deal 3, the power it last had (CR
+# 608.2h), to Bot2's Hill Giant (3/3), which dies.
+[Bot1 Deck]
+Flame Elemental
+Black Lotus
+Mox Ruby x2
+Mountain x20
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Flame Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Flame Elemental.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant = (absent)
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Flame Elemental = (absent)
+Bot1.Graveyard = Flame Elemental; Black Lotus

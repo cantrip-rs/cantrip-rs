@@ -1,0 +1,38 @@
+# Sinister Concierge: "exile up to one target creature" may choose none. Bot1 chooses no target, though Bot2's Memnite is legal, and
+# accepts: only the Concierge is exiled, with three time counters, and it still gains suspend (two counters after Bot1's upkeep).
+
+[Bot1 Deck]
+Black Lotus
+Sinister Concierge
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sinister Concierge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sinister Concierge)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target()
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Exile.Sinister Concierge.Counters.Time = 3
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Sinister Concierge
+Bot1.Exile.Sinister Concierge.Counters.Time = 2
+Bot2.Battlefield = Mountain; Memnite

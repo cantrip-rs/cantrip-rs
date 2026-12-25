@@ -1,0 +1,65 @@
+# Lord of Tresserhorn {1}{U}{B}{R} 10/4 legendary: "{B}: Regenerate Lord of Tresserhorn."
+# Bot1 casts the Lord on turn 9 with four of its five lands, keeping one Swamp open. Its enters trigger sacrifices both
+# Ornithopters. Bot2 then casts Murder on the Lord, and Bot1 pays {B} to regenerate it in response: the Lord stays on the
+# battlefield, tapped (CR 701.19a, 701.19b).
+
+[Bot1 Deck]
+Ornithopter x2
+Lord of Tresserhorn
+Island
+Swamp x2
+Mountain
+Island x20
+
+[Bot2 Deck]
+Murder
+Swamp x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Lord of Tresserhorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter#1; Ornithopter#2)
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Murder.Cast(Lord of Tresserhorn)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Lord of Tresserhorn.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lord of Tresserhorn.Power = 10
+Bot1.Battlefield.Lord of Tresserhorn.Tapped = true

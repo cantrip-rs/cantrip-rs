@@ -1,0 +1,67 @@
+# Sen Triplets in Bot1's upkeep of turn 3 (CR 305.1, 601.3, 602.5, 611.2a): Bot2's hand is seen by Bot1, and Bot2 can't cast Mutagenic Growth, activate
+# Zuran Orb or tap Island for mana. Bot1 plays Mountain from that hand, which is Bot1's land for the turn, taps it, and casts Lightning
+# Bolt and Memnite from there: the Bolt goes to Bot2's graveyard and Memnite is Bot1's. In turn 4 it is over: the hand is hidden, Bot1
+# can't cast Mutagenic Growth from it, and Bot2 activates Zuran Orb and casts Mutagenic Growth.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sen Triplets
+Swamp
+Mox Jet
+Swamp x14
+
+[Bot2 Deck]
+Island
+Zuran Orb
+Mountain
+Lightning Bolt
+Memnite
+Mutagenic Growth
+Wastes x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sen Triplets.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Zuran Orb.Cast
+? Bot1.Sees.Bot2.Hand =
+[T3 Bot1.Main1]
+? Bot1.Sees.Bot2.Hand = Mountain; Lightning Bolt; Memnite; Mutagenic Growth; Wastes; Wastes
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+! Bot2.Hand.Mutagenic Growth.Cast
+! Bot2.Battlefield.Zuran Orb.Activate
+! Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Battlefield = Mox Pearl; Mox Sapphire; Sen Triplets; Mountain; Memnite
+[T4 Bot2.Main1]
+? Bot1.Sees.Bot2.Hand =
+Bot2.Battlefield.Zuran Orb.Activate
+Bot2.Choose(Island)
+Bot2.Pass
+! Bot1.Hand.Mutagenic Growth.Cast
+Bot1.Pass
+Bot2.Hand.Mutagenic Growth.Cast(Memnite)
+Bot2.Modes(1)
+? Turn = 4
+[T4 Bot2.End]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Mutagenic Growth; Island; Lightning Bolt

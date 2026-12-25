@@ -1,0 +1,87 @@
+# Defeated by Ball Lightning, Invasion of Tarkir is cast as Defiant Thundermaw, 4/4 with flying and trample. Each Dragon
+# Bot1 attacks with deals 2 damage to any target (CR 508.1m, 120.3): on turn 7 the Thundermaw and Dragon Whelp each, one
+# killing Memnite and one hitting Bot2; Bot1's Ornithopter attacks too and deals nothing more. Bot2's Dragon Whelp attacking
+# on turn 8 deals only its combat damage.
+
+[Bot1 Deck]
+Invasion of Tarkir
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Jet
+Dragon Whelp
+Ornithopter
+Mountain
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Memnite
+Dragon Whelp
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Tarkir.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+Bot1.Target(Bot2)
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Tarkir)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Defiant Thundermaw.Power = 4
+? Bot1.Battlefield.Defiant Thundermaw.Toughness = 4
+? Bot1.Battlefield.Defiant Thundermaw.Keywords = Flying; Trample
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Whelp.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Whelp.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Defiant Thundermaw; Dragon Whelp; Ornithopter > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2)
+[T7 Bot1.Main2]
+? Bot2.Graveyard = Memnite; Black Lotus
+? Bot2.Life = 10
+[T8 Bot2.Main1]
+Bot2.Attack(Dragon Whelp > Bot1)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 10

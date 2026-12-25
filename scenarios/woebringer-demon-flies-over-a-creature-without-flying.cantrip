@@ -1,0 +1,51 @@
+# Each player gives up a creature at its own upkeep: Bot2 the Lions on turn 4, Bot1 its Ornithopter on turn 5. Woebringer
+# Demon then attacks; Memnite can't block it, while Ornithopter, which flies, could (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Woebringer Demon
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Woebringer Demon.Cast
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Savannah Lions)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T5 Bot1.Main1]
+Bot1.Attack(Woebringer Demon > Bot2)
+! Bot2.Block(Memnite > Woebringer Demon)
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield = Memnite; Mox Pearl; Ornithopter
+Bot1.Battlefield = Woebringer Demon

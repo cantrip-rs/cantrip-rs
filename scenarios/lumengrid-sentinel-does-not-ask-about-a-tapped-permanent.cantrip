@@ -1,0 +1,32 @@
+# Lumengrid Sentinel: "you may tap target permanent" is not offered as the trigger resolves when the target is already tapped, an
+# impossible choice (CR 608.2d, 701.26a). Bot1 targets its own Island, tapped for mana before.
+
+[Bot1 Deck]
+Black Lotus
+Lumengrid Sentinel
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lumengrid Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = false

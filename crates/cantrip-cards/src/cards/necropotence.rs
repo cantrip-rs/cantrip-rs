@@ -1,11 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{top_of_library, triggers::YOU_DISCARD};
+use cantrip_mechanics::{statics, top_of_library, triggers::YOU_DISCARD};
 use cantrip_oracle as oracle;
-
-/// "Skip your draw step." (CR 614.10).
-fn skip_draw(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
-    player == asker.controller
-}
 
 /// The discarded object must still be in your graveyard (CR 400.7, 701.13a).
 fn exile_card_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -76,7 +71,7 @@ pub static CARD: CardDef = CardDef {
     ],
     skip_steps: &[
         SkipStep {
-            applies: skip_draw,
+            applies: statics::skip_your_draw_step,
             step: Step::Draw,
         },
     ],

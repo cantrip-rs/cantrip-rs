@@ -1,0 +1,32 @@
+# Afiya Grove's upkeep trigger needs a target creature (CR 115.1). Bot1 has no creature (no Ornithopter in this deck), so at turn 5's
+# upkeep the trigger has no legal target and is never put on the stack: the Grove keeps all three counters and nothing is sacrificed.
+
+[Bot1 Deck]
+Forest
+Forest
+Afiya Grove
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Afiya Grove.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Afiya Grove.Counters.PlusOnePlusOne = 3
+Stack.Count = 0

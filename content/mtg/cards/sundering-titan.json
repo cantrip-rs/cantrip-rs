@@ -1,0 +1,8 @@
+{
+  "name": "Sundering Titan",
+  "manaCost": "{8}",
+  "type": "Artifact Creature — Golem",
+  "power": 7,
+  "toughness": 10,
+  "oracleText": "When this creature enters or leaves the battlefield, choose a land of each basic land type, then destroy those lands."
+}

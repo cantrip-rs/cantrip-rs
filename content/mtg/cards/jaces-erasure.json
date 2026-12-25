@@ -1,0 +1,6 @@
+{
+  "name": "Jace's Erasure",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you draw a card, you may have target player mill a card."
+}

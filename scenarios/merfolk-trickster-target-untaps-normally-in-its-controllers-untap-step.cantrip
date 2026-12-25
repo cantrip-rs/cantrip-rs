@@ -1,0 +1,27 @@
+# Merfolk Trickster taps the target creature without a "doesn't untap" clause, so Bot2's Ornithopter untaps in Bot2's untap step on turn 4.
+
+[Bot1 Deck]
+Merfolk Trickster
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Merfolk Trickster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false

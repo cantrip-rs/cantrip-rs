@@ -1,0 +1,51 @@
+# Old Man Willow (3/3, Forest and two Islands): its attack sacrifices Bot1's Memnite, so only Willow is left as a target. Bot1 is refused
+# its own Willow as the reflexive -2/-2 target. Bot2's Ornithopter (0/2) dies to -2/-2 (a -2/-1 would leave it alive). Bot2's Memnite then
+# blocks Willow and dies. Bot2 stays on 20.
+
+[Bot1 Deck]
+Old Man Willow
+Forest
+Island
+Island
+Mox Jet
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Old Man Willow.Cast
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Old Man Willow)
+Bot1.Choose(Memnite)
+! Bot1.Target(Old Man Willow)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Old Man Willow)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Old Man Willow.Power = 3
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20

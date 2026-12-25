@@ -1,0 +1,66 @@
+# Ulvenwald Tracker: on turn 3 Bot1's Phyrexian Walker (0/3) fights Bot2's Memnite and takes 1. On turn 5 the Tracker itself
+# (1/1) is to fight Memnite, but Bot2 returns the Tracker to hand in response: neither creature deals or is dealt damage
+# (the ruling of 2017-03-14, CR 701.14b).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Ulvenwald Tracker
+Phyrexian Walker
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Ulvenwald Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Ulvenwald Tracker.Activate
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Damage = 1
+? Bot2.Battlefield.Memnite.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Ulvenwald Tracker.Activate
+Bot1.Target(Bot1.Battlefield.Ulvenwald Tracker)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ulvenwald Tracker)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+
+[Expect]
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Hand.Ulvenwald Tracker.Power = 1

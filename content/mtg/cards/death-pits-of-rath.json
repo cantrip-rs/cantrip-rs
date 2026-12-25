@@ -1,0 +1,6 @@
+{
+  "name": "Death Pits of Rath",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature is dealt damage, destroy it. It can't be regenerated."
+}

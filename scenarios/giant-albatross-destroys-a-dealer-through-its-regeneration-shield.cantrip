@@ -1,0 +1,55 @@
+# Giant Albatross: "A creature destroyed this way can't be regenerated" (CR 701.19c). On turn 4 Bot2 attacks with Skyshroud Troll (3/3,
+# "{1}{G}: Regenerate this creature."); the Albatross blocks and dies. With its trigger on the stack Bot2 regenerates the Troll. Bot1
+# pays {1}{U}, Bot2 declines to pay 2 life, and the Troll is destroyed in spite of its shield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Giant Albatross
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Forest
+Skyshroud Troll
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Giant Albatross.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Skyshroud Troll.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Attack(Skyshroud Troll > Bot1)
+Bot1.Block(Giant Albatross > Skyshroud Troll)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Skyshroud Troll.Activate
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+Bot2.Decline
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Skyshroud Troll; Black Lotus

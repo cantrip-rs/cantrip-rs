@@ -1,0 +1,45 @@
+# Ikra Shidiqi's trigger gains Bot1 life equal to the toughness of the creature that dealt the combat damage (CR 603.2c): Ikra is
+# 3/7, so its 3 combat damage to Bot2 gains 7 (20 -> 27), and Bot2 takes 3 (20 -> 17). Power 3 would give 23, so this pins toughness.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Sol Ring
+Ikra Shidiqi, the Usurper
+Swamp x8
+Forest x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ikra Shidiqi, the Usurper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ikra Shidiqi, the Usurper)
+[T3 Bot1.Main2]
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 17

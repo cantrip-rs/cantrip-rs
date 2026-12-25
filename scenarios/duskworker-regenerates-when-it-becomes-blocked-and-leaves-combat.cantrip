@@ -1,0 +1,47 @@
+# Duskworker: "Whenever this creature becomes blocked, regenerate it." (CR 509.3c, 701.19a). On turn 3 Bot2's White Knight (2/2, first strike) blocks. Its first-strike damage would
+# destroy the Duskworker; the shield removes that damage and takes it out of combat, so it deals no damage and the Knight survives. Without the shield the Duskworker would be in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Duskworker
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+White Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Duskworker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.White Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Duskworker > Bot2)
+Bot2.Block(White Knight > Duskworker)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Duskworker.Damage = 0
+? Bot2.Battlefield.White Knight.Damage = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Duskworker.Tapped = true
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
+Bot2.Life = 20

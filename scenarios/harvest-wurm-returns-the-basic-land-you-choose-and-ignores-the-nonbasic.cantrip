@@ -1,0 +1,53 @@
+# Harvest Wurm (1G 3/2): on turn 5 the graveyard holds a basic Island (Bot2's Strip Mine destroyed it), a basic Plains (our Strip Mine
+# destroyed it) and a nonbasic Strip Mine. Bot1 chooses the Plains, so it returns to hand and the Island stays. Bot2's Strip Mine in
+# its own graveyard is not one of ours and is not offered.
+
+[Bot1 Deck]
+Harvest Wurm
+Mox Emerald
+Mox Pearl
+Island
+Plains
+Strip Mine
+Island
+Island x15
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harvest Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Strip Mine)
+Bot1.Choose(Plains)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Strip Mine; Island
+Bot1.Hand.Plains.Colors.Count = 0
+Bot1.Battlefield.Harvest Wurm.Power = 3
+# Bot2 discards an Island to hand size on turn 4 (a basic it must not be offered: it is not ours).
+Bot2.Graveyard = Island; Strip Mine
+? Bot1.Mana =

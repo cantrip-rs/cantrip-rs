@@ -1,0 +1,8 @@
+{
+  "name": "Bloodfire Dwarf",
+  "manaCost": "{R}",
+  "type": "Creature — Dwarf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}, Sacrifice this creature: It deals 1 damage to each creature without flying."
+}

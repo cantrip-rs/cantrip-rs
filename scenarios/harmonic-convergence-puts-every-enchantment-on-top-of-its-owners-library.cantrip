@@ -1,0 +1,51 @@
+# Harmonic Convergence (CR 401.4): "Put all enchantments on top of their owners' libraries." Bot2's Pacifism (enchanting Bot1's Llanowar Elves)
+# is the only enchantment on the battlefield, so it goes on top of Bot2's library, its owner's.
+# The Elves are not enchantments and stay; Bot2's Mox Pearl and Plains stay. Mana: Forest (G), Mox Jet and Mox Ruby pay {2}{G}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Forest
+Harmonic Convergence
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Pacifism
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Harmonic Convergence.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Top = Pacifism
+Bot2.Battlefield = Plains; Mox Pearl
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Harmonic Convergence
+Stack.Count = 0
+Exile.Count = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Skalla Wolf",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Wolf Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, look at the top five cards of your library. You may reveal a green card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+}

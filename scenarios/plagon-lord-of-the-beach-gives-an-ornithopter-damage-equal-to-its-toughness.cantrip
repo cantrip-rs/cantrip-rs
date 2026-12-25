@@ -1,0 +1,49 @@
+# Plagon, Lord of the Beach: "{W/U}: target creature you control assigns combat damage equal to its toughness rather than its power
+# this turn." Mox Pearl pays the hybrid cost; the attacking 0/2 Ornithopter deals 2, and has gained no ability (CR 510.1a, 611.2a).
+
+[Bot1 Deck]
+Plagon, Lord of the Beach
+Ornithopter
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plagon, Lord of the Beach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plagon, Lord of the Beach.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Ornithopter.Keywords = Flying

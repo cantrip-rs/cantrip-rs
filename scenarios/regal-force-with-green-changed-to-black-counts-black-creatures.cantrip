@@ -1,0 +1,58 @@
+# Regal Force: "green" is a color word of its ability, so Sleight of Mind can change it to black while Regal Force is on the
+# stack (CR 612.1). As it enters Bot1 draws for its two black Banehounds and not for the green Regal Force.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Regal Force
+Sleight of Mind
+Banehound
+Banehound
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Shock
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Banehound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Banehound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Regal Force.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Regal Force)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mountain; Shock

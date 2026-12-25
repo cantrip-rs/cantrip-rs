@@ -1,0 +1,30 @@
+# Leonin Snarecaster: "you may tap target creature", any creature (CR 115.1): Bot1 targets the Leonin Snarecaster itself and
+# accepts. Bot2's Ornithopter stays untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Leonin Snarecaster
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Leonin Snarecaster.Cast
+Bot1.Target(Bot1.Battlefield.Leonin Snarecaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Leonin Snarecaster.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false

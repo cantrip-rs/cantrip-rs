@@ -1,0 +1,11 @@
+{
+  "name": "Shimian Specter",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, that player reveals their hand. You choose a nonland card from it. Search that player's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player shuffles.",
+  "keywords": [
+    "Flying"
+  ]
+}

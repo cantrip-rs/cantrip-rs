@@ -1,0 +1,50 @@
+# Cavalier of Flame: "where X is the number of land cards in your graveyard" is counted as the ability resolves (CR 608.2h). No land card is
+# in Bot1's graveyard when Terminate kills the Cavalier on turn 3. With the ability on the stack Bot1 sacrifices Strip Mine to destroy its
+# own Mountain: two land cards, so Bot2 is dealt 2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Cavalier of Flame
+Terminate
+Strip Mine
+Mountain
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cavalier of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terminate.Cast(Cavalier of Flame)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mountain; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 18

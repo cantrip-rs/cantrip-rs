@@ -1,0 +1,45 @@
+# Sauron's Ransom on turn 3 has Bot2 separate the top four cards (the turn-3 draw is the Island above them): Ringwraiths and Lightning
+# Bolt face down, Counterspell and Dark Ritual face up. Bot1 keeps the face-up pile, so Ringwraiths goes to the graveyard without being
+# cast. The Ring then tempts Bot1; with no creature there is no Ring-bearer to choose. Ringwraiths' graveyard ability triggers on the
+# tempting and returns it to hand.
+
+[Bot1 Deck]
+Island x4
+Mox Sapphire
+Mox Jet
+Sauron's Ransom
+Island
+Ringwraiths
+Lightning Bolt
+Counterspell
+Dark Ritual
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sauron's Ransom.Cast
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Bot1.Library.Ringwraiths; Bot1.Library.Lightning Bolt)
+Bot1.Modes(Face-up pile)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard.Ringwraiths = (absent)
+Bot1.Hand.Count = 6

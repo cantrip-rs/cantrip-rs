@@ -1,0 +1,50 @@
+# Rampart Architect: the dies trigger reads "a creature you control with defender". Bot2's Aloe Alchemist (3/2, trample, no defender) attacks on
+# turn 6 and Bot1's Architect (3/4) blocks: the Aloe dies to 3 damage, the Architect survives 3 damage. The Aloe is Bot2's and has no
+# defender, so nothing triggers: no question, no search, no shuffle. Bot1's Wall is not in combat and survives.
+
+[Bot1 Deck]
+Gleemox x4
+Rampart Architect
+Plains x2
+Mountain
+Island
+Mountain
+Island
+Plains x2
+
+[Bot2 Deck]
+Forest x2
+Aloe Alchemist
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Rampart Architect.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Aloe Alchemist.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Aloe Alchemist > Bot1)
+Bot1.Block(Rampart Architect > Bot2.Battlefield.Aloe Alchemist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Aloe Alchemist
+Bot1.Battlefield.Count = 6
+Bot1.Shuffles = 0

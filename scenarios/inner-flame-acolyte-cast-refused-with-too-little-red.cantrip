@@ -1,0 +1,30 @@
+# Inner-Flame Acolyte's mana cost {1}{R}{R} asks for two red mana (CR 107.4a, 601.2h). Bot1's untapped sources make three
+# mana, enough in all, but only one of it red, so the cost can't be paid.
+
+[Bot1 Deck]
+Inner-Flame Acolyte
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Inner-Flame Acolyte.Cast(Ability: #1; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Inner-Flame Acolyte = (absent)
+Bot1.Hand.Inner-Flame Acolyte.Colors = Red
+Stack.Count = 0

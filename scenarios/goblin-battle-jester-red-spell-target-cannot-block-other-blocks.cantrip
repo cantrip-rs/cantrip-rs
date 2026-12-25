@@ -1,0 +1,59 @@
+# Goblin Battle Jester's trigger (CR 603.1) fires when Bot1 casts Fanatical Firebrand, a red spell, and targets Bot2's Ornithopter #1:
+# "can't block this turn" (CR 509.1b). Ornithopter #2 may still block and dies to the Jester's 2 damage, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Goblin Battle Jester
+Fanatical Firebrand
+Mountain x4
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Battle Jester.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Goblin Battle Jester > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter#1 > Goblin Battle Jester)
+Bot2.Block(Ornithopter#2 > Goblin Battle Jester)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Ornithopter

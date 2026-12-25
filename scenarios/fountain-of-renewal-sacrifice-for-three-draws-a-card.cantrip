@@ -1,0 +1,47 @@
+# Fountain of Renewal: "{3}, Sacrifice this artifact: Draw a card." Bot1 casts three moxes and, with one of them, the Fountain on turn 1; the other two are not enough
+# for {3}. On turn 3 it pays {3} with the same three moxes, sacrifices the Fountain and draws (hand 3 Islands + a turn 3 draw + the Fountain card = 5).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Fountain of Renewal
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fountain of Renewal.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Fountain of Renewal.Activate(Ability: #2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fountain of Renewal.Activate(Ability: #2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Count = 3
+? Bot1.Graveyard = Fountain of Renewal
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

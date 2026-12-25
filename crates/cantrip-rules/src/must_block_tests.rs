@@ -3,7 +3,8 @@
 //! menace, obeyed only with a second blocker and not required without one; and counted with Lure-style requirements in the
 //! most a declaration must obey. Every declaration is judged by the core's validator (`BlockRequirements::judge`). Beside them, the
 //! restriction "it can't be blocked this turn" (`EffectKind::CantBeBlocked`), which outlasts the attacker losing its abilities,
-//! and a resolved "can't be blocked this turn except by ..." (`EffectKind::BlockRestriction`), which does too.
+//! a resolved "can't be blocked this turn except by ..." (`EffectKind::BlockRestriction`), which does too, and a resolved
+//! "can't block this creature this turn" (`EffectKind::CantBlockAttacker`), about one pair of creatures.
 
 use crate::{Game, Setup};
 use cantrip_api::*;
@@ -175,7 +176,7 @@ fn a_creature_that_blocks_if_able_blocks_any_attacker() {
     let (mut g, ids) = game(&[(&BEAR, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
     let (a1, a2, x, y) = (ids[0], ids[1], ids[2], ids[3]);
     let ask = declare(&mut g, &[x], &[a1, a2]);
-    assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: Some(x), attacker: None }]);
+    assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: Some(x), attacker: None, exactly_one: false }]);
     assert_eq!(rules(&ask).most, 1);
     assert!(!legal(&g, &ask, &[]));
     assert!(!legal(&g, &ask, &[(y, a1)]));
@@ -208,7 +209,7 @@ fn a_creature_that_must_block_one_attacker_blocks_that_one() {
         g.state.effect_push(ContinuousEffect { source: a1, controller: P0, timestamp, affected: x, kind: EffectKind::MustBlockAttacker(a1), duration: Duration::EndOfCombat, words: Words::NONE });
         let ask = declare(&mut g, &[], &[a1, a2]);
         if case == "untapped" {
-            assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: Some(x), attacker: Some(a1) }]);
+            assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: Some(x), attacker: Some(a1), exactly_one: false }]);
             assert!(!legal(&g, &ask, &[]) && !legal(&g, &ask, &[(x, a2)]) && !legal(&g, &ask, &[(y, a1)]));
             assert!(legal(&g, &ask, &[(x, a1)]) && legal(&g, &ask, &[(x, a1), (y, a2)]) && legal(&g, &ask, &[(x, a1), (y, a1)]));
         } else {
@@ -355,7 +356,7 @@ fn an_attacker_that_must_be_blocked_is_blocked_by_any_creature() {
     let (mut g, ids) = game(&[(&BAIT, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
     let (bait, other, x, y) = (ids[0], ids[1], ids[2], ids[3]);
     let ask = declare(&mut g, &[], &[bait, other]);
-    assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: None, attacker: Some(bait) }]);
+    assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: None, attacker: Some(bait), exactly_one: false }]);
     assert_eq!(rules(&ask).most, 1);
     assert!(!legal(&g, &ask, &[]));
     assert!(!legal(&g, &ask, &[(x, other), (y, other)]));
@@ -410,7 +411,7 @@ fn a_resolved_rule_that_creatures_must_be_blocked_is_one_requirement_on_each_att
         let (mut g, ids) = game(&[(&BEAR, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
         let (a, b, x, y) = (ids[0], ids[1], ids[2], ids[3]);
         let card = g.cards.id_of(&RULE_BAIT);
-        for _ in 0..effects { put_block_effect(&mut g, a, a, EffectKind::LastingRule { card, index: 0, about: Target::None }); }
+        for _ in 0..effects { put_block_effect(&mut g, a, a, EffectKind::LastingRule { card, index: 0, about: Target::None, value: 0 }); }
         let ask = declare(&mut g, &[], &[a, b]);
         assert_eq!(rules(&ask).required.len(), 2 * effects);
         assert!(!legal(&g, &ask, &[]));
@@ -419,7 +420,7 @@ fn a_resolved_rule_that_creatures_must_be_blocked_is_one_requirement_on_each_att
     }
     let (mut g, ids) = game(&[(&FLYER, P0), (&BEAR, P1)]);
     let card = g.cards.id_of(&RULE_BAIT);
-    put_block_effect(&mut g, ids[0], ids[0], EffectKind::LastingRule { card, index: 0, about: Target::None });
+    put_block_effect(&mut g, ids[0], ids[0], EffectKind::LastingRule { card, index: 0, about: Target::None, value: 0 });
     assert!(attack(&mut g, &[], &[ids[0]]).is_none());
 }
 
@@ -434,14 +435,14 @@ fn a_resolved_rule_that_creatures_block_the_one_named_takes_in_a_creature_that_a
         let (named, other, x, tapped) = (ids[0], ids[1], ids[2], ids[3]);
         g.state.update_obj(tapped, |o| o.tapped = true);
         let card = g.cards.id_of(&RULE_LURE);
-        for _ in 0..effects { put_block_effect(&mut g, named, named, EffectKind::LastingRule { card, index: 0, about: Target::Object(named) }); }
+        for _ in 0..effects { put_block_effect(&mut g, named, named, EffectKind::LastingRule { card, index: 0, about: Target::Object(named), value: 0 }); }
         let bear = g.cards.id_of(&BEAR);
         let late = g.state.push_obj(Obj::new(bear, P1, Zone::BATTLEFIELD));
         g.state.zone_push(Zone::BATTLEFIELD, late);
         let ask = declare(&mut g, &[], &[named, other]);
         assert_eq!(rules(&ask).required.len(), 2 * effects);
         for blocker in [x, late] {
-            let required = RequiredBlock { blocker: Some(blocker), attacker: Some(named) };
+            let required = RequiredBlock { blocker: Some(blocker), attacker: Some(named), exactly_one: false };
             assert_eq!(rules(&ask).required.iter().filter(|&&r| r == required).count(), effects);
         }
         assert!(!legal(&g, &ask, &[]) && !legal(&g, &ask, &[(x, named)]) && !legal(&g, &ask, &[(x, named), (late, other)]));
@@ -449,7 +450,7 @@ fn a_resolved_rule_that_creatures_block_the_one_named_takes_in_a_creature_that_a
     }
     let (mut g, ids) = game(&[(&FLYER, P0), (&BEAR, P0), (&BEAR, P1)]);
     let card = g.cards.id_of(&RULE_LURE);
-    put_block_effect(&mut g, ids[0], ids[0], EffectKind::LastingRule { card, index: 0, about: Target::Object(ids[0]) });
+    put_block_effect(&mut g, ids[0], ids[0], EffectKind::LastingRule { card, index: 0, about: Target::Object(ids[0]), value: 0 });
     let ask = declare(&mut g, &[], &[ids[0], ids[1]]);
     assert!(rules(&ask).required.is_empty() && legal(&g, &ask, &[]));
 }
@@ -505,7 +506,7 @@ fn abilities_and_separate_rules_respond_differently_to_ability_loss_and_copy() {
             },
             "independent" => put_block_effect(&mut g, blocker, blocker, EffectKind::LoseAllAbilities),
             "source_lost" => put_block_effect(&mut g, source, source, EffectKind::LoseAllAbilities),
-            "rule" => { let card = g.cards.id_of(&RULE_BLOCKS); put_block_effect(&mut g, source, source, EffectKind::LastingRule { card, index: 0, about: Target::None }); put_block_effect(&mut g, blocker, blocker, EffectKind::LoseAllAbilities); },
+            "rule" => { let card = g.cards.id_of(&RULE_BLOCKS); put_block_effect(&mut g, source, source, EffectKind::LastingRule { card, index: 0, about: Target::None, value: 0 }); put_block_effect(&mut g, blocker, blocker, EffectKind::LoseAllAbilities); },
             _ => unreachable!(),
         }
         let ask = declare(&mut g, &[], &ids[..2]);
@@ -528,4 +529,20 @@ fn blocking_two_creatures_produces_one_blocks_and_two_blocks_a_creature_events()
     assert_eq!(g.state.stack.len(), 2, "the unqualified block trigger and the second, Goblin-specific trigger both fire");
     let events: Vec<_> = g.log.iter().filter_map(|r| match r.event { Event::Blocks { blocker, attacker, declared } if blocker == ids[2] => Some((attacker, declared)), _ => None }).collect();
     assert_eq!(events, vec![(ids[0], true), (ids[1], false)]);
+}
+
+/// CR 509.1b, 611.2c: "can't block [this creature] this turn" bars one pair alone. That blocker may block another attacker and
+/// another blocker that attacker, and neither creature's losing its abilities ends it.
+#[test]
+fn a_creature_that_cant_block_one_attacker_blocks_any_other() {
+    let (mut g, ids) = game(&[(&BEAR, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
+    let [barred, other, blocker, free] = ids[..] else { unreachable!() };
+    put_block_effect(&mut g, barred, blocker, EffectKind::CantBlockAttacker(barred));
+    put_block_effect(&mut g, barred, barred, EffectKind::LoseAllAbilities);
+    put_block_effect(&mut g, blocker, blocker, EffectKind::LoseAllAbilities);
+    let ask = declare(&mut g, &[], &[barred, other]);
+    assert!(!legal(&g, &ask, &[(blocker, barred)]));
+    assert!(legal(&g, &ask, &[(blocker, other)]));
+    assert!(legal(&g, &ask, &[(free, barred)]));
+    assert!(legal(&g, &ask, &[(blocker, other), (free, barred)]));
 }

@@ -1,0 +1,47 @@
+# Roving Keep ({7}: +2/+0, trample, can attack this turn as though it didn't have defender). Turn 1 has 8 mana from the two Black Lotuses, Mox Sapphire and
+# Mox Jet: Keep is cast with 7 and 1 mana is left over. The {7} is refused, since no other mana source is untapped. The Keep stays 5/7 and Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus x4
+Roving Keep
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Roving Keep.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Roving Keep.Activate(Mana: short)
+? Bot1.Battlefield.Roving Keep.Power = 5
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20

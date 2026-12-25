@@ -1,0 +1,52 @@
+# Gisa, Glorious Resurrector: "If a creature an opponent controls would die, exile it instead" (CR 614.1a) and "At the beginning of
+# your upkeep, put all creature cards exiled with Gisa onto the battlefield under your control. They gain decayed" (CR 607.2a,
+# 702.147a). Bot2's Memnite dies to Bot1's Cut Down on turn 3 and is exiled with Gisa instead of going to the graveyard. At Bot1's
+# upkeep on turn 5 it returns under Bot1's control with decayed, so it can't block.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Gisa, Glorious Resurrector
+Cut Down
+Island
+Island x20
+[Bot2 Deck]
+Memnite
+Island x26
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gisa, Glorious Resurrector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cut Down.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Decayed
+? Exile.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Cut Down
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = Decayed
+Exile.Count = 0

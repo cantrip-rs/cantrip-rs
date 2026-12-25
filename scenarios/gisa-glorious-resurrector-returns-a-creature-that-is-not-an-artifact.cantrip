@@ -1,0 +1,57 @@
+# Gisa, Glorious Resurrector: the upkeep ability puts back every creature card exiled with Gisa (CR 607.2a), and a creature card
+# that is not an artifact counts too. Bot2's Gravecrawler (a black 2/1 that is not an artifact) dies to Bot1's Cut Down on turn 3,
+# is exiled with Gisa, and returns under Bot1's control at Bot1's upkeep on turn 5.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Gisa, Glorious Resurrector
+Cut Down
+Island
+Island x20
+[Bot2 Deck]
+Swamp
+Gravecrawler
+Island x26
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gisa, Glorious Resurrector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cut Down.Cast(Bot2.Battlefield.Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gravecrawler.Power = 2
+? Bot1.Battlefield.Gravecrawler.Keywords = CantBlock; Decayed
+? Bot1.Battlefield.Gravecrawler.Tapped = false
+? Exile.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Cut Down
+Bot1.Battlefield.Gravecrawler.Power = 2
+Bot1.Battlefield.Gravecrawler.Keywords = CantBlock; Decayed
+Bot1.Battlefield.Gravecrawler.Tapped = false
+Exile.Count = 0

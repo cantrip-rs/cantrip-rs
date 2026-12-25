@@ -1,0 +1,58 @@
+# Lobelia, Defender of Bag End in a three-player game: the top cards of both opponents' libraries are exiled, Bot2's Serra
+# Angel and Bot3's Grizzly Bears, and Bot1's own library is untouched. "You may play a card exiled with Lobelia" is one
+# card: once the Angel is cast, the Bears are refused and stay in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Lobelia, Defender of Bag End
+Island x3
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Island x7
+Serra Angel
+Island x12
+
+[Bot3 Deck]
+Island x7
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lobelia, Defender of Bag End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = (face down); (face down)
+? Bot1.Sees.Bot2.FaceDownExile = Serra Angel
+? Bot1.Sees.Bot3.FaceDownExile = Grizzly Bears
+? Bot3.Sees.Bot2.FaceDownExile.Count = 0
+? Bot1.Library.Top = Island
+[T4 Bot1.Main1]
+Bot1.Battlefield.Lobelia, Defender of Bag End.Activate(Sacrifice: Ornithopter)
+Bot1.Modes(Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Exile.Grizzly Bears.Cast
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 4
+Exile.FaceDown = Grizzly Bears

@@ -1,0 +1,11 @@
+{
+  "name": "Troublesome Spirit",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your end step, tap all lands you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

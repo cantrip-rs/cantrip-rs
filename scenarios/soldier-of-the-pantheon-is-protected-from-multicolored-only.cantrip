@@ -1,0 +1,49 @@
+# Bot2's Watchwolf (green and white) can't block Soldier of the Pantheon, and Lightning Helix (red and white) can't
+# target it. In turn 6's combat the Soldier blocks the Watchwolf and is dealt no damage. Shock, of one color, can target
+# it and kills it. Bot2 casting Watchwolf gains Bot1 1 life.
+
+[Bot1 Deck]
+Gleemox
+Soldier of the Pantheon
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Watchwolf
+Lightning Helix
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Soldier of the Pantheon.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Watchwolf.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 21
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soldier of the Pantheon > Bot2)
+! Bot2.Block(Watchwolf > Soldier of the Pantheon)
+[T6 Bot2.Main1]
+? Bot2.Life = 18
+! Bot2.Hand.Lightning Helix.Cast(Bot1.Battlefield.Soldier of the Pantheon)
+Bot2.Attack(Watchwolf > Bot1)
+Bot1.Block(Soldier of the Pantheon > Watchwolf)
+[T6 Bot2.Main2]
+? Bot1.Battlefield.Soldier of the Pantheon.Toughness = 1
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Soldier of the Pantheon)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 18
+Bot1.Graveyard = Soldier of the Pantheon
+Bot2.Battlefield.Watchwolf.Power = 3

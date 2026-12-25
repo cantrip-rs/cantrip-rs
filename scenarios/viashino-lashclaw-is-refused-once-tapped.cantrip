@@ -1,0 +1,62 @@
+# Viashino Lashclaw: "{T}, Discard a card: Creatures you control gain haste until end of turn." It taps as its cost, so once used
+# on turn 5 it cannot be activated again that turn, with cards still in hand. On turn 7 it is untapped and works again.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Viashino Lashclaw
+Ornithopter
+Ornithopter
+Island
+Island
+Mountain x10
+Island x8
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Viashino Lashclaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Viashino Lashclaw.Activate
+Bot1.Choose(Island)
+! Bot1.Battlefield.Viashino Lashclaw.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Viashino Lashclaw.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+? Bot1.Battlefield.Viashino Lashclaw.Keywords = Haste
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Viashino Lashclaw.Keywords = (absent)

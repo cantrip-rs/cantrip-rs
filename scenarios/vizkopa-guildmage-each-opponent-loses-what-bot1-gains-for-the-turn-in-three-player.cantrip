@@ -1,0 +1,47 @@
+# Vizkopa Guildmage in a game of three: Bot1 casts two Black Lotus and a Plains for mana, casts Vizkopa Guildmage ({W}{B}), then activates
+# its second ability ({1}{W}{B}) so that the delayed trigger lasts this turn. Bot1 casts Healing Salve (gains 3 life, 20 to 23): each
+# opponent loses 3 (Bot2 and Bot3 go to 17). Bot1 stays at 23 after the trigger; no opponent loses anything else this turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vizkopa Guildmage
+Healing Salve
+Plains
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vizkopa Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Vizkopa Guildmage.Activate(Ability: Whenever you gain life)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Healing Salve.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+? Bot1.Life = 23
+? Bot2.Life = 17
+? Bot3.Life = 17

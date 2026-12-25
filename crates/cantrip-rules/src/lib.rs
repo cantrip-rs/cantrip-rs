@@ -18,6 +18,8 @@ mod x_rules;
 #[cfg(test)]
 mod computed_x_tests;
 #[cfg(test)]
+mod loyalty_twice_tests;
+#[cfg(test)]
 mod ability_acquisition_identity_tests;
 #[cfg(test)]
 mod expend_tests;
@@ -145,6 +147,8 @@ mod cloak_tests;
 #[cfg(test)]
 mod coin_flip_rules_tests;
 #[cfg(test)]
+mod dice_rules_tests;
+#[cfg(test)]
 mod permission_caption_tests;
 #[cfg(test)]
 mod sideboard_tests;
@@ -187,9 +191,13 @@ mod extra_turn_history_tests;
 #[cfg(test)]
 mod turn_skip_tests;
 #[cfg(test)]
+mod combat_skip_tests;
+#[cfg(test)]
 mod additional_phase_tests;
 #[cfg(test)]
 mod surge_freerunning_tests;
+#[cfg(test)]
+mod awaken_tests;
 #[cfg(test)]
 mod control_at_once_tests;
 #[cfg(test)]
@@ -202,6 +210,8 @@ mod rule_sources_tests;
 mod can_gain_life_tests;
 #[cfg(test)]
 mod life_together_tests;
+#[cfg(test)]
+mod skip_next_tests;
 #[cfg(test)]
 mod damage_life_results_tests;
 #[cfg(test)]
@@ -248,6 +258,8 @@ mod pawprint_tests;
 mod special_action_cost_tests;
 #[cfg(test)]
 mod slot_targets_cost_tests;
+#[cfg(test)]
+mod each_opponent_target_tests;
 #[cfg(test)]
 mod divided_activation_tests;
 #[cfg(test)]
@@ -300,6 +312,8 @@ mod enter_rules_tests;
 mod permanent_enter_rules_tests;
 #[cfg(test)]
 mod together_damage_tests;
+#[cfg(test)]
+mod together_destroy_tests;
 #[cfg(test)]
 mod land_play_rules_tests;
 #[cfg(test)]
@@ -447,9 +461,15 @@ mod hideaway_look_tests;
 #[cfg(test)]
 mod bent_event_tests;
 #[cfg(test)]
+mod connive_event_tests;
+#[cfg(test)]
 mod day_night_event_tests;
 #[cfg(test)]
 mod discover_event_tests;
+#[cfg(test)]
+mod clash_tests;
+#[cfg(test)]
+mod kinship_tests;
 #[cfg(test)]
 mod explore_event_tests;
 #[cfg(test)]
@@ -537,6 +557,10 @@ pub use validate::{as_asked, check as check_answer, default_name, distribution_p
 pub use turn::{counted_mulligans, eligible_companions};
 pub use layers::{ApplyContract, apply_contract_check, chars, control_order, live, summoning_sick};
 
+/// The text a run reads where it is not the resolving ability's (`Game::effect_words`): its source, its words, and the number
+/// and the player a lasting effect's words fixed as it was made (0 and `None` for any other text).
+pub(crate) type EffectText = (ObjectId, Words, u32, Option<PlayerId>);
+
 /// One game: the state, what has happened, and the card table it is played with.
 pub struct Game {
     pub state: GameState,
@@ -568,12 +592,12 @@ pub struct Game {
     /// static ability (`Query::others_text`) - in the middle of them: those are their own text, the source's now.
     /// Bookkeeping of a call, not of the game.
     pub(crate) own_text: std::cell::Cell<bool>,
-    /// The text being read where it is not the resolving ability's: its source, its words, and the number a resolved
-    /// replacement or prevention effect fixed as it was made (`EffectKind::Replacement`'s `value`,
-    /// `Query::replacement_value`), whose follow-up instructions are running; or an ability taken up from its source
+    /// The text being read where it is not the resolving ability's: its source, its words, and the number and the player a
+    /// resolved replacement or prevention effect fixed as it was made (`EffectKind::Replacement`'s `value`,
+    /// `Query::replacement_value`; `EffectKind::ReplacementRule`'s `player`, `Query::replacement_player`), whose follow-up instructions are running; or an ability taken up from its source
     /// (`Cx::ability_text`) - offered, announced, paid for, resolving without the stack - in the words of the text that gave
     /// it. Bookkeeping of a call only; other abilities asked during it read their own text, as with a resolving stack ability.
-    pub(crate) effect_words: std::cell::Cell<Option<(ObjectId, Words, u32)>>,
+    pub(crate) effect_words: std::cell::Cell<Option<EffectText>>,
     /// The event under way - the innermost, where one is made in the middle of another - with what its replacement and
     /// prevention effects have left to do once it has happened (`replace::event`, CR 121.7, 615.5). Bookkeeping of a call, not
     /// of the game.
@@ -788,7 +812,7 @@ impl Game {
     /// A copy made by `hypothetical`, its state rolled back to where it was made, readied for another run from there: the
     /// bookkeeping of a call as `hypothetical` begins it, what the call it was made in was reading (`own_text`,
     /// `effect_words`) as it was then, and the state triggers standing as `check` (`speculate::Trial`).
-    pub(crate) fn hypothetical_again(&mut self, own_text: bool, effect_words: Option<(ObjectId, Words, u32)>, check: StateCheck) {
+    pub(crate) fn hypothetical_again(&mut self, own_text: bool, effect_words: Option<EffectText>, check: StateCheck) {
         self.tree = tree::Tree::new();
         self.at = tree::NodeId::ROOT;
         self.check = check;
@@ -1027,10 +1051,14 @@ impl Game {
                 game.state.update_player(p, |pl| pl.kept = true);
             }
             game.log.clear();
-            // CR 103.6a: a card in a hand that may begin the game on the battlefield is asked before the first turn, and CR
-            // 103.2b: a companion is revealed.
+            // CR 103.6: a card in a hand that may begin the game on the battlefield, or be revealed, is asked before the first
+            // turn, and CR 103.2b: a companion is revealed.
+            let acts = |id: ObjectId| {
+                let card = cards.get(game.state.obj(id).card);
+                card.opening_hand.is_some() || card.opening_reveal.is_some()
+            };
             let begins = game.state.seats().any(|p| {
-                game.state.zone(Zone::hand(p)).iter().any(|&id| cards.get(game.state.obj(id).card).opening_hand.is_some())
+                game.state.zone(Zone::hand(p)).iter().any(|&id| acts(id))
                     || game.state.player(p).companion_to_reveal.is_some()
             });
             if begins {
@@ -1580,6 +1608,7 @@ impl Game {
                     power: c.power,
                     toughness: c.toughness,
                     base_power: c.base_power,
+                    base_toughness: c.base_toughness,
                     keywords: c.keywords,
                     toxic: c.toxic,
                     protection: c.protection_colors(),
@@ -1587,16 +1616,23 @@ impl Game {
                     protection_players: c.protection_players,
                     protection_types: c.protection_card_types(),
                     protection_subtypes: c.protection_subtypes,
+                    protection_creatures_without: c.protection_creatures_without,
                     protection_mana_value: c.protection_mana_value,
+                    protection_name: c.protection_name,
                     spell: c.spell,
                     protection_colored_spells: c.protection_colored_spells,
+                    protection_multicolored: c.protection_multicolored,
                     protection_everything: c.protection_everything,
                     hexproof_from: c.hexproof_from,
                     must_attack: c.must_attack,
                     attacking: false,
                     attacked: Target::None,
                     enchanted: false,
+                    modified: false,
                     suspected: false,
+                    goaded: false,
+                    producible: None,
+                    blocking: false,
                     blocked_creatures: Default::default(),
                     blocking_creatures: Default::default(),
                     banded_creatures: Default::default(),
@@ -1662,15 +1698,18 @@ impl Game {
     /// Whether a resolved rule about an open set applies to `id` now (CR 611.2c): the same callback as the rules ask,
     /// through the words captured when the effect began. Projections and diagnostic dumps must not ask it through the
     /// source's later text. Island Sanctuary's attack exception and Falter's blocking restriction use this interface. A rule
-    /// about spells (`LastingRuleKind::about_spells`) takes in only a spell on the stack, the only object the rules ask it of.
+    /// about spells (`LastingRuleKind::about_spells`) takes in only a spell on the stack, the only object the rules ask it of;
+    /// one about what a player may cast or play (`LastingRuleKind::about_plays`) takes in none.
     pub fn lasting_rule_applies(&self, effect: &ContinuousEffect, id: ObjectId) -> bool {
-        let EffectKind::LastingRule { card, index, about } = effect.kind else { return false };
+        let EffectKind::LastingRule { card, index, about, .. } = effect.kind else { return false };
         self.cards.get(card).lasting_rules.get(index as usize).is_some_and(|rule| {
-            if rule.rule.about_spells() && !self.state.obj(id).zone.is(ZoneKind::Stack) {
+            if rule.rule.about_plays() || (rule.rule.about_spells() && !self.state.obj(id).zone.is(ZoneKind::Stack)) {
                 return false;
             }
             let reads = cast::as_cast::WithWords::effect(self, effect);
-            (rule.applies)(&reads, &static_rules::lasting_asker(self, effect, RuleList::LastingRules, card, usize::from(index)), about, id)
+            // One about a player's next turn takes in nothing before that turn begins.
+            !matches!(effect.duration, Duration::DuringNextTurnOf(_))
+                && (rule.applies)(&reads, &static_rules::lasting_asker(self, effect, RuleList::LastingRules, card, usize::from(index)), about, id)
         })
     }
 
@@ -1708,6 +1747,12 @@ impl Game {
     /// from each of your opponents"), as the protection of `Chars::PLAYER`: none where they give none.
     pub fn player_static_protection(&self, player: PlayerId) -> Option<Chars> {
         layers::player_static_protection(self.cards, &self.state, &self.log, player)
+    }
+
+    /// The names the static abilities on the battlefield give `player` protection from right now (CR 702.16a, 201.2a: "You have
+    /// protection from the chosen card name"), each once.
+    pub fn player_protection_names(&self, player: PlayerId) -> Vec<&'static str> {
+        layers::player_protection_names(self.cards, &self.state, &self.log, player)
     }
 
     /// Whether `player` can't lose life right now (CR 119.8): a static ability on the battlefield says so.
@@ -2677,7 +2722,7 @@ impl<'a> Cx<'a> {
     fn begin_effect(&mut self, source: ObjectId, affected: ObjectId, kind: EffectKind, duration: Duration) {
         // An object that has changed zones is a new object the effect knows nothing of (CR 400.7, 611.2c), and "for as long
         // as [the source] remains on the battlefield" is over before it begins once the source has left (CR 611.2b).
-        if !(live(&self.g.state, affected) || kind.outlives_affected()) {
+        if !(live(&self.g.state, affected) || kind.outlives(affected)) {
             return;
         }
         // A player who has left the game controls nothing: an effect that would give them control ends as they leave, so one
@@ -2688,7 +2733,7 @@ impl<'a> Cx<'a> {
             return;
         }
         // A phased-out permanent is in no set of objects an effect affects, even one naming it (CR 702.26e).
-        if self.g.state.obj(affected).zone.is(ZoneKind::PhasedOut) && !kind.outlives_affected() {
+        if self.g.state.obj(affected).zone.is(ZoneKind::PhasedOut) && !kind.outlives(affected) {
             return;
         }
         // "During its controller's next turn" counts from the turn it begins in, which the core reads, never the card.
@@ -3199,7 +3244,7 @@ impl<'a> Cx<'a> {
         let mut scope = AbilityText { own: &self.g.own_text, text: &self.g.effect_words, outer: None };
         if self.g.state.text_changed {
             let words = words();
-            scope.outer = Some((self.g.own_text.replace(true), self.g.effect_words.replace(Some((source, words, 0)))));
+            scope.outer = Some((self.g.own_text.replace(true), self.g.effect_words.replace(Some((source, words, 0, None)))));
         }
         scope
     }
@@ -3211,7 +3256,7 @@ impl<'a> Cx<'a> {
             return f(self);
         }
         self.own_text(true, |cx| {
-            cx.g.effect_words.set(Some((source, words, 0)));
+            cx.g.effect_words.set(Some((source, words, 0, None)));
             f(cx)
         })
     }
@@ -3219,7 +3264,7 @@ impl<'a> Cx<'a> {
     /// Execute the remaining instructions of a resolved effect using its creation text.
     pub(crate) fn effect_text<T>(&mut self, effect: &ContinuousEffect, f: impl FnOnce(&mut Self) -> T) -> T {
         self.own_text(true, |cx| {
-            cx.g.effect_words.set(Some((effect.source, effect.words, effect.kind.replacement_value())));
+            cx.g.effect_words.set(Some((effect.source, effect.words, effect.kind.replacement_value(), effect.kind.replacement_player())));
             f(cx)
         })
     }
@@ -3277,8 +3322,8 @@ impl<'a> Cx<'a> {
 /// Reads one ability's text while it lives (`Cx::ability_text`), and puts back what was read before as it drops.
 pub(crate) struct AbilityText<'a> {
     own: &'a std::cell::Cell<bool>,
-    text: &'a std::cell::Cell<Option<(ObjectId, Words, u32)>>,
-    outer: Option<(bool, Option<(ObjectId, Words, u32)>)>,
+    text: &'a std::cell::Cell<Option<EffectText>>,
+    outer: Option<(bool, Option<EffectText>)>,
 }
 
 impl Drop for AbilityText<'_> {
@@ -3412,7 +3457,12 @@ impl Query for Game {
 impl Query for Cx<'_> {
     /// A lasting replacement effect's `then` reads the number it fixed (`Cx::effect_text`).
     fn replacement_value(&self) -> u32 {
-        self.g.effect_words.get().map_or(0, |(_, _, value)| value)
+        self.g.effect_words.get().map_or(0, |(_, _, value, _)| value)
+    }
+
+    /// A lasting replacement rule's `then` reads the player it names (`Cx::effect_text`).
+    fn replacement_player(&self) -> Option<PlayerId> {
+        self.g.effect_words.get().and_then(|(_, _, _, player)| player)
     }
 
     fn can_attach_to(&self, attachment: ObjectId, host: ObjectId) -> bool {
@@ -3566,7 +3616,7 @@ impl Query for Cx<'_> {
     fn words(&self, id: ObjectId) -> Words {
         if self.g.own_text.get() {
             match self.g.effect_words.get() {
-                Some((source, words, _)) if source == id => return words,
+                Some((source, words, ..)) if source == id => return words,
                 Some(_) => {}
                 None => {
                     if let Some(item) = self.resolving()
@@ -3611,10 +3661,15 @@ impl Cx<'_> {
             Cause::Ability { source, ability, .. } => Grant { object: source, ability },
             _ => Grant { object: fallback, ability: AbilityRef::spell(self.g.state.obj(fallback).card) },
         };
-        // Named apart from the permission the same ability gives for one card: the two may differ in what they let be paid.
+        // Named apart from the permission the same ability gives for one card: the two may differ in what they let be paid. So
+        // are the two foretell costs one card may have.
         let by = match what {
             Playable::ExiledWith { .. } => Grant { ability: AbilityRef::among_exiled(by.ability.card), ..by },
-            Playable::Card(_) => by,
+            Playable::Card(_) => match grant.foretell {
+                Foretell::No => by,
+                Foretell::Printed => Grant { ability: AbilityRef::foretold(by.ability.card), ..by },
+                Foretell::ManaCostLess(_) => Grant { ability: AbilityRef::foretold_for_less(by.ability.card), ..by },
+            },
         };
         let permission = PlayPermission { what, player, grant, by, turn };
         // "Until you exile another card with [this]": this card is that other card, so the holder's last one from the same
@@ -4024,6 +4079,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::put_onto_battlefield_face_down(self, object, controller, how, tapped).map_err(|_| Suspend)
     }
 
+    fn put_onto_battlefield_face_down_as(&mut self, object: ObjectId, controller: PlayerId, values: CardId) -> Result<Option<ObjectId>, Suspend> {
+        ops::put_onto_battlefield_face_down_as(self, object, controller, values).map_err(|_| Suspend)
+    }
+
     fn put_all_onto_battlefield_face_down(&mut self, objects: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Vec<Option<ObjectId>>, Suspend> {
         ops::put_all_onto_battlefield_face_down(self, objects, controller, how, tapped).map_err(|_| Suspend)
     }
@@ -4056,11 +4115,16 @@ impl cantrip_api::Game for Cx<'_> {
         ops::remember_chosen(self, by, cantrip_state::Kept::Name(name));
     }
 
+    fn remember_another_chosen_name(&mut self, by: Linked, name: CardId) {
+        ops::remember_chosen(self, by, cantrip_state::Kept::another_name(name));
+    }
+
     fn remember_chosen(&mut self, by: Linked, value: ChosenValue) {
         let value = match value {
             ChosenValue::Color(color) => cantrip_state::Kept::Color(color),
             ChosenValue::Number(number) => cantrip_state::Kept::Number(number),
             ChosenValue::Name(name) => cantrip_state::Kept::Name(name),
+            ChosenValue::Subtype(subtype) => cantrip_state::Kept::Subtype(subtype),
         };
         ops::remember_chosen(self, by, value);
     }
@@ -4144,6 +4208,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::put_onto_battlefield_attached(self, object, controller, host).map_err(|_| Suspend)
     }
 
+    fn put_onto_battlefield_attached_to_player(&mut self, object: ObjectId, controller: PlayerId, player: PlayerId) -> Result<Option<ObjectId>, Suspend> {
+        ops::put_onto_battlefield_attached_to_player(self, object, controller, player).map_err(|_| Suspend)
+    }
+
     fn put_all_onto_battlefield_attached(&mut self, objects: &[(ObjectId, PlayerId, ObjectId)]) -> Result<Vec<Option<ObjectId>>, Suspend> {
         ops::put_all_onto_battlefield_attached(self, objects).map_err(|_| Suspend)
     }
@@ -4211,12 +4279,24 @@ impl cantrip_api::Game for Cx<'_> {
         ops::create_token_copies_together(self, copies).map_err(|_| Suspend)
     }
 
+    fn create_token_copies_for_each(&mut self, copies: &[(Copiable, PlayerId)]) -> Result<Vec<(ObjectId, Option<usize>)>, Suspend> {
+        ops::create_token_copies_for_each(self, copies).map_err(|_| Suspend)
+    }
+
     fn create_tapped_token_copies_together(&mut self, copies: &[(Copiable, PlayerId)]) -> Result<Vec<ObjectId>, Suspend> {
         ops::create_token_copies_together_tapped(self, copies, true).map_err(|_| Suspend)
     }
 
     fn create_token_copies_tapped(&mut self, values: Copiable, controller: PlayerId, count: u32, tapped: bool) -> Result<Vec<ObjectId>, Suspend> {
         ops::create_token_copies_tapped(self, values, controller, count, tapped).map_err(|_| Suspend)
+    }
+
+    fn create_token_copies_attached(&mut self, copies: &[(Copiable, PlayerId, ObjectId)]) -> Result<Vec<ObjectId>, Suspend> {
+        ops::create_token_copies_attached(self, copies).map_err(|_| Suspend)
+    }
+
+    fn create_token_copies_with_counters(&mut self, values: Copiable, controller: PlayerId, count: u32, counters: &[(CounterKind, i32)]) -> Result<Vec<ObjectId>, Suspend> {
+        ops::create_token_copies_with_counters(self, values, controller, count, counters).map_err(|_| Suspend)
     }
 
     fn create_token_copies_attacking(&mut self, values: Copiable, controller: PlayerId, count: u32, tapped: bool, defender: Option<Target>) -> Result<Vec<ObjectId>, Suspend> {
@@ -4267,6 +4347,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::meld(self, first, second, controller).map_err(|_| Suspend)
     }
 
+    fn meld_attacking(&mut self, first: ObjectId, second: ObjectId, controller: PlayerId, defender: Target) -> Result<Option<ObjectId>, Suspend> {
+        ops::meld_attacking(self, first, second, controller, defender).map_err(|_| Suspend)
+    }
+
     fn transform(&mut self, permanent: ObjectId) -> Result<(), Suspend> {
         ops::transform(self, permanent, None).map_err(|_| Suspend)
     }
@@ -4299,8 +4383,20 @@ impl cantrip_api::Game for Cx<'_> {
         ops::copy_spell_as(self, spell, copier, new_targets, Some(values)).map_err(|_| Suspend)
     }
 
+    fn copy_spell_targeting(&mut self, spell: ObjectId, copier: PlayerId, to: Target) -> Result<Option<ObjectId>, Suspend> {
+        ops::copy_spell_targeting(self, spell, copier, to).map_err(|_| Suspend)
+    }
+
     fn copy_ability(&mut self, ability: Target, copier: PlayerId, new_targets: bool) -> Result<Option<u32>, Suspend> {
         ops::copy_ability(self, ability, copier, new_targets).map_err(|_| Suspend)
+    }
+
+    fn other_things_it_could_target(&self, of: Target) -> Vec<Target> {
+        ops::other_things_it_could_target(self, of)
+    }
+
+    fn copy_targeting(&mut self, of: Target, copier: PlayerId, to: Target) -> Result<(), Suspend> {
+        ops::copy_targeting(self, of, copier, to).map_err(|_| Suspend)
     }
 
     fn delayed_trigger_about(&mut self, when: DelayedWhen, source: ObjectId, controller: PlayerId, ability: AbilityRef, objects: &[ObjectId]) {
@@ -4365,7 +4461,9 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn roll_die_modified(&mut self, player: PlayerId, sides: u32, modifier: i32) -> Roll {
-        let natural = self.roll_face(sides);
+        // An ignored roll never happened (CR 706.6): only the die that counts is recorded, and only it can trigger anything.
+        let extra = static_rules::extra_dice(self, self.cards(), player);
+        let natural = (0..=extra).map(|_| self.roll_face(sides)).max().expect("one die at least is rolled");
         let result = natural as i32 + modifier;
         self.emit(Event::DieRolled { player, sides: sides as u8, natural: natural as u8, result: result as i32 });
         Roll { natural, result }
@@ -4439,6 +4537,10 @@ impl cantrip_api::Game for Cx<'_> {
         self.g.state.update_turn(|t| t.extra_end_steps = t.extra_end_steps + 1);
     }
 
+    fn add_upkeep_step(&mut self) {
+        self.g.state.update_turn(|t| t.extra_upkeep_steps += 1);
+    }
+
     fn end_the_turn(&mut self) -> Result<(), Suspend> {
         turn::end_the_turn(self).map_err(|_| Suspend)
     }
@@ -4451,8 +4553,18 @@ impl cantrip_api::Game for Cx<'_> {
         ops::lose_game(self, player);
     }
 
+    fn lose_game_together(&mut self, players: &[PlayerId]) {
+        ops::lose_game_together(self, players);
+    }
+
     fn draw_game(&mut self) {
         ops::draw_game(self);
+    }
+
+    fn give_contract(&mut self, player: PlayerId, amount: u32) {
+        // As experience (CR 122.6, 608.2).
+        let by = self.doer();
+        counters::put_on_player(self, player, counters::PlayerCounts { contract: amount, ..Default::default() }, by);
     }
 
     fn give_experience(&mut self, player: PlayerId, amount: u32) {
@@ -4538,12 +4650,20 @@ impl cantrip_api::Game for Cx<'_> {
         self.emit(Event::ManifestedDread { player, graveyard: cards });
     }
 
+    fn connived(&mut self, permanent: ObjectId, player: PlayerId) {
+        self.emit(Event::Connived { permanent, player });
+    }
+
     fn explored(&mut self, permanent: ObjectId, player: PlayerId, revealed: ExploreReveal) {
         self.emit(Event::Explored { permanent, player, revealed });
     }
 
     fn discovered(&mut self, player: PlayerId, n: u32) {
         self.emit(Event::Discovered { player, n });
+    }
+
+    fn clashed(&mut self, player: PlayerId, won: bool) {
+        self.emit(Event::Clashed { player, won });
     }
 
     fn bent(&mut self, player: PlayerId, bending: Bending) {
@@ -5103,6 +5223,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::copy_card_into(self, of, player, Zone::exile(player))
     }
 
+    fn create_copy_of_card_in_exile(&mut self, card: CardId, player: PlayerId) -> Option<ObjectId> {
+        ops::copy_values_into(self, Copiable::of(card), player, Zone::exile(player))
+    }
+
     fn allow_play(&mut self, card: ObjectId, player: PlayerId, grant: PlayGrant) {
         self.permit(Playable::Card(card), card, player, grant);
     }
@@ -5117,7 +5241,11 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn allow_play_exiled_with(&mut self, by: Linked, player: PlayerId, grant: PlayGrant, one: bool) {
-        self.permit(Playable::ExiledWith { by, one }, by.object, player, grant);
+        self.permit(Playable::ExiledWith { by, one, owned: false }, by.object, player, grant);
+    }
+
+    fn allow_play_own_exiled_with(&mut self, by: Linked, player: PlayerId, grant: PlayGrant) {
+        self.permit(Playable::ExiledWith { by, one: false, owned: true }, by.object, player, grant);
     }
 
     fn could_cast_transformed_during_resolution(&mut self, card: ObjectId) -> bool {
@@ -5146,6 +5274,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn venture(&mut self, player: PlayerId) -> Result<(), Suspend> {
         designations::venture(self, player).map_err(|_| Suspend)
+    }
+
+    fn venture_into_the_dungeon(&mut self, player: PlayerId) -> Result<(), Suspend> {
+        designations::venture_into_the_dungeon(self, player).map_err(|_| Suspend)
     }
 
     fn increase_speed(&mut self, player: PlayerId, amount: u8) {
@@ -5487,6 +5619,8 @@ mod keyword_family_tests;
 
 #[cfg(test)]
 mod combat_group_tests;
+#[cfg(test)]
+mod another_players_hand_tests;
 
 #[cfg(test)]
 mod combat_delayed_tests;

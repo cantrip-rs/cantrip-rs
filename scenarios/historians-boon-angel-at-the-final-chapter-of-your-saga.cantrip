@@ -1,0 +1,53 @@
+# Historian's Boon: "Whenever the final chapter ability of a Saga you control triggers, create a 4/4 white Angel creature token with flying
+# and vigilance." Year of Hell (a Saga, CR 715) enters on turn 3 with lore counter I; the counters go up after each of Bot1's draw steps:
+# II on turn 5, III on turn 7. The chapter III ability is the final chapter, so its trigger makes the Angel.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Historian's Boon
+Year of Hell
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Historian's Boon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Year of Hell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel Token.Power = 4
+? Bot1.Battlefield.Angel Token.Toughness = 4
+? Bot1.Battlefield.Angel Token.Keywords = Flying; Vigilance

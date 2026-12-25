@@ -1,0 +1,54 @@
+# Iron Man, Modern Marvel {2}{U}{U} 3/3 flying: "Other artifact creatures you control get +1/+1. Whenever this creature attacks, if you
+# control another artifact creature, draw a card." (CR 603.4, 613.1). Grizzly Bears is a creature but not an artifact, so the intervening
+# if is false: Iron Man draws nothing when it attacks (hand 2, library 11 on turn 5). The static does not reach Grizzly Bears, which stays
+# a 2/2. Bot2 takes 3 (life 17).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Iron Man, Modern Marvel
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Iron Man, Modern Marvel.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Iron Man, Modern Marvel > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 11
+Bot2.Life = 17
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Iron Man, Modern Marvel.Power = 3

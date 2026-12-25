@@ -1,0 +1,8 @@
+{
+  "name": "Faith Healer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice an enchantment: You gain life equal to the sacrificed enchantment's mana value."
+}

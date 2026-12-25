@@ -1,0 +1,43 @@
+# Imoen, Mystic Trickster, "ward {2}": Bot1's Black Lotus makes three blue for Imoen (2/3). On turn 2 Bot2's Black Lotus makes three red.
+# The Bolt costs one, the ward trigger's {2} is paid from the two left, and the Bolt then deals 3 to Imoen, which dies. The pool is empty after paying.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Imoen, Mystic Trickster
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imoen, Mystic Trickster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Imoen, Mystic Trickster)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Imoen, Mystic Trickster = (absent)
+Bot1.Graveyard = Imoen, Mystic Trickster; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Black Lotus

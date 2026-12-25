@@ -1,0 +1,60 @@
+# Heartless Conscription with no creature on any battlefield: "Exile all creatures" exiles nothing, so no card gets a permission, and the
+# spell still exiles itself instead of going to its owner's graveyard (CR 400.7). Bot1 casts Heartless Conscription on turn 3 for its
+# eight mana (Black Lotus 3, Sol Ring 2, Mox Ruby, Mox Jet, Mox Emerald, Mox Pearl). Only Heartless Conscription is in exile afterward,
+# and Bot1's graveyard holds only the sacrificed Black Lotus.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Sol Ring
+Black Lotus
+Heartless Conscription
+Mountain x33
+
+[Bot2 Deck]
+Mountain x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heartless Conscription.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Pearl; Mox Emerald; Sol Ring
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Mountain
+Exile.Count = 1

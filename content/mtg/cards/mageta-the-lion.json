@@ -1,0 +1,8 @@
+{
+  "name": "Mageta the Lion",
+  "manaCost": "{3}{W}{W}",
+  "type": "Legendary Creature — Human Spellshaper",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{2}{W}{W}, {T}, Discard two cards: Destroy all creatures except for Mageta. Those creatures can't be regenerated."
+}

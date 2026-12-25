@@ -1,0 +1,63 @@
+# Barishi: "exile it, then shuffle all creature cards from your graveyard into your library" shuffles even if Barishi is not exiled (the
+# ruling). Bot1's Llanowar Elves dies on turn 2 and Barishi on turn 4. With the trigger on the stack Bot2 exiles Barishi from the graveyard
+# with Cling to Dust. The Elves still goes into Bot1's library (17 to 18 cards), and Black Lotus stays in the graveyard.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Barishi
+Forest
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mox Jet
+Cling to Dust
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Barishi.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Barishi)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Cling to Dust.Cast(Bot1.Graveyard.Barishi)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Exile = Barishi
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Barishi
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 18
+Bot1.Battlefield.Barishi = (absent)

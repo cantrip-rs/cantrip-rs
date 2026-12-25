@@ -1,0 +1,37 @@
+# Lumengrid Augur with Library of Leng: Bot1 discards Memnite and puts it on top of its library instead. It goes there without
+# being revealed, so nothing is known of its characteristics (CR 701.9c): it does not count as an artifact card, and the Augur
+# stays tapped.
+[Bot1 Deck]
+Lumengrid Augur
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Library of Leng
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lumengrid Augur.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Library of Leng.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Lumengrid Augur.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Accept
+? Bot1.Library.Top = Memnite
+? Bot1.Battlefield.Lumengrid Augur.Tapped = true

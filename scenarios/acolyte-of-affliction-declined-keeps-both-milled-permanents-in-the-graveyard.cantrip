@@ -1,0 +1,45 @@
+# Acolyte of Affliction (2BG 2/3): the same mill of Memnite and Mox Sapphire, and Bot1 declines the "you may" return by choosing none.
+# Both milled permanent cards stay in the graveyard with Lightning Bolt, and the hand is empty.
+
+[Bot1 Deck]
+Acolyte of Affliction
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Island
+Memnite
+Mox Sapphire
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate(Ability: {U})
+Bot1.Hand.Acolyte of Affliction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mox Sapphire; Memnite; Lightning Bolt
+? Bot1.Hand.Count = 0
+? Bot1.Mana =

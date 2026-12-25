@@ -1,0 +1,52 @@
+# Conclave Mentor (2/2, no counters) is killed by Lightning Bolt on turn 4, and its death trigger resolves: Bot1 gains 2 life (20 -> 22), its power (CR 603.10a, 119.3).
+[Bot1 Deck]
+Forest
+Plains
+Conclave Mentor
+Snakeskin Veil
+Forest
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Conclave Mentor.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Conclave Mentor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Conclave Mentor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Graveyard.Conclave Mentor.Power = 2

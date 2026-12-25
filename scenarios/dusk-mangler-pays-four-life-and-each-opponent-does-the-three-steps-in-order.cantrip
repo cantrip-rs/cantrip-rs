@@ -1,0 +1,69 @@
+# Dusk Mangler {5}{B}{B} 5/4: "As an additional cost to cast this spell, sacrifice a creature, discard a card, or pay 4 life."
+# Bot1 has no creature, so that way is refused, and it pays 4 life. "Each opponent sacrifices a creature of their choice,
+# discards a card, and loses 4 life": in a game of three both opponents' creatures are chosen, then sacrificed together, then
+# both choose a card to discard, and only then do they lose life (the 2022-04-29 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Dusk Mangler
+Swamp x24
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x24
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dusk Mangler.Cast
+! Bot1.Modes(Sacrifice a creature)
+Bot1.Modes(Pay 4 life)
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+? Bot2.Battlefield = Memnite; Ornithopter
+Bot3.Choose(Ornithopter)
+? Bot2.Battlefield = Ornithopter
+? Bot3.Battlefield = Memnite
+? Bot2.Life = 20
+Bot2.Choose(Island)
+? Bot2.Graveyard = Memnite
+Bot3.Choose(Island)
+
+[Expect]
+Bot1.Battlefield.Dusk Mangler.Power = 5
+Bot1.Life = 16
+Bot2.Graveyard = Island; Memnite
+Bot3.Graveyard = Island; Ornithopter
+Bot2.Life = 16
+Bot3.Life = 16

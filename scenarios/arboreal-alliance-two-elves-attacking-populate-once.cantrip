@@ -1,0 +1,64 @@
+# Two Llanowar Elves are cast on turn 1 with Gleemox mana. On turn 3 Arboreal Alliance is cast with X = 2 (a 2/2 Treefolk, the only
+# creature token), and then both Elves attack: "whenever you attack with one or
+# more Elves" triggers once for the batch (CR 603.2c), so populate makes one copy of the Treefolk (a second 2/2, no question asked) and
+# not two. The attackers deal 2 to Bot2; the Gleemox and the Elves are the rest of the count.
+
+[Bot1 Deck]
+Llanowar Elves
+Llanowar Elves
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Arboreal Alliance
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Arboreal Alliance.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Llanowar Elves#1 > Bot2; Llanowar Elves#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Treefolk Token#2.Power = 2
+Bot1.Battlefield.Treefolk Token#3 = (absent)

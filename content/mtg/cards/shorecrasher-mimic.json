@@ -1,0 +1,8 @@
+{
+  "name": "Shorecrasher Mimic",
+  "manaCost": "{1}{G/U}",
+  "type": "Creature — Shapeshifter",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast a spell that's both green and blue, this creature has base power and toughness 5/3 until end of turn and gains trample until end of turn."
+}

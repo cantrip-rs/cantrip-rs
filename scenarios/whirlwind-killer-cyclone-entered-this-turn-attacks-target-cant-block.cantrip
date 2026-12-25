@@ -1,0 +1,54 @@
+# Whirlwind, Killer Cyclone {2}{R} (CR 508.1m, 603.2): "Whenever one or more creatures you control that entered this turn attack a
+# player, target creature that player controls can't block this turn." Whirlwind is cast on turn 3 with haste (Mox Ruby R, Mox Pearl W,
+# Mountain R) and attacks Bot2 the turn it came in, so it is a creature that entered this turn. The trigger's target must be a creature
+# Bot2 controls: Bot1's own refused, and Bot2's Ornithopter chosen; it is then refused as a blocker. Bot2's Memnite never blocks, so the
+# 2 damage from Whirlwind goes through: Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Whirlwind, Killer Cyclone
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Whirlwind, Killer Cyclone.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Whirlwind, Killer Cyclone > Bot2)
+! Bot1.Target(Bot1.Battlefield.Whirlwind, Killer Cyclone)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter > Whirlwind, Killer Cyclone)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Whirlwind, Killer Cyclone.Tapped = true

@@ -1,0 +1,31 @@
+# Nettle Sentinel: "you may untap this creature" is not offered while it is already untapped, an impossible choice (CR 608.2d, 701.26b).
+# On turn 3 Bot1 casts Llanowar Elves; the trigger resolves above it and asks nothing.
+
+[Bot1 Deck]
+Nettle Sentinel
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nettle Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nettle Sentinel.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Tapped = false

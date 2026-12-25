@@ -1,0 +1,8 @@
+{
+  "name": "Sparring Mummy",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, untap target creature."
+}

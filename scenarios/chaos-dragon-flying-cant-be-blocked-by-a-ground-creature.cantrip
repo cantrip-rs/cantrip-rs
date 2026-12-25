@@ -1,0 +1,47 @@
+# Chaos Dragon {1}{R}{R} (CR 702.9, 509.1b, 508.1d): the Dragon has flying, so Bot2's Memnite (no flying) can't block it on the attack it
+# must make (attacks each combat if able). Turn 1: Black Lotus. Turn 2: Bot2 casts Memnite. Turn 3: Lotus (red) pays for the Dragon; Bot1 rolls
+# 12, Bot2 rolls 19, so Bot2 alone had the highest and nothing attacks. Turn 5: rolls are 20 for Bot1 and 6 for Bot2, so the Dragon must attack
+# Bot2 and the Memnite is refused (the Dragon has flying). Bot2 goes 20 -> 16.
+
+[Bot1 Deck]
+Chaos Dragon
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Dice]
+12; 19; 20; 6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chaos Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot2.Block(Memnite > Chaos Dragon)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Chaos Dragon.Tapped = true

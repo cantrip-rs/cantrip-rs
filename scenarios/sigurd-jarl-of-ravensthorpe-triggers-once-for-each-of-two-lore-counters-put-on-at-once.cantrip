@@ -1,0 +1,60 @@
+# Two lore counters put on a Saga at once trigger Sigurd twice (CR 603.2c). Under Doubling Season Kumano Faces Kakkazan enters with two:
+# chapters I and II trigger, and Sigurd twice. One trigger gives Memnite a +1/+1 counter, doubled to two, and the other gives
+# Bot2's Memnite one, which Doubling Season does not double (Bot1 does not control it).
+# After he attacks (Bot2 at 16), his boast removes one lore counter of the two.
+
+[Bot1 Deck]
+Gleemox x5
+Sigurd, Jarl of Ravensthorpe
+Doubling Season
+Memnite
+Kumano Faces Kakkazan
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sigurd, Jarl of Ravensthorpe.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kumano Faces Kakkazan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Kumano Faces Kakkazan; Kumano Faces Kakkazan; Sigurd, Jarl of Ravensthorpe; Sigurd, Jarl of Ravensthorpe)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 4
+? Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 2
+Bot1.Attack(Sigurd, Jarl of Ravensthorpe > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Activate(Bot1.Battlefield.Kumano Faces Kakkazan)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove a lore counter from it)
+? Turn = 5
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Life = 16
+Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 1

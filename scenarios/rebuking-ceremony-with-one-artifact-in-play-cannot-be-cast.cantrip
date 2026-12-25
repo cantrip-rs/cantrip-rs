@@ -1,0 +1,32 @@
+# Rebuking Ceremony (CR 601.2c): it needs two target artifacts. Bot2's Ornithopter is the only one on the battlefield, the two Forests
+# being none, so Bot1 can't cast it though {3}{G}{G} is in its mana pool.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Forest
+Rebuking Ceremony
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana = {G}{G}{G}{G}{G}
+! Bot1.Hand.Rebuking Ceremony.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield = Forest; Forest
+Bot1.Graveyard = Black Lotus

@@ -1,0 +1,49 @@
+# "Only if you're attacking two or more opponents" asks about the creatures attacking now (CR 508.6), not those declared. Bot1 attacks Bot2
+# and Bot3 with an Ornithopter each; Bot3's Lightning Bolt kills the one attacking Bot3 in the declare attackers step (CR 506.4), so only
+# Bot2 is still being attacked and the return is refused with {R}{R}{R} in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Ornithopter x2
+Mountain x3
+Nemesis Phoenix
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Nemesis Phoenix)
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter#1 > Bot2; Ornithopter#2 > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter#2)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}
+! Bot1.Graveyard.Nemesis Phoenix.Activate
+
+[Expect]
+Bot1.Mana = {R}{R}{R}
+Bot1.Battlefield.Ornithopter.Tapped = true

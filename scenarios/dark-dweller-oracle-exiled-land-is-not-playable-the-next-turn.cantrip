@@ -1,0 +1,52 @@
+# Dark-Dweller Oracle's exiled Swamp may be played only this turn. Bot1 sacrifices Grizzly Bears on turn 5 and does not play the
+# Swamp; on turn 7 the refusal holds and Swamp stays in exile.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mountain
+Grizzly Bears
+Dark-Dweller Oracle
+Island
+Island
+Island
+Swamp
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark-Dweller Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Dark-Dweller Oracle.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Exile.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Swamp
+Bot1.Graveyard = Grizzly Bears

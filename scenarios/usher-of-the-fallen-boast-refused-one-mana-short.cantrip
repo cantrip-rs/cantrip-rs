@@ -1,0 +1,48 @@
+# Usher of the Fallen's boast costs {1}{W}. On turn 3 three Ushers are cast from hand with the Pearls and Plains #1, so the only untapped
+# source is the Plains played on turn 3: one mana, one short, so the boast is refused and no Human Warrior appears (CR 602.2b, 601.2f).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Usher of the Fallen
+Usher of the Fallen
+Usher of the Fallen
+Plains
+Plains
+Usher of the Fallen
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Usher of the Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Usher of the Fallen.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Usher of the Fallen.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Usher of the Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Usher of the Fallen#1 > Bot2)
+! Bot1.Battlefield.Usher of the Fallen#1.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Usher of the Fallen#1.Power = 2

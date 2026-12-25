@@ -1,0 +1,55 @@
+# Trading Post: "{1}, {T}, Pay 1 life: Create a 0/1 white Goat creature token." On turn 3 the four lands and moxes are all tapped
+# for the cast, so the ability is refused with no mana. On turn 5 it works once; a second activation the same turn is refused (tapped).
+# The Goat is a white 0/1 Goat creature token, not a green or artifact one.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Trading Post
+Swamp
+Mountain
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Trading Post.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Trading Post.Activate(Ability: Pay 1 life; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Trading Post.Activate(Ability: Pay 1 life)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Trading Post.Activate(Ability: Pay 1 life; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Goat Token.Power = 0
+Bot1.Battlefield.Goat Token.Toughness = 1
+Bot1.Battlefield.Goat Token.Colors = White
+Bot1.Battlefield.Goat Token.Types = Creature
+Bot1.Battlefield.Goat Token.Subtypes = Goat
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Trading Post.Tapped = true
+Bot2.Life = 20

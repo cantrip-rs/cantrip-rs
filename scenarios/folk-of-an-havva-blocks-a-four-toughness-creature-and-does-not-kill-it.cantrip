@@ -1,0 +1,37 @@
+# Folk of An-Havva blocks: it is 3/1 (+2/+0), so its 3 damage does not kill Bot2's Glory Bearers (3/4), but the Glory Bearers' 3 damage kills Folk.
+# With 4 power it would kill the Glory Bearers, so their staying on the battlefield checks its power.
+
+[Bot1 Deck]
+Black Lotus
+Folk of An-Havva
+Forest x22
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Glory Bearers
+Plains x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Folk of An-Havva.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Glory Bearers.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Glory Bearers > Bot1)
+Bot1.Block(Folk of An-Havva > Glory Bearers)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Glory Bearers.Toughness = 4
+
+[Expect]
+Bot2.Battlefield.Glory Bearers.Toughness = 4
+Bot1.Graveyard = Folk of An-Havva; Black Lotus

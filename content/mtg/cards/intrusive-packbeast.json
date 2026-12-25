@@ -1,0 +1,11 @@
+{
+  "name": "Intrusive Packbeast",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\nWhen this creature enters, tap up to two target creatures your opponents control.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Saprazzan Heir",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked, you may draw three cards."
+}

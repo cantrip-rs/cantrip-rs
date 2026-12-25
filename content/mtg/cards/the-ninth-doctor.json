@@ -1,0 +1,11 @@
+{
+  "name": "The Ninth Doctor",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Time Lord Doctor",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Haste\nInto the TARDIS — Whenever The Ninth Doctor becomes untapped during your untap step, you get an additional upkeep step after this step.",
+  "keywords": [
+    "Haste"
+  ]
+}

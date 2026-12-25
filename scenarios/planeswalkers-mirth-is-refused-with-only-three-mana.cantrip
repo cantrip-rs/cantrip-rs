@@ -1,0 +1,41 @@
+# Planeswalker's Mirth: its ability costs {3}{W} (CR 602.2b). On turn 5 Bot1 has only Mox Pearl and two Plains (three mana), so the
+# activation is refused (the refusal is the control). Bot1 gains nothing and Bot2 is untouched: 20 and 20.
+
+[Bot1 Deck]
+Mox Pearl
+Planeswalker's Mirth
+Plains x25
+
+[Bot2 Deck]
+Grizzly Bears x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Planeswalker's Mirth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.Planeswalker's Mirth.Activate(Bot2; Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

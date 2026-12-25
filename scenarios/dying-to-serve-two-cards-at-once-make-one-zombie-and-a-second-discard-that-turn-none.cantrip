@@ -1,0 +1,46 @@
+# Dying to Serve ({2}{B}): "Whenever you discard one or more cards" and "only once each turn." Careful Study discards two cards: one tapped 2/2
+# black Zombie. A second Careful Study that turn: nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Dying to Serve
+Careful Study
+Careful Study
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Dying to Serve.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp#1; Swamp#2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp#1; Swamp#2)
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 7
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Zombie Token.Tapped = true
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black

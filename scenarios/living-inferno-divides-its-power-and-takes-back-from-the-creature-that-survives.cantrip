@@ -1,0 +1,63 @@
+# Living Inferno (8/5, {6}{R}{R}) is refused its tap cost on the turn it is cast (summoning sickness, Cost: short). On Bot1's next turn it divides its
+# power, 8, as 2 to Bot2's 3/3 Hill Giant and 6 to its 0/2 Ornithopter: the Ornithopter dies, the Giant survives with 2 damage and deals its power, 3,
+# back to Living Inferno, which takes 3 (CR 302.6, 601.2d, 120.3, 608.2h).
+[Bot1 Deck]
+Living Inferno
+Black Lotus x2
+Mox Ruby x2
+Mountain x20
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Mox Ruby
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Living Inferno.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Living Inferno.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Living Inferno.Activate
+Bot1.Divide(Bot2.Battlefield.Hill Giant: 2; Bot2.Battlefield.Ornithopter: 6)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Hill Giant.Damage = 2
+Bot1.Battlefield.Living Inferno.Damage = 3
+Bot1.Battlefield.Living Inferno.Tapped = true

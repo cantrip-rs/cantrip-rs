@@ -1,0 +1,25 @@
+# Skirsdag Supplicant's {B}, {T} cost cannot be paid while the Supplicant is summoning sick. Turn 1 Bot1 casts it with Mox Jet, Mox
+# Pearl and a Swamp, and the activation is refused by the tap cost, not by mana. Both players stay at 20 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Skirsdag Supplicant
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skirsdag Supplicant.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Skirsdag Supplicant.Activate(Cost: short)
+? Bot1.Life = 20
+? Bot2.Life = 20

@@ -1,0 +1,51 @@
+# Summoning Station: "Whenever an artifact is put into a graveyard from the battlefield, you may untap this artifact." (CR 603.10a,
+# 608.2d). Bot1 taps the Station on turn 3 for a Pincher token, then sacrifices Cogworker's Puzzleknot (an artifact, a cost, CR 701.21a)
+# to make a Servo. The Puzzleknot is put into the graveyard from the battlefield, so the Station's trigger asks, and Bot1 accepts: the
+# Station untaps.
+
+[Bot1 Deck]
+Black Lotus
+Summoning Station
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Cogworker's Puzzleknot
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Summoning Station.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cogworker's Puzzleknot.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Summoning Station.Activate
+Bot1.Battlefield.Cogworker's Puzzleknot.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Summoning Station.Tapped = false

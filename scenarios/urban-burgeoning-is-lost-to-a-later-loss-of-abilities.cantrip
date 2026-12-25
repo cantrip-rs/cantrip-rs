@@ -1,0 +1,32 @@
+# Urban Burgeoning gives the land its ability (CR 113.1a), so Lithoform Blight, attached later, takes it away (CR 613.1f, 613.7): the
+# Forest Bot1 tapped stays tapped in Bot2's untap step.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Jet
+Urban Burgeoning
+Lithoform Blight
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Urban Burgeoning.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lithoform Blight.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate(Ability: Add {C})
+? Bot1.Battlefield.Forest.Tapped = true
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Forest.Tapped = true

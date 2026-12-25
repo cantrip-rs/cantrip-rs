@@ -1,0 +1,8 @@
+{
+  "name": "Starved Rusalka",
+  "manaCost": "{G}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}, Sacrifice a creature: You gain 1 life."
+}

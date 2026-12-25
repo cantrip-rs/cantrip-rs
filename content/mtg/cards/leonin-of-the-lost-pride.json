@@ -1,0 +1,8 @@
+{
+  "name": "Leonin of the Lost Pride",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature dies, exile target card from an opponent's graveyard."
+}

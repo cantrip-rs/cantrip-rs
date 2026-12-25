@@ -11,10 +11,7 @@ fn draw_then_tokens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.obj(item.object).counters(CounterKind::Charge) > 0 {
         return Ok(());
     }
-    let treasure = g.card_id(&TREASURE);
-    let pilot = g.card_id(&PILOT);
-    g.create_tokens_together(&[(treasure, item.controller), (pilot, item.controller)])?;
-    Ok(())
+    cantrip_mechanics::tokens::create_one_of_each(g, item, &[&TREASURE, &PILOT])
 }
 
 pub static CARD: CardDef = CardDef {

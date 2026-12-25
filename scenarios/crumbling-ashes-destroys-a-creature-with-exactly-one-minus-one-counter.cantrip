@@ -1,0 +1,46 @@
+# Flitterwing Nuisance enters with exactly one -1/-1 counter (a 1/1 flier), so it is a legal target for Crumbling Ashes and is destroyed on Bot1's upkeep.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Crumbling Ashes
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island
+Flitterwing Nuisance
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crumbling Ashes.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flitterwing Nuisance.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Flitterwing Nuisance.Toughness = 1
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Flitterwing Nuisance

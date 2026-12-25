@@ -2,14 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever an opponent sacrifices an artifact" (CR 701.21a): an artifact that a sacrifice moved from the battlefield under an
-/// opponent's control, read as it was when it left, so a Treasure sacrificed as a cost counts. The ability is about that
-/// opponent ("them"), who is not a target.
+/// "Whenever an opponent sacrifices an artifact" (CR 701.21a): a Treasure sacrificed as a cost counts.
 fn an_opponent_sacrifices_an_artifact(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    q.state().opponents(me.controller).find_map(|opponent| {
-        let sacrificed = triggers::sacrificed_by(q, opponent, event)?;
-        if q.chars(sacrificed).is(CardType::Artifact) { Fired::about(Target::Player(opponent)) } else { None }
-    })
+    triggers::an_opponent_sacrifices(q, me, event, CardType::Artifact)
 }
 
 /// "This creature deals 2 damage to them": to the opponent who sacrificed, dealt by the creature (off its last-known

@@ -1,0 +1,66 @@
+# Desecrated Tomb ({3}): "Whenever one or more creature cards leave your graveyard" makes a 1/1 black Bat with flying. Turn 1: Black
+# Lotus (RRR) pays the Tomb, Mox Emerald pays a Ghost Vacuum. Turn 3: Bot1's Faithless Looting discards Hero of Bladehold and
+# Llanowar Elves; the Vacuum exiles the Looting from Bot1's graveyard - a card leaving, but not a creature card: no Bat. Turn 5: the
+# Vacuum exiles Hero of Bladehold - one creature card leaving Bot1's graveyard: exactly one Bat. CR 603.10a, 111.1, 701.13a.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Desecrated Tomb
+Ghost Vacuum
+Faithless Looting
+Grizzly Bears
+Hero of Bladehold
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Island
+Island
+Island
+Island
+Island
+Wall of Stone
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Desecrated Tomb.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghost Vacuum.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Wall of Stone; Island)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Hero of Bladehold; Llanowar Elves)
+Bot1.Battlefield.Ghost Vacuum.Activate(Bot1.Graveyard.Faithless Looting)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bat Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ghost Vacuum.Activate(Bot1.Graveyard.Hero of Bladehold)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bat Token.Power = 1
+Bot1.Battlefield.Bat Token.Toughness = 1
+Bot1.Battlefield.Bat Token.Colors = Black
+Bot1.Battlefield.Bat Token.Keywords = Flying
+Bot1.Battlefield.Bat Token.Subtypes = Bat
+Exile.Count = 2

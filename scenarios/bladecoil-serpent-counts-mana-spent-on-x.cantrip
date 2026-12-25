@@ -1,0 +1,51 @@
+# Bladecoil Serpent: mana spent on its {X} is mana spent to cast it (CR 601.2h). With X = 2, eight mana are spent, seven of
+# them blue - three pairs - so Bot1 draws three cards.
+
+[Bot1 Deck]
+Bladecoil Serpent
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Shock x2
+Mountain
+Plains
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bladecoil Serpent.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Bot1.Hand = Mountain; Plains; Shock; Shock; Swamp
+Bot2.Hand.Count = 7

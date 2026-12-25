@@ -1,0 +1,21 @@
+{
+  "name": "Faithbound Judge",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Spirit Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Defender, flying, vigilance\nAt the beginning of your upkeep, if this creature has two or fewer judgment counters on it, put a judgment counter on it.\nAs long as this creature has three or more judgment counters on it, it can attack as though it didn't have defender.\nDisturb {5}{W}{W}",
+  "keywords": [
+    "Defender",
+    "Flying",
+    "Vigilance"
+  ],
+  "backFace": {
+    "name": "Sinner's Judgment",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment — Aura Curse",
+    "oracleText": "Enchant player\nAt the beginning of your upkeep, put a judgment counter on this Aura. Then if there are three or more judgment counters on it, enchanted player loses the game.\nIf Sinner's Judgment would be put into a graveyard from anywhere, exile it instead."
+  }
+}

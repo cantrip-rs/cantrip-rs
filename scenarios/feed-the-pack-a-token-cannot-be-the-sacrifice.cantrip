@@ -1,0 +1,51 @@
+# Feed the Pack ({5}{G}): "you may sacrifice a nontoken creature." Bot1 has two Goblin tokens and Phyrexian Walker (0/3): a Goblin is refused, and
+# the Walker makes three 2/2 green Wolves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Feed the Pack
+Dragon Fodder
+Phyrexian Walker
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Feed the Pack.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Goblin Token#1)
+Bot1.Choose(Phyrexian Walker)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Phyrexian Walker; Dragon Fodder; Black Lotus
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Wolf Token#3.Power = 2
+Bot1.Battlefield.Wolf Token#3.Toughness = 2
+Bot1.Battlefield.Wolf Token#3.Colors = Green

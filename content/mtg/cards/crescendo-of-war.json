@@ -1,0 +1,6 @@
+{
+  "name": "Crescendo of War",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each upkeep, put a strife counter on this enchantment.\nAttacking creatures get +1/+0 for each strife counter on this enchantment.\nBlocking creatures you control get +1/+0 for each strife counter on this enchantment."
+}

@@ -17,7 +17,7 @@ pub fn reached(g: &mut dyn Game, player: PlayerId) -> bool {
 /// reaches them (`reached`), each one's choices told to every player as they make them, so that each player after knows
 /// them as they choose (CR 101.4b; a card in a hidden zone only as a card, CR 101.4a; `Game::choosing_in_turn`). The caller
 /// does what was chosen once this returns. A question among the turns whose answer would say what a hidden card is goes
-/// through `unannounced`; votes cast in secret and then revealed are `vote`'s own loop, never
+/// through `unannounced`; choices made in secret and then revealed are `each_in_secret`'s, never
 /// this. Innocent Blood, Pox, Show and Tell and every "each player" mechanic print it.
 pub fn each_in_turn(
     g: &mut dyn Game,
@@ -34,6 +34,27 @@ pub fn each_in_turn(
     })
 }
 
+const MAY_SCRY_ONE: Question = Question::new("Scry", "scry 1?", "", "Scry 1", "Don't scry");
+
+/// "Each [of `players`] may scry 1" (CR 101.4, 608.2d, 701.22c): each of them, in the order given (turn order from the active
+/// player) and told what those before chose (CR 101.4b), says whether to; then those who accepted scry their own libraries, in the
+/// same order. Eager Construct ("each player") and Myr Custodian ("each opponent") print it.
+pub fn each_may_scry_one(g: &mut dyn Game, item: &StackItem, players: &[PlayerId]) -> Result<(), Suspend> {
+    let mut accepted: Vec<PlayerId> = Vec::new();
+    each_in_turn(g, players, |g, player| {
+        if crate::effects::ask_may(g, player, item.object, Purpose::Ask(&MAY_SCRY_ONE))? {
+            accepted.push(player);
+        }
+        Ok(())
+    })?;
+    for player in accepted {
+        if reached(g, player) {
+            crate::scry(g, player, item.object, 1)?;
+        }
+    }
+    Ok(())
+}
+
 /// A question asked inside `each_in_turn` that is not told to the other players: one whose meaning rests on a hidden card
 /// (`discard_two_unless_discarding`'s "discard one card of the quality", offered with none in hand too so that being asked
 /// says nothing, CR 400.2): telling which was answered would say what the hand holds. What it leads to - the cards then
@@ -47,6 +68,44 @@ pub fn unannounced<T>(g: &mut dyn Game, ask: impl FnOnce(&mut dyn Game) -> Resul
         Ok(())
     })?;
     answer.ok_or(Suspend)
+}
+
+/// "Each [of `players`] secretly chooses ..., then those choices are revealed" (CR 101.4): as `each_in_turn`, but nobody is told a
+/// choice while a player has yet to make theirs, and then every choice is told (`ChoicesTold::Together`). The secret votes
+/// (`vote::secretly_for_options`) and Malik, Grim Manipulator's two choices are made this way.
+pub fn each_in_secret(
+    g: &mut dyn Game,
+    players: &[PlayerId],
+    mut step: impl FnMut(&mut dyn Game, PlayerId) -> Result<(), Suspend>,
+) -> Result<(), Suspend> {
+    g.choosing_in_turn(ChoicesTold::Together, &mut |g| {
+        for &player in players {
+            if reached(g, player) {
+                step(g, player)?;
+            }
+        }
+        Ok(())
+    })
+}
+
+/// "Each opponent sacrifices a permanent of their choice unless they pay {N}" (CR 118.12a, 608.2d, 701.21a): each opponent in turn
+/// order from the active player pays the generic cost `N`, making mana for it while asked (CR 605.3a), or chooses a permanent
+/// they control. Each knows what those before them did (CR 101.4b), and the permanents chosen are sacrificed together once
+/// every opponent has answered (CR 101.4). Rishadan Cutpurse ({1}), Rishadan Footpad ({2}) and Rishadan Brigand ({3}) print it.
+pub fn each_opponent_sacrifices_a_permanent_unless_pays<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    static PAY_OR_SACRIFICE: Question = Question::new("Pay", "pay {cost}, or sacrifice a permanent?", "", "Pay {cost}", "Sacrifice a permanent").no_default();
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
+    let mut chosen = Vec::new();
+    each_in_turn(g, &opponents, |g, opponent| {
+        let cost = Cost { mana: generic(N), ..Cost::NONE };
+        if !g.may_pay(g.item_asker(item, opponent), item.object, cost, &PAY_OR_SACRIFICE)? {
+            let permanents = g.permanents_of(opponent);
+            chosen.extend(crate::chosen_to_sacrifice(g, opponent, item.object, 1, permanents)?.into_iter().map(|id| (opponent, id)));
+        }
+        Ok(())
+    })?;
+    g.sacrifice_each(&chosen);
+    Ok(())
 }
 
 /// The choices "[a player] loses N life unless they sacrifice a nonland permanent of their choice or discard a card" asks, in the
@@ -124,10 +183,48 @@ pub fn target_player_loses_life_unless_sacrifices_or_discards<const LIFE: i32>(g
     Ok(())
 }
 
+/// "Any opponent may have it deal N damage to them. If a player does, sacrifice this creature" (CR 101.4, 608.2d, 120.3): each opponent
+/// in turn order chooses, knowing what those before them chose; the damage is then dealt to everyone who chose it at once, and
+/// the ability's controller sacrifices its source if anyone chose it, even if the damage was prevented (CR 118.12). A source that has already
+/// left the battlefield still deals the damage, as it last existed (CR 113.7a). Vexing Devil (4) and Longhorn Firebeast (5) print it.
+pub fn any_opponent_may_take_damage_to_sacrifice_this<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    static ASK: Question =
+        Question::new("TakeDamage", "have {source} deal its damage to you?", "If you do, it is sacrificed", "Take the damage", "Don't").no_default();
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| g.state().opponents(item.controller).any(|o| o == p)).collect();
+    let mut takers = Vec::new();
+    each_in_turn(g, &opponents, |g, opponent| {
+        if crate::effects::ask_may(g, opponent, item.object, Purpose::Ask(&ASK))? {
+            takers.push(opponent);
+        }
+        Ok(())
+    })?;
+    if takers.is_empty() {
+        return Ok(());
+    }
+    let damage: Vec<(ObjectId, Target, u32)> = takers.iter().map(|&p| (item.object, Target::Player(p), N)).collect();
+    g.damage_together(&damage);
+    g.end_sentence();
+    g.sacrifice(item.controller, &[item.object]);
+    Ok(())
+}
+
 /// One choice of `player` to sacrifice a permanent (`sacrifice`) of their choice, to discard a card, or neither, asked with `card`'s
 /// labels, a permanent or card already in `chosen` not offered again, and neither the one choice left (asked nothing) to a player with
 /// nothing to give. The permanent or card chosen goes into `chosen`; false when they gave neither.
 fn sacrifices_or_discards(g: &mut dyn Game, item: &StackItem, card: CardId, player: PlayerId, sacrifice: ObjectFilter, chosen: &mut Vec<Together>) -> Result<bool, Suspend> {
+    sacrifices_or_discards_if(g, item, card, player, sacrifice, true, chosen)
+}
+
+/// "[A player] discards a card or sacrifices a permanent" (CR 608.2d, 701.9a, 701.21a), an instruction with no third choice: `player`
+/// chooses which, asked with the first two labels of the resolving ability's card ("Sacrifice a permanent", "Discard a card"), and then the
+/// card or the permanent, which go into `chosen` for the caller to do with every other player's (`Game::together`). One who has
+/// only the one to give is not asked which, and one with neither gives nothing. Eumidian Wastewaker prints it.
+pub fn must_sacrifice_or_discard(g: &mut dyn Game, item: &StackItem, player: PlayerId, sacrifice: ObjectFilter, chosen: &mut Vec<Together>) -> Result<(), Suspend> {
+    sacrifices_or_discards_if(g, item, item.ability.card, player, sacrifice, false, chosen).map(|_| ())
+}
+
+/// The question of both: `may_refuse` offers `NEITHER` too.
+fn sacrifices_or_discards_if(g: &mut dyn Game, item: &StackItem, card: CardId, player: PlayerId, sacrifice: ObjectFilter, may_refuse: bool, chosen: &mut Vec<Together>) -> Result<bool, Suspend> {
     let asker = g.item_asker(item, player);
     let permanents: Vec<ObjectId> = g
         .permanents_of(player)
@@ -143,12 +240,16 @@ fn sacrifices_or_discards(g: &mut dyn Game, item: &StackItem, card: CardId, play
     if !cards.is_empty() {
         options.push(DISCARD);
     }
-    options.push(NEITHER);
-    let choice = if options.len() == 1 {
-        NEITHER
-    } else {
-        let labels = options.iter().map(|&i| Label::Card(card, i)).collect();
-        options[crate::choose::one_of(g, player, item.object, labels)? as usize]
+    if may_refuse {
+        options.push(NEITHER);
+    }
+    let choice = match options[..] {
+        [] => NEITHER,
+        [only] => only,
+        _ => {
+            let labels = options.iter().map(|&i| Label::Card(card, i)).collect();
+            options[crate::choose::one_of(g, player, item.object, labels)? as usize]
+        }
     };
     match choice {
         SACRIFICE => chosen.extend(crate::choose::cards(g, player, item.object, Purpose::Sacrifice, permanents, 1, false)?.into_iter().map(|permanent| Together::Sacrifice { player, permanent })),
@@ -156,4 +257,12 @@ fn sacrifices_or_discards(g: &mut dyn Game, item: &StackItem, card: CardId, play
         _ => return Ok(false),
     }
     Ok(true)
+}
+
+/// "A player has more [of something] than each other player" (CR 102.1, 800.4a): the one player still in the game with the
+/// highest `count`, or `None` when two or more are tied for it. Ghazbán Ogre (life) and Sokenzan Renegade (cards in hand) ask
+/// it as their intervening "if" and again for who gains control (CR 603.4).
+pub fn with_more_than_each_other(q: &dyn Query, count: impl Fn(PlayerId) -> i64) -> Option<PlayerId> {
+    let leader = q.state().apnap().max_by_key(|&p| count(p))?;
+    q.state().apnap().all(|p| p == leader || count(p) < count(leader)).then_some(leader)
 }

@@ -1,0 +1,80 @@
+# Hedonist's Trove ({5}{B}{B} enchantment): "When this enchantment enters, exile target opponent's graveyard. You may play lands from
+# among cards exiled with this enchantment. You may cast spells from among cards exiled with this enchantment. You can't cast more
+# than one spell this way each turn." Bot2 burns Bot1 twice on turn 2, so both Lightning Bolts are in its graveyard. Turn 3 Bot1 pays
+# for the Trove with Black Lotus, three Moxes and a Swamp, and exiles both Bolts. Bot1 casts one Bolt from exile (Bot2 to 17) with
+# Mox Ruby; the other stays exiled, and cannot be cast that turn though the untapped Mountain could pay for it.
+# (Exile zones are per owner: the Bolts sit in Bot2's exile and, once cast, resolve to Bot2's graveyard.)
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Black Lotus
+Hedonist's Trove
+Mountain
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hedonist's Trove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt#1.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+! Bot1.Exile.Lightning Bolt#1.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 14
+Bot2.Graveyard = Lightning Bolt
+Exile.Count = 1
+Bot1.Graveyard = Black Lotus

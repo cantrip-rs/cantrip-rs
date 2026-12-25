@@ -1,0 +1,66 @@
+# Maestros Initiate, "{4}{U/R}, Exile this card from your graveyard" costs five. Turn 5 Bot1 keeps its Island in hand and pays Shock with Mox Ruby,
+# which leaves four mana (two Swamps, Mox Jet, Mox Sapphire). The ability is refused for the short cost (CR 602.2b, 118.3), and the card stays
+# in the graveyard.
+
+[Bot1 Deck]
+Maestros Initiate
+Shock
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Swamp
+Swamp
+Island
+Lightning Bolt
+Giant Growth
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Maestros Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Maestros Initiate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Maestros Initiate.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Maestros Initiate; Shock
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Life = 20

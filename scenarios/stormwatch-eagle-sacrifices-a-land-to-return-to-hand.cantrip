@@ -1,0 +1,38 @@
+# Stormwatch Eagle ({3}{U}, 2/1 flying; Sacrifice a land: Return this creature to its owner's hand): cast on turn 1 with Black Lotus
+# (3 blue) and the Island played that turn (U). On turn 3 the Eagle's ability sacrifices that Island as its cost, and the Eagle returns
+# to hand (CR 602.2, 118.3).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Stormwatch Eagle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stormwatch Eagle.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stormwatch Eagle.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Stormwatch Eagle.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stormwatch Eagle = (absent)
+Bot1.Battlefield.Island = (absent)
+Bot1.Hand.Stormwatch Eagle.Power = 2

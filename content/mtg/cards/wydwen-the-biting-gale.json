@@ -1,0 +1,12 @@
+{
+  "name": "Wydwen, the Biting Gale",
+  "manaCost": "{2}{U}{B}",
+  "type": "Legendary Creature — Faerie Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nFlying\n{U}{B}, Pay 1 life: Return Wydwen to its owner's hand.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

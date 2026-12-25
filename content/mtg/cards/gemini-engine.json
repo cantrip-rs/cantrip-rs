@@ -1,0 +1,8 @@
+{
+  "name": "Gemini Engine",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Construct",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, create a colorless Construct artifact creature token named Twin that's attacking. Its power is equal to this creature's power and its toughness is equal to this creature's toughness. Sacrifice the token at end of combat."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Root Spider",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Spider",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature blocks, it gets +1/+0 and gains first strike until end of turn."
+}

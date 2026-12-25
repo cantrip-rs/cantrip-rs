@@ -53,7 +53,8 @@ pub fn target_candidates_with_text(
 /// `earlier`, as its targets are changed or chosen anew (CR 115.7, 707.10c): judged by its own text - an ability's as it was
 /// put on the stack (`resolve::item_text`, CR 113.7a) - with what it triggered on and the X it was announced with.
 pub fn item_target_candidates(cx: &Cx, asker: &Asker, spec: &TargetSpec, earlier: &[Target], item: &StackItem, slot_player: Option<PlayerId>) -> Vec<Target> {
-    candidates(cx, asker, spec, earlier, item.subject, item.data, slot_player, crate::resolve::announced_x(item), false, crate::resolve::item_text(item))
+    let data = crate::resolve::judged_data(cx.s(), &cx.g.log, item);
+    candidates(cx, asker, spec, earlier, item.subject, data, slot_player, crate::resolve::announced_x(item), false, crate::resolve::item_text(item))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -77,14 +78,28 @@ pub(crate) fn candidates(
     out
 }
 
+/// What a triggered ability being put on the stack triggered on (CR 603.3d), for the filters of its targets: the subject and data
+/// of its event (`Query::event_subject`, `Query::event_data`) and the words of the text that made it (`PendingTrigger::words`).
+#[derive(Clone, Copy)]
+pub(crate) struct TriggeredOn {
+    pub subject: Target,
+    pub data: [u32; 2],
+    pub text: Option<(ObjectId, Words)>,
+}
+
+impl TriggeredOn {
+    /// A spell or an activated ability, which triggers on nothing.
+    const NOTHING: TriggeredOn = TriggeredOn { subject: Target::None, data: [u32::MAX; 2], text: None };
+}
+
 /// Whether `spec` has at least `n` legal targets now, before X is announced (`target_candidates`): the candidates are looked
 /// at only until the `n`th, as an offer asks only that a legal announcement exists (CR 601.2c).
-fn has_candidates(cx: &Cx, asker: &Asker, spec: &TargetSpec, n: usize) -> bool {
+fn has_candidates(cx: &Cx, asker: &Asker, spec: &TargetSpec, n: usize, on: &TriggeredOn) -> bool {
     if n == 0 {
         return true;
     }
     let mut found = 0;
-    !each_candidate(cx, asker, spec, &[], Target::None, [u32::MAX; 2], None, None, false, None, &mut |_| {
+    !each_candidate(cx, asker, spec, &[], on.subject, on.data, None, None, false, on.text, &mut |_| {
         found += 1;
         found < n
     })
@@ -180,7 +195,15 @@ pub(crate) fn targets_with_activation(def: &ActivatedDef) -> bool {
 /// A slot whose targets together are judged (`TargetSpec::together`) needs that many the rule allows together, judged before X
 /// is announced with its rule's `COUNTED` unread, so as large as any X could make it.
 pub(crate) fn slots_satisfiable(cx: &Cx, asker: &Asker, specs: &[TargetSpec]) -> bool {
-    if specs.len() > 1 && specs.iter().any(TargetSpec::required) {
+    slots_satisfiable_on(cx, asker, specs, &TriggeredOn::NOTHING)
+}
+
+/// `slots_satisfiable` for an ability that triggered `on` an event: a mode's one slot reads it, "target creature that player
+/// controls" (CR 603.3d). Several slots, where one could read an earlier choice, are searched without it.
+fn slots_satisfiable_on(cx: &Cx, asker: &Asker, specs: &[TargetSpec], on: &TriggeredOn) -> bool {
+    // A slot for each opponent is several slots, each judged for its own opponent (`expand_specs`).
+    let several = specs.len() > 1 || specs.iter().any(|spec| spec.max == TargetSpec::EACH_OPPONENT);
+    if several && specs.iter().any(TargetSpec::required) {
         // Glyph of Delusion and Goblin Welder: a later slot may read the earlier choices. Asking each filter with
         // no earlier targets can both hide legal announcements and offer impossible ones. Reuse the ordered search.
         // This is before X: a COUNTED minimum may be zero, and a COUNTED maximum/together bound is not yet limited.
@@ -199,9 +222,9 @@ pub(crate) fn slots_satisfiable(cx: &Cx, asker: &Asker, specs: &[TargetSpec]) ->
             return true;
         }
         if spec.together.is_none() {
-            has_candidates(cx, asker, spec, spec.min as usize)
+            has_candidates(cx, asker, spec, spec.min as usize, on)
         } else {
-            let candidates = target_candidates(cx, asker, spec);
+            let candidates = candidates(cx, asker, spec, &[], on.subject, on.data, None, None, false, on.text);
             select::first_targets(cx, spec.together.as_ref(), asker.controller, asker.source, &candidates, spec.min as usize).is_some()
         }
     })
@@ -232,9 +255,15 @@ pub(crate) fn with_targets(cx: &Cx, asker: &Asker, specs: &[TargetSpec], option:
 /// The modes of `modal` that could be chosen now (CR 700.2a): those every one of whose target slots has a legal
 /// target, or is optional.
 pub(crate) fn eligible_modes(cx: &Cx, asker: &Asker, modal: &ModalDef) -> Vec<u8> {
+    eligible_modes_on(cx, asker, modal, &TriggeredOn::NOTHING)
+}
+
+/// `eligible_modes` of a modal ability that triggered `on` an event (CR 603.3c-d): "target creature that player controls" has a
+/// legal target only beside the player the event was about (Grenzo, Havoc Raiser).
+pub(crate) fn eligible_modes_on(cx: &Cx, asker: &Asker, modal: &ModalDef, on: &TriggeredOn) -> Vec<u8> {
     (0..modal.modes.len() as u8)
         .filter(|&i| {
-            slots_satisfiable(cx, asker, modal.modes[i as usize].targets)
+            slots_satisfiable_on(cx, asker, modal.modes[i as usize].targets, on)
                 && modal.allowed.is_none_or(|allowed| allowed(cx, asker, i))
         })
         .collect()
@@ -255,6 +284,12 @@ pub(crate) fn modes_possible(cx: &Cx, asker: &Asker, modal: &ModalDef) -> bool {
 pub(crate) fn targets_with_cast(cards: &CardTable, def: &'static CardDef) -> bool {
     let specs = cards.spell_targets_of(def);
     def.modal.is_none() && !def.late_targets && def.gift.is_none() && def.divide.is_none() && targets_with_action(specs) && specs[0].if_paid.is_none()
+}
+
+/// `targets_with_cast` of the card `card` cast as `def` by its way `way`: a spell cast for its awaken cost has its land too (CR
+/// 702.113b), so its targets are asked slot by slot, whatever its own are.
+pub(crate) fn targets_with_way(cards: &CardTable, card: CardId, def: &'static CardDef, way: u8) -> bool {
+    !cards.awakens(card, way) && targets_with_cast(cards, def)
 }
 
 /// Fills in a spell option's targets, or checks that its modes and targets could be announced: a modal spell needs
@@ -404,35 +439,53 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
 /// (`StackItem::opponent_choosing`), where the slot's filter asks about them as its targets are judged again. One who has left
 /// the game since chooses nothing, and another is decided on (CR 800.4g).
 fn opponent_choosing(cx: &mut Cx, asker: &Asker, spec: &TargetSpec, earlier: &[Target], counted: u32, x: Option<u32>) -> R<PlayerId> {
-    if let Some(chosen) = cx.s().stack.last().ok_or(Stop::Cancel)?.opponent_choosing
-        && cx.s().in_game(chosen)
-    {
-        return Ok(chosen);
-    }
-    let opponents: Vec<PlayerId> = cx.s().opponents(asker.controller).collect();
-    let (least, _) = spec.bounds(counted);
+    let decided = cx.s().stack.last().ok_or(Stop::Cancel)?.opponent_choosing;
     let able = |cx: &Cx, p: PlayerId| {
         let candidates = target_candidates_given(cx, asker, spec, earlier, Target::None, Some(p), x);
         let (candidates, together) = within_together(cx, asker, spec, counted, candidates);
-        enough_together(cx, asker, &together, &candidates, least)
+        enough_together(cx, asker, &together, &candidates, spec.bounds(counted).0)
     };
-    let candidates: Vec<PlayerId> = if opponents.len() > 1 { opponents.iter().copied().filter(|&p| able(cx, p)).collect() } else { opponents };
-    let chosen = match candidates.as_slice() {
-        [] => return Err(Stop::Cancel),
-        [one] => *one,
-        _ => {
-            let ask = RequestKind::ChoosePlayer { source: asker.source, candidates: candidates.clone(), verb: "chooses its targets", amount: 0, subject: None };
-            match cx.ask_core(asker.controller, ask, true)? {
-                Answer::Player(p) if candidates.contains(&p) => p,
-                _ => return Err(Stop::Cancel),
-            }
-        }
-    };
+    let Deciding::Opponent(chosen) = decide_opponent_choosing(cx, asker, decided, true, &able)? else { return Err(Stop::Cancel) };
     let top = cx.s().stack.len() - 1;
     let mut item = cx.s().stack[top];
     item.opponent_choosing = Some(chosen);
     cx.st().stack_set(top, item);
     Ok(chosen)
+}
+
+/// What deciding on the opponent who chooses a slot's targets came to (`decide_opponent_choosing`).
+pub(crate) enum Deciding {
+    Opponent(PlayerId),
+    /// No opponent has a legal choice for the slot.
+    Nobody,
+    /// A player left the game as it was to be asked (CR 104.3a): what there is to choose is read again first. Only for a
+    /// question that cannot be taken back.
+    Again,
+}
+
+/// The opponent of `asker`'s controller who chooses a slot "of an opponent's choice" (CR 601.7a, 602.3a, 603.3d): `decided`
+/// if they are still in the game, the one opponent left, or the one the controller picks among those `able` to choose for it.
+/// `may_cancel` where the announcement can be taken back: a spell's or an activated ability's, not a triggered ability's.
+pub(crate) fn decide_opponent_choosing(cx: &mut Cx, asker: &Asker, decided: Option<PlayerId>, may_cancel: bool, able: &dyn Fn(&Cx, PlayerId) -> bool) -> R<Deciding> {
+    if let Some(chosen) = decided
+        && cx.s().in_game(chosen)
+    {
+        return Ok(Deciding::Opponent(chosen));
+    }
+    let opponents: Vec<PlayerId> = cx.s().opponents(asker.controller).collect();
+    let candidates: Vec<PlayerId> = if opponents.len() > 1 { opponents.iter().copied().filter(|&p| able(cx, p)).collect() } else { opponents };
+    match candidates.as_slice() {
+        [] => Ok(Deciding::Nobody),
+        [one] => Ok(Deciding::Opponent(*one)),
+        _ if !may_cancel && cx.concessions_here() => Ok(Deciding::Again),
+        _ => {
+            let ask = RequestKind::ChoosePlayer { source: asker.source, candidates: candidates.clone(), verb: "chooses its targets", amount: 0, subject: None };
+            match cx.ask_core(asker.controller, ask, may_cancel)? {
+                Answer::Player(p) if candidates.contains(&p) => Ok(Deciding::Opponent(p)),
+                _ => Err(Stop::Cancel),
+            }
+        }
+    }
 }
 
 /// What asking a divided slot came to.

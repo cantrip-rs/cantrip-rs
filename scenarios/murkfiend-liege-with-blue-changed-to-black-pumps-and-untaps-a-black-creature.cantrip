@@ -1,0 +1,49 @@
+# Murkfiend Liege (CR 612.2, 613.1c): Sleight of Mind changes "blue" to "black" wherever the Liege says it. The black Muck Rats is 1/1
+# before and 2/2 after, and, tapped by attacking on turn 3, untaps in Bot2's turn-4 untap step.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Emerald
+Mox Jet
+Murkfiend Liege
+Muck Rats
+Sleight of Mind
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Murkfiend Liege.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Muck Rats.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Muck Rats.Power = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Murkfiend Liege)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Black)
+? Bot1.Battlefield.Muck Rats.Power = 2
+? Bot1.Battlefield.Muck Rats.Toughness = 2
+Bot1.Attack(Muck Rats > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Muck Rats.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Muck Rats.Tapped = false

@@ -1,0 +1,11 @@
+{
+  "name": "Sphinx of Enlightenment",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, target opponent draws a card and you draw three cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

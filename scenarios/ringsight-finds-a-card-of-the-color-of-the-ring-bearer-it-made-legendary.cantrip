@@ -1,0 +1,47 @@
+# Ringsight has the Ring tempt Bot1 first: Rohirrim Lancer ({R}), not legendary itself, becomes the Ring-bearer and so is legendary (CR 701.54c)
+# as the search asks for a color. Lightning Bolt, red, is found; Counterspell, blue, is refused, and so are
+# two red cards at once.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Rohirrim Lancer
+Ringsight
+Swamp
+Swamp
+Counterspell
+Lightning Bolt
+Shock
+Swamp x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rohirrim Lancer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ringsight.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Rohirrim Lancer)
+! Bot1.Search(Counterspell)
+! Bot1.Search(Lightning Bolt; Shock)
+Bot1.Search(Lightning Bolt)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Rohirrim Lancer.RingBearer = true
+Bot1.Hand = Swamp; Swamp; Lightning Bolt
+Bot1.Revealed = Lightning Bolt

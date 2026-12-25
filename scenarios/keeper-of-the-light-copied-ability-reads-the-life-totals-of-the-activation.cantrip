@@ -1,0 +1,68 @@
+# Keeper of the Light: "target opponent who has more life than you do as you activate this ability". Bot1 has 20 life, Bot2 25, Bot3 22 and
+# Bot4 20. With the ability and Adric's, which copies it, on the stack, a Lightning Bolt leaves Bot3 at 19. The copy is of that
+# activation (CR 707.10), so its new target may be Bot3, who had more life then, and not Bot4; it resolves, and Bot1 gains 3 twice.
+
+[Life]
+Bot2: 25
+Bot3: 22
+
+[Bot1 Deck]
+Keeper of the Light
+Black Lotus
+Adric, Mathematical Genius
+Black Lotus
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Bot4 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Keeper of the Light.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Adric, Mathematical Genius.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Keeper of the Light.Activate(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Adric, Mathematical Genius.Activate(Stack.Keeper of the Light; Ability: Copy)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+? Bot3.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+! Bot1.Target(Bot4)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 26

@@ -1,0 +1,54 @@
+# Sinister Concoction: "{B}, Pay 1 life, Mill a card, Discard a card, Sacrifice this enchantment: Destroy target creature." (CR 602.2, 118.3).
+# Bot1 pays 1 life, mills the Memnite on top of its library, discards the Island it picks and
+# sacrifices the enchantment, all before anyone can respond; then Bot2's Grizzly Bears are destroyed. Bot2's Mox is no creature and is refused.
+
+[Bot1 Deck]
+Swamp
+Sinister Concoction
+Mox Pearl
+Swamp
+Island
+Plains
+Plains
+Plains
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sinister Concoction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Sinister Concoction.Activate(Bot2.Battlefield.Mox Emerald)
+Bot1.Battlefield.Sinister Concoction.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Choose(Island)
+? Stack.Count = 1
+? Bot1.Life = 19
+? Bot1.Graveyard = Memnite; Island; Sinister Concoction
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot1.Graveyard = Memnite; Island; Sinister Concoction
+Bot1.Hand = Swamp; Plains; Plains; Plains
+Bot2.Graveyard = Grizzly Bears

@@ -17,6 +17,17 @@ pub fn this_was_paid(q: &dyn Query, asker: &Asker) -> bool {
     paid(q, asker.source)
 }
 
+/// The discarded card `card` as it is now, for an effect that refers to "the discarded card" (CR 400.7k, 702.35c): one madness
+/// discarded into exile, whose madness ability then put it into the graveyard uncast, is the card in the graveyard; any other is
+/// the object that was discarded. Pitchstone Wall and Currency Converter ask it of the card their trigger is about.
+pub fn discarded_card_now(q: &dyn Query, card: ObjectId) -> ObjectId {
+    let put_into_graveyard_uncast = |r: &Record| match r.event {
+        Event::ZoneChange { old, new, to, .. } if old == card && to.is(ZoneKind::Graveyard) && by_madness(r) => Some(new),
+        _ => None,
+    };
+    q.history().all().iter().rev().find_map(put_into_graveyard_uncast).unwrap_or(card)
+}
+
 /// Whether what `record` says was done by a madness ability resolving.
 fn by_madness(record: &Record) -> bool {
     matches!(record.cause, Cause::Ability { ability, .. } if ability.is_madness())

@@ -1,0 +1,68 @@
+# Summoner's Sending: "Put a +1/+1 counter on it if the exiled card's mana value is 4 or greater." Bot2 casts Hill Giant (mana value 4) on turn 4
+# with two Moxen, a Swamp and an Island. Bot1's Lightning Bolt kills it on turn 5. Bot1 accepts at its end step: Hill Giant is exiled and the
+# 1/1 flying Spirit enters with a +1/+1 counter, so it is 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mox Ruby
+Summoner's Sending
+Lightning Bolt
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Island
+Swamp
+Hill Giant
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Summoner's Sending.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 5
+Exile = Hill Giant
+Stack.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Spirit Token.Power = 2
+Bot1.Battlefield.Spirit Token.Toughness = 2
+Bot1.Battlefield.Spirit Token.Colors = White

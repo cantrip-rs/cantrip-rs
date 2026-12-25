@@ -1,0 +1,83 @@
+# The Moment gets a time counter in each of Bot1's upkeeps. On turn 3 its {2}, {T} untaps Bot1's Memnite, which attacked, and phases it out
+# until The Moment leaves (CR 610.4). On turn 5, with two counters, Bot2's Savannah Lions are refused as that ability's target, for Bot1
+# doesn't control them, though its own Ornithopter could be chosen. Then {3}, {T} destroys Savannah Lions (mana value 1), Runeclaw Bear
+# (2), Bot1's Ornithopter and Moxen (0) and The Moment itself (2). Centaur Courser (3) and the lands live. The Memnite phases in untapped
+# as The Moment leaves (CR 610.4).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+The Moment
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Centaur Courser
+Savannah Lions
+Runeclaw Bear
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Moment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.The Moment.Activate(Ability: Untap; Target: Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut.Count = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Runeclaw Bear.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.PhasedOut.Count = 1
+? Bot1.Battlefield.The Moment.Counters.Time = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.The Moment.Activate(Ability: Untap; Target: Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.The Moment.Activate(Ability: Destroy)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield = Island; Memnite
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Graveyard = Ornithopter; The Moment; Mox Sapphire; Mox Pearl
+Bot2.Battlefield = Centaur Courser; Plains

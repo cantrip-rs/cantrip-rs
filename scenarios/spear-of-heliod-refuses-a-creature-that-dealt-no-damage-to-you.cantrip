@@ -1,0 +1,57 @@
+# Spear of Heliod: "Creatures you control get +1/+1" (Bot1's Memnite is a 2/2, Bot2's stay 1/1) and "Destroy target creature that dealt damage to
+# YOU this turn" (CR 120.8). On turn 4 Bot2 attacks with two Memnites and Ornithopter. Bot1's Memnite blocks the second Memnite and kills it. After
+# combat Bot1 is refused the unblocked Ornithopter, which dealt 0 damage, and its own Memnite, which dealt damage only to a creature. The first
+# Memnite did hit Bot1. Mox Pearl and two Plains pay exactly {1}{W}{W}, and it is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Spear of Heliod
+Memnite
+Plains x30
+
+[Bot2 Deck]
+Memnite
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spear of Heliod.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Memnite#1.Power = 1
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Ornithopter > Bot1)
+Bot1.Block(Memnite > Memnite#2)
+[T4 Bot2.Main2]
+Bot2.Pass
+? Bot1.Life = 19
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Spear of Heliod.Activate(Bot2.Battlefield.Ornithopter)
+! Bot1.Battlefield.Spear of Heliod.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Spear of Heliod.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Memnite; Memnite
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Memnite.Power = 2

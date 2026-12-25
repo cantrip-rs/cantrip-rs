@@ -1,0 +1,63 @@
+# Fire Lord Ozai's {6} ability with two opponents exiles Forest from Bot2's library and Grizzly Bears from Bot3's, and asks
+# nothing as it resolves. Bot1 plays the Forest; "one of those cards" is then used up, so the Bears are refused and stay in
+# exile.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Fire Lord Ozai
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Grizzly Bears x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fire Lord Ozai.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Fire Lord Ozai.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Forest; Grizzly Bears
+Bot1.Exile.Forest.Play
+! Bot1.Exile.Grizzly Bears.Cast
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield.Forest.Tapped = false

@@ -1,0 +1,86 @@
+# Breaking of the Fellowship (CR 115.1, 115.3, 601.2c): the second target must be on the battlefield, so the creature card in Bot2's graveyard is refused.
+# The first Breaking has Hill Giant bite Memnite #1, which dies. The second Breaking refuses that graveyard card, then bites Memnite #2.
+# The Ring tempts Bot1 on the second Breaking, which chooses the Ornithopter as Ring-bearer.
+[Bot1 Deck]
+Mox Ruby
+Plains
+Breaking of the Fellowship
+Breaking of the Fellowship
+Ornithopter
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Hill Giant
+Memnite
+Memnite
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Breaking of the Fellowship.Cast
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Breaking of the Fellowship.Cast
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Ornithopter.RingBearer = true
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2

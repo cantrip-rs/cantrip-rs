@@ -1,0 +1,43 @@
+# Tin Street Dodger without its {R} ability: the same turns as the ability scenario, but turn 3 never activates it. The Ornithopter (0/2) blocks the 1/1,
+# no combat damage reaches Bot2, and Bot2 stays on 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tin Street Dodger
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tin Street Dodger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tin Street Dodger > Bot2)
+Bot2.Block(Ornithopter > Tin Street Dodger)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Tin Street Dodger.Power = 1

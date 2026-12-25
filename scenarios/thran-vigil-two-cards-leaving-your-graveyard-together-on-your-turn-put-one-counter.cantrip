@@ -1,0 +1,47 @@
+# Thran Vigil: "Whenever ONE OR MORE artifact and/or creature cards leave your graveyard during your turn" (CR 603.2c, 603.10a).
+# Bot1 casts Llanowar Elves on turn 1; Bot2 bolts it on turn 2. On Bot1's turn 3 Bot1 casts Thran Vigil, Ornithopter (an
+# artifact creature) and Tormod's Crypt, then activates the Crypt on its own graveyard: the Elves (a creature) and the Crypt
+# itself (an artifact) leave together. One trigger, one +1/+1 counter on the Ornithopter, not two.
+
+[Bot1 Deck]
+Forest
+Forest
+Swamp
+Llanowar Elves
+Thran Vigil
+Ornithopter
+Tormod's Crypt
+Forest x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thran Vigil.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Graveyard = 
+Bot1.Battlefield = Forest; Ornithopter; Swamp; Thran Vigil

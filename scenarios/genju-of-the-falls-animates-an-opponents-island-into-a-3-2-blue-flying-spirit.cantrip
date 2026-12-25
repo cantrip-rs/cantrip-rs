@@ -1,0 +1,42 @@
+# Genju of the Falls on Bot2's Island: Bot1 (the Aura's controller) pays {2} on turn 5 with its own Mountain and Island, and Bot2's
+# Island becomes a 3/2 blue Spirit with flying until end of turn (CR 611.2a), still a land.
+
+[Bot1 Deck]
+Island
+Mountain
+Genju of the Falls
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Genju of the Falls.Cast(Target: Bot2.Battlefield.Island)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Genju of the Falls.AttachedTo = Island
+[T5 Bot1.Main1]
+Bot1.Battlefield.Genju of the Falls.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Power = 3
+? Bot2.Battlefield.Island.Toughness = 2
+? Bot2.Battlefield.Island.Colors = Blue
+? Bot2.Battlefield.Island.Keywords = Flying
+? Bot2.Battlefield.Island.Types = Land; Creature
+? Bot2.Battlefield.Island.Subtypes = Island; Spirit
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Island.Power = (absent)
+? Bot2.Battlefield.Island.Types = Land

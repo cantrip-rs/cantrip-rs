@@ -1,0 +1,13 @@
+{
+  "name": "Lost Mine of Phandelver",
+  "entryRoom": 0,
+  "rooms": [
+    {"name": "Cave Entrance", "text": "Scry 1.", "leadsTo": [1, 2]},
+    {"name": "Goblin Lair", "text": "Create a 1/1 red Goblin creature token.", "leadsTo": [3, 4]},
+    {"name": "Mine Tunnels", "text": "Create a Treasure token.", "leadsTo": [4, 5]},
+    {"name": "Storeroom", "text": "Put a +1/+1 counter on target creature.", "leadsTo": [6]},
+    {"name": "Dark Pool", "text": "Each opponent loses 1 life and you gain 1 life.", "leadsTo": [6]},
+    {"name": "Fungi Cavern", "text": "Target creature gets -4/-0 until your next turn.", "leadsTo": [6]},
+    {"name": "Temple of Dumathoin", "text": "Draw a card.", "leadsTo": []}
+  ]
+}

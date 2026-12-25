@@ -1,0 +1,46 @@
+# Ophidian {2}{U} 1/3: "Whenever this creature attacks and isn't blocked, you may draw a card. If you do, this creature assigns no combat damage this turn." (CR 509.1h)
+# Turn 1: Island (U) + Mox Sapphire + Mox Ruby pay {2}{U} for Ophidian. Bot2 has no creatures, so turn 3's attack is unblocked.
+# Accept: Bot1 draws (hand 4 -> 5) and Ophidian deals no combat damage (Bot2 stays at 20).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Ophidian
+Island
+Island
+Island
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ophidian.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ophidian > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Life = 20
+Bot1.Battlefield.Ophidian.Power = 1

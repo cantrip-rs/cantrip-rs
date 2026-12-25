@@ -1,0 +1,8 @@
+{
+  "name": "Durkwood Tracker",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Giant",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "{1}{G}, {T}: If this creature is on the battlefield, it deals damage equal to its power to target attacking creature. That creature deals damage equal to its power to this creature."
+}

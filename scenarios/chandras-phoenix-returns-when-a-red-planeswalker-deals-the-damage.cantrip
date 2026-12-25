@@ -1,0 +1,39 @@
+# "Or by a red planeswalker you control": Chandra, Pyromaster's +1 deals 1 damage to Bot2, and the Phoenix returns.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Ruby
+Chandra, Pyromaster
+Mountain x20
+Chandra's Phoenix
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Chandra's Phoenix)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chandra, Pyromaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chandra, Pyromaster.Activate(Ability: +1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Black Lotus; Entomb
+Bot1.Hand = Chandra's Phoenix; Mountain; Mountain

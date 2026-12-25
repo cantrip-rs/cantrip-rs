@@ -1,0 +1,6 @@
+{
+  "name": "Worst Fears",
+  "manaCost": "{7}{B}",
+  "type": "Sorcery",
+  "oracleText": "You control target player during that player's next turn. Exile Worst Fears. (You see all cards that player could see and make all decisions for them.)"
+}

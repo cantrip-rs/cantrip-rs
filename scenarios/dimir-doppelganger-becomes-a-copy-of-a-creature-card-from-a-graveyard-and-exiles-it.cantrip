@@ -1,0 +1,40 @@
+# Dimir Doppelganger ({1}{U}{B}, 0/2) is cast on turn 1 with Mox Sapphire, Mox Jet and an Island. Bot2 plays only Grizzly Bears
+# (no lands), so on its turn 2 cleanup it discards one to a 7-card hand: a creature card in Bot2's graveyard. On turn 3 Bot1 pays
+# {1}{U}{B} and targets that card: it is exiled, and the Doppelganger becomes a copy of it, a 2/2 Grizzly Bears (CR 707.9a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Island
+Dimir Doppelganger
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears x40
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dimir Doppelganger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Dimir Doppelganger.Activate(Target: Bot2.Graveyard.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Dimir Doppelganger = (absent)

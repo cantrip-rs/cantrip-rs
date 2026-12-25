@@ -1,0 +1,11 @@
+{
+  "name": "Speakeasy Server",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Bird Citizen",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you gain 1 life for each other creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

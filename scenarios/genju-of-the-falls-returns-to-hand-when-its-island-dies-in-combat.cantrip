@@ -1,0 +1,44 @@
+# The enchanted Island dies as the creature Genju of the Falls made it: it attacks on turn 3 and Deadly Recluse (reach, deathtouch) blocks it.
+# "Put into a graveyard" asks only that the land leaves the battlefield for a graveyard (CR 603.6c, 700.4), so the Aura, put into the
+# graveyard after it (CR 704.5m), is returned to hand. The Recluse dies too.
+
+[Bot1 Deck]
+Island
+Genju of the Falls
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Deadly Recluse
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Genju of the Falls.Cast(Bot1.Battlefield.Island)
+Bot1.Battlefield.Island.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Deadly Recluse.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Genju of the Falls.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Power = 3
+Bot1.Attack(Island > Bot2)
+Bot2.Block(Deadly Recluse > Island)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Island
+? Bot1.Hand.Genju of the Falls.Colors = Blue
+? Bot2.Graveyard = Deadly Recluse
+? Bot2.Life = 20

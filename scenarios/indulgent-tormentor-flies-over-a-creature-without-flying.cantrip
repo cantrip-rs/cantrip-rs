@@ -1,0 +1,37 @@
+# Indulgent Tormentor attacks on turn 3. Bot2's Memnite can't block it, while Ornithopter, which flies, could (CR 702.9b).
+# Unblocked, it deals 5 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Indulgent Tormentor
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Indulgent Tormentor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot2.Decline
+[T3 Bot1.Main1]
+Bot1.Attack(Indulgent Tormentor > Bot2)
+! Bot2.Block(Memnite > Indulgent Tormentor)
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield = Memnite; Ornithopter

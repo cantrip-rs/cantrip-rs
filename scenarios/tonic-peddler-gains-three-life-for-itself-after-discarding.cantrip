@@ -1,0 +1,39 @@
+# Tonic Peddler {1}{W} (1/1): "{W}, {T}, Discard a card: Target player gains 3 life." Black Lotus (white) pays on turn 1; on turn 3 Bot1 targets itself,
+# discards a Plains and goes from 20 to 23, with four cards left in hand.
+
+[Bot1 Deck]
+Black Lotus
+Tonic Peddler
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Tonic Peddler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Tonic Peddler.Activate(Bot1)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Tonic Peddler.Tapped = true

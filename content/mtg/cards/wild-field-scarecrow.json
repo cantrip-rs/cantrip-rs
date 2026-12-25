@@ -1,0 +1,11 @@
+{
+  "name": "Wild-Field Scarecrow",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Defender\n{2}, Sacrifice this creature: Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.",
+  "keywords": [
+    "Defender"
+  ]
+}

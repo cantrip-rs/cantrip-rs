@@ -1,0 +1,50 @@
+# Harvest Wurm (1G 3/2): the same graveyard as the returning scenario (a basic Island, a basic Plains, a nonbasic Strip Mine) is offered,
+# and Bot1 chooses none. Choosing none is allowed, so the Wurm is sacrificed (CR 118.12); the basics stay in the graveyard.
+
+[Bot1 Deck]
+Harvest Wurm
+Mox Emerald
+Mox Pearl
+Island
+Plains
+Strip Mine
+Island
+Island x15
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harvest Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Harvest Wurm; Plains; Strip Mine; Island
+Bot1.Battlefield.Count = 2
+# Bot2 discards an Island to hand size on turn 4 (a basic it must not be offered: it is not ours).
+Bot2.Graveyard = Island; Strip Mine
+? Bot1.Mana =

@@ -105,6 +105,15 @@ fn player_puts_subtype_onto_battlefield<const SUBTYPE: u16>(q: &dyn Query, asker
     None
 }
 
+/// Puts counters as `Game::add_counters_together_by` does and says which of the objects really got one: "each creature that had
+/// counters put on it this way" (CR 608.2c). One that can't have them put on it, or whose counters a replacement took away (CR
+/// 122.6, 614.1a), is not among them. Agitator Ant and Spectacular Showdown print it.
+pub fn put_and_say_on_which(g: &mut dyn Game, puts: &[(PlayerId, ObjectId, CounterKind, i32)]) -> Vec<ObjectId> {
+    let before: Vec<i32> = puts.iter().map(|&(_, id, kind, _)| g.obj(id).counters(kind)).collect();
+    g.add_counters_together_by(puts);
+    puts.iter().zip(before).filter(|&(&(_, id, kind, _), before)| g.obj(id).counters(kind) > before).map(|(&(_, id, ..), _)| id).collect()
+}
+
 /// "Move a counter from target [permanent] onto a second target [permanent]" (CR 122.5, 608.2d): the kind is chosen as the
 /// ability resolves, among the kinds on the first (the rulings), and one counter of it is removed from the first and put onto
 /// the second. If either target is illegal by now, no counter is removed or put (the rulings, CR 608.2b); a first permanent
@@ -114,6 +123,16 @@ pub fn move_a_counter_from_first_target_onto_second(g: &mut dyn Game, item: &Sta
     let (Some(from), Some(onto)) = (crate::targets::object(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
     let Some(kind) = g.choose_counter_kind(item.controller, item.object, from)? else { return Ok(()) };
     g.move_counters(from, onto, kind, 1);
+    Ok(())
+}
+
+/// "Remove a counter from target [permanent]" (CR 122.1, 608.2d): the kind is chosen as the ability resolves, among the kinds
+/// on the permanent; one with no counters, or an illegal target (CR 608.2b), has nothing removed. Which permanents the target
+/// may be is the card's own. Spinal Parasite and Thrull Parasite print it.
+pub fn remove_a_counter_from_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let Some(kind) = g.choose_counter_kind(item.controller, item.object, permanent)? else { return Ok(()) };
+    g.remove_counters(permanent, kind, 1);
     Ok(())
 }
 

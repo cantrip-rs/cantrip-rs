@@ -1,0 +1,54 @@
+# Sunscape Master's {G}{G} is refused with one green and one white mana. With a Forest it gives +2/+2 to itself and Bot1's Memnite, not to
+# Bot2's Memnite, nor to the Ornithopter (0/2) Bot1 casts afterwards (CR 611.2c). The bonus is gone on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sunscape Master
+Memnite
+Mox Emerald
+Forest
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sunscape Master.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sunscape Master.Activate(Ability: #1; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sunscape Master.Activate(Ability: #1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sunscape Master.Power = 4
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Sunscape Master.Power = 2

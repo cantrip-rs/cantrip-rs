@@ -1,0 +1,62 @@
+# Determined Iteration is cast on turn 1 with no creature token: its trigger at the beginning of that combat populates nothing (CR
+# 701.36b), so nothing is left to sacrifice. Bot1 makes two Goblin Tokens after combat. "At the beginning of combat on your turn" does not
+# trigger in Bot2's combat, and at turn 3's end the two Goblins of turn 1 are still there: only the copy is sacrificed.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Determined Iteration
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Determined Iteration.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1)
+? Bot1.Battlefield.Goblin Token#3.Keywords = Haste
+? Bot1.Battlefield.Goblin Token#1.Keywords = (absent)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#2.Power = 1

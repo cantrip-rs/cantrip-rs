@@ -1,0 +1,29 @@
+# Cursed Ronin: bushido 1 is a triggered ability that needs a block (CR 702.45a). Bot1's Cursed Ronin (1/1) attacks on turn
+# 3 with Bot2 holding no creatures: no bushido trigger goes on the stack, Cursed Ronin stays 1/1, and Bot2 loses 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cursed Ronin
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cursed Ronin.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cursed Ronin > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Cursed Ronin.Power = 1
+? Bot1.Battlefield.Cursed Ronin.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Cursed Ronin.Power = 1
+Bot1.Battlefield.Cursed Ronin.Toughness = 1

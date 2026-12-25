@@ -1,0 +1,45 @@
+# "Whenever this creature deals damage to an opponent": Gravitic Punch makes the Cheetah itself deal 2 damage to Bot2 outside
+# combat (CR 120.3a), and Bot1 searches. A Forest card need not be basic (CR 305.6): Savannah is found and revealed.
+
+[Bot1 Deck]
+Gleemox x7
+Hunting Cheetah
+Gravitic Punch
+Island
+Savannah
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Hunting Cheetah.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T5 Bot1.Main1]
+Bot1.Hand.Gravitic Punch.Cast
+Bot1.Target(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Accept
+! Bot1.Search(Island)
+! Bot1.Search(Forest; Savannah)
+Bot1.Search(Savannah)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand = Savannah
+Bot1.Revealed = Savannah
+Bot1.Shuffles = 1

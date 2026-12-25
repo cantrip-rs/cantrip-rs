@@ -1,0 +1,27 @@
+# Market Festival adds the extra mana only for the land it enchants (CR 303.4m, 605.1b): the Forest it does not enchant taps for
+# {G} alone, with no choice of colors.
+
+[Bot1 Deck]
+Market Festival
+Black Lotus
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Market Festival.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Market Festival.AttachedTo = Forest

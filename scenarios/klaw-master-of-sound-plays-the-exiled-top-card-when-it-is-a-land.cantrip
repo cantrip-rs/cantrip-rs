@@ -1,0 +1,45 @@
+# Klaw, Master of Sound: "look at the top card of that player's library, then exile it face down. You may play it for as long as it
+# remains exiled" (CR 305.1, 406.3, 611.2a). Bot2 plays an Island on turn 2 (drawing the eighth Island), so the Mountain under it is the
+# top card when Klaw connects on turn 3 (Bot2 20 -> 17). On turn 5 Bot1 plays the exiled Mountain as its land drop instead of a Swamp.
+# Playing a card from exile makes Klaw indestructible (CR 603.2, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Klaw, Master of Sound
+Swamp x20
+[Bot2 Deck]
+Island x8
+Mountain
+Island x12
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Klaw, Master of Sound.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Klaw, Master of Sound > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 17
+? Exile.Count = 1
+[T5 Bot1.Main1]
+Bot1.Exile.Mountain.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 0
+? Bot1.Battlefield.Klaw, Master of Sound.Keywords = Deathtouch; Indestructible
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Exile.Count = 0
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Klaw, Master of Sound.Keywords = Deathtouch; Indestructible

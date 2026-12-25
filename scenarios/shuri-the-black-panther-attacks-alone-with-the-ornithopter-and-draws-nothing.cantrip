@@ -1,0 +1,56 @@
+# Shuri, the Black Panther: "whenever Shuri attacks". Four artifacts are in play (three Moxes and Ornithopter), but Ornithopter's
+# attack is not Shuri's, so no trigger happens and nothing is drawn. Shuri stays home as a 2/3 with lifelink; Ornithopter deals
+# its 0 power, so Bot2 stays at 20. Bot1 holds three cards: Sol Ring and Memnite, plus the Island drawn on turn 3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Shuri, the Black Panther
+Sol Ring
+Ornithopter
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shuri, the Black Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Hand = Sol Ring; Memnite; Island

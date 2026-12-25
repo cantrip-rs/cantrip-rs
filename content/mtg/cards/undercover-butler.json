@@ -1,0 +1,8 @@
+{
+  "name": "Undercover Butler",
+  "manaCost": "{2}{U/B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks the player with the most life or tied for most life, it can't be blocked this turn."
+}

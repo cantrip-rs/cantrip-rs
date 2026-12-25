@@ -1,0 +1,8 @@
+{
+  "name": "Electryte",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Trilobite Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals combat damage to defending player, it deals damage equal to its power to each blocking creature."
+}

@@ -1,0 +1,115 @@
+# Sorin, Ravenous Neonate's -6 reads its words as his text has them now (CR 612.2). Artificial Evolution changes Vampire
+# to Goblin and Sleight of Mind changes white to black: the Memnite becomes a Goblin, not a Vampire, and gets the
+# lifelink counter because Bot1 controls a black permanent, Festering Goblin. Bot1 controls no white permanent but
+# Sorin.
+
+[Bot1 Deck]
+Black Lotus
+Sorin of House Markov
+Swamp
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Artificial Evolution
+Sleight of Mind
+Festering Goblin
+Mox Sapphire
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin of House Markov.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+Bot1.Battlefield.Sorin, Ravenous Neonate.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sorin, Ravenous Neonate.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Sorin, Ravenous Neonate.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Festering Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sorin, Ravenous Neonate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Sorin, Ravenous Neonate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Black)
+Bot1.Battlefield.Sorin, Ravenous Neonate.Activate(Bot2.Battlefield.Memnite; Ability: Gain control)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin
+Bot1.Battlefield.Memnite.Counters.Lifelink = 1
+Stack.Count = 0

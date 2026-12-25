@@ -1,0 +1,46 @@
+# Death Pits of Rath: "Whenever a creature is dealt damage, destroy it" for any damage (CR 120.3, 603.2). Bot1's Lightning Bolt deals 3 to Bot2's
+# Wall of Omens (0/4), which would live with 1 toughness left; the trigger destroys it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Death Pits of Rath
+Mountain
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Wall of Omens
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Pits of Rath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wall of Omens.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Omens.Toughness = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Wall of Omens

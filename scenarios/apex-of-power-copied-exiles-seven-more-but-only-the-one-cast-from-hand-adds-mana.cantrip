@@ -1,0 +1,64 @@
+# Apex of Power: "If this spell was cast from your hand, add ten mana of any one color." Bot1 copies it with Fork. The copy was not cast (CR
+# 707.10), so it exiles seven cards and adds nothing; the original was, so it exiles seven more and adds ten red. Mana Vault, Sol
+# Ring, two Moxes and Black Lotus pay for Apex of Power on turn 5, and two Mountains for Fork.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mana Vault
+Sol Ring
+Black Lotus
+Apex of Power
+Fork
+Mountain x33
+
+[Bot2 Deck]
+Mountain x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Apex of Power.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Fork.Cast(Stack.Apex of Power)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Exile.Count = 7
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Exile.Count = 14
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}{R}{R}{R}
+
+[Expect]
+Bot1.Graveyard = Apex of Power; Fork; Black Lotus

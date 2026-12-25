@@ -1,0 +1,11 @@
+{
+  "name": "Jor Kadeen, First Goldwarden",
+  "manaCost": "{R}{W}",
+  "type": "Legendary Creature — Human Rebel",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever Jor Kadeen attacks, it gets +X/+X until end of turn, where X is the number of equipped creatures you control. Then if Jor Kadeen's power is 4 or greater, draw a card.",
+  "keywords": [
+    "Trample"
+  ]
+}

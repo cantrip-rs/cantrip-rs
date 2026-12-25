@@ -1,0 +1,53 @@
+# Hollowsage: "Whenever this creature becomes untapped, you may have target player discard a card." The target may be the controller. In a
+# duel Bot1 casts Hollowsage on turn 1 with four Moxen, attacks on turn 3, and its turn-5 untap trigger waits until the upkeep. Bot1
+# targets itself and says yes: Bot1, the target player, chooses and discards one of its 3 cards (two Islands from the opening hand and
+# the Island drawn on turn 3). One Island goes to the graveyard; the turn-5 draw step, after the upkeep, then gives Bot1 a card, so it
+# ends with 3. Bot2 is untouched (CR 115.1, 603.5, 504.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Hollowsage
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hollowsage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hollowsage > Bot2)
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Island
+Bot2.Life = 18
+Bot2.Hand.Count = 7

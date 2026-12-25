@@ -12,14 +12,6 @@ fn gain_the_ability(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Iron Fist deals damage equal to his power to any other target" (CR 120.3): his power as the ability resolves, or as he last
-/// existed if he has left the battlefield (CR 113.7a); no damage for a power of 0 or less (CR 120.8).
-fn deal_damage_equal_to_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let power = fight::damage_equal_to_power(g, item.object);
-    g.damage(item.object, item.target(0), power);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         YOU_CAST_A_SPELL_THAT_TARGETS_A_CREATURE_YOU_CONTROL,
@@ -27,7 +19,7 @@ pub static CARD: CardDef = CardDef {
         "Whenever you cast a spell that targets a creature you control, Iron Fist gains \"{T}: Iron Fist deals damage equal to his power to any other target\" until end of turn.",
     )],
     // The granted ability (the card's delayed ability 0).
-    delayed: &[ability(TAP, deal_damage_equal_to_power, "{T}: Iron Fist deals damage equal to his power to any other target.")
+    delayed: &[ability(TAP, fight::this_deals_its_power_to_first_target, "{T}: Iron Fist deals damage equal to his power to any other target.")
         .targets(&[targets::ANY_OTHER_TARGET])],
     ..oracle::IRON_FIST_LIVING_WEAPON
 };

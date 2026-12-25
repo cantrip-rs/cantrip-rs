@@ -1,0 +1,46 @@
+# Temple Bell: "{T}: Each player draws a card." (CR 121.1, 602.1) In Bot2's upkeep on turn 2 Bot1 taps it with no mana: Bot1, Bot2
+# and Bot3 draw one each. It can't be tapped again.
+
+[Bot1 Deck]
+Temple Bell
+Black Lotus
+Forest
+Swamp
+Plains
+Memnite
+Mountain
+Ornithopter
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Temple Bell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Temple Bell.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Turn = 2
+? Step = Upkeep
+! Bot1.Battlefield.Temple Bell.Activate(Cost: short)
+
+[Expect]
+Bot1.Hand = Forest; Memnite; Mountain; Ornithopter; Plains; Storm Crow; Swamp
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 8

@@ -1,0 +1,53 @@
+# Giant Albatross: "each creature that dealt damage to this creature" leaves out a noncreature source. On turn 4 Bot2's Rod of Ruin ("{3},
+# {T}: This artifact deals 1 damage to any target.") kills the Albatross. Bot1 pays {1}{U} with its two Moxen; the Rod is on the
+# battlefield but is no creature, so nobody is asked to pay life and nothing is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Giant Albatross
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Rod of Ruin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Giant Albatross.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Rod of Ruin.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Rod of Ruin.Activate(Bot1.Battlefield.Giant Albatross)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Giant Albatross; Black Lotus
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Life = 20
+Bot2.Graveyard = Black Lotus
+Bot2.Battlefield = Mox Ruby; Mox Sapphire; Mox Pearl; Rod of Ruin

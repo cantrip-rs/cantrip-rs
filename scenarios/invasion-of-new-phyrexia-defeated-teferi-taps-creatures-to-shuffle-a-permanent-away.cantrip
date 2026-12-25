@@ -1,0 +1,113 @@
+# Defeated by Ball Lightning, Invasion of New Phyrexia is cast as Teferi Akosa of Zhalfir, loyalty 4. His -3 taps two
+# Knights (Ball Lightning is already tapped), so X is 2 (CR 603.12): Bot2's Centaur Courser (mana value 3), Bot2's land and
+# Bot1's own Memnite are refused, and Watchwolf (mana value 2) is shuffled into Bot2's library (CR 701.24a). His +1 draws
+# two cards, then two cards are discarded, or one creature card alone: Shock can't stand for one.
+
+[Bot1 Deck]
+Invasion of New Phyrexia
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Pearl
+Mox Sapphire
+Memnite
+Mountain
+Swamp
+Shock
+Plains
+Forest
+Grizzly Bears
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Black Lotus
+Watchwolf
+Centaur Courser
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of New Phyrexia.Cast(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of New Phyrexia)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Teferi Akosa of Zhalfir.Counters.Loyalty = 4
+? Bot2.Library.Count = 19
+Bot1.Battlefield.Teferi Akosa of Zhalfir.Activate(Ability: −3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Ruby)
+! Bot1.Choose(Ball Lightning)
+Bot1.Choose(Knight Token#1; Knight Token#2)
+! Bot1.Target(Bot2.Battlefield.Centaur Courser)
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Watchwolf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight Token#1.Tapped = true
+? Bot1.Battlefield.Knight Token#2.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot2.Library.Count = 20
+? Bot2.Battlefield.Watchwolf = (absent)
+? Bot1.Battlefield.Teferi Akosa of Zhalfir.Counters.Loyalty = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Teferi Akosa of Zhalfir.Activate(Ability: Draw two cards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock; Plains)
+[T5 Bot1.Main2]
+? Bot1.Hand = Swamp
+? Bot1.Graveyard = Plains; Shock; Ball Lightning
+[T7 Bot1.Main1]
+Bot1.Battlefield.Teferi Akosa of Zhalfir.Activate(Ability: Draw two cards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard a creature card)
+! Bot1.Choose(Forest)
+Bot1.Choose(Grizzly Bears)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Swamp; Swamp
+Bot1.Graveyard = Grizzly Bears; Plains; Shock; Ball Lightning
+Bot1.Battlefield.Teferi Akosa of Zhalfir.Counters.Loyalty = 3

@@ -1,0 +1,27 @@
+# Sea's Claim: "Enchanted land is an Island" (CR 305.7, layer 4). Bot1 enchants its own Forest with Mox Sapphire's {U}: the Forest
+# loses its {G} ability (it was a Forest) and has only "{T}: Add {U}" from being an Island (CR 305.6).
+
+[Bot1 Deck]
+Mox Sapphire
+Sea's Claim
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sea's Claim.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Forest.Subtypes = Island
+! Bot1.Battlefield.Forest.Activate(Ability: Add {G})
+Bot1.Battlefield.Forest.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Sea's Claim.AttachedTo = Forest

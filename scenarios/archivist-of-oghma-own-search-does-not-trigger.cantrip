@@ -1,0 +1,31 @@
+# Archivist of Oghma: its trigger is about an opponent's library. On turn 1 Bot1 casts Archivist with two Gleemox. On turn 3 Bot1
+# draws Evolving Wilds, plays it, sacrifices it and searches its own library for a Forest: no gain, no extra draw. Bot1 stays at
+# 20 life, and the hand is the four Forests (the draw of Evolving Wilds is played).
+
+[Bot1 Deck]
+Gleemox x2
+Archivist of Oghma
+Forest x4
+Evolving Wilds
+Forest
+Island x6
+
+[Bot2 Deck]
+Forest x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Archivist of Oghma.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4

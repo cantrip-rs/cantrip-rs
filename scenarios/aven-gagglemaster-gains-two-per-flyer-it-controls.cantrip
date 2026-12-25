@@ -1,0 +1,56 @@
+# Aven Gagglemaster (4/3 flying): "gain 2 life for each creature you control with flying" (CR 119.3, 608.2c). When the trigger resolves Bot1
+# controls the Aven (flying) and a Memnite (no flying): 1 flyer, so 2 life (20 -> 22). The Aven counts itself. On turn 11 the Aven attacks;
+# Bot2's Memnite cannot block it (CR 702.9b): Bot2 takes 4, 20 -> 16.
+
+[Bot1 Deck]
+Memnite
+Aven Gagglemaster
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aven Gagglemaster.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main1]
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Aven Gagglemaster > Bot2)
+! Bot2.Block(Memnite > Aven Gagglemaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 16
+Bot2.Battlefield.Memnite.Tapped = false

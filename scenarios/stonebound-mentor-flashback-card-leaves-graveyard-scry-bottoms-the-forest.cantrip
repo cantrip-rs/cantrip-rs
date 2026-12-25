@@ -1,0 +1,55 @@
+# Stonebound Mentor {1}{R}{W}, 3/3: "Whenever one or more cards leave your graveyard, scry 1." Turn 1 Bot1 casts Lava Dart at Bot2
+# (the Mountain's red). Turn 3 Mentor is cast from Mox Ruby, Mox Pearl and the Plains. Turn 5 Lava Dart is flashed back (sacrifice
+# a Mountain, CR 702.34a): it leaves the graveyard as it is cast, and the scry 1 looks at the Forest and puts it on the bottom (CR 701.22a), so the top is the Plains.
+# Library 24 - 7 - 2 = 15.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Lava Dart
+Stonebound Mentor
+Plains
+Forest
+Island
+Swamp
+Forest
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stonebound Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Arrange( | Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stonebound Mentor.Power = 3
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 15

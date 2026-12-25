@@ -1,0 +1,55 @@
+# Lobelia, Defender of Bag End, second mode: "Each opponent loses 2 life and you gain 2 life." In a three-player game Bot2
+# and Bot3 go to 18 and Bot1 to 22, not 24. The cost takes an artifact only: Grizzly Bears can't be sacrificed for it, and
+# the exiled cards stay unplayable.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Black Lotus
+Mox Pearl
+Lobelia, Defender of Bag End
+Grizzly Bears
+Island x14
+
+[Bot2 Deck]
+Island x7
+Serra Angel
+Island x12
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lobelia, Defender of Bag End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Lobelia, Defender of Bag End.Activate
+Bot1.Modes(Each opponent loses)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Exile.Serra Angel.Cast
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield = Grizzly Bears; Lobelia, Defender of Bag End; Mox Pearl
+Exile.Count = 2

@@ -1,0 +1,46 @@
+# Gravelgill Duo (2/1, {2}{U/B}): "Whenever you cast a black spell, this creature gains fear until end of turn." Turn 5: the Duo is cast
+# with Island, Swamp and Forest. Turn 7: Cabal Evangel ({1}{B}, black) is cast with Swamp and Forest; the Duo has fear and stays 2/1.
+
+[Bot1 Deck]
+Island
+Swamp
+Gravelgill Duo
+Cabal Evangel
+Forest
+Island
+Swamp
+Forest x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gravelgill Duo.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gravelgill Duo.Keywords = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cabal Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gravelgill Duo.Power = 2
+? Bot1.Battlefield.Gravelgill Duo.Keywords = Fear
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Gravelgill Duo.Keywords = Fear

@@ -1,0 +1,50 @@
+# Banishment's target is a nonland permanent an opponent controls, so Bot2's Plains is refused and stays. Bot2's Mox Pearl is a legal target
+# too, so the target is offered a choice; Bot1 takes the Ornithopter, which is exiled, and the Mox (a different name) stays.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Banishment
+Plains
+Plains x13
+
+[Bot2 Deck]
+Plains
+Ornithopter
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Banishment.Cast
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot1.Pass
+? Exile = Ornithopter
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Plains; Mox Pearl
+Bot1.Battlefield = Plains; Mox Pearl; Mox Jet; Mox Emerald; Mox Ruby; Banishment

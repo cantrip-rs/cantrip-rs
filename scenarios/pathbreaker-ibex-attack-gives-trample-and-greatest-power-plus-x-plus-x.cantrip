@@ -1,0 +1,41 @@
+# Pathbreaker Ibex: "Whenever this creature attacks, creatures you control gain trample and get +X/+X until end of turn, where X is the
+# greatest power among creatures you control." (CR 611.2c, 702.19, 107.3a). Turn 1: two Black Lotus (Green) pay {4}{G}{G}. Turn 3: Ibex
+# (3/3) and Memnite attack; Ornithopter stays home. X is 3 (the Ibex): Ibex 6/6, Memnite 4/4 and the Ornithopter 3/5, all with trample.
+# 20 - 6 - 4 = 10. On turn 4 the bonus and trample are gone.
+
+[Bot1 Deck]
+Black Lotus x2
+Pathbreaker Ibex
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pathbreaker Ibex.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Pathbreaker Ibex > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Pathbreaker Ibex.Power = 6
+? Bot1.Battlefield.Pathbreaker Ibex.Toughness = 6
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+? Bot2.Life = 10
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 10
+Bot1.Battlefield.Ornithopter.Power = 0

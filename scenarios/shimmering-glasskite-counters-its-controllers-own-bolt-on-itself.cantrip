@@ -1,0 +1,52 @@
+# Shimmering Glasskite counters the first spell that targets it each turn (CR 603.2, 701.6a), including a spell its own controller casts. On turn 5
+# Bot1 casts Lightning Bolt at its own Glasskite; the trigger counters the Bolt, so the 2/3 survives with no damage and the Bolt goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Jet
+Shimmering Glasskite
+Mountain
+Lightning Bolt
+Island x14
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Shimmering Glasskite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Shimmering Glasskite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Shimmering Glasskite.Power = 2
+Bot1.Battlefield.Shimmering Glasskite.Damage = 0
+Bot1.Graveyard = Lightning Bolt

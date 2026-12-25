@@ -1,0 +1,45 @@
+# Bilbo attacks on turn 3 and Bot2's Ornithopter (0/2) blocks it: no combat damage reaches a player, so Bot2 stays at 20 and Bot1 makes
+# no Treasure. Bilbo survives (the Ornithopter has no power).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Bilbo, Retired Burglar
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bilbo, Retired Burglar.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Bilbo, Retired Burglar)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bilbo, Retired Burglar > Bot2)
+Bot2.Block(Ornithopter > Bilbo, Retired Burglar)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Bilbo, Retired Burglar.Power = 1
+Bot1.Battlefield.Treasure Token = (absent)

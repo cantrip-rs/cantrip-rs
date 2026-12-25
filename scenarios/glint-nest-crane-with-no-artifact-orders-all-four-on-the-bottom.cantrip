@@ -1,0 +1,34 @@
+# Glint-Nest Crane: none of the top four is an artifact, so Bot1 takes nothing and orders all four onto the bottom (Grizzly Bears, Island,
+# Serra Angel, Forest), under the two Islands that were already there.
+
+[Bot1 Deck]
+Glint-Nest Crane
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island
+Serra Angel
+Forest
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Glint-Nest Crane.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Grizzly Bears; Island; Serra Angel; Forest)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library = Island; Island; Grizzly Bears; Island; Serra Angel; Forest

@@ -1,0 +1,70 @@
+# Witness of Tomorrows {4}{U}, 3/4 flying, "{3}{U}: Scry 1." Four mana is enough. Turn 1 pays the cast with Sol Ring and three
+# moxes (as before). Turn 7 has exactly four mana from four lands: Island (U), Mountain, Forest, Island. The moxes and Sol Ring
+# stay untapped. Library 24 - 7 - 3 draws = 14; the Plains is the top after the scry keeps it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Witness of Tomorrows
+Island
+Mountain
+Forest
+Island
+Island
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Witness of Tomorrows.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Witness of Tomorrows.Activate
+Bot1.Arrange(Plains | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Witness of Tomorrows.Power = 3
+Bot1.Battlefield.Witness of Tomorrows.Toughness = 4
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 14

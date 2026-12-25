@@ -1,0 +1,42 @@
+# "Becomes blocked by a creature": Sawtooth Ogre attacks, Wall of Stone (0/8) blocks it. The Wall takes 3 combat damage, then the
+# delayed ability deals 1 more at end of combat, so it has 4 damage (CR 603.7c, 510.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Sawtooth Ogre
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Wall of Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Sawtooth Ogre.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Sawtooth Ogre > Bot2)
+Bot2.Block(Wall of Stone > Sawtooth Ogre)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Wall of Stone.Damage = 4
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 4
+Bot1.Battlefield.Sawtooth Ogre.Damage = 0

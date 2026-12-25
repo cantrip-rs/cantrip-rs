@@ -1,0 +1,45 @@
+# Wydwen, the Biting Gale (3/3 flying, flash) is cast in Bot2's end step on turn 2 for {2}{U}{B}: Black Lotus gives three blue and Mox Jet
+# pays B. A card without flash could not be cast then. On turn 3 Wydwen attacks Bot2, and Bot2's Memnite (no flying or reach) cannot
+# block it (CR 702.9b): Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Wydwen, the Biting Gale
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wydwen, the Biting Gale.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wydwen, the Biting Gale.Power = 3
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wydwen, the Biting Gale > Bot2)
+! Bot2.Block(Memnite > Wydwen, the Biting Gale)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Wydwen, the Biting Gale.Power = 3

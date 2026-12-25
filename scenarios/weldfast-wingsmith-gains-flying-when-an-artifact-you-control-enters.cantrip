@@ -1,0 +1,51 @@
+# Weldfast Wingsmith (3/3, {3}{U}): "Whenever an artifact you control enters, this creature gains flying until end of turn" (CR 603.2,
+# 611.2a, 702.9b). Turn 3: Black Lotus (blue), Mox Sapphire and two Islands pay for Wingsmith; then Mox Pearl (an artifact) enters and the
+# trigger gives Wingsmith flying until the end of turn 3. Keywords on turn 5 show the flying has worn off (CR 514.2).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Weldfast Wingsmith
+Mox Pearl
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Weldfast Wingsmith.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Weldfast Wingsmith.Keywords = (absent)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Weldfast Wingsmith.Keywords = Flying
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Weldfast Wingsmith.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Weldfast Wingsmith.Keywords = (absent)

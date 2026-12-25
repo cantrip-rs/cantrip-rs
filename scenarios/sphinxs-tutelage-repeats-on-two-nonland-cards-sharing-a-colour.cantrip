@@ -1,0 +1,43 @@
+# Sphinx's Tutelage: on Bot1's turn-3 draw, Bot2 mills two: Divination and Counterspell, two nonland blue cards, so the process repeats and Bot2 mills two
+# more, two lands, which stops it (CR 701.17a, 608.2c). Bot2's graveyard holds four. Bot2's turn-2 Island is the eighth card, drawn before the mill.
+
+[Bot1 Deck]
+Sphinx's Tutelage
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x8
+Divination
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sphinx's Tutelage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 4
+
+[Expect]
+Bot2.Graveyard.Count = 4

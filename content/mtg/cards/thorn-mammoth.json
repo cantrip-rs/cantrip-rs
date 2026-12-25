@@ -1,0 +1,11 @@
+{
+  "name": "Thorn Mammoth",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Elephant",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.",
+  "keywords": [
+    "Trample"
+  ]
+}

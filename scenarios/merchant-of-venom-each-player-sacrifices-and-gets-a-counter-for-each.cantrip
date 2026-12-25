@@ -1,0 +1,51 @@
+# Merchant of Venom: Ornithopters on both sides. Its enters trigger makes each player sacrifice a creature; Bot1 chooses its own Ornithopter,
+# Bot2 has only the one. Two sacrifices are two triggers (a player sacrifices a permanent, CR 603.2), so the Merchant ends 3/3 with two counters.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Ornithopter
+Merchant of Venom
+Swamp
+Swamp
+Swamp
+Swamp x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Merchant of Venom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Merchant of Venom.Power = 3
+Bot1.Battlefield.Merchant of Venom.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,47 @@
+# Three players: Bot1 gives Bronze Bombshell to Bot3 with Harmless Offering. Bot3 isn't its owner, so Bot3 sacrifices it and
+# is dealt 7; Bot1 and Bot2 are dealt nothing. The card goes to the graveyard of its owner, Bot1 (CR 404.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Bronze Bombshell
+Harmless Offering
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bronze Bombshell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot3)
+Bot1.Target(Bronze Bombshell)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Life = 13
+Bot2.Life = 20
+Bot1.Life = 20
+Bot3.Battlefield =
+Bot1.Graveyard = Bronze Bombshell; Harmless Offering; Black Lotus; Black Lotus

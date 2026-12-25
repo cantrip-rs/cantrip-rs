@@ -1,0 +1,57 @@
+# Felidar Umbra: Memnite (1/1) has lifelink from it, Elite Vanguard (2/1) beside it doesn't: Bot1 gains 1 of the 3 damage dealt. "{1}{W}:
+# Attach this Aura to target creature you control" can't be paid with two red mana, nor target Bot2's Ornithopter; paid with exactly
+# {W}{R} it moves to the Vanguard, and the next attack gains 2.
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Elite Vanguard
+Felidar Umbra
+Plains
+Mox Ruby
+Plains x12
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Felidar Umbra.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Attack(Memnite > Bot2; Elite Vanguard > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 21
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Battlefield.Felidar Umbra.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+! Bot1.Battlefield.Felidar Umbra.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Felidar Umbra.Activate(Bot1.Battlefield.Elite Vanguard)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Felidar Umbra.AttachedTo = Elite Vanguard
+Bot1.Attack(Memnite > Bot2; Elite Vanguard > Bot2)
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 14

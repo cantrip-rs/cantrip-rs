@@ -1,0 +1,47 @@
+# Paradox Zone ({4}{G}): "This enchantment enters with a growth counter on it." "At the beginning of your end step, double the number of
+# growth counters on this enchantment. Then create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is the
+# number of growth counters on this enchantment." Bot1 casts the Zone on turn 1 with five Moxen. Its turn-1 end step doubles 1 to 2 and
+# makes a 2/2 Fractal; its turn-3 end step doubles 2 to 4 and makes a 4/4 Fractal (CR 122.1, 603.10a). Growth counters are on the
+# enchantment, so the Fractals' sizes follow the enchantment and not each other.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Jet
+Paradox Zone
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Paradox Zone.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+
+[Expect]
+Bot1.Battlefield.Fractal Token#1.Power = 2
+Bot1.Battlefield.Fractal Token#1.Toughness = 2
+Bot1.Battlefield.Fractal Token#2.Power = 4
+Bot1.Battlefield.Fractal Token#2.Toughness = 4

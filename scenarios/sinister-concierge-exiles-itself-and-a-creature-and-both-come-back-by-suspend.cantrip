@@ -1,0 +1,56 @@
+# Sinister Concierge: "you may exile it and put three time counters on it. If you do, exile up to one target creature and put three time
+# counters on it. Each card exiled this way that doesn't have suspend gains suspend." Bot2 Lightning Bolts it on turn 2; Bot1 targets
+# Bot2's Memnite and accepts. Each owner removes a counter in their own upkeep (CR 702.62a): Bot1 on turns 3, 5 and 7, Bot2 on turns 4,
+# 6 and 8. Each then casts its card free, and the Memnite has haste and attacks at once.
+
+[Bot1 Deck]
+Black Lotus
+Sinister Concierge
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sinister Concierge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sinister Concierge)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Exile.Sinister Concierge.Counters.Time = 3
+? Bot2.Exile.Memnite.Counters.Time = 3
+[T3 Bot1.Main1]
+? Bot1.Exile.Sinister Concierge.Counters.Time = 2
+? Bot2.Exile.Memnite.Counters.Time = 3
+[T4 Bot2.Main1]
+? Bot2.Exile.Memnite.Counters.Time = 2
+[T7 Bot1.Upkeep]
+Bot1.Accept
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Sinister Concierge.Keywords = Haste
+[T8 Bot2.Upkeep]
+Bot2.Accept
+[T8 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block()
+[T8 Bot2.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Life = 19
+Bot1.Battlefield = Sinister Concierge
+Bot2.Battlefield = Mountain; Memnite

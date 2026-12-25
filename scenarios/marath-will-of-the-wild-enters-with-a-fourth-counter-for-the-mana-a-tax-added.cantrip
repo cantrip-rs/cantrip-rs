@@ -1,0 +1,40 @@
+# Marath, Will of the Wild costs {R}{G}{W}, and Bot1's own Sphere of Resistance adds {1}: four mana are spent, so it enters with four
+# +1/+1 counters.
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Mox Sapphire
+Mox Jet
+Sphere of Resistance
+Marath, Will of the Wild
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sphere of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marath, Will of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Marath, Will of the Wild.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Marath, Will of the Wild.Power = 4

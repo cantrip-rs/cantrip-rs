@@ -1,0 +1,72 @@
+# Xira, the Golden Sting (3/3 flying, haste): "Whenever Xira attacks, put an egg counter on another target creature without an egg
+# counter on it." (CR 115.1, 122.1). Turn 3: Xira attacks Bot2 (flying, unblocked for 3, life 17) and its trigger puts an egg counter on
+# Bot2's Savannah Lions. Bot2 does not attack on turn 4. Turn 5: Xira attacks again; the Lions already has an egg counter, so it is not a
+# legal target (CR 115.1), and the only legal target is Bot1's Llanowar Elves, which gets the egg counter. Bot2 takes 3 more (life 14).
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Jet
+Mox Ruby
+Mox Emerald
+Xira, the Golden Sting
+Llanowar Elves
+Island x13
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x18
+
+[Actions]
+? Bot1.Library.Count = 13
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Xira, the Golden Sting.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xira, the Golden Sting > Bot2)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Counters.Egg = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Xira, the Golden Sting > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Savannah Lions.Counters.Egg = 1
+Bot1.Battlefield.Llanowar Elves.Counters.Egg = 1

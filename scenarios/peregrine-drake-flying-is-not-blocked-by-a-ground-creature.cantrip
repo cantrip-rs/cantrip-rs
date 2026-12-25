@@ -1,0 +1,62 @@
+# Peregrine Drake has flying (CR 702.9b): Bot2's Llanowar Elves cannot block it, so the block is refused. Bot2's Ornithopter,
+# a flier, can block; that positive control is accepted and Ornithopter dies to the 2 damage, so Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Island
+Island
+Island
+Island
+Peregrine Drake
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Forest x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Peregrine Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Island#1; Bot1.Battlefield.Island#2; Bot1.Battlefield.Island#3; Bot1.Battlefield.Island#4)
+[T8 Bot2.Main1]
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Peregrine Drake > Bot2)
+! Bot2.Block(Llanowar Elves > Peregrine Drake)
+Bot2.Block(Ornithopter > Peregrine Drake)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Peregrine Drake.Power = 2

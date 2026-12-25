@@ -1,0 +1,76 @@
+# Rix Maadi Guildmage: "Target blocking creature gets -1/-1 until end of turn" (CR 509.1g). Bot2 blocks it with Grizzly Bears and Memnite;
+# the Ornithopter that stays home and the attacking Guildmage are no targets. Memnite (1/1) dies, the Bears are 1/1 until the turn
+# ends, and nothing can be targeted before blockers are declared.
+
+[Bot1 Deck]
+Rix Maadi Guildmage
+Mox Jet
+Mox Ruby
+Swamp
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Memnite
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rix Maadi Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target blocking creature)
+Bot1.Attack(Rix Maadi Guildmage > Bot2)
+Bot2.Block(Grizzly Bears > Rix Maadi Guildmage; Memnite > Rix Maadi Guildmage)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target blocking creature; Bot2.Battlefield.Ornithopter)
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target blocking creature; Bot1.Battlefield.Rix Maadi Guildmage)
+Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target blocking creature; Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target blocking creature; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rix Maadi Guildmage.Damage = 1
+Bot2.Graveyard = Grizzly Bears; Memnite
+Bot2.Life = 20

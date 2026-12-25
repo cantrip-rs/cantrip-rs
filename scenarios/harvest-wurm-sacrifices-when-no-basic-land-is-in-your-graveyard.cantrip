@@ -1,0 +1,29 @@
+# Harvest Wurm (1G 3/2): "sacrifice it unless you return a basic land card from your graveyard to your hand." On turn 1 the graveyard is
+# empty, so no basic land is offered and the Wurm is sacrificed without asking. Mox Emerald (G) and Mox Pearl (1) pay {1}{G} exactly.
+
+[Bot1 Deck]
+Harvest Wurm
+Mox Emerald
+Mox Pearl
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harvest Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Harvest Wurm
+Bot1.Battlefield.Count = 2
+? Bot1.Mana =

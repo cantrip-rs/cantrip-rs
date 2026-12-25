@@ -1,0 +1,69 @@
+# Yosei, the Morning Star: "When Yosei dies, target player skips their next untap step. Tap up to five target permanents that
+# player controls" (CR 115.1, 601.2c, 614.10). Murder kills it on turn 3. With Bot2 chosen, a permanent of Bot1's is refused, and
+# so are six of Bot2's. Five are tapped, and stay tapped on turn 4, whose untap step is skipped; Memnite, not chosen, is untapped.
+# Bot2 untaps on turn 6.
+
+[Bot1 Deck]
+Black Lotus x2
+Yosei, the Morning Star
+Mox Jet x2
+Swamp
+Murder
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yosei, the Morning Star.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Yosei, the Morning Star.Keywords = Flying
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Murder.Cast(Yosei, the Morning Star)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+! Bot1.Target(Bot1.Battlefield.Swamp)
+! Bot1.Target(Island; Mox Pearl; Mox Ruby; Mox Emerald; Mox Sapphire; Memnite)
+Bot1.Target(Island; Mox Pearl; Mox Ruby; Mox Emerald; Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot2.UntapStepsToSkip = 1
+? Bot2.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Mox Pearl.Tapped = true
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+? Bot2.Battlefield.Mox Emerald.Tapped = true
+? Bot2.Battlefield.Mox Sapphire.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot2.UntapStepsToSkip = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Island.Tapped = false
+Bot2.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Graveyard = Murder; Yosei, the Morning Star; Black Lotus; Black Lotus

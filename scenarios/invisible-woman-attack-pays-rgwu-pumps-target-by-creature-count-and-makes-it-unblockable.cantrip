@@ -1,0 +1,82 @@
+# Invisible Woman: "Whenever you attack, you may pay {R}{G}{W}{U}. When you do, target creature gets +1/+0 until end of turn for each
+# creature you control and can't be blocked this turn." Turn 5: Bot1 attacks with Memnite and pays RGWU from its four Moxes as the attack
+# trigger resolves; the reflexive trigger targets Memnite, which gets +2/+0 (Invisible Woman and Memnite are two creatures) and can't be
+# blocked, so Ornithopter's block is refused and Memnite deals 3 (Bot2 20 -> 17). Turn 7: Memnite is 1/1 and blockable again; Bot1
+# declines the payment, and Ornithopter blocks it, so Bot2 stays at 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Invisible Woman
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invisible Woman.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+! Bot2.Block(Ornithopter#1 > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Block(Ornithopter#1 > Memnite)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

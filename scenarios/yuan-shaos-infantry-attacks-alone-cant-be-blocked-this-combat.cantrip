@@ -1,0 +1,50 @@
+# Yuan Shao's Infantry {3}{R} (CR 506.5, 509.1b): "Whenever this creature attacks alone, this creature can't be blocked this combat."
+# Turn 1: Black Lotus (RRR) and Mox Ruby (R) pay for it. Turn 3: Infantry attacks alone, the trigger resolves, and Bot2's Ornithopter and
+# Memnite are both refused as blockers. Bot2 takes 2.
+
+[Bot1 Deck]
+Yuan Shao's Infantry
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yuan Shao's Infantry.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yuan Shao's Infantry > Bot2)
+! Bot2.Block(Ornithopter > Yuan Shao's Infantry)
+! Bot2.Block(Memnite > Yuan Shao's Infantry)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18

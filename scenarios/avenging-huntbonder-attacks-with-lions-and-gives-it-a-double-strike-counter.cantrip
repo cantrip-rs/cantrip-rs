@@ -1,0 +1,54 @@
+# Avenging Huntbonder: on turn 7 it attacks with Savannah Lions and Elite Vanguard; the trigger's double strike counter goes on Lions, so Lions deals 2 twice, Vanguard deals 2, and Huntbonder deals 3 twice: 12 damage (Bot2 20 -> 8). Memnite, which stays home, and Huntbonder itself are refused as the target.
+
+[Bot1 Deck]
+Black Lotus
+Avenging Huntbonder
+Plains
+Mox Pearl
+Savannah Lions
+Elite Vanguard
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Avenging Huntbonder.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Avenging Huntbonder > Bot2; Savannah Lions > Bot2; Elite Vanguard > Bot2)
+! Bot1.Target(Memnite)
+! Bot1.Target(Avenging Huntbonder)
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.Savannah Lions.Counters.DoubleStrike = 1
+Bot1.Battlefield.Elite Vanguard.Counters.DoubleStrike = (absent)
+Bot1.Battlefield.Avenging Huntbonder.Counters.DoubleStrike = (absent)

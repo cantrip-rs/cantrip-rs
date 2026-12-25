@@ -1,0 +1,32 @@
+# Jace's Erasure's trigger is "you draw": Bot2's draw on its own turn 2 triggers nothing for Bot1, so nothing is asked and Bot2 mills nothing (CR 603.2).
+
+[Bot1 Deck]
+Jace's Erasure
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jace's Erasure.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 0

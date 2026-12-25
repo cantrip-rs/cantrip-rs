@@ -1,0 +1,44 @@
+# Bazaar Krovod attacks with an Ornithopter: its attack trigger has only one legal target (the other attacking Ornithopter), which is chosen automatically and gets +0/+2 and untaps (CR 608.2c, 701.26b); Krovod deals 2. The +0/+2 lasts until end of turn, so it is checked during combat.
+[Bot1 Deck]
+Bazaar Krovod
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Ornithopter
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Bazaar Krovod.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bazaar Krovod > Bot2; Ornithopter#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Ornithopter.Tapped = false

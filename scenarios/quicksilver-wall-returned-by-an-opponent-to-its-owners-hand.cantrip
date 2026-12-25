@@ -1,0 +1,43 @@
+# Quicksilver Wall's ability says "Any player may activate this ability." On turn 2 Bot2, not the controller, pays {4} from Black Lotus
+# (3) and a Plains and activates it. The Wall returns to Bot1's hand (owner, CR 108.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Quicksilver Wall
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Quicksilver Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Quicksilver Wall.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Quicksilver Wall = (absent)
+Bot1.Hand.Quicksilver Wall.Power = 1
+Bot2.Life = 20

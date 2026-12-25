@@ -1142,7 +1142,7 @@ fn a_lasting_additional_block_keeps_the_words_it_was_made_in() {
     let source = put(&mut g, &FILLER);
     let members = TRIBES.map(|(tribe, member, _)| (tribe, put(&mut g, member)));
     let (card, timestamp) = (g.cards.id_of(&GUARD), g.state.timestamp());
-    let kind = EffectKind::LastingRule { card, index: 0, about: Target::None };
+    let kind = EffectKind::LastingRule { card, index: 0, about: Target::None, value: 0 };
     g.state.effect_push(ContinuousEffect { source, controller: YOU, timestamp, affected: source, kind, duration: Duration::EndOfTurn, words: Words::NONE });
     change(&mut g, source, Subtype::Goblin, Subtype::Elf);
     for (tribe, id) in members {
@@ -1239,6 +1239,7 @@ static RULES: CardDef = CardDef {
         PlayRule::LibraryTop,
         PlayRule::LibraryTopSpells(|q, me, _| hear(q, me.source, "library top", false), None),
         PlayRule::MaximumHandSizeOf(|q, me, _| hear(q, me.source, "hand size", false), |_, _| None),
+        PlayRule::MaximumHandSizeReducedOf(|q, me, _| hear(q, me.source, "hand size reduced", false), 1),
     ],
     block_rules: &[|q, source, _, _| hear(q, source, "block", true)],
     landwalk_exceptions: &[|q, me, _, _| hear(q, me.source, "landwalk", Keywords::NONE)],
@@ -1247,6 +1248,7 @@ static RULES: CardDef = CardDef {
     blocker_limits: &[|q, source, _| hear(q, source, "blocker limit", None)],
     block_requirements: &[|q, source, _, _| hear(q, source, "block requirement", false)],
     must_be_blocked: &[|q, source, _| hear(q, source, "must be blocked", false)],
+    must_be_blocked_by_exactly_one: &[|q, source, _| hear(q, source, "must be blocked by exactly one", false)],
     block_costs: &[|q, me, _, _| hear(q, me.source, "block cost", None)],
     attack_rules: &[|q, me, _, _| hear(q, me.source, "attack", true)],
     attack_requirements: &[|q, me, _| hear(q, me.source, "attack requirement", false)],
@@ -1264,6 +1266,7 @@ static RULES: CardDef = CardDef {
     cant_gain_life: &[|q, me, _| hear(q, me.source, "gain life", false)],
     cant_lose_life: &[|q, me, _| hear(q, me.source, "lose life", false)],
     cant_draw: &[|q, me, _, _| hear(q, me.source, "draw", false)],
+    cant_venture: &[|q, me, _| hear(q, me.source, "venture", false)],
     sacrifice_bans: &[|q, me, _| hear(q, me.source, "sacrifice", false)],
     regeneration_bans: &[|q, me, _| hear(q, me.source, "regeneration", false)],
     damage_by_toughness: &[|q, me, _| hear(q, me.source, "damage by toughness", false)],
@@ -1379,6 +1382,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::cant_gain_life(cx, cards, YOU);
         rules::cant_lose_life(cx, cards, YOU);
         rules::cant_draw(cx, cards, YOU, 1);
+        rules::cant_venture(cx, cards, YOU);
         rules::cant_be_sacrificed(cx, cards, creature);
         rules::cant_be_regenerated(cx, cards, creature);
         rules::combat_damage_of(cx, creature);
@@ -1401,7 +1405,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 60, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 63, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.

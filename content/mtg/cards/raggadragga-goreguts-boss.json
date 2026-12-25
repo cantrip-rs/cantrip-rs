@@ -1,0 +1,8 @@
+{
+  "name": "Raggadragga, Goreguts Boss",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Creature — Human Boar",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Each creature you control with a mana ability gets +2/+2.\nWhenever a creature you control with a mana ability attacks, untap it.\nWhenever you cast a spell, if at least seven mana was spent to cast it, untap target creature. It gets +7/+7 and gains trample until end of turn."
+}

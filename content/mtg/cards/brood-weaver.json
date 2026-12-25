@@ -1,0 +1,11 @@
+{
+  "name": "Brood Weaver",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Spider",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Reach\nWhen this creature dies, create a 1/2 green Spider creature token with reach.",
+  "keywords": [
+    "Reach"
+  ]
+}

@@ -1,0 +1,36 @@
+# Ob Nixilis, Unshackled (4/4 trample): Ornithopter (0/2 flying) blocks it on turn 3. Trample sends the 2 power over the 2 toughness
+# to Bot2, which goes to 18. The Ornithopter's death grows Ob, but the damage was dealt at 4 power.
+[Bot1 Deck]
+Gleemox x6
+Ob Nixilis, Unshackled
+Island x13
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ob Nixilis, Unshackled.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ob Nixilis, Unshackled > Bot2)
+Bot2.Block(Ornithopter > Ob Nixilis, Unshackled)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 18

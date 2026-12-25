@@ -1,0 +1,12 @@
+{
+  "name": "Final-Word Phantom",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Spirit Detective",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flash\nFlying\nDuring each opponent's end step, you may cast spells as though they had flash.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

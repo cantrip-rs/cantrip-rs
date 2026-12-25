@@ -1,0 +1,11 @@
+{
+  "name": "Tzaangor Shaman",
+  "manaCost": "{2}{U}{R}",
+  "type": "Creature — Mutant Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nSorcerous Elixir — Whenever this creature deals combat damage to a player, copy the next instant or sorcery spell you cast this turn when you cast it. You may choose new targets for the copy.",
+  "keywords": [
+    "Flying"
+  ]
+}

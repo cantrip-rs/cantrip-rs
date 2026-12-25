@@ -1,0 +1,6 @@
+{
+  "name": "Attrition",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "{B}, Sacrifice a creature: Destroy target nonblack creature."
+}

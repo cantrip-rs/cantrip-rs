@@ -1,0 +1,56 @@
+# Bloodmist Infiltrator {2}{B} (CR 608.2c, 608.2d): on attack, Bot1 sacrifices Memnite as the trigger resolves, so the 3/1 can't be
+# blocked this turn. Bot2's Ornithopter and Memnite are refused and Bot2 takes 3. Bot1 may not sacrifice the Infiltrator itself.
+
+[Bot1 Deck]
+Bloodmist Infiltrator
+Memnite
+Mox Jet
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bloodmist Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodmist Infiltrator > Bot2)
+Bot1.Pass
+! Bot1.Choose(Bloodmist Infiltrator)
+Bot1.Choose(Memnite)
+! Bot2.Block(Ornithopter > Bloodmist Infiltrator)
+! Bot2.Block(Memnite > Bloodmist Infiltrator)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17

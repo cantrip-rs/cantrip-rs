@@ -1,0 +1,17 @@
+{
+  "name": "Brine Comber",
+  "manaCost": "{1}{W}{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature enters or becomes the target of an Aura spell, create a 1/1 white Spirit creature token with flying.\nDisturb {W}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "backFace": {
+    "name": "Brinebound Gift",
+    "colorIndicator": [
+      "Blue",
+      "White"
+    ],
+    "type": "Enchantment — Aura",
+    "oracleText": "Enchant creature\nWhenever this Aura enters or enchanted creature becomes the target of an Aura spell, create a 1/1 white Spirit creature token with flying.\nIf this Aura would be put into a graveyard from anywhere, exile it instead."
+  }
+}

@@ -1,0 +1,49 @@
+# Wall of Souls: its trigger is for combat damage only (CR 120.2, 603.2c). Bot2 Lightning Bolts the Defender on turn 4 for 3 noncombat
+# damage: the Wall is marked with 3 (toughness 4, so it survives) and no trigger is put on the stack, so Bot2 stays at 20 and Bot1 at 20.
+
+[Bot1 Deck]
+Mox Jet
+Island
+Wall of Souls
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wall of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wall of Souls)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wall of Souls.Damage = 3
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Wall of Souls.Damage = 3

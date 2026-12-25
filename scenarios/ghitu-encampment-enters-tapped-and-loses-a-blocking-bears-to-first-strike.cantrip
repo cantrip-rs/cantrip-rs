@@ -1,0 +1,53 @@
+# Ghitu Encampment enters tapped on turn 1 and is animated on turn 5 by {1}{R} (two Mountains). It is a 2/1 red Warrior with first
+# strike. Bot2's Grizzly Bears (cast on turn 4) blocks it, and first-strike damage kills the 2/2 Bears before they can deal damage,
+# so the Encampment survives the combat.
+
+[Bot1 Deck]
+Ghitu Encampment
+Mountain x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Forest x18
+
+[Actions]
+Bot1.Hand.Ghitu Encampment.Play
+? Bot1.Battlefield.Ghitu Encampment.Tapped = True
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Ghitu Encampment.Activate(Ability: {1}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Ghitu Encampment.Types = Land; Creature
+? Bot1.Battlefield.Ghitu Encampment.Subtypes = Warrior
+? Bot1.Battlefield.Ghitu Encampment.Colors = Red
+? Bot1.Battlefield.Ghitu Encampment.Power = 2
+? Bot1.Battlefield.Ghitu Encampment.Toughness = 1
+? Bot1.Battlefield.Ghitu Encampment.Keywords = FirstStrike
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ghitu Encampment > Bot2)
+Bot2.Block(Grizzly Bears > Ghitu Encampment)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Ghitu Encampment.Toughness = 1
+? Bot2.Graveyard = Grizzly Bears
+? Bot2.Life = 20
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ghitu Encampment.Types = Land; Creature
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20

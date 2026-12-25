@@ -1,0 +1,48 @@
+# Sentinel of the Eternal Watch: "At the beginning of combat on each opponent's turn, tap target creature that player controls." Bot2's only
+# creature is Grizzly Bears (not an artifact) cast on turn 4. On turn 6, Bot2's own combat, the Sentinel's trigger taps the Bears
+# (CR 507.1, 603.2, 115.1). A filter that excluded non-artifact creatures would leave the Bears untapped.
+
+[Bot1 Deck]
+Black Lotus
+Sentinel of the Eternal Watch
+Plains x6
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Sentinel of the Eternal Watch.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true

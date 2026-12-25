@@ -1,0 +1,44 @@
+# Callous Deceiver's {2} ability on turn 3 reveals Grizzly Bears, a creature card rather than a land card, so the Deceiver gets nothing.
+# Grizzly Bears stays on top of the library.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Callous Deceiver
+Island
+Plains
+Forest
+Mountain
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Callous Deceiver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Callous Deceiver.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Callous Deceiver.Power = 1
+Bot1.Battlefield.Callous Deceiver.Keywords = (absent)
+Bot1.Library.Top = Grizzly Bears
+Bot1.Revealed = Grizzly Bears

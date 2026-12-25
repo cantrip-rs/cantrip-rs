@@ -1,0 +1,78 @@
+# Demon of Fate's Design changes what an enchantment spell costs, not when it may be cast. In Bot1's combat on turn 13 Blanket of Night,
+# which has no flash, is refused; Omen of the Dead has flash and is cast there for 1 life. On Bot2's turn 12 even the Omen may not be cast
+# this way, since that is not one of Bot1's turns.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Demon of Fate's Design
+Swamp
+Blanket of Night
+Bloodchief Ascension
+Omen of the Dead
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demon of Fate's Design.Cast
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+! Bot1.Hand.Omen of the Dead.Cast(Ability: cast an enchantment spell by paying life)
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Attack(Demon of Fate's Design > Bot2)
+! Bot1.Hand.Blanket of Night.Cast(Ability: cast an enchantment spell by paying life)
+Bot1.Hand.Omen of the Dead.Cast(Ability: cast an enchantment spell by paying life)
+? Bot1.Life = 19
+? Turn = 13

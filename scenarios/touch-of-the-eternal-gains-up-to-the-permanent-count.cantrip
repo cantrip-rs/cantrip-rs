@@ -1,0 +1,36 @@
+# Touch of the Eternal raises a life total too (CR 119.5). Bot1 at 3 life has four Gleemoxen and the enchantment at its turn 3
+# upkeep: its life becomes 5. In Bot2's upkeep nothing happens.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x4
+Touch of the Eternal
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Touch of the Eternal.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Bot1.Life = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 5

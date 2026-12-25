@@ -1,0 +1,46 @@
+# "Whenever this creature becomes tapped": Twiddle taps the Wheelsmith in the main phase, with no attack of its own, and its trigger still
+# stops the Ornithopter from blocking Memnite.
+
+[Bot1 Deck]
+Renegade Wheelsmith
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Twiddle
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Renegade Wheelsmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Renegade Wheelsmith)
+Bot1.Modes(Tap)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Renegade Wheelsmith.Tapped = true

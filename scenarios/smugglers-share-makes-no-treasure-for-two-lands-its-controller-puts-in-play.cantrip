@@ -1,0 +1,43 @@
+# Smuggler's Share (CR 603.2, 111.10a): "makes a Treasure for each opponent who had two or more lands enter the battlefield under
+# their control this turn". On turn 1 Bot1 (the controller) plays Evolving Wilds and searches a Forest: two lands enter under Bot1's
+# control, and neither opponent had any. So no Treasure is made for either opponent, at Bot1's end step (Bot1 is not its own
+# opponent). Bot1's battlefield: Smuggler's Share and the Forest, two permanents (Black Lotus was sacrificed, Evolving Wilds too).
+
+[Bot1 Deck]
+Black Lotus
+Smuggler's Share
+Evolving Wilds
+Island x5
+Forest x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Smuggler's Share.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Forest)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Treasure Token = (absent)
+Bot3.Battlefield.Treasure Token = (absent)

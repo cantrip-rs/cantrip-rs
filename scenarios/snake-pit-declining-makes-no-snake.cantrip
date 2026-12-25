@@ -1,0 +1,37 @@
+# Snake Pit: the "may" is asked as the trigger resolves. Here Bot1 declines it when Bot2 casts Dark Ritual, so no Snake is created.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Snake Pit
+Forest x10
+
+[Bot2 Deck]
+Dark Ritual
+Swamp x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Snake Pit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dark Ritual.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Sapphire; Forest; Snake Pit

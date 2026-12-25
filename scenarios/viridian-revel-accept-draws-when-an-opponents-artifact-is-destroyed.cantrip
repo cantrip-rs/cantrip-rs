@@ -1,0 +1,50 @@
+# Viridian Revel, "Whenever an artifact is put into an opponent's graveyard from the battlefield, you may draw a card." Bot1 casts Viridian
+# Revel on turn 1 with Mox Emerald, Mox Jet and Forest. On turn 2 Bot2 casts Mox Sapphire. On turn 3 Bot1 destroys it with Shatter:
+# the artifact goes from Bot2's battlefield to Bot2's graveyard, so Bot1 may draw (accept).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Forest
+Viridian Revel
+Mountain
+Shatter
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viridian Revel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shatter.Cast(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Forest; Viridian Revel; Mountain
+Bot1.Hand.Count = 3
+Bot2.Graveyard.Count = 1

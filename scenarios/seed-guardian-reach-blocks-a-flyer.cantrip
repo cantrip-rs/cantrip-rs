@@ -1,0 +1,38 @@
+# Seed Guardian (3/4, {2}{G}{G}) has reach (CR 702.17): on turn 4 it blocks Bot2's Ornithopter, a 0/2 flyer, and takes no damage. The
+# Ornithopter takes 3 and dies. A creature without reach or flying could not block the flyer (CR 509.1b), so the block line is legal only with reach.
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Plains
+Seed Guardian
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Seed Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Seed Guardian > Bot2.Battlefield.Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Seed Guardian.Tapped = false
+Bot2.Graveyard = Ornithopter

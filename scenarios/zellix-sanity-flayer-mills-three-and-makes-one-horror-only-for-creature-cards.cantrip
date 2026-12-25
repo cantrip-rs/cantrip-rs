@@ -1,0 +1,77 @@
+# "{1}, {T}: Target player mills three cards." On T3 Bot2 mills two creature cards and a land: one Horror for the one mill (CR
+# 603.2c). On T5 it mills two lands and a Mox: no Horror. On T7 Rest in Peace exiles what it mills instead, and a creature card milled is
+# still milled (CR 701.17c): a second Horror.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Zellix, Sanity Flayer
+Rest in Peace
+Island x20
+
+[Bot2 Deck]
+Forest x7
+Forest
+Memnite
+Grizzly Bears
+Forest
+Forest
+Forest
+Mox Ruby
+Forest
+Forest
+Grizzly Bears
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zellix, Sanity Flayer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Zellix, Sanity Flayer.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Forest; Grizzly Bears; Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Zellix, Sanity Flayer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 6
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Zellix, Sanity Flayer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Horror Token#2.Power = 1
+Bot1.Battlefield.Count = 7

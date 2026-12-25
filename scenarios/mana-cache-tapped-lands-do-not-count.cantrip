@@ -1,0 +1,29 @@
+# Mana Cache counts only untapped lands at the beginning of the end step (CR 603.2). Bot1 taps its only Mountain for mana
+# on turn 1 to help cast Mana Cache, so at Bot1's end step there is no untapped land and no counter is put (the trigger
+# resolves with nothing to do). The Mountain's red and the Lotus's three red pay the cost; one red is left floating and empties.
+
+[Bot1 Deck]
+Black Lotus
+Mana Cache
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mana Cache.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mana Cache.Counters.Charge = (absent)
+
+[Expect]
+Bot1.Battlefield.Mana Cache.Counters.Charge = (absent)

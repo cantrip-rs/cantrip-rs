@@ -1,0 +1,47 @@
+# One with Nothing discards Basking Rootwalla, the only card in hand, and madness exiles it (CR 702.35a). Bot1 has the Wall's trigger
+# resolve first and sacrifices the Wall, but the card is not in the graveyard then, so nothing returns. Then Bot1 declines to cast it, and
+# it goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Pitchstone Wall
+Mox Jet
+Mox Pearl
+Island
+One with Nothing
+Basking Rootwalla
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Pitchstone Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Basking Rootwalla; Pitchstone Wall)
+Bot1.Pass
+Bot2.Pass
+? Exile = Basking Rootwalla
+Bot1.Accept
+? Exile = Basking Rootwalla
+? Bot1.Battlefield = Island; Mox Jet; Mox Pearl
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Basking Rootwalla; Pitchstone Wall; One with Nothing; Black Lotus
+Exile.Count = 0

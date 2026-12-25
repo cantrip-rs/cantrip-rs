@@ -1,0 +1,11 @@
+{
+  "name": "Crypt Angel",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, protection from white\nWhen this creature enters, return target blue or red creature card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

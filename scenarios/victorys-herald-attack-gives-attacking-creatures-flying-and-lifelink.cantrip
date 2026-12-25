@@ -1,0 +1,48 @@
+# Victory's Herald (4/4, flying): "Whenever this creature attacks, attacking creatures gain flying and lifelink until end of
+# turn." (CR 611.2c, 702.9b, 702.15b). On turn 3 it attacks with Memnite; the Ornithopter that stays home gains no lifelink.
+# Bot2 has a Memnite and an Ornithopter: its Memnite may not block Bot1's, which now flies. 4 + 1 = 5 with lifelink: Bot1 goes
+# to 25 and Bot2 to 15. On turn 4 both keywords are gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Victory's Herald
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Victory's Herald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Victory's Herald > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Victory's Herald.Keywords = Flying; Lifelink
+? Bot1.Battlefield.Memnite.Keywords = Flying; Lifelink
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Life = 25
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Victory's Herald.Keywords = Flying
+
+[Expect]
+Turn = 4
+Bot1.Life = 25
+Bot2.Life = 15
+Bot1.Battlefield.Memnite.Keywords = (absent)

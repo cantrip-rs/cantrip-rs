@@ -1,0 +1,43 @@
+# League Guildmage ({3}{U}, {T}: Draw a card) is cast on turn 1 for {U}{R} from Mox Sapphire and Mox Ruby. On turn 5 its ability is
+# paid by Mox Sapphire, Mox Ruby, Island and Mountain (U, R, U, R: exactly four with one blue). Bot1 draws on turns 3 and 5 and
+# then once more from the ability: library 27 - 7 - 3 = 17 and hand 5.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Mountain
+League Guildmage
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.League Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.League Guildmage.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 17
+Bot1.Hand.Count = 5

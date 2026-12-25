@@ -1,0 +1,58 @@
+# Fearless Liberator (2/1, {1}{R}; Boast {2}{R}: create a 2/1 red Dwarf Berserker token). Turn 1: four Moxes, a Mountain, and Liberator cast with two
+# pooled sources. Turn 3: three sources pooled before combat are refused (not attacked); the attack then pays {2}{R} from the three fresh sources:
+# a Dwarf Berserker token appears and Bot2 takes 2 (20 to 18) (CR 602.2, 111.1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Fearless Liberator
+Mountain
+Mountain
+Fearless Liberator
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Fearless Liberator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+! Bot1.Battlefield.Fearless Liberator#1.Activate
+Bot1.Attack(Fearless Liberator#1 > Bot2)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Fearless Liberator#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dwarf Berserker Token.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dwarf Berserker Token.Power = 2
+Bot1.Battlefield.Dwarf Berserker Token.Toughness = 1
+Bot1.Battlefield.Dwarf Berserker Token.Colors = Red
+Bot1.Battlefield.Dwarf Berserker Token.Subtypes = Berserker; Dwarf

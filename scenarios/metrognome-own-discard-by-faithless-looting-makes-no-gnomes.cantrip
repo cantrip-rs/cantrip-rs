@@ -1,0 +1,26 @@
+# Metrognome: the trigger needs "a spell or ability an opponent controls" (CR 701.9a). Bot1's own Faithless Looting makes it discard
+# Metrognome, so no Gnome tokens come, to it or to Bot2.
+
+[Bot1 Deck]
+Metrognome
+Mountain
+Faithless Looting
+Mountain x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Metrognome; Mountain)
+
+[Expect]
+Bot1.Graveyard = Faithless Looting; Mountain; Metrognome
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Gnome Token = (absent)
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,46 @@
+# Abyssal Hunter cast this turn is refused its {T} cost (summoning sickness, Cost: short) even with black mana untapped; on Bot1's next turn the same activation taps Bot2's Ornithopter (CR 302.6, 602.5a).
+[Bot1 Deck]
+Abyssal Hunter
+Black Lotus
+Mox Ruby x3
+Swamp x2
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Abyssal Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Abyssal Hunter.Activate(Bot1.Battlefield.Abyssal Hunter; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Abyssal Hunter.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Abyssal Hunter.Tapped = true

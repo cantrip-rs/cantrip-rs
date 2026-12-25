@@ -1,0 +1,8 @@
+{
+  "name": "Organ Hoarder",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, look at the top three cards of your library, then put one of them into your hand and the rest into your graveyard."
+}

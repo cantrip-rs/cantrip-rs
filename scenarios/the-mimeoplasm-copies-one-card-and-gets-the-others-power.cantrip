@@ -1,0 +1,51 @@
+# Three creature cards are in Bot1's graveyard. The Mimeoplasm exiles Elvish Visionary and Hill Giant and enters as Elvish
+# Visionary with three +1/+1 counters: a 4/4 whose enters ability draws a card. Memnite stays where it was.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+The Mimeoplasm
+Buried Alive
+Forest
+Island x3
+Elvish Visionary
+Hill Giant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elvish Visionary; Hill Giant; Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Mimeoplasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Elvish Visionary; Hill Giant)
+Bot1.Target(Elvish Visionary)
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Visionary.Power = 4
+Bot1.Battlefield.Elvish Visionary.Toughness = 4
+Bot1.Battlefield.Elvish Visionary.Counters.PlusOnePlusOne = 3
+Bot1.Hand.Count = 3
+Exile = Elvish Visionary; Hill Giant

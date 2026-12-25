@@ -1,0 +1,38 @@
+# Lithoform Blight's granted "{T}, Pay 1 life: Add one mana of any color" (CR 613.1f, 602.2, 118.4): the enchanted Forest taps for
+# red and Bot1 goes from 20 to 19 life; the same land cannot tap again that turn.
+
+[Bot1 Deck]
+Lithoform Blight
+Forest
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Lithoform Blight.Cast(Bot1.Battlefield.Forest#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 14
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: Add one mana of any color; Color: Red)
+? Bot1.Life = 19
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Forest.Activate(Ability: Add {C})
+
+[Expect]
+Bot1.Battlefield.Lithoform Blight.AttachedTo = Forest

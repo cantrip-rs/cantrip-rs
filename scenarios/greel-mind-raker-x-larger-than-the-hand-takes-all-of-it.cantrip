@@ -1,0 +1,55 @@
+# Greel, Mind Raker with X = 3 against an opponent who holds two cards: both are discarded, as much as possible, and nothing is
+# left to chance (CR 101.3).
+[Bot1 Deck]
+Greel, Mind Raker
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Plains
+Shock
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Jet
+Mox Pearl
+Mox Ruby
+Shock
+Island
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Greel, Mind Raker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+? Bot2.Hand = Shock; Unsummon
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Greel, Mind Raker.Activate(X: 3; Bot2)
+Bot1.Choose(Shock; Unsummon)
+? Bot1.Hand =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Hand =
+? Bot2.Graveyard = Unsummon; Shock

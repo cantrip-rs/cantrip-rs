@@ -1,0 +1,26 @@
+# Folio of Fancies: "Players have no maximum hand size." (CR 402.2, 514.1) Bot1 plays only the Folio and Black Lotus and holds eight
+# cards at the end of turn 7 and nine at the end of turn 9; none is discarded.
+
+[Bot1 Deck]
+Folio of Fancies
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Folio of Fancies.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot1.Hand.Count = 8
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 9
+Bot1.Graveyard = Black Lotus

@@ -1,0 +1,46 @@
+# Draugr Thought-Thief's enters trigger targets Bot2 and Bot1 looks at Bot2's top card, Grizzly Bears. Bot1 declines the may, so the Bears
+# stay on top of Bot2's library and Bot2's graveyard gets nothing: the library still holds 21 cards after the turn-2 draw (CR 701.20a, 115.1).
+# This is the control for the accept scenario.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Plains
+Draugr Thought-Thief
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x7
+Lightning Bolt
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Draugr Thought-Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Result = InProgress
+Bot1.Looked = Grizzly Bears
+Bot2.Library.Top = Grizzly Bears
+Bot2.Library.Count = 21

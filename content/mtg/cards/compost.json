@@ -1,0 +1,6 @@
+{
+  "name": "Compost",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a black card is put into an opponent's graveyard from anywhere, you may draw a card."
+}

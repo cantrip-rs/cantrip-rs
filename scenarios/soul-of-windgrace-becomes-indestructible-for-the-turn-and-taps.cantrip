@@ -1,0 +1,88 @@
+# Soul of Windgrace: "{2}{B}, Discard a land card: Soul of Windgrace gains indestructible until end of turn. Tap it." On turn 3
+# the ability is refused with {R}{G}{U}; with {B} as well it taps the Soul. Bot1 activates it again on turn 6, and Wrath of God
+# kills Bot2's Memnite and not the Soul. On turn 8 the effect is over and a second Wrath of God kills it.
+
+[Bot1 Deck]
+Soul of Windgrace
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Forest
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Wrath of God
+Wrath of God
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soul of Windgrace.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Soul of Windgrace.Activate(Ability: {2}{B}; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Soul of Windgrace.Activate(Ability: {2}{B})
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Soul of Windgrace.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul of Windgrace.Tapped = true
+? Bot1.Battlefield.Soul of Windgrace.Keywords = Indestructible
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Soul of Windgrace.Activate(Ability: {2}{B})
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Soul of Windgrace.Power = 5
+[T8 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Soul of Windgrace = (absent)
+Bot1.Battlefield.Count = 4

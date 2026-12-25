@@ -1,0 +1,8 @@
+{
+  "name": "Azorius Guildmage",
+  "manaCost": "{W/U}{W/U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{W}: Tap target creature.\n{2}{U}: Counter target activated ability. (Mana abilities can't be targeted.)"
+}

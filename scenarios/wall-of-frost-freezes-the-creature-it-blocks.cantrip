@@ -1,0 +1,45 @@
+# Wall of Frost blocks Bot2's attacking Delighted Halfling: that creature doesn't untap during its controller's next untap step (turn 6), and untaps on turn 8 (CR 509.1, 502.3, 611.2a).
+[Bot1 Deck]
+Wall of Frost
+Mox Sapphire
+Island
+Plains
+Plains
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Delighted Halfling
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Delighted Halfling.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wall of Frost.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Delighted Halfling > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Wall of Frost > Delighted Halfling)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Delighted Halfling.Tapped = true
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Delighted Halfling.Tapped = false
+[Expect]
+Bot1.Life = 20

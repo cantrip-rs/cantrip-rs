@@ -1,0 +1,79 @@
+# "If that player doesn't, this creature can't be blocked this turn." Bot3, the defending player, concedes with the ability on the stack,
+# so nobody pays {4} (CR 800.4a). In the turn's second combat the Serpent attacks Bot2. Bot2 pays for that attack's ability, but the
+# first one still keeps the Serpent from being blocked this turn (CR 509.1b).
+
+[Bot1 Deck]
+Shrouded Serpent
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+World at War
+Mountain x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Ruby
+Mox Jet
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shrouded Serpent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Shrouded Serpent > Bot3)
+Bot3.Concede
+[T4 Bot1.Main2]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.World at War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Shrouded Serpent > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.PayCost
+! Bot2.Block(Ornithopter > Shrouded Serpent)
+[T4 Bot1.End]
+
+[Expect]
+Turn = 4
+Bot3.LostTo = Conceded
+Bot2.Life = 16
+Bot2.Battlefield.Ornithopter.Tapped = false

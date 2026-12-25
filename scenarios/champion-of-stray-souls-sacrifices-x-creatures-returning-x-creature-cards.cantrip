@@ -1,0 +1,98 @@
+# Champion of Stray Souls: "{3}{B}{B}, {T}, Sacrifice X other creatures: Return X target creature cards from your graveyard to the
+# battlefield." Bot2's two Lightning Bolts kill Brass Man (turn 2) and Afterthought Sentry (turn 4), so Bot1's graveyard holds two
+# creature cards. Bot1 has Brass Man and Afterthought Sentry on the battlefield besides Champion, which is cast on turn 11 with all
+# six Swamps. On turn 13 X is 2: the two targets are chosen before the sacrifice (CR 601.2c, 602.2b), so the Brass Man on the
+# battlefield that will be sacrificed is refused as a target. Both graveyard creature cards return, untapped, and the two creatures
+# on the battlefield are sacrificed and go to the graveyard. Champion is tapped.
+
+[Bot1 Deck]
+Swamp
+Brass Man
+Afterthought Sentry
+Brass Man
+Afterthought Sentry
+Champion of Stray Souls
+Swamp x9
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Brass Man.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brass Man)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Brass Man
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Afterthought Sentry.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Afterthought Sentry)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Afterthought Sentry; Brass Man
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Brass Man.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Afterthought Sentry.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Champion of Stray Souls.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Champion of Stray Souls.Activate(Cost: short)
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Champion of Stray Souls.Activate(Target: Champion of Stray Souls)
+Bot1.Battlefield.Champion of Stray Souls.Activate(X: 2)
+Bot1.Target(Brass Man; Afterthought Sentry)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Choose(Brass Man; Afterthought Sentry)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brass Man.Tapped = False
+? Bot1.Battlefield.Champion of Stray Souls.Tapped = true
+? Bot1.Graveyard.Count = 2
+? Bot1.Mana =
+
+[Expect]
+Bot1.Mana =

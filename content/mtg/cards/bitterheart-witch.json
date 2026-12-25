@@ -1,0 +1,11 @@
+{
+  "name": "Bitterheart Witch",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Human Shaman",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nWhen this creature dies, you may search your library for a Curse card, put it onto the battlefield attached to target player, then shuffle.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

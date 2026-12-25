@@ -1,0 +1,11 @@
+{
+  "name": "Gustrider Exuberant",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nSacrifice this creature: Creatures you control with power 5 or greater gain flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

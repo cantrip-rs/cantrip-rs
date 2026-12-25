@@ -1,0 +1,54 @@
+# MACH-1, Swooping Scoundrel: "whenever you gain life" is only your own gain, and a life loss is not a gain (CR 119.3, 603.2). Bot1's
+# enter trigger surveils a Mountain on turn 1. On turn 4 Bot2 casts Lightning Helix at Bot1: Bot1 loses 3 life (20 -> 17) and no surveil
+# goes on the stack; Bot2 gains 3 (20 -> 23).
+
+[Bot1 Deck]
+MACH-1, Swooping Scoundrel
+Mox Jet
+Mox Ruby
+Mox Pearl
+Lightning Helix
+Mountain
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Lightning Helix
+Mountain
+Plains
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.MACH-1, Swooping Scoundrel.Cast
+Bot1.Arrange(| Mountain)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 17
+? Bot2.Life = 23
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 23
+Bot1.Graveyard = Mountain

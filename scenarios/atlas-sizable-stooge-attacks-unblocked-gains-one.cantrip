@@ -1,0 +1,44 @@
+# Atlas, Sizable Stooge (5/4) attacks with nothing to block it: its attack trigger counts itself (power 5) and gains Bot1 1 life (20 -> 21). Before turn 3 Atlas is refused for mana (Mana: short); then Forest G, Mox Emerald G and the two generic pay the exact {2}{B/G}{B/G}.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Plains
+Atlas, Sizable Stooge
+Forest x15
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Atlas, Sizable Stooge.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Atlas, Sizable Stooge.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Atlas, Sizable Stooge)
+[T5 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 15

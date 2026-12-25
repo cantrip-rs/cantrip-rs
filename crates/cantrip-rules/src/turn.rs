@@ -19,6 +19,15 @@ const BEGIN_ON_BATTLEFIELD: Question = Question::new(
     "Keep it in hand",
 );
 
+/// What a card that may be revealed from an opening hand asks (CR 103.6b): the Chancellors, Sphinx of Foresight.
+const REVEAL_FROM_OPENING_HAND: Question = Question::new(
+    "RevealFromOpeningHand",
+    "Reveal {source} from your opening hand?",
+    "It stays in your hand either way. If you do, its effect happens later",
+    "Reveal it",
+    "Keep it hidden",
+);
+
 /// Shuffles a zone with the state's own generator (Fisher-Yates).
 pub fn shuffle(state: &mut GameState, zone: Zone) {
     let mut cards: Vec<ObjectId> = state.zone(zone).to_vec();
@@ -35,12 +44,12 @@ pub fn shuffle(state: &mut GameState, zone: Zone) {
     }
 }
 
-/// Shuffles a player's library and records it (`Event::Shuffled`): whatever anyone knew of its order is gone.
+/// Shuffles a player's library (`Event::Shuffled`): whatever anyone knew of its order is gone, and what triggers on a player
+/// shuffling does.
 pub fn shuffle_library(cx: &mut Cx, player: PlayerId) {
     crate::library_visibility::conceal(cx, player);
     shuffle_in(cx, Zone::library(player));
-    cx.record(Event::Shuffled { player, with_move: None });
-    crate::library_visibility::sync(cx);
+    cx.emit(Event::Shuffled { player, with_move: None });
 }
 
 /// A resolving instruction shuffles through its effect context. CR 106.7 advice tries all orders;
@@ -223,12 +232,18 @@ fn advance(game: &mut Game) {
     // combat step had just ended: the end of combat step itself is skipped, and nothing triggers "at end of combat". The
     // next phase is the postcombat main phase, or an additional combat phase that follows this one (CR 500.8).
     let ending = if turn.combat_ending && !turn.ending { Step::EndOfCombat } else { ending };
+    // CR 500.9: an additional upkeep step comes directly after the step that ends. Once the last of them ends, the turn goes on
+    // from the step they were added after.
+    let extra_upkeep = turn.extra_upkeep_steps > 0 && !turn.ending;
+    let ending = if extra_upkeep { ending } else { turn.upkeep_added_after.unwrap_or(ending) };
     let (mut number, mut active, mut step) = if turn.number == 0 {
         (1, turn.starting, Step::Untap)
     } else if turn.ending || (ending == Step::Cleanup && turn.cleanup_again) {
         // CR 725.1d: the turn ended, so the game skips straight to the cleanup step, a new one if it was ended during
         // one; and a cleanup step in which players had priority is followed by another (CR 514.3a).
         (turn.number, turn.active, Step::Cleanup)
+    } else if extra_upkeep {
+        (turn.number, turn.active, Step::Upkeep)
     } else {
         match ending.next() {
             // With no attackers declared, the declare blockers and combat damage steps are skipped (CR 508.8): an
@@ -250,7 +265,7 @@ fn advance(game: &mut Game) {
     // and first-strike damage remain within that phase; repeat cleanup/end steps remain within the ending phase.
     let boundary = turn.phase_only_step.is_some()
         || ending.next().is_none_or(|next| next.phase() != ending.phase());
-    if turn.scheduled && !turn.ending && !turn.cleanup_again && !(ending == Step::End && turn.extra_end_steps > 0) && boundary {
+    if turn.scheduled && !turn.ending && !turn.cleanup_again && !extra_upkeep && !(ending == Step::End && turn.extra_end_steps > 0) && boundary {
         let mut schedule = s.phase_schedule.clone();
         if !schedule.is_empty() { schedule.remove(0); }
         if let Some(next) = schedule.first().copied() {
@@ -272,6 +287,13 @@ fn advance(game: &mut Game) {
     }
     let previous = turn.active;
     s.update_turn(|t| {
+        if extra_upkeep {
+            t.extra_upkeep_steps -= 1;
+            t.upkeep_added_after = t.upkeep_added_after.or(Some(ending));
+        } else {
+            t.extra_upkeep_steps = 0;
+            t.upkeep_added_after = None;
+        }
         if number != turn.number {
             t.previous = previous;
         }
@@ -374,7 +396,7 @@ fn expire_combat_watchers(cx: &mut Cx) {
 
 /// Who takes the next turn: the most recently created extra turn first (CR 500.7), skipping a player who has left the
 /// game (CR 800.4k), else the next player in turn order.
-fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
+pub(crate) fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
     let mut queue = s.extra_turns.clone();
     let mut taker = None;
     while let Some(t) = queue.pop() {
@@ -430,7 +452,11 @@ fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
         DelayedWhen::NextTurnStep { player, after, .. } => s.turn.active == player && s.player(player).turn_began > after,
         // "Until the end of your next turn" ends with that turn, cleanup step and all (CR 514.2, 611.2a).
         DelayedWhen::ThroughNextTurnOf { player, after } => s.turn.active == player && s.player(player).turn_began > after,
-        DelayedWhen::WhenEvent => s.obj(d.watched()).became.is_some(),
+        // One about a player goes on whatever becomes of its source, until that player has left (CR 603.7c, 800.4a).
+        DelayedWhen::WhenEvent => match d.watched_player() {
+            Some(p) => s.player(p).lost,
+            None => s.obj(d.watched()).became.is_some(),
+        },
         // These exact identities cannot leave again once all have changed zones. A phased-out object retains its
         // identity and remains watched (CR 702.26d); the creating source is independent of the watched group.
         DelayedWhen::AnyOfObjectsLeaves => s.members(d.members).iter().all(|&id| s.obj(id).became.is_some()),
@@ -465,7 +491,7 @@ fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
 /// next turn".
 fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
     // "During that player's next untap step" too: the untap step would have been that turn's first step.
-    let waits = |e: &ContinuousEffect| matches!(e.duration, Duration::UntilNextTurnOf(q) | Duration::EndOfNextTurnOf(q) | Duration::DuringNextUntapStepOf(q) if q == p)
+    let waits = |e: &ContinuousEffect| matches!(e.duration, Duration::UntilNextTurnOf(q) | Duration::EndOfNextTurnOf(q) | Duration::DuringNextTurnOf(q) | Duration::DuringNextUntapStepOf(q) if q == p)
         || matches!(e.duration, Duration::UntilNextStepOf { player: Some(q), .. } | Duration::UntilEndOfNextStepOf { player: Some(q), .. } if q == p);
     if s.effects.iter().any(waits) {
         s.effects_retain(|e| !waits(e));
@@ -575,9 +601,12 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
 
-    // CR 103.6a: with the hands kept, each player in turn order, the starting player first, may begin the game with cards
-    // of their opening hand on the battlefield.
+    // CR 103.6: with the hands kept, each player in turn order, the starting player first, takes every action their opening hand
+    // allows. A player takes theirs in any order: the reveals are asked first, since a reveal changes nothing the other actions
+    // look at, while beginning the game with Gemstone Caverns exiles a card that could have been revealed.
     for &p in &order {
+        reveal_from_opening_hand(cx, p)?;
+        // CR 103.6a: they may begin the game with cards of it on the battlefield.
         for card in cx.s().zone(Zone::hand(p)).to_vec() {
             // A player who has left begins the game with nothing (CR 800.4a): their cards have left with them.
             if cx.s().player(p).lost {
@@ -606,6 +635,23 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
     Ok(Flow::Done)
+}
+
+/// CR 103.6b: `p` may reveal each card of their opening hand that says so, once each, and what it says happens. The card is shown
+/// to every player and stays in the hand.
+fn reveal_from_opening_hand(cx: &mut Cx, p: PlayerId) -> R<()> {
+    for card in cx.s().zone(Zone::hand(p)).to_vec() {
+        // A player who has left reveals nothing (CR 800.4a).
+        if cx.s().player(p).lost {
+            break;
+        }
+        let Some(reveal) = cx.card(cx.s().obj(card).card).opening_reveal else { continue };
+        if matches!(cx.ask_rule(p, RequestKind::May { source: card, purpose: Purpose::Ask(&REVEAL_FROM_OPENING_HAND) })?, Some(Answer::Yes)) {
+            cx.record(Event::Revealed { player: p, card });
+            reveal(cx, card, p);
+        }
+    }
+    Ok(())
 }
 
 /// CR 103.2b, 702.139a: once the starting player is known, each player in turn order, the starting player first, reveals the
@@ -658,9 +704,21 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         {
             return Ok(Flow::Done);
         }
+        // CR 500.11, 614.10: a combat phase that would begin may be skipped whole. None of its steps begins, as when an effect
+        // has ended the phase, and what waits for the player's next combat phase waits on (CR 614.10a); one already begun is
+        // not skipped.
+        if turn.step().phase() == Phase::Combat && !turn.combat_began && skips_combat_phases(cx, active) {
+            cx.st().update_turn(|t| t.combat_ending = true);
+            return Ok(Flow::Done);
+        }
         // The first step of a combat phase that is not skipped begins it (CR 507.1, 724.1b): the player is controlled during it
         // from here, its beginning-of-combat triggers included. A control made once it has begun waits for the next one.
         if turn.step().phase() == Phase::Combat && !turn.combat_began {
+            // CR 500.11, 614.10: skipped, the phase never begins, and the game goes on to the phase after it.
+            if skips_next(cx, active, SkippedPart::CombatPhase) {
+                cx.st().update_turn(|t| t.combat_ending = true);
+                return Ok(Flow::Done);
+            }
             cx.st().update_turn(|t| t.combat_began = true);
             take_controlled_combat(cx, active);
         }
@@ -670,7 +728,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         Step::Untap => {
             if turn.phase_additional {
                 // Another beginning phase has the same skip rules and step deadlines, without beginning another turn.
-                if crate::static_rules::skips_step(cx, active, Step::Untap) { return Ok(Flow::Done); }
+                if skips_untap_step(cx, active) { return Ok(Flow::Done); }
                 crate::settle::expire_step_deadlines(cx, Step::Untap);
                 crate::phasing::untap_step(cx, active);
                 crate::day_night::check_untap_step(cx)?;
@@ -719,9 +777,10 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
                     cx.st().delayed_remove(at);
                 }
             }
-            // "Until the end of your next turn" is this turn from here on: it ends in the cleanup step (CR 514.2, 611.2a).
+            // "Until the end of your next turn" and "during that player's next turn" are this turn from here on: they end in
+            // the cleanup step (CR 514.2, 611.2a).
             for at in 0..cx.s().effects.len() {
-                if cx.s().effects[at].duration == Duration::EndOfNextTurnOf(active) {
+                if matches!(cx.s().effects[at].duration, Duration::EndOfNextTurnOf(p) | Duration::DuringNextTurnOf(p) if p == active) {
                     let effect = ContinuousEffect { duration: Duration::EndOfTurn, ..cx.s().effects[at] };
                     cx.st().effect_set(at, effect);
                 }
@@ -734,7 +793,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             cx.record(Event::TurnBegan { player: active, extra: turn.extra != 0, untapped_lands });
             // The turn begins even when its first step is skipped (CR 500.11, 614.10a).
             // Turn-bound durations ended above; skipped untap-step deadlines, phasing, day/night, exert and untaps wait.
-            if crate::static_rules::skips_step(cx, active, Step::Untap) {
+            if skips_untap_step(cx, active) {
                 return Ok(Flow::Done);
             }
             crate::settle::expire_step_deadlines(cx, Step::Untap);
@@ -796,6 +855,12 @@ fn take_controlled_turn(cx: &mut Cx, player: PlayerId) {
     }
 }
 
+/// Whether an effect that applies to this turn has `player` skip each of its combat phases (`EffectKind::SkipCombatPhases`):
+/// one about their next turn only waits (`Duration::DuringNextTurnOf`).
+fn skips_combat_phases(cx: &Cx, player: PlayerId) -> bool {
+    cx.s().effects.iter().any(|e| e.kind == EffectKind::SkipCombatPhases(player) && !matches!(e.duration, Duration::DuringNextTurnOf(_)))
+}
+
 /// The combat phase `player` takes now is their "next combat phase" for every effect waiting to control them during it
 /// (CR 724.1, 724.1b, Secret of Bloodbending's rulings: a skipped combat phase is not it, and neither is a phase after the
 /// first one a turn takes that is already controlled). Each becomes the control of the player until the combat phase ends
@@ -810,6 +875,21 @@ fn take_controlled_combat(cx: &mut Cx, player: PlayerId) {
     let controllers: Vec<PlayerId> = (0..cx.s().players.len()).map(|i| cx.s().player_controller(PlayerId(i as u8))).collect();
     take_controlled(cx, player, |w| w == ControlWindow::CombatPhase, Duration::EndOfCombat);
     ops::record_player_control(cx, &controllers);
+}
+
+/// Whether the player skips the untap step about to begin (CR 500.11, 614.10): by a static ability, which leaves an effect
+/// that would skip their next one waiting (CR 614.10a), or by the oldest such effect, used up by it.
+fn skips_untap_step(cx: &mut Cx, player: PlayerId) -> bool {
+    crate::static_rules::skips_step(cx, player, Step::Untap) || skips_next(cx, player, SkippedPart::UntapStep)
+}
+
+/// Whether an effect has the player skip the `part` of a turn about to begin (`EffectKind::SkipNext`, CR 614.10): the oldest
+/// one does, and is used up; the others wait for the next (CR 614.10a).
+fn skips_next(cx: &mut Cx, player: PlayerId, part: SkippedPart) -> bool {
+    let Some(at) = cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipNext { player, part }) else { return false };
+    let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
+    cx.st().effects_keep(&keep);
+    true
 }
 
 /// Uses up every effect waiting to control `player` for a window `of` accepts, each whose controller is still in the game
@@ -1006,21 +1086,21 @@ fn apply_turn_skip(cx: &mut Cx, skip: TurnSkip) -> R<()> {
 /// A permanent whose ability untaps permanents during other players' untap steps, with its controller and that definition of it.
 type UntapsInOthers = crate::static_rules::RuleText;
 
-/// What `active` has untap in their untap step (`untap_step`), and the other players' permanents that untap something then.
+/// What `active` has untap in their untap step (`untap_step`), and the permanents with a rule that untaps other players' permanents then.
 fn untapping_now(cx: &mut Cx, active: PlayerId) -> R<(Vec<ObjectId>, Vec<UntapsInOthers>)> {
     let mut untapping = Vec::new();
-    // The permanents of the other players with an ability that untaps permanents during this untap step: a table lookup
-    // per permanent, and nothing more in a game without one.
+    // The permanents with an ability that untaps permanents during this untap step, the active player's too (what the rule is
+    // true of is asked only of the other players' permanents, in `untap_all`): a table lookup per permanent, and nothing more in a game without one.
     let mut others: Vec<UntapsInOthers> = Vec::new();
     for id in cx.s().battlefield().to_vec() {
         let obj = cx.s().obj(id);
-        if obj.controller != active {
-            // A merged permanent has its other components' rules too (CR 702.140e).
-            for (card, by) in cx.cards().texts_linked(cx.s(), id) {
-                if !cx.card(card).untap_in_others_untap_steps.is_empty() {
-                    others.push(crate::static_rules::RuleText::of(cx, id, card, by));
-                }
+        // A merged permanent has its other components' rules too (CR 702.140e).
+        for (card, by) in cx.cards().texts_linked(cx.s(), id) {
+            if !cx.card(card).untap_in_others_untap_steps.is_empty() {
+                others.push(crate::static_rules::RuleText::of(cx, id, card, by));
             }
+        }
+        if obj.controller != active {
             continue;
         }
         if !obj.tapped
@@ -1048,7 +1128,8 @@ fn untapping_now(cx: &mut Cx, active: PlayerId) -> R<(Vec<ObjectId>, Vec<UntapsI
 /// another permanent's `CardDef::untap_bans`, or a resolved effect's, `static_rules::untap_step_skips`); and an effect that
 /// replaces the untap of one that would untap does what it says instead - a stun counter's (CR 122.1d), Freyalise's Winds'
 /// (CR 614.1a) - in the untap step's own untap (`ops::untap_together_in`). With them, the other players' permanents that a static ability of
-/// a permanent another player controls untaps "during each other player's untap step" (`CardDef::untap_in_others_untap_steps`).
+/// a permanent untaps "during each other player's untap step" (`CardDef::untap_in_others_untap_steps`), or that were given that
+/// ability themselves (`Keyword::UntapsInOthersUntapSteps`).
 fn untap_all(cx: &mut Cx, active: PlayerId) -> R<()> {
     // CR 502.3: the active player determines which permanents will untap, then they untap together. A permanent whose
     // card says "you may choose not to untap this ... during your untap step" is the active player's to keep tapped:
@@ -1060,17 +1141,18 @@ fn untap_all(cx: &mut Cx, active: PlayerId) -> R<()> {
     // 701.43a); a stun counter still replaces its untap (CR 122.1d, `ops::untap`). A source that has lost all its
     // abilities has no such rule (CR 613.1f).
     others.retain(|t| !cx.lost_all_abilities(t.id));
-    if !others.is_empty() {
-        for id in cx.s().battlefield().to_vec() {
-            let obj = cx.s().obj(id);
-            if obj.controller == active || !obj.tapped || obj.marks.exerted_by & (1 << active.0) != 0 {
-                continue;
-            }
-            if others.iter().any(|t| {
+    // Only their tapped permanents can untap: usually none or a few, whose characteristics are then read for the ability given.
+    for &id in cx.s().battlefield() {
+        let obj = cx.s().obj(id);
+        if obj.controller == active || !obj.tapped || obj.marks.exerted_by & (1 << active.0) != 0 {
+            continue;
+        }
+        if cx.chars_ref(id).has(Keyword::UntapsInOthersUntapSteps)
+            || others.iter().any(|t| {
                 t.def.untap_in_others_untap_steps.iter().enumerate().any(|(k, rule)| rule(&*cx, &t.plain_asker(&*cx, RuleList::UntapInOthersUntapSteps, k), id))
-            }) {
-                untapping.push(id);
-            }
+            })
+        {
+            untapping.push(id);
         }
     }
     ops::untap_together_in(cx, &untapping, Some(active));
@@ -1606,7 +1688,8 @@ fn declare_bands(cx: &mut Cx, active: PlayerId, attacks: &[(ObjectId, Target)]) 
 const BAND: Part = cantrip_api::select::part(&(crate::banding::selection as SelectFn), 0, "");
 
 /// Whether `blocker` may block `attacker` (CR 509.1b): a creature that can't block (decayed's too, CR 702.147a), one that
-/// can't be blocked (an ability, or a resolved effect: `EffectKind::CantBeBlocked`), a resolved restriction on the pair
+/// can't be blocked (an ability, or a resolved effect: `EffectKind::CantBeBlocked`), one a resolved effect says can't
+/// block this very attacker (`EffectKind::CantBlockAttacker`), a resolved restriction on the pair
 /// (`EffectKind::BlockRestriction`), one that can block only creatures with flying, flying (CR 702.9b), shadow (CR 702.28b),
 /// horsemanship (CR 702.31b), fear (CR 702.36b), intimidate (CR 702.13b), skulk (CR 702.118b), landwalk (CR 702.14c),
 /// protection (CR 702.16f). Menace (CR 702.111b) is about the
@@ -1623,6 +1706,10 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
     if cx.s().effects.iter().any(|e| e.affected == attacker && e.kind == EffectKind::CantBeBlocked)
         || crate::static_rules::lasting_rules_on(cx, cx.cards(), attacker, LastingRuleKind::CantBeBlocked).next().is_some()
     {
+        return false;
+    }
+    // "It can't block this creature this turn" (CR 509.1b): an effect on the blocker that names this one attacker.
+    if cx.s().effects.iter().any(|e| e.affected == blocker && e.kind == EffectKind::CantBlockAttacker(attacker)) {
         return false;
     }
     // Each rule is read in its own text, though the ability resolving is one of its source's.
@@ -1755,7 +1842,7 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
         })
     });
     let lasting = cx.s().effects.iter().filter_map(|effect| {
-        let EffectKind::LastingRule { card, index, about } = effect.kind else { return None };
+        let EffectKind::LastingRule { card, index, about, .. } = effect.kind else { return None };
         let rule = cx.card(card).lasting_rules.get(index as usize)?;
         let LastingRuleKind::AdditionalBlocks(amount) = rule.rule else { return None };
         let reads = cast::as_cast::WithWords::effect(cx, effect);
@@ -1768,8 +1855,8 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
 /// The requirements on a declaration of attackers by `eligible` among `targets` (CR 508.1d), one for each source: each
 /// instance of "attacks each combat if able" it has (printed or gained, `Chars::must_attack`); one for each static ability of a
 /// permanent that says so of it (an Aura's, `static_rules::attack_requirements`); one for each "attacks if able"
-/// rule about a set that takes it in, and two for each that also says "attacks a player other than you if able"
-/// (`LastingRuleKind`); for each player who goaded it,
+/// or "attacks you if able" rule about a set that takes it in, and two for each that also says "attacks a player other than
+/// you if able" (`LastingRuleKind`); for each player who goaded it,
 /// two (CR 701.15b-c: attack, and attack a player other than that one), goad being an effect and no ability, which a creature
 /// that loses its abilities is still under; and each "attacks [that player or permanent] if able" in force now
 /// (`EffectKind::MustAttackAt`, `in_force`).
@@ -1794,6 +1881,11 @@ fn attack_rules(cx: &Cx, eligible: &[ObjectId], targets: &[Target], barred: Vec<
         for e in crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::MustAttackPlayerOtherThanYou) {
             required.push(RequiredAttack { attacker: id, aim: AttackAim::Anything });
             required.push(RequiredAttack { attacker: id, aim: AttackAim::PlayerOtherThan(e.controller) });
+        }
+        // "During target player's next turn, creatures that player controls attack you if able" (Taunt): "you" is the rule's
+        // controller, and only an attack on that player obeys it.
+        for e in crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::MustAttackYou) {
+            required.push(RequiredAttack { attacker: id, aim: AttackAim::At(Target::Player(e.controller)) });
         }
         // Goad (CR 701.15a-d), from a resolved effect and from a static ability that says the creature is goaded alike; the
         // same player goading it again makes no further requirement (CR 701.15d).
@@ -1923,7 +2015,7 @@ pub(crate) fn block_reassignment_allowed(cx: &Cx, ending: &[(ObjectId, ObjectId)
     for &(b,_) in &graph { if !blockers.contains(&b) { blockers.push(b); } }
     let rules = BlockRequirements {
         groups: crate::static_rules::combat_groups(cx,CombatRole::Blocker,&blockers),
-        required: graph.iter().map(|&(b,a)| RequiredBlock {blocker:Some(b),attacker:Some(a)}).collect(),
+        required: graph.iter().map(|&(b,a)| RequiredBlock {blocker:Some(b),attacker:Some(a), exactly_one: false}).collect(),
         bands: cx.s().attackers.iter().filter(|a| a.band != 0).map(|a| (a.id,a.band)).collect(),
         limits: changed_attackers.iter().copied().map(|a| (a,count_u32(cx.chars(a).minimum_blockers()),u32::try_from(maximum_blockers(cx,a,&sources)).unwrap_or(u32::MAX))).collect(),
         capacities: blockers.iter().copied().map(|b| (b,if changed_blockers.contains(&b) {block_capacity(cx,b,&sources)} else {u32::MAX})).collect(),
@@ -2205,17 +2297,17 @@ fn block_rules(cx: &Cx, attackers: &[ObjectId], allowed: &[(ObjectId, ObjectId)]
     // One requirement for each effect (CR 509.1c counts requirements): two "blocks this turn if able" on a creature are two.
     for e in &cx.s().effects {
         if e.kind == EffectKind::MustBlock && allowed.iter().any(|p| p.0 == e.affected) {
-            required.push(RequiredBlock { blocker: Some(e.affected), attacker: None });
+            required.push(RequiredBlock { blocker: Some(e.affected), attacker: None, exactly_one: false });
         }
         // Provoke's "blocks this creature if able": the one block, where the restrictions allow it (CR 509.1c).
         if let EffectKind::MustBlockAttacker(attacker) = e.kind
             && allowed.contains(&(e.affected, attacker))
         {
-            required.push(RequiredBlock { blocker: Some(e.affected), attacker: Some(attacker) });
+            required.push(RequiredBlock { blocker: Some(e.affected), attacker: Some(attacker), exactly_one: false });
         }
         // "Blocks each attacking creature if able": one requirement for each attacker it may block (CR 509.1c).
         if e.kind == EffectKind::MustBlockEach {
-            required.extend(allowed.iter().filter(|p| p.0 == e.affected).map(|&(b, a)| RequiredBlock { blocker: Some(b), attacker: Some(a) }));
+            required.extend(allowed.iter().filter(|p| p.0 == e.affected).map(|&(b, a)| RequiredBlock { blocker: Some(b), attacker: Some(a), exactly_one: false }));
         }
     }
     let mut rules = block_limits(cx, attackers, allowed, rule_sources);
@@ -2337,7 +2429,7 @@ fn blocks_named(
     // The restrictions on the whole declaration hold for the blocks the piles make too (CR 509.1b: Caverns of Despair's
     // "no more than two creatures can block each combat").
     rules.groups = crate::static_rules::combat_groups(cx, CombatRole::Blocker, &eligible);
-    rules.required = able.iter().map(|&(b, a)| RequiredBlock { blocker: Some(b), attacker: Some(a) }).collect();
+    rules.required = able.iter().map(|&(b, a)| RequiredBlock { blocker: Some(b), attacker: Some(a), exactly_one: false }).collect();
     most_obeyed(&mut rules, &able);
     if rules.most == count_u32(rules.required.len()) {
         return Ok(rules.suggested);
@@ -2465,12 +2557,51 @@ fn blocker_divisions(cx: &Cx, blockers: &[ObjectId]) -> Vec<(PlayerId, DamageDiv
     divisions
 }
 
+/// "You may have that creature assign its combat damage as though it weren't blocked" (CR 510.1b-c, 609.4), asked of the
+/// attacking creature's controller as its damage is assigned.
+const ASSIGN_AS_THOUGH_UNBLOCKED: Question = Question::new(
+    "AssignAsThoughUnblocked",
+    "have it assign its combat damage as though it weren't blocked?",
+    "All of its combat damage goes to what it attacks, none to its blockers",
+    "Assign as though unblocked",
+    "Assign as blocked",
+);
+
+/// Whether `attacker` is one whose controller has the choice to have it assign its combat damage as though it weren't blocked:
+/// a blocked creature with damage to assign, whose attack still has something to be dealt it, and an ability that allows it.
+/// A creature whose blockers have all left combat is still blocked (CR 509.1h), so it has the choice too.
+fn may_assign_as_though_unblocked(cx: &Cx, attacker: &Attacker) -> bool {
+    attacker.blocked
+        && crate::static_rules::may_assign_as_though_unblocked(cx, attacker.id)
+        && crate::static_rules::combat_damage_of(cx, attacker.id) > 0
+        && combat_defender_present(cx, attacker.target)
+}
+
+/// `attackers` as they assign their combat damage: each one whose controller chooses to have it assign as though it weren't
+/// blocked is an unblocked one here, and only here (CR 609.4), so that no division is asked of it and what it attacks is
+/// assigned all of it (CR 510.1b). A choice for each creature, made before any damage is assigned.
+fn attackers_as_they_assign(cx: &mut Cx, attackers: &[Attacker]) -> R<Vec<Attacker>> {
+    let mut assigning = attackers.to_vec();
+    for attacker in &mut assigning {
+        if live(cx.s(), attacker.id) && may_assign_as_though_unblocked(cx, attacker) {
+            let ask = RequestKind::May { source: attacker.id, purpose: Purpose::Ask(&ASSIGN_AS_THOUGH_UNBLOCKED) };
+            if cx.ask_rule(cx.s().obj(attacker.id).controller, ask)? == Some(Answer::Yes) {
+                attacker.blocked = false;
+            }
+        }
+    }
+    // A player who left as they were asked took their creatures with them (CR 800.4a).
+    assigning.retain(|a| live(cx.s(), a.id));
+    Ok(assigning)
+}
+
 /// The combat damage `attackers` and `blockers` assign (CR 510.1), each player announcing that of their creatures in APNAP order,
 /// its divisions asked of them. A player who leaves the game as one is asked (CR 104.3a) takes what is theirs with them (CR
 /// 800.4a), and what is still to be announced is worked out again without it (CR 800.4e). What was assigned by then is, and
 /// is dealt with the rest (CR 510.2), though its source has left - to whatever is still there to be dealt it
 /// (`ops::damage_source_order`). Each player knows the divisions announced before theirs (CR 101.4b, `Cx::at_once`).
 fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectId]) -> R<Vec<(ObjectId, Target, u32)>> {
+    let attackers = &attackers_as_they_assign(cx, attackers)?[..];
     let divisions_now = |cx: &Cx| {
         let mut divisions = attacker_divisions(cx, attackers);
         divisions.extend(blocker_divisions(cx, blockers));
@@ -2531,7 +2662,8 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
 }
 
 /// Whether `attacker` would assign combat damage now (CR 510.1a-c): more than 0, to what it attacks if it is unblocked, to
-/// its blockers if it is blocked - or, with trample and none left, to what it attacks (CR 702.19d).
+/// its blockers if it is blocked - or, with none left, to what it attacks with trample (CR 702.19d) or an ability that lets it
+/// assign as though it weren't blocked.
 fn attacker_would_assign(cx: &Cx, attacker: &Attacker) -> bool {
     if crate::static_rules::combat_damage_of(cx, attacker.id) == 0 {
         return false;
@@ -2539,7 +2671,9 @@ fn attacker_would_assign(cx: &Cx, attacker: &Attacker) -> bool {
     if !attacker.blocked {
         return combat_defender_present(cx, attacker.target);
     }
-    !blockers_of(cx, attacker.id).is_empty() || (cx.chars(attacker.id).has(Keyword::Trample) && combat_defender_present(cx, attacker.target))
+    !blockers_of(cx, attacker.id).is_empty()
+        || may_assign_as_though_unblocked(cx, attacker)
+        || (cx.chars(attacker.id).has(Keyword::Trample) && combat_defender_present(cx, attacker.target))
 }
 
 /// Whether `blocker` would assign combat damage now (CR 510.1a, 510.1d): more than 0, to a creature it still blocks.
@@ -3022,3 +3156,7 @@ mod landwalk_tests;
 #[cfg(test)]
 #[path = "step_deadline_tests.rs"]
 mod step_deadline_tests;
+
+#[cfg(test)]
+#[path = "opening_reveal_tests.rs"]
+mod opening_reveal_tests;

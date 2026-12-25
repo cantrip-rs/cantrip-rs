@@ -1,0 +1,6 @@
+{
+  "name": "Chronic Flooding",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nWhenever enchanted land becomes tapped, its controller mills three cards."
+}

@@ -1,0 +1,48 @@
+# Killer Instinct: "reveal the top card of your library. If it's a creature card, put it onto the battlefield." Instant Ramen is an
+# artifact but not a creature card, so at the turn-3 upkeep it stays on top (CR 701.20a). The draw step then draws it into the hand.
+# Only the creature check decides: an artifact that is not a creature must not enter the battlefield.
+
+[Bot1 Deck]
+Killer Instinct
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Instant Ramen
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Killer Instinct.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Instant Ramen
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Count = 7

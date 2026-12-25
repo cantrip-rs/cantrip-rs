@@ -1,0 +1,45 @@
+# Sink into Takenuma (Sweep, CR 608.2d): Bot1 returns two Swamps as the spell resolves, then Bot2 discards a card for each
+# Swamp returned this way (CR 701.9a): two cards, Bot2's choice, from its seven-card hand (eight after its turn-2 draw, less a
+# land played). Bot2 ends with five cards.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Sink into Takenuma
+Swamp
+Island
+Island
+Island
+Swamp x14
+
+[Bot2 Deck]
+Forest
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Sink into Takenuma.Cast(Bot2)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp#1; Swamp#2)
+Bot2.Choose(Forest; Mountain)
+? Bot2.Graveyard = Mountain; Forest
+? Bot2.Hand.Count = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Mountain; Forest
+Bot2.Hand.Count = 5

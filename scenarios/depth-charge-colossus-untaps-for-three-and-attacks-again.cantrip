@@ -1,0 +1,58 @@
+# Depth Charge Colossus prototyped 6/6: it attacks on turn 3 (Bot2 to 14), then on turn 3 main 2 pays {3} from Mox Jet, Sapphire, Emerald
+# to untap, and on turn 5 attacks again (Bot2 to 8). The untap ability resolves after a pass pair.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Depth Charge Colossus
+Island
+Island
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Depth Charge Colossus.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Depth Charge Colossus > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 14
+? Bot1.Battlefield.Depth Charge Colossus.Tapped = true
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Depth Charge Colossus.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Depth Charge Colossus.Tapped = false
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Attack(Depth Charge Colossus > Bot2)
+[T5 Bot1.EndCombat]
+? Bot2.Life = 8
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.Depth Charge Colossus.Tapped = true

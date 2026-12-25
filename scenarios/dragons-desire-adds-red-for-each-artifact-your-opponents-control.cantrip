@@ -1,0 +1,42 @@
+# Dragon's Desire ("Add {R} for each artifact your opponents control."): on turn 3 Bot2 controls two artifacts, Memnite and Ornithopter,
+# and Bot1 controls Mox Jet, an artifact that is not counted. Black Lotus's three red and a Mountain pay {2}{R}{R}, and the spell adds
+# exactly two red (CR 106.3), which stay in the pool.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Dragon's Desire
+Mox Jet
+Mountain
+Island
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon's Desire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Dragon's Desire; Black Lotus

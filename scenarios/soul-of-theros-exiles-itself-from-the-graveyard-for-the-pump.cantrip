@@ -1,0 +1,72 @@
+# Soul of Theros, from the graveyard: Ghost Tactician discards Soul on turn 11 (Bot1.Choose names it). On turn 13 six Plains pay
+# {4}{W}{W} and exile Soul from the graveyard (its second ability): Ghost Tactician becomes 4/7 with first strike and lifelink until
+# end of turn. Before the activation, with five untapped Plains, the graveyard ability is refused. Back to 2/5 with no keywords on turn 15.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Soul of Theros
+Ghost Tactician
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Ghost Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Ghost Tactician.Activate
+Bot1.Choose(Soul of Theros)
+! Bot1.Graveyard.Soul of Theros.Activate(Ability: #2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Soul of Theros.Power = 6
+? Bot1.Battlefield.Ghost Tactician.Power = 3
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Graveyard.Soul of Theros.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghost Tactician.Power = 4
+? Bot1.Battlefield.Ghost Tactician.Toughness = 7
+? Bot1.Battlefield.Ghost Tactician.Keywords = FirstStrike; Lifelink
+? Bot1.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Ghost Tactician.Power = 2
+Bot1.Battlefield.Ghost Tactician.Toughness = 5
+Bot1.Battlefield.Ghost Tactician.Keywords = (absent)

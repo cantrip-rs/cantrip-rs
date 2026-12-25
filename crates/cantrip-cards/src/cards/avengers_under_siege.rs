@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{permanents_with_subtype_you_control, tokens};
 use cantrip_oracle as oracle;
 
-/// I: "Create two 2/1 black Villain creature tokens with menace." (CR 111.1): both at once.
-fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::VILLAIN_2_1_BLACK_MENACE, 2)?;
-    Ok(())
-}
-
 /// II: "This Saga deals 2 damage to each non-Villain creature and each opponent." (CR 608.2c, 120.2): every creature on the
 /// battlefield that is not a Villain and every opponent as the chapter resolves, all dealt together. "Villain" is a word of the
 /// Saga's text, read through its words (CR 612).
@@ -40,7 +34,7 @@ fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        chapter(1, chapter_one, "I \u{2014} Create two 2/1 black Villain creature tokens with menace."),
+        chapter(1, tokens::create_villains::<2>, "I \u{2014} Create two 2/1 black Villain creature tokens with menace."),
         chapter(2, chapter_two, "II \u{2014} This Saga deals 2 damage to each non-Villain creature and each opponent."),
         chapter(3, chapter_three, "III \u{2014} Create a Treasure token for each Villain you control."),
     ],

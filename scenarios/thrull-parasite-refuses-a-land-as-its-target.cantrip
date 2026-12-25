@@ -1,0 +1,48 @@
+# Thrull Parasite's target is a nonland permanent (CR 115.1): on turn 3, with a Swamp on the battlefield, Bot1 cannot target that Swamp
+# with the ability, so the ability is refused: nothing is paid and Thrull Parasite stays untapped. Turn 1 casts Black Lotus and three Moxen,
+# and Mox Jet's black pays for Thrull Parasite. Mox Jet itself, a nonland permanent, may be targeted: Bot1 pays 2 life (20 to 18),
+# and with no counter on it nothing is removed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Thrull Parasite
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thrull Parasite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Thrull Parasite.Activate(Bot1.Battlefield.Swamp)
+? Bot1.Life = 20
+? Bot1.Battlefield.Thrull Parasite.Tapped = false
+Bot1.Battlefield.Thrull Parasite.Activate(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Thrull Parasite.Tapped = true
+Stack.Count = 0

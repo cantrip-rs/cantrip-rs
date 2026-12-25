@@ -1,0 +1,58 @@
+# Churning Reservoir: "if an oil counter was removed from a permanent you controlled this turn". On turn 3 it is refused
+# until Bot1 pays an oil counter from Incubation Sac for the Sac's Golem ability (CR 602.5b); then, with the Golem
+# ability still on the stack, {2} from two Plains makes the Goblin. No permanent went to a graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Churning Reservoir
+Incubation Sac
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Incubation Sac.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Churning Reservoir.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Churning Reservoir.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Incubation Sac.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Churning Reservoir.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Mox Jet.Counters.Oil = 1
+Bot1.Battlefield.Incubation Sac.Counters.Oil = 2
+Bot1.Battlefield.Phyrexian Goblin Token.Power = 1
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3

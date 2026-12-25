@@ -1,0 +1,35 @@
+# Bot1 casts Hardened Scales after the Oathsworn's first hit, so it has one counter, then three, then five (CR 614.1a): the third
+# hit puts two counters on it and passes four by, and with five, not exactly four, nothing is searched (CR 608.2c).
+
+[Bot1 Deck]
+Gleemox x3
+Ayara's Oathsworn
+Hardened Scales
+Island x20
+
+[Bot2 Deck]
+Mountain x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ayara's Oathsworn.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T5 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T7 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ayara's Oathsworn.Counters.PlusOnePlusOne = 5
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot2.Life = 10

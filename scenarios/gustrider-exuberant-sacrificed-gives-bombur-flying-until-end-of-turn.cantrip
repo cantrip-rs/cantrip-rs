@@ -1,0 +1,54 @@
+# Gustrider Exuberant (1/2 flying, {2}{W}): "Sacrifice this creature: Creatures you control with power 5 or greater gain flying until end of
+# turn." Cast on turn 5; Bombur, Gentle Dreamer (5/3, {2}{R}) on turn 7. On turn 9 the sacrifice gives Bombur flying (power 5), and at turn 11
+# it has no flying again. Gustrider is in the graveyard.
+[Bot1 Deck]
+Plains
+Mountain
+Plains
+Mountain
+Plains
+Gustrider Exuberant
+Bombur, Gentle Dreamer
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Gustrider Exuberant.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Bombur, Gentle Dreamer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gustrider Exuberant.Keywords = Flying
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gustrider Exuberant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bombur, Gentle Dreamer.Power = 5
+? Bot1.Battlefield.Bombur, Gentle Dreamer.Keywords = DoesNotUntap; Flying
+? Bot1.Graveyard.Gustrider Exuberant.Power = 1
+[T11 Bot1.Main1]
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Bombur, Gentle Dreamer.Power = 5
+Bot1.Battlefield.Bombur, Gentle Dreamer.Keywords = DoesNotUntap

@@ -1,0 +1,39 @@
+# Tezzeret's Simulacrum with Tezzeret, Cruel Captain on Bot1's side: "If you control a Tezzeret planeswalker, that player loses 3 life
+# instead." Turn 1 Bot1 casts the Simulacrum; turn 3 Bot1 casts Tezzeret, Cruel Captain ({3}) and then taps the Simulacrum: Bot2 loses 3
+# (20 to 17).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Tezzeret's Simulacrum
+Tezzeret, Cruel Captain
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tezzeret's Simulacrum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Tezzeret, Cruel Captain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tezzeret's Simulacrum.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 20

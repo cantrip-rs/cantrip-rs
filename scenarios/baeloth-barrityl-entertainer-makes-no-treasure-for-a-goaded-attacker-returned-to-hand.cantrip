@@ -1,0 +1,40 @@
+# Baeloth Barrityl, Entertainer: "whenever a goaded attacking or blocking creature dies" (CR 700.4: goes from the battlefield to a
+# graveyard). Bot2's goaded Memnite attacks and Bot1 returns it to its owner's hand: it left the battlefield goaded and attacking, but
+# did not die, so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Baeloth Barrityl, Entertainer
+Unsummon
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Baeloth Barrityl, Entertainer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Baeloth Barrityl, Entertainer; Mox Ruby; Mox Sapphire
+Bot1.Life = 20

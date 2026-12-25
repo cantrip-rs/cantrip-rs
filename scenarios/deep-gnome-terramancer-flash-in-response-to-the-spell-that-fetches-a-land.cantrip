@@ -1,0 +1,39 @@
+# Flash (CR 702.8a): Bot1 casts Deep Gnome Terramancer on Bot2's turn with Rampant Growth on the stack, and the Forest that
+# spell then finds triggers it.
+
+[Bot1 Deck]
+Gleemox x2
+Deep Gnome Terramancer
+Island x4
+Island x3
+Tundra
+Plains
+Plains
+Island x12
+
+[Bot2 Deck]
+Gleemox x2
+Rampant Growth
+Island x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Deep Gnome Terramancer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Search(Forest)
+Bot1.Accept
+Bot1.Search(Plains)
+
+[Expect]
+Turn = 2
+Bot1.Searches = 1
+Bot1.Battlefield = Deep Gnome Terramancer; Gleemox; Gleemox; Plains

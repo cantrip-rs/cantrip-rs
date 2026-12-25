@@ -1,0 +1,56 @@
+# Shield Mare: "becomes the target of a spell or ability an opponent controls" (CR 603.2): Bot2's Lightning Helix targets it on turn 6. Bot1 gains 3
+# from the enters trigger (20 -> 23) and 3 more from the targeted trigger, which resolves before the Helix (23 -> 26). Helix then deals 3 to the
+# Mare (2/3), so it dies. Bot2 gains 3 from Helix (20 -> 23). Bot1 takes no damage from Helix.
+
+[Bot1 Deck]
+Shield Mare
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Pearl
+Lightning Helix
+Island
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shield Mare.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Helix.Cast(Shield Mare)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 23

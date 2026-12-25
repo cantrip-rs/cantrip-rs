@@ -1,0 +1,41 @@
+# High Score is Bot1's, and only "a creature you control" (Bot1's) has its counters changed: Bot2's Walking Ballista, cast for
+# X = 1 on turn 2, enters with its one counter and stays a 1/1 with High Score on Bot1's side.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+High Score
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Walking Ballista
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.High Score.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Walking Ballista.Power = 1

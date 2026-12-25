@@ -1,0 +1,8 @@
+{
+  "name": "Zombie Ogre",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Zombie Ogre",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "At the beginning of your end step, if a creature died this turn, venture into the dungeon. (Enter the first room or advance to the next room.)"
+}

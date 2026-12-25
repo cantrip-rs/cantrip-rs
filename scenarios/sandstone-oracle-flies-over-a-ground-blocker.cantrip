@@ -1,0 +1,48 @@
+# Sandstone Oracle: "Flying." Seven mana from two Black Lotus and Mox Sapphire on turn 1; Bot1 chooses Bot2 and draws the difference (four).
+# Bot2 casts Grizzly Bears on turn 2 with its own Lotus. On turn 3 the Oracle attacks for 4 and Bears cannot block it: Bot2 goes to 16.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Sandstone Oracle
+Island x3
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sandstone Oracle.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sandstone Oracle > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears#1 > Sandstone Oracle)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Count = 1

@@ -1,0 +1,53 @@
+# Deserter's Quarters leave the battlefield while tapped: Bot2 destroys them with Shatter on turn 4, after its Memnite stayed tapped
+# through that turn's untap step. "For as long as this artifact remains tapped" has ended (CR 611.2b), so the Memnite untaps on turn 6.
+[Bot1 Deck]
+Deserter's Quarters
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island x20
+[Bot2 Deck]
+Memnite
+Shatter
+Mountain x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deserter's Quarters.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Deserter's Quarters.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Deserter's Quarters)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Deserter's Quarters
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false

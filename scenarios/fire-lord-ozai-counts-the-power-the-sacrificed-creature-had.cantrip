@@ -1,0 +1,53 @@
+# Giant Growth in response to Fire Lord Ozai's attack trigger makes Grizzly Bears a 5/5, so the sacrifice adds
+# {R}{R}{R}{R}{R}: the power the creature last had, not the one printed on the card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Fire Lord Ozai
+Grizzly Bears
+Forest
+Mox Emerald
+Giant Growth
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fire Lord Ozai.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Fire Lord Ozai > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Mana = {R}{R}{R}{R}{R} lasting {R}{R}{R}{R}{R}
+Bot1.Graveyard = Grizzly Bears; Giant Growth; Black Lotus

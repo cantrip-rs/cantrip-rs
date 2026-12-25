@@ -1,0 +1,44 @@
+# Keldon Warcaller: "put a lore counter on target Saga you control." Bot1 controls two Songs of Freyalise with one lore counter each and
+# Bot2 controls one. Bot2's Song and the Warcaller itself are refused; the chosen Song goes to two, the other stays at one.
+
+[Bot1 Deck]
+Black Lotus
+Keldon Warcaller
+Black Lotus
+Mox Emerald
+Song of Freyalise
+Song of Freyalise
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Song of Freyalise
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Keldon Warcaller.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Song of Freyalise.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Song of Freyalise.Cast
+Bot1.Hand.Song of Freyalise.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Keldon Warcaller > Bot2)
+! Bot1.Target(Bot2.Battlefield.Song of Freyalise)
+! Bot1.Target(Keldon Warcaller)
+Bot1.Target(Bot1.Battlefield.Song of Freyalise#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Song of Freyalise#1.Counters.Lore = 2
+Bot1.Battlefield.Song of Freyalise#2.Counters.Lore = 1
+Bot2.Battlefield.Song of Freyalise.Counters.Lore = 1
+Bot2.Life = 18

@@ -1,0 +1,11 @@
+{
+  "name": "Vine Kami",
+  "manaCost": "{6}{G}",
+  "type": "Creature — Spirit",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nSoulshift 6 (When this creature dies, you may return target Spirit card with mana value 6 or less from your graveyard to your hand.)",
+  "keywords": [
+    "Menace"
+  ]
+}

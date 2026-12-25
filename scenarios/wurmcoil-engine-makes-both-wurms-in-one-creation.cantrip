@@ -1,0 +1,55 @@
+# "Create a ... token with deathtouch and a ... token with lifelink" is one instruction, so both Wurms are created together (CR
+# 608.2c, 101.4): Staff of the Storyteller's "whenever you create one or more creature tokens" sees one creation (CR 603.2c). Its
+# own Spirit put the first story counter on it, and the Wurms put the second.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wurmcoil Engine
+Mox Pearl
+Mox Pearl
+Staff of the Storyteller
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wurmcoil Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Staff of the Storyteller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Staff of the Storyteller.Counters.Story = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Wurmcoil Engine)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Phyrexian Wurm Token#2.Token = true
+Bot1.Battlefield.Staff of the Storyteller.Counters.Story = 2

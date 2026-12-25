@@ -1,0 +1,52 @@
+# Satyr Piper, a 2/1: "{3}{G}: Target creature must be blocked this turn if able." Turn 1: Bot1 casts Mox Emeralds and Mox Jets, the Piper
+# and Bot1's Memnite. Turn 3 Bot1 pays {3}{G} to target its own Memnite (not the Piper) and attacks with Memnite alone. The Piper stays home,
+# so only the Memnite is bound: Bot2's Phyrexian Walker must block it. Bot2 declining is refused; the Memnite survives (the Walker has no power).
+
+[Bot1 Deck]
+Mox Emerald x2
+Mox Jet x2
+Memnite
+Satyr Piper
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Satyr Piper.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Satyr Piper.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Count: 0)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Toughness = 1

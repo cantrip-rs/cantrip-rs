@@ -1,0 +1,59 @@
+# A Faerie Rogue token and Memnite attack. Only the token has flying, so there is one trigger, and Bot1 accepts: the token is a
+# red Dragon with base 4/4 in addition to its other colors and types (CR 105.3, 205.1b) and keeps flying. Giant Growth on top
+# makes it 7/7 (CR 613.4c). On the next turn it is a 1/1 black Faerie Rogue again.
+
+[Bot1 Deck]
+Black Lotus x2
+Island
+Shadow Puppeteers
+Memnite
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Shadow Puppeteers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Faerie Rogue Token#1 > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Faerie Rogue Token#1.Power = 4
+? Bot1.Battlefield.Faerie Rogue Token#1.Toughness = 4
+? Bot1.Battlefield.Faerie Rogue Token#1.Colors = Black; Red
+? Bot1.Battlefield.Faerie Rogue Token#1.Subtypes = Dragon; Faerie; Rogue
+? Bot1.Battlefield.Faerie Rogue Token#1.Keywords = Flying
+? Bot1.Battlefield.Faerie Rogue Token#2.Power = 1
+? Bot1.Battlefield.Faerie Rogue Token#2.Toughness = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Faerie Rogue Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faerie Rogue Token#1.Power = 7
+? Bot1.Battlefield.Faerie Rogue Token#1.Toughness = 7
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Faerie Rogue Token#1.Power = 1
+? Bot1.Battlefield.Faerie Rogue Token#1.Toughness = 1
+? Bot1.Battlefield.Faerie Rogue Token#1.Colors = Black
+? Bot1.Battlefield.Faerie Rogue Token#1.Subtypes = Faerie; Rogue
+? Bot2.Life = 12

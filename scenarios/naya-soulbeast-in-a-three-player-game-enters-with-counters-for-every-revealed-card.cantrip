@@ -1,0 +1,58 @@
+# Naya Soulbeast: "When you cast this spell, each player reveals the top card of their library. This creature enters with X
+# +1/+1 counters on it, where X is the total mana value of all cards revealed this way." The cards are Grizzly Bears (2),
+# Serra Angel (5) and Lightning Bolt (1), revealed while the Soulbeast is still a spell; it enters as an 8/8 and the cards
+# stay on top.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Naya Soulbeast
+Island
+Island
+Island
+Grizzly Bears
+Island x5
+
+[Bot2 Deck]
+Island x7
+Serra Angel
+Island x5
+
+[Bot3 Deck]
+Island x7
+Lightning Bolt
+Island x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Naya Soulbeast.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+? Bot1.Revealed = Grizzly Bears
+? Bot2.Revealed = Serra Angel
+? Bot3.Revealed = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Naya Soulbeast.Power = 8
+Bot1.Battlefield.Naya Soulbeast.Toughness = 8
+Bot1.Library.Top = Grizzly Bears
+Bot2.Library.Top = Serra Angel
+Bot3.Library.Top = Lightning Bolt

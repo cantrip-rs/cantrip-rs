@@ -1,6 +1,6 @@
 //! A creature's base power (CR 613.4a, 613.4b; the rulings of Kutzil, Malamet Exemplar and Baird, Argivian Recruiter): its power
 //! as layers 7a and 7b leave it, kept apart from what 7c and 7d do with it, on the battlefield and in the last-known row
-//! of a creature that has left or that has dealt damage.
+//! of a creature that has left or that has dealt damage. Its base toughness is kept beside it.
 
 use crate::{Cx, Game, Setup, ops};
 use cantrip_api::*;
@@ -839,4 +839,80 @@ fn power_and_toughness_settings_apply_in_timestamp_order() {
     assert_eq!(pt(&g, creature), (Some(-2), Some(4)));
     effect(&mut g, creature, EffectKind::SetPt(3, 3));
     assert_eq!(pt(&g, creature), (Some(3), Some(3)));
+}
+
+/// Its toughness, and its base toughness.
+fn toughness(game: &Game, id: ObjectId) -> (Option<i32>, Option<i32>) {
+    let c = cantrip_api::Query::chars(game, id);
+    (c.toughness, c.base_toughness)
+}
+
+/// CR 208.4b: base toughness is toughness as layers 7a and 7b leave it - printed, defined, set by an effect on the creature or by
+/// another permanent - and what pumps, counts or switches it afterwards (613.4c, 613.4d) is not in it.
+#[test]
+fn the_base_toughness_is_what_layers_7a_and_7b_leave() {
+    let mut g = game();
+    let wall = enter(&mut g, &WALL);
+    assert_eq!(toughness(&g, wall), (Some(3), Some(3)));
+    effect(&mut g, wall, EffectKind::Pump(0, 2));
+    cantrip_api::Game::add_counters_by(&mut cx(&mut g), YOU, wall, CounterKind::PlusOne, 1);
+    assert_eq!(toughness(&g, wall), (Some(6), Some(3)));
+    effect(&mut g, wall, EffectKind::SwitchPt);
+    assert_eq!(toughness(&g, wall), (Some(2), Some(3)));
+
+    let defined = enter(&mut g, &DEFINED);
+    assert_eq!(toughness(&g, defined), (Some(6), Some(6)));
+    effect(&mut g, defined, EffectKind::SetPt(4, 7));
+    effect(&mut g, defined, EffectKind::Pump(1, 1));
+    assert_eq!(toughness(&g, defined), (Some(8), Some(7)));
+
+    enter(&mut g, &SHRINK);
+    assert_eq!(toughness(&g, defined), (Some(2), Some(1)));
+}
+
+/// CR 208.4b: "with base power and toughness 2/2" asks about both, and neither about the creature's power and toughness.
+#[test]
+fn base_power_and_toughness_are_asked_about_together() {
+    let mut g = game();
+    let two_two = |g: &Game, id: ObjectId| cantrip_api::Query::chars(g, id).has_base_power_and_toughness(2, 2);
+    let bear = enter(&mut g, &BEAR);
+    effect(&mut g, bear, EffectKind::Pump(5, 5));
+    assert!(two_two(&g, bear));
+    let wall = enter(&mut g, &WALL);
+    effect(&mut g, wall, EffectKind::Pump(1, -1));
+    assert_eq!((read(&g, wall).0, toughness(&g, wall).0), (Some(2), Some(2)));
+    assert!(!two_two(&g, wall));
+    effect(&mut g, bear, EffectKind::SetPt(2, 1));
+    assert!(!two_two(&g, bear));
+    effect(&mut g, bear, EffectKind::SetPt(1, 2));
+    assert!(!two_two(&g, bear));
+}
+
+/// CR 208.3, 208.5: a noncreature permanent has no base toughness; made a creature, it has the one it prints, or 0.
+#[test]
+fn a_noncreature_permanent_has_no_base_toughness_until_it_is_a_creature() {
+    let mut g = game();
+    for (def, base) in [(&CART, 2), (&GROVE, 0)] {
+        let it = enter(&mut g, def);
+        effect(&mut g, it, EffectKind::Pump(0, 1));
+        assert_eq!(toughness(&g, it), (None, None));
+        effect(&mut g, it, EffectKind::AddTypes(TypeSet::of(&[CardType::Creature])));
+        assert_eq!(toughness(&g, it), (Some(base + 1), Some(base)));
+    }
+}
+
+/// CR 400.7, 608.2h: a creature that has left has the base toughness it last had, and so has the damage it dealt.
+#[test]
+fn a_creature_that_has_left_keeps_its_base_toughness() {
+    let mut g = game();
+    let bear = enter(&mut g, &BEAR);
+    effect(&mut g, bear, EffectKind::SetPt(4, 5));
+    effect(&mut g, bear, EffectKind::Pump(3, 3));
+    ops::damage(&mut cx(&mut g), bear, Target::Player(THEM), 7, true);
+    let dealt = |g: &Game| cantrip_api::Query::history(g).damage_dealt().next().expect("the damage").chars(g);
+    cantrip_api::Game::exile(&mut cx(&mut g), bear);
+    assert_eq!(toughness(&g, bear), (Some(8), Some(5)));
+    assert_eq!((dealt(&g).toughness, dealt(&g).base_toughness), (Some(8), Some(5)));
+    let exiled = g.state.obj(bear).became.expect("a new object in exile");
+    assert_eq!(toughness(&g, exiled), (Some(2), Some(2)));
 }

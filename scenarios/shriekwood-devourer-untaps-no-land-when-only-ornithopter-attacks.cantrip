@@ -1,0 +1,39 @@
+# Shriekwood Devourer stays home and Bot1's Ornithopter (0 power) attacks alone: the ability triggers, X is 0, and no land is asked for
+# (CR 107.1b, 608.2h). Bot1's tapped Forest stays tapped.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Black Lotus
+Shriekwood Devourer
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shriekwood Devourer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Forest.Tapped = true
+
+[Expect]
+Turn = 3
+Bot2.Life = 20

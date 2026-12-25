@@ -1,0 +1,49 @@
+# Enter the Unknown's extra land is "this turn" only. On turn 3 Bot1 plays the Plains (from the explore) and an Island (the extra land).
+# On turn 5 the extra land is gone: one land drop is allowed, and a second is refused.
+
+[Bot1 Deck]
+Memnite
+Enter the Unknown
+Forest
+Island
+Island
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x7
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Enter the Unknown.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Island.Play
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11
+Stack.Count = 0

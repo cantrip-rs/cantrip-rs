@@ -1,0 +1,36 @@
+# Ainok Guide's search mode: the Forest is found, the library is shuffled, and the Forest is put on top. Bot1's turn 3 draw is that
+# Forest, so it can be played on turn 3.
+
+[Bot1 Deck]
+Mox Emerald
+Ainok Guide
+Island x6
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ainok Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Search your library)
+Bot1.Search(Forest)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield = Ainok Guide; Forest; Island; Mox Emerald
+Bot1.Battlefield.Ainok Guide.Power = 1
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
+Bot1.Revealed = Forest

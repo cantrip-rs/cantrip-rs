@@ -1,0 +1,6 @@
+{
+  "name": "Kiku's Shadow",
+  "manaCost": "{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target creature deals damage to itself equal to its power."
+}

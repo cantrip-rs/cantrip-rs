@@ -1,0 +1,50 @@
+# Lion Umbra enchants Captain America, Super-Soldier, modified by the shield counter he entered with. Murder's destruction could be
+# replaced by the counter or by umbra armor, and his controller chooses which (CR 616.1, 122.1c): Bot1 chooses the Aura, so the counter
+# stays. It then saves him from a second Murder.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Captain America, Super-Soldier
+Lion Umbra
+Forest x16
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Murder
+Murder
+Swamp x16
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Captain America, Super-Soldier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lion Umbra.Cast(Bot1.Battlefield.Captain America, Super-Soldier)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Captain America, Super-Soldier.Power = 6
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Captain America, Super-Soldier)
+Bot1.Replace(Lion Umbra)
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Captain America, Super-Soldier.Counters.Shield = 1
+? Bot1.Battlefield.Captain America, Super-Soldier.Power = 3
+? Bot1.Graveyard = Lion Umbra; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Captain America, Super-Soldier)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Captain America, Super-Soldier.Counters.Shield = (absent)
+Bot1.Battlefield.Captain America, Super-Soldier.Power = 3
+Bot2.Graveyard = Murder; Murder

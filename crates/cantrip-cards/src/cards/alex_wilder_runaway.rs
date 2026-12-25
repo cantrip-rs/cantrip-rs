@@ -3,9 +3,10 @@ use cantrip_mechanics::{escape, haste_until_end_of_turn, history, pump};
 use cantrip_oracle as oracle;
 
 /// "If you cast it from anywhere other than your hand" (CR 601.2a, 603.4): the entering permanent was cast by `player` from a zone
-/// other than their hand. `history::cast_of` finds the spell the permanent became.
+/// other than their own hand (`history::from_your_hand`: another player's hand, which Sen Triplets lets them cast from, is not
+/// theirs). `history::cast_of` finds the spell the permanent became.
 fn cast_from_outside_your_hand(q: &dyn Query, creature: ObjectId, player: PlayerId) -> bool {
-    history::cast_of(q, creature).is_some_and(|c| c.player == player && c.from != ZoneKind::Hand)
+    history::cast_of(q, creature).is_some_and(|c| c.player == player && !history::from_your_hand(q, &c, player))
 }
 
 /// Alex Wilder or another creature you control enters (CR 603.2, 603.6a): the entering permanent is the trigger's subject. Alex

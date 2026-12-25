@@ -1,0 +1,63 @@
+# Spider-Man, Hometown Hero {4}{R} (CR 509.1b, 514.2): "target creature with power 2 or less can't be blocked this turn" lasts only
+# until the cleanup step. Same setup as the enter-trigger scenario, with Elite Vanguard as the target on turn 3. On turn 5 Vanguard attacks again,
+# and Bot2's Ornithopter (0/2) may block it: the block is declared, and Vanguard's 2 damage kills the Ornithopter.
+
+[Bot1 Deck]
+Spider-Man, Hometown Hero
+Black Lotus
+Mox Ruby
+Mox Pearl
+Memnite
+Elite Vanguard
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spider-Man, Hometown Hero.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard > Bot2)
+Bot2.Block(Ornithopter > Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Turn = 5
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter

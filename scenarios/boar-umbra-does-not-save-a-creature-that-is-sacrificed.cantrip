@@ -1,0 +1,27 @@
+# Boar Umbra: "Enchanted creature gets +3/+3." Memnite (1/1) is a 4/4. Diabolic Edict has Bot1 sacrifice it: a sacrifice is no
+# destruction (CR 701.21a), so umbra armor does nothing and the Aura follows Memnite to the graveyard.
+[Bot1 Deck]
+Memnite
+Black Lotus
+Boar Umbra
+Forest x17
+[Bot2 Deck]
+Mox Jet
+Diabolic Edict
+Swamp x18
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Boar Umbra.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Diabolic Edict.Cast(Bot1)
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Graveyard = Boar Umbra; Memnite; Black Lotus

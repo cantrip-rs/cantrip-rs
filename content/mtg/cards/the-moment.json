@@ -1,0 +1,6 @@
+{
+  "name": "The Moment",
+  "manaCost": "{2}",
+  "type": "Legendary Artifact",
+  "oracleText": "At the beginning of your upkeep, put a time counter on The Moment.\n{2}, {T}: Untap target creature you control. It phases out until The Moment leaves the battlefield.\n{3}, {T}: Destroy each nonland permanent with mana value less than or equal to the number of time counters on The Moment. Then sacrifice The Moment. Activate only as a sorcery."
+}

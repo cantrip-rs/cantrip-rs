@@ -1,0 +1,60 @@
+# Leela: Bot2's draw in its own draw step is the excepted first one and gives nothing. The three cards of Bot2's Ancestral Recall in
+# its main phase are three draws, so three triggers and three +1/+1 counters. Bot1, drawing three itself, is no opponent.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Leela, Sevateem Warrior
+Mox Sapphire
+Ancestral Recall
+Forest x15
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Leela, Sevateem Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Stack.Count = 0
+? Bot1.Battlefield.Leela, Sevateem Warrior.Power = 3
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Leela, Sevateem Warrior; Leela, Sevateem Warrior; Leela, Sevateem Warrior)
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Leela, Sevateem Warrior.Counters.PlusOnePlusOne = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Leela, Sevateem Warrior.Power = 6
+Bot1.Battlefield.Leela, Sevateem Warrior.Toughness = 6

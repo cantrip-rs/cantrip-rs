@@ -1,0 +1,59 @@
+# Necrodominance: "If a card or token would be put into your graveyard from anywhere, exile it instead." (CR 614.1a). Bot2's Lightning
+# Bolt destroys one of Bot1's Goblin tokens: it is exiled instead of put into the graveyard, so it did not die (CR 700.4) and Bot2's
+# Blood Artist does not trigger. In exile the token ceases to exist (CR 111.7).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Necrodominance
+Mountain
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Blood Artist
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necrodominance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Blood Artist.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Swamp; Mountain; Necrodominance; Goblin Token
+Bot2.Battlefield = Mountain; Blood Artist
+Bot1.Life = 20
+Bot2.Life = 20
+Exile = Dragon Fodder

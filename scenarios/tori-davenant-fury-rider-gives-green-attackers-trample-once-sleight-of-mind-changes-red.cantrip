@@ -1,0 +1,59 @@
+# Sleight of Mind changes "red" to "green" in Tori D'Avenant's text (CR 612.1): as it attacks, Bot1's green Llanowar Elves gains trample and
+# the red Raging Goblin doesn't. Both get +1/+1 and neither untaps (CR 608.2c).
+
+[Bot1 Deck]
+Tori D'Avenant, Fury Rider
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Plains
+Sleight of Mind
+Llanowar Elves
+Mox Sapphire
+Mox Emerald
+Raging Goblin
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tori D'Avenant, Fury Rider.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Tori D'Avenant, Fury Rider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Tori D'Avenant, Fury Rider > Bot2; Raging Goblin > Bot2; Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Trample
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Raging Goblin.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Battlefield.Raging Goblin.Tapped = true
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 13

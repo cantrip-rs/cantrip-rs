@@ -1,0 +1,37 @@
+# Sigil of Myrkul: "at the beginning of combat ON YOUR TURN". Bot1 casts it on turn 5 and its combat mills one card (turn 5 is
+# Bot1's). On Bot2's turn 6 the beginning of combat is Bot2's, and nothing is milled: Bot1's graveyard still holds only the one
+# Grizzly Bears.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Ornithopter
+Sigil of Myrkul
+Grizzly Bears x35
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Sigil of Myrkul.Cast
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.BeginCombat]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)

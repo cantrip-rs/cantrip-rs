@@ -1,0 +1,37 @@
+# Conversion Chamber's Golem ability is refused on turn 3 before any charge counter is on it, though two Swamps could pay {2}. After the
+# exile puts a counter on, the Chamber has one; the Golem ability is never activated, so no Golem appears.
+
+[Bot1 Deck]
+Black Lotus
+Conversion Chamber
+Swamp
+Swamp
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Conversion Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Conversion Chamber.Activate(Ability: Create; Cost: short)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Conversion Chamber.Activate(Ability: Exile; Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Conversion Chamber.Tapped = true
+Bot1.Battlefield.Conversion Chamber.Counters.Charge = 1
+Bot1.Battlefield.Phyrexian Golem Token = (absent)
+Exile = Black Lotus
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,25 @@
+# Overgrowth adds {G}{G} only for the land it enchants (CR 605.1b): the Forest it does not enchant taps for {G} alone.
+
+[Bot1 Deck]
+Overgrowth
+Black Lotus
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Overgrowth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Overgrowth.AttachedTo = Forest

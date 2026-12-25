@@ -1,0 +1,36 @@
+# Nightscape Apprentice ({B}, 1/1; {U}, {T}: Put target creature you control on top of its owner's library. {R}, {T}: Target creature gains first
+# strike until end of turn.): cast on turn 1 with Mox Jet (B). On turn 3 a Mountain pays {R} and Memnite gains first strike (CR 702.7, 611.2a).
+
+[Bot1 Deck]
+Mox Jet
+Nightscape Apprentice
+Memnite
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nightscape Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Nightscape Apprentice.Activate(Bot1.Battlefield.Memnite; Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = FirstStrike

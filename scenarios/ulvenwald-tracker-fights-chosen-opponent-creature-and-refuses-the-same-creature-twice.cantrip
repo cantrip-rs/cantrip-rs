@@ -1,0 +1,42 @@
+# Ulvenwald Tracker: Bot1's Memnite is the creature it controls, and the same Memnite is refused as the other creature
+# ("another"). Bot2's Ornithopter (0/2) is chosen and takes the Memnite's 1 damage; the Memnite takes 0. The Tracker, the
+# ability's source, does not fight.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Ulvenwald Tracker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulvenwald Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ulvenwald Tracker.Activate
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Memnite.Damage = 0

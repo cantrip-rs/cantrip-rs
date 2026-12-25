@@ -1,0 +1,35 @@
+# Martyrs' Tomb: "Pay 2 life". From 3 life Bot1 pays once and is at 1; a second activation can't be paid (CR 119.4) and the life stays 1.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Savannah Lions
+Martyrs' Tomb
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Martyrs' Tomb.Cast
+Bot1.Battlefield.Martyrs' Tomb.Activate(Savannah Lions)
+? Bot1.Life = 1
+! Bot1.Battlefield.Martyrs' Tomb.Activate(Savannah Lions; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 1
+Stack.Count = 0

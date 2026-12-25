@@ -1,0 +1,25 @@
+# Sphinx of Enlightenment: "When this creature enters, target opponent draws a card and you draw three cards." Two Black Lotus (blue,
+# six) pay {4}{U}{U}. The only opponent is the one target, so Bot2 draws one and Bot1 draws three: 4 + 3 = 7 in hand.
+
+[Bot1 Deck]
+Black Lotus x2
+Sphinx of Enlightenment
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx of Enlightenment.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 8

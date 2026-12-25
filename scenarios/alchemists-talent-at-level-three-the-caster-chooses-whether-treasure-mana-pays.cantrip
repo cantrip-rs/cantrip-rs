@@ -1,0 +1,64 @@
+# Alchemist's Talent asks where the mana spent came from (CR 106.3), so the payer chooses it. In a game of three Bot1 reaches level
+# 3 and on turn 10 holds {G} from a Mox Emerald and {G} from a Treasure. The first Llanowar Elves is paid with the Treasure's by
+# choice, and each opponent takes 1; the second is paid with the Mox's {G} that was kept, and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Alchemist's Talent
+Llanowar Elves
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alchemist's Talent.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Alchemist's Talent.Activate(Ability: Level 2)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Alchemist's Talent.ClassLevel = 2
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Alchemist's Talent.Activate(Ability: Level 3)
+[T10 Bot1.Main1]
+? Bot1.Battlefield.Alchemist's Talent.ClassLevel = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Treasure Token#1.Activate(Ability: Add one; Color: Green)
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Llanowar Elves.Cast(Spend: G Treasure)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Bot1.Mana = {G}
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19

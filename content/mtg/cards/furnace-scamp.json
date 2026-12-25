@@ -1,0 +1,8 @@
+{
+  "name": "Furnace Scamp",
+  "manaCost": "{R}",
+  "type": "Creature — Phyrexian Beast",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, this creature deals 3 damage to that player."
+}

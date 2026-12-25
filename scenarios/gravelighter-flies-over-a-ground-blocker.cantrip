@@ -1,0 +1,62 @@
+# Gravelighter has flying (its Oracle text). Its enter trigger makes each player sacrifice a creature: Bot1 sacrifices its
+# Ornithopter and Bot2, with no creature yet, sacrifices nothing. On turn 4 Bot2 casts a Grizzly Bears; on turn 5
+# Gravelighter attacks Bot2 and the Bears, a creature with no flying or reach, may not block it: Bot2 takes 2 and goes to
+# 18.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp
+Gravelighter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravelighter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Gravelighter > Bot2)
+! Bot2.Block(Grizzly Bears > Gravelighter)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Gravelighter.Power = 2
+Bot2.Life = 18
+Bot2.Battlefield.Count = 3

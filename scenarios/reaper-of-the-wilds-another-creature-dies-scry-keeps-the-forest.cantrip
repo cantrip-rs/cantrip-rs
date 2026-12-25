@@ -1,0 +1,57 @@
+# Reaper of the Wilds {2}{B}{G}, 4/5: "Whenever another creature dies, scry 1." Turn 3 Bot1 plays a Forest and casts Reaper with
+# Swamp, Forest, Mox Jet and Mox Pearl. Turn 5 Bot1 plays a Mountain, casts Ornithopter and Lightning Bolts it: the death is
+# another creature dying, so the scry 1 looks at the Forest and keeps it on top (CR 701.22a). Library 24 - 7 - 2 = 15.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Forest
+Reaper of the Wilds
+Mountain
+Lightning Bolt
+Ornithopter
+Plains
+Forest
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Reaper of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Arrange(Forest | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Reaper of the Wilds.Power = 4
+Bot1.Battlefield.Reaper of the Wilds.Toughness = 5
+Bot1.Graveyard = Ornithopter; Lightning Bolt
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 15

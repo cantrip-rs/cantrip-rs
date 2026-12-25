@@ -1,0 +1,40 @@
+# Necrodominance is on Bot1's battlefield. Bot2 casts Lightning Bolt at Bot1: the Bolt goes to Bot2's graveyard, which is not
+# "your graveyard" for Necrodominance, so it stays there and is not exiled (CR 614.1a).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Necrodominance
+Swamp
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necrodominance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Exile.Count = 0

@@ -1,0 +1,53 @@
+# Rebuking Ceremony (CR 401.4, 608.2b): on turn 5 Bot1 pays {3}{G}{G} from a Forest, Mox Emerald, Mox Pearl and two Plains, and puts
+# its own Memnite and Bot2's Ornithopter on top of their owners' libraries. A Plains is not an artifact, and
+# the same artifact can't be both targets (CR 115.3), nor may one or three be chosen.
+# Each library gets its owner's card on top: Bot1's Memnite over two Plains, Bot2's Ornithopter over two Islands.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Plains
+Plains
+Memnite
+Rebuking Ceremony
+Plains x4
+[Bot2 Deck]
+Ornithopter
+Island x10
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Rebuking Ceremony.Cast
+! Bot1.Target(Bot1.Battlefield.Plains#1)
+! Bot1.Target(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Ornithopter; Bot1.Battlefield.Memnite; Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Ornithopter; Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library = Memnite; Plains; Plains
+Bot2.Library = Ornithopter; Island; Island
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Plains; Plains
+Bot2.Battlefield.Count = 0

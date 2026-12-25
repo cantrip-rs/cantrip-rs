@@ -1,0 +1,43 @@
+# Glorious Gale counters Bot2's Isamaru, Hound of Konda, a legendary creature spell, so the Ring tempts Bot1 (CR 205.4a, 701.54a), which
+# chooses Memnite of its two creatures.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Ornithopter
+Memnite
+Glorious Gale
+Island x12
+
+[Bot2 Deck]
+Plains
+Isamaru, Hound of Konda
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glorious Gale.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Graveyard = Isamaru, Hound of Konda
+Bot2.Battlefield = Plains
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Battlefield.Ornithopter.RingBearer = (absent)
+Bot1.Emblems = The Ring

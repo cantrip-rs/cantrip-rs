@@ -1,0 +1,60 @@
+# Predators' Hour's trigger exiles Bot2's tenth card face down, here Lightning Bolt: Bot1 may play it for as long as it remains exiled and
+# spend mana as though it were mana of any color to cast it (CR 406.3, 609.4b). After combat Bot1 plays a second Forest and casts the Bolt
+# from exile with its green mana at Bot2, who has taken 2 from Grizzly Bears and now takes 3 (life 15). Bot2 discarded a Mountain at
+# cleanup on turns 2 and 4, so its graveyard holds those two under the Bolt.
+
+[Bot1 Deck]
+Forest
+Swamp
+Grizzly Bears
+Predators' Hour
+Mountain x2
+Forest
+Mountain x30
+
+[Bot2 Deck]
+Mountain x9
+Lightning Bolt
+Mountain x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Predators' Hour.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Bot2.Graveyard = Lightning Bolt; Mountain; Mountain
+? Exile.Count = 0
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Lightning Bolt; Mountain; Mountain
+Exile.Count = 0

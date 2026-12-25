@@ -1,0 +1,44 @@
+# Chambered Nautilus: "becomes blocked" (CR 509.1h). Bot2 has no creature on turn 3, so the attack is unblocked: no question is
+# asked (the refused !Bot1.Accept proves it), no card is drawn (hand stays 4), and 2 combat damage goes through (20 -> 18).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Chambered Nautilus
+Island
+Island
+Island
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chambered Nautilus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chambered Nautilus > Bot2)
+Bot1.Pass
+Bot2.Pass
+!Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Life = 18

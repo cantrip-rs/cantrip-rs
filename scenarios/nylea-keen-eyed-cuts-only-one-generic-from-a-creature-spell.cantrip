@@ -1,0 +1,47 @@
+# While Nylea, Keen-Eyed is out with devotion one, Ambush Wolf ({2}{G}) costs {1}{G}. On turn 3 Bot1 spends its three Moxen on Nylea's
+# {2}{G} ability and declines the Island on top, leaving only the Forest: one mana, so the Wolf cast is refused and stays in hand.
+# A cost cut by two would cost {G} and be castable.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Jet
+Nylea, Keen-Eyed
+Plains
+Mountain
+Ambush Wolf
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nylea, Keen-Eyed.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nylea, Keen-Eyed.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Hand.Ambush Wolf.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Hand = Plains; Mountain; Ambush Wolf
+Bot1.Battlefield.Nylea, Keen-Eyed.Types = Enchantment

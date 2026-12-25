@@ -1,0 +1,11 @@
+{
+  "name": "Thought Nibbler",
+  "manaCost": "{U}",
+  "type": "Creature — Beast",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nYour maximum hand size is reduced by two.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,36 @@
+# Forgotten Harvest with no land card in Bot1's graveyard: there is nothing to exile, so Bot1 is not asked, and the target
+# gets no counter. Bot1 has no Stone Rain here; its graveyard holds no land card at its upkeep.
+[Bot1 Deck]
+Forest
+Mox Pearl
+Memnite
+Forgotten Harvest
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Forgotten Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Draw]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Exile.Count = 0

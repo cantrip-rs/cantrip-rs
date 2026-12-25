@@ -1,0 +1,53 @@
+# Sardian Avenger (CR 608.2h) counts only the artifacts its opponents control, not every permanent they control. This is the attacks-bigger
+# scenario with Bot2 also playing a Forest on turn 2. Bot2 has three artifacts (Memnite, Mox Pearl, Mox Jet) and one land, so Sardian is
+# still 4/1 when it attacks on turn 5, and Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Sardian Avenger
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Sardian Avenger.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sardian Avenger.Power = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sardian Avenger > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Sardian Avenger.Power = 4
+Bot1.Battlefield.Sardian Avenger.Toughness = 1
+Bot1.Battlefield.Sardian Avenger.Keywords = FirstStrike; Trample

@@ -1,0 +1,11 @@
+{
+  "name": "Wayta, Trainer Prodigy",
+  "manaCost": "{R}{G}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Haste\n{2}{G}, {T}: Target creature you control fights another target creature. This ability costs {2} less to activate if it targets two creatures you control.\nIf a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+  "keywords": [
+    "Haste"
+  ]
+}

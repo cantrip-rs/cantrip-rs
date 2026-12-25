@@ -1,0 +1,32 @@
+# Karmic Justice: "you may" (CR 603.5). Bot2's Disenchant destroys Bot1's Mox Jet, and Bot1 declines, so Bot2 keeps its Plains and Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Karmic Justice
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Karmic Justice.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mox Jet; Black Lotus
+Bot2.Battlefield = Plains; Mox Pearl

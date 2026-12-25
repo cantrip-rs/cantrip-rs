@@ -1,0 +1,41 @@
+# Mindbender Spores blocks Ornithopter, and Bot2 takes Ornithopter back to hand with the trigger waiting: no counters go anywhere.
+# Cast again it is a new object (CR 400.7) without counters or the granted abilities, so it untaps as usual after its next attack.
+[Bot1 Deck]
+Black Lotus
+Mindbender Spores
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mindbender Spores.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Mindbender Spores > Ornithopter)
+? Stack.Count = 1
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Mindbender Spores.Counters.Fungus = (absent)
+Bot2.Hand.Ornithopter.Cast
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block()
+[T6 Bot2.Main2]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Ornithopter.Counters.Fungus = (absent)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false

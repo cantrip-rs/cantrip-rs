@@ -1,0 +1,38 @@
+# Decimator Beetle: attacking with no creature on the defending side, its trigger's second target is optional and absent, so it removes its own -1/-1 counter and hits for its 4 power (Bot2 20 -> 16).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Decimator Beetle
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Decimator Beetle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Decimator Beetle > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Decimator Beetle.Counters.MinusOneMinusOne = (absent)

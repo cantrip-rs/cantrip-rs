@@ -1,0 +1,44 @@
+# Saproling Infestation: "whenever a player kicks a spell, you create a 1/1 Saproling". Bot1 casts Saproling Infestation on
+# turn 1 with two Gleemox. On turn 3 Bot1 kicks its own Everflowing Chalice ({2}, kicker {2}, four mana: two Gleemox and two
+# Islands), so Bot1 gets one 1/1 green Saproling token.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Saproling Infestation
+Everflowing Chalice
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Saproling Infestation.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Saproling Token.Power = 1
+? Bot1.Battlefield.Saproling Token.Toughness = 1

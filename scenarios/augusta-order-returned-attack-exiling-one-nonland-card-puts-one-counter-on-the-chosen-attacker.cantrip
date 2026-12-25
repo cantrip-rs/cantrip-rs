@@ -1,0 +1,34 @@
+# Augusta attacks with Memnite while only Bot1 has a card in its graveyard: one nonland card is exiled, and an empty graveyard
+# chooses nothing. The reflexive ability counts exactly one, so the chosen attacker gets exactly one +1/+1 counter (CR 122.1, 603.12).
+[Bot1 Deck]
+Black Lotus
+Augusta, Order Returned
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Augusta, Order Returned.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Augusta, Order Returned > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Augusta, Order Returned.Power = 1
+Bot2.Life = 17

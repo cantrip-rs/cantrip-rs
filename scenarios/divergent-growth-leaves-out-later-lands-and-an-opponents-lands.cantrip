@@ -1,0 +1,30 @@
+# Divergent Growth: "lands you control gain ..." is settled as the spell resolves (CR 611.2c). The Island Bot1 plays afterwards does not
+# have the ability, and neither does Bot2's Mountain.
+
+[Bot1 Deck]
+Forest
+Divergent Growth
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Divergent Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Island.Activate(Ability: Add one mana of any color; Color: Red)
+Bot1.Pass
+! Bot2.Battlefield.Mountain.Activate(Ability: Add one mana of any color; Color: Blue)
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = false
+Bot2.Battlefield.Mountain.Tapped = false

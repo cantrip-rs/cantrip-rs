@@ -1,0 +1,49 @@
+# Rebound (CR 115.9c): "targets only a player" asks for one target, a player. Bot2's Arc Trail (2 damage to any target,
+# 1 to any other) has Bot1 as its first target and Bot1's Memnite as its second, so Rebound is refused while Arc Trail is on the stack,
+# though Bot1 has Island and Mox Sapphire untapped. Arc Trail then deals 2 to Bot1 and kills the Memnite with its 1.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Rebound
+Memnite
+Island x18
+
+[Bot2 Deck]
+Mountain
+Mountain
+Arc Trail
+Mountain x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Arc Trail.Cast
+Bot2.Target(Bot1)
+Bot2.Target(Bot1.Battlefield.Memnite)
+! Bot1.Hand.Rebound.Cast(Stack.Arc Trail)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Memnite
+Bot1.Battlefield = Island; Mox Sapphire
+Bot2.Graveyard = Arc Trail
+Bot2.Life = 20
+Stack.Count = 0

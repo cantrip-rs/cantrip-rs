@@ -1,0 +1,55 @@
+# Gideon's Intervention with no name chosen: Shifting Woodland becomes a copy of the card in Bot1's graveyard, and it did not enter as one, so no
+# name was chosen for it. Bot2 may cast Lightning Bolt, and its damage to Bot1 is not prevented.
+
+[Bot1 Deck]
+Black Lotus
+Hypochondria
+Gideon's Intervention
+Ornithopter
+Mox Ruby
+Shock
+Shifting Woodland
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Shifting Woodland.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hypochondria.Cast
+Bot1.Battlefield.Hypochondria.Activate(Bot1; Ability: Discard a card)
+Bot1.Choose(Gideon's Intervention)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shifting Woodland.Activate(Ability: Add {G})
+Bot1.Battlefield.Shifting Woodland.Activate(Gideon's Intervention; Ability: Delirium)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon's Intervention.Types = Enchantment
+? Bot1.Battlefield.Gideon's Intervention.ChosenName = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17

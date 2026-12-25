@@ -1,0 +1,47 @@
+# Plagon, Lord of the Beach: only creatures with toughness greater than their power are counted, so Bot1 draws one card, for
+# Plagon, and none for the 2/2 Grizzly Bears.
+
+[Bot1 Deck]
+Plagon, Lord of the Beach
+Grizzly Bears
+Mox Emerald
+Forest
+Mox Sapphire
+Island
+Mox Pearl
+Lightning Bolt
+Shock
+Hill Giant
+Forest x5
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Plagon, Lord of the Beach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Lightning Bolt; Shock

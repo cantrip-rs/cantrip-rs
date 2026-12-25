@@ -1,0 +1,45 @@
+# Old Stickfingers: "When you cast this spell, reveal cards from the top of your library until you reveal X creature cards. Put all
+# creature cards revealed this way into your graveyard, then put the rest on the bottom of your library in a random order."
+# Cast for X = 2 ({2}{B}{G}, paid by the four Moxen). The reveal passes Island and Lightning Bolt, takes Grizzly Bears, passes the
+# next Island and takes Memnite. The two creatures reach the graveyard, the rest go to the bottom (library 25 - 2 = 23), and the
+# Stickfingers is a 2/2 because two creature cards are in the graveyard. Bot1's turn-3 draw (before its main phase) takes an Island
+# from the top, so the library is 22 and the hand holds three Islands.
+
+[Bot1 Deck]
+Old Stickfingers
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Island x3
+Lightning Bolt
+Grizzly Bears
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Old Stickfingers.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Memnite; Grizzly Bears
+Bot1.Battlefield.Old Stickfingers.Power = 2
+Bot1.Battlefield.Old Stickfingers.Toughness = 2
+Bot1.Library.Count = 22
+Bot1.Hand = Island; Island; Island

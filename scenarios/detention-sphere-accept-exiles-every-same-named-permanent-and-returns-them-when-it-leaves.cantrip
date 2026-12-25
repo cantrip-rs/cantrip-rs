@@ -1,0 +1,56 @@
+# Detention Sphere (old wording): "you may exile target nonland permanent not named Detention Sphere and all other permanents with the same
+# name as that permanent", and "when this enchantment leaves the battlefield, return the exiled cards". Bot1 accepts on turn 3 with Bot2's
+# Ornithopter as the target. Bot2's second Ornithopter and Bot1's own Ornithopter (same name, any controller) are exiled too. Disenchant on
+# turn 5 returns all three to their owners' control.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Ornithopter
+Detention Sphere
+Disenchant
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Detention Sphere.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile.Count = 3
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disenchant.Cast(Detention Sphere)
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Stack.Count = 0
+Bot1.Graveyard = Disenchant; Detention Sphere
+Bot1.Battlefield = Plains; Mox Pearl; Mox Sapphire; Ornithopter
+Bot2.Battlefield = Ornithopter; Ornithopter

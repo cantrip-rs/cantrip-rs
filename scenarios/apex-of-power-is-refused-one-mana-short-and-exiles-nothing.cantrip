@@ -1,0 +1,58 @@
+# Apex of Power: "Exile the top seven cards of your library. Until end of turn, you may cast spells from among them. If this spell was
+# cast from your hand, add ten mana of any one color." (CR 601.2f, 601.3). Bot1 has nine mana on turn 3 (Black Lotus three, four
+# Moxes, Sol Ring two) and the drawn card is a Mountain, so Apex of Power cannot be paid for: the cast is refused, nothing is exiled,
+# and the spell stays in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Sol Ring
+Black Lotus
+Apex of Power
+Mountain
+Lightning Bolt
+Mountain x31
+
+[Bot2 Deck]
+Mountain x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Apex of Power.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Count = 5

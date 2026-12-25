@@ -1,0 +1,60 @@
+# Isperia, Supreme Judge {2}{W}{W}{U}{U} 6/4 Sphinx, flying: "Whenever a creature attacks you or a planeswalker you control, you may draw a card." (CR 508.1, 603.2)
+# Turn 1: Island, Mox Sapphire, Mox Pearl and Black Lotus (white, three mana) pay {2}{W}{W}{U}{U} for Isperia.
+# Bot2 casts Memnite on turn 2 and attacks Bot1 with it on turn 4. Bot1 accepts the draw (hand 3 -> 4). Memnite deals 1 to Bot1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Isperia, Supreme Judge
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isperia, Supreme Judge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Life = 19
+Bot1.Battlefield.Isperia, Supreme Judge.Toughness = 4

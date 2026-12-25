@@ -1,0 +1,56 @@
+# Bot2 answers Mold Earth's trigger with Harrow, so two of them wait on the stack. "Do this only once each turn" (CR 603.2h):
+# Bot1 searches for the first that resolves and is not asked for the other.
+
+[Bot1 Deck]
+Gleemox x2
+Deep Gnome Terramancer
+Island x4
+Island x3
+Tundra
+Plains
+Plains
+Island x12
+
+[Bot2 Deck]
+Gleemox x5
+Rampant Growth
+Harrow
+Island
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Deep Gnome Terramancer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Search(Forest)
+? Stack.Count = 1
+Bot2.Hand.Harrow.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Search(Forest; Forest)
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Search(Plains)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Battlefield.Count = 4

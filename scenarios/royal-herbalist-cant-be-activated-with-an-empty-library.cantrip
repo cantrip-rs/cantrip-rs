@@ -1,0 +1,40 @@
+# Royal Herbalist's cost can't be paid with no card in the library (CR 118.3). Bot1's library holds one card on turn 3: it pays
+# for one activation (20 to 21), and a second is refused with {W}{W} in the pool.
+
+[Bot1 Deck]
+Royal Herbalist
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Royal Herbalist.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 1
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Royal Herbalist.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+? Bot1.Mana = {W}{W}
+! Bot1.Battlefield.Royal Herbalist.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 21
+Exile = Swamp

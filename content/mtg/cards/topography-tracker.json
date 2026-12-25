@@ -1,0 +1,8 @@
+{
+  "name": "Topography Tracker",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Merfolk Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a Map token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")\nIf a creature you control would explore, instead it explores, then it explores again."
+}

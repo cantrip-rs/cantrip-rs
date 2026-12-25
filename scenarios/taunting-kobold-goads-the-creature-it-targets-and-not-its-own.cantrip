@@ -1,0 +1,56 @@
+# Taunting Kobold attacks; its trigger goads the opponent creature it targets (CR 701.15a). Bot1 casts the Kobold on turn 1 with
+# its Mountain (haste is irrelevant: it waits to attack on turn 4), and Bot2 and Bot3 each have an Ornithopter by then. Bot1's own
+# Ornithopter and the Kobold itself are refused as targets (the text says "an opponent controls"); Bot3's Ornithopter is goaded by
+# Bot1, and Bot2's is not, since only the one chosen creature is goaded.
+
+[Bot1 Deck]
+Taunting Kobold
+Mountain
+Ornithopter
+Mountain x16
+
+[Bot2 Deck]
+Ornithopter
+Forest x18
+
+[Bot3 Deck]
+Ornithopter
+Forest x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Taunting Kobold.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Taunting Kobold.Keywords = Haste
+Bot1.Attack(Taunting Kobold > Bot2)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Taunting Kobold)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot3.Battlefield.Ornithopter.GoadedBy = Bot1
+Bot2.Battlefield.Ornithopter.GoadedBy = (absent)
+Bot1.Battlefield.Ornithopter.GoadedBy = (absent)
+Bot1.Battlefield.Taunting Kobold.GoadedBy = (absent)

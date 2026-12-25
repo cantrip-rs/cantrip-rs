@@ -1,0 +1,8 @@
+{
+  "name": "Pondering Mage",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, look at the top three cards of your library, then put them back in any order. You may shuffle. Draw a card."
+}

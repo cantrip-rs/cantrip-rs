@@ -1,0 +1,32 @@
+# A search for a card with a stated quality may find none (CR 701.23b): Bot1 accepts, takes no enchantment though Ghostly Prison
+# is there, and shuffles.
+
+[Bot1 Deck]
+Gleemox x4
+Zur the Enchanter
+Island x4
+Ghostly Prison
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Zur the Enchanter.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Attack(Zur the Enchanter > Bot2)
+Bot1.Accept
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Searches = 1
+Bot1.Shuffles = 1

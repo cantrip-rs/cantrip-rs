@@ -1,0 +1,43 @@
+# Vertigo Spawn is on the battlefield but does not block Bot2's attacking Brushstrider (vigilance): no block trigger happens, so Brushstrider is not tapped by it, and its three damage reaches Bot1 (CR 509.1, 603.2).
+[Bot1 Deck]
+Vertigo Spawn
+Mox Sapphire
+Island
+Plains x20
+[Bot2 Deck]
+Brushstrider
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vertigo Spawn.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Brushstrider.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Brushstrider > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Brushstrider.Tapped = false
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield.Brushstrider.Tapped = false

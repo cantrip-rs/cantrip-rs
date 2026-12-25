@@ -1,0 +1,54 @@
+# Nefashu: "up to five target creatures" may be one. Bot2's Ornithopter (0/2) is the one target: it gets -1/-1 as the attack trigger
+# resolves, so it is -1/1 on turn 13 and survives. "Until end of turn" (CR 611.2a): on Bot2's turn 14 it is back to 0/2. The
+# library is listed top first: Bot1's opening hand is six Swamps and Nefashu, as in the five-target scenario.
+
+[Bot1 Deck]
+Swamp x6
+Nefashu
+Swamp x23
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Hand.Nefashu.Cast
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Nefashu > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Bot2.Life = 15
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Toughness = 2

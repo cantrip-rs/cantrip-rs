@@ -1,0 +1,47 @@
+# Skullwinder with two opponents: Bot1 may not choose itself, and chooses Bot3 over Bot2. Bot3 returns its Memnite, and Bot2, whose
+# Black Lotus was there to return too, keeps it in its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Skullwinder
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Bot3 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Lightning Bolt.Cast(Memnite)
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Skullwinder.Cast
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Black Lotus.Colors.Count = 0
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Black Lotus
+Bot3.Hand.Memnite.Power = 1
+Bot3.Graveyard = Lightning Bolt
+Bot1.Battlefield.Skullwinder.Power = 1

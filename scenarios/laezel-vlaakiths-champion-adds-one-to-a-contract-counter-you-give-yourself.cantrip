@@ -1,0 +1,52 @@
+# Lae'zel adds one of "each of those kinds of counters" put on yourself (CR 122.1, 614.1a), a contract counter too. Bot2 signed Miss
+# Highwater's contract on turn 3; proliferating itself with Atomize on turn 4, it would put one more, so it puts two: three in all.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Miss Highwater
+Island x20
+
+[Bot2 Deck]
+Forest x8
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Lae'zel, Vlaakith's Champion
+Atomize
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Miss Highwater.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T4 Bot2.Main1]
+? Bot2.Contract = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Lae'zel, Vlaakith's Champion.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Atomize.Cast(Miss Highwater)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Contract = 3

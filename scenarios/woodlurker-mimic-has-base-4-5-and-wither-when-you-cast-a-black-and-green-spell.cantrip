@@ -1,0 +1,47 @@
+# Woodlurker Mimic (2/1, {1}{B/G}): "Whenever you cast a spell that's both black and green" (CR 105.2b, 603.2, 613.4b, 702.80a). Turn 3:
+# Forest and Swamp pay for the Mimic. Turn 5: Bogwater Lumaret ({B}{G}, black and green) is cast: the Mimic is 4/5 with wither. Turn 7 it
+# is back to 2/1.
+
+[Bot1 Deck]
+Forest
+Swamp
+Woodlurker Mimic
+Bogwater Lumaret
+Forest
+Swamp
+Forest
+Swamp x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Woodlurker Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodlurker Mimic.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bogwater Lumaret.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodlurker Mimic.Power = 4
+? Bot1.Battlefield.Woodlurker Mimic.Toughness = 5
+? Bot1.Battlefield.Woodlurker Mimic.Keywords = Wither
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Woodlurker Mimic.Power = 2
+? Bot1.Battlefield.Woodlurker Mimic.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Woodlurker Mimic.Power = 2

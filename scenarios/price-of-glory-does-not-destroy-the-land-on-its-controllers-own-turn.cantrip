@@ -1,0 +1,32 @@
+# Price of Glory: a land tapped on its own controller's turn triggers nothing ("if it's not that player's turn" is false).
+# Bot2 taps its Island on Bot2's turn 2 and Bot1 taps its Mountain on Bot1's turn 3; each land stays, and no trigger is
+# on the stack after either tap (CR 603.4).
+[Bot1 Deck]
+Price of Glory
+Black Lotus
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Price of Glory.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard =
+Bot1.Graveyard = Black Lotus

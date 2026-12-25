@@ -1,0 +1,8 @@
+{
+  "name": "Basalt Ravager",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Giant Wizard",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals X damage to any target, where X is the greatest number of creatures you control that have a creature type in common."
+}

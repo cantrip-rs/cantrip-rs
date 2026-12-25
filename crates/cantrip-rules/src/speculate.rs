@@ -496,7 +496,7 @@ pub(crate) struct Trial {
     card: ObjectId,
     terms: cantrip_api::CastTerms,
     own_text: bool,
-    effect_words: Option<(ObjectId, Words, u32)>,
+    effect_words: Option<crate::EffectText>,
     check: crate::StateCheck,
 }
 

@@ -1,0 +1,45 @@
+# Cartographer's Hawk: the return is not optional, so the Hawk goes back to hand when it deals combat damage to a player with more lands.
+# Bot1 declines the "you may search" part: nothing enters the battlefield, and a declined search shuffles nothing.
+
+[Bot1 Deck]
+Cartographer's Hawk
+Mox Pearl
+Mox Sapphire
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Plains x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cartographer's Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Cartographer's Hawk > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Pearl; Mox Sapphire
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 10
+Bot1.Shuffles = 0

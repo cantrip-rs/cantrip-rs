@@ -1,0 +1,36 @@
+# Militia Bugler: of the top four, Serra Angel (power 4) and Hill Giant (power 3) are refused; Bot1 takes Grizzly Bears (power 2).
+# The library goes from six cards to five, the other three go to the bottom.
+
+[Bot1 Deck]
+Militia Bugler
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Serra Angel
+Savannah Lions
+Hill Giant
+Grizzly Bears
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Militia Bugler.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Serra Angel)
+! Bot1.Choose(Hill Giant)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Library.Count = 5

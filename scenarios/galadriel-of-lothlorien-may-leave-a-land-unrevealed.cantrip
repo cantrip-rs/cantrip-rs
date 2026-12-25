@@ -1,0 +1,49 @@
+# Galadriel of Lothlórien's second ability is a "may": after the scry Bot1 keeps Forest on top and declines, so nothing is revealed and
+# Forest stays in the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Galadriel of Lothlórien
+Memnite
+Birthday Escape
+Island
+Swamp
+Forest
+Counterspell
+Lightning Bolt
+Island x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Galadriel of Lothlórien.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest; Counterspell; Lightning Bolt | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Revealed = (absent)
+Bot1.Battlefield.Forest = (absent)
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 9

@@ -1,0 +1,63 @@
+# Xira, the Golden Sting: "When that creature dies, if it has an egg counter on it, draw a card and create a 1/1 black
+# Insect creature token with flying." The delayed ability does not need Xira (CR 603.7). Bot1 bolts Savannah Lions,
+# which has the egg counter, and Bot2 bolts Xira in response, so Xira dies first. Bot1 still draws (library 12 -> 11)
+# and makes the Insect.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Ruby
+Mox Emerald
+Xira, the Golden Sting
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Mox Ruby
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Xira, the Golden Sting.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xira, the Golden Sting > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Xira, the Golden Sting)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Xira, the Golden Sting
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Battlefield.Insect Token.Power = 1
+Bot2.Life = 17

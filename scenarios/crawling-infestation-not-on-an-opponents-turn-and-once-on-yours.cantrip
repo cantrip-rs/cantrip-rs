@@ -1,0 +1,55 @@
+# Crawling Infestation ({2}{G}): "from anywhere during your turn" and "This ability triggers only once each turn." Bot1 sacrifices a creature
+# to Ashnod's Altar on Bot2's turn: nothing. On turn 3 it declines to mill, sacrifices Memnite: one Insect; then Phyrexian Walker in the same
+# turn: nothing more. A creature that dies is a creature card put into the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Crawling Infestation
+Ashnod's Altar
+Ornithopter
+Memnite
+Phyrexian Walker
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Crawling Infestation.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ornithopter)
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Ornithopter; Black Lotus; Black Lotus
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Phyrexian Walker)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Insect Token.Power = 1
+Bot1.Battlefield.Insect Token.Toughness = 1
+Bot1.Battlefield.Insect Token.Colors = Green

@@ -1,0 +1,11 @@
+{
+  "name": "Fearless Pup",
+  "manaCost": "{R}",
+  "type": "Creature — Wolf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "First strike\nBoast — {2}{R}: This creature gets +2/+0 until end of turn. (Activate only if this creature attacked this turn and only once each turn.)",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

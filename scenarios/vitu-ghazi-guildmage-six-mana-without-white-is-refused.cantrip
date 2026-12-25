@@ -1,0 +1,58 @@
+# Vitu-Ghazi Guildmage: "{4}{G}{W}: Create a 3/3 green Centaur creature token." On turn 3 Bot1 taps six Gleemox for six mana with no white
+# (Green, Blue, Red, Black, Green, Red). The ability needs {W}, so it is refused and no Centaur is made (CR 602.2, 118.3). Turn 1 casts the
+# Guildmage ({G}{W}) with a green and a white Gleemox. Bot1 has six Gleemox and the Guildmage: seven permanents, no Centaur.
+
+[Bot1 Deck]
+Vitu-Ghazi Guildmage
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Vitu-Ghazi Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+! Bot1.Battlefield.Vitu-Ghazi Guildmage.Activate(Ability: Create a 3/3; Mana: short)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Centaur Token = (absent)
+Bot1.Battlefield.Vitu-Ghazi Guildmage.Power = 2

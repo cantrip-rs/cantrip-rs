@@ -29,7 +29,7 @@ fn promise(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             g.add_effect(
                 item.object,
                 id,
-                EffectKind::CantAttackPlayer { player: item.controller, planeswalkers: true },
+                EffectKind::CantAttackPlayer { player: item.controller, planeswalkers: true, battles: false },
                 Duration::WhileCounter(CounterKind::Vow),
             );
         }

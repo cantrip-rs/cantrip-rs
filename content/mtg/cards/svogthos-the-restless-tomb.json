@@ -1,0 +1,5 @@
+{
+  "name": "Svogthos, the Restless Tomb",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{3}{B}{G}: Until end of turn, this land becomes a black and green Plant Zombie creature with \"This creature's power and toughness are each equal to the number of creature cards in your graveyard.\" It's still a land."
+}

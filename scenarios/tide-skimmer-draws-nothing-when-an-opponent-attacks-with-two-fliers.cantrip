@@ -1,0 +1,36 @@
+# Tide Skimmer: "Whenever you attack with two or more creatures with flying, draw a card." Bot2 attacks Bot1 with two Ornithopters: the
+# attacking player is not Tide Skimmer's controller, so nothing triggers. Bot1's library: 13 -> 12 (turn 3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Tide Skimmer
+Island x17
+
+[Bot2 Deck]
+Ornithopter x2
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tide Skimmer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1; Ornithopter > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Life = 20

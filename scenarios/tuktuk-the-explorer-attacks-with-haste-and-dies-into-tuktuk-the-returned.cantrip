@@ -1,0 +1,46 @@
+# Tuktuk the Explorer has haste, so it attacks for 1 on the turn it is cast (CR 702.10b). Lightning Bolt kills it on turn 2, and
+# Bot1 gets Tuktuk the Returned, a legendary 5/5 colorless Goblin Golem artifact creature token (CR 111.4).
+
+[Bot1 Deck]
+Black Lotus
+Tuktuk the Explorer
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tuktuk the Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Tuktuk the Explorer > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tuktuk the Explorer)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Tuktuk the Returned
+Bot1.Battlefield.Tuktuk the Returned.Token = true
+Bot1.Battlefield.Tuktuk the Returned.Power = 5
+Bot1.Battlefield.Tuktuk the Returned.Toughness = 5
+Bot1.Battlefield.Tuktuk the Returned.Colors = (absent)
+Bot1.Battlefield.Tuktuk the Returned.Types = Artifact; Creature
+Bot1.Battlefield.Tuktuk the Returned.Subtypes = Goblin; Golem
+Bot1.Battlefield.Tuktuk the Returned.Supertypes = Legendary
+Bot1.Battlefield.Tuktuk the Returned.Keywords = (absent)
+Bot1.Graveyard = Tuktuk the Explorer; Black Lotus

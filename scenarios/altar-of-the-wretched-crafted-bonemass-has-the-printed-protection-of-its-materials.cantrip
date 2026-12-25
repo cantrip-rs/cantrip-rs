@@ -1,0 +1,44 @@
+# Altar of the Wretched is crafted with Baneslayer Angel: Wretched Bonemass has her flying, first strike and lifelink, and "the same is
+# true for protection": from Demons and from Dragons (CR 702.16a), read of the card in exile.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Altar of the Wretched
+Baneslayer Angel
+Mox Jet
+Swamp
+Swamp
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Baneslayer Angel.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Altar of the Wretched.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Altar of the Wretched.Activate(Ability: Craft)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Choose(Baneslayer Angel)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Wretched Bonemass.Keywords = FirstStrike; Flying; Lifelink
+
+[Expect]
+Bot1.Battlefield.Wretched Bonemass.ProtectionFromSubtypes = Demon; Dragon

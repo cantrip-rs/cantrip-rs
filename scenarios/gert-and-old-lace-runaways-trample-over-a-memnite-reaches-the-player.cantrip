@@ -1,0 +1,39 @@
+# Gert and Old Lace, Runaways (4/3 trample): on turn 3 it attacks, Memnite (1/1) blocks, and the 3 excess damage tramples over to Bot2
+# (20 -> 17). Bot1 declines the enters discard, so no search happens.
+[Bot1 Deck]
+Gert and Old Lace, Runaways
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Grizzly Bears
+Island
+Island
+Forest x3
+[Bot2 Deck]
+Memnite
+Swamp x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gert and Old Lace, Runaways.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Gert and Old Lace, Runaways > Bot2)
+Bot2.Block(Memnite > Gert and Old Lace, Runaways)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

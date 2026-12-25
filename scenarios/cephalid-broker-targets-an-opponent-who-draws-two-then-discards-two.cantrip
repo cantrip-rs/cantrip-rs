@@ -1,0 +1,56 @@
+# Cephalid Broker targeting Bot2: Bot2 draws two cards and then chooses two cards of its whole hand to discard together.
+# Bot2 holds Swamp and five Islands from its opening hand and its turn-2 draw is Lightning Bolt (it plays an Island), so before
+# the activation it holds seven cards. On turn 3 it draws two Islands and discards the Swamp and one Island it chose (CR 121.1,
+# 701.9). Bot1 draws nothing from it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Cephalid Broker
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cephalid Broker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cephalid Broker.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Swamp; Island)
+[Expect]
+Bot1.Battlefield.Cephalid Broker.Tapped = true
+Bot2.Graveyard = Island; Swamp
+Bot2.Hand.Count = 7
+Bot1.Hand = Island; Island; Island
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,49 @@
+# Seal from Existence exiles one of the two Goblin tokens of Bot2's Dragon Fodder. A token in exile ceases to exist (CR 111.7, 111.8), so when
+# Disenchant destroys the enchantment on turn 5 it does not come back.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Ruby
+Seal from Existence
+Disenchant
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Dragon Fodder
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Seal from Existence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mountain; Mox Ruby; Goblin Token
+? Exile.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Seal from Existence)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Disenchant; Seal from Existence
+Bot2.Battlefield = Mountain; Mox Ruby; Goblin Token

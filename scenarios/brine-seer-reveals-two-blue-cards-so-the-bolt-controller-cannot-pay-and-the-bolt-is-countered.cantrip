@@ -1,0 +1,62 @@
+# Brine Seer ({3}{U}) cast on turn 1 with three Moxen and an Island. On turn 3 Bot2 casts Lightning Bolt at the Seer, then Bot1 responds with the Seer's
+# {2}{U}, {T} ability, paid with three Moxen, targeting the Bolt. Bot1 reveals Counterspell and Opt (two blue cards in hand), so Bot2 must pay {2} for the
+# Bolt to survive; Bot2 has one Mountain, already tapped for the Bolt, and declines. The Bolt is countered (CR 701.6) and goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Brine Seer
+Counterspell
+Opt
+Memnite
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brine Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brine Seer)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Brine Seer.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Counterspell; Opt)
+? Bot1.Revealed = Counterspell; Opt
+! Bot2.PayCost
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Brine Seer.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Life = 20

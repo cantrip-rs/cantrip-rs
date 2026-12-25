@@ -36,6 +36,16 @@ pub fn exile_with_that_many_time_counters(g: &mut dyn Game, card: ObjectId, coun
     Some(exiled)
 }
 
+/// `exile_with_time_counters` for the cards or the permanent one instruction exiles, together (CR 101.4): each card a dead merged
+/// permanent became (CR 731.3c), or a creature still on the battlefield. The objects in exile, each with `count` time counters;
+/// a replacement effect may have sent one elsewhere. Epochrasite and Sinister Concierge print it.
+pub fn exile_all_with_time_counters(g: &mut dyn Game, objects: &[ObjectId], count: i32) -> Vec<ObjectId> {
+    let exiled: Vec<ObjectId> = g.exile_all(objects).into_iter().filter(|&card| g.obj(card).zone.is(ZoneKind::Exile)).collect();
+    let counters: Vec<(ObjectId, CounterKind, i32)> = exiled.iter().map(|&card| (card, CounterKind::Time, count)).collect();
+    g.add_counters_together(&counters);
+    exiled
+}
+
 /// "If it doesn't have suspend, it gains suspend" (CR 702.62a, 611.2a), of a card in exile: for as long as it stays there; a card
 /// that has suspend already keeps its own. `source` is what gives it. Taigam's spell, the cards The Tenth Doctor, The Parting of
 /// the Ways and The Wedding of River Song exile.

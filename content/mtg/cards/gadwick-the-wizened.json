@@ -1,0 +1,8 @@
+{
+  "name": "Gadwick, the Wizened",
+  "manaCost": "{X}{U}{U}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Gadwick enters, draw X cards.\nWhenever you cast a blue spell, tap target nonland permanent an opponent controls."
+}

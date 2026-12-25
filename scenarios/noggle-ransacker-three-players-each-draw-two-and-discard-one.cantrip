@@ -1,0 +1,33 @@
+# Noggle Ransacker: in a three-player game every player, not only the controller and one opponent, draws two cards and discards one
+# at random (CR 121.2c, 701.9b). Every hand holds only Islands, so what is left does not depend on the random choice.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Sapphire
+Noggle Ransacker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Noggle Ransacker.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Island
+Bot2.Hand.Count = 8
+Bot2.Graveyard = Island
+Bot3.Hand.Count = 8
+Bot3.Graveyard = Island

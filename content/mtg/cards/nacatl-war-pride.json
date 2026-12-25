@@ -1,0 +1,8 @@
+{
+  "name": "Nacatl War-Pride",
+  "manaCost": "{3}{G}{G}{G}",
+  "type": "Creature — Cat Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature must be blocked by exactly one creature if able.\nWhenever this creature attacks, create X tokens that are copies of it and that are tapped and attacking, where X is the number of creatures defending player controls. Exile the tokens at the beginning of the next end step."
+}

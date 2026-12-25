@@ -1,0 +1,8 @@
+{
+  "name": "Revenant Patriarch",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Spirit",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, if {W} was spent to cast it, target player skips their next combat phase.\nThis creature can't block."
+}

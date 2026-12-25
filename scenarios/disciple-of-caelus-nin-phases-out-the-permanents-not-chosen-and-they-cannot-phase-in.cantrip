@@ -1,0 +1,77 @@
+# Disciple of Caelus Nin, {4}{W}, 3/4: "When this creature enters, starting with you, each player chooses up to five permanents they
+# control. All permanents other than this creature that weren't chosen this way phase out. Permanents can't phase in." Three players
+# (CR 702.26). Bot2 has six Mox Pearls on turn 2 and keeps five; the sixth phases out. Bot3 has one Island, kept. Bot1 pays
+# five with a Black Lotus (white) and two Islands on turn 4. On turn 5 Bot2's untap step does not phase the Mox back in.
+
+[Bot1 Deck]
+Island
+Island
+Black Lotus
+Disciple of Caelus Nin
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island x18
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 6
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Disciple of Caelus Nin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Island; Island#2)
+! Bot2.Choose(Mox Pearl; Mox Pearl#2; Mox Pearl#3; Mox Pearl#4; Mox Pearl#5; Mox Pearl#6)
+Bot2.Choose(Mox Pearl; Mox Pearl#2; Mox Pearl#3; Mox Pearl#4; Mox Pearl#5)
+Bot3.Choose(Island)
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 5
+? Bot2.PhasedOut.Count = 1
+? Bot3.PhasedOut.Count = 0
+? Bot1.PhasedOut.Count = 0
+[T5 Bot2.Main1]
+? Bot2.PhasedOut.Count = 1
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot2
+Bot2.PhasedOut.Count = 1
+Bot3.PhasedOut.Count = 0

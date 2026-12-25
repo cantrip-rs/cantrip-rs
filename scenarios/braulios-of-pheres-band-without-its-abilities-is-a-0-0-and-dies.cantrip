@@ -1,0 +1,54 @@
+# Braulios of Pheres Band with its characteristic-defining ability (CR 604.3) gone, from Enchanted River's Grasp ("Enchanted creature
+# loses all abilities"), is a 0/0 with nothing to add: state-based actions put it into the graveyard (CR 704.5f), and the Aura goes
+# with it (CR 704.5m). On turn 3 Bot1 has Plains and Forest, so Braulios is 2/2 before the Grasp; Giant Growth stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Plains
+Braulios of Pheres Band
+Giant Growth
+Enchanted River's Grasp
+Forest
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Braulios of Pheres Band.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Braulios of Pheres Band.Power = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Enchanted River's Grasp.Cast(Braulios of Pheres Band)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Braulios of Pheres Band = (absent)
+Bot1.Battlefield.Enchanted River's Grasp = (absent)
+Bot1.Hand.Count = 1

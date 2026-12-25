@@ -1,0 +1,50 @@
+# Jor Kadeen, First Goldwarden, "gets +X/+X, where X is the number of equipped creatures you control. Then if its power is 4 or
+# greater, draw a card" (CR 608.2c). With no Equipment at all, X is 0: Jor attacks as a 2/2, deals 2, and its power is under 4, so
+# the trigger draws nothing. Bot1's hand is 5 at the attack: the opening seven less three played, plus the turn 3 draw.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Sol Ring
+Jor Kadeen, First Goldwarden
+Skullclamp
+Bloodforged Battle-Axe
+Ornithopter
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jor Kadeen, First Goldwarden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jor Kadeen, First Goldwarden > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Jor Kadeen, First Goldwarden.Power = 2

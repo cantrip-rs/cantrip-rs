@@ -1,0 +1,11 @@
+{
+  "name": "Hydromorph Gull",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Elemental Bird",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{U}, Sacrifice this creature: Counter target spell that targets a creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

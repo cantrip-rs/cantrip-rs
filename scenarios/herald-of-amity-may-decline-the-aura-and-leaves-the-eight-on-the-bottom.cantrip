@@ -1,0 +1,52 @@
+# Herald of Amity: "You may cast an Aura spell from among them without paying its mana cost." Bot1 declines the free cast of Holy Strength:
+# all eight cards, the Aura included, go to the bottom of the library in a random order, so nothing is left exiled, no Aura is on the
+# battlefield, and the Herald stays a 2/2 that does not get any bonus when it attacks on turn 3.
+
+[Bot1 Deck]
+Herald of Amity
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Plains
+Plains
+Holy Strength
+Dead Weight
+Island x6
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Herald of Amity.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Attack(Herald of Amity)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of Amity.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Herald of Amity.Power = 2
+Bot1.Battlefield.Herald of Amity.Toughness = 2
+Exile.Count = 0
+Bot2.Life = 18

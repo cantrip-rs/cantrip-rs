@@ -1,0 +1,27 @@
+# "From the battlefield": Entomb puts Gaea's Touch into Bot1's graveyard from the library, which is no reason for the Kami to return.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Entomb
+Island x20
+Kami of Transience
+Gaea's Touch
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Kami of Transience)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Gaea's Touch)
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Entomb; Gaea's Touch; Entomb; Kami of Transience; Black Lotus

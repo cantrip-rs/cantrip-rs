@@ -1,0 +1,42 @@
+# Martyr of Ashes with X 0: no card needs to be revealed, so with no red card in hand the ability is activated all the same. It
+# is sacrificed and deals 0 damage to Bot2's Memnite. X 1 is refused, as Bot1's hand holds only Islands.
+
+[Bot1 Deck]
+Martyr of Ashes
+Mox Ruby
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Martyr of Ashes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Martyr of Ashes.Activate(X: 0)
+! Bot1.Battlefield.Martyr of Ashes.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Martyr of Ashes
+Bot2.Battlefield = Memnite
+Bot2.Battlefield.Memnite.Damage = 0

@@ -1,0 +1,40 @@
+# Rampart Architect: "Whenever this creature enters or attacks, create a 1/3 white Wall creature token with defender." Bot1 casts it on
+# turn 1 with four Gleemox (one Wall on entering). On turn 3 it attacks into Bot2, which has no creature: the attack trigger makes a
+# second Wall, which is not attacking, and the Architect's 3 combat damage reaches Bot2. Board: four Gleemox, the Architect, two Walls.
+
+[Bot1 Deck]
+Gleemox x4
+Rampart Architect
+Plains x2
+Mountain
+Island
+Mountain
+Island
+Plains x2
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Rampart Architect.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Rampart Architect > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 7

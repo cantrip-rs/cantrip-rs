@@ -43,7 +43,7 @@ pub fn plus_one_counters_applies(
 pub fn double_counters_applies(proposal: &Proposal, asker: &Asker) -> bool {
     match proposal {
         Proposal::Counters(c) => c.putter == asker.controller && c.counts.iter().any(|&n| n > 0),
-        Proposal::PlayerCounters(c) => c.putter == asker.controller && (c.poison > 0 || c.energy > 0 || c.experience > 0 || c.rad > 0),
+        Proposal::PlayerCounters(c) => c.putter == asker.controller && c.counts().iter().any(|&n| n > 0),
         _ => false,
     }
 }
@@ -57,10 +57,9 @@ pub fn double_counters_apply(proposal: &mut Proposal) {
             }
         }
         Proposal::PlayerCounters(c) => {
-            c.poison *= 2;
-            c.energy *= 2;
-            c.experience *= 2;
-            c.rad *= 2;
+            for n in c.counts_mut() {
+                *n *= 2;
+            }
         }
         _ => {}
     }
@@ -96,6 +95,20 @@ pub fn tokens_under_your_control(_: &dyn Query, asker: &Asker, proposal: &Propos
 pub fn artifact_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     tokens_under_your_control(q, asker, proposal)
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Artifact))
+}
+
+/// "If you would create one or more Treasure tokens" (CR 111.2, 614.1a): the player who creates a token is its controller, so
+/// whose they would be, and what they would be as created - a copy that is a Treasure counts (CR 707.2). The condition of Xorn
+/// and Jolene, the Plunder Queen, with `plus_a_treasure`. `tokens_under_your_control`, narrowed to Treasures.
+pub fn treasure_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    tokens_under_your_control(q, asker, proposal)
+        && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).has_subtype(Subtype::Treasure))
+}
+
+/// "... instead create those tokens plus an additional Treasure token" (CR 614.1a): one Treasure (CR 111.10a) more in the same
+/// event (`plus_one`). Xorn and Jolene, the Plunder Queen print it; each lists `tokens::TREASURE` in its `EXTRA`.
+pub fn plus_a_treasure(q: &dyn Query, me: &Asker, _: &TokenCreation) -> Vec<Plus> {
+    vec![plus_one(q, me, &crate::tokens::TREASURE)]
 }
 
 /// "... those tokens plus a [token] are created instead" (CR 614.1a): one `token` for the event (`Plus::one`), the token
@@ -216,6 +229,32 @@ pub fn owners_hand_instead_apply(q: &dyn Query, _: &Asker, proposal: &mut Propos
 pub const BUYBACK: ReplacementDef = replacement(ReplacementKind::ZoneChange, buyback_applies, owners_hand_instead_apply, "returned to its owner's hand by buyback")
     .own_everywhere();
 
+/// "If a spell or ability an opponent controls causes you to discard this card" (CR 614.1a, 701.9a) as the `applies` of a
+/// `replacement(ReplacementKind::ZoneChange, ..)` on the card itself: the discard of this card, from its owner's hand, that a spell
+/// or ability an opponent of its owner controls causes (`Query::effect_controller`) - a replacement effect's discard being caused by
+/// that effect's controller (CR 609.1: an opponent's Chains of Mephistopheles replacing a draw of its owner's own spell). Its own
+/// discard cost, a spell or ability its owner controls, or the turn's cleanup leave it to go to the graveyard. Wilt-Leaf Liege and
+/// Obstinate Baloth print it.
+pub fn opponent_causes_discard_of_this(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z)
+        if z.object == asker.source
+            && z.reason == ZoneReason::Discard
+            && z.from.is(ZoneKind::Hand)
+            && z.to.is(ZoneKind::Graveyard)
+            && q.effect_controller().is_some_and(|by| q.state().opponents(q.obj(asker.source).owner).any(|opponent| opponent == by)))
+}
+
+/// "... put it onto the battlefield instead of putting it into your graveyard" (CR 614.1a) as the `apply` of a
+/// `replacement(ReplacementKind::ZoneChange, ..)`: the object enters the battlefield in place of the graveyard, under its owner's
+/// control (CR 110.2). Wilt-Leaf Liege and Obstinate Baloth print it, with `opponent_causes_discard_of_this` as the `applies`.
+pub fn put_onto_the_battlefield_instead_apply(q: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        let owner = q.obj(z.object).owner;
+        z.to = Zone::BATTLEFIELD;
+        z.controller = owner;
+    }
+}
+
 /// "If this creature would die" (CR 614.1a, 700.4) as a permanent's own replacement: this permanent moving from the
 /// battlefield to a graveyard, however it would - destroyed, sacrificed, or put there by a state-based action. Firestorm
 /// Phoenix, Gloomshrieker, Gravebane Zombie and Nissa's Chosen print it.
@@ -242,6 +281,37 @@ pub fn exile_instead_linked_apply(q: &dyn Query, asker: &Asker, proposal: &mut P
     if let Proposal::ZoneChange(z) = proposal {
         z.exiled_with = Some(q.linked_to(asker));
     }
+}
+
+/// The spell's card going to a graveyard as the last step of its resolution (CR 608.2n); one countered, by an effect or by the
+/// game rules for want of a legal target, goes to the graveyard as usual (CR 701.6a, 608.2b).
+fn it_would_go_to_a_graveyard_as_it_resolves(_: &dyn Query, _: &Asker, spell: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z)
+        if z.object == spell && z.is_card && z.to.is(ZoneKind::Graveyard) && z.reason == ZoneReason::Resolve)
+}
+
+fn exile_instead_linked_apply_granted(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    exile_instead_linked_apply(q, asker, proposal);
+}
+
+/// "Exile it instead of putting it into a graveyard as it resolves" (CR 614.1a, 607.2b), of a spell a triggered ability is about, by
+/// a permanent with an ability that refers to the cards exiled with it. List it first among the card's `granted_replacements` and
+/// make the effect with `exile_it_with_this_as_it_resolves`. Rod of Absorption and River Song's Diary print it.
+pub const EXILED_WITH_THIS_AS_IT_RESOLVES: GrantedReplacementDef = granted_replacement(
+    ReplacementKind::ZoneChange,
+    it_would_go_to_a_graveyard_as_it_resolves,
+    exile_instead_linked_apply_granted,
+    "exiled instead of put into a graveyard",
+)
+.text("exile it instead of putting it into a graveyard as it resolves.");
+
+/// Makes the resolving ability's card's first granted replacement (`EXILED_WITH_THIS_AS_IT_RESOLVES`) about the spell the ability is
+/// about, for as long as that spell is on the stack (CR 611.2c). Rod of Absorption and River Song's Diary use it.
+pub fn exile_it_with_this_as_it_resolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(spell) = item.subject else { return Ok(()) };
+    let effect = EffectKind::Replacement { card: item.ability.card, index: 0, to: Target::None, into: Target::None, value: 0 };
+    g.add_effect(item.object, spell, effect, Duration::Indefinite);
+    Ok(())
 }
 
 /// "If a card would be put into an opponent's graveyard from anywhere" (CR 614.1a, 400.3): a card, not a token or a copy of a
@@ -494,8 +564,8 @@ pub const OPPONENTS_LOSE_LIFE_INSTEAD_OF_GAINING: ReplacementDef =
 /// Awe Strike example). A loss that is no damage's result - an effect's, a cost's - is not about damage (the rulings), and a
 /// player who already has less than N is dealt damage as normal (Fortune Thief's, Sustaining Spirit's and Elderscale Wurm's
 /// rulings). A card with a condition ("if you control a creature", Worship; "as long as you have 7 or more life", Elderscale
-/// Wurm; "until end of turn", Angel's Grace) asks it first, then this. Ali from Cairo, Fortune Thief, Sustaining Spirit,
-/// Worship, Angel's Grace and Serra the Benevolent's emblem print it at 1, Elderscale Wurm at 7.
+/// Wurm; "until end of turn", Angel's Grace) asks it first, then this. Ali from Cairo, Angel of Grace, Fortune Thief, Sustaining
+/// Spirit, Worship, Angel's Grace and Serra the Benevolent's emblem print it at 1, Elderscale Wurm at 7.
 pub fn damage_would_reduce_your_life_below<const N: i32>(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     let Proposal::LifeChange(l) = proposal else { return false };
     let life = i64::from(q.state().player(l.player).life);
@@ -535,6 +605,12 @@ fn damage_to_you_and_your_other_permanents(q: &dyn Query, asker: &Asker, proposa
             Target::Object(id) => id != asker.source && q.is_on_battlefield(id) && q.controller(id) == asker.controller,
             _ => false,
         }
+}
+
+/// "All damage that would be dealt to you" (CR 614.1a, 120.3): damage above zero to the ability's controller, from any source, combat or
+/// not. Empyrial Archangel and With Great Power redirect it.
+pub fn damage_to_you(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(d) if d.amount > 0 && d.target == Target::Player(asker.controller))
 }
 
 /// "... is dealt to this creature instead."
@@ -620,6 +696,15 @@ pub fn double_that_damage(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     }
 }
 
+/// "If ... would deal damage ..., [do something] instead" (CR 614.1a, 614.6): the damage is not dealt, so there is no lifelink and no
+/// damage trigger. It is replaced, not prevented, so damage that can't be prevented is replaced all the same (CR 615.12). What is
+/// done instead is the replacement's `then`. Soul-Scar Mage and Force Bubble (counters instead) print it.
+pub fn damage_is_not_dealt(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.amount = 0;
+    }
+}
+
 /// "The next time [this creature] would deal combat damage this turn" (CR 510.2, 614.1a): a lasting replacement effect made about
 /// that creature applies to the combat damage it deals, whomever it is dealt to; the card makes it `.once()`. Goblin Psychopath
 /// and Impulsive Maneuvers print it.
@@ -656,6 +741,14 @@ fn reveal_and_shuffle_into_library(q: &dyn Query, _: &Asker, proposal: &mut Prop
 pub const REVEAL_AND_SHUFFLE_INTO_LIBRARY_INSTEAD_OF_GRAVEYARD: ReplacementDef =
     replacement(ReplacementKind::ZoneChange, this_would_be_put_into_a_graveyard, reveal_and_shuffle_into_library, "shuffles it into its owner's library")
         .own_everywhere();
+
+/// "If [this card] would be put into a graveyard from anywhere, exile it instead." The back face of a card with disturb
+/// (CR 702.146) prints it: Gutter Shortcut, Distracting Geist's Clever Distraction and Hook-Haunt Drifter among them. It is
+/// an ability of that face alone, so it works only while that face is up - on the stack, where a countered spell or an Aura
+/// with no legal target is exiled, and on the battlefield (CR 712.6b, 712.6d) - and a card discarded or milled, its front face up
+/// (CR 712.6a), goes to the graveyard.
+pub const EXILE_INSTEAD_OF_GRAVEYARD: ReplacementDef =
+    replacement(ReplacementKind::ZoneChange, this_would_be_put_into_a_graveyard, exile_instead_apply, "exiles it").own_everywhere();
 
 /// "Lands you control enter untapped." (CR 614.1d), as Spelunking and The Wandering Minstrel print it: every land entering the
 /// battlefield under the asker's control, judged as it would exist there (CR 614.12), whether it would enter tapped as the event
@@ -708,6 +801,17 @@ pub fn add_a_counter_for_each(q: &dyn Query, asker: &Asker, proposal: &mut Propo
         z.counters[CounterKind::PlusOne as usize] += more;
     }
 }
+
+/// "If a creature you control would explore" (CR 614.1a, 701.44): the creature, even one that has left the battlefield by the time
+/// it explores (CR 701.44c), under the controller it had. A permanent that is not a creature as it explores still explores (the
+/// rulings), but it is not a creature you control, so its explore is not replaced. Twists and Turns and Topography Tracker print it.
+pub fn your_creature_would_explore(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Explore(e) if q.state().obj(e.creature).controller == asker.controller && q.chars(e.creature).is(CardType::Creature))
+}
+
+/// "... instead [something else happens and] it explores": the explore itself goes on as it was, and what is added to it is the
+/// replacement's `then` (CR 614.6). Twists and Turns scries first, Topography Tracker explores once more.
+pub fn the_explore_goes_on(_: &dyn Query, _: &Asker, _: &mut Proposal) {}
 
 /// Mana output by the basic land types named in a single replacement effect (CR 106.12b, 614.5).
 /// Naked Singularity and Reality Twist let the tapping player choose among all matching types; every mana has that type.

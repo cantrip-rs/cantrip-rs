@@ -1,0 +1,45 @@
+# Feast of the Victorious Dead does nothing at its controller's end step when no creature died that turn: an unblocked attacker deals damage and dies to nothing (CR 603.2, 603.4).
+[Bot1 Deck]
+Feast of the Victorious Dead
+Grizzly Bears
+Black Lotus
+Plains
+Swamp
+Plains x10
+Swamp x10
+[Bot2 Deck]
+Memnite
+Black Lotus
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Feast of the Victorious Dead.Cast
+? Bot1.Mana =
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)

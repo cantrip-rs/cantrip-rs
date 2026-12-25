@@ -1,0 +1,40 @@
+# Kitt Kanto, Mayhem Diva: the same turn as its sibling scenario, but Bot1 declines "you may tap two untapped creatures you control".
+# Nothing is tapped, no reflexive ability is put on the stack, and the Citizen stays a 1/1 without trample or a goad.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Kitt Kanto, Mayhem Diva
+Plains
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kitt Kanto, Mayhem Diva.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Citizen Token.Power = 1
+? Bot1.Battlefield.Citizen Token.Keywords = (absent)
+? Bot1.Battlefield.Kitt Kanto, Mayhem Diva.Tapped = false
+? Bot1.Battlefield.Citizen Token.Tapped = false

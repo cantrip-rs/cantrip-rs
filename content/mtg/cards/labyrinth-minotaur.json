@@ -1,0 +1,8 @@
+{
+  "name": "Labyrinth Minotaur",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Minotaur",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Whenever this creature blocks a creature, that creature doesn't untap during its controller's next untap step."
+}

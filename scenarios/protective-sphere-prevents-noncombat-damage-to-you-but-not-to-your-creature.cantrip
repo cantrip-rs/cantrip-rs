@@ -1,0 +1,52 @@
+# Protective Sphere: "all damage that would be dealt to you". With red mana Bot1 chooses Bot2's Earthquake on the stack, a source
+# that is a spell (CR 609.7a): its 2 damage to Bot1 is prevented and its 2 damage to Bot1's Hill Giant is not. Shock, a red spell that was not
+# chosen, still takes 2 (20 - 1 - 2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Mox Ruby
+Protective Sphere
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Earthquake
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Protective Sphere.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Earthquake.Cast(X: 2)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Protective Sphere.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Earthquake)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Bot1.Battlefield.Hill Giant.Damage = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17

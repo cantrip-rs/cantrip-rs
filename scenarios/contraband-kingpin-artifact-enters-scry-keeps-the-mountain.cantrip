@@ -1,0 +1,44 @@
+# Same board as the bottom scenario, but the scry keeps the Mountain (9) on top (CR 701.22a). Library 16, top Mountain.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Contraband Kingpin
+Ornithopter
+Island
+Swamp
+Plains
+Forest
+Mountain
+Swamp
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contraband Kingpin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 16

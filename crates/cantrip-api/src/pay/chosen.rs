@@ -274,6 +274,20 @@ pub static EXILE_FROM_HAND: PayRule = PayRule {
     ..PayRule::NOTHING
 };
 
+/// "Put N cards from your hand on top of your library" (CR 118.3, 401.4), any of them, the source apart: the first chosen ends on
+/// top. They are not revealed (CR 701.20a names no reveal), and each is moved only as the action is committed (RX-9: the core's,
+/// from `does`).
+pub static LIBRARY_TOP_FROM_HAND: PayRule = PayRule {
+    does: Does::new(Act::Remove, Zones::HAND, Zones::LIBRARY).counting().adding(),
+    takes: of_hand,
+    pay: |g, _, chosen| {
+        g.put_into_library(chosen, crate::LibraryPlace::Top);
+        Ok(Some(chosen.to_vec()))
+    },
+    words: |_, p| format!("Put {} from hand on top of library", cards_words(p.n)),
+    ..PayRule::NOTHING
+};
+
 /// "Exile N [kind of] cards from your graveyard", other than the source (CR 118.3): escape's (CR 702.138a), squad's paid over
 /// and over (CR 702.157a), forage's three. "Exile X artifact cards from your graveyard" is it with X as its number (`measured`,
 /// Winter, Cursed Rider), X announced with the activation up to the cards there are to exile (`most`) and those the mana

@@ -1,0 +1,8 @@
+{
+  "name": "Risen Riptide",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Elemental",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Whenever you cast a kicked spell, this creature has base power and toughness 5/5 until end of turn."
+}

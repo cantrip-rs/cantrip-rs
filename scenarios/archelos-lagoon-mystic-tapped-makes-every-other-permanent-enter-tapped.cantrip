@@ -1,0 +1,60 @@
+# Archelos, Lagoon Mystic: "As long as Archelos is tapped, other permanents enter tapped" (CR 614.1d). Untapped, it lets the
+# turn 2 Swamp enter untapped; tapped by its attack on turn 3 (CR 508.1f), it makes Bot1's own Mox Ruby and Island enter tapped,
+# and Bot2's Swamp and Memnite on turn 4. What was already on the battlefield is not touched. {1}{B}{G}{U} is paid exactly.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island
+Archelos, Lagoon Mystic
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Archelos, Lagoon Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Archelos, Lagoon Mystic.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Bot2.Battlefield.Swamp.Tapped = false
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Archelos, Lagoon Mystic > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Archelos, Lagoon Mystic.Tapped = true
+? Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Island#2.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Bot2.Battlefield.Swamp#1.Tapped = false
+? Bot2.Battlefield.Swamp#2.Tapped = true
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield.Archelos, Lagoon Mystic.Tapped = false
+Bot1.Battlefield.Island#3.Tapped = false
+Bot2.Life = 18

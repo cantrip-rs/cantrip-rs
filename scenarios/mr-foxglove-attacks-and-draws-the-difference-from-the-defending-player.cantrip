@@ -1,0 +1,95 @@
+# Mr. Foxglove (3 players): Bot1 casts it on turn 4 (Mox Pearl W, Mox Emerald G, Mox Sapphire U, Plains and Forest for the generic).
+# On turn 7 it attacks Bot2. Bot2's hand is 7 and Bot1's is 4; Bot3 (the other opponent) has 5, and must not count:
+# Bot1 draws 7 - 4 = 3 (library 17 -> 14, hand 4 -> 7) and puts nothing onto the battlefield.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mr. Foxglove
+Island x21
+
+[Bot2 Deck]
+Plains
+Forest
+Swamp
+Mountain
+Island x15
+
+[Bot3 Deck]
+Plains
+Forest
+Swamp
+Mountain
+Mox Jet
+Mox Sapphire
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Hand.Plains.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mr. Foxglove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Mr. Foxglove > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Mr. Foxglove.Power = 3
+Bot1.Library.Count = 14
+Bot1.Hand.Count = 7
+Bot1.Life = 23
+Bot1.Battlefield.Mr. Foxglove.Keywords = Lifelink

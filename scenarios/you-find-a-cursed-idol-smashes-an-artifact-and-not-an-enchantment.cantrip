@@ -1,0 +1,37 @@
+# You Find a Cursed Idol, Smash It: "Destroy target artifact." Bot2 has a Mox Pearl and a Leyline of Sanctity; the
+# enchantment is refused as the target, the Mox is destroyed, and nobody ventures. {1}{G} is paid exactly; with only {G}
+# the spell is refused.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+You Find a Cursed Idol
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Leyline of Sanctity
+Island x30
+
+[Actions]
+Bot2.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.You Find a Cursed Idol.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.You Find a Cursed Idol.Cast
+Bot1.Modes(Smash It)
+! Bot1.Target(Bot2.Battlefield.Leyline of Sanctity)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot2.Battlefield = Leyline of Sanctity
+Bot1.Dungeon = (absent)

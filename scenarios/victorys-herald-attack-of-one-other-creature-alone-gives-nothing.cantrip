@@ -1,0 +1,36 @@
+# Victory's Herald: "Whenever this creature attacks, attacking creatures gain flying and lifelink until end of turn." Turn 1: two Black
+# Lotus pay {3}{W}{W}{W}. Turn 3: only Memnite attacks and the Herald stays home, so its trigger does not fire: Memnite gains no
+# flying or lifelink. 20 - 1 = 19; Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus x2
+Victory's Herald
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Victory's Herald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Life = 20
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
+Bot1.Life = 20

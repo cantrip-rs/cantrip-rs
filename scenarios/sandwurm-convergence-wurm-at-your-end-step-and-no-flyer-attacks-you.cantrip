@@ -1,0 +1,68 @@
+# Sandwurm Convergence ({6}{G}{G}): "Creatures with flying can't attack you or planeswalkers you control." "At the beginning of your end
+# step, create a 5/5 green Wurm creature token." Bot1 has eight Moxen by turn 5 and casts the Sandwurm then (drawn on turn 5). The Wurm is
+# made at Bot1's turn-5 end step, not Bot2's. On turn 6 Bot2's flying Ornithopter may not attack Bot1 (CR 508.1c); its Memnite may.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Sandwurm Convergence
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Sandwurm Convergence.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 9
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack(Ornithopter > Bot1)
+Bot2.Attack(Memnite > Bot1)
+
+[Expect]
+Bot1.Battlefield.Wurm Token.Token = true
+Bot1.Battlefield.Wurm Token.Power = 5
+Bot1.Battlefield.Wurm Token.Toughness = 5

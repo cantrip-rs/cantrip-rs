@@ -1,0 +1,6 @@
+{
+  "name": "Noble Stand",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control blocks, you gain 2 life."
+}

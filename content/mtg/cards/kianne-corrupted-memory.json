@@ -1,0 +1,8 @@
+{
+  "name": "Kianne, Corrupted Memory",
+  "manaCost": "{2}{G}{U}",
+  "type": "Legendary Creature — Illusion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "As long as Kianne's power is even, you may cast noncreature spells as though they had flash.\nAs long as Kianne's power is odd, you may cast creature spells as though they had flash.\nWhenever you draw a card, put a +1/+1 counter on Kianne."
+}

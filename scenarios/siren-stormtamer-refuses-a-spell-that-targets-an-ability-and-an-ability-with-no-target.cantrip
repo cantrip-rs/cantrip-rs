@@ -1,0 +1,42 @@
+# Siren Stormtamer, "Counter target spell or ability that targets you or a creature you control" (CR 115.1): on turn 4 Bot2 draws
+# with Mind Stone, an ability with no target, and casts Stifle, whose target is that ability. Neither targets Bot1 or a creature,
+# so Siren Stormtamer, with an Island untapped, is refused for both, and Stifle counters the draw.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Siren Stormtamer
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mind Stone
+Stifle
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siren Stormtamer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mind Stone.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mind Stone.Activate(Ability: Draw)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Stifle.Cast(Stack.Mind Stone)
+Bot2.Pass
+! Bot1.Battlefield.Siren Stormtamer.Activate(Stack.Stifle)
+! Bot1.Battlefield.Siren Stormtamer.Activate(Stack.Mind Stone)
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Siren Stormtamer.Power = 1
+Bot2.Graveyard = Stifle; Mind Stone

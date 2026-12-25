@@ -1,0 +1,45 @@
+# Brawl-Bash Ogre (3/3 menace): attacking on turn 3, it may sacrifice another creature (Memnite, not attacking). That gives +2/+2 (5/5),
+# dealing 5 (Bot2 20 -> 15). The Memnite is in Bot1's graveyard.
+# On turn 4 it is 3/3 again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Brawl-Bash Ogre
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brawl-Bash Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Brawl-Bash Ogre)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Brawl-Bash Ogre.Power = 5
+? Bot1.Battlefield.Brawl-Bash Ogre.Toughness = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Brawl-Bash Ogre.Power = 3
+Bot1.Battlefield.Brawl-Bash Ogre.Toughness = 3
+Bot1.Graveyard = Memnite
+Bot2.Life = 15

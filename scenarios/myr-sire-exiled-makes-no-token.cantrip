@@ -1,0 +1,36 @@
+# Swords to Plowshares exiles Myr Sire: it leaves the battlefield without dying, so its dies trigger does not happen (CR 700.4, 603.6c).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Myr Sire
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myr Sire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Myr Sire)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile = Myr Sire
+Bot1.Life = 21
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Phyrexian Myr Token = (absent)

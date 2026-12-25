@@ -1,0 +1,33 @@
+# Two Memnites block Descendant of Kiyomaro, a 3/5 while Bot1 has more cards in hand. The combat damage it deals to both is dealt at once, so
+# its granted ability triggers once (CR 510.2, 603.2c): Bot1 gains 3, not 6 (20 -> 23).
+
+[Bot1 Deck]
+Black Lotus
+Descendant of Kiyomaro
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Descendant of Kiyomaro.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Descendant of Kiyomaro > Bot2)
+Bot2.Block(Memnite#1 > Descendant of Kiyomaro; Memnite#2 > Descendant of Kiyomaro)
+Bot1.AssignDamage(Descendant of Kiyomaro > Memnite#1: 1; Descendant of Kiyomaro > Memnite#2: 2)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23

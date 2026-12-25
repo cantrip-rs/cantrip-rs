@@ -1,0 +1,6 @@
+{
+  "name": "Seal of Cleansing",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice this enchantment: Destroy target artifact or enchantment."
+}

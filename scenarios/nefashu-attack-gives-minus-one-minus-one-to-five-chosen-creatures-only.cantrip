@@ -1,0 +1,63 @@
+# Nefashu (5/3): "Whenever this creature attacks, up to five target creatures each get -1/-1 until end of turn." (CR 601.2c, 611.2a).
+# Bot2 has six Memnites (1/1). Bot1 chooses five of them: those five die as the trigger resolves, and the sixth, untargeted, keeps
+# its 1/1. The library is listed top first: Bot1's opening hand is six Swamps and Nefashu, one Swamp is played a turn, and six
+# Swamps cast Nefashu on turn 11. It attacks on turn 13 with seven lands. Bot2 keeps its sixth Memnite as a 1/1 untargeted creature.
+
+[Bot1 Deck]
+Swamp x6
+Nefashu
+Swamp x23
+
+[Bot2 Deck]
+Memnite x6
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Hand.Nefashu.Cast
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Nefashu > Bot2)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Memnite#3; Bot2.Battlefield.Memnite#4; Bot2.Battlefield.Memnite#5; Bot2.Battlefield.Memnite#6)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Memnite#3; Bot2.Battlefield.Memnite#4; Bot2.Battlefield.Memnite#5)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main2]
+? Bot2.Battlefield.Count = 1
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Graveyard.Count = 5
+? Bot1.Battlefield.Nefashu.Power = 5
+
+[Expect]
+Bot2.Graveyard.Count = 5

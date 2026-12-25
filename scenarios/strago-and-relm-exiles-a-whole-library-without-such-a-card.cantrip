@@ -1,0 +1,43 @@
+# Bot2's library holds only lands and Sol Ring, so Strago and Relm's ability exiles all of it and there is nothing to cast.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Strago and Relm
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x8
+Island
+Sol Ring
+Forest
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Strago and Relm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Strago and Relm.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Island; Sol Ring; Forest
+Bot2.Library.Count = 0

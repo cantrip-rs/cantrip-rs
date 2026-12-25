@@ -1,0 +1,34 @@
+# Helmut Zemo targets Lightning Bolt in Bot1's graveyard, but Bot1 declines the "may": no spell is cast, so there is no
+# counter: 20 - 3 - 2 = 15.
+
+[Bot1 Deck]
+Black Lotus
+Helmut Zemo, Mastermind
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Helmut Zemo, Mastermind.Cast
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Helmut Zemo, Mastermind > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Helmut Zemo, Mastermind.Power = 2
+Bot2.Life = 15

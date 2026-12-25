@@ -1,0 +1,50 @@
+# Trudge Garden ({2}{G}): "Whenever you gain life, you may pay {2}. If you do, create a 4/4 green Fungus Beast creature token with
+# trample." On turn 1 Bot1 casts Trudge Garden with its three moxes. On turn 3 Bot1 gains 3 life with Healing Salve (20 -> 23), and
+# pays {2} as the trigger resolves, from Mox Pearl and Mox Sapphire, so one 4/4 trampling Fungus Beast arrives.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Gleemox
+Trudge Garden
+Healing Salve
+Plains x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Trudge Garden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+? Stack.Count = 0
+? Bot1.Battlefield = Mox Pearl; Mox Sapphire; Gleemox; Plains; Trudge Garden; Fungus Beast Token
+? Bot1.Battlefield.Fungus Beast Token.Power = 4
+? Bot1.Battlefield.Fungus Beast Token.Toughness = 4
+? Bot1.Battlefield.Fungus Beast Token.Colors = Green
+? Bot1.Battlefield.Fungus Beast Token.Keywords = Trample
+? Bot1.Battlefield.Fungus Beast Token.Subtypes = Beast; Fungus

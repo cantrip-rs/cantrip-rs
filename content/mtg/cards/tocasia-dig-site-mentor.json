@@ -1,0 +1,8 @@
+{
+  "name": "Tocasia, Dig Site Mentor",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Creatures you control have vigilance and \"{T}: Surveil 1.\" (To surveil 1, look at the top card of your library. You may put that card into your graveyard.)\n{2}{G}{G}{W}{W}{U}{U}, Exile this card from your graveyard: Return any number of target artifact cards with total mana value 10 or less from your graveyard to the battlefield. Activate only as a sorcery."
+}

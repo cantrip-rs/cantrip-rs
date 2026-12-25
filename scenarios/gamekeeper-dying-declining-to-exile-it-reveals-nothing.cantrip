@@ -1,0 +1,40 @@
+# Gamekeeper: the reveal happens only if the player exiles it. The same turns as the accepting scenario, but Bot1 declines: Gamekeeper
+# stays in the graveyard, and no card is revealed, so the library keeps its 25 cards and Grizzly Bears stays there.
+
+[Bot1 Deck]
+Black Lotus
+Gamekeeper
+Forest
+Island x5
+Grizzly Bears
+Swamp x3
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gamekeeper.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gamekeeper)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Gamekeeper; Black Lotus
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Library.Count = 25

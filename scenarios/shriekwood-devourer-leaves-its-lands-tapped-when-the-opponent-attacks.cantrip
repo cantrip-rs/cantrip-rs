@@ -1,0 +1,66 @@
+# Shriekwood Devourer is on Bot1's battlefield, and Bot1's two Forests are tapped on turn 3. On turn 4 Bot2's Memnite attacks Bot1.
+# "Whenever you attack" is about the Devourer's controller's attacks, so the trigger does not fire (CR 603.2, 508.1m): no land untaps,
+# and Bot1 takes 1 from the Memnite.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Shriekwood Devourer
+Forest x12
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shriekwood Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Bot1.Battlefield.Forest#1.Tapped = true
+? Bot1.Battlefield.Forest#2.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Forest#1.Tapped = true
+Bot1.Battlefield.Forest#2.Tapped = true

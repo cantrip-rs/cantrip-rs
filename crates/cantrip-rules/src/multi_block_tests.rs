@@ -313,8 +313,8 @@ fn a_creature_that_blocks_each_attacker_must_block_every_one_it_can() {
     let ask = declare(&mut g, &[a1, a2, flyer]);
     let required = &rules(&ask).required;
     assert_eq!(required.len(), 2);
-    assert!(required.contains(&RequiredBlock { blocker: Some(x), attacker: Some(a1) }));
-    assert!(required.contains(&RequiredBlock { blocker: Some(x), attacker: Some(a2) }));
+    assert!(required.contains(&RequiredBlock { blocker: Some(x), attacker: Some(a1), exactly_one: false }));
+    assert!(required.contains(&RequiredBlock { blocker: Some(x), attacker: Some(a2), exactly_one: false }));
     assert_eq!(rules(&ask).most, 2);
     let suggested = rules(&ask).suggested.clone();
     assert!(suggested.contains(&(x, a1)) && suggested.contains(&(x, a2)) && legal(&g, &ask, &suggested));

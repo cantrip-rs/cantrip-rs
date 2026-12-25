@@ -1,0 +1,58 @@
+# Predators' Hour grants menace (CR 702.111), not flying. Bot2's only creature is Spectral Sailor, a 1/1 flier. A creature with menace
+# can't be blocked except by two or more creatures (CR 702.111b), so Sailor alone cannot block Grizzly Bears, which Bot1 attacks with on
+# turn 5. The refused block leaves the Bears unblocked: Bot2 takes 2 (life 18), and its top card, an Island, is exiled face down. Bot1 plays
+# that Island from exile as its land drop on turn 5. Flying would have let the Sailor block.
+
+[Bot1 Deck]
+Forest
+Swamp
+Grizzly Bears
+Predators' Hour
+Mountain x3
+Mountain x30
+
+[Bot2 Deck]
+Spectral Sailor
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Predators' Hour.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Spectral Sailor > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Exile.Island.Play
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Forest; Swamp; Grizzly Bears; Island
+Exile.Count = 0

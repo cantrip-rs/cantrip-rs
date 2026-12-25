@@ -1,0 +1,56 @@
+# Prime Speaker Vannifar: {T}, sacrifice another creature - the sacrificed Ornithopter has mana value 0, so a creature with mana value 1 (Llanowar Elves, {G}) is searched and put onto the battlefield. Dawntreader Elk (mana value 2) is in the library but is not the search result.
+# Vannifar is cast on turn 7 with four lands and activated on turn 9, as a sorcery.
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Prime Speaker Vannifar
+Island
+Forest
+Island
+Forest
+Forest x12
+Memnite
+Llanowar Elves
+Dawntreader Elk
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Prime Speaker Vannifar.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Prime Speaker Vannifar.Activate(Ability: Search your library; Sacrifice: Ornithopter)
+Bot1.Search(Llanowar Elves)
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Llanowar Elves.Tapped = false

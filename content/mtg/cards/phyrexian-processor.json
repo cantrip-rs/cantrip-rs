@@ -1,0 +1,6 @@
+{
+  "name": "Phyrexian Processor",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "As this artifact enters, pay any amount of life.\n{4}, {T}: Create an X/X black Phyrexian Minion creature token, where X is the life paid as this artifact entered."
+}

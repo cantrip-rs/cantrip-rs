@@ -1,0 +1,46 @@
+# Celestial Convergence enters with seven omen counters (CR 614.1c, 122.6). Its controller removes one each upkeep; when the last one
+# comes off, the player with the highest life total wins the game (CR 104.2b). Bot2 takes 3 from Lightning Bolt on turn 3, so Bot1
+# (20) has the highest life total when the seventh counter comes off in turn 15's upkeep, and Bot1 wins.
+
+[Bot1 Deck]
+Celestial Convergence
+Black Lotus
+Mox Pearl
+Mountain
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Celestial Convergence.Cast
+Bot1.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = 7
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = 6
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = 1
+? Result = InProgress
+[T15 Bot1.Upkeep]
+
+[Expect]
+Result = Bot1 won
+Turn = 15
+Step = Upkeep
+Bot1.Life = 20
+Bot2.Life = 17

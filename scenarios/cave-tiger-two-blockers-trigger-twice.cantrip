@@ -1,0 +1,42 @@
+# Cave Tiger blocked by two Ornithopters: "becomes blocked by a creature" triggers once for each creature that blocks it (CR
+# 509.3d). The first of the two abilities makes it 3/3 and the second 4/4, and it is 2/2 again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Cave Tiger
+Forest x24
+
+[Bot2 Deck]
+Ornithopter x2
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cave Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cave Tiger > Bot2)
+Bot2.Block(Ornithopter#1 > Cave Tiger; Ornithopter#2 > Cave Tiger)
+Bot1.Triggers(Cave Tiger; Cave Tiger)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cave Tiger.Power = 3
+? Bot1.Battlefield.Cave Tiger.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cave Tiger.Power = 4
+? Bot1.Battlefield.Cave Tiger.Toughness = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Cave Tiger.Power = 2
+? Bot1.Battlefield.Cave Tiger.Toughness = 2

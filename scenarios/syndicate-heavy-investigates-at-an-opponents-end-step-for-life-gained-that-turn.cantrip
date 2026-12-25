@@ -1,0 +1,50 @@
+# Syndicate Heavy: "each end step" is an opponent's too, and "you gained 4 or more life this turn" adds up every gain of
+# the turn. On Bot2's turn 4 Bot1 casts Healing Salve for 3 life and pays its extort for 1 (20 to 24): at Bot2's end
+# step Bot1 investigates.
+
+[Bot1 Deck]
+Black Lotus
+Syndicate Heavy
+Plains
+Healing Salve
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Syndicate Heavy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot2.Life = 19
+[T4 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Clue Token; Plains; Plains; Syndicate Heavy
+Stack.Count = 0

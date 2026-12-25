@@ -1,0 +1,47 @@
+# Cathar's Companion (3/1, {2}{W}): "Whenever you cast a noncreature spell, this creature gains indestructible until end of turn"
+# (CR 603.2, 611.2a, 702.12b). Turn 3: Black Lotus (white) pays for the Companion; casting the Companion does not trigger itself.
+# Turn 5: Sol Ring (noncreature) is cast and the Companion gains indestructible until end of turn (CR 514.2 ends it at cleanup).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Cathar's Companion
+Sol Ring
+Plains
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cathar's Companion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cathar's Companion.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cathar's Companion.Keywords = Indestructible
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Cathar's Companion.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Cathar's Companion.Keywords = (absent)

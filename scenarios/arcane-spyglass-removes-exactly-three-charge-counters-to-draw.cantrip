@@ -1,0 +1,64 @@
+# Arcane Spyglass: "Remove three charge counters from this artifact: Draw a card." (CR 602.2b, 118.3) Two counters can't pay it.
+# With three it is paid while the Spyglass is tapped and with no mana, the counters going as a cost, and a second activation has
+# none left.
+
+[Bot1 Deck]
+Arcane Spyglass
+Black Lotus
+Sol Ring
+Forest x4
+Memnite
+Storm Crow
+Ornithopter
+Grizzly Bears
+Watchwolf
+Savannah Lions
+Eager Cadet
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Arcane Spyglass.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Arcane Spyglass.Activate(Ability: Sacrifice a land)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Arcane Spyglass.Activate(Ability: Sacrifice a land)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Arcane Spyglass.Activate(Ability: Remove three; Cost: short)
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Arcane Spyglass.Activate(Ability: Sacrifice a land)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arcane Spyglass.Counters.Charge = 3
+? Bot1.Battlefield.Arcane Spyglass.Tapped = True
+? Bot1.Hand = Forest; Grizzly Bears; Memnite; Ornithopter; Savannah Lions; Storm Crow; Watchwolf
+Bot1.Battlefield.Arcane Spyglass.Activate(Ability: Remove three)
+? Bot1.Battlefield.Arcane Spyglass.Counters.Charge = (absent)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Arcane Spyglass.Activate(Ability: Remove three; Cost: short)
+
+[Expect]
+Bot1.Hand = Eager Cadet; Forest; Grizzly Bears; Memnite; Ornithopter; Savannah Lions; Storm Crow; Watchwolf
+Bot1.Battlefield.Arcane Spyglass.Counters.Charge = (absent)

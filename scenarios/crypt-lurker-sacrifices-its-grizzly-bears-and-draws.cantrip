@@ -1,0 +1,47 @@
+# Crypt Lurker {3}{B} 3/4: "When this creature enters, you may sacrifice a creature or discard a creature card. If you do, draw a card."
+# Bot1 has a Grizzly Bears (a green creature, not an artifact) on the battlefield, and it chooses the "Sacrifice a creature" mode and the Bears
+# (CR 701.21a, 608.2d). The Bears goes to the graveyard, Bot1 draws one card, and the Lurker stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Grizzly Bears
+Crypt Lurker
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crypt Lurker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sacrifice a creature)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Crypt Lurker.Power = 3
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Library.Count = 17

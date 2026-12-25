@@ -1,0 +1,67 @@
+# An Ooze that loses its ability has no power or toughness of its own: 0/0 (CR 208.2a, 208.5). With one slime counter and Glorious Anthem Bot1's Ooze
+# is 2/2; under Bot1's Dress Down it is 0/0 and the Anthem makes it 1/1. When Dress Down is sacrificed at the end step it is 2/2 again.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gutter Grime
+Memnite
+Glorious Anthem
+Dress Down
+Forest x14
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gutter Grime.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ooze Token.Power = 2
+? Bot1.Battlefield.Ooze Token.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Dress Down.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ooze Token.Power = 1
+? Bot1.Battlefield.Ooze Token.Toughness = 1
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Dress Down; Memnite
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Gutter Grime.Counters.Slime = 1
+Bot1.Battlefield.Ooze Token.Power = 2
+Bot1.Battlefield.Ooze Token.Toughness = 2

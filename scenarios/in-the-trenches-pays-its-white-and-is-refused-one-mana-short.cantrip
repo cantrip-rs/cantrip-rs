@@ -1,0 +1,62 @@
+# In the Trenches: "{5}{W}: Exile target nonland permanent you don't control until this enchantment leaves the battlefield." The deck has no blue
+# source (no Mox Sapphire), so the {W} must be paid with white. Turn 3 Bot1 has five mana (two Plains, Mox Pearl, Mox Jet, Mox Ruby) and is refused:
+# one short of six. Turn 5 Bot1 plays a third Plains, has six mana with white, and exiles Bot2's Ornithopter.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+In the Trenches
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.In the Trenches.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.In the Trenches.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.In the Trenches.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+
+[Expect]
+Turn = 5
+Exile.Count = 1
+Bot2.Battlefield.Count = 1

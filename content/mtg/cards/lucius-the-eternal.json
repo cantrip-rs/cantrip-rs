@@ -1,0 +1,11 @@
+{
+  "name": "Lucius the Eternal",
+  "manaCost": "{3}{B}{R}",
+  "type": "Legendary Creature — Astartes Warrior",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Haste\nArmour of Shrieking Souls — When Lucius the Eternal dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return this card from exile to the battlefield under its owner's control.",
+  "keywords": [
+    "Haste"
+  ]
+}

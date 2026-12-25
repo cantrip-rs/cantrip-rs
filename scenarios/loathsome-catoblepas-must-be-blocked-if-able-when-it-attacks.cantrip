@@ -1,0 +1,69 @@
+# Loathsome Catoblepas, a 3/3: "{2}{G}: This creature must be blocked this turn if able." (CR 509.1c). Turn 3 Bot1
+# pays {5}{B} from four moxes, Mountain and Island. On turn 5 Bot1 pays {2}{G} for the requirement and attacks.
+# Bot2's Ornithopter can block it, so declining is refused and the Ornithopter must block. It has no power, so the
+# Catoblepas survives. In turn 7 the requirement is over: Bot2 declines to block and goes 20 to 17.
+
+[Bot1 Deck]
+Mox Emerald x2
+Mox Jet x2
+Mountain
+Loathsome Catoblepas
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Loathsome Catoblepas.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Loathsome Catoblepas.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Loathsome Catoblepas > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Count: 0)
+Bot2.Block(Ornithopter > Loathsome Catoblepas)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield.Loathsome Catoblepas.Toughness = 3
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Loathsome Catoblepas > Bot2)
+Bot2.Block()
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 17

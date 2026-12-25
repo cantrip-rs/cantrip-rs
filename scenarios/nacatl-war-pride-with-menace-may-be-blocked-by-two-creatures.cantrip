@@ -1,0 +1,53 @@
+# "Must be blocked by exactly one creature if able" is a requirement (CR 509.1c), not a restriction. Goblin War Drums gives Bot1's
+# creatures menace, so no single creature can block Nacatl War-Pride, and "if it's impossible for Nacatl War-Pride to be blocked by
+# exactly one creature, then the defending player may block it with multiple creatures or may leave it unblocked" (its 2007-05-01
+# ruling). Bot2's three Memnites make three tokens: one Memnite can't block alone, two block one of the four attackers, and the
+# other three deal nine.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Nacatl War-Pride
+Goblin War Drums
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nacatl War-Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin War Drums.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nacatl War-Pride > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Nacatl War-Pride)
+Bot2.Block(Memnite#1 > Nacatl War-Pride#1; Memnite#2 > Nacatl War-Pride#1)
+? Combat.Blocks.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 11

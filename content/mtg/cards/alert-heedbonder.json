@@ -1,0 +1,11 @@
+{
+  "name": "Alert Heedbonder",
+  "manaCost": "{1}{G/W}{G/W}",
+  "type": "Creature — Human Scout",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Vigilance\nAt the beginning of your end step, you gain 1 life for each creature you control with vigilance.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

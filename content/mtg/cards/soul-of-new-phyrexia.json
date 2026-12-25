@@ -1,0 +1,11 @@
+{
+  "name": "Soul of New Phyrexia",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Phyrexian Avatar",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\n{5}: Permanents you control gain indestructible until end of turn.\n{5}, Exile this card from your graveyard: Permanents you control gain indestructible until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

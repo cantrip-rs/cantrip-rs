@@ -1,0 +1,8 @@
+{
+  "name": "Temporal Adept",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}{U}{U}, {T}: Return target permanent to its owner's hand."
+}

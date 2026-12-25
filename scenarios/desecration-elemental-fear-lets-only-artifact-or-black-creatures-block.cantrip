@@ -1,0 +1,42 @@
+# Bot2 had Memnite, Mortician Beetle and Grizzly Bears before Desecration Elemental was cast on turn 3. It attacks on turn
+# 5: the green Bears can't block it, the black Beetle and the artifact Memnite can (CR 702.36b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Desecration Elemental
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Memnite
+Mortician Beetle
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mortician Beetle.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Desecration Elemental.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Desecration Elemental > Bot2)
+! Bot2.Block(Grizzly Bears > Desecration Elemental)
+Bot2.Block(Memnite > Desecration Elemental; Mortician Beetle > Desecration Elemental)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Grizzly Bears; Mox Jet
+Bot1.Battlefield.Desecration Elemental.Damage = 2

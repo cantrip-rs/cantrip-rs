@@ -1,0 +1,39 @@
+# Godsire: vigilance leaves it untapped as it attacks (CR 702.20b), so in the second main phase of the same turn it can still tap for
+# "Create an 8/8 Beast creature token that's red, green, and white" (CR 111.4). It can't on the turn it entered (CR 302.6).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Godsire
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Godsire)
+Bot2.Choose()
+! Bot1.Battlefield.Godsire.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Attack(Godsire > Bot2)
+? Bot1.Battlefield.Godsire.Tapped = false
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+Bot1.Battlefield.Godsire.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Beast Token; Godsire
+Bot1.Battlefield.Godsire.Tapped = true
+Bot1.Battlefield.Beast Token.Power = 8
+Bot1.Battlefield.Beast Token.Toughness = 8
+Bot1.Battlefield.Beast Token.Colors = Green; Red; White
+Bot1.Battlefield.Beast Token.Subtypes = Beast

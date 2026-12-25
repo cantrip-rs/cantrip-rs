@@ -1,0 +1,40 @@
+# Svogthos, the Restless Tomb's animation needs both {B} and {G}: with five mana on turn 1 but none black it is refused, and so
+# it is on turn 3 with none green. A Forest then makes the {G}. With no creature card in Bot1's graveyard Svogthos is a 0/0 and
+# is put into the graveyard (CR 704.5f).
+
+[Bot1 Deck]
+Svogthos, the Restless Tomb
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Svogthos, the Restless Tomb.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Svogthos, the Restless Tomb.Activate(Ability: {3}{B}{G}; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Svogthos, the Restless Tomb.Activate(Ability: {3}{B}{G}; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Svogthos, the Restless Tomb.Activate(Ability: {3}{B}{G})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Svogthos, the Restless Tomb; Black Lotus; Black Lotus

@@ -1,0 +1,12 @@
+{
+  "name": "Spider-Man, Web-Spinner",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Spider Human Hero",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Double strike (This creature deals both first-strike and regular combat damage.)\nHaste (This creature can attack and {T} as soon as he comes under your control.)\nWhenever Spider-Man attacks, target creature can't block this turn.",
+  "keywords": [
+    "DoubleStrike",
+    "Haste"
+  ]
+}

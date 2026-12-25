@@ -1,0 +1,50 @@
+# Standstill: "When a player casts a spell, sacrifice this enchantment. If you do, each of that player's opponents draws three cards."
+# Bot1 casts Standstill on turn 3 (two Islands, {1}{U}). Bot2 casts Lightning Bolt at Bot1 on turn 4: the trigger goes on the stack
+# above the Bolt, Standstill is sacrificed, and Bot1, the caster's opponent, draws three (8 cards in hand); the Bolt then deals 3 (CR 603.2, 701.21a).
+
+[Bot1 Deck]
+Island
+Island
+Standstill
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Standstill.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 8
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Life = 17
+Bot1.Graveyard = Standstill
+Stack.Count = 0

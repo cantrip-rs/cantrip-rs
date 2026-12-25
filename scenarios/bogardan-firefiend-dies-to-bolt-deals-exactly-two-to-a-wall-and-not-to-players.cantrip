@@ -1,0 +1,66 @@
+# Bogardan Firefiend: "When this creature dies, it deals 2 damage to target creature" (CR 603.10a, 120.3). Bot1 casts it on turn 1 with
+# a Mountain, Mox Ruby and Mox Jet. On turn 3 Bot1 casts Wall of Souls (0/4), and Bot2 has a Memnite. Turn 5 Bolts the Firefiend; its trigger
+# can target only creatures, so Bot1 is refused Bot2 as a target and chooses its own Wall, which takes exactly 2 damage and survives (4 toughness).
+# Both players stay at 20.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Bogardan Firefiend
+Wall of Souls
+Lightning Bolt
+Mountain x8
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bogardan Firefiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bogardan Firefiend)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Wall of Souls)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Wall of Souls.Damage = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

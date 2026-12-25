@@ -1,0 +1,35 @@
+# "Target creature an opponent controls": with two creatures on Bot2's side Bot1 has a choice, and its own Vedalken Mesmerist is refused.
+# Memnite is chosen and is -1/1; Ornithopter stays 0/2.
+
+[Bot1 Deck]
+Mox Sapphire
+Vedalken Mesmerist
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vedalken Mesmerist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Vedalken Mesmerist > Bot2)
+! Bot1.Target(Bot1.Battlefield.Vedalken Mesmerist)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = -1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Vedalken Mesmerist.Power = 2
+Bot2.Life = 18

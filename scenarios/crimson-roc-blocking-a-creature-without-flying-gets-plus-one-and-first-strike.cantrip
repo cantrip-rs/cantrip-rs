@@ -1,0 +1,42 @@
+# Crimson Roc (2/2 flying, {4}{R}): "Whenever this creature blocks a creature without flying, it gets +1/+0 and gains first strike until end of turn."
+# Two Black Lotuses (RRR + RRR) pay {4}{R} on turn 1. Bot2's Memnite (no flying) attacks on turn 4 and the Roc blocks: 3/2 first strike kills the
+# Memnite before it deals damage. Toughness stays 2 (the bonus is +1/+0 only). Bot2's only creature is the Memnite, so its graveyard holds only the Memnite.
+# On turn 5 the Roc is 2/2 with flying alone again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Crimson Roc
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crimson Roc.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Crimson Roc > Memnite)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Crimson Roc.Power = 3
+? Bot1.Battlefield.Crimson Roc.Toughness = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Crimson Roc.Power = 2
+Bot1.Battlefield.Crimson Roc.Toughness = 2
+Bot1.Battlefield.Crimson Roc.Keywords = Flying
+Bot1.Life = 20

@@ -1,0 +1,50 @@
+# Mr. Foxglove: "draw cards equal to the number of cards in defending player's hand minus the number of cards in your
+# hand. If you didn't draw cards this way, you may put a creature card from your hand onto the battlefield." Bot2 has 5
+# cards after casting three Moxen on turn 2, Bot1 has 4: the difference is exactly 1. One card is drawn (library 13 ->
+# 12 on turn 3 -> 11), and as a card was drawn, Savannah Lions is not offered.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mr. Foxglove
+Savannah Lions
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mr. Foxglove.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mr. Foxglove > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Hand.Count = 5
+Bot1.Hand.Savannah Lions.Power = 2
+Bot2.Hand.Count = 5
+Bot1.Life = 23

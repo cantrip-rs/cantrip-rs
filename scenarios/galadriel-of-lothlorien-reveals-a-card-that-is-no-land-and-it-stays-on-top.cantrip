@@ -1,0 +1,60 @@
+# Galadriel of Lothlórien's second ability with Grizzly Bears kept on top of the library: Bot1 reveals it, and as it is no land it
+# stays where it is. On turn 3 the Ring tempts Bot1 again and it chooses Galadriel herself: no scry, so nothing is revealed either.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Galadriel of Lothlórien
+Memnite
+Birthday Escape
+Birthday Escape
+Swamp
+Grizzly Bears
+Forest
+Lightning Bolt
+Island x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Galadriel of Lothlórien.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears; Forest; Lightning Bolt | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Revealed = Grizzly Bears
+? Bot1.Library.Top = Grizzly Bears
+? Bot1.Library.Count = 9
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Galadriel of Lothlórien)
+? Stack.Count = 0
+? Bot1.RingTempted = 2
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Memnite; Galadriel of Lothlórien
+Bot1.Hand = Swamp; Grizzly Bears; Forest
+Bot1.Library.Count = 7

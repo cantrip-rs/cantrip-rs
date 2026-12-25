@@ -1,0 +1,50 @@
+# "Up to five" may be none (CR 115.6): Bot2 is chosen as Yosei dies and no permanent is. Mox Pearl is not tapped by it, and Bot2
+# still skips the untap step of turn 4: the Island it tapped on turn 2 stays tapped until turn 6.
+
+[Bot1 Deck]
+Black Lotus x2
+Yosei, the Morning Star
+Mox Jet x2
+Swamp
+Murder
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Island
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yosei, the Morning Star.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Murder.Cast(Yosei, the Morning Star)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Pearl.Tapped = false
+? Bot2.UntapStepsToSkip = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Mox Pearl.Tapped = false
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Island.Tapped = false

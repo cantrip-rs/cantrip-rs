@@ -1,0 +1,46 @@
+# "Once during each of your turns" is counted for each Demon of Fate's Design. On turn 1 the first Demon's permission casts a
+# second Demon for 6 life (20 to 14), and the second Demon's casts Vampiric Rites for 1 (13). A third enchantment spell is
+# refused. On turn 3 both permissions are there again: Bloodchief Ascension for 1 and Blanket of Night for 3 (9).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Demon of Fate's Design
+Demon of Fate's Design
+Vampiric Rites
+Bloodchief Ascension
+Blanket of Night
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demon of Fate's Design.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Demon of Fate's Design.Cast(Ability: cast an enchantment spell by paying life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+Bot1.Hand.Vampiric Rites.Cast(Ability: cast an enchantment spell by paying life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 13
+! Bot1.Hand.Bloodchief Ascension.Cast(Ability: cast an enchantment spell by paying life)
+[T3 Bot1.Main1]
+Bot1.Hand.Bloodchief Ascension.Cast(Ability: cast an enchantment spell by paying life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 12
+Bot1.Hand.Blanket of Night.Cast(Ability: cast an enchantment spell by paying life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 9
+? Bot1.Battlefield.Count = 6

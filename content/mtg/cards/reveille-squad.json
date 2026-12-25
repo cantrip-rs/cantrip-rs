@@ -1,0 +1,8 @@
+{
+  "name": "Reveille Squad",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Rebel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever one or more creatures attack you, if this creature is untapped, you may untap all creatures you control."
+}

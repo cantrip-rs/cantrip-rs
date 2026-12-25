@@ -1,0 +1,46 @@
+# Dawn of Hope, "Whenever you gain life, you may pay {2}. If you do, draw a card." Bot1 casts Dawn of Hope on turn 1 with Mox Pearl and Mox Jet.
+# On turn 3 Bot1 casts Healing Salve on itself (gain 3 life, one trigger). It pays {2} from the Mox Jet and Mox Emerald mana left in the pool
+# and draws a card (accept).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Dawn of Hope
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dawn of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Emerald; Dawn of Hope
+Bot1.Hand.Count = 4

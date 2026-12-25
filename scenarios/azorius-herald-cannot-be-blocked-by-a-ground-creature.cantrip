@@ -1,0 +1,53 @@
+# Azorius Herald (2/1, "can't be blocked"): kept by {U} (Gleemox#1 Blue), then on turn 3 it attacks Bot2, whose Grizzly Bears could
+# block it if it were not unblockable. The block is refused and Bot2 goes from 20 to 18. Bot2 casts Black Lotus and Grizzly
+# Bears on turn 2.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Azorius Herald
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Azorius Herald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Azorius Herald > Bot2)
+! Bot2.Block(Grizzly Bears > Azorius Herald)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Azorius Herald.Power = 2

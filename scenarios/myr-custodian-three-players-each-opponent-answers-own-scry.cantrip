@@ -1,0 +1,44 @@
+# Myr Custodian {3}, 2/3 in a game of three: "When this creature enters, scry 2. Then each opponent may scry 1." Turn 1 three
+# Moxen pay {3} and Myr enters. Bot1's scry 2 sees two Islands and puts both on the bottom. Then each opponent is asked in turn
+# order (CR 101.4): Bot2 accepts, Bot3 declines, and then Bot2 bottoms the Island it sees. Each opponent's own library is
+# scried, not Bot1's. Library counts: Bot1 draws on turn 1 because no player skips the draw step in a game of three (CR 103.8c),
+# so 24 - 8 = 16; Bot2 and Bot3 do not take a turn 1 draw, so 24 - 7 = 17. All decks are Islands because a game of three
+# shuffles them.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Myr Custodian
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Myr Custodian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Arrange( | Island; Island)
+Bot2.Accept
+Bot3.Decline
+Bot2.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Myr Custodian.Power = 2
+Bot1.Library.Count = 16
+Bot2.Library.Count = 17
+Bot3.Library.Count = 17

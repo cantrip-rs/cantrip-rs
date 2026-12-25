@@ -1,0 +1,52 @@
+# Candles of Leng: "Reveal the top card of your library. If it has the same name as a card in your graveyard, put it into your
+# graveyard. Otherwise, draw a card." (CR 201.2a, 701.20a) Grizzly Bears lies only in Bot2's graveyard, so Bot1's is drawn. The
+# Black Lotus under it, which would match, is not revealed. Three mana is too little.
+
+[Bot1 Deck]
+Candles of Leng
+Black Lotus
+Sol Ring
+Forest
+Plains
+Memnite
+Ornithopter
+Swamp
+Grizzly Bears
+Black Lotus
+Storm Crow
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Candles of Leng.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Candles of Leng.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Candles of Leng.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Candles of Leng.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Revealed = Grizzly Bears
+Bot1.Hand = Grizzly Bears; Memnite; Ornithopter; Swamp
+Bot1.Library = Black Lotus; Storm Crow
+Bot1.Graveyard = Black Lotus

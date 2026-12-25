@@ -1,0 +1,41 @@
+# Old Stickfingers: the cast trigger resolves even if the spell is countered, and X is the spell's (CR 608.2h). Bot1 casts it for X = 1
+# ({1}{B}{G}: Mox Jet, Mox Emerald and one blue from Black Lotus) and Counterspells it (UU, the other two blue) while the trigger
+# waits above it. The spell is gone when the trigger resolves, and the reveal still stops at the first creature card: Lightning Bolt
+# goes to the bottom and Grizzly Bears go to the graveyard. The Lotus, the Stickfingers, the Counterspell and the Bears are all in the
+# graveyard, four cards, and Bot1's turn-3 draw takes an Island.
+
+[Bot1 Deck]
+Old Stickfingers
+Mox Jet
+Mox Emerald
+Black Lotus
+Counterspell
+Island
+Island
+Lightning Bolt
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Old Stickfingers.Cast(X: 1)
+Bot1.Hand.Counterspell.Cast(Stack.Old Stickfingers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 20
+Bot1.Hand = Island; Island; Island

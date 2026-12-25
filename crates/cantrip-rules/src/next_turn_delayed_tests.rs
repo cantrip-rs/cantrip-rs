@@ -172,3 +172,18 @@ fn a_departed_players_permission_until_their_next_turn_ends_when_that_turn_would
     let kept: Vec<Expiry> = g.state.permissions.iter().map(|p| p.grant.expiry).collect();
     assert_eq!(kept, vec![Expiry::UntilNextTurnOf(PlayerId(2))], "only the departed player's permission ended");
 }
+
+/// "When they lose the game" is about a player: it waits on when the object whose ability made it has gone, where "when [this]
+/// leaves" about that object can never trigger again (CR 113.7a, 603.7c, 400.7).
+#[test]
+fn a_when_ability_about_a_player_outlives_its_source() {
+    for (subject, waiting) in [(Target::Player(THEM), 1), (Target::None, 0)] {
+        let (mut g, source) = game();
+        let ability = AbilityRef::delayed(g.state.obj(source).card, 0);
+        cx(&mut g).delayed_trigger(DelayedWhen::WhenEvent, source, YOU, ability, subject);
+        cx(&mut g).move_to(source, Zone::exile(YOU));
+        assert!(g.state.obj(source).became.is_some());
+        crate::turn::next_turn_taker(&mut g.state, YOU);
+        assert_eq!(g.state.delayed.len(), waiting, "{subject:?}");
+    }
+}

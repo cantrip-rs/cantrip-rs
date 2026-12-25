@@ -1,0 +1,72 @@
+# Lightning Coils: "remove all of them from it and create that many". With six charge counters its upkeep ability
+# triggers, and Bot2 destroys the Coils with Shatter in response: no counter can be removed from a permanent that has
+# left (CR 400.7), so no Elemental is made.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Jefferies Tube
+Lightning Coils
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jefferies Tube.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Coils.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Jefferies Tube.Activate(Bot1.Battlefield.Lightning Coils; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Jefferies Tube.Activate(Bot1.Battlefield.Lightning Coils; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Jefferies Tube.Activate(Bot1.Battlefield.Lightning Coils; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+? Bot1.Battlefield.Lightning Coils.Counters.Charge = 6
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Lightning Coils)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Lightning Coils
+Bot1.Battlefield.Count = 5

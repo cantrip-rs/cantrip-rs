@@ -85,13 +85,14 @@ fn target_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> &'sta
             match (def.split, item.way) {
                 (Some((left, _)), WAY_SPLIT_LEFT) if def.fuse => left.spell_targets(),
                 (Some((_, right)), WAY_SPLIT_RIGHT) if def.fuse => right.spell_targets(),
-                _ => cards.spell_targets_of(def),
+                // With the land its awaken cost adds (CR 702.113b).
+                _ => cards.spell_targets_by_way(state.obj(item.object).card, def, item.way),
             }
         }
         _ => match cards.ability(item.ability) {
             AbilityDef::Activated(a) => a.targets,
             AbilityDef::Triggered(t) => t.targets,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
         },
     }
 }
@@ -103,31 +104,37 @@ pub fn modal_of(cards: &CardTable, state: &GameState, item: &StackItem) -> Optio
         StackKind::Spell => cards.get(face(cards, state, item.object)).modal,
         StackKind::Activated => match cards.ability(item.ability) {
             AbilityDef::Activated(a) => a.modal,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
         },
         StackKind::Triggered => match cards.ability(item.ability) {
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
+            AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
         },
     }
 }
 
 /// The slots a list of target specs stands for, for a spell or ability controlled by `controller` (CR 601.2c): one each,
 /// except that a `TargetSpec::EACH_OPPONENT` is a slot of at most one target for each seat but the controller's, in seat
-/// order, each with the opponent it is for. A player who has left keeps their seat, so the others keep their places.
+/// order, each with the opponent it is for (`opponents_slot`). A player who has left keeps their seat, so the others keep their places.
 /// Each slot also says the index of the spec it comes from, which is what a target chosen for it records
 /// (`StackItem::spec_of`).
 pub(crate) fn expand_specs(state: &GameState, controller: PlayerId, specs: &[TargetSpec]) -> Vec<(TargetSpec, Option<PlayerId>, u8)> {
     let mut out = Vec::with_capacity(specs.len());
     for (i, spec) in specs.iter().enumerate() {
         if spec.max == TargetSpec::EACH_OPPONENT {
-            let each = TargetSpec { min: 0, max: 1, ..*spec };
-            out.extend(state.seats().filter(|&p| p != controller).map(|p| (each, Some(p), i as u8)));
+            out.extend(state.seats().filter(|&p| p != controller).map(|p| (opponents_slot(state, spec, p), Some(p), i as u8)));
         } else {
             out.push((*spec, None, i as u8));
         }
     }
     out
+}
+
+/// The slot a `TargetSpec::EACH_OPPONENT` spec is for `opponent` (CR 601.2c): one target, which must be chosen when the spec's `min` is 1
+/// ("for each opponent, choose target permanent that player controls") and may be left out when it is 0 ("up to one target"). A player who
+/// has left the game has nothing to choose from and is not one of the opponents (CR 800.4a), so nothing need be chosen for them.
+fn opponents_slot(state: &GameState, spec: &TargetSpec, opponent: PlayerId) -> TargetSpec {
+    TargetSpec { min: if state.in_game(opponent) { spec.min } else { 0 }, max: 1, ..*spec }
 }
 
 /// The spec target `slot` of an item was chosen for, out of `specs` (CR 601.2c): the one it recorded (`StackItem::spec_of`),
@@ -144,8 +151,8 @@ fn recorded_spec(state: &GameState, item: &StackItem, specs: &[TargetSpec], slot
         return Some((*spec, None));
     }
     let nth = slot - state.spec_targets(item, at).start;
-    let opponent = state.seats().filter(|&p| p != item.controller).nth(nth);
-    Some((TargetSpec { min: 0, max: 1, ..*spec }, opponent))
+    let opponent = state.seats().filter(|&p| p != item.controller).nth(nth)?;
+    Some((opponents_slot(state, spec, opponent), Some(opponent)))
 }
 
 /// The specs of an item's own targets, before those of any text spliced onto it (CR 601.2c): the printed ones or, for a modal
@@ -351,7 +358,7 @@ fn legal_alone(cards: &'static CardTable, state: &GameState, events: &[Record], 
     let earlier = if item.target_count > 1 { &targets[..slot] } else { &[][..] };
     // An ability's targets are judged by its own text, as it was put on the stack (CR 113.7a, `StackItem::words`).
     let text = item_text(item);
-    let given = Given { q: &q, earlier, subject: item.subject, slot_player, gift: false, x: announced_x(item), data: item.data, text, chosen: item.chosen };
+    let given = Given { q: &q, earlier, subject: item.subject, slot_player, gift: false, x: announced_x(item), data: judged_data(state, events, item), text, chosen: item.chosen };
     ((spec.filter)(&given, &asker, target) && layers::can_target(cards, state, events, &asker, target)).then_some(spec)
 }
 
@@ -384,6 +391,28 @@ pub fn item_text(item: &StackItem) -> Option<(ObjectId, Words)> {
 /// judged with as they are changed or chosen anew (CR 115.7, 601.2c).
 pub fn as_item<'a>(q: &'a dyn Query, item: &StackItem) -> Given<'a> {
     Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text: item_text(item), chosen: item.chosen }
+}
+
+/// What `item` carried, as its targets are judged (`Query::event_data`): a triggered ability's event's (`StackItem::data`); for
+/// an activated ability, the history's head as it was activated (`activated_at`) first.
+pub(crate) fn judged_data(state: &GameState, events: &[Record], item: &StackItem) -> [u32; 2] {
+    if item.kind == StackKind::Activated { [activated_at(state, events, item), item.data[1]] } else { item.data }
+}
+
+/// The history's head as an activated ability on the stack was put there by its activation (CR 602.2a, `StackItem::since`). A
+/// copy was not activated (CR 707.10): it is that of the activation it is a copy of, however many copies ago.
+fn activated_at(state: &GameState, events: &[Record], item: &StackItem) -> u32 {
+    if !item.copied {
+        return item.since;
+    }
+    let mut serial = item.serial;
+    while let Some(original) = events.iter().rev().find_map(|r| match r.event {
+        Event::AbilityCopied { copy, original } if copy == serial && copy != original => Some(original),
+        _ => None,
+    }) {
+        serial = original;
+    }
+    state.stack.iter().find(|i| i.kind == StackKind::Activated && i.serial == serial).or_else(|| state.left_ability(serial)).map_or(item.since, |i| i.since)
 }
 
 /// The X announced for a spell or an activated ability on the stack (CR 107.3a, 601.2b, 602.2b), its own (CR 107.3k): what
@@ -1061,7 +1090,7 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
                     AbilityDef::Activated(a) => (a.effect)(cx, &item),
                     AbilityDef::Triggered(TriggeredDef { modal: Some(modal), .. }) => run_modes(cx, &item, modal),
                     AbilityDef::Triggered(t) => triggered_effect(cx, &item, t, summarize_terminal_mana),
-                    AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => unreachable!("a static ability is never on the stack"),
+                    AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => unreachable!("a static ability is never on the stack"),
                 })?;
                 // It has resolved (CR 608.2m: "the first time this ability has resolved this turn").
                 resolved = Some(record_resolved(cx, &item, item.ability));

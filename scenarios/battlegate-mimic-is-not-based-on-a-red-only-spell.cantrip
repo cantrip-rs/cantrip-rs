@@ -1,0 +1,43 @@
+# Battlegate Mimic (2/1, {1}{R/W}). Turn 3 Mountain and Plains pay for the Mimic. Turn 5: Capital Guard ({1}{R}, red only) is cast; it
+# is not both red and white, so no trigger goes on the stack and the Mimic stays 2/1 with no first strike.
+
+[Bot1 Deck]
+Mountain
+Plains
+Battlegate Mimic
+Capital Guard
+Mountain
+Plains
+Mountain
+Plains x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlegate Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlegate Mimic.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Capital Guard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlegate Mimic.Power = 2
+? Bot1.Battlefield.Battlegate Mimic.Toughness = 1
+? Bot1.Battlefield.Battlegate Mimic.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Battlegate Mimic.Power = 2

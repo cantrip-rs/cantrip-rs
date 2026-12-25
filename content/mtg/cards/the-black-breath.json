@@ -1,0 +1,6 @@
+{
+  "name": "The Black Breath",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Creatures your opponents control get -1/-1 until end of turn. The Ring tempts you."
+}

@@ -1,0 +1,46 @@
+# Firebird, Blazing Ranger (1/3): with the attack trigger on the stack, Bot1's Giant Growth makes it 4/6, then Bot2 returns it to its
+# owner's hand with Unsummon. The ability still resolves and uses the power Firebird last had on the battlefield, 4, not the 1 of
+# the card in hand (CR 113.7a, 608.2h): Memnite is 5/1. 20 - 5 = 15.
+
+[Bot1 Deck]
+Black Lotus
+Firebird, Blazing Ranger
+Memnite
+Mox Emerald
+Giant Growth
+Plains x21
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firebird, Blazing Ranger.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Firebird, Blazing Ranger > Bot2; Memnite > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Firebird, Blazing Ranger)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firebird, Blazing Ranger.Power = 4
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Firebird, Blazing Ranger)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Firebird, Blazing Ranger = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

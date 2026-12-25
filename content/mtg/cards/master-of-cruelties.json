@@ -1,0 +1,12 @@
+{
+  "name": "Master of Cruelties",
+  "manaCost": "{3}{B}{R}",
+  "type": "Creature — Demon",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "First strike, deathtouch\nThis creature can only attack alone.\nWhenever this creature attacks a player and isn't blocked, that player's life total becomes 1. This creature assigns no combat damage this combat.",
+  "keywords": [
+    "FirstStrike",
+    "Deathtouch"
+  ]
+}

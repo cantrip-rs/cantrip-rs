@@ -1,0 +1,37 @@
+# Spawning Pit: "{1}, Remove two charge counters" is refused on turn 3 with one charge counter on the Pit and {1} available (Cost: short): a
+# single sacrifice gives one counter, one short of the two the ability removes. The Pit keeps its one counter, and no Spawn is made.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Spawning Pit
+Llanowar Elves
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spawning Pit.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Spawning Pit.Activate(Ability: Sacrifice; Sacrifice: Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Spawning Pit.Activate(Ability: Create; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Spawning Pit.Counters.Charge = 1
+Bot1.Graveyard = Llanowar Elves
+Bot2.Battlefield.Count = 0

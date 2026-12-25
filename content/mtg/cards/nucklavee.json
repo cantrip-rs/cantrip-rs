@@ -1,0 +1,8 @@
+{
+  "name": "Nucklavee",
+  "manaCost": "{4}{U/R}{U/R}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may return target red sorcery card from your graveyard to your hand.\nWhen this creature enters, you may return target blue instant card from your graveyard to your hand."
+}

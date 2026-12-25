@@ -1,0 +1,84 @@
+# Graf Rats: "At the beginning of combat on your turn, if you both own and control this creature and a creature named Midnight
+# Scavengers, exile them, then meld them into Chittering Host." On turn 1 Graf Rats is alone and nothing triggers (CR 603.4); on
+# turn 3 Midnight Scavengers joins it and the two meld (CR 701.42a, 713.1a) into one 5/6 colorless Eldrazi Horror with haste and
+# menace and mana value 7, its cards' 2 and 5 (CR 713.5c, 202.3c). "Other creatures you control get +1/+0 and gain menace until
+# end of turn": Memnite does, not the Host itself nor Bot2's Memnite, and not Ornithopter, cast after it resolved (CR 611.2c).
+# The Host attacks at once and one blocker cannot block Memnite; Bot2 goes to 13. On turn 4 Memnite is a 1/1 without menace.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Black Lotus
+Graf Rats
+Memnite
+Ornithopter
+Midnight Scavengers
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Graf Rats.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.BeginCombat]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Midnight Scavengers.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Chittering Host; Memnite; Mox Jet; Mox Ruby; Swamp
+? Exile =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chittering Host.Power = 5
+? Bot1.Battlefield.Chittering Host.Toughness = 6
+? Bot1.Battlefield.Chittering Host.ManaValue = 7
+? Bot1.Battlefield.Chittering Host.Types = Creature
+? Bot1.Battlefield.Chittering Host.Subtypes = Eldrazi; Horror
+? Bot1.Battlefield.Chittering Host.Colors = (absent)
+? Bot1.Battlefield.Chittering Host.Keywords = Haste; Menace
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Menace
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chittering Host > Bot2; Memnite > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 13

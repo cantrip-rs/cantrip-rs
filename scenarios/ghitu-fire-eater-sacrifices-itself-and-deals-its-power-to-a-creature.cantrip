@@ -1,0 +1,55 @@
+# Ghitu Fire-Eater, a 2/2, taps and is sacrificed (CR 602.2b, 701.21a) to deal 2, the power it last had (CR 608.2h), to
+# Bot2's Hill Giant (3/3), which survives.
+[Bot1 Deck]
+Ghitu Fire-Eater
+Mox Ruby x3
+Mountain x20
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Ghitu Fire-Eater.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ghitu Fire-Eater.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Damage = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 2
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Ghitu Fire-Eater = (absent)
+Bot1.Graveyard = Ghitu Fire-Eater

@@ -1,0 +1,71 @@
+# Redoubled Stormsinger (3/3 first strike, {2}{R}) is cast on turn 5 with three Mountains. Bot2 casts Schema Thief (3/3, no first strike,
+# {3}{U}) on turn 8 with four Islands. On turn 9 the Stormsinger attacks and Bot2 blocks it with the Schema Thief. First strike deals
+# 3 damage before the Schema Thief deals any, so the Schema Thief dies and the Stormsinger survives. Bot2 takes no damage: 20.
+
+[Bot1 Deck]
+Redoubled Stormsinger
+Mountain x19
+
+[Bot2 Deck]
+Schema Thief
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Redoubled Stormsinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Hand.Schema Thief.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Redoubled Stormsinger > Bot2)
+Bot2.Block(Schema Thief > Redoubled Stormsinger)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Redoubled Stormsinger.Power = 3
+Bot2.Graveyard = Schema Thief
+Bot2.Life = 20

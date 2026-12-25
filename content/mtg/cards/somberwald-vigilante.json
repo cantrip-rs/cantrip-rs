@@ -1,0 +1,8 @@
+{
+  "name": "Somberwald Vigilante",
+  "manaCost": "{R}",
+  "type": "Creature — Human Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked by a creature, this creature deals 1 damage to that creature."
+}

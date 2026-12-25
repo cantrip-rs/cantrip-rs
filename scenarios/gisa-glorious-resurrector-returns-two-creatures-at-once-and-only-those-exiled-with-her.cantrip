@@ -1,0 +1,89 @@
+# Gisa, Glorious Resurrector: "put all creature cards exiled with Gisa onto the battlefield under your control. They gain decayed" (CR
+# 607.2a, 603.6a, 702.147a). On turn 3 Bot1's Cut Downs kill Bot2's Soul Warden and Memnite, both exiled with Gisa, and Swords to
+# Plowshares exiles Bot2's Ornithopter, which is not exiled with her. Nothing triggers in Bot2's upkeep on turn 4. In Bot1's upkeep on
+# turn 5 both cards return at once, so Soul Warden sees Memnite enter and Bot1 gains 1 life; Ornithopter stays exiled. On turn 7 the
+# decayed Memnite attacks for 1 and is sacrificed at end of combat, into its owner's graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Gisa, Glorious Resurrector
+Cut Down
+Cut Down
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Plains
+Memnite
+Ornithopter
+Soul Warden
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gisa, Glorious Resurrector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Soul Warden.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cut Down.Cast(Bot2.Battlefield.Soul Warden)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cut Down.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 3
+? Bot2.Graveyard.Count = 0
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+? Exile.Count = 3
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Decayed
+? Bot1.Battlefield.Soul Warden.Keywords = Decayed
+? Exile = Ornithopter
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Turn = 7
+Bot1.Life = 21
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Soul Warden.Keywords = Decayed
+Exile = Ornithopter

@@ -1,0 +1,68 @@
+# Purple Pentapus #1 is cast on turn 1 for {B} from Swamp, surveils 1, and a Lightning Bolt kills it on turn 2. Its ability
+# is "{2}{B}, Tap an untapped creature you control: Return this card from your graveyard to the battlefield tapped." (CR 113.6m,
+# 118.3). Before a creature is on the battlefield the ability is refused (Cost: short). On turn 3 Bot1 casts Purple Pentapus
+# #2 for {B} from Mox Jet; that creature, summoning sick or not, is the one tapped for the cost, and the paid {2}{B} is Swamp,
+# Island and Mox Sapphire. Pentapus #1 returns tapped and its enters trigger surveils again; the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Jet
+Purple Pentapus
+Purple Pentapus
+Swamp
+Mox Sapphire
+Island
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain
+Island x4
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Purple Pentapus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Mountain)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Purple Pentapus)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Purple Pentapus.Activate(Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Purple Pentapus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Purple Pentapus.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+? Bot1.Battlefield.Purple Pentapus#1.Tapped = True
+? Bot1.Battlefield.Purple Pentapus#2.Tapped = True
+! Bot1.Battlefield.Purple Pentapus.Activate
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Swamp; Island; Mox Sapphire; Purple Pentapus; Purple Pentapus
+Bot1.Graveyard = Mountain
+Bot1.Mana =

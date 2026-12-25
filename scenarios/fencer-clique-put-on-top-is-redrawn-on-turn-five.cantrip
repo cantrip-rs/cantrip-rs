@@ -1,0 +1,44 @@
+# Fencer Clique ({2}{U}{U}, 3/2 flying; {U}: Put this creature on top of its owner's library): cast on turn 1 with Black Lotus (3 blue)
+# and Mox Jet (B). On turn 3 Mox Jet cannot pay the {U}; an Island played that turn pays {U}, and the Clique goes on top of Bot1's library after Bot1's
+# turn-3 draw. The turn-5 draw takes the Clique back into hand, and it is no longer on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Island
+Fencer Clique
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fencer Clique.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Fencer Clique.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Fencer Clique.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fencer Clique = (absent)
+? Bot1.Hand.Fencer Clique = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Fencer Clique = (absent)
+Bot1.Hand.Fencer Clique.Power = 3

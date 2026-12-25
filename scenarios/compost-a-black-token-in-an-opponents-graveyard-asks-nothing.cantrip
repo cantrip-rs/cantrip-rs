@@ -1,0 +1,54 @@
+# Compost: "Whenever a black card is put into an opponent's graveyard from anywhere". On turn 5 Bot1's Lightning Bolt destroys the black
+# Faerie Rogue token Bot2's Bitterblossom made on turn 4. The token does go to Bot2's graveyard before it ceases to exist (CR 111.7),
+# but a token isn't a card (CR 111.6), so Compost does not trigger.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Compost
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Bitterblossom
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Compost.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bitterblossom.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Faerie Rogue Token.Colors = Black
+? Bot1.Hand.Count = 6
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Faerie Rogue Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Accept
+
+[Expect]
+Turn = 5
+Bot2.Battlefield = Mox Jet; Swamp; Bitterblossom
+Bot2.Graveyard.Count = 0
+Bot1.Hand.Count = 4

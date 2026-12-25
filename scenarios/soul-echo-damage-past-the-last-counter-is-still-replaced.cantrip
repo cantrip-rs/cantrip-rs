@@ -1,0 +1,48 @@
+# Soul Echo enters with one echo counter, and Bot2 says yes at Bot1's upkeep on turn 3. Until Bot1's next upkeep all damage to Bot1 is
+# replaced, also when there is no counter left to remove (the rulings, 2004-10-04): the first Shock of turn 4 removes the only counter
+# and the second one nothing, and Bot1 stays at 20. Soul Echo is sacrificed on turn 5.
+
+[Bot1 Deck]
+Soul Echo
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Shock x2
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Soul Echo.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul Echo.Counters.Echo = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Soul Echo.Counters.Echo = (absent)
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Soul Echo.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot1.Graveyard = Soul Echo; Black Lotus

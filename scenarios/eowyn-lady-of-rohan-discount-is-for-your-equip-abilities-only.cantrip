@@ -1,0 +1,47 @@
+# Éowyn, Lady of Rohan: "Equip abilities YOU activate cost {1} less." (CR 601.2f, 702.6). Bot1 controls Éowyn; Bot2 equips Basilisk
+# Collar for {2}. Bot2's equip is not Bot1's, so it is not reduced: with one untapped Island (Bot2's turn-2 Island, not replayed on
+# turn 4) the {2} is short and refused. A mutant that reduces every ability's controller-or-equip check would make it {1} and let it
+# through. Turn 1: Black Lotus, Mox Pearl and a Plains pay for Éowyn (2W). Turn 2: Bot2 casts Ornithopter (0) and Basilisk Collar (1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Éowyn, Lady of Rohan
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Basilisk Collar
+Island x5
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Éowyn, Lady of Rohan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Basilisk Collar.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Basilisk Collar.Activate(Ornithopter; Mana: short)
+
+[Expect]
+Result = InProgress
+Turn = 4

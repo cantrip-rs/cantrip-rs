@@ -1,0 +1,54 @@
+# Labyrinth Adversary's payment is {1}{R}, two mana (CR 118.12): with one Mox Ruby's {R} alone Bot1 can't pay it, so the PayCost is refused
+# and no creature is chosen as the reflexive trigger's target (CR 608.2b). Turn 5: Bot1 then declines, and Ornithopter #1 blocks
+# (2 lethal, 2 trample: 20 -> 18).
+
+[Bot1 Deck]
+Labyrinth Adversary
+Mox Ruby x3
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Labyrinth Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Labyrinth Adversary > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+! Bot1.PayCost
+Bot1.Decline
+Bot2.Block(Ornithopter#1 > Labyrinth Adversary)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Ornithopter

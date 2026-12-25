@@ -1,0 +1,29 @@
+# "{1}{W}: This creature gets +0/+X ..." (CR 602.2b): on turn 5 Bot1 taps two of its three Plains for mana that empties when the
+# main phase ends, leaving one untapped Plains: one mana short of {1}{W}, so the ability is refused and Kitsune stays 2/1.
+
+[Bot1 Deck]
+Kitsune Loreweaver
+Plains x6
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kitsune Loreweaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kitsune Loreweaver.Activate(Cost: short)
+? Bot1.Battlefield.Kitsune Loreweaver.Power = 2
+? Bot1.Battlefield.Kitsune Loreweaver.Toughness = 1

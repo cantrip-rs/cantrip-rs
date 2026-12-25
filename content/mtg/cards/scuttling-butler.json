@@ -1,0 +1,8 @@
+{
+  "name": "Scuttling Butler",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "At the beginning of combat on your turn, if you control two or more multicolored permanents, this creature gains double strike until end of turn."
+}

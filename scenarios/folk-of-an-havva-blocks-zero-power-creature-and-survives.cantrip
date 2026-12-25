@@ -1,0 +1,42 @@
+# Folk of An-Havva (1/1, {G}): "Whenever this creature blocks, it gets +2/+0 until end of turn." Bot2's Hedron Crawler (0/1, no power) attacks on turn 4
+# and Folk blocks. Folk takes no damage, so it survives as a 3/1, and its power is still 3 in the second main phase: the bonus is read, not just the block.
+# On turn 5 it is 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Folk of An-Havva
+Forest x22
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hedron Crawler
+Mountain x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Folk of An-Havva.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hedron Crawler.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hedron Crawler > Bot1)
+Bot1.Block(Folk of An-Havva > Hedron Crawler)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Folk of An-Havva.Power = 3
+? Bot1.Battlefield.Folk of An-Havva.Toughness = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Folk of An-Havva.Power = 1
+Bot1.Battlefield.Folk of An-Havva.Toughness = 1
+Bot2.Battlefield.Hedron Crawler = (absent)
+Bot1.Life = 20

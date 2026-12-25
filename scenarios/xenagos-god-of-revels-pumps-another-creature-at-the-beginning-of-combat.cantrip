@@ -1,0 +1,53 @@
+# Xenagos, God of Revels {3}{R}{G}, 6/5 indestructible: "At the beginning of combat on your turn, another target creature you control gains
+# haste and gets +X/+X until end of turn, where X is that creature's power." Llanowar Elves (1/1) is Bot1's only other creature, so the trigger
+# targets it automatically: it becomes 2/2 with haste, and is 1/1 without it on turn 4. Mana on turn 3: four Moxes and a Forest (Ruby R, Emerald G, Pearl, Jet, Forest = five).
+
+[Bot1 Deck]
+Xenagos, God of Revels
+Llanowar Elves
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Xenagos, God of Revels.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Battlefield.Xenagos, God of Revels.Keywords = Indestructible

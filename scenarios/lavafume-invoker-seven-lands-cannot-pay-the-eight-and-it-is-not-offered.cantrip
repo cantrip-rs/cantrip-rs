@@ -1,0 +1,75 @@
+# Lavafume Invoker: "{8}" with seven untapped lands is short by one, so the activation is refused (the Ornithopter gets
+# nothing); with the eighth land on turn 15 it is offered and paid exactly.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Ornithopter
+Ornithopter
+Lavafume Invoker
+Mountain x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Lavafume Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Battlefield.Lavafume Invoker.Power = 2
+! Bot1.Battlefield.Lavafume Invoker.Activate(Mana: short)
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T15 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Battlefield.Mountain#7.Activate
+Bot1.Battlefield.Mountain#8.Activate
+Bot1.Battlefield.Lavafume Invoker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Lavafume Invoker.Power = 5
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Ornithopter.Power = 0

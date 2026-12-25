@@ -1,0 +1,45 @@
+# Oggyar Battle-Seer {3}{U}{R}, 3/4 haste: "{T}: Scry 1." Turn 1 Bot1 casts it with Mox Sapphire (U), Mountain (R), Mox Pearl and
+# Sol Ring (the Ring is paid by Mox Jet): haste lets it tap the turn it comes in. The top card is the Forest, kept on top.
+
+[Bot1 Deck]
+Oggyar Battle-Seer
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Mountain
+Island
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Oggyar Battle-Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Oggyar Battle-Seer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+
+[Expect]
+Bot1.Battlefield.Oggyar Battle-Seer.Power = 3
+Bot1.Battlefield.Oggyar Battle-Seer.Toughness = 4
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 22
+Bot1.Battlefield.Oggyar Battle-Seer.Keywords = Haste

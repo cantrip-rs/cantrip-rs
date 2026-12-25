@@ -1,0 +1,6 @@
+{
+  "name": "Glorious Gale",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature spell. If it was a legendary spell, the Ring tempts you."
+}

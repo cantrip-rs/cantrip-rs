@@ -1,0 +1,41 @@
+# Jadelight Ranger (2/1, {1}{G}{G}): "When this creature enters, it explores, then it explores again." Bot1 casts it on turn 1. The first explore
+# reveals an Island (a land): it goes to hand and the Ranger gets no counter. The second explore reveals the Lightning Bolt: a +1/+1 counter
+# (3/2), and Bot1 accepts to put the Bolt into the graveyard. The library loses both revealed cards.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Jadelight Ranger
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jadelight Ranger.Cast
+Bot1.Accept
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Jadelight Ranger.Power = 3
+Bot1.Battlefield.Jadelight Ranger.Toughness = 2
+Bot1.Battlefield.Jadelight Ranger.Counters.PlusOnePlusOne = 1
+Bot1.Revealed = Island; Lightning Bolt
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 11

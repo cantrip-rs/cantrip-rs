@@ -1,0 +1,42 @@
+# In a game of three Bot1 clashes with Bot3 and wins: "creatures that player controls" are Bot3's, not Bot2's.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Pollen Lullaby
+Island x6
+Grizzly Bears
+Plains x3
+
+[Bot2 Deck]
+Memnite
+Island x7
+Swamp x5
+
+[Bot3 Deck]
+Memnite
+Island x7
+Swamp x5
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pollen Lullaby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.Decline
+Bot3.Decline
+[T4 Bot1.Main2]
+
+[Expect]
+Bot3.Battlefield.Memnite.LastingRules = Creatures that player controls don't untap during the player's next untap step.
+Bot2.Battlefield.Memnite.LastingRules = (absent)

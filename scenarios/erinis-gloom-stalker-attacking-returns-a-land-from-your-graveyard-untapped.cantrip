@@ -1,0 +1,63 @@
+# Erinis, Gloom Stalker: "Whenever Erinis attacks, return target land card from your graveyard to the battlefield." Turn 2 Bot2
+# Thought Scours itself, milling two Islands into Bot2's graveyard. Turn 3 Bot1 draws a Swamp, then Thought Scours itself, milling
+# a Forest and an Island. Erinis attacks: with two lands of its own in the graveyard the trigger asks for its target, and the target
+# is refused for the Island in Bot2's graveyard (an opponent's land) and for Black Lotus (a nonland card in Bot1's graveyard), then
+# accepted for the Forest. The Forest returns untapped, and Erinis's 3 unblocked damage takes Bot2 from 20 to 17; Bot2's Islands stay
+# in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Erinis, Gloom Stalker
+Mox Sapphire
+Thought Scour
+Island
+Island
+Island
+Swamp
+Forest
+Island
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Thought Scour
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Erinis, Gloom Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Erinis, Gloom Stalker > Bot2)
+! Bot1.Target(Bot2.Graveyard.Island)
+! Bot1.Target(Graveyard.Black Lotus)
+Bot1.Target(Graveyard.Forest)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Forest.Tapped = false
+Bot2.Graveyard = Thought Scour; Island; Island

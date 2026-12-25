@@ -1,0 +1,29 @@
+# Fertile Ground: "Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color" (CR 605.1b).
+# Turn 1: Mox Sapphire and the Forest pay {1}{G}. Turn 3: the enchanted Forest adds {G}, and Bot1 chooses the color of the extra mana.
+
+[Bot1 Deck]
+Mox Sapphire
+Fertile Ground
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fertile Ground.Cast(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Colors(Red)
+? Bot1.Mana = {R}{G}
+
+[Expect]
+Bot1.Battlefield.Fertile Ground.AttachedTo = Forest

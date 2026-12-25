@@ -1,0 +1,58 @@
+# Wall of Souls: "Whenever this creature is dealt combat damage, it deals that much damage to target opponent or planeswalker." Bot1 casts
+# the Wall on turn 1 off two moxen. On turn 2 Bot2 casts Tezzeret, Cruel Captain (loyalty 4) and a Memnite. On turn 4 Bot2's Memnite attacks
+# and the Wall blocks it: the Wall is dealt 1 combat damage, and its trigger targets Bot2's planeswalker, not Bot2 (Memnite entering adds a loyalty counter, 4 + 1; the 1 damage takes it to 4). Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Wall of Souls
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Tezzeret, Cruel Captain
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wall of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Tezzeret, Cruel Captain.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Wall of Souls > Memnite)
+Bot1.Target(Bot2.Battlefield.Tezzeret, Cruel Captain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Battlefield.Tezzeret, Cruel Captain.Counters.Loyalty = 4
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,28 @@
+# Injector Crocodile's Swampcycling {2} (CR 702.29a): Mox Pearl and a Swamp are the only two mana, exactly the cost, so the cycling is paid
+# and the Swamp fetched. A cost of {3} could not be paid from two sources, so the activation would be refused.
+
+[Bot1 Deck]
+Injector Crocodile
+Mox Pearl
+Swamp
+Island x5
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Injector Crocodile.Activate(Ability: Swampcycling)
+Bot1.Search(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Injector Crocodile
+Bot1.Battlefield = Mox Pearl; Swamp

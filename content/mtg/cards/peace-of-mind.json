@@ -1,0 +1,6 @@
+{
+  "name": "Peace of Mind",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "{W}, Discard a card: You gain 3 life."
+}

@@ -1,0 +1,46 @@
+# Disciple of Griselbrand: "{1}, Sacrifice a creature: You gain life equal to the sacrificed creature's toughness." On turn 3
+# it is refused with no mana. With {B} it is activated: a Swamp and Bot2's Memnite are refused as the sacrifice, and Bot1's
+# Bottle Gnomes (1/3) gives 3 life (20 to 23).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bottle Gnomes
+Disciple of Griselbrand
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bottle Gnomes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Disciple of Griselbrand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Disciple of Griselbrand.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Disciple of Griselbrand.Activate
+! Bot1.Choose(Swamp)
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Bottle Gnomes)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield = Disciple of Griselbrand; Swamp
+Bot2.Battlefield = Memnite

@@ -1,0 +1,8 @@
+{
+  "name": "Famished Paladin",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Vampire Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature doesn't untap during your untap step.\nWhenever you gain life, untap this creature."
+}

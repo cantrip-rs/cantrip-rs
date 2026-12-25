@@ -1,0 +1,36 @@
+# Niblis of the Urn (flying) attacks; its may-tap is declined so Elvish Mystic stays untapped, and the Mystic, with no flying or reach, is refused as a blocker (`! Bot2.Block`): Niblis deals 1 (CR 509.1b, 702.9b).
+[Bot1 Deck]
+Niblis of the Urn
+Mox Pearl
+Mox Pearl
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Niblis of the Urn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Niblis of the Urn > Bot2)
+Bot1.Target(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot2.Block(Elvish Mystic > Niblis of the Urn)
+? Bot2.Battlefield.Elvish Mystic.Tapped = false
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 19

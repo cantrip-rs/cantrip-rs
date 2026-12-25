@@ -13,14 +13,7 @@ const SIX_PLUS: &str = "6+ | Flying";
 fn picard_maneuver(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let token = g.card_id(&SPACECRAFT_ILLUSION);
     let made = create_attacking_of_your_choice(g, item.controller, item.object, token, 1, true)?;
-    if made.is_empty() { return Ok(()); }
-    g.delayed_trigger_about(
-        DelayedWhen::Step { step: Step::EndOfCombat, on_turn_of: None },
-        item.object,
-        item.controller,
-        AbilityRef::delayed(item.ability.card, 0),
-        &made,
-    );
+    delayed::at_end_of_combat_about(g, item, 0, &made);
     Ok(())
 }
 

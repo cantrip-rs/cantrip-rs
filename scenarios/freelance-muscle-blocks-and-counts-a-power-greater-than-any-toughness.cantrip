@@ -1,0 +1,59 @@
+# Freelance Muscle (CR 608.2h): "attacks or blocks", and X is the greatest "power and/or toughness among other creatures you
+# control". Bot1's other creature is Goblin Piker (2/1), so X is its power, 2, not its toughness. The Muscle blocks Bot2's
+# Craw Wurm (6/4), which Bot1 does not control and which is not counted, and is 6/6.
+
+[Bot1 Deck]
+Freelance Muscle
+Mox Emerald
+Black Lotus
+Forest
+Mountain
+Goblin Piker
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Sol Ring
+Black Lotus
+Craw Wurm
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Freelance Muscle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Craw Wurm > Bot1)
+Bot1.Block(Freelance Muscle > Craw Wurm)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Freelance Muscle.Power = 6
+? Bot1.Battlefield.Freelance Muscle.Toughness = 6
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Craw Wurm = (absent)
+Bot2.Graveyard.Count = 2

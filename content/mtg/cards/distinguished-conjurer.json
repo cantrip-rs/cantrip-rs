@@ -1,0 +1,8 @@
+{
+  "name": "Distinguished Conjurer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever another creature you control enters, you gain 1 life.\n{4}{W}, {T}: Exile another target creature you control, then return it to the battlefield under its owner's control."
+}

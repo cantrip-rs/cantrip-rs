@@ -1,0 +1,63 @@
+# Opal Titan: Bot1 counters Bot2's Savannah Lions with Memory Lapse while the trigger waits; it still gives protection from white, the color the
+# spell had as it last was on the stack (CR 608.2h). Bot1's second Titan, cast later, sees Ornithopter: a colorless spell gives no protection.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Opal Titan
+Mox Sapphire
+Mox Sapphire
+Memory Lapse
+Island
+Black Lotus
+Opal Titan
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island
+Island
+Island
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Opal Titan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Memory Lapse.Cast(Stack.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Top = Savannah Lions
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Opal Titan.ProtectionFrom = White
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Opal Titan.Cast
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Opal Titan#2.Types = Enchantment
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Opal Titan#1.ProtectionFrom = White
+Bot1.Battlefield.Opal Titan#2.Types = Creature
+Bot1.Battlefield.Opal Titan#2.ProtectionFrom = (absent)

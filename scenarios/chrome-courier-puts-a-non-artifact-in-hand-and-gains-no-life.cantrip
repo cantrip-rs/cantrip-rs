@@ -1,0 +1,42 @@
+# Chrome Courier: the top two are Memnite (an artifact creature) and Grizzly Bears. Bot1 puts the Bears, not an artifact, into hand, so the
+# Memnite goes to the graveyard and Bot1 gains no life: Bot1 stays on 20 (CR 701.20a, 608.2c).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Chrome Courier
+Island
+Island
+Island
+Memnite
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chrome Courier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Memnite)
+
+[Expect]
+Result = InProgress
+Bot1.Revealed = Memnite; Grizzly Bears
+Bot1.Hand = Island; Island; Island; Grizzly Bears
+Bot1.Graveyard = Memnite
+Bot1.Life = 20
+Bot1.Library.Count = 4

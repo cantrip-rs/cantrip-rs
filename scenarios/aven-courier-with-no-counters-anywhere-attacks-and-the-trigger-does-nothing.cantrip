@@ -1,0 +1,43 @@
+# Aven Courier: no permanent Bot1 controls has any counter (only Bot2's Song of Freyalise has one, a lore counter), so there is no kind to choose and the trigger does nothing even when it targets a Forest. Courier deals its 1 flying (Bot2 20 -> 19) and the Forest gets no counter.
+
+[Bot1 Deck]
+Island
+Forest
+Aven Courier
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Song of Freyalise
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Song of Freyalise.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Aven Courier.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Aven Courier > Bot2)
+Bot1.Target(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Forest.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Forest.Counters.Lore = (absent)
+Bot1.Battlefield.Aven Courier.Power = 1

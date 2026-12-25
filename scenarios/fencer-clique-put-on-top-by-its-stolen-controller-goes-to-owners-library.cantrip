@@ -1,0 +1,47 @@
+# Fencer Clique ({2}{U}{U}, 3/2 flying; {U}: Put this creature on top of its owner's library) is stolen by Bot2's Act of Treason on
+# turn 2. Bot2 pays {U} from its Island to put it on top, and the card goes to Bot1's library (CR 108.3, 400.3), so Bot1 draws it on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Fencer Clique
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fencer Clique.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Fencer Clique)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Fencer Clique.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Hand.Fencer Clique = (absent)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Fencer Clique = (absent)
+Bot2.Battlefield.Fencer Clique = (absent)
+Bot1.Hand.Fencer Clique.Power = 3

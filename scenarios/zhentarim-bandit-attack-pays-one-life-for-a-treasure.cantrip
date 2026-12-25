@@ -1,0 +1,42 @@
+# Zhentarim Bandit (2/1, {1}{B}): "Whenever this creature attacks, you may pay 1 life. If you do, create a Treasure token." Bot1 pays
+# {1}{B} with Mox Jet (black) and an Island. Turn 4 it attacks Bot3, an opponent, and Bot1 accepts the payment: its life goes from
+# 20 to 19 and it has one Treasure. Bot2 and Bot3 are untouched. Nobody has a creature to block.
+
+[Bot1 Deck]
+Mox Jet
+Zhentarim Bandit
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Zhentarim Bandit.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Attack(Zhentarim Bandit > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Mox Jet; Island; Zhentarim Bandit; Treasure Token
+Bot1.Battlefield.Zhentarim Bandit.Tapped = true

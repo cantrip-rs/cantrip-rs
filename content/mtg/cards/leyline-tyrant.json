@@ -1,0 +1,11 @@
+{
+  "name": "Leyline Tyrant",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nYou don't lose unspent red mana as steps and phases end.\nWhen this creature dies, you may pay any amount of {R}. When you do, it deals that much damage to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}

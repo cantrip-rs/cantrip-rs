@@ -1,0 +1,8 @@
+{
+  "name": "Duct Crawler",
+  "manaCost": "{R}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{R}: Target creature can't block this creature this turn."
+}

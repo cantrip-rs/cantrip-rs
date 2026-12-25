@@ -1,0 +1,44 @@
+# Rushwood Herbalist: "{G}, {T}, Discard a card: Regenerate target creature." (CR 118.3). Bot1 empties its hand on turns 1 and 3. On turn 4 the untapped Herbalist and Mox Emerald could pay {G} and {T}, but there
+# is no card to discard: the regeneration is refused and Bot2's Shock destroys the Herbalist.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Rushwood Herbalist
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rushwood Herbalist.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 0
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Rushwood Herbalist)
+! Bot1.Battlefield.Rushwood Herbalist.Activate(Bot1.Battlefield.Rushwood Herbalist; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Rushwood Herbalist

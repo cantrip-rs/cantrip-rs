@@ -1,0 +1,49 @@
+# Arcane Proxy (prototyped 2/1) targets Lightning Bolt and Unsummon returns it to hand in response. The limit is read from the
+# power it last had on the battlefield, 2 (CR 113.7a), so the Bolt (mana value 1) is still legal: it is exiled and its copy hits
+# Bot2.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Mox Sapphire
+Arcane Proxy
+Unsummon
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Proxy.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Arcane Proxy)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 14
+Exile = Lightning Bolt

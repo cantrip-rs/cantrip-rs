@@ -1,0 +1,30 @@
+# Stone Haven Pilgrim (2/2): with no artifact or enchantment on Bot1's side, it attacks as 2/2 without lifelink. Bot2 takes 2 (20 to 18) and Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Stone Haven Pilgrim
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stone Haven Pilgrim.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Stone Haven Pilgrim > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Stone Haven Pilgrim.Power = 2
+Bot1.Battlefield.Stone Haven Pilgrim.Toughness = 2

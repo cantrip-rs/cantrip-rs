@@ -1,0 +1,8 @@
+{
+  "name": "Jhoira's Toolbox",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}: Regenerate target artifact creature."
+}

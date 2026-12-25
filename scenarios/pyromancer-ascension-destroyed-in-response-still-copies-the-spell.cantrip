@@ -1,0 +1,80 @@
+# "While this enchantment has two or more quest counters on it" is read as the spell is cast, not again as the ability resolves (it is no
+# intervening "if", CR 603.4). Bot2 destroys Pyromancer Ascension with the fourth Shock's triggers on the stack, and Bot1 still copies
+# it: four Shocks and the copy deal 10.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Pyromancer Ascension
+Shock
+Shock
+Shock
+Shock
+Mountain x25
+
+[Bot2 Deck]
+Disenchant
+Mox Pearl
+Plains x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyromancer Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pyromancer Ascension.Counters.Quest = 2
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+? Stack.Count = 3
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Pyromancer Ascension)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pyromancer Ascension = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 10

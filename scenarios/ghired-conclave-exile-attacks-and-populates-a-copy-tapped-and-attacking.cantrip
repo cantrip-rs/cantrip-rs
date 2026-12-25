@@ -1,0 +1,58 @@
+# Ghired, Conclave Exile cast on turn 3 with five mana (three Moxen and Sol Ring): its enters trigger makes a 4/4 Rhino with trample.
+# On turn 5 Ghired attacks, and its attack trigger populates: the only creature token Bot1 controls is the Rhino, so it is copied without
+# a question, and the copy enters tapped and attacking (CR 701.36a, 508.4). Ghired (2) and the copy (4) deal 6 to Bot2; the first Rhino stays home.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Sol Ring
+Ghired, Conclave Exile
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Ghired, Conclave Exile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ghired, Conclave Exile > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot1.Battlefield.Rhino Token#2.Keywords = Trample
+Bot1.Battlefield.Count = 7

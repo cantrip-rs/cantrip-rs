@@ -181,6 +181,11 @@ pub const fn exile_from_hand(n: u32, filter: ObjectFilter) -> Cost {
     Cost { parts: crate::pay::PayParts::one_filtered(&crate::pay::chosen::EXILE_FROM_HAND, n, filter), ..Cost::NONE }
 }
 
+/// "Put N cards from your hand on top of your library", other than this one (CR 118.3, 401.4; `pay::chosen::LIBRARY_TOP_FROM_HAND`).
+pub const fn put_cards_from_hand_on_top_of_library(n: u32) -> Cost {
+    part(&crate::pay::chosen::LIBRARY_TOP_FROM_HAND, n)
+}
+
 /// "Remove N [kind] counters from this permanent": a part of its own (`pay::source::REMOVE_COUNTERS`).
 pub const fn remove_counters(kind: CounterKind, n: u8) -> Cost {
     Cost { parts: crate::pay::PayParts::one_of(&crate::pay::source::REMOVE_COUNTERS, n as u32, kind), ..Cost::NONE }
@@ -603,6 +608,7 @@ pub const fn modal_triggered(trigger: Trigger, modes: &'static ModalDef, text: &
         listens: trigger.listens,
         matches: trigger.matches,
         asked: trigger.asked,
+        functions: trigger.functions,
         dealt: trigger.dealt,
         each_counter: trigger.each_counter,
         once_per_batch: trigger.once_per_batch,
@@ -824,7 +830,7 @@ pub fn add_listed(g: &mut dyn Game, controller: PlayerId, def: &ActivatedDef, ch
 const fn activated(a: AbilityDef, method: &str) -> ActivatedDef {
     match a {
         AbilityDef::Activated(d) => d,
-        AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("{}", method),
+        AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("{}", method),
     }
 }
 
@@ -844,7 +850,7 @@ impl AbilityDef {
         match self {
             AbilityDef::Activated(d) => AbilityDef::Activated(ActivatedDef { targets, ..d }),
             AbilityDef::Triggered(t) => AbilityDef::Triggered(TriggeredDef { targets, ..t }),
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("a static ability has no targets"),
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("a static ability has no targets"),
         }
     }
 
@@ -855,7 +861,7 @@ impl AbilityDef {
         match self {
             AbilityDef::Activated(d) => AbilityDef::Activated(ActivatedDef { produces_mana: true, ..d }),
             AbilityDef::Triggered(t) => AbilityDef::Triggered(TriggeredDef { produces_mana: true, ..t }),
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("only an activated or triggered ability produces mana"),
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("only an activated or triggered ability produces mana"),
         }
     }
 
@@ -954,7 +960,7 @@ impl AbilityDef {
         match self {
             AbilityDef::Activated(d) => AbilityDef::Activated(ActivatedDef { condition: Some(condition), ..d }),
             AbilityDef::Triggered(t) => AbilityDef::Triggered(TriggeredDef { condition: Some(condition), ..t }),
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("a static ability has no condition"),
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("a static ability has no condition"),
         }
     }
 
@@ -972,7 +978,7 @@ impl AbilityDef {
     pub const fn only_if(self, only_if: Condition) -> AbilityDef {
         match self {
             AbilityDef::Triggered(t) => AbilityDef::Triggered(TriggeredDef { only_if: Some(only_if), ..t }),
-            AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("only a triggered ability triggers only if"),
+            AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("only a triggered ability triggers only if"),
         }
     }
 
@@ -982,7 +988,7 @@ impl AbilityDef {
     pub const fn pay_one_of(self, ways: &'static [ExtraCost]) -> AbilityDef {
         match self {
             AbilityDef::Activated(d) => AbilityDef::Activated(ActivatedDef { cost_choice: ways, ..d }),
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("only an activated ability has a cost"),
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("only an activated ability has a cost"),
         }
     }
 
@@ -992,7 +998,7 @@ impl AbilityDef {
             AbilityDef::Activated(_) if modal.max == ModalDef::COUNTED => panic!("an activated ability has no count for \"that many\" modes"),
             AbilityDef::Activated(d) => AbilityDef::Activated(ActivatedDef { modal: Some(modal), ..d }),
             AbilityDef::Triggered(t) => AbilityDef::Triggered(TriggeredDef { modal: Some(modal), ..t }),
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("a static ability has no modes"),
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("a static ability has no modes"),
         }
     }
 
@@ -1039,6 +1045,11 @@ impl AbilityDef {
         AbilityDef::Activated(ActivatedDef { equip: true, ..activated(self, "only an activated ability equips") })
     }
 
+    /// A class level ability (CR 717.2a). For the Class mechanics alone.
+    pub const fn class_level(self) -> AbilityDef {
+        AbilityDef::Activated(ActivatedDef { class_level: true, ..activated(self, "only an activated ability gains a Class level") })
+    }
+
     /// A cycling ability (CR 702.29a, 702.29f): its cost's discard is cycling its card (`ActivatedDef::cycling`). For the
     /// keyword's shared mechanics alone.
     pub const fn cycling(self) -> AbilityDef {
@@ -1079,7 +1090,7 @@ impl AbilityDef {
 const fn triggered_def(a: AbilityDef, method: &str) -> TriggeredDef {
     match a {
         AbilityDef::Triggered(t) => t,
-        AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("{}", method),
+        AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("{}", method),
     }
 }
 
@@ -1183,7 +1194,7 @@ impl AbilityDef {
             AbilityDef::Activated(d) => AbilityDef::Activated(ActivatedDef { divide: Some(divide), ..d }),
             AbilityDef::Triggered(t) => AbilityDef::Triggered(TriggeredDef { divide: Some(divide), ..t }),
             AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_)
-            | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("a static ability has no targets to divide among"),
+            | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => panic!("a static ability has no targets to divide among"),
         }
     }
 
@@ -1201,6 +1212,11 @@ impl AbilityDef {
     pub const fn flanking(self) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { flanking: true, ..triggered_def(self, "only a triggered ability is a flanking ability") })
     }
+
+    /// A bushido ability (CR 702.45a) of this many points.
+    pub const fn bushido(self, points: fn(&GameState, ObjectId) -> u32) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { bushido: Some(points), ..triggered_def(self, "only a triggered ability is a bushido ability") })
+    }
 }
 
 // --- Spells, targets, modes ---------------------------------------------------------------------------------------
@@ -1212,17 +1228,17 @@ pub const fn spell(targets: &'static [TargetSpec], effect: Effect) -> Option<Spe
 
 /// One target that passes the filter (CR 115.1).
 pub const fn target(filter: TargetFilter) -> TargetSpec {
-    TargetSpec { min: 1, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false }
+    TargetSpec { min: 1, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
 }
 
 /// "Up to one target" (CR 115.1d).
 pub const fn up_to_one(filter: TargetFilter) -> TargetSpec {
-    TargetSpec { min: 0, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false }
+    TargetSpec { min: 0, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
 }
 
 /// "Up to N targets" (CR 115.1d).
 pub const fn up_to(n: u32, filter: TargetFilter) -> TargetSpec {
-    TargetSpec { min: 0, max: n, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false }
+    TargetSpec { min: 0, max: n, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
 }
 
 impl TargetSpec {
@@ -1271,10 +1287,16 @@ impl TargetSpec {
         TargetSpec { together: Some(rule), ..self }
     }
 
-    /// "Target [thing] of an opponent's choice" (CR 601.7, 602.3): the same slot, its targets chosen by an opponent
-    /// (`TargetSpec::opponent_chooses`). Nova Pentacle's "target creature of an opponent's choice".
+    /// "Target [thing] of an opponent's choice" (CR 601.7, 602.3, 603.3d): the same slot, its targets chosen by an opponent
+    /// (`TargetSpec::opponent_chooses`). Nova Pentacle's "target creature of an opponent's choice", Mausoleum Turnkey's creature card.
     pub const fn of_an_opponents_choice(self) -> TargetSpec {
         TargetSpec { opponent_chooses: true, ..self }
+    }
+
+    /// "Target [thing] chosen at random" (CR 115.1, 603.3d): the same slot of a triggered ability, its one target chosen by the
+    /// game (`TargetSpec::at_random`). Scab-Clan Giant's "target creature an opponent controls chosen at random".
+    pub const fn chosen_at_random(self) -> TargetSpec {
+        TargetSpec { at_random: true, ..self }
     }
 }
 
@@ -1302,10 +1324,15 @@ impl ModeDef {
 
 /// "Choose one —" (CR 700.2): the modes, in printed order.
 pub const fn modes(modes: &'static [ModeDef]) -> ModalDef {
-    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0 }
+    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false }
 }
 
 impl ModalDef {
+    /// "Choose one at random" (`ModalDef::at_random`).
+    pub const fn chosen_at_random(self) -> ModalDef {
+        ModalDef { at_random: true, ..self }
+    }
+
     /// "Choose one or both", "choose one or more": between `min` and `max` modes.
     pub const fn choose(self, min: u8, max: u8) -> ModalDef {
         ModalDef { min, max, ..self }
@@ -1819,6 +1846,24 @@ mod tests {
         assert_eq!(c.symbols_of(Color::Black), 4);
         assert_eq!(c.symbols_among(ColorSet::of(Color::Red).with(Color::Green)), 1);
         assert_eq!(c.symbols_of(Color::Blue), 0);
+    }
+
+    /// Where a trigger functions (CR 113.6) is the trigger's, whether or not the ability it makes is modal (CR 700.2).
+    #[test]
+    fn a_modal_triggered_ability_functions_where_its_trigger_does() {
+        fn nothing(_: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+            Ok(())
+        }
+        static MODES: ModalDef = modes(&[mode(nothing, "One."), mode(nothing, "Two.")]);
+        let functions = |ability: AbilityDef| match ability {
+            AbilityDef::Triggered(def) => def.functions,
+            _ => unreachable!("both are triggered abilities"),
+        };
+        let trigger = when(EventMask::ZONE_CHANGE, crate::card::no_match);
+        let zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Exile]);
+        assert!(functions(modal_triggered(trigger, &MODES, "text")) == ON_THE_BATTLEFIELD);
+        assert!(functions(modal_triggered(trigger.functions_in(zones), &MODES, "text")) == zones);
+        assert!(functions(triggered(trigger.functions_in(zones), nothing, "text")) == zones);
     }
 
     #[test]

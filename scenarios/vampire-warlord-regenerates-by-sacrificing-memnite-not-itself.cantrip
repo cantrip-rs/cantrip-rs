@@ -1,0 +1,52 @@
+# Vampire Warlord: "Sacrifice another creature: Regenerate this creature." (CR 701.19a). Five Mox Jets cast the Warlord and Memnite on turn 1. On turn 4 Bot2's Shock is
+# lethal to the 4/2. Bot1 first tries to sacrifice the Warlord itself: refused by "another". Then Memnite is sacrificed and the Warlord survives, tapped, with no damage.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Vampire Warlord
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Hand.Vampire Warlord.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Vampire Warlord)
+Bot1.Battlefield.Vampire Warlord.Activate
+! Bot1.Choose(Vampire Warlord)
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Vampire Warlord.Tapped = true
+Bot1.Battlefield.Vampire Warlord.Damage = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite

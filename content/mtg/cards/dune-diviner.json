@@ -1,0 +1,8 @@
+{
+  "name": "Dune Diviner",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Snake Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{1}, Tap an untapped Desert you control: You gain 1 life."
+}

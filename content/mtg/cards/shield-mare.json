@@ -1,0 +1,8 @@
+{
+  "name": "Shield Mare",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Horse",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "This creature can't be blocked by red creatures.\nWhen this creature enters or becomes the target of a spell or ability an opponent controls, you gain 3 life."
+}

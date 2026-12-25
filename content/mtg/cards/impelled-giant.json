@@ -1,0 +1,11 @@
+{
+  "name": "Impelled Giant",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Giant Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nTap an untapped red creature you control other than this creature: This creature gets +X/+0 until end of turn, where X is the power of the creature tapped this way.",
+  "keywords": [
+    "Trample"
+  ]
+}

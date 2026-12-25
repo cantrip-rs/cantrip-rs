@@ -1,0 +1,37 @@
+# Battlegate Mimic: "Whenever you cast a spell that's both red and white" (CR 109.5, 603.2). Bot2 casts Boros Recruit, a red and white
+# spell, on turn 4: nothing goes on the stack above it and Bot1's Mimic stays 2/1.
+
+[Bot1 Deck]
+Mountain
+Plains
+Battlegate Mimic
+Plains x30
+
+[Bot2 Deck]
+Plains
+Boros Recruit
+Plains x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlegate Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Boros Recruit.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Battlegate Mimic.Power = 2
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Battlegate Mimic.Power = 2
+Bot1.Battlefield.Battlegate Mimic.Keywords = (absent)

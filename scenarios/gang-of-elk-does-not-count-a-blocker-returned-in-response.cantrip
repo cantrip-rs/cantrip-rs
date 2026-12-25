@@ -1,0 +1,46 @@
+# Two Ornithopters block Gang of Elk, and Bot2 returns one of them to hand with Unsummon in response to the ability. The number
+# of creatures blocking it is read as the ability resolves (CR 608.2h), so it gets +2/+2 once and is 7/6.
+
+[Bot1 Deck]
+Black Lotus x2
+Forest
+Gang of Elk
+Forest x23
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Ornithopter x2
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gang of Elk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gang of Elk > Bot2)
+Bot2.Block(Ornithopter#1 > Gang of Elk; Ornithopter#2 > Gang of Elk)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gang of Elk.Power = 7
+? Bot1.Battlefield.Gang of Elk.Toughness = 6

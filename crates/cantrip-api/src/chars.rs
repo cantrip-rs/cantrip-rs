@@ -22,6 +22,8 @@ pub struct Chars {
     /// settled in the finished characteristics and in a read from 7c on; a static ability's read in an earlier layer finds
     /// the copiable value. `None` where `power` is none for having no power at all (CR 208.3).
     pub base_power: Option<i32>,
+    /// Its base toughness, noted with `base_power` and settled where that is.
+    pub base_toughness: Option<i32>,
     pub keywords: Keywords,
     /// Protection from these colors (CR 702.16a), from instances that remove every Aura with the color (CR 702.16c). The
     /// colors of the instances that spare some Auras are `protection_spared`'s; `protection_colors` is every color.
@@ -39,6 +41,9 @@ pub struct Chars {
     /// Protection from objects with any of these subtypes (CR 702.16a): "protection from Demons and from Dragons", a source
     /// that is a creature of one of those types.
     pub protection_subtypes: SubtypeSet,
+    /// Protection from creatures that lack a subtype (CR 702.16a), one instance for each subtype here: "protection from non-Spirit
+    /// creatures". An instance covers a source that is a creature and doesn't have its subtype.
+    pub protection_creatures_without: SubtypeSet,
     /// Protection from objects with this mana value or more (CR 702.16a): "protection from mana value 3 or greater". With
     /// several, the least covers the others' sources.
     pub protection_mana_value: Option<u32>,
@@ -46,8 +51,16 @@ pub struct Chars {
     pub spell: bool,
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn.
     pub protection_colored_spells: bool,
+    /// Protection from multicolored (CR 702.16a): from objects that are two or more colors (CR 105.2b), which `has_protection`
+    /// and `protected_from` read like the others.
+    pub protection_multicolored: bool,
     /// Protection from everything (CR 702.16e): from every source, whatever it is.
     pub protection_everything: bool,
+    /// Protection from objects with this name (CR 702.16a, 201.2a): "protection from the chosen card name" (Runed Halo). One
+    /// name, which one permanent's text chose: what the rules ask a player's protection, they ask of each permanent that gives
+    /// one apart, so several names are several answers (`Game::player_protection_names` lists them). Only a
+    /// player has it so far: what copies a creature's protections (Concerted Effort, Death-Mask Duplicant) does not read it.
+    pub protection_name: Option<&'static str>,
     /// Its "hexproof from [quality]" abilities (CR 702.11d). Each is a hexproof ability (702.11e): what takes hexproof away
     /// takes them, and what lets a player target as though there were no hexproof lets them target past these too.
     pub hexproof_from: HexproofFrom,
@@ -320,6 +333,7 @@ impl Chars {
         power: None,
         toughness: None,
         base_power: None,
+        base_toughness: None,
         keywords: Keywords::NONE,
         protection: ColorSet::NONE,
         protection_spared: SparedProtection::NONE,
@@ -327,10 +341,13 @@ impl Chars {
         protection_players: 0,
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
+        protection_creatures_without: SubtypeSet::NONE,
         protection_mana_value: None,
         spell: false,
         protection_colored_spells: false,
+        protection_multicolored: false,
         protection_everything: false,
+        protection_name: None,
         hexproof_from: HexproofFrom::NONE,
         must_attack: 0,
         toxic: 0,
@@ -372,6 +389,7 @@ impl Chars {
         self.power = last.power;
         self.toughness = last.toughness;
         self.base_power = last.base_power;
+        self.base_toughness = last.base_toughness;
         self.keywords = last.keywords;
         self.toxic = last.toxic;
         // What an instance spares matters to an Aura attached to it alone (CR 702.16n), never to what was: its last-known
@@ -382,10 +400,13 @@ impl Chars {
         self.protection_players = last.protection_players;
         self.protection_types = last.protection_types;
         self.protection_subtypes = last.protection_subtypes;
+        self.protection_creatures_without = last.protection_creatures_without;
         self.protection_mana_value = last.protection_mana_value;
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
+        self.protection_multicolored = last.protection_multicolored;
         self.protection_everything = last.protection_everything;
+        self.protection_name = last.protection_name;
         self.hexproof_from = last.hexproof_from;
         self.must_attack = last.must_attack;
         self.abilities = last.abilities;
@@ -396,10 +417,23 @@ impl Chars {
         self.types.has(t)
     }
 
+    /// Whether one of its names is `name` (CR 201.2a): a card written "A // B" has both of them (CR 709.4a), a Room on the
+    /// battlefield those of its unlocked doors, which `name` already says (CR 709.5), and an object whose name an effect set only
+    /// that one (CR 612.8). One with no name, face down (CR 708.2a), is named nothing.
+    pub fn is_named(&self, name: &str) -> bool {
+        !self.name.is_empty() && (self.name == name || (!self.name_set && self.name.split(" // ").any(|one| one == name)))
+    }
+
     /// "With power greater than its base power": Kutzil, Malamet Exemplar, Ms. Marvel, Elastic Ally and Baird, Argivian
     /// Recruiter print it. An object with no power has neither.
     pub fn power_above_base(&self) -> bool {
         matches!((self.power, self.base_power), (Some(power), Some(base)) if power > base)
+    }
+
+    /// "With base power and toughness [power]/[toughness]" (CR 208.4b): both as `base_power` says, whatever counters and other
+    /// effects have made of its power and toughness since. An object with no power or toughness has neither.
+    pub fn has_base_power_and_toughness(&self, power: i32, toughness: i32) -> bool {
+        self.base_power == Some(power) && self.base_toughness == Some(toughness)
     }
 
     pub fn has(&self, k: Keyword) -> bool {
@@ -407,7 +441,7 @@ impl Chars {
     }
 
     /// Whether it has any protection (CR 702.16a) - a quality `protected_from` or `protected_from_by` reads: from a color,
-    /// colorless, a player, a card type, colored spells or everything.
+    /// colorless, a player, a card type, a subtype, creatures without one, a mana value, colored spells or everything.
     pub fn has_protection(&self) -> bool {
         self.protection_reads_source() || self.protection_players != 0 || self.protection_everything
     }
@@ -418,10 +452,13 @@ impl Chars {
         !self.protection.is_empty()
             || !self.protection_spared.is_empty()
             || self.protection_colorless
+            || self.protection_name.is_some()
             || self.protection_types != TypeSet::NONE
             || self.protection_subtypes != SubtypeSet::NONE
+            || !self.protection_creatures_without.is_empty()
             || self.protection_mana_value.is_some()
             || self.protection_colored_spells
+            || self.protection_multicolored
     }
 
     /// Whether its protection covers every source `controller` controls, whatever its characteristics: from everything (CR
@@ -431,8 +468,8 @@ impl Chars {
     }
 
     /// Whether its protection covers a source with these characteristics (CR 702.16a): a color it is protected
-    /// from, colorless, a card type, a subtype, or a mana value. `mana_value` is the source's, worked out only when
-    /// the protection reads it.
+    /// from, colorless, a card type, a subtype, creatures without one, or a mana value. `mana_value` is the source's,
+    /// worked out only when the protection reads it.
     pub fn protected_from(&self, source: &Chars, mana_value: impl FnOnce() -> u32) -> bool {
         self.covers(self.protection_colors(), self.protection_card_types(), source, mana_value)
     }
@@ -442,10 +479,13 @@ impl Chars {
         self.protection_everything
             || colors.intersects(source.colors)
             || (self.protection_colorless && source.colors.is_empty())
+            || self.protection_name.is_some_and(|name| source.is_named(name))
             || types.0 & source.types.0 != 0
             || self.protection_subtypes.intersects(source.subtypes)
+            || (source.is(CardType::Creature) && !self.protection_creatures_without.minus(source.subtypes).is_empty())
             || self.protection_mana_value.is_some_and(|least| mana_value() >= least)
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
+            || (self.protection_multicolored && source.colors.iter().count() >= 2)
     }
 
     /// Whether its protection covers a source with these characteristics controlled by `controller` (CR 702.16a):
@@ -500,9 +540,12 @@ impl Chars {
         self.protection_players = 0;
         self.protection_types = TypeSet::NONE;
         self.protection_subtypes = SubtypeSet::NONE;
+        self.protection_creatures_without = SubtypeSet::NONE;
         self.protection_mana_value = None;
         self.protection_colored_spells = false;
+        self.protection_multicolored = false;
         self.protection_everything = false;
+        self.protection_name = None;
         self.hexproof_from = HexproofFrom::NONE;
         self.must_attack = 0;
         self.toxic = 0;

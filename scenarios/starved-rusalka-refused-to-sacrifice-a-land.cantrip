@@ -1,0 +1,44 @@
+# Starved Rusalka: "{G}, Sacrifice a creature: You gain 1 life." On turn 3 it is refused with {U}. With {U}{G} it is activated
+# and the {U} is left over: a Forest and Bot2's Memnite are refused as the sacrifice, Ornithopter is taken (20 to 21).
+
+[Bot1 Deck]
+Black Lotus
+Starved Rusalka
+Ornithopter
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Starved Rusalka.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Starved Rusalka.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Starved Rusalka.Activate
+! Bot1.Choose(Forest)
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Ornithopter)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Battlefield = Memnite

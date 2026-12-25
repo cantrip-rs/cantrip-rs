@@ -1,0 +1,42 @@
+# Divining Witch cast on turn one has {T} in its cost, so it is summoning sick: the activation is refused as short of its tap, with
+# cards in hand to discard and mana to spare. The positive control is the neighbouring scenario, which activates the same Witch on
+# turn three; here nothing is discarded, revealed or exiled.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Divining Witch
+Plains
+Plains
+Plains
+Plains
+Island
+Savannah Lions
+Island
+Forest
+Island
+Forest
+Island
+Savannah Lions
+Bog Rats
+Island
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Divining Witch.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Divining Witch.Activate(Cost: short)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Swamp; Divining Witch
+Bot1.Hand = Plains; Plains; Plains; Plains
+Bot1.Library.Count = 10
+Bot1.Graveyard = Black Lotus
+Exile.Count = 0

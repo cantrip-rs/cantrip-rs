@@ -1,0 +1,42 @@
+# Woodcaller Automaton prototyped for {2}{G}{G} is a green 3/3. Forest G and Black Lotus GGG pay exactly four.
+# Its enters trigger untaps the Forest, which becomes a 3/3 Treefolk creature with haste and stays a land.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Woodcaller Automaton
+Island x4
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Woodcaller Automaton.Cast(Ability: Prototype)
+? Stack.Woodcaller Automaton.ManaValue = 4
+? Stack.Woodcaller Automaton.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Forest.Power = 3
+Bot1.Battlefield.Forest.Toughness = 3
+Bot1.Battlefield.Forest.Keywords = Haste
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Forest.Subtypes = Forest; Treefolk
+Bot1.Battlefield.Woodcaller Automaton.Power = 3
+Bot1.Battlefield.Woodcaller Automaton.Toughness = 3
+Bot1.Battlefield.Woodcaller Automaton.Colors = Green
+Bot1.Battlefield.Woodcaller Automaton.ManaValue = 4

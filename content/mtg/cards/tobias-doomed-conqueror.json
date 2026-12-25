@@ -1,0 +1,11 @@
+{
+  "name": "Tobias, Doomed Conqueror",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen Tobias dies, for each nontoken creature you controlled that died this turn, create a 2/2 black Zombie creature token.",
+  "keywords": [
+    "Flash"
+  ]
+}

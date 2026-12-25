@@ -1,0 +1,68 @@
+# Rampant Rejuvenator: "When this creature dies, search your library for up to X basic land cards, where X is this creature's power." Its
+# power as it last was is 2, but Bot1 has one Forest left in the library after the turn-3 draw. The search is still asked with one
+# candidate, so Bot1 answers with that Forest, which goes onto the battlefield untapped; the library is then shuffled.
+
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Rampant Rejuvenator
+Island
+Island
+Forest x2
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rampant Rejuvenator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rampant Rejuvenator.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rampant Rejuvenator > Bot2)
+Bot2.Block(Grizzly Bears > Rampant Rejuvenator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Rampant Rejuvenator
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield = Forest; Forest; Mox Pearl; Mox Sapphire; Mox Jet
+Bot1.Battlefield.Forest#2.Tapped = false
+Bot1.Shuffles = 1

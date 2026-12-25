@@ -1,0 +1,46 @@
+# Gamekeeper: "Put that card onto the battlefield and put all other cards revealed this way into your graveyard" is done in that order
+# (CR 608.2c). Bot1 accepts and reveals an Island and then The Gitrog Monster ("Whenever one or more land cards are put into your
+# graveyard from anywhere, draw a card."), which is on the battlefield when the Island goes to the graveyard, so it triggers: the
+# library goes from 25 to 23 cards with the reveal and to 22 with the draw.
+
+[Bot1 Deck]
+Black Lotus
+Gamekeeper
+Forest
+Island x5
+The Gitrog Monster
+Swamp x3
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gamekeeper.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gamekeeper)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot1.Library.Count = 23
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Gamekeeper
+Bot1.Graveyard = Island; Black Lotus
+Bot1.Battlefield = Forest; The Gitrog Monster
+Bot1.Library.Count = 22

@@ -1,0 +1,11 @@
+{
+  "name": "Tainted Specter",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{1}{B}{B}, {T}: Target player discards a card unless they put a card from their hand on top of their library. If that player discards a card this way, this creature deals 1 damage to each creature and each player. Activate only as a sorcery.",
+  "keywords": [
+    "Flying"
+  ]
+}

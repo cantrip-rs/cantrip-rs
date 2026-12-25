@@ -1,0 +1,36 @@
+# Kefnet the Mindful can't block unless you have seven or more cards in hand. On turn 6 Bot1 holds six cards: Kefnet may not block
+# Bot2's Memnite, though Bot1's own Memnite may, and the attack deals 1. On turn 8 Bot1 holds exactly seven and Kefnet blocks.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Kefnet the Mindful
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kefnet the Mindful.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T6 Bot2.Main1]
+? Bot1.Hand.Count = 6
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Kefnet the Mindful > Memnite)
+Bot1.Block()
+[T8 Bot2.Main1]
+? Bot1.Life = 19
+? Bot1.Hand.Count = 7
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Kefnet the Mindful > Memnite)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield =
+Bot1.Battlefield.Kefnet the Mindful.Damage = 1

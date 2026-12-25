@@ -1,0 +1,47 @@
+# Ringwraiths enters on turn 3 with six mana: Swamp x2 (BB) plus Mox Jet, Mox Sapphire, Mox Ruby and Mox Emerald (4 generic). Its ETB
+# trigger targets Bot2's Memnite, a 1/1 that is not legendary: -3/-3 kills it and Bot2 loses no life (CR 400.7: the Memnite is a new
+# object in the graveyard).
+
+[Bot1 Deck]
+Ringwraiths
+Swamp x2
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ringwraiths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ringwraiths.Power = 5
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20

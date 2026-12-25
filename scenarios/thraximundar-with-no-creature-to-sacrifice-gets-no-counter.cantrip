@@ -1,0 +1,44 @@
+# Thraximundar attacks Bot2, which has no creature: the defending player sacrifices nothing (CR 701.21a), so no player sacrifices a
+# creature and no counter trigger happens. Thraximundar stays 6/6 with no counters.
+
+[Bot1 Deck]
+Black Lotus x3
+Thraximundar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thraximundar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Thraximundar > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Thraximundar.Power = 6
+Bot1.Battlefield.Thraximundar.Counters.PlusOnePlusOne = (absent)

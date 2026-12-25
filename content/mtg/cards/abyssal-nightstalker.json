@@ -1,0 +1,8 @@
+{
+  "name": "Abyssal Nightstalker",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Nightstalker",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks and isn't blocked, defending player discards a card."
+}

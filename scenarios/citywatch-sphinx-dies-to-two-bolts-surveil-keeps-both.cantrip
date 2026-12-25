@@ -1,0 +1,69 @@
+# Citywatch Sphinx {5}{U}, 5/4: "When this creature dies, surveil 2." Turn 3 Bot1 pays six with four Moxen and two Mountains. On turn
+# 4 Bot2 bolts it twice (3 + 3 damage kills the 4-toughness Sphinx). Its dies trigger surveils the Swamp (9) and Island (10) and
+# keeps both on top (CR 701.25a, 603.10a). Library 24 - 7 - 1 = 16; the graveyard holds the Sphinx.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mountain
+Mountain
+Citywatch Sphinx
+Forest
+Swamp
+Island
+Plains
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Citywatch Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Citywatch Sphinx.Keywords = Flying
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Citywatch Sphinx)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Citywatch Sphinx)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Swamp; Island | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Citywatch Sphinx
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 16

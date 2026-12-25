@@ -1,0 +1,34 @@
+# Both opponents are at 9, less than half of 20: Anya gets +3/+3 for each, 10/10.
+
+[Life]
+Bot2: 9
+Bot3: 9
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Anya, Merciless Angel
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Anya, Merciless Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Anya, Merciless Angel.Power = 10
+Bot1.Battlefield.Anya, Merciless Angel.Toughness = 10

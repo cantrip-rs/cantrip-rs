@@ -1,0 +1,63 @@
+# Agitator Ant: "Goad each creature that had counters put on it this way" (CR 701.15a, 701.15b): the goad is "until your next turn", that of
+# Bot1, the goader. Llanowar Elves#2 is goaded at Bot1's end step (T5), still goaded on Bot2's turn (T6), and no longer goaded when Bot1's
+# next turn begins (T7).
+[Bot1 Deck]
+Mountain
+Forest
+Forest
+Agitator Ant
+Grizzly Bears
+Plains x13
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Agitator Ant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Choose(Llanowar Elves#2)
+? Stack.Count = 0
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = Bot1
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = Bot1
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = (absent)
+? Bot2.Battlefield.Llanowar Elves#2.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,64 @@
+# Wanda's Vision: "Whenever you cast your second spell each turn". Two spells by Bot2 on turn 2 do nothing. On turn 3
+# Bot1's Mox Sapphire, its first spell, does nothing; the Lightning Bolt, its second, exiles a Forest and the Grizzly
+# Bears, which Bot1 doesn't cast, so both stay exiled; the Mox Jet, its third, does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Wanda's Vision
+Mox Sapphire
+Lightning Bolt
+Mox Jet
+Swamp
+Forest
+Grizzly Bears
+Swamp x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wanda's Vision.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile = Forest; Grizzly Bears
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Library.Count = 10

@@ -1,0 +1,66 @@
+# Attacking, Rose counts Bot1's suspended Lotus Bloom and Bot1's Rotating Fireplace, not Bot2's of each: two counters, a 4/4. Two
+# turns later the same two give two more, for her own time counters don't count ("other"): a 6/6.
+
+[Bot1 Deck]
+Lotus Bloom
+Black Lotus
+Rotating Fireplace
+Mox Pearl
+Mox Jet
+Rose Tyler
+Swamp x18
+
+[Bot2 Deck]
+Lotus Bloom
+Black Lotus
+Rotating Fireplace
+Island x18
+
+[Actions]
+Bot1.Hand.Lotus Bloom.Suspend
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rotating Fireplace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rose Tyler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rose Tyler.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Bloom.Suspend
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Rotating Fireplace.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rose Tyler > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rose Tyler.Counters.Time = 2
+? Bot1.Battlefield.Rose Tyler.Power = 4
+? Bot1.Battlefield.Rose Tyler.Toughness = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rose Tyler > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rose Tyler.Counters.Time = 4
+Bot1.Battlefield.Rose Tyler.Power = 6
+Bot1.Battlefield.Rose Tyler.Toughness = 6
+Bot2.Life = 10

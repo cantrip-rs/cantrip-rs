@@ -1,0 +1,31 @@
+# Essence Bottle: "all" of no counters is none, so the second ability can be activated with no elixir counter on it: the Bottle is tapped, and
+# Bot1 gains 0.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Essence Bottle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Essence Bottle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Essence Bottle.Activate(Ability: #2)
+? Stack.Count = 1
+? Bot1.Battlefield.Essence Bottle.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Pearl; Essence Bottle

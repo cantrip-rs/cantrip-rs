@@ -1,0 +1,76 @@
+# Mageta the Lion ({2}{W}{W}, {T}, Discard two cards) destroys every other creature on both sides: Bot1's own Memnite, Bot2's
+# Ornithopter, and Bot2's Drudge Skeletons though it was regenerated in response, since those creatures can't be regenerated.
+# Mageta stays, as do Mox Pearl and Bot2's Welding Jar, artifacts that are no creatures.
+
+[Bot1 Deck]
+Mageta the Lion
+Black Lotus x2
+Mox Pearl
+Plains
+Memnite
+Swamp
+Island x20
+
+[Bot2 Deck]
+Drudge Skeletons
+Ornithopter
+Welding Jar
+Black Lotus
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mageta the Lion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Welding Jar.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mageta the Lion.Activate
+Bot1.Choose(Island; Swamp)
+? Bot1.Mana =
+? Bot1.Battlefield.Mageta the Lion.Tapped = true
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Pearl; Mageta the Lion
+Bot1.Graveyard = Memnite; Swamp; Island; Black Lotus; Black Lotus
+Bot2.Battlefield = Swamp; Welding Jar
+Bot2.Graveyard = Ornithopter; Drudge Skeletons; Black Lotus

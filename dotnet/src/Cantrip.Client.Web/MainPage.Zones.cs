@@ -804,6 +804,7 @@ public sealed partial class MainPage
             ManaSpendFilterView.YourCommander => "Spend this mana only to cast your commander.",
             ManaSpendFilterView.SpellsFromExile => "Spend this mana only to cast spells from exile.",
             ManaSpendFilterView.NotSpellsFromHand => "This mana can't be spent to cast spells from your hand.",
+            ManaSpendFilterView.SpellsNotFromHand => "Spend this mana only to cast a spell from anywhere other than your hand.",
             ManaSpendFilterView.ArtifactSpells => "Spend this mana only to cast artifact spells.",
             ManaSpendFilterView.PlaneswalkerSpells => "Spend this mana only to cast a planeswalker spell.",
             ManaSpendFilterView.LandAbilities => "Spend this mana only to activate abilities of land sources.",
@@ -831,6 +832,9 @@ public sealed partial class MainPage
                 "Spend this mana only to cast a face-down spell or turn a creature face up.",
             ManaSpendFilterView.ColorlessSpells => "Spend this mana only to cast colorless spells.",
             ManaSpendFilterView.Spells => "Spend this mana only to cast spells.",
+            ManaSpendFilterView.GainingClassLevels => "Spend this mana only to gain a Class level.",
+            ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels =>
+                "Spend this mana only to cast an instant or sorcery spell or to gain a Class level.",
             _ => "This mana may only be spent on certain things.",
         };
 

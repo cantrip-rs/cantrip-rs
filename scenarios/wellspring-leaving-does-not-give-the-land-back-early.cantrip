@@ -1,0 +1,42 @@
+# "The control effect lasts for the turn even if Wellspring leaves the battlefield" (the card's ruling; CR 611.2a). Bot1 destroys its own
+# Wellspring with Naturalize, paid with the borrowed Island, and keeps the Island until the turn ends.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Pearl
+Mox Emerald
+Wellspring
+Naturalize
+Forest x20
+
+[Bot2 Deck]
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wellspring.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Naturalize.Cast(Bot1.Battlefield.Wellspring)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Naturalize; Wellspring; Black Lotus
+? Bot1.Battlefield.Island.Tapped = true
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Island.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = false

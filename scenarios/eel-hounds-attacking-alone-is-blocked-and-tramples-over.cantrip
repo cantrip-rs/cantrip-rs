@@ -1,0 +1,36 @@
+# Eel-Hounds (4/2 trample, {3}{G}): a 1/1 Memnite blocks it. Trample assigns 1 lethal damage to the Memnite and the other 3 to Bot2 (20 to 17).
+# Without trample the whole 4 would stop at the blocker and Bot2 would stay at 20. Eel-Hounds takes 1 and survives with toughness 2.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Eel-Hounds
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Eel-Hounds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Eel-Hounds > Bot2)
+Bot2.Block(Memnite > Eel-Hounds)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Eel-Hounds.Power = 4
+Bot1.Battlefield.Eel-Hounds.Toughness = 2

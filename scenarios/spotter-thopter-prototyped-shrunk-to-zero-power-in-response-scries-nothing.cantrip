@@ -1,0 +1,61 @@
+# Spotter Thopter prototyped (blue 2/3, prototype {3}{U}) paid by Mana Crypt (2), Mox Sapphire (U) and Mox Emerald (G) with an empty pool.
+# Disfigure (-2/-2, Mox Jet B) is cast in response to the enters trigger: the Spotter is 0/1 as the trigger resolves, so X = 0 and
+# nothing is scried (CR 608.2h). No Arrange is offered; the library top is unchanged. The -2/-2 wears off at the end of turn 1.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Disfigure
+Spotter Thopter
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spotter Thopter.Cast(Ability: Prototype)
+? Stack.Spotter Thopter.ManaValue = 4
+? Stack.Spotter Thopter.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Spotter Thopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Spotter Thopter.Power = 0
+? Bot1.Battlefield.Spotter Thopter.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Spotter Thopter.Power = 2
+? Bot1.Battlefield.Spotter Thopter.Toughness = 3
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Emerald; Mox Jet; Mox Sapphire; Spotter Thopter
+Bot1.Battlefield.Spotter Thopter.Power = 2
+Bot1.Battlefield.Spotter Thopter.Toughness = 3
+Bot1.Battlefield.Spotter Thopter.Prototyped = true
+Bot1.Library.Count = 23

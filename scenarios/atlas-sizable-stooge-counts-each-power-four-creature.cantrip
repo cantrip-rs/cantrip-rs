@@ -1,0 +1,59 @@
+# Atlas (5/4) and Alpine Grizzly (4/2) both have power 4 or greater, so Atlas's block trigger counts both and Bot1 gains 2 (20 -> 22). The Memnite's 1 damage goes to Atlas. Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Plains
+Atlas, Sizable Stooge
+Alpine Grizzly
+Forest x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Atlas, Sizable Stooge.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Atlas, Sizable Stooge.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T6 Bot2.DeclareBlockers]
+Bot1.Block(Atlas, Sizable Stooge > Memnite)
+[T6 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20

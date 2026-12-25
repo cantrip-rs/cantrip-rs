@@ -1,0 +1,8 @@
+{
+  "name": "Darting Merfolk",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}: Return this creature to its owner's hand."
+}

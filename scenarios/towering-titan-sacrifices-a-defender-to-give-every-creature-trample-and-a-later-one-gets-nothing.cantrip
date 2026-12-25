@@ -1,0 +1,75 @@
+# Towering Titan: "Sacrifice a creature with defender: All creatures gain trample until end of turn." Sylvan Caryatid is
+# sacrificed: the Titan and both players' Ornithopters gain trample, and an Ornithopter cast afterwards does not. On Bot1's next
+# turn none has it.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Sylvan Caryatid
+Towering Titan
+Forest
+Forest
+Ornithopter
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Sylvan Caryatid.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Hand.Towering Titan.Cast
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Towering Titan.Activate
+Bot1.Choose(Sylvan Caryatid)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Towering Titan.Keywords = Trample
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+? Bot2.Battlefield.Ornithopter.Keywords = Flying; Trample
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Keywords = Flying; Trample
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+[T15 Bot1.Main1]
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Towering Titan.Keywords = (absent)
+Bot1.Battlefield.Ornithopter#1.Keywords = Flying
+Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+Bot2.Battlefield.Ornithopter.Keywords = Flying

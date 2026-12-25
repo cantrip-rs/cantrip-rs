@@ -1,0 +1,56 @@
+# Varragoth's boast is once each turn. Turn 5: the combat boast targets Bot2, which searches for Lightning Bolt and puts it on top.
+# In the second main phase a Swamp is played and Mox #3 with the Swamp pays {1}{B} again; only the once-each-turn limit refuses it,
+# so Bot2's library is not searched a second time.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Varragoth, Bloodsky Sire
+Swamp
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x12
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Varragoth, Bloodsky Sire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Varragoth, Bloodsky Sire#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Varragoth, Bloodsky Sire#1 > Bot2)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Varragoth, Bloodsky Sire#1.Activate(Bot2)
+Bot2.Search(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Battlefield.Varragoth, Bloodsky Sire#1.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Top = Lightning Bolt
+
+[Expect]
+Bot2.Library.Top = Lightning Bolt
+Bot1.Battlefield.Swamp.Tapped = true

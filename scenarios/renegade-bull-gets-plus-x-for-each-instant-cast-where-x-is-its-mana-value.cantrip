@@ -1,0 +1,67 @@
+# Renegade Bull (0/5 trample, {4}{R}) is cast on turn 5 with five mana. On turn 7 Bot1 casts Lightning Bolt (mana value 1) and the
+# "whenever you cast an instant or sorcery spell" trigger gives the Bull +1/+0 until end of turn: Bull is 1/5 while the Bolt is on the
+# stack. The Bolt then hits Bot2 for 3 (20 to 17).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Renegade Bull
+Island
+Mountain
+Island
+Mountain
+Island
+Mountain
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Renegade Bull.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Renegade Bull.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield = Renegade Bull; Mox Ruby; Mox Sapphire; Island; Mountain; Island

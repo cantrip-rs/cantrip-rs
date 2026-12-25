@@ -1,0 +1,46 @@
+# Oboro Envoy's cost is "{2}, Return a land you control to its owner's hand": its controller's Memnite cannot be returned. Four
+# cards are in hand once the Island is back, so Bot2's Memnite (1/1) is -3/1 until the turn ends.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Grizzly Bears
+Oboro Envoy
+Memnite
+Grizzly Bears
+Grizzly Bears
+Tundra
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oboro Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Tundra.Activate(Ability: Add {U})
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Oboro Envoy.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Island)
+? Bot1.Mana =
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = -3
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1

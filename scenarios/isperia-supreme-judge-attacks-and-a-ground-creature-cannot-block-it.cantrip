@@ -1,0 +1,50 @@
+# Isperia, Supreme Judge has flying (its JSON keywords). Under CR 702.9b Bot2's Memnite, a ground creature without flying or reach, may not block it.
+# The refused block is expected ('!'). Isperia attacks Bot2 alone on turn 3 and deals 6: Bot2 Life 20 - 6 = 14. Bot1 draws nothing: Isperia's trigger is for attacks on Bot1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Isperia, Supreme Judge
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isperia, Supreme Judge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Isperia, Supreme Judge > Bot2)
+!Bot2.Block(Memnite > Isperia, Supreme Judge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Isperia, Supreme Judge.Power = 6

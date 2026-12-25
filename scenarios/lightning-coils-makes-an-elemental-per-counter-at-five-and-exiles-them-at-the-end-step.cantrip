@@ -1,0 +1,77 @@
+# Lightning Coils with Jefferies Tube: Bot1 puts two charge counters on the Coils on turns 3, 5 and 7. At Bot1's upkeep on turn 7 the
+# Coils has four counters, under the five it needs, so nothing is made. On turn 9 it has six: the upkeep ability removes all six and
+# makes six 3/1 red Elemental tokens with haste, which are exiled at the next end step (CR 603.4, 122.1, 111.1, 603.7c).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Jefferies Tube
+Lightning Coils
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jefferies Tube.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Coils.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Jefferies Tube.Activate(Bot1.Battlefield.Lightning Coils; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Coils.Counters.Charge = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Jefferies Tube.Activate(Bot1.Battlefield.Lightning Coils; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Coils.Counters.Charge = 4
+[T7 Bot1.Upkeep]
+? Bot1.Battlefield.Lightning Coils.Counters.Charge = 4
+? Bot1.Battlefield.Elemental Token#1 = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Jefferies Tube.Activate(Bot1.Battlefield.Lightning Coils; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Coils.Counters.Charge = 6
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Coils.Counters.Charge = (absent)
+? Bot1.Battlefield.Count = 12
+? Bot1.Battlefield.Elemental Token#1.Power = 3
+? Bot1.Battlefield.Elemental Token#1.Toughness = 1
+? Bot1.Battlefield.Elemental Token#1.Colors = Red
+? Bot1.Battlefield.Elemental Token#1.Types = Creature
+? Bot1.Battlefield.Elemental Token#1.Subtypes = Elemental
+? Bot1.Battlefield.Elemental Token#1.Keywords = Haste
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Elemental Token#6.Power = 3
+[T10 Bot2.Upkeep]
+? Bot1.Battlefield.Elemental Token = (absent)
+
+[Expect]
+Turn = 10
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Lightning Coils.Counters.Charge = (absent)

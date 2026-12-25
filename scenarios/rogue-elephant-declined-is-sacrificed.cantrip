@@ -1,0 +1,25 @@
+# Rogue Elephant's entry trigger: Bot1 has a Forest to sacrifice but declines, so the Elephant is sacrificed and the
+# Forest stays in play (CR 608.2c, 118.12a, 701.21a).
+[Bot1 Deck]
+Forest
+Rogue Elephant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rogue Elephant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Rogue Elephant = (absent)
+Bot1.Graveyard = Rogue Elephant
+Bot1.Hand = Island; Island; Island; Island; Island

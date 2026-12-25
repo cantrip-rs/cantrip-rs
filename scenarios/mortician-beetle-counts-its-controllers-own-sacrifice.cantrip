@@ -1,0 +1,43 @@
+# Innocent Blood: Bot1 controls Mortician Beetle and Ornithopter and chooses to sacrifice the Ornithopter. The Beetle stays and sees
+# Bot1's own sacrifice ("a player" includes its controller), so Bot1 accepts the counter and the Beetle is 2/2. Bot2 has no creature
+# and sacrifices nothing.
+
+[Bot1 Deck]
+Swamp
+Mortician Beetle
+Ornithopter
+Innocent Blood
+Swamp
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mortician Beetle.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Mortician Beetle.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Innocent Blood; Ornithopter
+Bot1.Battlefield.Mortician Beetle.Power = 2
+Bot1.Battlefield.Mortician Beetle.Counters.PlusOnePlusOne = 1

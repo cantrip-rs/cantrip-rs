@@ -1,0 +1,68 @@
+# Floriferous Vinewall has defender: on T3 Bot1 may attack with Grizzly Bears but not with the Vinewall (refused), so Bot2 takes 2 (18). On T4 the
+# Vinewall blocks Bot2's Grizzly Bears, and Bot1 stays at 20. Bot1 casts Vinewall and Grizzly Bears on T1 (Forest, Lotus, Forest's mana).
+
+[Bot1 Deck]
+Floriferous Vinewall
+Black Lotus
+Forest
+Grizzly Bears
+Island
+Island
+Island
+Forest
+Island
+Mox Ruby
+Serra Angel
+Mountain
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Floriferous Vinewall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Forest | Island; Mox Ruby; Serra Angel; Mountain; Island)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Floriferous Vinewall > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears)
+Bot1.Block(Floriferous Vinewall > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18

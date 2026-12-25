@@ -1,0 +1,42 @@
+# Sharpshooter Elf (*/2): alone, its own count makes it 1/2. Dress Down makes creatures lose all abilities, the one that
+# defines its power among them, and the star is then 0 (CR 208.2a): it is 0/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Sharpshooter Elf
+Dress Down
+Forest x12
+
+[Bot2 Deck]
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sharpshooter Elf.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sharpshooter Elf.Power = 1
+? Bot1.Battlefield.Sharpshooter Elf.Toughness = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Battlefield.Sharpshooter Elf.Power = 0
+? Bot1.Battlefield.Sharpshooter Elf.Toughness = 2
+
+[Expect]
+Bot2.Life = 20

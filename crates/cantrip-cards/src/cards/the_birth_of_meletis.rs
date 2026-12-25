@@ -19,12 +19,6 @@ fn ii_create_a_wall(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "III — You gain 2 life." (CR 119.3).
-fn iii_gain_2_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.gain_life(item.controller, 2);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(
@@ -37,7 +31,7 @@ pub static CARD: CardDef = CardDef {
             ii_create_a_wall,
             "II — Create a 0/4 colorless Wall artifact creature token with defender.",
         ),
-        chapter(3, iii_gain_2_life, "III — You gain 2 life."),
+        chapter(3, effects::gain_life_amount::<2>, "III — You gain 2 life."),
     ],
     ..oracle::THE_BIRTH_OF_MELETIS
 };

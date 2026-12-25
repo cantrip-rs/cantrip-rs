@@ -1,0 +1,33 @@
+# Coiling Oracle's enters trigger: the revealed top card is a Lightning Bolt, not a land card, so it goes into Bot1's hand and
+# stays out of play (CR 701.20a). The Forest below it is not revealed and stays in the library.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Coiling Oracle
+Plains
+Island
+Mountain
+Swamp
+Lightning Bolt
+Forest
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Coiling Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Battlefield = Coiling Oracle; Mox Emerald; Mox Sapphire
+Bot1.Hand = Island; Lightning Bolt; Mountain; Plains; Swamp
+Bot1.Library.Count = 1

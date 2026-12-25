@@ -1,0 +1,6 @@
+{
+  "name": "Angel's Feather",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts a white spell, you may gain 1 life."
+}

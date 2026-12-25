@@ -1,0 +1,39 @@
+# Culling Scales: "At the beginning of your upkeep, destroy target nonland permanent with the lowest mana value." Cast on turn 1
+# with Black Lotus (sacrificed for its mana, so no other permanent of Bot1's is in the way). On turn 3 Bot2's Memnite (mana value 0)
+# is the only nonland permanent of lowest mana value: Bot2's Forest is a land (also mana value 0) and is not a legal target, and
+# Llanowar Elves (mana value 1) and Culling Scales (mana value 3) are higher. The one legal target is chosen without asking, and
+# the Memnite is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Culling Scales
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Llanowar Elves
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Culling Scales.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Culling Scales
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Forest; Llanowar Elves

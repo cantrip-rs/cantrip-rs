@@ -1,0 +1,42 @@
+# Incubation Sac enters with three oil counters (CR 614.1c). On turn 3 its {4}, {T}, and removal of one oil counter are paid from four
+# Moxen: exactly one 3/3 colorless Phyrexian Golem artifact creature token comes to Bot1, Incubation Sac is tapped, and two oil counters remain.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Incubation Sac
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Incubation Sac.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Incubation Sac.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Incubation Sac.Tapped = true
+Bot1.Battlefield.Incubation Sac.Counters.Oil = 2
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot1.Battlefield.Phyrexian Golem Token.Types = Artifact; Creature
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Phyrexian Golem Token.Colors = (absent)
+Bot1.Battlefield.Phyrexian Golem Token.Subtypes = Golem; Phyrexian

@@ -1,0 +1,48 @@
+# Sigil of the Empty Throne ({3}{W}{W}): "Whenever you cast an enchantment spell, create a 4/4 white Angel creature token with
+# flying." Bot1 pays five from Moxen and casts the Sigil on turn 1; casting the Sigil itself makes no Angel, since the Sigil is not
+# yet on the battlefield (CR 603.2). On turn 3 Bot1 casts Griffin Aerie, an enchantment spell, and the Sigil makes one Angel.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Jet
+Mox Jet
+Sigil of the Empty Throne
+Griffin Aerie
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Sigil of the Empty Throne.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Count = 6
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Griffin Aerie.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 8
+
+[Expect]
+Bot1.Battlefield.Angel Token.Token = true
+Bot1.Battlefield.Angel Token.Power = 4
+Bot1.Battlefield.Angel Token.Toughness = 4
+Bot1.Battlefield.Angel Token.Keywords = Flying

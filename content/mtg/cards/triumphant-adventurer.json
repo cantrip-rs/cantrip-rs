@@ -1,0 +1,11 @@
+{
+  "name": "Triumphant Adventurer",
+  "manaCost": "{W}{B}",
+  "type": "Creature — Human Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nDuring your turn, this creature has first strike.\nWhenever this creature attacks, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

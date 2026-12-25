@@ -1,15 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, targets, top_of_library};
+use cantrip_mechanics::{library, targets};
 use cantrip_oracle as oracle;
 
 /// Look at and reorder the targeted player's top three cards (CR 608.2b, 608.2c).
 fn look_and_reorder(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
-    let cards = top_of_library(g, player, 3);
-    g.look_at(item.controller, &cards);
-    let order = library::ask_library_order(g, item.controller, item.object, &cards, DestinationKind::LibraryTop)?;
-    g.arrange_library(player, &order, &[]);
-    Ok(())
+    library::look_at_top_put_back_in_any_order(g, item.controller, player, item.object, 3)
 }
 
 pub static CARD: CardDef = CardDef {

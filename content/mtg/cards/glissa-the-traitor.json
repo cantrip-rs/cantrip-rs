@@ -1,0 +1,12 @@
+{
+  "name": "Glissa, the Traitor",
+  "manaCost": "{B}{G}{G}",
+  "type": "Legendary Creature — Phyrexian Zombie Elf",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike, deathtouch\nWhenever a creature an opponent controls dies, you may return target artifact card from your graveyard to your hand.",
+  "keywords": [
+    "FirstStrike",
+    "Deathtouch"
+  ]
+}

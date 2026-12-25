@@ -1,0 +1,8 @@
+{
+  "name": "Mindslicer",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature dies, each player discards their hand."
+}

@@ -1,0 +1,46 @@
+# Soratami Cloudskater, "{2}, Return a land you control to its owner's hand: Draw a card, then discard a card." Turn 1 Bot1 casts the
+# Cloudskater with Mox Sapphire and the Island. On turn 3 Bot1 pays {2} with Mox Sapphire and the same Island (now tapped), returns that
+# Island to hand as the cost (CR 118.8, 602.2b), then draws Lightning Bolt and discards Giant Growth (CR 121.1, 701.9a).
+
+[Bot1 Deck]
+Soratami Cloudskater
+Island
+Mox Sapphire
+Island
+Forest
+Mountain
+Shock
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Soratami Cloudskater.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Soratami Cloudskater.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Giant Growth)
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Soratami Cloudskater
+Bot1.Hand = Forest; Island; Island; Lightning Bolt; Mountain; Shock
+Bot1.Life = 20
+Bot1.Battlefield.Soratami Cloudskater.Keywords = Flying

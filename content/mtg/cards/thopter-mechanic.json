@@ -1,0 +1,8 @@
+{
+  "name": "Thopter Mechanic",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you draw your second card each turn, put a +1/+1 counter on this creature.\nWhen this creature dies, create a 1/1 colorless Thopter artifact creature token with flying."
+}

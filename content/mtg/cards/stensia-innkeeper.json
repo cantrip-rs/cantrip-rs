@@ -1,0 +1,8 @@
+{
+  "name": "Stensia Innkeeper",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, tap target land an opponent controls. That land doesn't untap during its controller's next untap step."
+}

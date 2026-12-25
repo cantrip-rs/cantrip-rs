@@ -1,0 +1,54 @@
+# Thran Vigil: "Whenever one or more artifact and/or creature cards leave your graveyard during your turn" (CR 603.10a).
+# Only a creature that is not an artifact leaves Bot1's graveyard: Llanowar Elves is cast on turn 1 and bolted on turn 4 while
+# Thran Vigil (on the battlefield since turn 3) is out. On turn 5 Reanimate returns the Elves. The Elves leave the graveyard
+# alone, so the trigger puts one +1/+1 counter on the Elves: 2/2.
+
+[Bot1 Deck]
+Forest
+Forest
+Llanowar Elves
+Thran Vigil
+Swamp
+Reanimate
+Forest x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thran Vigil.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Reanimate.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2

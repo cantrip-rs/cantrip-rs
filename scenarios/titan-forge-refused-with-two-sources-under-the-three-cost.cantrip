@@ -1,0 +1,36 @@
+# Titan Forge: "{3}, {T}: Put a charge counter on this artifact." Turn 1: Black Lotus (BBB) pays the {3} cast, leaving Mox Ruby and
+# Mox Jet as the only mana sources. On turn 3 there are exactly two (the draw is a Grizzly Bears, no land), so the {3} put is refused
+# (Mana: short): no counter, Forge untapped. A {2} cost would be payable from those two Moxen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Titan Forge
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Titan Forge.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Titan Forge.Activate(Ability: Put; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Titan Forge.Counters.Charge = (absent)
+Bot1.Battlefield.Titan Forge.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot2.Battlefield.Count = 0

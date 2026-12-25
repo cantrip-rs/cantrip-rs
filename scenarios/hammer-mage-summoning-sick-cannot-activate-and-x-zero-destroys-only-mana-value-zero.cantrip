@@ -1,0 +1,46 @@
+# Hammer Mage's tap cost refuses the turn it enters (summoning sickness, CR 302.6), even with mana floating from Black Lotus: once it has
+# resolved, the refusal is checked on Bot1's same main phase. Later, X 0 costs only {R}: Mox Pearl (mana value 0) is destroyed, Ensnaring
+# Bridge (mana value 3) is not, and the discard is a Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hammer Mage
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Ensnaring Bridge
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hammer Mage.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hammer Mage.Activate(X: 0; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ensnaring Bridge.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hammer Mage.Activate(X: 0)
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hammer Mage; Mountain
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield = Island; Ensnaring Bridge
+Bot2.Graveyard = Mox Pearl; Black Lotus

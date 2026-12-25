@@ -1,0 +1,11 @@
+{
+  "name": "Fleeting Image",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Illusion",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\n{1}{U}: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

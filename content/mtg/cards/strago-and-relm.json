@@ -1,0 +1,8 @@
+{
+  "name": "Strago and Relm",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Sketch and Lore — {2}{R}, {T}: Target opponent exiles cards from the top of their library until they exile an instant, sorcery, or creature card. You may cast that card without paying its mana cost. If you cast a creature spell this way, it gains haste and \"At the beginning of the end step, sacrifice this creature.\" Activate only as a sorcery."
+}

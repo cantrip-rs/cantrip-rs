@@ -1,0 +1,49 @@
+# Yotia Declares War read ahead choosing chapter II (CR 715.3b, 702.155a-b): chapter I, skipped, makes no Ornithopter. Chapter II taps
+# Mox Ruby and Mox Pearl (any number of untapped artifacts, CR 701.26a) and the reflexive "When you do" ability (CR 603.12) deals that
+# much damage, 2, to Bot2's Llanowar Elves (1/1), which dies. The Saga has two lore counters and stays on the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Island
+Yotia Declares War
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Yotia Declares War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Pearl; Mox Ruby)
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Yotia Declares War.Counters.Lore = 2
+Bot2.Life = 20

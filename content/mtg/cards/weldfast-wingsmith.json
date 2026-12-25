@@ -1,0 +1,8 @@
+{
+  "name": "Weldfast Wingsmith",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever an artifact you control enters, this creature gains flying until end of turn."
+}

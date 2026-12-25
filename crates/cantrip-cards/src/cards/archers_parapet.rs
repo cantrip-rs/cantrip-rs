@@ -1,0 +1,8 @@
+use cantrip_api::*;
+use cantrip_mechanics::effects;
+use cantrip_oracle as oracle;
+
+pub static CARD: CardDef = CardDef {
+    abilities: &[ability(cost("{1}{B}").and(TAP), effects::each_opponent_loses_1_life, "{1}{B}, {T}: Each opponent loses 1 life.")],
+    ..oracle::ARCHERS_PARAPET
+};

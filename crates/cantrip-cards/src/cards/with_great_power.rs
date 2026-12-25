@@ -1,5 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::{attached_object, auras_and_equipment_attached_to};
+use cantrip_mechanics::replacements::damage_to_you;
 use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
@@ -12,11 +13,6 @@ fn plus_two_for_each_aura_and_equipment_attached(q: &dyn LayerQuery, source: Obj
     let bonus = 2 * attached as i32;
     chars.power = chars.power.map(|v| v + bonus);
     chars.toughness = chars.toughness.map(|v| v + bonus);
-}
-
-/// "All damage that would be dealt to you" (CR 614.1a, 120.3): damage above zero to this Aura's controller, from any source, combat or not.
-fn damage_to_you(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
-    matches!(proposal, Proposal::Damage(d) if d.amount > 0 && d.target == Target::Player(asker.controller))
 }
 
 /// "... is dealt to enchanted creature instead" (CR 614.9): the same source deals the same damage to the creature this Aura is attached to, and

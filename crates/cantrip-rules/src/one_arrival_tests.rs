@@ -141,7 +141,8 @@ fn answer(g: &RulesGame, asked: &Request, declines: bool) -> Option<Answer> {
         RequestKind::ChooseSubtype { choices, .. } => answers.extend(choices.iter().map(|&s| Answer::Subtype(s))),
         RequestKind::ChooseColors { count, .. } => answers.push(Answer::Colors(Color::ALL[..*count as usize].to_vec())),
         RequestKind::UnlessPays { options, .. } => answers.extend(options.iter().map(|o| Answer::Act(Action::of(o)))),
-        RequestKind::ChooseNumber { most, .. } => answers.extend((0..=*most).rev().map(Answer::Announce)),
+        // The most is always allowed, and "choose a number" has no bound to count down from (Squall, Gunblade Duelist).
+        RequestKind::ChooseNumber { most, .. } => answers.push(Answer::Announce(*most)),
         // Riot's counter, and its haste (CR 702.136a).
         RequestKind::ChooseModes { eligible, count, .. } => {
             let last = eligible.iter().rev().take(usize::from(*count)).rev();
@@ -387,7 +388,11 @@ fn every_card_enters_as_one_permanent_however_it_comes_and_is_judged_as_it() {
                     if row || (chars && !told_apart) {
                         differ.push(format!("{}: {} and {} differ: {:?}", def.name, a.name, b.name, a.there.differs(&b.there)));
                     }
-                    let told = |way: &Way| way.told.iter().filter(|t| !(told_apart && t.starts_with("Triggered"))).cloned().collect::<Vec<_>>();
+                    // The types it is recorded to have entered with are of its characteristics (Ashaya's nontoken creatures are lands).
+                    let told = |way: &Way| {
+                        let told = way.told.iter().filter(|t| !(told_apart && t.starts_with("Triggered")));
+                        told.map(|t| if told_apart && t.starts_with("it entered under") { t.split(" as ").next().unwrap_or(t) } else { t }.to_string()).collect::<Vec<_>>()
+                    };
                     if told(a) != told(b) {
                         differ.push(format!("{}: of {} and {} were told {:?} and {:?}", def.name, a.name, b.name, a.told, b.told));
                     }

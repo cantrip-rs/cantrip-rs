@@ -1,0 +1,61 @@
+# Goblin Locksmith (CR 514.2): the "creatures with defender can't block this turn" rule from its attack ends in the cleanup step.
+# Turn 3: Locksmith attacks, Steel Wall is refused, and Bot2 takes 2 (20 -> 18). Turn 5: Memnite attacks alone and Steel Wall may block it.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Goblin Locksmith
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Steel Wall
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Locksmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Locksmith > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Steel Wall > Goblin Locksmith)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Steel Wall > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Turn = 5
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18

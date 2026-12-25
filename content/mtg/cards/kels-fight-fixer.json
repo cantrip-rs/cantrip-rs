@@ -1,0 +1,11 @@
+{
+  "name": "Kels, Fight Fixer",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Azra Warlock",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Menace\nWhenever you sacrifice a creature, you may pay {U/B}. If you do, draw a card. ({U/B} can be paid with either {U} or {B}.)\n{1}, Sacrifice a creature: Kels gains indestructible until end of turn.",
+  "keywords": [
+    "Menace"
+  ]
+}

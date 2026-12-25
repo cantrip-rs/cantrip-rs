@@ -1,0 +1,66 @@
+# Markov Warlord {5}{R} (CR 509.1b): "up to two target creatures can't block this turn", with fewer than the most chosen. Only Bot2's
+# Memnite is targeted, so Ornithopter is still able to block. Bot2 declares Ornithopter as the blocker: it dies to Warlord's 4 damage
+# and no damage reaches Bot2. Memnite, the targeted one, is refused as a blocker.
+
+[Bot1 Deck]
+Markov Warlord
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Gleemox
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Markov Warlord.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Markov Warlord > Bot2)
+! Bot2.Block(Memnite > Markov Warlord)
+Bot2.Block(Ornithopter > Markov Warlord)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Count = 1
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Ornithopter

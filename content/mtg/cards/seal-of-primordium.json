@@ -1,0 +1,6 @@
+{
+  "name": "Seal of Primordium",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice this enchantment: Destroy target artifact or enchantment."
+}

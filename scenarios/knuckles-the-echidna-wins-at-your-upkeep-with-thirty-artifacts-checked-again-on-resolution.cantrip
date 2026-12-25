@@ -1,0 +1,106 @@
+# Knuckles the Echidna: "At the beginning of your upkeep, if you control thirty or more artifacts, you win the game" (CR 603.4,
+# 104.2b). Ravenous Robots makes a Robot artifact token for each artifact spell Bot1 casts, and two Wheels of Fortune refill the
+# hand. Bot1 has seventeen artifacts after turn 1 and twenty-nine after turn 3, so at turn 5's upkeep nothing triggers. Seat of
+# the Synod makes thirty; Bot2's upkeep on turn 6 is not Bot1's. On turn 7 the ability triggers and Bot1 sacrifices a Black Lotus
+# in response: twenty-nine, so it does nothing. Ornithopter and its Robot make thirty-one, and Bot1 wins at the upkeep of turn 9.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Ravenous Robots
+Mox Ruby
+Black Lotus
+Wheel of Fortune
+Mountain
+Knuckles the Echidna
+Black Lotus
+Ornithopter x5
+Wheel of Fortune
+Black Lotus
+Ornithopter x5
+Seat of the Synod
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ravenous Robots.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Knuckles the Echidna.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 31
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Seat of the Synod.Play
+[T6 Bot2.Upkeep]
+? Stack.Count = 0
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Result = InProgress
+Bot1.Hand.Ornithopter.Cast
+[T9 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Result = Bot1 won

@@ -1,0 +1,55 @@
+# Giant Albatross: each creature that dealt it damage is chosen for separately, and those not paid for are destroyed together after
+# every choice (CR 608.2f). On turn 3 the Albatross attacks and Bot2 blocks with Suntail Hawk, Flying Men and Scryb Sprites (each a
+# 1/1 flier). The Albatross's 1 damage kills the Hawk, which has left the battlefield and is not asked about. Bot2 declines for Flying Men,
+# which is still there as Bot2 is asked for the Sprites, and pays 2 life for the Sprites.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Giant Albatross
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Suntail Hawk
+Flying Men
+Scryb Sprites
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Giant Albatross.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flying Men.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Scryb Sprites.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Giant Albatross > Bot2)
+Bot2.Block(Suntail Hawk > Giant Albatross; Flying Men > Giant Albatross; Scryb Sprites > Giant Albatross)
+Bot1.AssignDamage(Giant Albatross > Suntail Hawk: 1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+? Bot2.Graveyard = Suntail Hawk
+Bot2.Decline
+? Bot2.Battlefield.Flying Men.Power = 1
+Bot2.PayCost
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Giant Albatross; Black Lotus
+Bot2.Life = 18
+Bot2.Graveyard = Flying Men; Suntail Hawk
+Bot2.Battlefield = Mox Pearl; Mox Sapphire; Mox Emerald; Scryb Sprites

@@ -1,0 +1,54 @@
+# Predator, Flagship: "{2}: Target creature gains flying until end of turn" (CR 611.2a, 514.2), "{5}, {T}: Destroy target creature with flying." On
+# turn 3 Bot1 gives Bot2's Memnite flying, for exactly {2} and with no tap. On turn 5 the Memnite has lost it and is refused. Bot2's Ornithopter,
+# which flies by itself, is destroyed by the green mana of Black Lotus and that of two Moxes, exactly {5}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Predator, Flagship
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Predator, Flagship.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Predator, Flagship.Activate(Ability: #1; Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Predator, Flagship.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Flying
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Predator, Flagship.Activate(Ability: #2; Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Predator, Flagship.Activate(Ability: #2; Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Memnite

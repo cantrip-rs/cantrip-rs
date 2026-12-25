@@ -1,0 +1,54 @@
+# Intimidator Initiate: Bot1 casts Shock (red) on turn 5 and the trigger targets Bot2's Ornithopter #1 as it goes on the stack, but Bot1
+# declines the {1}. No "can't block" effect is created, so Ornithopter #1 can still block Intimidator Initiate (CR 509.1b).
+# Bot2 takes Shock's 2 (20 -> 18) and Ornithopter #1 blocks.
+
+[Bot1 Deck]
+Intimidator Initiate
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Intimidator Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Intimidator Initiate > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter#1 > Intimidator Initiate)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

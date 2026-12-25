@@ -1,0 +1,48 @@
+# Acererak the Archlich attacks: Bot2 may sacrifice Memnite and declines, so Bot1 creates one Zombie. The next attack
+# finds Bot2 willing, and there is no second.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Black Lotus
+Acererak the Archlich
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Acererak the Archlich.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Acererak the Archlich > Bot2)
+Bot2.Decline
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Count = 3
+? Bot2.Battlefield = Memnite
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Acererak the Archlich > Bot2)
+Bot2.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite; Island
+Bot1.Battlefield = The Atropal; Acererak the Archlich; Zombie Token

@@ -25,7 +25,7 @@ fn revealed_and_unplayable(g: &mut dyn Game, asker: &Asker, _: &[Replaced]) -> V
     let owner = g.obj(asker.source).owner;
     instruction(g, |g| {
         for index in [REVEALED, CANT_PLAY] {
-            g.add_player_effect(asker.controller, asker.source, EffectKind::LastingRule { card: me, index, about: Target::Player(owner) }, Duration::UntilNextTurnOf(owner));
+            g.add_player_effect(asker.controller, asker.source, EffectKind::LastingRule { card: me, index, about: Target::Player(owner), value: 0 }, Duration::UntilNextTurnOf(owner));
         }
     });
     Vec::new()

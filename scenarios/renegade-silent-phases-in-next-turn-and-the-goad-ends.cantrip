@@ -1,0 +1,72 @@
+# Renegade Silent: "This creature phases out" (CR 702.26b): it phases in during its controller's next untap step, with its counter kept.
+# "Goad ... until your next turn" (CR 701.15a): the goad from Bot1's end step still holds during Bot2's turn 8 and ends when Bot1's turn 9
+# begins, so at turn 9 the Elves is no longer goaded.
+[Bot1 Deck]
+Island
+Forest
+Mountain
+Island
+Renegade Silent
+Plains x13
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Renegade Silent.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+Bot1.Target(Llanowar Elves#2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.PhasedOut.Count = 1
+[T8 Bot2.Main1]
+? Bot1.PhasedOut.Count = 1
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = Bot1
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+? Bot1.Battlefield.Renegade Silent.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = (absent)

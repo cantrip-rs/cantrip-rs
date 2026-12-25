@@ -1,0 +1,28 @@
+# Plant Elemental's entry trigger: Bot1 has a Forest to sacrifice but declines, so the Elemental is sacrificed and
+# the Forest stays in play (CR 608.2c, 118.12a, 701.21a).
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Plant Elemental
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Plant Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Plant Elemental = (absent)
+Bot1.Graveyard = Plant Elemental; Black Lotus
+Bot1.Hand = Forest; Island; Island; Island

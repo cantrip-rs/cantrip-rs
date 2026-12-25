@@ -1,0 +1,49 @@
+# Dispeller's Capsule: "target artifact or enchantment" (CR 115.1). On Bot1's fifth turn Bot2's Elvish Mystic (a creature)
+# and Bot2's Forest (a land) are refused as targets while the mana is ready, then Bot2's Fastbond (an enchantment) is
+# destroyed. The Mystic stays on the battlefield.
+[Bot1 Deck]
+Plains
+Dispeller's Capsule
+Plains x30
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Fastbond
+Forest x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dispeller's Capsule.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Dispeller's Capsule.Activate(Bot2.Battlefield.Elvish Mystic)
+! Bot1.Battlefield.Dispeller's Capsule.Activate(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Dispeller's Capsule.Activate(Bot2.Battlefield.Fastbond)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Fastbond
+Bot1.Graveyard = Dispeller's Capsule
+Bot2.Battlefield.Elvish Mystic.Types = Creature

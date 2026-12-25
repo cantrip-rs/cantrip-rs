@@ -1,0 +1,51 @@
+# Skullmead Cauldron ({4}): "{T}: You gain 1 life." Bot1 casts four moxes and the Cauldron on turn 1 and taps it for 1 (20 -> 21). A second tap in the
+# same turn is refused. On turn 3 it is untapped again, so it gains 1 more (-> 22).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Skullmead Cauldron
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skullmead Cauldron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Skullmead Cauldron.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+! Bot1.Battlefield.Skullmead Cauldron.Activate(Ability: #1; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Skullmead Cauldron.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20

@@ -1,0 +1,30 @@
+# Culling Scales: "destroy target nonland permanent with the lowest mana value." When Culling Scales is the only nonland permanent
+# on the battlefield it is the lowest, so it is its own only legal target and its upkeep trigger destroys it. Bot2's Mountain is a
+# land and is not a legal target at all. Nothing is left on Bot1's battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Culling Scales
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Culling Scales.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Culling Scales; Black Lotus
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Mountain

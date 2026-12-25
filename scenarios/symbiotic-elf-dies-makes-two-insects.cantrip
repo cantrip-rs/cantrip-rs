@@ -1,0 +1,46 @@
+# Symbiotic Elf dies to Lightning Bolt; its dies trigger makes exactly two 1/1 green Insect creature tokens (CR 603.6c, 111.1).
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Symbiotic Elf
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Symbiotic Elf.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Symbiotic Elf)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Symbiotic Elf; Black Lotus
+Bot1.Battlefield.Insect Token#1.Token = true
+Bot1.Battlefield.Insect Token#1.Power = 1
+Bot1.Battlefield.Insect Token#1.Toughness = 1
+Bot1.Battlefield.Insect Token#1.Colors = Green
+Bot1.Battlefield.Insect Token#2.Token = true
+Bot1.Battlefield.Insect Token#3 = (absent)
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Insect Token#2.Power = 1
+Bot1.Battlefield.Insect Token#2.Toughness = 1
+Bot1.Battlefield.Insect Token#2.Colors = Green
+Bot1.Battlefield.Insect Token#2.Subtypes = Insect

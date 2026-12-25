@@ -1,0 +1,41 @@
+# Chaos Dragon {1}{R}{R} (CR 508.1b, 509.1b): "this creature can't attack those players or planeswalkers they control this combat." Turn 2: Bot2
+# casts Ajani Resolute ({1}{W}, loyalty 2) with Mox Pearl and an Island. Turn 3: Lotus pays for the Dragon; Bot1 rolls 12, Bot2 rolls 19, so Bot2
+# alone had the highest and the Dragon may attack neither Bot2 nor its planeswalker. The Dragon stays untapped and Ajani is not attacked.
+
+[Bot1 Deck]
+Chaos Dragon
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Ajani Resolute
+Island x20
+
+[Dice]
+12; 19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chaos Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield.Chaos Dragon.Tapped = false
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Chaos Dragon.Tapped = false

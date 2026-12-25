@@ -1,0 +1,113 @@
+# Defeated by Ball Lightning, Invasion of Fiora is cast as Marchesa, Resolute Monarch, 3/6 with menace and deathtouch. On
+# turn 5 Bot1, dealt no combat damage, draws a card and loses 1 life at upkeep (CR 603.4); Marchesa then attacks and takes
+# all counters off Bot2's Walking Ballista, which dies 0/0. On turn 6 Memnite deals Bot1 combat damage, so turn 7's upkeep
+# does nothing. On turn 8 Bot2's Shock is not combat damage, and on turn 9 Bot1 draws again. That turn Marchesa attacks with
+# no target, and Jade Monolith turns the damage a blocker deals to them on to Bot1: combat damage in Bot1's own last turn is
+# not "since" it, so turn 11 draws too.
+
+[Bot1 Deck]
+Invasion of Fiora
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Mox Jet
+Swamp
+Mountain
+Jade Monolith
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Memnite
+Walking Ballista
+Shock
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Invasion of Fiora.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Fiora)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Marchesa, Resolute Monarch.Power = 3
+? Bot1.Battlefield.Marchesa, Resolute Monarch.Toughness = 6
+? Bot1.Battlefield.Marchesa, Resolute Monarch.Keywords = Deathtouch; Menace
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+? Bot1.Hand.Count = 3
+Bot1.Attack(Marchesa, Resolute Monarch > Bot2)
+! Bot1.Target(Bot2.Battlefield.Walking Ballista; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Walking Ballista)
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Walking Ballista
+? Bot2.Life = 17
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T7 Bot1.Main1]
+? Bot1.Life = 18
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jade Monolith.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T9 Bot1.Main1]
+? Bot1.Life = 15
+? Bot1.Hand.Count = 5
+Bot1.Attack(Marchesa, Resolute Monarch > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Marchesa, Resolute Monarch; Ornithopter > Marchesa, Resolute Monarch)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Jade Monolith.Activate(Bot1.Battlefield.Marchesa, Resolute Monarch)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot2.Battlefield.Memnite)
+[T9 Bot1.Main2]
+? Bot1.Life = 14
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 13
+Bot1.Hand.Count = 7

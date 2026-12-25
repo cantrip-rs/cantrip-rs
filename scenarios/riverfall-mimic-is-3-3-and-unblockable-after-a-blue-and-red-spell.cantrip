@@ -1,0 +1,66 @@
+# Riverfall Mimic (2/1), "Whenever you cast a spell that's both blue and red, this creature has base power and toughness 3/3 until
+# end of turn and can't be blocked this turn." Broadside Barrage ({1}{U}{R}, blue and red) on turn 3 kills Bot2's Memnite and
+# sets Mimic to 3/3 unblockable: Bot2's Ornithopter may not block it (Bot2 20 -> 17). On turn 5 nothing has been cast, so Mimic
+# is its printed 2/1 again and Ornithopter may block it, which it does (Bot2 stays at 17).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Riverfall Mimic
+Broadside Barrage
+Giant Growth
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Riverfall Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Broadside Barrage.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+? Stack.Count = 0
+? Bot1.Battlefield.Riverfall Mimic.Power = 3
+? Bot1.Battlefield.Riverfall Mimic.Toughness = 3
+Bot1.Attack(Riverfall Mimic > Bot2)
+! Bot2.Block(Ornithopter#1 > Riverfall Mimic)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Riverfall Mimic.Power = 2
+? Bot1.Battlefield.Riverfall Mimic.Toughness = 1
+Bot1.Attack(Riverfall Mimic > Bot2)
+Bot2.Block(Ornithopter#1 > Riverfall Mimic)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17

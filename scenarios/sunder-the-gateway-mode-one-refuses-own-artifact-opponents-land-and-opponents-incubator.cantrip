@@ -1,0 +1,66 @@
+# Sunder the Gateway's first mode targets a nontoken artifact or enchantment an OPPONENT controls. On turn 5 Bot1 may not target its own
+# Mox Pearl (! Target), nor Bot2's Mountain (a land, not an artifact or enchantment), nor the Incubator Token Bot2 made from its Searing
+# Barb (a token). Only Bot2's Mox Jet is a legal target, and it is destroyed; Bot2's Incubator keeps its counter.
+
+[Bot1 Deck]
+Mox Pearl
+Sunder the Gateway
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mountain
+Mountain
+Searing Barb
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Searing Barb.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sunder the Gateway.Cast
+Bot1.Modes(Destroy target nontoken)
+! Bot1.Target(Mox Pearl)
+! Bot1.Target(Bot2.Battlefield.Mountain)
+! Bot1.Target(Bot2.Battlefield.Incubator Token)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 1

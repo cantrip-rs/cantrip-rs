@@ -1,0 +1,8 @@
+{
+  "name": "Tempestra, Dame of Games",
+  "manaCost": "{1}{R}",
+  "type": "Legendary Creature — Elemental Illusion",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}{R}, {T}, Sacrifice an artifact: Create a token that's a copy of another target creature you control, except it isn't legendary. It gains haste. Sacrifice it at the beginning of the next end step."
+}

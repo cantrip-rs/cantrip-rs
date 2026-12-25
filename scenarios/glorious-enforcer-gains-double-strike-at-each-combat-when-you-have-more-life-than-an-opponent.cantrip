@@ -1,0 +1,86 @@
+# Glorious Enforcer: "At the beginning of each combat, if you have more life than an opponent, this creature gains double strike until
+# end of turn" (CR 507.1, 603.2, 603.4). Three players. On turn 1 Bot1 casts Lightning Helix on Bot2: Bot1 gains 3 (23), Bot2 drops to
+# 17, Bot3 stays at 20, so Bot1 has more life than an opponent. Bot1 casts Glorious Enforcer on turn 10 and it gains double strike at
+# the beginning of turn 10's combat (Bot1's) and again at turn 11's combat (Bot2's), where Bot1 (23) is still ahead of Bot2 (17).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Plains
+Lightning Helix
+Glorious Enforcer
+Island
+Island x20
+[Bot2 Deck]
+Island x26
+[Bot3 Deck]
+Island x26
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T10 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glorious Enforcer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Glorious Enforcer.Keywords = DoubleStrike; Flying; Lifelink
+[T11 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T11 Bot2.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Glorious Enforcer.Keywords = DoubleStrike; Flying; Lifelink
+
+[Expect]
+Turn = 11
+Bot1.Life = 23
+Bot2.Life = 17
+Bot3.Life = 20

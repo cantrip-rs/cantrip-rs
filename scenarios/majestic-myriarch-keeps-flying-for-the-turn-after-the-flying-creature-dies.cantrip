@@ -1,0 +1,55 @@
+# Majestic Myriarch: the keyword is given as the ability resolves and lasts until end of turn (CR 611.2a). On turn 5 Ornithopter gives it
+# flying; then Bot1's Lightning Bolt kills Ornithopter, and the Myriarch is 2/2 and still has flying. At the beginning of combat on turn 6
+# no creature has flying, so it gains nothing.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Majestic Myriarch
+Forest
+Ornithopter
+Mountain
+Lightning Bolt
+Forest x13
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Majestic Myriarch.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Majestic Myriarch.Keywords = Flying
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Majestic Myriarch.Power = 2
+? Bot1.Battlefield.Majestic Myriarch.Keywords = Flying
+[T6 Bot2.BeginCombat]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Majestic Myriarch.Keywords = (absent)
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Majestic Myriarch.Keywords = (absent)

@@ -1,0 +1,9 @@
+{
+  "name": "Galvanic Key",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Flash\n{3}, {T}: Untap target artifact.",
+  "keywords": [
+    "Flash"
+  ]
+}

@@ -1,0 +1,36 @@
+# Barishi: "exile it, then shuffle all creature cards from your graveyard into your library." Bot1 casts Black Lotus and Barishi on turn 1,
+# and Bot2 Lightning Bolts Barishi on turn 2. The graveyard holds no creature card other than Barishi, which is exiled first, so
+# nothing moves to the library. Black Lotus, a noncreature card, stays in the graveyard, and the library keeps its 16 cards.
+
+[Bot1 Deck]
+Black Lotus
+Barishi
+Forest
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Barishi.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Barishi)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 16

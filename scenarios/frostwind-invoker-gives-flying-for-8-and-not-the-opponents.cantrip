@@ -1,0 +1,84 @@
+# Frostwind Invoker (3/3, {4}{U}): "{8}: Creatures you control gain flying until end of turn." Cast on turn 9 with five Islands;
+# the eight-mana ability is refused on turn 13 with seven untapped Islands and paid on turn 15 with all eight. Bot1's Frostwind
+# Invoker gains flying; Memnite (no flying), cast after the ability resolves, does not; Bot2's Ornithopter is unchanged.
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Ornithopter
+Memnite
+Frostwind Invoker
+Island x10
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Frostwind Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostwind Invoker.Power = 3
+! Bot1.Battlefield.Frostwind Invoker.Activate(Mana: short)
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Frostwind Invoker.Activate(Mana: short)
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Island#6.Activate
+Bot1.Battlefield.Island#7.Activate
+Bot1.Battlefield.Island#8.Activate
+Bot1.Battlefield.Frostwind Invoker.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostwind Invoker.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+[T17 Bot1.Main1]
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Frostwind Invoker.Keywords = Flying
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0

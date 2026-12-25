@@ -1,0 +1,6 @@
+{
+  "name": "Dawn of Hope",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you gain life, you may pay {2}. If you do, draw a card.\n{3}{W}: Create a 1/1 white Soldier creature token with lifelink."
+}

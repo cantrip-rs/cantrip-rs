@@ -7,18 +7,11 @@ fn counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::plus_one_counter_on_target(g, item)
 }
 
-/// "Target creature you control fights target creature an opponent controls." (CR 701.14a-b): neither deals damage when either
-/// target is no longer legal.
-fn fight_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    fight::targets_fight(g, item, 0, 1);
-    Ok(())
-}
-
 /// "Choose one. If this spell was cast using teamwork, choose both instead." (CR 700.2, 702.194b): with teamwork both modes, each
 /// with its own targets (CR 700.2c), done in printed order (CR 608.2c), so the counter lands before the fight.
 static MODAL: ModalDef = modes(&[
     mode(counter, "Put a +1/+1 counter on target creature.").targets(&[targets::CREATURE]),
-    mode(fight_targets, "Target creature you control fights target creature an opponent controls.")
+    mode(fight::first_target_fights_second, "Target creature you control fights target creature an opponent controls.")
         .targets(&[targets::CREATURE_YOU_CONTROL, targets::CREATURE_AN_OPPONENT_CONTROLS]),
 ])
 .when_paid(2, 2);

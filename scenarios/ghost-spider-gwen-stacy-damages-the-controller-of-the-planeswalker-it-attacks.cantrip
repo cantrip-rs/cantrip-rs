@@ -1,0 +1,59 @@
+# Ghost-Spider, Gwen Stacy attacks Bot2's Karn, Scion of Urza alone. Its trigger's X is 1 (only Ghost-Spider attacks), and it
+# deals that damage to defending player: the planeswalker's controller, Bot2 (20 to 19), not to Karn. Karn takes Ghost-Spider's
+# combat damage instead (5 to 1 loyalty), and Bot2 loses no more life.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Black Lotus
+Mountain
+Ghost-Spider, Gwen Stacy
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island
+Sol Ring
+Black Lotus
+Karn, Scion of Urza
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ghost-Spider, Gwen Stacy.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ghost-Spider, Gwen Stacy > Bot2.Battlefield.Karn, Scion of Urza)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 1

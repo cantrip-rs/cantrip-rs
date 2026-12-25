@@ -1,0 +1,45 @@
+# Spellbound Dragon (3/5): on turn 3 the discarded card is Shivan Dragon, mana value 6, so it hits for 9. The bonus ends with the turn:
+# on turn 5 the discarded card is an Island, mana value 0, and it hits for 3.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Ruby
+Spellbound Dragon
+Shivan Dragon
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spellbound Dragon.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spellbound Dragon > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shivan Dragon)
+? Bot1.Battlefield.Spellbound Dragon.Power = 9
+[T3 Bot1.Main2]
+? Bot2.Life = 11
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Spellbound Dragon > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Battlefield.Spellbound Dragon.Power = 3
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Graveyard = Island; Shivan Dragon; Black Lotus

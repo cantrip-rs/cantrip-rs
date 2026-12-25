@@ -1,0 +1,51 @@
+# Bot2 casts Sol Ring on turn 2. Bot1's Sundering Growth ({G/W}{G/W}, paid with Plains and Mox Pearl) on turn 3 destroys it, then
+# populates: Bot1 has two Spirit Tokens (Lingering Souls, turn 1) and is asked which to copy (CR 701.36a). Bot2 keeps its Forest.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Lingering Souls
+Sundering Growth
+Island x20
+
+[Bot2 Deck]
+Forest
+Sol Ring
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sundering Growth.Cast(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spirit Token)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard = Sol Ring
+Bot1.Battlefield.Spirit Token#3.Keywords = Flying
+Bot1.Battlefield.Spirit Token#3.Power = 1

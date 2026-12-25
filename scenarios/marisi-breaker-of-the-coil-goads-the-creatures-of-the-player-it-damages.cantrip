@@ -1,0 +1,90 @@
+# Marisi, Breaker of the Coil: on turn 7 it attacks Bot2 unblocked, and its combat damage goads Bot2's Memnite but not Bot3's Ornithopter,
+# which Bot2 does not control. "Your opponents can't cast spells during combat": in that combat Bot1 casts Lightning Bolt and Bot2 may not
+# cast Opt, but in the main phase after it Bot2 may. On turn 8 the goaded Memnite must attack, and not Bot1, who goaded it, but Bot3.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Marisi, Breaker of the Coil
+Plains
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Opt
+Island x18
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Marisi, Breaker of the Coil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Marisi, Breaker of the Coil > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot2.Hand.Opt.Cast
+Bot2.Block(Count: 0)
+[T7 Bot1.Main2]
+? Bot2.Life = 12
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T8 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Memnite > Bot3)
+Bot3.Block(Count: 0)
+
+[Expect]
+Turn = 8
+Bot2.Life = 12
+Bot2.Graveyard = Opt
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot3.Battlefield.Ornithopter.GoadedBy = (absent)

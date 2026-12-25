@@ -1,0 +1,56 @@
+# Sigil of Myrkul: "At the beginning of combat on your turn, mill a card. When you do, if there are four or more creature cards
+# in your graveyard, put a +1/+1 counter on target creature you control and it gains deathtouch until end of turn." Bot1's
+# library is all Grizzly Bears, so each of its combats on turns 5, 7, 9 and 11 mills one creature card. The fourth one (turn 11)
+# meets the intervening "if": the reflexive ability puts a counter on Bot1's Ornithopter and gives it deathtouch until end of turn.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Ornithopter
+Sigil of Myrkul
+Grizzly Bears x35
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Sigil of Myrkul.Cast
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Keywords = Deathtouch; Flying

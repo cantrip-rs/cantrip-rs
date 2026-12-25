@@ -1,0 +1,11 @@
+{
+  "name": "Mystic Snake",
+  "manaCost": "{1}{G}{U}{U}",
+  "type": "Creature — Snake",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, counter target spell.",
+  "keywords": [
+    "Flash"
+  ]
+}

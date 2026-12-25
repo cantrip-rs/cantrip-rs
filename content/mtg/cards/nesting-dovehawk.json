@@ -1,0 +1,11 @@
+{
+  "name": "Nesting Dovehawk",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nAt the beginning of combat on your turn, populate. (Create a token that's a copy of a creature token you control.)\nWhenever a creature token you control enters, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
