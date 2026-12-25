@@ -1,0 +1,57 @@
+# Opal Champion in a game of three: Bot3 (not the next player) casts Savannah Lions on turn 6. Opal Champion becomes a 3/3 Knight with
+# first strike. Bot2, the other opponent, casts nothing and is left alone.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Opal Champion
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Opal Champion.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Opal Champion.Types = Enchantment
+[T6 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Savannah Lions.Cast
+Bot3.Battlefield.Plains.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Opal Champion.Types = Creature
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Opal Champion.Types = Creature
+Bot1.Battlefield.Opal Champion.Power = 3
+Bot1.Battlefield.Opal Champion.Subtypes = Knight
+Bot2.Battlefield.Count = 0

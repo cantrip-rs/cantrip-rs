@@ -1,0 +1,6 @@
+{
+  "name": "Opal Champion",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 3/3 Knight creature with first strike."
+}
