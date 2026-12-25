@@ -1,0 +1,80 @@
+# Gerrard Capashen's {3}{W} ability taps target creature only while Gerrard is attacking (CR 602.5b): on turn 9 it attacks Bot2 and taps
+# Memnite#1 during the declare-attackers step, and Memnite#1 stays tapped through turn 9. On turn 11 Gerrard is not attacking, and its
+# ability is refused with the mana to pay for it. Gerrard is unblocked: Bot2 20 -> 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Gerrard Capashen
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Gerrard Capashen.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Gerrard Capashen > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Gerrard Capashen.Activate(Memnite#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Battlefield.Memnite#1.Tapped = true
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+! Bot1.Battlefield.Gerrard Capashen.Activate(Memnite#2)
+
+[Expect]
+Turn = 11
+Bot2.Life = 17

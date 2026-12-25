@@ -1,0 +1,64 @@
+# Gerrard Capashen: "{3}{W}: Tap target creature. Activate only if this creature is attacking." While it attacks on turn 3, its Mox Pearl
+# already tapped, four mana that is not white is refused (CR 107.4a). While it attacks on turn 5 with {W} added, Bot2's Island and Bot2 are
+# refused as targets (CR 115.1), then Bot2's Memnite is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Sol Ring
+Gerrard Capashen
+Plains x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gerrard Capashen.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gerrard Capashen > Bot2)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Gerrard Capashen.Activate(Bot2.Battlefield.Memnite; Mana: short)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gerrard Capashen > Bot2)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Gerrard Capashen.Activate(Bot2.Battlefield.Island)
+! Bot1.Battlefield.Gerrard Capashen.Activate(Bot2)
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Gerrard Capashen.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Life = 14
