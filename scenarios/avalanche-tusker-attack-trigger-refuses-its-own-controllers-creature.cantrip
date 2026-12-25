@@ -1,0 +1,45 @@
+# Avalanche Tusker's attack trigger may target only a creature the defending player controls, and that creature must block the Tusker itself.
+# On turn 3 Bot1 attacks with the Tusker and a Memnite. Its own Memnite is refused as the target; Bot1 names the Phyrexian Walker (0/3).
+# The Walker may not block the attacking Memnite instead. Bot2's Memnite need not block, so Bot1's deals 1.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Black Lotus
+Avalanche Tusker
+Memnite
+Island x15
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Avalanche Tusker.Cast
+Bot1.Hand.Memnite.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Avalanche Tusker > Bot2; Memnite > Bot2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+! Bot2.Block(Memnite > Avalanche Tusker)
+! Bot2.Block(Phyrexian Walker > Memnite)
+Bot2.Block(Phyrexian Walker > Avalanche Tusker)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Phyrexian Walker
+Bot2.Battlefield = Memnite
