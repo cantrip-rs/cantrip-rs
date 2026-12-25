@@ -1,0 +1,45 @@
+# Bot1 takes Bot2's Emissary with Act of Treason and bolts it: its last controller, Bot1, manifests from Bot1's library
+# (CR 603.3a), and the Emissary goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Act of Treason
+Lightning Bolt
+Island x3
+Island
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Sultai Emissary
+Swamp x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sultai Emissary.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Sultai Emissary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sultai Emissary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield..FaceDownName = Llanowar Elves
+Bot2.Graveyard = Sultai Emissary
+Bot2.Battlefield.Count = 2

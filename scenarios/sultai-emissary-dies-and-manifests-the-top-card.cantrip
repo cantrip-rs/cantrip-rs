@@ -1,0 +1,37 @@
+# Sultai Emissary: "When this creature dies, manifest the top card of your library." Bot1's own Lightning Bolt kills it.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Emerald
+Sultai Emissary
+Lightning Bolt
+Island x2
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sultai Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sultai Emissary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Sultai Emissary; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield..FaceDownName = Llanowar Elves
+Bot1.Battlefield..Power = 2
+Bot2.Library.Count = 13
