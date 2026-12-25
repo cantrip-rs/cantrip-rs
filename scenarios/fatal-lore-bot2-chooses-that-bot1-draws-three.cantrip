@@ -1,0 +1,38 @@
+# Fatal Lore: as Bot1 casts it Bot2, the only opponent, chooses the mode (CR 700.2e). Bot2 chooses the draw, though it
+# controls no creature, and Bot1 draws three cards. Four mana with one black can't cast it.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Sapphire
+Mox Jet
+Black Lotus
+Fatal Lore
+Island x2
+Lightning Bolt
+Counterspell
+Shock
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Fatal Lore.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fatal Lore.Cast
+Bot2.Modes(You draw)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Counterspell; Island; Island; Lightning Bolt; Shock
+Bot1.Library = Memnite
+Bot2.Hand.Count = 7
