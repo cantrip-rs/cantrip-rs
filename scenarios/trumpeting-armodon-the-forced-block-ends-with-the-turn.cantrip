@@ -1,0 +1,39 @@
+# Trumpeting Armodon's ability names Bot2's Memnite on turn 3, but Trumpeting Armodon stays home. On turn 5 "this turn" is over: Bot2 may leave the Memnite out
+# of the attacking Trumpeting Armodon's way, and takes 3.
+
+[Bot1 Deck]
+Black Lotus
+Trumpeting Armodon
+Mox Emerald
+Forest
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Trumpeting Armodon.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Trumpeting Armodon.Activate(Bot2.Battlefield.Memnite)
+
+[T5 Bot1.Main1]
+Bot1.Attack(Trumpeting Armodon > Bot2)
+Bot2.Block()
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield = Memnite

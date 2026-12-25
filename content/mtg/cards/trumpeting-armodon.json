@@ -1,0 +1,8 @@
+{
+  "name": "Trumpeting Armodon",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elephant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}{G}: Target creature blocks this creature this turn if able."
+}
