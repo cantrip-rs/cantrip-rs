@@ -4789,6 +4789,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::attach(self, attachment, host)
     }
 
+    fn attach_to_player(&mut self, aura: ObjectId, player: PlayerId) -> bool {
+        ops::attach_to_player(self, aura, player)
+    }
+
     fn timestamp_order(&mut self, objects: &[ObjectId], gaining: NewTimestamp) -> Result<Vec<ObjectId>, Suspend> {
         timestamp_order::on_the_battlefield(self, objects, gaining).map_err(|_| Suspend)
     }
