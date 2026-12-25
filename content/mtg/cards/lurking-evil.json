@@ -1,0 +1,6 @@
+{
+  "name": "Lurking Evil",
+  "manaCost": "{B}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Pay half your life, rounded up: This enchantment becomes a 4/4 Phyrexian Horror creature with flying."
+}
