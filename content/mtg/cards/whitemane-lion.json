@@ -1,0 +1,11 @@
+{
+  "name": "Whitemane Lion",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, return a creature you control to its owner's hand.",
+  "keywords": [
+    "Flash"
+  ]
+}
