@@ -1,0 +1,47 @@
+# As it transforms, Curse of Leeches is attached to a player it could enchant (CR 303.4j, 702.16c). In a game of three
+# Bot2 casts nothing on turn 2, so turn 3 is night and the Curse on Bot2 is Leeching Lurker. On turn 5 Bot2 casts Black
+# Lotus and The One Ring and has protection from everything until its next turn. Turn 6 is day: Bot1 can't choose Bot2,
+# and attaches the Curse to Bot3, who loses 1 life in the upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Curse of Leeches
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+The One Ring
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Curse of Leeches.Cast(Bot2)
+[T3 Bot3.Main1]
+? DayNight = Night
+? Bot2.Life = 19
+? Bot1.Life = 21
+? Bot1.Battlefield.Leeching Lurker.Transformed = true
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.The One Ring.Cast
+[T6 Bot3.Untap]
+! Bot1.ChoosePlayer(Bot2)
+Bot1.ChoosePlayer(Bot3)
+[T6 Bot3.Upkeep]
+? DayNight = Day
+? Bot1.Battlefield.Curse of Leeches.AttachedTo = Bot3
+? Stack.Count = 1
+[T6 Bot3.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Life = 22
+Bot2.Life = 19
+Bot3.Life = 19

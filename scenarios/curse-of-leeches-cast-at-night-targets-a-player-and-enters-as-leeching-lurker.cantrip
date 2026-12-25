@@ -1,0 +1,54 @@
+# Curse of Leeches cast at night is still an Aura spell that targets a player (the ruling: CR 303.4a), and enters
+# transformed as Leeching Lurker, attached to nobody (CR 702.145b). Into the Night brings day and night into the game on
+# turn 1, and turn 3 is night, since Bot2 casts nothing on turn 2 (CR 732.2a). A creature is refused as the target.
+# Bot2's upkeep on turn 4 drains nothing. The Lurker attacks on turn 5: 4 damage, and 4 life by lifelink.
+
+[Bot1 Deck]
+Black Lotus x2
+Into the Night
+Memnite
+Curse of Leeches
+Swamp
+Mountain
+Sol Ring
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Into the Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Curse of Leeches.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Curse of Leeches.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leeching Lurker.AttachedTo = (absent)
+? Bot1.Battlefield.Leeching Lurker.Transformed = true
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? DayNight = Night
+? Bot2.Life = 20
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Leeching Lurker > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Battlefield.Leeching Lurker.Power = 4
