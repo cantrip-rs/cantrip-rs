@@ -225,6 +225,15 @@ pub fn ability_cheaper_per_counter_on_this<const KIND: usize>(q: &dyn Query, ask
     CostDelta::less(q.state().obj(asker.source).counters(CounterKind::ALL[KIND]).max(0) as u32)
 }
 
+/// "Pay half your life, rounded up" (CR 107.1a, 119.4), a `cost_change` of an activated ability: the life part of the cost,
+/// read off the activating player's life total as the total cost is determined and locked in with it (CR 601.2f by way of 602.2b), so
+/// life gained or lost to the mana abilities activated afterwards changes nothing of it. A life total of zero or less has no half to
+/// pay. Murderous Betrayal and Lurking Evil print it.
+pub fn half_your_life(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
+    let life = q.state().player(asker.controller).life.max(0) as u32;
+    CostDelta { life: life.div_ceil(2), ..CostDelta::NONE }
+}
+
 /// "This spell costs {N} less to cast if you've cast another spell this turn" (CR 601.2f, 118.7a): asked of the event history, so a
 /// countered spell or one still on the stack counts and the reduction applies once however many were cast; this spell is not yet
 /// cast while its cost is worked out (CR 601.2i), so it is never among them. A generic reduction takes only the generic part
