@@ -1,0 +1,6 @@
+{
+  "name": "Harness Infinity",
+  "manaCost": "{1}{B}{B}{B}{G}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Exchange your hand and graveyard.\nExile Harness Infinity."
+}
