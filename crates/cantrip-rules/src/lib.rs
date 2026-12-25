@@ -4794,6 +4794,10 @@ impl cantrip_api::Game for Cx<'_> {
         static_rules::stations_by_toughness(self, creature)
     }
 
+    fn cascade_land_sources(&self, player: PlayerId) -> Vec<ObjectId> {
+        static_rules::cascade_land_sources(self, player)
+    }
+
     fn payable_resolution_life(&self, player: PlayerId) -> u32 {
         pay::bans::payable_life(self, player).max(0) as u32
     }

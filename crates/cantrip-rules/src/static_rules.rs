@@ -1052,6 +1052,20 @@ pub fn stations_by_toughness(cx: &Cx, creature: ObjectId) -> bool {
     })
 }
 
+/// The permanents whose static ability lets `player` put a land card from among the cards they exiled cascading onto the
+/// battlefield tapped (CR 702.85a, `CardDef::cascade_lands`), one entry for each such ability.
+pub fn cascade_land_sources(cx: &Cx, player: PlayerId) -> Vec<ObjectId> {
+    let mut found = Vec::new();
+    for t in sources(cx, &[RuleList::CascadeLands]) {
+        for (k, rule) in t.def.cascade_lands.iter().enumerate() {
+            if rule(cx, &t.asker(cx, RuleList::CascadeLands, k), player) {
+                found.push(t.id);
+            }
+        }
+    }
+    found
+}
+
 /// What `creature` assigns as combat damage (CR 510.1a): its power, or its toughness if it has the ability to
 /// (`Keyword::AssignsDamageByToughness`, printed or granted, as the layers left it), a static ability of a permanent says so
 /// (`CardDef::damage_by_toughness`), or an effect about its controller (`EffectKind::CreaturesAssignDamageByToughness`) or about

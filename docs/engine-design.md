@@ -3702,6 +3702,13 @@ Three kinds of values in `Obj::copy` are still no copy effect's, and no reader c
   spell's copiable values too (a prototyped spell's by CR 719.2a, whose permanent keeps them), but for a Room's door: a Room spell's
   are both halves' (CR 709.5b), which `Query::copiable_values` gives (The Myriad Pools makes a permanent a copy of the whole Room).
 
+### Cascade
+
+Cascade (CR 702.85a) is `cantrip_mechanics::triggers`' `cascade_resolves`. A static ability may let the cascading player put a
+land card from among the exiled cards onto the battlefield tapped, after the last card is exiled and before they decide
+whether to cast the nonland card: `CardDef::cascade_lands`, read by `Game::cascade_land_sources`, which names each such
+ability's source once and so asks once for each (Averna, the Chaos Bloom).
+
 ### Effects that end when a card is cast from exile
 
 "Until this card is cast from exile" (CR 611.2a, 400.7) is `Duration::UntilCastFromExile(card)`, the object in exile.

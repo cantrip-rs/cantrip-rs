@@ -805,17 +805,27 @@ pub fn you_cast_a_spell_with_x_in_its_mana_cost(q: &dyn Query, me: &Asker, event
     }
 }
 
-/// Cascade's effect (CR 702.85a): exile cards from the top of the library until a nonland card with a lesser mana
-/// value than the spell's; its controller may cast it without paying its mana cost; then every card exiled and not
-/// cast goes to the bottom of the library in a random order. The spell's mana value is its card's, X included, as it
-/// is now or as it last was (CR 608.2h). Judged by the card rather than the face cast (an Adventure's cheaper face is
-/// not considered).
+/// Cascade's effect (CR 702.85a): exile cards from the top of the library until a nonland card with a lesser mana value than
+/// the spell's; its controller may cast it without paying its mana cost; then every card exiled and not cast goes to the
+/// bottom of the library in a random order. Between the two, "as you cascade, you may put a land card from among the exiled
+/// cards onto the battlefield tapped" (Averna, the Chaos Bloom, `Game::cascade_land_sources`) is asked, once for each ability
+/// that says it, whether or not a card that may be cast was found (her rulings). The spell's mana value is its card's, X
+/// included, as it is now or as it last was (CR 608.2h). Judged by the card rather than the face cast (an Adventure's cheaper
+/// face is not considered).
 fn cascade_resolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
     let def = g.card(g.chars(item.object).card);
     let limit = def.cost.mana_value() + def.cost.x as u32 * g.obj(item.object).x as u32;
 
     let (exiled, hit) = crate::library::exile_until_nonland(g, player, None, &|q, card| q.card(q.chars(card).card).cost.mana_value() < limit);
+    for source in g.cascade_land_sources(player) {
+        let mut lands = crate::library::still_exiled(g, &exiled);
+        lands.retain(|&card| g.chars(card).is(CardType::Land));
+        let chosen = crate::choose::cards_from(g, player, source, Purpose::PutOntoBattlefield, lands.clone(), lands, 1, true)?;
+        if let Some(&land) = chosen.first() {
+            g.put_onto_battlefield_by(land, player, true, player)?;
+        }
+    }
     // "You may cast it without paying its mana cost if the resulting spell's mana value is less than this spell's": the face
     // cast is the spell, so only a face under the limit may be (CR 702.85a, 709.3b, 716.3b).
     if let Some(card) = hit {
