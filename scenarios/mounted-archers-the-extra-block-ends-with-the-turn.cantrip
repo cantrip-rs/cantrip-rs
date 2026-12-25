@@ -1,0 +1,39 @@
+# Mounted Archers's ability is used on turn 2 for an additional block "this turn". On turn 4 it is over: two Memnites attack, and Mounted Archers can
+# block only one of them (both is refused), so the other deals 1 (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Mounted Archers
+Plains
+Mox Pearl
+Island x16
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mounted Archers.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mounted Archers.Activate
+
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1; Memnite#2 > Bot1)
+! Bot1.Block(Mounted Archers > Memnite#1; Mounted Archers > Memnite#2)
+Bot1.Block(Mounted Archers > Memnite#1)
+
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
