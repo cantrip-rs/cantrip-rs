@@ -1,0 +1,61 @@
+# Role Reversal: "Exchange control of two target permanents that share a permanent type." The permanent types are artifact, battle, creature,
+# enchantment, land and planeswalker (CR 110.4); Kindred is a card type and no permanent type, so Bitterblossom (Kindred Enchantment) and
+# Firdoch Core (Kindred Artifact) can't be the two targets. Sol Ring and Firdoch Core are both artifacts and change hands (CR 701.12b),
+# Sol Ring as tapped as it was.
+# One target is refused, and so are three (CR 601.2c).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Bitterblossom
+Sol Ring
+Role Reversal
+Island x13
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Firdoch Core
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Firdoch Core.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Role Reversal.Cast
+! Bot1.Target(Bot1.Battlefield.Bitterblossom; Bot2.Battlefield.Firdoch Core)
+! Bot1.Target(Count: 1)
+! Bot1.Target(Count: 3)
+Bot1.Target(Bot1.Battlefield.Sol Ring; Bot2.Battlefield.Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Sol Ring.Tapped = true
+Bot1.Battlefield.Firdoch Core.Tapped = false
+Bot1.Battlefield.Bitterblossom.Types = Kindred; Enchantment
+Bot1.Graveyard = Role Reversal
