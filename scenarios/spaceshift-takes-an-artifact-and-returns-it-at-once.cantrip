@@ -1,0 +1,28 @@
+# Spaceshift on a noncreature artifact: Bot1's Mox Pearl, tapped for mana, is exiled and returned at once as a new
+# object (CR 400.7), so it is untapped, and it too has the +1/+1 counter, which the text puts on whatever returns.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Spaceshift
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spaceshift.Cast(Mox Pearl)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Battlefield = Mox Pearl
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Pearl.Counters.PlusOnePlusOne = 1
