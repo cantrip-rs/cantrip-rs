@@ -1,0 +1,53 @@
+# Iroas, God of Victory: "Creatures you control have menace" (CR 702.111b). Bot1's attacking Goblin Piker can't be blocked by one creature, so
+# Bot2's single Llanowar Elves is refused as its only blocker; the two Elves together are allowed to block it (the positive control).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Goblin Piker
+Plains
+Iroas, God of Victory
+Mountain x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Iroas, God of Victory.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Piker > Bot2)
+[T7 Bot1.Blockers]
+! Bot2.Block(Llanowar Elves#1 > Goblin Piker)
+Bot2.Block(Llanowar Elves#1 > Goblin Piker; Llanowar Elves#2 > Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Goblin Piker.Damage = 0

@@ -1,0 +1,50 @@
+# Iroas, God of Victory: "Prevent all damage that would be dealt to attacking creatures you control." (CR 615.1; its ruling: not just
+# combat damage). Goblin Piker (2/1) attacks and both Goblin tokens block it, one alone being refused (menace, CR 702.111b). Shock at
+# the attacking Piker deals it nothing, and neither do the two blockers.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Goblin Piker
+Iroas, God of Victory
+Plains x20
+[Bot2 Deck]
+Mountain
+Black Lotus
+Dragon Fodder
+Shock
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Iroas, God of Victory.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Piker > Bot2)
+! Bot2.Block(Goblin Token#1 > Goblin Piker)
+Bot2.Block(Goblin Token#1 > Goblin Piker; Goblin Token#2 > Goblin Piker)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Goblin Piker)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Shock; Dragon Fodder; Black Lotus
+? Bot1.Battlefield.Goblin Piker.Damage = 0
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Goblin Piker.Damage = 0
+Bot2.Life = 20
