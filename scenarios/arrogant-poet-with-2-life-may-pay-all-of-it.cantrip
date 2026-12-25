@@ -1,0 +1,29 @@
+# At exactly 2 life Bot1 may pay 2 life for Arrogant Poet's trigger (CR 119.4), and loses the game with 0 life (CR 704.5a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Arrogant Poet
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Life]
+Bot1: 2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Arrogant Poet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arrogant Poet > Bot2)
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 0
+Bot1.Status = Lost
+Result = Bot2 won
