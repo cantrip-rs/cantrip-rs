@@ -1,0 +1,11 @@
+{
+  "name": "Siren of the Fanged Coast",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Siren",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nTribute 3 (As this creature enters, an opponent of your choice may put three +1/+1 counters on it.)\nWhen this creature enters, if tribute wasn't paid, gain control of target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
