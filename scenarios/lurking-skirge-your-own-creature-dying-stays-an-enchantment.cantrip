@@ -1,0 +1,45 @@
+# Lurking Skirge: the trigger is for a creature put into an OPPONENT's graveyard. Bot1 casts Ornithopter on turn 1 and kills it with its
+# own Lightning Bolt on turn 5; it goes to Bot1's graveyard, so the trigger does not fire and Lurking Skirge stays an enchantment.
+# Bot2 casts nothing (CR 603.2, 700.4).
+
+[Bot1 Deck]
+Swamp
+Lurking Skirge
+Mountain
+Lightning Bolt
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lurking Skirge.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lurking Skirge.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lurking Skirge.Types = Enchantment
+Bot1.Battlefield.Lurking Skirge.Power = (absent)
+Bot1.Graveyard.Count = 2

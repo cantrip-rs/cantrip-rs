@@ -1,0 +1,62 @@
+# Lurking Skirge: "When a creature is put into an opponent's graveyard from the battlefield, if this permanent is an enchantment" (CR
+# 603.4). Bot1 kills Bot2's two Ornithopters on turn 3, one after the other. The first makes Lurking Skirge a 3/2 Phyrexian Imp
+# creature. It is no enchantment any more as the second dies, so nothing triggers.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lurking Skirge
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lurking Skirge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lurking Skirge.Types = Creature
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Ornithopter; Ornithopter
+Bot1.Battlefield.Lurking Skirge.Types = Creature
+Bot1.Battlefield.Lurking Skirge.Subtypes = Imp; Phyrexian
+Bot1.Battlefield.Lurking Skirge.Power = 3
+Bot1.Battlefield.Lurking Skirge.Toughness = 2
