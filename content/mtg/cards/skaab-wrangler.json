@@ -1,0 +1,8 @@
+{
+  "name": "Skaab Wrangler",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Tap three untapped creatures you control: Tap target creature."
+}
