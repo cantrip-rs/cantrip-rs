@@ -1,0 +1,60 @@
+# Razorfield Rhino (artifact creature 4/4, metalcraft: +2/+2 while its controller controls three or more artifacts). On turn 5 the
+# Rhino is 6/6 with Mox Pearl, Sol Ring and itself. On turn 7 Gleeful Demolition destroys Sol Ring; two artifacts are left (Mox
+# Pearl and the Rhino), so the Rhino is 4/4 again.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Sol Ring
+Razorfield Rhino
+Plains
+Plains
+Gleeful Demolition
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Razorfield Rhino.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Razorfield Rhino.Power = 6
+? Bot1.Battlefield.Razorfield Rhino.Toughness = 6
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Gleeful Demolition.Cast(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Razorfield Rhino.Power = 4
+? Bot1.Battlefield.Razorfield Rhino.Toughness = 4
+
+[Expect]
+Turn = 7
