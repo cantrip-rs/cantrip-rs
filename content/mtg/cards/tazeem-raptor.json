@@ -1,0 +1,11 @@
+{
+  "name": "Tazeem Raptor",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, you may return a land you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
