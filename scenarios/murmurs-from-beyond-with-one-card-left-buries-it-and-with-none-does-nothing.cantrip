@@ -1,0 +1,30 @@
+# Murmurs from Beyond with one card in the library: that card is the one chosen and goes to the graveyard, nothing goes
+# to the hand. A second one finds the library empty and does nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Murmurs from Beyond x2
+Island x3
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Murmurs from Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Murmurs from Beyond; Lightning Bolt; Black Lotus
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Murmurs from Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard = Murmurs from Beyond; Black Lotus; Murmurs from Beyond; Lightning Bolt; Black Lotus
+Bot1.Library.Count = 0
