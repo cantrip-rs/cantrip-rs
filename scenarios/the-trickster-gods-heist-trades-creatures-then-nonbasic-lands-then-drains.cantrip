@@ -1,0 +1,67 @@
+# The Trickster-God's Heist, a Saga (CR 715). I (turn 3): Bot1 trades its Memnite for the Llanowar Elves. II (turn 5): "two target nonbasic,
+# noncreature permanents that share a card type": the Island and the Forest are basic, the Elves and the Memnite creatures, and a Gleemox and the Strip Mine share no type
+# (each refused); the Great Furnace goes for the Strip Mine. III (turn 7): Bot2 loses 3 life and Bot1 gains 3.
+# For each exchange one target is refused, and so are three (CR 601.2c).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Great Furnace
+The Trickster-God's Heist
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Strip Mine
+Ornithopter
+Forest x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Great Furnace.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.The Trickster-God's Heist.Cast
+! Bot1.Target(Count: 1)
+! Bot1.Target(Count: 3)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Llanowar Elves)
+Bot1.Accept
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield = Forest; Ornithopter; Memnite
+Bot2.Hand.Strip Mine.Play
+[T5 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Island; Bot2.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.Llanowar Elves; Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Gleemox; Bot2.Battlefield.Strip Mine)
+! Bot1.Target(Count: 1)
+! Bot1.Target(Count: 3)
+Bot1.Target(Bot1.Battlefield.Great Furnace; Bot2.Battlefield.Strip Mine)
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Target(Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Island; Llanowar Elves; Strip Mine
+Bot1.Graveyard = The Trickster-God's Heist
+Bot2.Battlefield = Forest; Ornithopter; Memnite; Great Furnace
