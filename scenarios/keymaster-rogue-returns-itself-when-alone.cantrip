@@ -1,0 +1,33 @@
+# With no other creature, Keymaster Rogue is the only creature Bot1 controls, so its own trigger returns it (CR 608.2d).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Keymaster Rogue
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Keymaster Rogue.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Keymaster Rogue.Power = 3
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Phyrexian Walker

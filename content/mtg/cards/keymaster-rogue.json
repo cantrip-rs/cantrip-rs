@@ -1,0 +1,11 @@
+{
+  "name": "Keymaster Rogue",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This creature can't be blocked.\nWhen this creature enters, return a creature you control to its owner's hand.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
