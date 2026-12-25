@@ -1,0 +1,72 @@
+# Four red mana can't cast {2}{R}{G}. A die rolled before it was cast gives no counter but counts for the turn. Two more give it
+# two +1/+1 counters, and trample comes with the turn's third die, not its second. On Bot2's turn none has been rolled: no
+# trample, though it is still 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Component Pouch
+Component Pouch
+Island
+Island
+Island
+Black Lotus
+Component Pouch
+Black Lotus
+The Space Family Goblinson
+Mox Ruby
+Forest
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 20; 7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+[T11 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T13 Bot1.Main1]
+Bot1.Battlefield.Component Pouch#1.Activate(Ability: Roll a d20)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.The Space Family Goblinson.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.The Space Family Goblinson.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot1.Battlefield.Component Pouch#2.Activate(Ability: Roll a d20)
+? Bot1.Battlefield.The Space Family Goblinson.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.The Space Family Goblinson.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Space Family Goblinson.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.The Space Family Goblinson.Keywords = (absent)
+Bot1.Battlefield.Component Pouch#3.Activate(Ability: Roll a d20)
+[Bot1.Main2]
+? Bot1.Battlefield.The Space Family Goblinson.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.The Space Family Goblinson.Keywords = Trample
+[T14 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.The Space Family Goblinson.Power = 3
+Bot1.Battlefield.The Space Family Goblinson.Toughness = 3
+Bot1.Battlefield.The Space Family Goblinson.Keywords = (absent)
