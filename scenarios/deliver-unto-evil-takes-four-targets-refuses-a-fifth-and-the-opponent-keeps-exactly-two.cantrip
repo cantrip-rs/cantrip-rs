@@ -1,0 +1,47 @@
+# Deliver Unto Evil: "Choose up to four target cards in your graveyard ... an opponent chooses two of them" (CR 601.2c, 608.2d). Five cards lie in
+# Bot1's graveyard: five targets are refused and four are legal. Bot2 may not keep three of them there, only two; the other two go to Bot1's hand.
+# The Lotus Petal, not a target, stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Lotus Petal
+Thought Scour
+Deliver Unto Evil
+Island x2
+Memnite
+Sol Ring
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deliver Unto Evil.Cast
+! Bot1.Target(Bot1.Graveyard.Black Lotus; Bot1.Graveyard.Lotus Petal; Bot1.Graveyard.Thought Scour; Bot1.Graveyard.Memnite; Bot1.Graveyard.Sol Ring)
+Bot1.Target(Bot1.Graveyard.Black Lotus; Bot1.Graveyard.Thought Scour; Bot1.Graveyard.Memnite; Bot1.Graveyard.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Memnite; Sol Ring; Black Lotus)
+Bot2.Choose(Memnite; Thought Scour)
+
+[Expect]
+Stack.Count = 0
+Exile = Deliver Unto Evil
+Bot1.Hand = Island; Island; Island; Black Lotus; Sol Ring
+Bot1.Graveyard = Lotus Petal; Thought Scour; Memnite

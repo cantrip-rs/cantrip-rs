@@ -1,0 +1,6 @@
+{
+  "name": "Deliver Unto Evil",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose up to four target cards in your graveyard. If you control a Bolas planeswalker, return those cards to your hand. Otherwise, an opponent chooses two of them. Leave the chosen cards in your graveyard and put the rest into your hand.\nExile Deliver Unto Evil."
+}

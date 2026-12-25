@@ -1,0 +1,47 @@
+# Deliver Unto Evil with one of three targets gone (CR 608.2b): Bot1 exiles its own Sol Ring with Extirpate in response. An opponent chooses two of
+# the two cards left, so both stay in the graveyard and nothing comes to hand. The spell still exiles itself.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Lotus Petal
+Thought Scour
+Deliver Unto Evil
+Extirpate
+Island
+Memnite
+Sol Ring
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deliver Unto Evil.Cast
+Bot1.Target(Bot1.Graveyard.Black Lotus; Bot1.Graveyard.Memnite; Bot1.Graveyard.Sol Ring)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Hand.Extirpate.Cast(Bot1.Graveyard.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Sol Ring; Deliver Unto Evil
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 5
