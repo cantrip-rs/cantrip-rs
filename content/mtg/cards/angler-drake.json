@@ -1,0 +1,11 @@
+{
+  "name": "Angler Drake",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Drake",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you may return target creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
