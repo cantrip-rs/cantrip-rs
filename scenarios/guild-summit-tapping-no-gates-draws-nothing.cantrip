@@ -1,0 +1,42 @@
+# Guild Summit: "you may tap any number" with the answer none. The same board as the two-gate scenario, but Bot1 chooses no Gates, so
+# neither is tapped and no card is drawn.
+[Bot1 Deck]
+Guild Summit
+Black Lotus
+Azorius Guildgate
+Simic Guildgate
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+[T3 Bot1.Main1]
+Bot1.Hand.Simic Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Draw]
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Guild Summit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Azorius Guildgate.Tapped = false
+Bot1.Battlefield.Simic Guildgate.Tapped = false
