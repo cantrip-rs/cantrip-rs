@@ -1,0 +1,47 @@
+# Changeling Berserker ({3}{R}, 5/3) needs red: six blue and green mana is refused, then Mox Ruby adds red and the Berserker is cast.
+# Its champion ask (CR 702.72a) lets Bot1 choose only Memnite: Mox Ruby is no creature, and the Berserker is not "another" creature.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Memnite
+Changeling Berserker
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Changeling Berserker.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Changeling Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Mox Ruby)
+! Bot1.Choose(Changeling Berserker)
+Bot1.Choose(Memnite)
+? Exile = Memnite
+
+[Expect]
+Turn = 1
+Exile = Memnite
+Bot1.Battlefield.Changeling Berserker.Power = 5

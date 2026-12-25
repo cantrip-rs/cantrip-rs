@@ -403,6 +403,7 @@ mod tests {
             "Black Market Connections | \u{2022} Hire a Mercenary | label",
             "Boggart Mob | Champion a Goblin | rules text",
             "Breeches, Eager Pillager | Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn | rules text",
+            "Changeling Berserker | Champion a creature | rules text",
             "Changeling Hero | Champion a creature | rules text",
             "Changeling Titan | Champion a creature | rules text",
             "Dathon and Picard at El-Adrel | \u{2022} Shaka, When the Walls Fell | label",
