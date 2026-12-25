@@ -1,0 +1,53 @@
+# Cursed Mirror enters as a copy of Cemetery Puca, a Shapeshifter, so Shapesharer can make it Memnite until Bot1's next turn. Its
+# own copy effect ends with turn 1 (CR 611.2a) under the later one, and as turn 3 begins it is Cursed Mirror, no Cemetery Puca.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Cemetery Puca
+Cursed Mirror
+Shapesharer
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cemetery Puca.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cursed Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shapesharer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Shapesharer.Activate
+Bot1.Target(Bot1.Battlefield.Cemetery Puca#2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Cemetery Puca; Memnite; Memnite; Shapesharer
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Cemetery Puca; Memnite; Memnite; Shapesharer
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Cemetery Puca; Cursed Mirror; Memnite; Shapesharer
+Bot1.Battlefield.Cursed Mirror.Types = Artifact

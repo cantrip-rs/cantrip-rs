@@ -1,0 +1,51 @@
+# Cursed Mirror enters as a copy of Memnite, and Cytoshape makes it an Ornithopter until end of turn as well. Reality Ripple phases it
+# out. Both copies end while it is phased out (CR 702.26f), and it phases in on turn 3 as Cursed Mirror, tapping for {R}.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Memnite
+Cursed Mirror
+Ornithopter
+Cytoshape
+Reality Ripple
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cursed Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cytoshape.Cast(Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+? Bot1.Battlefield = Memnite; Ornithopter; Ornithopter
+Bot1.Hand.Reality Ripple.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Ornithopter
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cursed Mirror.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield = Cursed Mirror; Memnite; Ornithopter
