@@ -1,0 +1,66 @@
+# Bathe in Light on Bot1's own Tundra Wolves: the color is chosen as it resolves, and every white creature gains protection from red until
+# end of turn, Bot2's Savannah Lions too; the red Raging Goblin doesn't. Bot1's Lightning Bolt can't target the Lions, but
+# can the Goblin. On turn 4 the protection is over. Red mana alone doesn't cast it.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Tundra Wolves
+Bathe in Light
+Lightning Bolt
+Mountain
+Mox Pearl
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Savannah Lions
+Raging Goblin
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tundra Wolves.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Bathe in Light.Cast(Tundra Wolves; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bathe in Light.Cast(Tundra Wolves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Battlefield.Tundra Wolves.ProtectionFrom = Red
+? Bot2.Battlefield.Savannah Lions.ProtectionFrom = Red
+? Bot2.Battlefield.Raging Goblin.ProtectionFrom = (absent)
+Bot1.Battlefield.Mox Ruby#1.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Raging Goblin
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Tundra Wolves.ProtectionFrom = (absent)
+Bot2.Battlefield.Savannah Lions.ProtectionFrom = (absent)
