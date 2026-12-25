@@ -1,0 +1,8 @@
+{
+  "name": "Leery Fogbeast",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes blocked, prevent all combat damage that would be dealt this turn."
+}
