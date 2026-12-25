@@ -1,0 +1,36 @@
+# Political Trickery with one target gone: Bot2 sacrifices the targeted Strip Mine in response to destroy another land, so the exchange can't be
+# completed and Bot1 keeps the land it would have given (CR 701.12a, 608.2b).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Political Trickery
+Island
+Plains x16
+
+[Bot2 Deck]
+Strip Mine
+Forest x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Political Trickery.Cast
+Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Plains)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Island
+Bot2.Battlefield =
