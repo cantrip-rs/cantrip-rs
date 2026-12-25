@@ -114,11 +114,13 @@ pub struct Moving {
     pub destroy: bool,
     /// Set only by the unattached-Aura SBA (CR 704.5m), for the old enchanted permanent that already left (400.7f).
     pub aura_host_left: Option<ObjectId>,
+    /// It is exiled face down (`exile_face_down`): it has no characteristics as it is put there (CR 406.3).
+    pub face_down: bool,
 }
 
 impl Moving {
     pub fn to(id: ObjectId, to: Zone) -> Moving {
-        Moving { id, to, entering: None, attacking: None, put_by: PutBy::Current, reason: None, revealed: false, pays_characteristic: false, flashback: false, exile_instead: ExileInsteads::NONE, countered_to: None, adventure: false, omen: false, rebound: false, destroy: false, aura_host_left: None }
+        Moving { id, to, entering: None, attacking: None, put_by: PutBy::Current, reason: None, revealed: false, pays_characteristic: false, flashback: false, exile_instead: ExileInsteads::NONE, countered_to: None, adventure: false, omen: false, rebound: false, destroy: false, aura_host_left: None, face_down: false }
     }
 }
 
@@ -1088,6 +1090,7 @@ fn move_together_entering_moves(
     for permanent in entered {
         events.push(entered_event(cx, permanent));
     }
+    note_exiled(cx, moves, &events);
     // What happens with the moves (`Alongside`, CR 101.4), announced with them in one batch.
     let dealt = with.dealt;
     let lost = with.happen(cx, &mut events);
@@ -1152,6 +1155,28 @@ fn move_together_entering_moves(
         replace::left_battlefield(cx);
     }
     (created, seen, lost)
+}
+
+/// "Note the mana value of each card as it's put into exile" (`CardDef::notes_exiled_mana_values`), for the cards `moved` put
+/// there, as `events` say: each permanent that has it, and did not enter with those moves, notes the greatest of the turn. A
+/// card exiled face down has no characteristics, so its mana value is 0 (CR 406.3, 202.3a), which raises none. No event and
+/// nothing that uses the stack.
+fn note_exiled(cx: &mut Cx, moved: &[Moving], events: &[Event]) {
+    let face_down = |id| moved.iter().any(|m| m.id == id && m.face_down);
+    let exiled = events.iter().filter_map(|event| match *event {
+        Event::ZoneChange { old, new, to, .. } if to.is(ZoneKind::Exile) && !face_down(old) => Some(new),
+        _ => None,
+    });
+    let cards = exiled.filter(|&id| !cx.s().obj(id).token && !cx.s().obj(id).card_copy);
+    let Some(greatest) = cards.map(|id| Query::mana_value(&*cx, id)).max() else { return };
+    let arrived = |id| events.iter().any(|event| matches!(*event, Event::ZoneChange { new, .. } if new == id));
+    let noting: Vec<ObjectId> = (cx.s().battlefield().iter().copied())
+        .filter(|&id| cx.cards().texts(cx.s(), cx.s().obj(id)).any(|card| cx.cards().get(card).notes_exiled_mana_values))
+        .filter(|&id| !arrived(id) && !cx.lost_all_abilities(id))
+        .collect();
+    for id in noting {
+        cx.st().note_mana_value(id, greatest);
+    }
 }
 
 /// CR 701.24g: "If an effect would cause a player to shuffle a library at the same time that an object would be put into a
@@ -1417,6 +1442,11 @@ pub fn unattach(cx: &mut Cx, attachment: ObjectId) {
 
 /// Exiles cards with a permanent's ability (CR 607.2a, 610.3), linking each to it and to where it came from.
 pub fn exile_with(cx: &mut Cx, cards: &[ObjectId], by: Linked, until_leaves: bool) -> Vec<ObjectId> {
+    exile_linked(cx, cards, by, until_leaves, false)
+}
+
+/// `exile_with`, or with `face_down` the exile `exile_face_down` makes.
+fn exile_linked(cx: &mut Cx, cards: &[ObjectId], by: Linked, until_leaves: bool, face_down: bool) -> Vec<ObjectId> {
     // CR 610.3b: the duration has ended before the exile began, so nothing is exiled. A permanent phased out has not left
     // (CR 702.26d).
     if until_leaves && !crate::phasing::still_on_battlefield(cx.s(), by.object) {
@@ -1427,7 +1457,7 @@ pub fn exile_with(cx: &mut Cx, cards: &[ObjectId], by: Linked, until_leaves: boo
     let return_by = cx.acting_player();
     let cards = live_ones(cx, cards);
     let from: Vec<Zone> = cards.iter().map(|&c| cx.s().obj(c).zone).collect();
-    let moves: Vec<Moving> = cards.iter().map(|&c| Moving::to(c, Zone::exile(cx.s().obj(c).owner))).collect();
+    let moves: Vec<Moving> = cards.iter().map(|&c| Moving { face_down, ..Moving::to(c, Zone::exile(cx.s().obj(c).owner)) }).collect();
     let new = move_together(cx, &moves, ZoneReason::Exile);
     // Each card a merged permanent became is exiled with it as well (CR 731.3c: "the same actions are taken upon each").
     for (&card, from) in cards.iter().zip(from) {
@@ -1475,9 +1505,9 @@ pub fn encode(cx: &mut Cx, card: ObjectId, creature: ObjectId) -> Option<ObjectI
 pub fn exile_face_down(cx: &mut Cx, cards: &[ObjectId], by: Option<Linked>) -> Vec<ObjectId> {
     let cards = &live_ones(cx, cards)[..];
     let new = match by {
-        Some(by) => exile_with(cx, cards, by, false),
+        Some(by) => exile_linked(cx, cards, by, false, true),
         None => {
-            let moves: Vec<Moving> = cards.iter().map(|&c| Moving::to(c, Zone::exile(cx.s().obj(c).owner))).collect();
+            let moves: Vec<Moving> = cards.iter().map(|&c| Moving { face_down: true, ..Moving::to(c, Zone::exile(cx.s().obj(c).owner)) }).collect();
             move_together(cx, &moves, ZoneReason::Exile)
         }
     };

@@ -84,6 +84,7 @@ fn board_rest(state: &GameState) -> u64 {
         &state.restricted_mana,
         &state.counter_stamps,
         &state.mana_from,
+        &state.noted,
     )
         .hash(&mut h);
     state.objects.hash(&mut h);

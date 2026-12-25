@@ -5087,6 +5087,11 @@ pub struct CardDef {
     /// becomes a permanent (CR 608.3g, 603.7a), about that permanent and controlled by the spell's controller (CR 603.7d). It
     /// triggers at the beginning of the next cleanup step (CR 514.3a).
     pub untimely_cleanup_rider: bool,
+    /// "Note the mana value of each card as it's put into exile" (Bell Borca, Spectral Sergeant), while it is on the battlefield
+    /// with its abilities: the core notes the greatest for the turn (`ops::note_exiled`), which is all its text reads
+    /// (`GameState::greatest_noted_this_turn`). The card is looked at as it is in exile: {X} is 0 there, and a card exiled face
+    /// down has no mana value but 0 (CR 406.3a). A token is no card.
+    pub notes_exiled_mana_values: bool,
     /// Its text reads the order of a graveyard (CR 404.2): "the top creature card of your graveyard" (Corpse Dance, Shallow
     /// Grave), "with a creature card directly above it". While any object of the game is (or is a copy of) such a card, the
     /// owner of cards put into a graveyard together is asked their order (CR 404.3, `ops::move_together`); without one no
@@ -5545,6 +5550,7 @@ impl CardDef {
         start_your_engines: false,
         face_down: false,
         untimely_cleanup_rider: false,
+        notes_exiled_mana_values: false,
         reads_graveyard_order: false,
         splice: None,
         dungeon: &[],

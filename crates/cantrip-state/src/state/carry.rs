@@ -59,6 +59,7 @@ impl GameState {
             restricted_mana,
             mana_from,
             counter_stamps,
+            noted,
             given,
             objects,
             zones,
@@ -207,6 +208,9 @@ impl GameState {
         }
         if let Some(new) = carried_list(&from.counter_stamps, counter_stamps, &self.counter_stamps, |c| (c.object, c.kind), |c| *c) {
             self.write(Undo::CounterStampsSet(new));
+        }
+        if let Some(new) = carried_list(&from.noted, noted, &self.noted, |n| n.object, |n| *n) {
+            self.write(Undo::NotedSet(new));
         }
         if let Some(new) = carried_list(&from.given, given, &self.given, |g| (g.holder, g.text, g.by, g.ability), |g| *g) {
             self.write(Undo::GivenSet(new));

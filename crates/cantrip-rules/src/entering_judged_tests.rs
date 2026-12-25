@@ -123,7 +123,7 @@ fn game() -> (Game, &'static CardTable) {
     (Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() }), table)
 }
 
-fn put(game: &mut Game, table: &CardTable, def: &'static CardDef, zone: Zone, controller: PlayerId) -> ObjectId {
+pub(crate) fn put(game: &mut Game, table: &CardTable, def: &'static CardDef, zone: Zone, controller: PlayerId) -> ObjectId {
     let id = game.state.push_obj(Obj::new(table.id_of(def), controller, zone));
     let timestamp = game.state.timestamp();
     game.state.update_obj(id, |o| o.timestamp = timestamp);
@@ -132,7 +132,7 @@ fn put(game: &mut Game, table: &CardTable, def: &'static CardDef, zone: Zone, co
     id
 }
 
-fn cx(game: &mut Game) -> Cx<'_> {
+pub(crate) fn cx(game: &mut Game) -> Cx<'_> {
     Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 

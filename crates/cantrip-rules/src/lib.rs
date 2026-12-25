@@ -344,6 +344,8 @@ mod given_way_tests;
 #[cfg(test)]
 mod exiled_with_permission_tests;
 #[cfg(test)]
+mod noted_mana_value_tests;
+#[cfg(test)]
 mod emblem_maker_tests;
 #[cfg(test)]
 mod secret_choice_tests;
