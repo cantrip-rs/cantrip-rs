@@ -4183,6 +4183,31 @@ pub fn ask_may(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Pu
     Ok(g.ask(player, RequestKind::May { source, purpose })? == Answer::Yes)
 }
 
+const MAY_GET_MINUS_ONE: Question =
+    Question::new("GetMinusOneMinusOne", "have the targeted creature get -1/-1 until end of turn?", "Chosen as the ability resolves", "Get -1/-1", "Don't");
+const MAY_GET_MINUS_TWO: Question =
+    Question::new("GetMinusTwoMinusTwo", "have the targeted creature get -2/-2 until end of turn?", "Chosen as the ability resolves", "Get -2/-2", "Don't");
+
+/// "You may have target creature get -`N`/-`N` until end of turn" (CR 603.5, 608.2b, 611.2a): the target is not optional and is
+/// chosen as the ability goes on the stack; the "may" is asked as it resolves. An ability whose target is no longer legal does not
+/// resolve, so nothing is asked. Dreamspoiler Witches and Fourth Bridge Prowler print it of one, Blightcaster and Undead
+/// Executioner of two.
+pub fn may_have_target_creature_get_minus<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let question = const {
+        match N {
+            1 => &MAY_GET_MINUS_ONE,
+            2 => &MAY_GET_MINUS_TWO,
+            _ => panic!("no question is worded for this number"),
+        }
+    };
+    if ask_may(g, item.controller, item.object, Purpose::Ask(question))?
+        && let Some(creature) = crate::targets::object(g, item, 0)
+    {
+        crate::pump(g, item.object, creature, -N, -N);
+    }
+    Ok(())
+}
+
 /// "Each player sacrifices a nontoken creature of their choice" (CR 701.21a, 101.4, 111.1): every player, the controller included,
 /// chooses in turn order among the creatures they control that are not tokens, and the creatures chosen are sacrificed together.
 /// A creature that is the ability's own source is one of them. Accursed Marauder, Chain Devil and Gaius van Baelsar print it.
