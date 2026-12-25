@@ -1,0 +1,8 @@
+{
+  "name": "Celestial Enforcer",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{1}{W}, {T}: Tap target creature. Activate only if you control a creature with flying."
+}
