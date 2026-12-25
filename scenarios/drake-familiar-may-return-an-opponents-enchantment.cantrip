@@ -1,0 +1,35 @@
+# Drake Familiar (CR 608.2d, 400.3; ruling 2005-10-01): any enchantment on the battlefield may be returned. Bot1 controls none and returns
+# Bot2's Aegis of Honor to Bot2's hand, so the Familiar stays.
+
+[Bot1 Deck]
+Drake Familiar
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Aegis of Honor
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Aegis of Honor.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Aegis of Honor; Plains
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drake Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Aegis of Honor)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Drake Familiar; Mox Pearl; Mox Sapphire
+Bot2.Battlefield = Plains

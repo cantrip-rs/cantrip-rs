@@ -1,0 +1,11 @@
+{
+  "name": "Drake Familiar",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, sacrifice it unless you return an enchantment to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

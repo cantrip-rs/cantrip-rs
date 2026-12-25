@@ -1,0 +1,34 @@
+# Drake Familiar {1}{U} (CR 608.2d, 118.12a): Bot1 chooses no enchantment, so the Familiar is sacrificed and Aegis of Honor stays.
+
+[Bot1 Deck]
+Drake Familiar
+Aegis of Honor
+Mox Sapphire
+Mox Pearl
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aegis of Honor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drake Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Aegis of Honor; Mox Pearl; Mox Sapphire; Plains
+Bot1.Graveyard = Drake Familiar
