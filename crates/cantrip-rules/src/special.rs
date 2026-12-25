@@ -234,6 +234,9 @@ pub(crate) fn special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, in
     item.acquired = by.map_or_else(|| cx.s().copy_acquired(source, cx.cards().linked_card(ability.card)), |by| by.acquired);
     // A special action's effect is done at once; a question it asked would have nowhere to be answered.
     let _ = (def.effect)(cx, &item);
+    if def.foretell && let Some(card) = cx.s().obj(source).became {
+        cx.emit(Event::Foretold { card, player });
+    }
     Ok(())
 }
 

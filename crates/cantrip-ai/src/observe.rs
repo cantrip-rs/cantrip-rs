@@ -403,8 +403,9 @@ impl View<'_> {
             // which the model was trained without: the window stays what it was. So is day becoming night or night day
             // (`DayNightChanged`): what it turned over and what it triggered are told by events of their own. And so is
             // a clash (`Clashed`), and a cumulative upkeep paid or not (`CumulativeUpkeep`) or an echo cost paid (`EchoPaid`), which the model was trained without,
+            // or a card foretold (`Foretold`), whose exile is told,
             // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::WouldHaveDrawn { .. }))
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::WouldHaveDrawn { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;

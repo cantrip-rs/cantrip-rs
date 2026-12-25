@@ -1065,6 +1065,11 @@ impl AbilityDef {
         AbilityDef::Activated(ActivatedDef { plot: true, special_action: true, ..activated(self, "plotting is taken as an activated ability is") })
     }
 
+    /// Foretell's special action (CR 702.143a, 116.2h).
+    pub const fn foretell(self) -> AbilityDef {
+        AbilityDef::Activated(ActivatedDef { foretell: true, special_action: true, ..activated(self, "foretelling is taken as an activated ability is") })
+    }
+
     /// An equip ability (CR 702.6a).
     pub const fn equip(self) -> AbilityDef {
         AbilityDef::Activated(ActivatedDef { equip: true, ..activated(self, "only an activated ability equips") })
