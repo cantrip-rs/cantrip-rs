@@ -1,0 +1,8 @@
+{
+  "name": "Underworld Sentinel",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Skeleton Soldier",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Whenever this creature attacks, exile target creature card from your graveyard.\nWhen this creature dies, put all cards exiled with it onto the battlefield."
+}

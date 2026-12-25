@@ -1,0 +1,73 @@
+# Underworld Sentinel exiled Llanowar Elves from Bot1's graveyard as it attacked on turn 5. On turn 6 Bot2 takes the Sentinel
+# with Act of Treason and sacrifices it to Viscera Seer: the dies trigger is Bot2's (CR 603.3a), so Bot2 puts Bot1's Llanowar
+# Elves onto the battlefield under Bot2's control (CR 110.2a), while the Sentinel goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Underworld Sentinel
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Act of Treason
+Mox Jet
+Viscera Seer
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Underworld Sentinel.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Viscera Seer.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Underworld Sentinel)
+[T5 Bot1.Main2]
+? Exile = Llanowar Elves
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Act of Treason.Cast(Underworld Sentinel)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Viscera Seer.Activate
+Bot2.Choose(Underworld Sentinel)
+
+[Expect]
+Turn = 6
+Exile.Count = 0
+Bot1.Graveyard = Underworld Sentinel
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1
