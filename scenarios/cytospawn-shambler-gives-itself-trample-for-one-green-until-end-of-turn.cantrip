@@ -1,0 +1,70 @@
+# Cytospawn Shambler (graft 6) enters 6/6. "{G}: Target creature with a +1/+1 counter on it gains trample until end of
+# turn" is not paid with {B}, and Bot2's Phyrexian Walker, with no counter, is no target. On turn 3 the Shambler gains
+# trample and the 0/3 Walker blocks it: 3 damage tramples over (CR 702.19b). On turn 5 it has no trample: a second
+# Walker blocks it and Bot2 loses nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Cytospawn Shambler
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cytospawn Shambler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cytospawn Shambler.Counters.PlusOnePlusOne = 6
+? Bot1.Battlefield.Cytospawn Shambler.Power = 6
+Bot1.Hand.Mox Jet.Cast
+! Bot1.Battlefield.Cytospawn Shambler.Activate(Bot1.Battlefield.Cytospawn Shambler; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cytospawn Shambler.Activate(Bot2.Battlefield.Phyrexian Walker#1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Cytospawn Shambler.Activate(Bot1.Battlefield.Cytospawn Shambler)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cytospawn Shambler.Keywords = Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cytospawn Shambler > Bot2)
+Bot2.Block(Phyrexian Walker#1 > Cytospawn Shambler)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Cytospawn Shambler.Keywords = (absent)
+Bot1.Attack(Cytospawn Shambler > Bot2)
+Bot2.Block(Phyrexian Walker > Cytospawn Shambler)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot2.Graveyard = Phyrexian Walker; Phyrexian Walker

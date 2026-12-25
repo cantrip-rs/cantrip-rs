@@ -1,0 +1,56 @@
+# Cytospawn Shambler's graft moves a counter onto Bot2's Memnite, and its ability can target any creature with a +1/+1
+# counter, an opponent's too (CR 115.1): Bot2's Memnite gains trample, Bot2's Ornithopter without a counter is
+# refused. By turn 4 the trample is gone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Cytospawn Shambler
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cytospawn Shambler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cytospawn Shambler.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Cytospawn Shambler.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Trample
+? Bot1.Battlefield.Cytospawn Shambler.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Cytospawn Shambler.Counters.PlusOnePlusOne = 5
