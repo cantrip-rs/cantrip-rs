@@ -1,0 +1,35 @@
+# Open the Way with X=0 (CR 107.3a, 609.3): "Reveal cards until you reveal 0 land cards" reveals nothing, so the library keeps all of
+# its eleven cards, and no land enters the battlefield. The {G}{G} cost is paid by the Forest and Mox Emerald, leaving the Forest and
+# Emerald as the two permanents on the battlefield.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Open the Way
+Memnite
+Plains
+Memnite
+Island
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Open the Way.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 11
+? Bot1.Battlefield.Count = 2
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard = Open the Way

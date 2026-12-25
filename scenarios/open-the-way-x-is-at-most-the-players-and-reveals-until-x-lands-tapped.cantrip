@@ -1,0 +1,44 @@
+# Open the Way {X}{G}{G}: "X can't be greater than the number of players in the game" (CR 601.2b) and "Reveal cards from the top of your
+# library until you reveal X land cards. Put those land cards onto the battlefield tapped and the rest on the bottom of your library in a
+# random order" (CR 701.20, 401.4). Two players, so X=3 is refused even with five mana to pay it. X=2 reveals Plains (land 1), Memnite, and
+# Island (land 2): both lands enter tapped, the Memnite goes to the bottom, and nine cards stay in the library.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Open the Way
+Memnite
+Plains
+Memnite
+Island
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Open the Way.Cast(X: 2)
+! Bot1.Hand.Open the Way.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Library.Count = 9
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard = Open the Way
+Bot2.Life = 20

@@ -1,0 +1,51 @@
+# Open the Way's X can't be greater than the number of players in the game (CR 601.2b): with three players and six
+# mana, X=4 is refused and X=3 is cast. Plains, Island and Mountain enter tapped, and Swamp, below the third land, is
+# not revealed.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Forest
+Open the Way
+Memnite
+Plains
+Island
+Mountain
+Swamp
+Memnite x8
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Open the Way.Cast(X: 3)
+! Bot1.Hand.Open the Way.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Turn = 1
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Battlefield.Mountain.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Graveyard = Open the Way
