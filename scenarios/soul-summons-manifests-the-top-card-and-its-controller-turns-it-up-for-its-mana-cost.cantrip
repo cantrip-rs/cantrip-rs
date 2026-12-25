@@ -1,0 +1,40 @@
+# Soul Summons ({1}{W}): "Manifest the top card of your library" (CR 701.40a): the Llanowar Elves on top are a face-down 2/2 creature that Bot1
+# may look at and Bot2 may not (CR 708.5). Bot1 turns them up for their mana cost {G} (CR 701.40b): the same permanent, a 1/1.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Soul Summons
+Island x3
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Summons.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..FaceDownName = Llanowar Elves
+? Bot2.Sees.Bot1.FaceDown =
+Bot1.Battlefield.#1.Activate
+Bot1.Battlefield.Forest.Activate
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Llanowar Elves.FaceDown = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Count = 4
+Bot1.Library.Count = 10
+Bot2.Library.Count = 13
