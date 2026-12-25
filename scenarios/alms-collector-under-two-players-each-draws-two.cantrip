@@ -1,0 +1,48 @@
+# Alms Collector: the ruling's case. Each player has a Collector and Bot2 casts Wheel of Fortune: "each player discards
+# their hand, then draws seven cards". Each Collector replaces the other player's seven draws with a card for both, so both
+# end up drawing two cards.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Alms Collector
+Plains x20
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Alms Collector
+Black Lotus
+Wheel of Fortune
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alms Collector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Alms Collector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wheel of Fortune.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 2

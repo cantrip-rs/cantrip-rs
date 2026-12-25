@@ -1,0 +1,42 @@
+# Alms Collector: flash (CR 702.8a). With Bot2's Night's Whisper on the stack Bot1 casts it on Bot2's turn, and the two
+# draws, the fewest it replaces, become one for each; Bot2 still loses the 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Alms Collector
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Night's Whisper
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Night's Whisper.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alms Collector.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Battlefield.Alms Collector.Power = 3
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 6
+Bot2.Life = 18
