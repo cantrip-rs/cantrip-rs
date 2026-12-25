@@ -1,0 +1,32 @@
+# Swell of Growth on Bot1's own Memnite (1/1): 3/3. "You may": Bot1 puts no land onto the battlefield and keeps the Mountain in
+# its hand (CR 608.2d).
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mox Emerald
+Swell of Growth
+Mountain
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Swell of Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Ruby; Mox Emerald
+Bot1.Hand = Mountain; Grizzly Bears; Grizzly Bears
