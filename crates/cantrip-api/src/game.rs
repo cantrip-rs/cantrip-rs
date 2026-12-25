@@ -3095,6 +3095,9 @@ pub trait Game: Query {
     /// replacement asks it (`Query::enters_asker`, the asker a replacement is given) - `asker.source` is the object its
     /// words call "this" (CR 118.12, 612).
     fn may_pay(&mut self, asker: Asker, subject: ObjectId, cost: crate::card::Cost, question: &'static Question) -> Result<bool, Suspend>;
+    /// Whether `player` may pay {0} rather than pay the echo cost for permanents they control (CR 118.9, 702.30a), by a static
+    /// ability of a permanent of theirs (`PlayRule::EchoForNothing`).
+    fn echo_for_nothing(&self, player: PlayerId) -> bool;
     /// `may_pay` whose words are chosen afresh each time the payment asks (`Wording`): a mana ability activated while it
     /// is paid may change what declining does (sacrificing Frenzied Baloth to Ashnod's Altar makes the creature spell it
     /// kept from being countered counterable), and the question says what is true then.

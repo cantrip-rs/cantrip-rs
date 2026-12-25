@@ -4578,6 +4578,9 @@ pub enum PlayRule {
     /// rule still applies then (the rulings on Dream Devourer). Offered as the player's own special actions are
     /// (`PLAYER_SPECIAL_ACTION`).
     HandForetell,
+    /// "You may pay {0} rather than pay the echo cost for permanents you control" (CR 118.9, 702.30a): Thick-Skinned Goblin.
+    /// Asked by the echo ability as it resolves (`Game::echo_for_nothing`).
+    EchoForNothing,
     /// "You may look at the top card of your library any time" (CR 401.2): the player sees it whenever they could look, which
     /// the host shows them. Bolas's Citadel, Mystic Forge, Case of the Locked Hothouse (solved).
     LookAtLibraryTop,

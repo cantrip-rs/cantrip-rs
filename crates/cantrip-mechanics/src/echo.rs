@@ -45,6 +45,17 @@ pub const SACRIFICE_TWO_LANDS: Question = Question::new(
 .amount(2)
 .no_default();
 
+/// "You may pay {0} rather than pay the echo cost" (CR 118.9, Thick-Skinned Goblin): asked before the echo cost itself, which the
+/// player who declines may still pay.
+const PAY_NOTHING: Question = Question::new(
+    "EchoFree",
+    "pay {cost} rather than pay the echo cost of {subject}?",
+    "Echo: it came under your control since your last upkeep",
+    "Pay {cost}",
+    "Don't pay {cost}",
+)
+.no_default();
+
 /// Whether `permanent` came under `player`'s control since the beginning of the last upkeep of theirs there is in the
 /// history (CR 702.30a): it entered the battlefield, or an effect gave it to them or gave it back, after that upkeep began;
 /// with no upkeep of theirs yet, ever. The history is as it stood just before the event asked about (a trigger sees the
@@ -74,10 +85,14 @@ fn your_upkeep(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> 
 /// What the ability checks again as it resolves (CR 603.4) is that the permanent came under their control since their last upkeep,
 /// which nothing since can undo: they may still pay when another player has taken it or it has left the battlefield, and
 /// then not paying does nothing (CR 701.21a). `question` is what the payer is asked. A cost paid, {0} by saying so (CR 118.5), is told
-/// (`Event::EchoPaid`), for `THIS_ECHO_COST_IS_PAID`.
+/// (`Event::EchoPaid`), for `THIS_ECHO_COST_IS_PAID`. A static ability of a permanent of theirs may let them pay {0} rather than
+/// it (`Game::echo_for_nothing`, CR 118.9), which is paying the echo cost: they choose as the ability resolves whether to
+/// (Thick-Skinned Goblin's ruling).
 pub fn resolve(g: &mut dyn Game, item: &StackItem, cost: Cost, question: &'static Question) -> Result<(), Suspend> {
     let this = item.object;
-    if g.may_pay(g.item_asker(item, item.controller), this, cost, question)? {
+    let asker = g.item_asker(item, item.controller);
+    let for_nothing = g.echo_for_nothing(item.controller) && g.may_pay(asker, this, Cost::NONE, &PAY_NOTHING)?;
+    if for_nothing || g.may_pay(asker, this, cost, question)? {
         g.echo_paid(this, item.controller);
     } else {
         g.sacrifice(item.controller, &[this]);

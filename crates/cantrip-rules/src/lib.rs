@@ -5587,6 +5587,12 @@ impl cantrip_api::Game for Cx<'_> {
         pay::resolution::may_pay(self, asker, subject, &cost, question).map_err(|_| Suspend)
     }
 
+    fn echo_for_nothing(&self, player: PlayerId) -> bool {
+        let mut free = false;
+        permissions::each_play_rule(self, self.g.cards, player, false, |_, rule| free |= matches!(rule, PlayRule::EchoForNothing));
+        free
+    }
+
     fn may_pay_worded(&mut self, asker: Asker, subject: ObjectId, cost: Cost, wording: cantrip_api::Wording) -> Result<bool, Suspend> {
         pay::resolution::may_pay(self, asker, subject, &cost, wording).map_err(|_| Suspend)
     }
