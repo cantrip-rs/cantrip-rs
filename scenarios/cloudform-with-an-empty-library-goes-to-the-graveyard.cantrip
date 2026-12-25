@@ -1,0 +1,27 @@
+# On turn 3 Bot1's library is empty: Cloudform becomes an Aura attached to nothing and is put into its owner's graveyard (CR
+# 704.5m).
+
+[Bot1 Deck]
+Black Lotus
+Cloudform
+Memnite
+Island x5
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cloudform.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Memnite
+Bot1.Graveyard = Cloudform; Black Lotus
