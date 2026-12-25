@@ -1,0 +1,47 @@
+# Mwonvuli Ooze: its power and toughness are 1 plus twice its age counters wherever it is (CR 604.3): 1/1 in Bot1's hand and as
+# it enters, 3/3 with one, 5/5 with two. Cumulative upkeep {2} costs {2}, then {4}, which {3} does not pay (CR 702.24a).
+
+[Bot1 Deck]
+Mwonvuli Ooze
+Gleemox x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+? Bot1.Hand.Mwonvuli Ooze.Power = 1
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Mwonvuli Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mwonvuli Ooze.Power = 1
+? Bot1.Battlefield.Mwonvuli Ooze.Toughness = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.PayCost
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mwonvuli Ooze.Power = 3
+? Bot1.Battlefield.Mwonvuli Ooze.Toughness = 3
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.PayCost
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mwonvuli Ooze.Power = 5
+Bot1.Battlefield.Mwonvuli Ooze.Toughness = 5
