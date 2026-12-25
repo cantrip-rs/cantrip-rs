@@ -1,0 +1,52 @@
+# The Animus: Bot1 chooses no target at the end step, and Ragavan stays in the graveyard. Turn 3, Tormod's Crypt exiles it without a
+# memory counter, so the ability has no legal second target.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+The Animus
+Black Lotus
+Ragavan, Nimble Pilferer
+Lightning Bolt
+Tormod's Crypt
+Black Lotus
+Bofur, Reliable Guardian
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Animus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ragavan, Nimble Pilferer)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Ragavan, Nimble Pilferer.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bofur, Reliable Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.The Animus.Activate
+
+[Expect]
+Bot1.Battlefield = Bofur, Reliable Guardian; The Animus
+Bot1.Battlefield.The Animus.Tapped = false
+Bot1.Exile.Ragavan, Nimble Pilferer.Counters.Memory = (absent)
