@@ -1,0 +1,34 @@
+# Taigam's Scheming: "Surveil 5." Bot1 keeps two of the top five on top, in the order it picks (Mana Leak above Counterspell, the
+# reverse of the order they were in), and puts the other three into the graveyard. The three Islands below them are untouched.
+
+[Bot1 Deck]
+Island
+Taigam's Scheming
+Island x5
+Lightning Bolt
+Counterspell
+Forest
+Mana Leak
+Mountain
+Plains
+Island x3
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Taigam's Scheming.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Arrange(Mana Leak; Counterspell | Forest; Mountain; Plains)
+
+[Expect]
+Bot1.Graveyard = Taigam's Scheming; Plains; Mountain; Forest
+Bot1.Library = Mana Leak; Counterspell; Island; Island; Island
