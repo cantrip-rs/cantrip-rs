@@ -1,0 +1,8 @@
+{
+  "name": "Leyline Phantom",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Illusion",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When this creature deals combat damage, return it to its owner's hand. (Return it only if it survived combat.)"
+}
