@@ -5371,6 +5371,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::change_a_target_to(self, of, to, chooser).map_err(|_| Suspend)
     }
 
+    fn reselect_targets_at_random(&mut self, of: Target, allowed: &dyn Fn(&dyn Query, Target) -> bool) {
+        ops::reselect_targets_at_random(self, of, allowed);
+    }
+
     fn choose_new_targets(&mut self, of: Target, chooser: PlayerId) -> Result<(), Suspend> {
         ops::choose_new_targets(self, of, chooser).map_err(|_| Suspend)
     }

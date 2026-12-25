@@ -2960,6 +2960,11 @@ pub trait Game: Query {
     /// change leaves its other targets legal; `chooser` chooses which when more than one may change. A target that already
     /// is `to` stays, and nothing changes if no target can, or if `to` has left the battlefield. Spellskite.
     fn change_a_target_to(&mut self, of: Target, to: ObjectId, chooser: PlayerId) -> Result<(), Suspend>;
+    /// "Reselect the targets at random" for a spell or ability on the stack (Chef's Kiss): for each of its targets in turn,
+    /// one of the legal targets `allowed` takes ("the new targets can't be you or a permanent you control") is chosen at
+    /// random, the current one among them if `allowed` takes it. A target for which there is none stays as it is, legal or
+    /// not (its rulings). Nobody chooses anything; each target that is new becomes a target of it.
+    fn reselect_targets_at_random(&mut self, of: Target, allowed: &dyn Fn(&dyn Query, Target) -> bool);
     /// A spell leaves the stack without being countered (CR 400.3) for its owner's hand, library or exile: Sink into
     /// Stupor, Subtlety. A spell that can't be countered goes too.
     fn remove_spell(&mut self, spell: ObjectId, to: CounterTo);

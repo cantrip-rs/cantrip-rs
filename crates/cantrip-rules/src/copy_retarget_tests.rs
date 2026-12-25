@@ -484,6 +484,56 @@ fn an_ability_whose_source_has_left_the_battlefield_may_still_get_new_targets() 
     assert_eq!(became_target(&g, own), vec![(source, YOU, true)]);
 }
 
+/// A target THEM may be given: not a creature YOU control.
+fn not_yours(q: &dyn Query, target: Target) -> bool {
+    target.object().is_none_or(|id| q.controller(id) != YOU)
+}
+fn targets_of(g: &Game, spell: ObjectId) -> Vec<Target> {
+    g.state.targets(g.state.stack.iter().find(|i| i.object == spell).unwrap()).to_vec()
+}
+/// Reselecting at random takes only what is allowed and legal, though the current target is legal: no player is asked.
+#[test]
+fn reselecting_at_random_moves_the_target_to_the_only_one_allowed() {
+    let mut g = game();
+    let current = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    put(&mut g, &HEXPROOF, THEM, Zone::BATTLEFIELD);
+    let theirs = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let spell = on_stack(&mut g, &SPELL, YOU, current);
+    ops::reselect_targets_at_random(&mut cx(&mut g), Target::Object(spell), &not_yours);
+    assert_eq!(targets_of(&g, spell), [Target::Object(theirs)]);
+    assert!(g.state.agenda[0].pending.is_none(), "nobody chooses");
+}
+/// With no target that is both legal and allowed the current one stays, legal or not.
+#[test]
+fn reselecting_at_random_with_nothing_allowed_leaves_the_target() {
+    for current in [&CREATURE, &HEXPROOF] {
+        let mut g = game();
+        let current = put(&mut g, current, YOU, Zone::BATTLEFIELD);
+        put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+        let spell = on_stack(&mut g, &SPELL, THEM, current);
+        ops::reselect_targets_at_random(&mut cx(&mut g), Target::Object(spell), &not_yours);
+        assert_eq!(targets_of(&g, spell), [Target::Object(current)]);
+    }
+}
+/// Each instance of "target" is reselected on its own, the second against what the first became (CR 115.7a), and a divided
+/// total keeps its division (CR 115.7f).
+#[test]
+fn reselecting_at_random_reselects_each_instance_of_target() {
+    let mut g = game();
+    let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let second = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let theirs = [put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD), put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD)].map(Target::Object);
+    let spell = two_target_spell(&mut g, first, second);
+    let mut item = g.state.stack[0];
+    g.state.set_item_targets(&mut item, &[Target::Object(first), Target::Object(second)], &[0, 1], &[1, 2]);
+    g.state.stack_set(0, item);
+    ops::reselect_targets_at_random(&mut cx(&mut g), Target::Object(spell), &not_yours);
+    let now = targets_of(&g, spell);
+    assert!(now == theirs || now == [theirs[1], theirs[0]], "{now:?}");
+    assert_eq!(g.state.shares(&g.state.stack[0]), &[1, 2]);
+}
+
 // Glyph of Delusion and Goblin Welder need the same ordered target-availability check as retargeting.
 fn has_targets(g: &mut Game, specs: &[TargetSpec]) -> bool {
     let source = put(g, &DEPENDENT_TARGETS, YOU, Zone::hand(YOU));

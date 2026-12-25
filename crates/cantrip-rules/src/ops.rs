@@ -5398,6 +5398,39 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
     Ok(())
 }
 
+/// "Reselect the targets at random" (Chef's Kiss, and its rulings): each target of the spell or ability on the stack that `of`
+/// names is chosen anew at random (`Game::choose_at_random`) among those `allowed` takes that are legal for its instance of
+/// "target", judged for the spell's or ability's own controller and source (CR 115.7a), with the targets before it already
+/// reselected. The current target is one of them if it is legal and allowed; with none of them, it is left as it is even if it
+/// is illegal, as where new targets are chosen (CR 115.7d). Nobody is asked. A divided total keeps its division (CR 115.7f).
+pub fn reselect_targets_at_random(cx: &mut Cx, of: Target, allowed: &dyn Fn(&dyn Query, Target) -> bool) {
+    let Some(at) = named_on_stack(cx.s(), of) else { return };
+    let mut item = cx.s().stack[at];
+    let asker = crate::resolve::item_targeting_asker(&*cx, &item);
+    let all = cx.s().targets(&item).to_vec();
+    let (spec_of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
+    let mut changed = all.clone();
+    for slot in 0..item.target_count as usize {
+        if all[slot] == Target::None {
+            continue;
+        }
+        let Some((spec, slot_player)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot) else { continue };
+        let pool: Vec<Target> = crate::targets::item_target_candidates(cx, &asker, &spec, &changed[..slot], &item, slot_player)
+            .into_iter()
+            // One instance of "target" can't have it twice (CR 115.3).
+            .filter(|&t| !(0..changed.len()).any(|other| other != slot && spec_of[other] == spec_of[slot] && changed[other] == t))
+            .filter(|&t| allowed(&*cx, t) && fits_together(cx, &item, &changed, slot, &spec, t))
+            .collect();
+        if !pool.is_empty() {
+            changed[slot] = pool[cantrip_api::Game::choose_at_random(cx, pool.len())];
+        }
+    }
+    cx.st().set_item_targets(&mut item, &changed, &spec_of, &shares);
+    cx.st().stack_set(at, item);
+    let new: Vec<Target> = all.iter().zip(changed).filter(|(old, new)| **old != *new).map(|(_, new)| new).collect();
+    became_targets(cx, new, &item);
+}
+
 /// A spell changes controllers on the stack (CR 112.2): only who controls it moves, so it resolves for its new controller
 /// and "you" in it means them. Nothing it was cast with changes.
 pub fn change_spell_controller(cx: &mut Cx, spell: ObjectId, player: PlayerId) {
