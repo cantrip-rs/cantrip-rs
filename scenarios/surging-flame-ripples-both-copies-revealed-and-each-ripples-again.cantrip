@@ -1,0 +1,53 @@
+# Surging Flame's own ripple 4 (CR 702.60a) reveals four cards with two more Surging Flames: both are cast for free, one after the other,
+# with a target each. Each of the two was cast, so each has a ripple of its own. The first of those reveals the next four cards:
+# the Flame that was fifth from the top, cast with its own ripple declined, and a Shock, never offered. The second reveals the four after
+# those and casts one more. Five Flames: 2 damage to Bot1 itself, 8 to Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Surging Flame
+Mountain x4
+Surging Flame
+Island
+Island
+Surging Flame
+Surging Flame
+Shock
+Island x4
+Surging Flame
+Island
+Swamp x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Surging Flame.Cast(Bot2)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Accept
+! Bot1.Choose(Island)
+Bot1.Choose(Surging Flame)
+Bot1.Target(Bot2)
+Bot1.Choose(Surging Flame)
+Bot1.Target(Bot1)
+Bot1.Accept
+! Bot1.Choose(Shock)
+Bot1.Choose(Surging Flame)
+Bot1.Target(Bot2)
+Bot1.Decline
+Bot1.Accept
+Bot1.Choose(Surging Flame)
+Bot1.Target(Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 18
+Bot1.Graveyard = Surging Flame; Surging Flame; Surging Flame; Surging Flame; Surging Flame
+Bot1.Library.Count = 14
