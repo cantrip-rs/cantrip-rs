@@ -1,0 +1,11 @@
+{
+  "name": "Companion of the Trials",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{1}{W}: Untap target creature. Activate only if you control a Gideon planeswalker.",
+  "keywords": [
+    "Flying"
+  ]
+}
