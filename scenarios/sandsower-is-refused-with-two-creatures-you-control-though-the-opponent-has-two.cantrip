@@ -1,0 +1,50 @@
+# Sandsower: "Tap three untapped creatures you control". Bot1 has only two creatures (Sandsower and one Memnite), while Bot2 has two Memnites
+# in play. The opponent's creatures do not count toward the three, so the cost cannot be paid and the ability is refused (CR 118.3, 602.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Sandsower
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sandsower.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Sandsower.Activate(Bot2.Battlefield.Memnite#1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite#1.Tapped = false
+Bot2.Battlefield.Memnite#2.Tapped = false
+Bot1.Battlefield.Sandsower.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false

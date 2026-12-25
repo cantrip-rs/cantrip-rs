@@ -1,0 +1,58 @@
+# Sandsower: "Tap three untapped creatures you control: Tap target creature." The cost has no {T}, so the Memnites cast on turn 3 are
+# summoning sick and still pay it (CR 302.6). Bot1 has exactly three untapped creatures (Sandsower and two Memnites), so all three are
+# tapped; Bot2's Memnite#1 is tapped by the ability and Memnite#2 is not. An illegal target, the Island and Bot2 itself, is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Sandsower
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sandsower.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Sandsower.Activate(Bot2.Battlefield.Island)
+! Bot1.Battlefield.Sandsower.Activate(Bot2)
+Bot1.Battlefield.Sandsower.Activate(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Sandsower.Tapped = true
+? Bot1.Battlefield.Memnite#1.Tapped = true
+? Bot1.Battlefield.Memnite#2.Tapped = true
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite#1.Tapped = true
+Bot2.Battlefield.Memnite#2.Tapped = false
+Bot1.Battlefield.Sandsower.Tapped = true
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true

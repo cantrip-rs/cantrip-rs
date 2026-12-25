@@ -1,0 +1,8 @@
+{
+  "name": "Sandsower",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Tap three untapped creatures you control: Tap target creature."
+}

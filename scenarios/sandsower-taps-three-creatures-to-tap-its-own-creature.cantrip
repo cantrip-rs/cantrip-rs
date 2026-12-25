@@ -1,0 +1,59 @@
+# Sandsower: "Tap three untapped creatures you control: Tap target creature." Bot1 has four untapped creatures and pays with Sandsower
+# and two Memnites. The target, its own Ornithopter, is still untapped after the cost is paid and is tapped as the ability resolves (CR 701.26).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Sandsower
+Memnite
+Memnite
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sandsower.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sandsower.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Sandsower; Memnite#1; Memnite#2)
+? Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot2.Battlefield.Memnite#1.Tapped = false
+Bot2.Battlefield.Memnite#2.Tapped = false
+Bot1.Battlefield.Sandsower.Tapped = true
