@@ -1,0 +1,45 @@
+# Patron of the Akki's offering takes any Goblin permanent (CR 702.48a), and Boggart Mischief is a kindred enchantment - Goblin.
+# Its {2}{B} takes {2} off the generic mana, and its {B}, which finds no black in {4}{R}{R}, one more (CR 118.7c, 702.48c):
+# {1}{R}{R} is left. With one of the three mana red, that can't be paid; with two, it can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Boggart Mischief
+Patron of the Akki
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Boggart Mischief.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Patron of the Akki.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Patron of the Akki.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Patron of the Akki.Power = 5
+Bot1.Graveyard = Boggart Mischief; Black Lotus

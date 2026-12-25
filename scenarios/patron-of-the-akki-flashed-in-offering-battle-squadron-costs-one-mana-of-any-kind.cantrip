@@ -1,0 +1,42 @@
+# Patron of the Akki at instant speed (CR 702.48a). On Bot2's turn 4 Bot1 casts it by sacrificing Battle Squadron, whose
+# {3}{R}{R} takes {3} off the generic mana and both {R} off the red of {4}{R}{R}: {1} is left, paid with an Island. The Goblin
+# is in the graveyard while the Patron is still on the stack, a cost paid (CR 601.2h), and the Patron's mana value is still six
+# (CR 202.3).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Battle Squadron
+Patron of the Akki
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Battle Squadron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Patron of the Akki.Cast
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Battle Squadron; Black Lotus
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Patron of the Akki.ManaValue = 6
+Bot1.Battlefield.Gleemox#1.Tapped = false
+Bot1.Battlefield.Gleemox#2.Tapped = false
+Bot1.Battlefield.Island.Tapped = true

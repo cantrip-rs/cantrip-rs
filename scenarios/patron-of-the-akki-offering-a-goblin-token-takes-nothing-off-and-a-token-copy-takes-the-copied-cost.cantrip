@@ -1,0 +1,60 @@
+# What an offered token takes off Patron of the Akki's {4}{R}{R} is its own mana cost. A token Dragon Fodder makes has none (CR
+# 202.1b), so on turn 4, with {R}{R} floating, sacrificing one leaves the whole cost owed and the cast is refused. The token
+# Quasiduplicate makes as a copy of Battle Squadron has the copied {3}{R}{R} (CR 707.2): on turn 8 the same {R}{R} is more than
+# enough, and the Battle Squadron token is sacrificed, the card kept.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Dragon Fodder
+Patron of the Akki
+Island
+Battle Squadron
+Black Lotus
+Quasiduplicate
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+! Bot1.Hand.Patron of the Akki.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Battle Squadron.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Quasiduplicate.Cast(Battle Squadron)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Patron of the Akki.Cast
+Bot1.Choose(Battle Squadron#2)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Patron of the Akki.Tapped = false
+Bot1.Battlefield.Battle Squadron.ManaValue = 5
+Bot1.Graveyard = Quasiduplicate; Black Lotus; Black Lotus; Dragon Fodder
+Bot1.Battlefield.Goblin Token#2.Tapped = false

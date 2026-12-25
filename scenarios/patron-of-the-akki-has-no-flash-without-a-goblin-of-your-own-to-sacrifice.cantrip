@@ -1,0 +1,56 @@
+# Patron of the Akki can't be cast on Bot2's turn 4 with the whole {4}{R}{R} at hand: Bot1's Memnite is no Goblin, and Bot2's
+# Mons's Goblin Raiders are not Bot1's to sacrifice (CR 701.21a, 702.48a). On turn 5, a main phase with an empty stack, it is
+# cast for its mana cost, the offering not needed (CR 702.48a: "you may"), and both creatures live.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Patron of the Akki
+Memnite
+Mountain x13
+
+[Bot2 Deck]
+Mountain
+Mons's Goblin Raiders
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Patron of the Akki.Cast(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Patron of the Akki.Cast
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Patron of the Akki.Power = 5
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Mons's Goblin Raiders.Tapped = false

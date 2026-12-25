@@ -1,0 +1,42 @@
+# Patron of the Akki in Bot1's main phase with a Goblin and all of {4}{R}{R} at hand: the offering is an optional additional
+# cost (CR 601.2b, 702.48a), and Bot1 casts it without. Mons's Goblin Raiders stay, and all six mana are spent.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Mountain
+Patron of the Akki
+Mons's Goblin Raiders
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Patron of the Akki.Cast
+Bot1.Modes(Cast without offering)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Patron of the Akki.Tapped = false
+Bot1.Battlefield.Mons's Goblin Raiders.Tapped = false
+Bot1.Mana =
+Bot1.Graveyard = Black Lotus
