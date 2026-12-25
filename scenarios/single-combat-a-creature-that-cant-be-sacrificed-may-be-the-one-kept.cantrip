@@ -1,0 +1,65 @@
+# Single Combat: "Each player chooses a creature or planeswalker they control, then sacrifices the rest." What is chosen is kept, so
+# it may be any of them. Bot1 gives Grizzly Bears to Bot2 on turn 7 with Jon Irenicus, Shattered One: "This creature can't be
+# sacrificed." On turn 9 Bot2 chooses the Bears as Single Combat resolves, and Llanowar Elves is sacrificed.
+
+[Bot1 Deck]
+Forest
+Forest
+Island
+Swamp
+Grizzly Bears
+Jon Irenicus, Shattered One
+Single Combat
+Mox Pearl
+Plains x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Jon Irenicus, Shattered One.Cast
+[T7 Bot1.End]
+Bot1.Target(Bot2)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Single Combat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+
+[Expect]
+Bot2.Battlefield = Forest; Grizzly Bears
+Bot2.Battlefield.Grizzly Bears.Power = 4
+Bot2.Graveyard = Llanowar Elves; Island; Island

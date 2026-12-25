@@ -33,7 +33,7 @@ fn each_player_keeps_one_creature_or_planeswalker(g: &mut dyn Game, item: &Stack
         let mine: Vec<ObjectId> = candidates.iter().find(|(p, _)| *p == who).map(|(_, ids)| ids.clone()).unwrap_or_default();
         if mine.len() <= 1 {
             kept.extend(mine);
-        } else if let Some(&pick) = choose::select(g, who, item.object, Purpose::Sacrifice, mine, select::Selection::of(select::exactly(1), &[select::PERMANENT_CARD]))?.first() {
+        } else if let Some(&pick) = choose::select(g, who, item.object, Purpose::Keep, mine, select::Selection::of(select::exactly(1), &[select::PERMANENT_CARD]))?.first() {
             kept.push(pick);
         }
         Ok(())
