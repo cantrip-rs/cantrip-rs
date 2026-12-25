@@ -1,0 +1,44 @@
+# A natural 20 on Bot1's Component Pouch draws a card; Bot2's natural 20 on its own Pouch doesn't, for either player.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Netherese Puzzle-Ward
+Component Pouch
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Component Pouch
+Island x12
+
+[Dice]
+20; 20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Netherese Puzzle-Ward.Cast
+Bot1.Pass
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[Bot1.Main2]
+? Bot1.Hand.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Component Pouch.Cast
+Bot2.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 6
+Bot2.DiceRolled = d20: 20
