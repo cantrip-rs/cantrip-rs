@@ -1,0 +1,6 @@
+{
+  "name": "Armistice",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "{3}{W}{W}: You draw a card and target opponent gains 3 life."
+}
