@@ -1,0 +1,71 @@
+# Zariel's -6 on turn 5 (4, 5 and 6 loyalty). At the end of the first combat phase the emblem untaps target creature Bot1 controls,
+# here Memnite and not the Ornithopter that attacked with it, and Bot2's is no legal target. Memnite attacks alone in the added
+# phase, whose end triggers nothing: the main phase follows. Bot2's combat on turn 6 has no trigger, and on turn 7 it triggers
+# again.
+
+[Bot1 Deck]
+Zariel, Archduke of Avernus
+Black Lotus
+Mox Ruby
+Memnite
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zariel, Archduke of Avernus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Zariel, Archduke of Avernus.Activate(Ability: +1)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Zariel, Archduke of Avernus.Activate(Ability: +1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Zariel, Archduke of Avernus.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+? Bot1.Battlefield.Zariel, Archduke of Avernus = (absent)
+Bot1.Attack(Memnite; Ornithopter)
+Bot2.Block()
+[T5 Bot1.EndCombat]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Attack(Memnite)
+Bot2.Block()
+[T5 Bot1.EndCombat]
+? Bot2.Life = 18
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+[T6 Bot2.EndCombat]
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Step = Main2
+[T7 Bot1.EndCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+
+[Expect]
+Turn = 7
+Bot2.Life = 18
