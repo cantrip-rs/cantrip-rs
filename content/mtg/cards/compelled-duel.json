@@ -1,0 +1,6 @@
+{
+  "name": "Compelled Duel",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +3/+3 until end of turn and must be blocked this turn if able."
+}

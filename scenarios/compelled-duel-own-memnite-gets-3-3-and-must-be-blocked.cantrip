@@ -1,0 +1,43 @@
+# Compelled Duel on Bot1's Memnite (a 1/1) makes it a 4/4 until end of turn and it must be blocked: on turn 3 it attacks and Bot2's Phyrexian Walker
+# must block it (no block is refused); the Walker takes four and dies, so Bot2 stays at 20.
+# Mox Emerald pays G and Mox Jet the generic, so the pump costs exactly {1}{G}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Memnite
+Compelled Duel
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Compelled Duel.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Phyrexian Walker
