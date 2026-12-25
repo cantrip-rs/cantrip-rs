@@ -1,0 +1,54 @@
+# Aliban's Tower {1}{R} on Bot1's blocking 1/1 Memnite: it becomes 4/2 (CR 611.2a), so it kills Bot2's attacking 1/1 Memnite and survives
+# its 1 damage. The attacker goes to Bot2's graveyard; Bot1's Memnite is still on the battlefield at 4/2 for the rest of the turn.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Aliban's Tower
+Mountain
+Plains
+Plains
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Memnite > Memnite)
+Bot2.Pass
+Bot1.Hand.Aliban's Tower.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot2.Graveyard = Memnite
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Life = 20
