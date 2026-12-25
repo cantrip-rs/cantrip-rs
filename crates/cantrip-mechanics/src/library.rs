@@ -2168,6 +2168,13 @@ pub fn instant_or_sorcery_card(q: &dyn Query, card: ObjectId) -> bool {
     chars.is(CardType::Instant) || chars.is(CardType::Sorcery)
 }
 
+/// "An instant or sorcery spell" from the top of a library (CR 601.3), for a `PlayRule::LibraryTopSpells`: `instant_or_sorcery_card` of the
+/// card as the spell it would be, each face judged on its own (CR 716.3a), so the Adventure of an Adventurer on top is one and its creature
+/// face is not. Johann, Apprentice Sorcerer and Melek, Izzet Paragon print it.
+pub fn instant_or_sorcery_spell(q: &dyn Query, _: &Asker, card: ObjectId) -> bool {
+    instant_or_sorcery_card(q, card)
+}
+
 /// "A card that has an Adventure" (CR 716.2, and the 2023-09-01 ruling) for a card in a hand, library, graveyard or exile: the card is an
 /// adventurer card in every such zone, whether or not it was ever cast as an Adventure, and the card's own printing answers it, not the
 /// characteristics it has where it is. A card exiled face down has no characteristics (CR 406.3a, 708.2), so it is not one, and a spell
