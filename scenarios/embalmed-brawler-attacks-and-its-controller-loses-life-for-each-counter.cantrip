@@ -1,0 +1,39 @@
+# Embalmed Brawler ({2}{B} 2/2, amplify 1), paid with exactly {B}{B}{B}, reveals three Zombie cards and enters with three +1/+1 counters. As it attacks
+# "you lose 1 life for each +1/+1 counter on it": Bot1, not Bot2, loses 3, and Bot2 takes 5 from the attack.
+
+[Bot1 Deck]
+Black Lotus
+Embalmed Brawler
+Diregraf Ghoul
+Carrion Feeder
+Dread Wanderer
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Embalmed Brawler.Cast
+? Bot1.Mana =
+Bot1.Choose(Diregraf Ghoul; Carrion Feeder; Dread Wanderer)
+? Bot1.Battlefield.Embalmed Brawler.Counters.PlusOnePlusOne = 3
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Attack(Embalmed Brawler > Bot2)
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot2.Life = 20
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot2.Life = 15
