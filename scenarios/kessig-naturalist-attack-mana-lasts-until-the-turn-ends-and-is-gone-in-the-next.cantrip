@@ -1,0 +1,70 @@
+# "Whenever this creature attacks, add {R} or {G}. Until end of turn, you don't lose this mana as steps and phases end."
+# (CR 508.1m, 500.5). Bot1 casts the Naturalist on turn 1. On turn 3 it attacks: the trigger uses the stack, blue is
+# refused as the color, and the {R} chosen is still there in the second main phase, where it pays for Fearless Pup. On
+# turn 5 the {R} of the Mountain tapped in the main phase is gone at combat, and the {G} chosen is not spent: Lightning
+# Bolt can't be paid with it, it is there in the end step, and it is gone on turn 6. Bot2 casts a Mox on turns 2 and 4,
+# so it stays day (CR 732.2a); Bot1 casts nothing on turn 5, and turn 6 is night.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Kessig Naturalist
+Fearless Pup
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Mox Jet x4
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kessig Naturalist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kessig Naturalist > Bot2)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Colors(Blue)
+Bot1.Colors(Red)
+? Bot1.Mana = {R} lasting {R}
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Mana = {R} lasting {R}
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fearless Pup.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = {R}
+[T5 Bot1.DeclareAttackers]
+? Bot1.Mana =
+Bot1.Attack(Kessig Naturalist > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+[T5 Bot1.Main2]
+? Bot1.Mana = {G} lasting {G}
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+[T5 Bot1.End]
+? Bot1.Mana = {G} lasting {G}
+[T6 Bot2.Upkeep]
+? Bot1.Mana =
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+DayNight = Night
+Bot1.Mana =
+Bot2.Life = 16
+Bot1.Battlefield.Lord of the Ulvenwald.Power = 3

@@ -1,0 +1,84 @@
+# Lord of the Ulvenwald: "Other Wolves and Werewolves you control get +1/+1." (CR 613.4c), and the attack trigger of the
+# front face. Bot2 casts nothing on turn 2, so turn 3 is night. The Lord itself stays 3/3. Bot1's Fearless Pup (a Wolf)
+# is 2/2 and its Kessig Forgemaster, cast on turn 5 (a Werewolf and no Wolf), is 3/2; Memnite (neither) stays 1/1, and
+# Bot2's Fearless Pup, cast on turn 4, too. On turn 5 the Lord attacks and makes {G}. Bot2 returns it to hand on turn 6,
+# and the bonus ends.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Kessig Naturalist
+Memnite
+Fearless Pup
+Kessig Forgemaster
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Fearless Pup
+Mox Sapphire
+Unsummon
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kessig Naturalist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Kessig Naturalist = (absent)
+? Bot1.Battlefield.Lord of the Ulvenwald.Transformed = true
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fearless Pup.Cast
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kessig Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of the Ulvenwald.Power = 3
+? Bot1.Battlefield.Lord of the Ulvenwald.Toughness = 3
+? Bot1.Battlefield.Fearless Pup.Power = 2
+? Bot1.Battlefield.Fearless Pup.Toughness = 2
+? Bot1.Battlefield.Kessig Forgemaster.Power = 3
+? Bot1.Battlefield.Kessig Forgemaster.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Fearless Pup.Power = 1
+? Bot2.Battlefield.Fearless Pup.Toughness = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Lord of the Ulvenwald > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Mana = {G} lasting {G}
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Lord of the Ulvenwald)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Lord of the Ulvenwald = (absent)
+Bot1.Hand.Kessig Naturalist.Power = 2
+Bot1.Hand.Kessig Naturalist#2 = (absent)
+Bot1.Battlefield.Fearless Pup.Power = 1
+Bot1.Battlefield.Fearless Pup.Toughness = 1
+Bot1.Battlefield.Kessig Forgemaster.Power = 2
+Bot1.Battlefield.Kessig Forgemaster.Toughness = 1

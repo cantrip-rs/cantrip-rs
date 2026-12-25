@@ -1,0 +1,53 @@
+# Artificial Evolution (CR 612.2) turns "Wolves" into "Elves" in Lord of the Ulvenwald's text: "Other Elves and
+# Werewolves you control get +1/+1." Bot1's Elvish Mystic becomes 2/2 and its Fearless Pup, a Wolf that was 2/2, is 1/1
+# again. The Lord is a Werewolf still. Bot2 casts nothing on turn 2, so turn 3 is night.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Kessig Naturalist
+Mox Ruby
+Fearless Pup
+Elvish Mystic
+Artificial Evolution
+Island
+Plains x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kessig Naturalist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fearless Pup.Cast
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Bot1.Battlefield.Fearless Pup.Power = 2
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Lord of the Ulvenwald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wolf)
+Bot1.Modes(Elf)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Elvish Mystic.Power = 2
+Bot1.Battlefield.Elvish Mystic.Toughness = 2
+Bot1.Battlefield.Fearless Pup.Power = 1
+Bot1.Battlefield.Fearless Pup.Toughness = 1
+Bot1.Battlefield.Lord of the Ulvenwald.Subtypes = Werewolf
+Bot1.Battlefield.Lord of the Ulvenwald.Power = 3
