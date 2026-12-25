@@ -1,0 +1,45 @@
+# Looming Hoverguard {4}{U}{U} (CR 603.3d): Bot1's Black Lotus is sacrificed for mana before the Hoverguard is cast, and Bot2
+# never casts its Lotus or any artifact, so no artifact is on the battlefield. The trigger has no legal target and is not put on the
+# stack; the Hoverguard stays on Bot1's battlefield with its three Islands.
+
+[Bot1 Deck]
+Looming Hoverguard
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Looming Hoverguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield = Island
+Stack.Count = 0

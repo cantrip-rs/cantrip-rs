@@ -1,0 +1,11 @@
+{
+  "name": "Looming Hoverguard",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Drone",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, put target artifact on top of its owner's library.",
+  "keywords": [
+    "Flying"
+  ]
+}
