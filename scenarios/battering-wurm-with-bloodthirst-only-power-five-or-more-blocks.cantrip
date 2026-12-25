@@ -1,0 +1,63 @@
+# Bloodthirst 1 (CR 702.54a) makes Battering Wurm 5/4 after Scorching Spear. It can't be blocked by creatures with power less than 5
+# (CR 509.1b): Bot2's Ornithopter (0 power) is refused, and Bot2's Juggernaut (5 power, cast on turn 4) blocks it and dies.
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Scorching Spear
+Battering Wurm
+Mountain
+Island x14
+
+[Bot2 Deck]
+Gleemox x4
+Juggernaut
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Battering Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battering Wurm.Power = 5
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Battering Wurm > Bot2)
+! Bot2.Block(Ornithopter > Battering Wurm)
+Bot2.Block(Juggernaut > Battering Wurm)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Juggernaut
+Bot2.Life = 19
