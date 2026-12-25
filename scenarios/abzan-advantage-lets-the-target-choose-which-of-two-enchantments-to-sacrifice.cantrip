@@ -1,0 +1,47 @@
+# Abzan Advantage, {1}{W} instant: target player sacrifices an enchantment of their choice. Bot2 controls two enchantments, Ajani's
+# Welcome and Aegis of Honor, and chooses to sacrifice Ajani's Welcome; Aegis of Honor stays. Mox Pearl (white) and Mox Jet pay {1}{W}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Abzan Advantage
+Island x17
+
+[Bot2 Deck]
+Ajani's Welcome
+Aegis of Honor
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ajani's Welcome.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Aegis of Honor.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abzan Advantage.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ajani's Welcome)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ajani's Welcome
+Bot2.Battlefield.Aegis of Honor.Tapped = false
+Bot1.Graveyard = Abzan Advantage
