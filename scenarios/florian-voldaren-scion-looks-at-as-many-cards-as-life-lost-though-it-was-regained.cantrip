@@ -1,0 +1,75 @@
+# Florian, Voldaren Scion: X is the total life the opponents lost this turn (CR 119.3), whatever was gained since. On turn 3
+# Lightning Bolt takes 3 from Bot2 and Bot2's Healing Salve gives 3 back: Bot2 is at 20 and X is 3. Bot1 looks at Swamp, Plains
+# and Memnite, not at the Ornithopter under them, exiles the Memnite and casts it. Swamp and Plains go to the bottom, so the
+# Ornithopter is on top. On turn 4, Bot2's, there is no trigger: "your postcombat main phases".
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Florian, Voldaren Scion
+Gleemox
+Lightning Bolt
+Island
+Island
+Island
+Swamp
+Plains
+Memnite
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Healing Salve
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Florian, Voldaren Scion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Exile = Memnite
+? Bot1.Library.Top = Ornithopter
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Florian, Voldaren Scion; Gleemox; Gleemox; Memnite
+Bot1.Battlefield.Florian, Voldaren Scion.Keywords = FirstStrike
+Bot1.Library.Top = Ornithopter
+Bot1.Library.Count = 28
+Exile =
