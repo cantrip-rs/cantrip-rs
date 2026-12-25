@@ -1,0 +1,48 @@
+# Unblocked on turn 3 it damages Bot2; on turn 6 it blocks Bot2's Memnite, which is an attacking and not a blocking creature:
+# neither triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Arashin War Beast
+Island x3
+Island
+Llanowar Elves
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Memnite
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arashin War Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Arashin War Beast > Bot2)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield.Count = 2
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Arashin War Beast > Memnite)
+[T6 Bot2.Main2]
+? Bot2.Graveyard = Memnite; Swamp
+? Bot1.Battlefield = Arashin War Beast; Mox Emerald
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite; Swamp
+Bot1.Battlefield.Count = 2
