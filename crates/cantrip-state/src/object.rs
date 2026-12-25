@@ -306,6 +306,8 @@ pub enum Kept {
     /// Two ordered subtype choices made by one text as it entered (CR 607.2d).
     SubtypePair([Subtype; 2]),
     Color(Color),
+    /// One of the words an ability offered as it resolved (CR 607.2f), not as the permanent entered (`Choices::option`).
+    Option(ChosenOption),
     /// A subtype chosen as an ability resolved (CR 607.2d), not as the permanent entered (`Choices::subtype`).
     Subtype(Subtype),
     Number(u32),
@@ -597,9 +599,10 @@ impl Choices {
         self.kept_to(by, |k| match k { Kept::SecretPlayer(player, chooser) => Some((player, chooser)), _ => None })
     }
 
-    /// The word chosen, to `by`.
+    /// The word chosen, to `by`: as the permanent entered, or by `by` as it resolved, the last one it chose.
     pub fn option(&self, by: Linked) -> Option<ChosenOption> {
-        self.entered_to(by)?.option
+        self.entered_to(by).and_then(|c| c.option)
+            .or_else(|| self.kept_to(by, |k| match k { Kept::Option(option) => Some(option), _ => None }))
     }
 
     /// The number chosen as this permanent entered or reselected by its linked ability.
@@ -3064,7 +3067,8 @@ impl Playable {
     }
 }
 
-/// A value chosen as a spell or ability resolved (CR 607.2d): a card name (CR 201.3), a color, a number or a subtype. A permanent's
+/// A value chosen as a spell or ability resolved (CR 607.2d, 607.2f): a card name (CR 201.3), a color, a number, a subtype or one
+/// of the words its text offers ("choose left or right": Mystic Barrier). A permanent's
 /// resolving ability remembers it on the permanent with the ability that chose it (`Game::remember_chosen`, kept as a
 /// `Kept`), for that permanent's linked abilities; a delayed triggered ability the same resolution creates carries the one
 /// that resolution chose with it (`Delayed::chosen`, `Game::delayed_trigger_carrying`), being no ability of the permanent
@@ -3077,6 +3081,7 @@ pub enum ChosenValue {
     Number(u32),
     Name(CardId),
     Subtype(Subtype),
+    Option(ChosenOption),
 }
 
 impl ChosenValue {
@@ -5008,6 +5013,21 @@ mod tests {
         assert_eq!(choices.subtype_pair(Linked { text: CardId(5), ..own }), None);
         let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
         assert_eq!(choices.subtype_pair(Linked { acquired: copy, ..own }), None);
+    }
+
+    #[test]
+    fn a_word_chosen_as_an_ability_resolves_is_that_abilitys_and_its_last_one() {
+        let text = CardId(4);
+        let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
+        let granted = Linked { acquired: Acquired { by: AcquiredBy::Grant, stamp: 7, part: 1, ..Acquired::OWN }, ..own };
+        let (left, right) = (ChosenOption { card: text, index: 0 }, ChosenOption { card: text, index: 1 });
+        let mut choices = Choices::default();
+        assert!(choices.keep(own, Kept::Option(left)));
+        assert_eq!((choices.option(own), choices.option(granted)), (Some(left), None));
+        assert!(choices.keep(granted, Kept::Option(left)), "another ability's choice has a place of its own");
+        assert!(choices.keep(own, Kept::Option(right)), "a later choice takes the earlier one's place");
+        assert_eq!((choices.option(own), choices.option(granted)), (Some(right), Some(left)));
+        assert_eq!(choices.option(Linked { text: CardId(5), ..own }), None);
     }
 
     #[test]

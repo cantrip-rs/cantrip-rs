@@ -630,7 +630,9 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   for any other printed one, "a noncreature, nonland card name") and `ChoosePlayer`;
   a name chosen as a permanent enters is `Entering.chosen_card`, kept in `Obj.marks.chosen_card`, and one chosen for a
   permanent as its ability resolves ("when this land enters, choose a land card name", a Saga's "choose a card name") is
-  `Game::remember_chosen_name`, kept there too (CR 607.2d): Petrified Hamlet, Medomai's Prophecy.
+  `Game::remember_chosen_name`, kept there too (CR 607.2d): Petrified Hamlet, Medomai's Prophecy. "Choose left or right" as
+  an ability resolves is `choose::option` and `Game::remember_chosen` with `ChosenValue::Option`, read back with
+  `choose::chosen_option` (CR 607.2f): Mystic Barrier.
 - **Modal abilities** are `.modal(..)`. A modal spell whose number of modes is decided by its optional additional cost
   or its kicker ("If this spell's additional cost was paid, choose both instead", Pyrrhic Strike) says so with
   `ModalDef::when_paid(min, max)`: the core then announces the cost before the modes (CR 601.2b) and offers paying an

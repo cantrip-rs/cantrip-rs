@@ -4190,6 +4190,7 @@ impl cantrip_api::Game for Cx<'_> {
             ChosenValue::Number(number) => cantrip_state::Kept::Number(number),
             ChosenValue::Name(name) => cantrip_state::Kept::Name(name),
             ChosenValue::Subtype(subtype) => cantrip_state::Kept::Subtype(subtype),
+            ChosenValue::Option(option) => cantrip_state::Kept::Option(option),
         };
         ops::remember_chosen(self, by, value);
     }
