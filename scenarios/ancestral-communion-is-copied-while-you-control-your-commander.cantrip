@@ -1,0 +1,51 @@
+# Ancestral Communion: cast while Bot1 controls its commander, Isamaru, it is copied, and the copy may take a new target. Black
+# Lotus and Lotus Petal both go back to Bot1's hand.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Lotus Petal
+Black Lotus
+Ancestral Communion
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ancestral Communion.Cast(Graveyard.Black Lotus)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Target(Graveyard.Lotus Petal)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ancestral Communion
+Bot1.Hand.Count = 5
