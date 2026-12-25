@@ -1,0 +1,50 @@
+# Dinrova Horror {4}{U}{B} (CR 400.3, 701.9): its enters trigger targets any permanent, so Bot2's Island is a legal target even though it is
+# not a creature. The Island returns to Bot2's hand, Bot2's Memnite stays on the battlefield, and Bot2 discards the Island it chooses.
+
+[Bot1 Deck]
+Dinrova Horror
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Dinrova Horror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Graveyard.Count = 1
+Bot2.Battlefield.Count = 1
+Stack.Count = 0
