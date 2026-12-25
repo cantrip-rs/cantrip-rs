@@ -1,0 +1,48 @@
+# Eerie Interlude: "Exile any number of target creatures you control." Any number includes zero (CR 601.2c): Bot1 casts it on turn 5 with no
+# target chosen, so it is cast and resolves, and exiles nothing. Both Thraben Inspectors stay on the battlefield, with their two Clues only.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Thraben Inspector
+Eerie Interlude
+Island
+Ephemerate
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Eerie Interlude.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Exile.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield = Plains; Plains; Island; Thraben Inspector; Thraben Inspector; Clue Token; Clue Token
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Eerie Interlude
+Bot1.Battlefield = Plains; Plains; Island; Thraben Inspector; Thraben Inspector; Clue Token; Clue Token
