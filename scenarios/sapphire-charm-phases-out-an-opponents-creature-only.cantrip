@@ -1,0 +1,44 @@
+# Sapphire Charm, third mode: "Target creature an opponent controls phases out." Bot1's own Memnite is refused; Bot2's
+# Phyrexian Walker phases out and comes back in Bot2's untap step, turn 4 (CR 702.26a). Bot2's other creature stays.
+
+[Bot1 Deck]
+Gleemox
+Sapphire Charm
+Memnite
+Island x15
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sapphire Charm.Cast
+Bot1.Modes(3)
+! Bot1.Target(Memnite)
+Bot1.Target(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Phyrexian Walker
+? Bot2.Battlefield = Ornithopter
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut.Count = 0
+Bot2.Battlefield = Ornithopter; Phyrexian Walker
