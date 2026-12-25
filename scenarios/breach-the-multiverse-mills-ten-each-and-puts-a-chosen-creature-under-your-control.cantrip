@@ -1,0 +1,80 @@
+# Breach the Multiverse {5}{B}{B} (CR 701.17a, 613.1d): each player mills ten cards together; Bot1 then chooses a creature or
+# planeswalker card from each graveyard in turn order, and those cards enter under Bot1's control. Bot1's library and Bot2's library
+# hold only Grizzly Bears and Elvish Mystic, so the chosen cards are known. Bot3 mills only Islands and so has no card to choose.
+# Bot1 pays with Black Lotus (BBB) and four Swamps, seven mana in all. Every creature Bot1 controls then gains Phyrexian.
+
+[Bot1 Deck]
+Breach the Multiverse
+Black Lotus
+Swamp x4
+Grizzly Bears x34
+
+[Bot2 Deck]
+Elvish Mystic x40
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T9 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Breach the Multiverse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Elvish Mystic)
+? Bot2.Graveyard.Count = 12
+? Bot3.Graveyard.Count = 13
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Phyrexian
+? Bot1.Battlefield.Elvish Mystic.Subtypes = Druid; Elf; Phyrexian
+? Bot2.Battlefield.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot3.Battlefield.Count = 0

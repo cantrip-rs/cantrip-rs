@@ -1,0 +1,82 @@
+# Breach the Multiverse {5}{B}{B} (CR 613.1d): after the cards are put onto the battlefield, each creature Bot1 controls gains
+# Phyrexian in addition to its other types. Memnite, already on Bot1's battlefield, and the two chosen cards all gain it. Bot2's
+# Ornithopter, a creature Bot1 does not control, keeps only its own type. Bot2 casts Ornithopter on turn 2.
+
+[Bot1 Deck]
+Breach the Multiverse
+Black Lotus
+Memnite
+Swamp x4
+Grizzly Bears x34
+
+[Bot2 Deck]
+Ornithopter
+Elvish Mystic x39
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T9 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Breach the Multiverse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Elvish Mystic)
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Phyrexian
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Phyrexian
+? Bot1.Battlefield.Elvish Mystic.Subtypes = Druid; Elf; Phyrexian
+? Bot2.Battlefield.Ornithopter.Subtypes = Thopter
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield.Count = 1

@@ -1,0 +1,77 @@
+# Breach the Multiverse {5}{B}{B} (CR 701.17a, 613.1d): a planeswalker card is a card you may choose from a graveyard, and it enters under
+# Bot1's control. Bot2's library holds only Vraska, Betrayal's Sting, so Bot2's graveyard has one to choose; Bot1 chooses a Grizzly Bears
+# from its own graveyard. Phyrexian is a creature subtype, so the planeswalker keeps only its own subtype, Vraska, and the Bears gains it.
+
+[Bot1 Deck]
+Breach the Multiverse
+Black Lotus
+Swamp x4
+Grizzly Bears x34
+
+[Bot2 Deck]
+Vraska, Betrayal's Sting x40
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T9 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Breach the Multiverse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Vraska, Betrayal's Sting)
+? Bot1.Battlefield.Vraska, Betrayal's Sting.Types = Planeswalker
+? Bot1.Battlefield.Vraska, Betrayal's Sting.Subtypes = Vraska
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Phyrexian
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot3.Battlefield.Count = 0
