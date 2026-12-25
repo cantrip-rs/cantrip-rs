@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::EACH_BEGINNING_OF_COMBAT;
-use cantrip_mechanics::{Animation, animate, effects, history};
+use cantrip_mechanics::{effects, history};
 use cantrip_oracle as oracle;
 
 /// "... if you've cast two or more spells this turn" (CR 603.4): asked as the combat begins and again as the ability
@@ -14,20 +14,7 @@ fn you_cast_two_or_more_spells_this_turn(q: &dyn Query, asker: &Asker) -> bool {
 /// to its types, haste is granted and its base power and toughness set to 3/3, so it keeps its color; it is an enchantment
 /// still. Haste lets it attack even if it came under its controller's control this turn (CR 302.6, 702.10b).
 fn becomes_monk(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let words = g.words(item.object);
-    let animation = Animation {
-        power: 3,
-        toughness: 3,
-        colors: None,
-        types: TypeSet::NONE,
-        subtypes: &[words.subtype(Subtype::Monk)],
-        all_creature_types: false,
-        replaces_creature_types: false,
-        keywords: Keywords::of(&[Keyword::Haste]),
-        ability: None,
-    };
-    animate(g, item.object, item.object, &animation, Duration::EndOfTurn);
-    Ok(())
+    effects::becomes_creature_in_addition(g, item, &effects::CreatureForm::new(3, 3, &[Subtype::Monk]).with(&[Keyword::Haste]), Duration::EndOfTurn)
 }
 
 pub static CARD: CardDef = CardDef {
