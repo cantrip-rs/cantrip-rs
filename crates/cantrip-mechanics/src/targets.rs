@@ -91,6 +91,24 @@ fn creature_you_dont_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> 
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
 }
 
+/// "A Wolf or Werewolf" (CR 205.3m, 612.2): whether the object has either creature type as the layers made it, or as it last was
+/// (CR 608.2h), each type read through the words of `source`'s text. Howlpack Piper, Tovolar, Dire Overlord and Wolfkin Outcast ask
+/// it.
+pub fn is_wolf_or_werewolf(q: &dyn Query, source: ObjectId, id: ObjectId) -> bool {
+    let words = q.words(source);
+    let chars = q.chars(id);
+    chars.has_subtype(words.subtype(Subtype::Wolf)) || chars.has_subtype(words.subtype(Subtype::Werewolf))
+}
+
+fn wolf_or_werewolf_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+        && permanent_of_any_subtype(q, asker, t, &[Subtype::Wolf, Subtype::Werewolf])
+}
+
+fn another_wolf_or_werewolf_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if id != asker.source) && wolf_or_werewolf_you_control_filter(q, asker, t)
+}
+
 fn player_or_planeswalker_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     match t {
         Target::Player(_) => true,
@@ -602,6 +620,12 @@ pub const CREATURE_OR_SPACECRAFT: TargetSpec = target(creature_or_spacecraft_fil
 /// "Target creature you don't control" (CR 109.5): any other player's creature, a teammate's included. Winds of Abandon and
 /// Bushwhack print it.
 pub const CREATURE_YOU_DONT_CONTROL: TargetSpec = target(creature_you_dont_control_filter);
+/// "Target Wolf or Werewolf you control" (CR 115.1, 109.5, 205.3m): a permanent you control with either creature type, the source
+/// itself if it has one. Tovolar, the Midnight Scourge prints it.
+pub const WOLF_OR_WEREWOLF_YOU_CONTROL: TargetSpec = target(wolf_or_werewolf_you_control_filter);
+/// "Another target Wolf or Werewolf you control" (CR 115.1, 109.5, 205.3m): `WOLF_OR_WEREWOLF_YOU_CONTROL` without the source.
+/// Tovolar's Packleader prints it.
+pub const ANOTHER_WOLF_OR_WEREWOLF_YOU_CONTROL: TargetSpec = target(another_wolf_or_werewolf_you_control_filter);
 /// "Target player or planeswalker" (CR 115.1, 115.4): any target narrowed to players and planeswalkers. Boros Charm, Kyren
 /// Negotiations and Quicksilver Dagger print it.
 pub const PLAYER_OR_PLANESWALKER: TargetSpec = target(player_or_planeswalker_filter);
