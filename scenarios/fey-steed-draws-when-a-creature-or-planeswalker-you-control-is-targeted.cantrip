@@ -1,0 +1,58 @@
+# Fey Steed: "Whenever a creature or planeswalker you control becomes the target of a spell or ability an opponent controls, you may
+# draw a card." Fey Steed is on the battlefield from turn seven and Ajani Resolute from turn nine. On turn ten Bot2's first Lightning
+# Bolt targets the Steed and Bot1 declines the draw (the hand stays four); the second targets Ajani Resolute and Bot1 accepts it
+# (the hand goes to five). Each draw is asked of Bot1 while the Bolt is on the stack; the Bolts both resolve after.
+
+[Bot1 Deck]
+Plains x3
+Forest x2
+Fey Steed
+Ajani Resolute
+Plains x20
+
+[Bot2 Deck]
+Mountain x4
+Lightning Bolt x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains#1.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fey Steed.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+Bot1.Hand.Ajani Resolute.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fey Steed)
+Bot2.Battlefield.Mountain#1.Activate
+Bot1.Decline
+? Bot1.Hand.Count = 4
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ajani Resolute)
+Bot2.Battlefield.Mountain#2.Activate
+Bot1.Accept
+? Bot1.Hand.Count = 5
+? Stack.Count = 2
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Life = 20

@@ -1,0 +1,54 @@
+# Fey Steed: "Whenever a creature or planeswalker you control becomes the target of a spell or ability an opponent controls, you may
+# draw a card." On turn eight Bot2 casts Pacifism on its own Grizzly Bears. The spell is controlled by Bot2 and the Bears is Bot2's, so
+# nothing is a creature you control: Bot1 is not asked whether to draw, and only Pacifism is on the stack.
+
+[Bot1 Deck]
+Plains x3
+Forest x2
+Fey Steed
+Plains x20
+
+[Bot2 Deck]
+Forest x3
+Grizzly Bears
+Plains
+Pacifism
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains#1.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fey Steed.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest#1.Activate
+! Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

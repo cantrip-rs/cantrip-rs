@@ -1,0 +1,52 @@
+# Fey Steed: "Whenever this creature attacks, another target attacking creature you control gains indestructible until end of turn."
+# On turn nine Fey Steed and two Grizzly Bears attack together. The trigger may not target the Steed itself (refused as
+# "another"), and Bot1 chooses one of the two Bears, which gains indestructible; the other Bear does not. The grant ends at the
+# next turn. Bot1 also has a Memnite that does not attack: it is refused as a target (not attacking). Bot2 has no creatures, so the
+# damage is Steed 4 and Bears 2 + 2: Bot2 at 12.
+
+[Bot1 Deck]
+Memnite
+Plains x2
+Forest x2
+Grizzly Bears x2
+Fey Steed
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Plains#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+Bot1.Hand.Grizzly Bears#1.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fey Steed.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Fey Steed > Bot2; Bot1.Battlefield.Grizzly Bears#1 > Bot2; Bot1.Battlefield.Grizzly Bears#2 > Bot2)
+! Bot1.Target(Bot1.Battlefield.Fey Steed)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears#1)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears#1.Keywords = Indestructible
+? Bot1.Battlefield.Grizzly Bears#2.Keywords = (absent)
+? Bot1.Battlefield.Fey Steed.Keywords = (absent)
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears#1.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 12
