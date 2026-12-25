@@ -1,0 +1,50 @@
+# Desynchronize: "Target nonland permanent's owner puts it on their choice of the top or bottom of their library. Scry 2." Bot2,
+# the owner of the Llanowar Elves, declines the top, so the Elves go to the bottom of Bot2's own library (CR 108.3).
+# Bot1 then scries two: the Island is kept on top and the Lightning Bolt goes to the bottom (CR 701.22a).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Desynchronize
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Desynchronize.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Arrange(Island | Lightning Bolt)
+
+[Expect]
+Bot2.Battlefield = Forest
+Bot2.Library = Island; Island; Island; Island; Llanowar Elves
