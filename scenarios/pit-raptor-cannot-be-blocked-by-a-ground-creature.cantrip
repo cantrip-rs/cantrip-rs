@@ -1,0 +1,75 @@
+# Pit Raptor has flying (4/3). Turn 1 as in the paid scenario: Swamp, Mox Jet, Mox Pearl, Mox Sapphire pay {2}{B}{B}. Bot2 casts Hill Giant (3/3,
+# ground) on turn 2 with Forest, Mox Ruby, Mox Pearl, Mox Jet. Turn 3 upkeep: the four sources pay the upkeep cost, the Raptor attacks, and the
+# Hill Giant cannot block it (refused), so Bot2 takes 4 and goes to 16. Without flying the Giant would block and Bot2 would stay at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Pit Raptor
+Swamp
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Hill Giant
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pit Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hill Giant.Cast(Spend: R, G, W, B)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Pit Raptor > Bot2)
+! Bot2.Block(Hill Giant > Pit Raptor)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Pit Raptor.Power = 4
