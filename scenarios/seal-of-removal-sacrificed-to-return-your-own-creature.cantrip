@@ -1,0 +1,37 @@
+# Seal of Removal: "Sacrifice this enchantment: Return target creature to its owner's hand." Bot1 casts the Seal for {U} from an Island
+# on turn 1 and an Ornithopter for free. On turn 3 it sacrifices the Seal to return its own Ornithopter to hand.
+
+[Bot1 Deck]
+Island
+Seal of Removal
+Ornithopter
+Island x22
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Seal of Removal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Seal of Removal.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Seal of Removal
+Bot1.Battlefield = Island
+LeftBattlefield = Seal of Removal; Ornithopter
