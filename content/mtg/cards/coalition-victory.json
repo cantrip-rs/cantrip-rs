@@ -1,0 +1,6 @@
+{
+  "name": "Coalition Victory",
+  "manaCost": "{3}{W}{U}{B}{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "You win the game if you control a land of each basic land type and a creature of each color."
+}
