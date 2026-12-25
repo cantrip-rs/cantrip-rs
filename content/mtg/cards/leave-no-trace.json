@@ -1,0 +1,6 @@
+{
+  "name": "Leave No Trace",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Radiance — Destroy target enchantment and each other enchantment that shares a color with it."
+}
