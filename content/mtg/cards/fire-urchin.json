@@ -1,0 +1,11 @@
+{
+  "name": "Fire Urchin",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Elemental",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Trample\nWhenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
