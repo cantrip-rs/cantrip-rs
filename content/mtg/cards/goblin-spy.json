@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Spy",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Play with the top card of your library revealed."
+}
