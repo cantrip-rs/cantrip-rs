@@ -1,0 +1,41 @@
+# Foundry Street Denizen (1/1, {R}): "Whenever another red creature you control enters, this creature gets +1/+0 until end of turn."
+# Kruin Striker (red, {1}{R}) enters after the Denizen on turn 1: the Denizen is 2/1 until end of turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Foundry Street Denizen
+Kruin Striker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Foundry Street Denizen.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Foundry Street Denizen.Power = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kruin Striker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Foundry Street Denizen.Power = 2
+? Bot1.Battlefield.Foundry Street Denizen.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Foundry Street Denizen.Power = 2
+Bot1.Battlefield.Foundry Street Denizen.Toughness = 1

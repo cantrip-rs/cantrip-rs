@@ -1,0 +1,8 @@
+{
+  "name": "Foundry Street Denizen",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another red creature you control enters, this creature gets +1/+0 until end of turn."
+}
