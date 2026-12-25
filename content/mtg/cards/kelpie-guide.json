@@ -1,0 +1,8 @@
+{
+  "name": "Kelpie Guide",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Untap another target permanent you control.\n{T}: Tap target permanent. Activate only if you control eight or more lands."
+}
