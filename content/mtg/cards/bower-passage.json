@@ -1,0 +1,6 @@
+{
+  "name": "Bower Passage",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures with flying can't block creatures you control."
+}
