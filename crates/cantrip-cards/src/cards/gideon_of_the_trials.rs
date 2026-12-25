@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, prevention, targets, tokens};
+use cantrip_mechanics::{effects, prevention, targets, tokens, you_control_a_gideon_planeswalker};
 use cantrip_oracle as oracle;
 
 /// "+1: Until your next turn, prevent all damage target permanent would deal." (CR 608.2, 611.2a): nothing if the
@@ -23,23 +23,14 @@ fn gideon_becomes_4_4_human(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
-/// "As long as you control a Gideon planeswalker" (CR 604.1): the emblem's owner controls a permanent that is a Gideon
-/// planeswalker, Gideon read through the words of the emblem's source (CR 612).
-fn controls_a_gideon_planeswalker(q: &dyn Query, asker: &Asker) -> bool {
-    let gideon = q.words(asker.source).subtype(Subtype::Gideon);
-    q.state().battlefield().iter().any(|&id| {
-        q.controller(id) == asker.controller && q.chars(id).has_subtype(gideon) && q.chars(id).is(CardType::Planeswalker)
-    })
-}
-
 /// "...you can't lose the game" (CR 104.3, 604.1).
 fn emblem_cant_lose(q: &dyn Query, asker: &Asker, player: PlayerId, _: LossReason) -> bool {
-    player == asker.controller && controls_a_gideon_planeswalker(q, asker)
+    player == asker.controller && you_control_a_gideon_planeswalker(q, asker)
 }
 
 /// "...and your opponents can't win the game" (CR 104.2, 604.1).
 fn emblem_opponents_cant_win(q: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
-    q.state().opponents(asker.controller).any(|p| p == player) && controls_a_gideon_planeswalker(q, asker)
+    q.state().opponents(asker.controller).any(|p| p == player) && you_control_a_gideon_planeswalker(q, asker)
 }
 
 pub static EMBLEM: CardDef = CardDef {

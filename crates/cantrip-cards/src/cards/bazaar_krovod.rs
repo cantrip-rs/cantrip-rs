@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         THIS_ATTACKS,
-        effects::another_attacking_creature_gets_and_untaps::<0, 2>,
+        effects::target_creature_gets_and_untaps::<0, 2>,
         "Whenever this creature attacks, another target attacking creature gets +0/+2 until end of turn. Untap that creature.",
     )
     .targets(&[targets::ANOTHER_ATTACKING_CREATURE])],

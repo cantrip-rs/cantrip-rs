@@ -4007,6 +4007,19 @@ pub fn tap_all_other_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
+/// "Tap all creatures target player controls" (CR 701.26a, 115.1): every creature the chosen player controls as the effect
+/// resolves, tapped together; nothing if the player is no longer legal (CR 608.2b). Tempest Caller (an opponent) and Dawnglare
+/// Invoker (a player) print it.
+pub fn tap_all_creatures_target_player_controls(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else {
+        return Ok(());
+    };
+    let creatures: Vec<ObjectId> =
+        g.permanents_of(player).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
+    g.tap_together(&creatures);
+    Ok(())
+}
+
 /// "Tap [N] target [permanents]" (CR 701.26a, 608.2b): each target that is still legal as the ability resolves. Divining
 /// Duelist (as a mode), Quake, Agent of S.H.I.E.L.D., Raft Security Officer, Rimefur Reindeer and Berg Strider (with no snow mana spent) print it.
 pub fn tap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -4091,11 +4104,11 @@ pub fn this_doesnt_untap_during_your_next_untap_step(g: &mut dyn Game, item: &St
     Ok(())
 }
 
-/// "Another target attacking creature gets +`P`/+`T` until end of turn. Untap that creature." (CR 608.2c, 611.2a, 701.26b): the
-/// target is chosen as the ability goes on the stack (`targets::ANOTHER_ATTACKING_CREATURE`); one instruction holds the pump and
-/// the sentence after it is the untap. Nothing happens if the target is no longer legal (CR 608.2b). Restless Ridgeline (+2/+0) and
-/// Bazaar Krovod (+0/+2) print it.
-pub fn another_attacking_creature_gets_and_untaps<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+/// "Target creature gets +`P`/+`T` until end of turn. Untap that creature." (CR 608.2c, 611.2a, 701.26b): the target is chosen as
+/// the ability goes on the stack; one instruction holds the pump and the sentence after it is the untap. Nothing happens if the
+/// target is no longer legal (CR 608.2b). Seedcradle Witch (+3/+3) prints it, and of "another target attacking creature" Restless
+/// Ridgeline (+2/+0) and Bazaar Krovod (+0/+2).
+pub fn target_creature_gets_and_untaps<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
     instruction(g, |g| g.add_effect(item.object, creature, EffectKind::Pump(P, T), Duration::EndOfTurn));
     g.end_sentence();

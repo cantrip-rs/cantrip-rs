@@ -19,7 +19,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             triggers::THIS_ATTACKS,
-            effects::another_attacking_creature_gets_and_untaps::<2, 0>,
+            effects::target_creature_gets_and_untaps::<2, 0>,
             "Whenever this land attacks, another target attacking creature gets +2/+0 until end of turn. Untap that creature.",
         )
         .targets(&[targets::ANOTHER_ATTACKING_CREATURE]),
