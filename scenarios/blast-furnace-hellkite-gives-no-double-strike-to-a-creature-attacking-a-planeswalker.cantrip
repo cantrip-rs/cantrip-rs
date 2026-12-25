@@ -1,0 +1,36 @@
+# Blast-Furnace Hellkite gives double strike to creatures attacking its controller's opponents, players: Memnite attacking
+# Bot2's Liliana of the Veil attacks a planeswalker, not a player (CR 508.1b), and takes one loyalty off, not two.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Blast-Furnace Hellkite
+Memnite
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Swamp x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Blast-Furnace Hellkite)
+Bot2.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Liliana of the Veil)
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+Bot2.Life = 20
