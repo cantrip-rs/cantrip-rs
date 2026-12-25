@@ -1,0 +1,40 @@
+# 20 is made 21 by Xenosquirrels, a result on no row: no copy of Memnite is made and Bot1 may not roll again. Only Delina's 3
+# damage is dealt.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Xenosquirrels
+Delina, Wild Mage
+Memnite
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Delina, Wild Mage.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Delina, Wild Mage > Bot2)
+Bot1.Target(Memnite)
+Bot1.Modes(to make it 21)
+! Bot1.Accept
+
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 21 (natural 20)
+Bot2.Life = 17

@@ -1,0 +1,38 @@
+# 20 makes a copy and Bot1 may roll again, and doesn't: one roll, one copy.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Delina, Wild Mage
+Memnite
+Mountain
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Delina, Wild Mage.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Delina, Wild Mage.Cast
+? Bot1.Mana = {U}
+[T3 Bot1.Main1]
+Bot1.Attack(Delina, Wild Mage > Bot2)
+Bot1.Target(Memnite)
+Bot1.Decline
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot2.Life = 16
