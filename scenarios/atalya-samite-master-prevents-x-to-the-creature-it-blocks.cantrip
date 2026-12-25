@@ -1,0 +1,53 @@
+# Atalya, Samite Master: "Prevent the next X damage that would be dealt to target creature this turn" (CR 615.7). Atalya blocks Bot2's Goblin Piker
+# (2 power) and, after blocks, prevents 2 damage to itself with X = 2 paid by two Plains. The 2 combat damage is prevented, so Atalya has no
+# damage; Atalya's 2 power kills the Piker.
+[Bot1 Deck]
+Black Lotus
+Atalya, Samite Master
+Plains x20
+[Bot2 Deck]
+Mountain
+Goblin Piker
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Atalya, Samite Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Block(Atalya, Samite Master > Goblin Piker)
+[T6 Bot2.DeclareBlockers]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Atalya, Samite Master.Activate(X: 2)
+Bot1.Modes(Prevent the next X damage)
+Bot1.Target(Bot1.Battlefield.Atalya, Samite Master)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Atalya, Samite Master.Damage = 0
+Bot2.Graveyard = Goblin Piker
