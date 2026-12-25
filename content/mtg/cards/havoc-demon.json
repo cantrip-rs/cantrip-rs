@@ -1,0 +1,11 @@
+{
+  "name": "Havoc Demon",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature dies, all creatures get -5/-5 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

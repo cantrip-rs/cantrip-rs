@@ -1,0 +1,52 @@
+# Havoc Demon (5/5 flying): its death trigger gives every creature -5/-5 until end of turn, Bot2's as well as Bot1's. Bot2 casts
+# an Ornithopter (0/2) and Terminates the Demon on turn 2, so the Ornithopter dies with Bot1's Memnite. Each player keeps 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Havoc Demon
+Memnite
+Swamp x13
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Mox Ruby
+Terminate
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Havoc Demon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Havoc Demon)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot2.Life = 20
+Bot2.Battlefield = Mox Jet; Mox Ruby
