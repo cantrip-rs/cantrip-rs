@@ -1,0 +1,11 @@
+{
+  "name": "Rishadan Dockhand",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\n{1}, {T}: Tap target land.",
+  "keywords": [
+    "Islandwalk"
+  ]
+}
