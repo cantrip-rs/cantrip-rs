@@ -1,0 +1,57 @@
+# Windrider Patrol's trigger is for combat damage to a PLAYER. Bot2's Ornithopter (0/2, flying) blocks it on turn three: the Patrol deals
+# its 4 damage to the Ornithopter, none to Bot2, so no trigger happens. Bot1's library is unchanged (Plains is still on top, Swamp is
+# still second from the bottom) and Bot2 keeps its 20 life.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Ruby
+Mox Jet
+Black Lotus
+Windrider Patrol
+Forest
+Mountain
+Plains
+Swamp
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Windrider Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Windrider Patrol > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Windrider Patrol)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Library = Plains; Swamp; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains

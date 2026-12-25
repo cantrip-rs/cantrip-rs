@@ -1,0 +1,73 @@
+# Windrider Patrol has flying (CR 702.9): Bot2's Grizzly Bears, a creature without flying or reach, may not block it. Bot1 attacks with
+# the Patrol and its own Grizzly Bears (the second attacker gives Bot2 a block to choose, which the README requires for a refusal).
+# Bot2's Bears may block the Bears but not the Patrol (refused), and declares no block. The Patrol hits for 4 and the trigger scries 2
+# (Plains stays on top, Swamp goes to the bottom); Bot2 is at 14 after its own Bears take 2 from Bot1's Bears.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Ruby
+Mox Jet
+Black Lotus
+Windrider Patrol
+Grizzly Bears
+Mountain
+Plains
+Swamp
+Plains x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Windrider Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Windrider Patrol; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Windrider Patrol)
+Bot2.Block(Count: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Swamp)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+
+[Expect]
+Bot2.Life = 14
+Bot1.Library = Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Swamp
