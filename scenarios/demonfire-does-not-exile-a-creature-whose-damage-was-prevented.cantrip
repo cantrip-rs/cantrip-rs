@@ -1,0 +1,62 @@
+# Demonfire: only "a creature dealt damage this way" is exiled instead of dying. Bot1 has cards in hand, so Healing Salve
+# prevents all 2 damage Demonfire (X 2) would deal to Bot2's Grizzly Bears. The Lightning Bolt that follows kills it, and it
+# goes to Bot2's graveyard, not to exile.
+
+[Bot1 Deck]
+Demonfire
+Lightning Bolt
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Healing Salve
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Demonfire.Cast(Bot2.Battlefield.Grizzly Bears; X: 2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot2.Graveyard = Grizzly Bears; Healing Salve

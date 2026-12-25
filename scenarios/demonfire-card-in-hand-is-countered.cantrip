@@ -1,0 +1,58 @@
+# Demonfire with a Forest still in Bot1's hand can be countered: Bot2's Counterspell puts it into the graveyard and no damage
+# is dealt, Bot2 stays at 20.
+
+[Bot1 Deck]
+Demonfire
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Ancestral Recall
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Demonfire.Cast(Bot2; X: 4)
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Demonfire)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 1
+Bot2.Life = 20
+Bot1.Graveyard = Demonfire
+Bot2.Graveyard = Counterspell
