@@ -1,0 +1,40 @@
+# Surgical Extraction: "any number of cards" may be none (CR 701.23b, the ruling). Bot1 leaves the Memnite in Bot2's graveyard and hand, and Bot2
+# still shuffles.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Thought Scour
+Surgical Extraction
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x6
+Memnite
+Sol Ring
+Island x3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Surgical Extraction.Cast(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot2.Graveyard = Sol Ring; Memnite
+Bot2.Hand.Count = 7
+Bot2.Shuffles = 1

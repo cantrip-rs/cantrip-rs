@@ -1,0 +1,42 @@
+# Surgical Extraction {B/P} (CR 701.23b): Bot1 targets Bot2's sacrificed Black Lotus and pays {B/P} with Mox Jet. The search finds the Lotus copy in
+# Bot2's hand, which is exiled; Bot2 shuffles. Bot1's own Black Lotus stays in Bot1's hand (Bot1's hand count 5, not 4).
+
+[Bot1 Deck]
+Mox Jet
+Surgical Extraction
+Black Lotus
+Island x21
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Surgical Extraction.Cast(Bot2.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bot2.Hand.Black Lotus)
+? Bot2.Shuffles = 1
+? Bot1.Hand.Count = 5
+
+[Expect]
+Stack.Count = 0
+Exile = Black Lotus
+Bot2.Graveyard = Black Lotus
+Bot2.Hand.Count = 5
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot1.Hand.Count = 5
