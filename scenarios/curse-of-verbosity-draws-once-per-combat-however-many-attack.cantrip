@@ -1,0 +1,57 @@
+# Curse of Verbosity enchanting Bot2 (CR 303.4, 506.2): Bot3 attacks Bot2 on turn 6 with two creatures, Elvish Mystic and
+# Llanowar Elves. "Whenever enchanted player is attacked" triggers once for the combat, however many creatures attack, so Bot1
+# draws one card and Bot3 draws one card - not one per attacker. Bot2 plays an Island on each of its turns (see the other
+# Verbosity scenario). Hand sizes as the engine counts them: Bot1 6 (as above); Bot2 7; Bot3 7 + 1 (T3) - 4 (Mox Emerald, Forest,
+# Elvish Mystic, Llanowar Elves) + 1 (T6) + 1 (Curse draw) = 6.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Curse of Verbosity
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Emerald
+Forest
+Elvish Mystic
+Llanowar Elves
+Forest x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curse of Verbosity.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Attack(Elvish Mystic > Bot2; Llanowar Elves > Bot2)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 6
