@@ -1,0 +1,54 @@
+# Irradiate on Bot1's own Walking Corpse (2/2, no artifact). On turn 7 Bot1 controls no artifact and the Corpse stays 2/2. On turn
+# 9 it controls two, Ornithopter and Mox Ruby, and the Corpse is 0/0 and dies (CR 704.5f).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Walking Corpse
+Irradiate
+Irradiate
+Ornithopter
+Mox Ruby
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Walking Corpse.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Irradiate.Cast(Bot1.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Irradiate
+? Bot1.Battlefield.Walking Corpse.Power = 2
+? Bot1.Battlefield.Walking Corpse.Toughness = 2
+[T9 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Irradiate.Cast(Bot1.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Corpse = (absent)
+Bot1.Graveyard.Count = 3
