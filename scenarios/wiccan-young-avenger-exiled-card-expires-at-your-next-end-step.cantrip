@@ -1,0 +1,42 @@
+# Wiccan, Young Avenger: the Island exiled by a Lightning Bolt on turn 3 is not played that turn; the permission runs until Bot1's next end
+# step (turn 3), so on turn 5 the Island is no longer playable from exile (CR 611.2b, 406). The card stays in exile.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Wiccan, Young Avenger
+Lightning Bolt
+Mountain
+Forest
+Island
+Dark Ritual
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wiccan, Young Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Island.Play
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Exile = Island
+Bot1.Battlefield = Mountain; Wiccan, Young Avenger

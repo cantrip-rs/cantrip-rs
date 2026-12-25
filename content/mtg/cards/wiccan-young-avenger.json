@@ -1,0 +1,8 @@
+{
+  "name": "Wiccan, Young Avenger",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Mutant Warlock Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a noncreature spell, exile the top card of your library. Until your next end step, you may play that card."
+}
