@@ -1,0 +1,64 @@
+# Vanishing enchants any creature: Bot1 puts it on Bot2's Memnite on turn 3 and phases it out. Both are gone in Bot1's
+# turn and phase in as Bot2, the creature's controller, untaps on turn 4 (CR 702.26a, 702.26h). Then, in Bot2's turn,
+# Bot1, the Aura's controller, activates it again.
+
+[Bot1 Deck]
+Gleemox x5
+Vanishing
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vanishing.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Vanishing.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Memnite
+? Bot1.PhasedOut = Vanishing
+? Bot2.Battlefield = Ornithopter
+[T4 Bot2.Main1]
+? Bot2.PhasedOut.Count = 0
+? Bot1.PhasedOut.Count = 0
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Vanishing.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut = Memnite
+Bot1.PhasedOut = Vanishing
