@@ -1,0 +1,11 @@
+{
+  "name": "Charmed Griffin",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Griffin",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, each other player may put an artifact or enchantment card onto the battlefield from their hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
