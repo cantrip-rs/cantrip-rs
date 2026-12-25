@@ -1,0 +1,53 @@
+# Only one creature is a target (CR 115.1). Bathe in Light gives Bot1's Tundra Wolves protection from white, so Wojek Siren, a white
+# spell, can't target them. It targets the Savannah Lions cast since, and the Wolves, which share white with them, get +1/+1 too.
+
+[Bot1 Deck]
+Plains
+Tundra Wolves
+Memnite
+Bathe in Light
+Savannah Lions
+Wojek Siren
+Black Lotus
+Mox Pearl
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tundra Wolves.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bathe in Light.Cast(Tundra Wolves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Bot1.Battlefield.Tundra Wolves.ProtectionFrom = White
+? Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Wojek Siren.Cast(Tundra Wolves)
+Bot1.Hand.Wojek Siren.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Savannah Lions.ProtectionFrom = (absent)
+Bot1.Battlefield.Tundra Wolves.Power = 2
+Bot1.Battlefield.Tundra Wolves.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1

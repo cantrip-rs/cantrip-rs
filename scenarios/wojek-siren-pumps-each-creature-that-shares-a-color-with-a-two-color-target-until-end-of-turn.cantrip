@@ -1,0 +1,77 @@
+# Wojek Siren on Bot2's Watchwolf, green and white: Bot2's green Llanowar Elves and Bot1's white Tundra Wolves share a color with it and
+# get +1/+1, though the Elves and the Wolves share none with each other. The red Raging Goblin gets nothing, nor do Savannah Lions cast
+# afterwards (CR 611.2c), and on turn 4 it is over. Red mana alone doesn't cast it.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Raging Goblin
+Tundra Wolves
+Black Lotus
+Wojek Siren
+Plains
+Savannah Lions
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Plains
+Watchwolf
+Llanowar Elves
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tundra Wolves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Wojek Siren.Cast(Bot2.Battlefield.Watchwolf; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wojek Siren.Cast(Bot2.Battlefield.Watchwolf)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Watchwolf.Power = 4
+? Bot2.Battlefield.Watchwolf.Toughness = 4
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Tundra Wolves.Power = 2
+? Bot1.Battlefield.Tundra Wolves.Toughness = 2
+? Bot1.Battlefield.Raging Goblin.Power = 1
+? Bot1.Battlefield.Raging Goblin.Toughness = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Turn = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Watchwolf.Power = 3
+? Bot2.Battlefield.Watchwolf.Toughness = 3
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Tundra Wolves.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Black Lotus; Wojek Siren
