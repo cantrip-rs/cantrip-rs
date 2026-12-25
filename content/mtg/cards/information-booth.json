@@ -1,0 +1,9 @@
+{
+  "name": "Information Booth",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    6
+  ],
+  "oracleText": "Visit — Draw a card."
+}

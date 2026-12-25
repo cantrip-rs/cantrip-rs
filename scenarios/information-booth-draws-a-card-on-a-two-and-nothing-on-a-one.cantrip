@@ -1,0 +1,36 @@
+# "Visit — Draw a card." (CR 702.159a) On turn 3 a 2 is rolled, which is lit up: Bot1 draws a card beyond the one of its
+# draw step. On turn 5 a 1 is rolled, which is not: nothing triggers.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Information Booth
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 2
+? Stack = Information Booth
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 2; d6: 1
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 7
