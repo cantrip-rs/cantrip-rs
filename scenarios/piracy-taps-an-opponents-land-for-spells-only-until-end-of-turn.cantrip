@@ -1,0 +1,64 @@
+# Piracy ({U}{U}): this turn Bot1 may tap lands it doesn't control for mana, to be spent only on spells. Before it resolves Bot2's
+# Mountain is refused. After, the Mountain gives {R} to Bot1, not Bot2, and Bot2's Mox Ruby, no land, is still refused. That {R} pays for Lightning Bolt, and the {R} of the second
+# Mountain can't pay Bonesplitter's equip {1}, which that of Bot1's own Island can. On turn 7 the permission is over.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Piracy
+Bonesplitter
+Memnite
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Bonesplitter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+? Bot1.Mana = {R} (Spells)
+? Bot2.Mana =
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Mana =
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Battlefield.Bonesplitter.Activate(Memnite; Mana: short)
+? Bot1.Mana = {R} (Spells)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Mountain.Activate
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
