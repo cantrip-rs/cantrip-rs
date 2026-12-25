@@ -1,0 +1,59 @@
+# Hidden Ancients in a game of three: Bot3 (not the next player) casts Hidden Gibbons, an enchantment spell, on turn 6. The trigger
+# makes Hidden Ancients a 5/5 Treefolk creature. Bot2, the other opponent, casts nothing and is left alone.
+
+[Bot1 Deck]
+Forest
+Hidden Ancients
+Forest x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Forest
+Hidden Gibbons
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Ancients.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Hidden Ancients.Types = Enchantment
+[T6 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Hidden Gibbons.Cast
+Bot3.Battlefield.Forest.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Hidden Ancients.Types = Creature
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Ancients.Types = Creature
+Bot1.Battlefield.Hidden Ancients.Power = 5
+Bot1.Battlefield.Hidden Ancients.Subtypes = Treefolk
+Bot2.Battlefield.Count = 0

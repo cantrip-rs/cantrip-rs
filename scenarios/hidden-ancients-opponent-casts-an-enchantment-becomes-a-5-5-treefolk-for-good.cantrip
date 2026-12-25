@@ -1,0 +1,46 @@
+# Hidden Ancients: "When an opponent casts an enchantment spell, if this permanent is an enchantment, it becomes a 5/5 Treefolk creature."
+# Bot1 casts Hidden Ancients for {1}{G} on turn 3 (two lands). Bot2 casts Hidden Gibbons, an enchantment spell, on turn 4: the trigger
+# makes Hidden Ancients a 5/5 Treefolk creature for good (CR 603.2, 613.1d, 613.4b).
+
+[Bot1 Deck]
+Forest
+Hidden Ancients
+Forest x20
+
+[Bot2 Deck]
+Forest
+Hidden Gibbons
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Ancients.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hidden Ancients.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Hidden Gibbons.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hidden Ancients.Types = Creature
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Ancients.Types = Creature
+Bot1.Battlefield.Hidden Ancients.Power = 5
+Bot1.Battlefield.Hidden Ancients.Toughness = 5
+Bot1.Battlefield.Hidden Ancients.Subtypes = Treefolk
