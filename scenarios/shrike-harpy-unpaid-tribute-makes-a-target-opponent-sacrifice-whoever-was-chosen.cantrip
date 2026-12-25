@@ -1,0 +1,52 @@
+# Shrike Harpy in a game of three: Bot3, chosen for tribute, does not pay, and the ability targets Bot2 instead (the ruling: it
+# need not be the same opponent), never Bot1. Bot2 chooses which of its two creatures to sacrifice; Bot3 keeps its own.
+
+[Bot1 Deck]
+Shrike Harpy
+Black Lotus
+Mox Jet
+Swamp
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x14
+
+[Bot3 Deck]
+Memnite
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shrike Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Decline
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+? Turn = 4
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Memnite
+Bot3.Battlefield = Memnite
+Bot1.Battlefield.Shrike Harpy.Power = 2
