@@ -1,0 +1,57 @@
+# Ranar the Ever-Watchful: "exiles one or more permanents" (CR 603.2c): Bot1's Ashes to Ashes exiles two of Bot2's
+# creatures at the same time, and one Spirit is made.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Jet
+Mox Ruby
+Ranar the Ever-Watchful
+Ashes to Ashes
+Island x13
+
+[Bot2 Deck]
+Mountain
+Goblin Patrol
+Mox Ruby
+Goblin Patrol
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ranar the Ever-Watchful.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Patrol.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Patrol.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashes to Ashes.Cast
+Bot1.Target(Bot2.Battlefield.Goblin Patrol#1; Bot2.Battlefield.Goblin Patrol#2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mountain; Mox Ruby
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Jet; Mox Jet; Mox Ruby; Mox Sapphire; Ranar the Ever-Watchful; Spirit Token

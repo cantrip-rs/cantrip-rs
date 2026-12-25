@@ -1,0 +1,12 @@
+{
+  "name": "Ranar the Ever-Watchful",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Spirit Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying, vigilance\nThe first card you foretell each turn costs {0} to foretell.\nWhenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents from the battlefield, create a 1/1 white Spirit creature token with flying.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

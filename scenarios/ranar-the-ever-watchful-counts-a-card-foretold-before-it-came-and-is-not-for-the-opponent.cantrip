@@ -1,0 +1,45 @@
+# Ranar the Ever-Watchful: Behold the Multiverse, foretold for {2} before Ranar came, was the first card foretold this
+# turn, so Augury Raven costs {2}, which Bot1 doesn't have. On turn 2 Bot2 can't foretell for nothing. On turn 3 the
+# Raven is the first card foretold and costs {0}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ranar the Ever-Watchful
+Behold the Multiverse
+Augury Raven
+Island x13
+
+[Bot2 Deck]
+Behold the Multiverse
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Behold the Multiverse.Activate(Ability: Foretell)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ranar the Ever-Watchful.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Hand.Augury Raven.Activate(Ability: Foretell; Mana: short)
+[T2 Bot2.Main1]
+! Bot2.Hand.Behold the Multiverse.Activate(Ability: Foretell; Mana: short)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Spirit Token = (absent)
+Bot1.Hand.Augury Raven.Activate(Ability: Foretell)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Spirit Token.Power = 1
