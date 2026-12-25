@@ -1,0 +1,51 @@
+# Ivy, Gleeful Spellthief: "whenever a player casts a spell that targets only a single creature other than Ivy". Bot2 casts
+# Giant Growth on its own Llanowar Elves; Bot1 copies it and the copy targets Ivy: 5/4 with flying, and the Elves are 4/4.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Ivy, Gleeful Spellthief
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Mox Emerald
+Mox Emerald
+Giant Growth
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ivy, Gleeful Spellthief.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Giant Growth.Cast(Llanowar Elves)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ivy, Gleeful Spellthief.Power = 5
+Bot1.Battlefield.Ivy, Gleeful Spellthief.Toughness = 4
+Bot1.Battlefield.Ivy, Gleeful Spellthief.Keywords = Flying
+Bot2.Battlefield.Llanowar Elves.Power = 4
