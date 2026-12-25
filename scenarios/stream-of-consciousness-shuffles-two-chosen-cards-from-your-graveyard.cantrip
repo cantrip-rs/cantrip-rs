@@ -1,0 +1,42 @@
+# Stream of Consciousness {1}{U} (CR 701.24a, instant): the same effect as Dwell on the Past: Bot1 targets itself and two of its two sacrificed Black
+# Lotuses; Bot1 shuffles once, its graveyard keeps only the Stream, and its library grows from 15 to 17 cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Stream of Consciousness
+Mox Sapphire
+Island x19
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stream of Consciousness.Cast
+Bot1.Target(Bot1)
+Bot1.Target(Bot1.Graveyard.Black Lotus#1; Bot1.Graveyard.Black Lotus#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Stream of Consciousness
+Bot1.Shuffles = 1

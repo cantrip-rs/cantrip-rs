@@ -1,0 +1,61 @@
+# Stream of Consciousness {1}{U} (CR 701.24a): the same effect as Dwell on the Past. Bot1 has five sacrificed Black Lotuses; a target line with all
+# five is refused (four is the most), and Bot1 targets four, which go into its library: 16 cards after the turn-3 draw become 20. The fifth Lotus
+# stays in the graveyard with the Stream.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Stream of Consciousness
+Mox Sapphire
+Island x17
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stream of Consciousness.Cast
+Bot1.Target(Bot1)
+! Bot1.Target(Bot1.Graveyard.Black Lotus#1; Bot1.Graveyard.Black Lotus#2; Bot1.Graveyard.Black Lotus#3; Bot1.Graveyard.Black Lotus#4; Bot1.Graveyard.Black Lotus#5)
+Bot1.Target(Bot1.Graveyard.Black Lotus#1; Bot1.Graveyard.Black Lotus#2; Bot1.Graveyard.Black Lotus#3; Bot1.Graveyard.Black Lotus#4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Shuffles = 1
+? Bot1.Library.Count = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Stream of Consciousness; Black Lotus
+Bot1.Shuffles = 1
+Bot1.Library.Count = 20
