@@ -1,0 +1,66 @@
+# Pygmy Hippo: "Whenever this creature attacks and isn't blocked, you may have defending player activate a mana ability of each
+# land they control and lose all unspent mana. If you do, this creature assigns no combat damage this turn and at the beginning
+# of your next main phase this turn, you add an amount of {C} equal to the amount of mana that player lost this way." On turn 5
+# Bot2 controls an Island and a Forest, and taps Mox Ruby, no land, with the trigger on the stack. Bot1 accepts: Bot2 activates
+# both lands and loses all three mana. Pygmy Hippo deals no damage, and in the second main phase the delayed trigger adds
+# {C}{C}{C}. On turn 7 nothing is left of it; Bot1 declines, so Pygmy Hippo deals 2 and Bot2's lands stay untapped.
+
+[Bot1 Deck]
+Gleemox x2
+Pygmy Hippo
+Swamp x20
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Forest
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Pygmy Hippo.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Pygmy Hippo > Bot2)
+[T5 Bot1.DeclareBlockers]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+? Bot2.Mana = {R}
+Bot2.Pass
+Bot1.Accept
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+? Bot2.Mana =
+? Bot2.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Forest.Tapped = true
+? Bot1.Mana =
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}{C}{C}
+[T7 Bot1.Main1]
+? Stack.Count = 0
+? Bot1.Mana =
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Pygmy Hippo > Bot2)
+Bot1.Decline
+[T7 Bot1.Main2]
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Island.Tapped = false
+Bot2.Battlefield.Forest.Tapped = false

@@ -1,0 +1,36 @@
+# Pygmy Hippo: "Whenever this creature attacks and isn't blocked" (CR 509.3g). Bot2's Memnite blocks it on turn 3, so there is
+# no trigger: Bot2's Island stays untapped and Bot1 adds no mana.
+
+[Bot1 Deck]
+Gleemox x2
+Pygmy Hippo
+Swamp x20
+
+[Bot2 Deck]
+Island
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Pygmy Hippo.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pygmy Hippo > Bot2)
+Bot2.Block(Memnite > Pygmy Hippo)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Island.Tapped = false
