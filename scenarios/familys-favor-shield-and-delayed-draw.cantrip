@@ -1,0 +1,41 @@
+# Family's Favor: "Whenever you attack, put a shield counter on target attacking creature." Bot1 attacks with two Memnites on turn 3 and
+# targets the first. That one alone has the granted ability: its combat damage removes the shield counter and Bot1 draws one card (CR
+# 122.1c, 510.2); the second Memnite's damage draws nothing.
+
+[Bot1 Deck]
+Gleemox x3
+Family's Favor
+Memnite x2
+Swamp
+Forest
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Family's Favor.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Target(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Counters.Shield = 1
+? Bot1.Battlefield.Memnite#2.Counters.Shield = (absent)
+? Bot1.Hand = Swamp; Forest
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Memnite#1.Counters.Shield = (absent)
+Bot1.Hand = Swamp; Forest; Mountain
