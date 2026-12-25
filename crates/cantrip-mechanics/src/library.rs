@@ -1753,6 +1753,14 @@ pub fn search_for_a_land_onto_the_battlefield_tapped(g: &mut dyn Game, item: &St
     Ok(())
 }
 
+/// "Search your library for an artifact card, put it onto the battlefield, then shuffle" as a resolving object's whole effect
+/// (CR 701.23, 701.24): its controller searches, and may find nothing (CR 701.23b). Kuldotha Forgemaster, Tinker and Vexing
+/// Puzzlebox print it.
+pub fn search_for_an_artifact_onto_the_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    find_to_battlefield(g, item.controller, item.object, crate::select::ARTIFACT_CARD, false)?;
+    Ok(())
+}
+
 /// "Exile the top card of your library. You may play it until the end of your next turn" as a resolving ability's whole
 /// effect: `exile_top_play_until_end_of_next_turn` for the ability's controller, one card. An empty library exiles nothing.
 /// Clockwork Percussionist, Gundabad Opportunist and Snowslope Hunter print it.
