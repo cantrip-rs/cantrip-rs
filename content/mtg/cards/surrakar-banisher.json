@@ -1,0 +1,8 @@
+{
+  "name": "Surrakar Banisher",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Surrakar",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may return target tapped creature to its owner's hand."
+}
