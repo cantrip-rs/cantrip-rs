@@ -1,0 +1,60 @@
+# Breach ({2}{B}): Bot1's Memnite (1/1) is 3/1 with fear until end of turn. It attacks: Bot2's green Grizzly Bears cannot block it
+# and the artifact creature Phyrexian Walker (0/3) can (CR 702.36b), and dies to 3 damage. On turn 5 the Memnite is a 1/1 without
+# fear: the Bears block it and it dies.
+
+[Bot1 Deck]
+Memnite
+Breach
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Grizzly Bears
+Black Lotus
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breach.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Memnite)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Phyrexian Walker = (absent)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Phyrexian Walker; Black Lotus
