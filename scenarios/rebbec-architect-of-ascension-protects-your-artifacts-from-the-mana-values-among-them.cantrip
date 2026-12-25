@@ -1,0 +1,71 @@
+# Rebbec, Architect of Ascension: "Artifacts you control have protection from each mana value among artifacts you control" (CR 702.16a,
+# 202.3). With only Memnite and a Mox (both 0) Bot1's artifacts have protection from mana value 0. Bot2's Sol Ring (1) is not counted and
+# Bot2's artifacts get nothing, nor does Rebbec, no artifact herself. Once Bot1 has Lightning Greaves (2), Shatter (2) can target neither
+# Memnite nor the Greaves. Vindicate (3) destroys the Greaves, and then Shatter may target
+# Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Rebbec, Architect of Ascension
+Mox Pearl
+Lightning Greaves
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Sol Ring
+Mountain
+Vindicate
+Shatter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rebbec, Architect of Ascension.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.ProtectionFromManaValue = mana value 0
+? Bot1.Battlefield.Rebbec, Architect of Ascension.ProtectionFromManaValue = (absent)
+? Bot2.Battlefield.Sol Ring.ProtectionFromManaValue = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.ProtectionFromManaValue = mana value 0; mana value 2
+? Bot1.Battlefield.Lightning Greaves.ProtectionFromManaValue = mana value 0; mana value 2
+[T4 Bot2.Main1]
+! Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Memnite)
+! Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Lightning Greaves)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Vindicate.Cast(Bot1.Battlefield.Lightning Greaves)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.ProtectionFromManaValue = mana value 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Memnite; Lightning Greaves; Black Lotus

@@ -1,0 +1,53 @@
+# Rebbec, Architect of Ascension gives Bot1's Memnite protection from 0 (its own mana value and the Moxen's) and 2 (Lightning
+# Greaves') (CR 702.16a). Bot1's own Greaves can't equip Memnite (CR 702.16c) and can equip Rebbec, which has no protection. Bot2's
+# Ornithopter (0) may not block the attacking Memnite (CR 702.16f); Elvish Mystic (1) may, and both 1/1s die.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Plains
+Memnite
+Rebbec, Architect of Ascension
+Lightning Greaves
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Emerald
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rebbec, Architect of Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Lightning Greaves.Activate(Memnite; Ability: Equip)
+Bot1.Battlefield.Lightning Greaves.Activate(Rebbec, Architect of Ascension; Ability: Equip)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Lightning Greaves.AttachedTo = Rebbec, Architect of Ascension
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Elvish Mystic > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Graveyard = Elvish Mystic
