@@ -1,0 +1,8 @@
+{
+  "name": "Scorchwalker",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Elemental",
+  "power": 5,
+  "toughness": 1,
+  "oracleText": "Bloodrush — {1}{R}{R}, Discard this card: Target attacking creature gets +5/+1 until end of turn."
+}
