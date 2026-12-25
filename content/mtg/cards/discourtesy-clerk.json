@@ -1,0 +1,8 @@
+{
+  "name": "Discourtesy Clerk",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Vampire Employee",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)\nAt the beginning of your end step, if you control three or more Attractions, you draw a card and you lose 1 life."
+}
