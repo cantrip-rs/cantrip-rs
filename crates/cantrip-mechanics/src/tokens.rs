@@ -1061,6 +1061,15 @@ pub fn each_player_creates(g: &mut dyn Game, def: &'static CardDef, count: u32) 
     g.create_tokens_together(&tokens)
 }
 
+/// "Each opponent creates `count` [token]" (CR 111.1, 101.4): `each_player_creates` for the opponents of `item`'s controller alone.
+/// Captive Audience (five Zombies) and Rasputin, the Oneiromancer (a Goblin) print it. The tokens created.
+pub fn each_opponent_creates(g: &mut dyn Game, item: &StackItem, def: &'static CardDef, count: u32) -> Result<Vec<ObjectId>, Suspend> {
+    let def = g.card_id(def);
+    let tokens: Vec<(CardId, PlayerId)> =
+        g.state().opponents(item.controller).flat_map(|player| std::iter::repeat((def, player)).take(count as usize)).collect();
+    g.create_tokens_together(&tokens)
+}
+
 /// "Create `count` 2/1 red Klingon Warrior creature tokens with haste" (CR 111.1): the KLINGON token, made together as one
 /// event (CR 101.4). Boarding Action, Cha'DIch Investigator, The Duras Sisters and Sins of the Father make it.
 pub fn create_klingons(g: &mut dyn Game, controller: PlayerId, count: u32) -> Result<(), Suspend> {

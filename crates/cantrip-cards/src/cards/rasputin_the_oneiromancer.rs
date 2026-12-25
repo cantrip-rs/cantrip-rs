@@ -14,12 +14,10 @@ pub static EXTRA: &[&CardDef] = &[&KNIGHT, &tokens::GOBLIN];
 /// "Put a dream counter on it for each opponent you have. Each opponent creates a 1/1 red Goblin creature token": the
 /// opponents still in the game (CR 800.4a), whose Goblins enter together (CR 101.4).
 fn dream(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| g.state().opponents(item.controller).any(|o| o == p)).collect();
-    g.add_counters(item.object, CounterKind::Dream, opponents.len() as i32);
+    let opponents = g.state().opponents(item.controller).count();
+    g.add_counters(item.object, CounterKind::Dream, opponents as i32);
     g.end_sentence();
-    let goblin = g.card_id(&tokens::GOBLIN);
-    let goblins: Vec<(CardId, PlayerId)> = opponents.into_iter().map(|p| (goblin, p)).collect();
-    g.create_tokens_together(&goblins)?;
+    tokens::each_opponent_creates(g, item, &tokens::GOBLIN, 1)?;
     Ok(())
 }
 

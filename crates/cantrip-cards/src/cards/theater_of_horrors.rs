@@ -1,14 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::YOUR_UPKEEP;
-use cantrip_mechanics::{effects, history, targets, top_of_library, your_turn};
+use cantrip_mechanics::{effects, history, library::exile_your_top_card_with_this, targets, triggers::YOUR_UPKEEP, your_turn};
 use cantrip_oracle as oracle;
 
-/// "Exile the top card of your library.": exiled with this enchantment (CR 607.2a), which its next ability refers to.
-fn exile_the_top_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let top = top_of_library(g, item.controller, 1);
-    g.exile_with(&top, g.linked(item), false);
-    Ok(())
-}
 
 /// "During your turn, if an opponent lost life this turn, you may play lands and cast spells from among cards exiled with this
 /// enchantment": judged as the card would be played, so life lost before this enchantment entered counts.
@@ -18,7 +11,7 @@ fn allows(q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> boo
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(YOUR_UPKEEP, exile_the_top_card, "At the beginning of your upkeep, exile the top card of your library."),
+        triggered(YOUR_UPKEEP, exile_your_top_card_with_this, "At the beginning of your upkeep, exile the top card of your library."),
         ability(cost("{3}{R}"), effects::damage_first_target::<1>, "{3}{R}: This enchantment deals 1 damage to target opponent or planeswalker.")
             .targets(&[targets::OPPONENT_OR_PLANESWALKER]),
     ],

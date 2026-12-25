@@ -20,6 +20,15 @@ pub fn top_card_of_each_library(q: &dyn Query) -> Vec<ObjectId> {
     q.state().apnap().filter_map(|p| q.state().zone(Zone::library(p)).first().copied()).collect()
 }
 
+/// "Exile the top card of your library" (CR 401.2, 406.3) for an ability whose object's other text is about the "cards exiled with this
+/// [permanent]" (CR 607.2a): exiled face up and recorded as exiled with it, so `Query::exiled_with` finds it. Nothing for an empty
+/// library. Theater of Horrors and Pick Up the Pace print it.
+pub fn exile_your_top_card_with_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let top = top_of_library(g, item.controller, 1);
+    g.exile_with(&top, g.linked(item), false);
+    Ok(())
+}
+
 /// `searcher` searches the library of `owner` (CR 701.23, 701.23f; the same player for "search your library") for the
 /// cards `rule` allows (`crate::select`: `select::CARD`, `select::basic_land_cards(up_to(2))`), and they come back in the
 /// order chosen. The whole library is shown, and the searcher is told the cards found go to `destination`. Asked whenever
