@@ -1,0 +1,35 @@
+# Polymorphous Rush with no target costs {2}{U} (CR 115.6). Bot1 still chooses a creature as it resolves (CR 608.2d), and none becomes a copy of it.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Polymorphous Rush
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Polymorphous Rush.Cast
+Bot1.Target()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Memnite)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Memnite; Ornithopter; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Polymorphous Rush
