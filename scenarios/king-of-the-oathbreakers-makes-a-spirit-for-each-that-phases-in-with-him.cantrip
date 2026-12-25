@@ -1,0 +1,73 @@
+# King of the Oathbreakers: March of Swirling Mist targets him, Will-o'-the-Wisp, a Spirit, and Memnite, which is none:
+# he triggers for himself and for the Wisp (CR 603.2e). All three phase out and phase in together on turn 7, King seeing
+# himself and the Wisp but not Memnite, and make two Spirits.
+
+[Bot1 Deck]
+Gleemox x4
+King of the Oathbreakers
+Will-o'-the-Wisp
+Memnite
+March of Swirling Mist
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.King of the Oathbreakers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.March of Swirling Mist.Cast(X: 3)
+Bot1.Target(King of the Oathbreakers; Will-o'-the-Wisp; Memnite)
+Bot1.Triggers(King of the Oathbreakers; King of the Oathbreakers)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = King of the Oathbreakers; Will-o'-the-Wisp
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = King of the Oathbreakers; Will-o'-the-Wisp; Memnite
+[T7 Bot1.Upkeep]
+Bot1.Triggers(King of the Oathbreakers; King of the Oathbreakers)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite; Will-o'-the-Wisp; King of the Oathbreakers; Spirit Token; Spirit Token
