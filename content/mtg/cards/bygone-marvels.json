@@ -1,0 +1,6 @@
+{
+  "name": "Bygone Marvels",
+  "manaCost": "{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Descend 8 — When you cast this spell, if there are eight or more permanent cards in your graveyard, copy this spell twice. You may choose new targets for the copies.\nReturn target permanent card from your graveyard to your hand. Exile Bygone Marvels."
+}

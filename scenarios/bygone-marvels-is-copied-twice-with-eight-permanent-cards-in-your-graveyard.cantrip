@@ -1,0 +1,57 @@
+# Bygone Marvels: Wheel of Fortune leaves eight permanent cards in Bot1's graveyard (the Wheel itself is none), so the spell is
+# copied twice as it is cast, and each copy may take a new target. Black Lotus, Memnite and Ornithopter go to Bot1's hand, and
+# Bygone Marvels is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Memnite
+Ornithopter
+Island x5
+Mox Emerald
+Mox Emerald
+Bygone Marvels
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Bygone Marvels.Cast(Graveyard.Black Lotus)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Graveyard.Wheel of Fortune)
+Bot1.Target(Graveyard.Memnite)
+Bot1.Target(Graveyard.Ornithopter)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Bygone Marvels
+Bot1.Graveyard.Count = 6
+Bot1.Hand.Count = 7
