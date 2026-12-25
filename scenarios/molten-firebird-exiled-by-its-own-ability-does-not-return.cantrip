@@ -1,0 +1,59 @@
+# Molten Firebird: "{4}{R}: Exile this creature." Five mana with no red among them (the mana of its Mox Ruby was spent in the upkeep) is refused (CR 602.1a); with Mountain's {R} too the
+# Firebird is exiled. It did not die (CR 700.4), so nothing triggers: it stays in exile past the end step, and the draw of turn
+# 5 is not skipped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Molten Firebird
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mountain
+Island
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Molten Firebird.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Molten Firebird.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Molten Firebird.Activate
+? Bot1.Battlefield.Molten Firebird.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Exile = Molten Firebird
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Hand = Island
+
+[Expect]
+Turn = 5
+Exile = Molten Firebird
+Bot1.Battlefield.Molten Firebird = (absent)
