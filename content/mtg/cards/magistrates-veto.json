@@ -1,0 +1,6 @@
+{
+  "name": "Magistrate's Veto",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "White creatures and blue creatures can't block."
+}

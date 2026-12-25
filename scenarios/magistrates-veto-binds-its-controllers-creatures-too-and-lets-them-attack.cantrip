@@ -1,0 +1,36 @@
+# Magistrate's Veto names no player: Bot1, who controls it, may not block Bot2's Memnite with the white Savannah Lions on turn 4, though
+# the colorless Ornithopter may. It says nothing of attacking (CR 509.1b, not 508.1c): the Lions attack on turn 5 for 2.
+
+[Bot1 Deck]
+Black Lotus
+Magistrate's Veto
+Mox Pearl
+Savannah Lions
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magistrate's Veto.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Savannah Lions > Memnite)
+Bot1.Block(Ornithopter > Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
