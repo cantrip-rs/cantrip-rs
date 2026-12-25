@@ -1,0 +1,38 @@
+# Battle-Scarred Goblin: "Whenever this creature becomes blocked, it deals 1 damage to each creature blocking it." Blocked by a
+# Phyrexian Walker (0/3) and an Ornithopter (0/2) it triggers once (CR 509.3d), and each of the two takes 1; Bot2's other
+# Ornithopter, which does not block, takes none.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Battle-Scarred Goblin
+Island x17
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Ornithopter
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Battle-Scarred Goblin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battle-Scarred Goblin > Bot2)
+Bot2.Block(Phyrexian Walker > Battle-Scarred Goblin; Ornithopter#1 > Battle-Scarred Goblin)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+? Bot2.Battlefield.Ornithopter#1.Damage = 1
+? Bot2.Battlefield.Ornithopter#2.Damage = 0
+
+[Expect]
+Bot2.Life = 20
