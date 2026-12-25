@@ -5,7 +5,7 @@
 
 use cantrip_api::*;
 
-use crate::{Cx, R, layers, merge, ops};
+use crate::{Cx, R, layers, merge, ops, phasing};
 
 /// Whether `object` is a card with an Astrotorium card back (CR 718.6), whatever it has become: not a token, nor a copy of a
 /// card, and of a merged permanent the topmost component, whose move the permanent's own is (CR 731.3; `ops` sends the
@@ -60,6 +60,28 @@ pub fn roll_to_visit(cx: &mut Cx, player: PlayerId) {
         events.extend(visited.map(|(permanent, _)| Event::AttractionVisited { player, permanent }));
     }
     cx.emit_batch(&events, None);
+    if result <= LOW_ROLL {
+        phasing::phase_in_on_visit_roll(cx, player);
+    }
+}
+
+/// "A 3 or less" rolled to visit (Ferris Wheel).
+const LOW_ROLL: i32 = 3;
+
+/// `Game::phase_out_until_visit_roll`: the roll it waits for may have come between the visit and the ability resolving (another
+/// effect's roll to visit), and then the permanent doesn't phase out (CR 610.4c).
+pub fn phase_out_until_visit_roll(cx: &mut Cx, permanent: ObjectId, item: &StackItem) {
+    let mut rolled = false;
+    for r in cx.history().all() {
+        match r.event {
+            Event::AttractionVisited { permanent, .. } if permanent == item.object => rolled = false,
+            Event::RolledToVisit { player, result } if player == item.controller && result <= LOW_ROLL => rolled = true,
+            _ => {}
+        }
+    }
+    if !rolled {
+        phasing::phase_out_until_visit_roll(cx, permanent, item.controller);
+    }
 }
 
 /// As a player's precombat main phase begins, immediately after the lore counters are placed, that player rolls to visit their

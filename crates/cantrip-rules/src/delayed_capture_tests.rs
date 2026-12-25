@@ -54,6 +54,9 @@ fn watched_tap(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
         Fired::about(Target::Player(THEM))
     } else { None }
 }
+fn plain_tap(_: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    matches!(event, Event::Tapped { permanent, .. } if *permanent == asker.source).then_some(Fired::PLAIN).flatten()
+}
 fn creator_is_instant(q: &dyn Query, asker: &Asker) -> bool {
     q.chars(asker.source).is(CardType::Instant)
         && q.words(asker.source).subtype(Subtype::Goblin) == Subtype::Elf
@@ -63,6 +66,7 @@ static WATCHER: CardDef = CardDef {
     delayed: &[
         triggered(cantrip_mechanics::triggers::THIS_DIES, nothing, "When that creature dies this turn."),
         triggered(when_asked(EventMask::TAPPED, watched_tap), nothing, "Whenever it is tapped this turn.").condition(creator_is_instant).only_if(creator_is_instant),
+        triggered(when_asked(EventMask::TAPPED, plain_tap), nothing, "Whenever it is tapped for as long as it is on the battlefield."),
     ], ..CardDef::BLANK
 };
 fn suppress_departures(_: &dyn Query, _: &Asker, event: &Event, triggering: &Triggering) -> bool {
@@ -334,6 +338,36 @@ fn this_turn_watching_keeps_source_and_watched_death_separate() {
     assert_eq!(trigger.subject, Target::Object(watched));
     assert_eq!(trigger.controller, YOU);
     assert!(g.state.obj(watched).became.is_some());
+}
+
+/// "For as long as it is on the battlefield": over the source's going and the turn's end,
+/// until what it watches phases out (CR 702.26f) or leaves.
+#[test]
+fn watching_on_the_battlefield_ends_only_with_the_watched_permanent() {
+    for phases in [true, false] {
+        let mut g = game();
+        let source = put(&mut g, &WATCHER, Zone::BATTLEFIELD);
+        let watched = put(&mut g, &BODY, Zone::BATTLEFIELD);
+        let other = put(&mut g, &BODY, Zone::BATTLEFIELD);
+        let ability = AbilityRef::delayed(g.state.obj(source).card, 2);
+        capture(&mut cx(&mut g), DelayedWhen::WatchingOnBattlefield, source, YOU, ability, Target::Object(watched), &[other]);
+        cx(&mut g).exile_all(&[source]);
+        crate::turn::cleanup(&mut cx(&mut g)).unwrap();
+        cx(&mut g).emit(Event::Tapped { permanent: other, player: YOU });
+        assert!(g.state.triggers.is_empty());
+        for times in 1..=2 {
+            cx(&mut g).emit(Event::Tapped { permanent: watched, player: YOU });
+            assert_eq!(g.state.triggers.len(), times);
+        }
+        assert_eq!(g.state.members(g.state.triggers[1].members), &[other]);
+        if phases {
+            crate::phasing::phase_out(&mut cx(&mut g), &[watched], None, false);
+        } else {
+            cx(&mut g).exile_all(&[watched]);
+            crate::turn::next_turn_taker(&mut g.state, YOU);
+        }
+        assert!(g.state.delayed.is_empty(), "phases out: {phases}");
+    }
 }
 
 #[test]

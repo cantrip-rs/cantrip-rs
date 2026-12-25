@@ -2734,7 +2734,8 @@ pub fn step_began(cx: &mut Cx, step: Step) {
             | DelayedWhen::NextThisTurn
             | DelayedWhen::WhenEvent
             | DelayedWhen::ThatMana(_)
-            | DelayedWhen::AnyOfObjectsLeaves => {
+            | DelayedWhen::AnyOfObjectsLeaves
+            | DelayedWhen::WatchingOnBattlefield => {
                 (false, false)
             }
         };
