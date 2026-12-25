@@ -1,0 +1,48 @@
+# Cast for {2} and equipped for {2}, one mana refused each time. Attacking puts a +1/+1 counter on Memnite: it deals 2. The d12
+# shows 3, more than 2: the counters are doubled, to 2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sword of Hours
+Memnite
+Mox Pearl
+Island
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Sword of Hours.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sword of Hours.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Sword of Hours.Activate(Memnite; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sword of Hours.Activate(Memnite)
+? Bot1.Mana =
+Bot1.Attack(Memnite > Bot2)
+[Bot1.DeclareBlockers]
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.DiceRolled = (absent)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d12: 3
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
