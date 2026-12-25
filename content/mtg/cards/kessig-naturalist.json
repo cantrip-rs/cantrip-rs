@@ -1,0 +1,25 @@
+{
+  "name": "Kessig Naturalist",
+  "manaCost": "{R}{G}",
+  "type": "Creature — Human Werewolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, add {R} or {G}. Until end of turn, you don't lose this mana as steps and phases end.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Lord of the Ulvenwald",
+    "colorIndicator": [
+      "Green",
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Other Wolves and Werewolves you control get +1/+1.\nWhenever this creature attacks, add {R} or {G}. Until end of turn, you don't lose this mana as steps and phases end.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Nightbound"
+    ]
+  }
+}
