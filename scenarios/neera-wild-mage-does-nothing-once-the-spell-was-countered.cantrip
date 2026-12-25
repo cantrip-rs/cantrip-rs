@@ -1,0 +1,57 @@
+# Neera's trigger is on the stack above the Memnite spell that caused it when Bot2 counters the Memnite. As it resolves the
+# spell can't be put on the bottom of a library, so Bot1 is not asked, nothing is revealed and the Ornithopter stays on top (CR
+# 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Neera, Wild Mage
+Memnite
+Island
+Island
+Island
+Island
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Counterspell
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Neera, Wild Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Top = Ornithopter
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
+Bot1.Battlefield = Neera, Wild Mage
