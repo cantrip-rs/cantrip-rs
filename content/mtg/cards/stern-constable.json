@@ -1,0 +1,8 @@
+{
+  "name": "Stern Constable",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Discard a card: Tap target creature."
+}

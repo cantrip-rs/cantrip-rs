@@ -1,0 +1,46 @@
+# Stern Constable: "{T}, Discard a card: Tap target creature." On turn 3 it is untapped and Bot2 has a Memnite, but Bot1 has no card in hand to
+# discard, so the cost can't be paid (CR 118.3). On turn 5 Bot1 has one, discards it and taps the Memnite.
+
+[Bot1 Deck]
+Stern Constable
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stern Constable.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Stern Constable.Activate(Bot2.Battlefield.Memnite; Cost: short)
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 1
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Stern Constable.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Graveyard = Island

@@ -1,0 +1,41 @@
+# Stern Constable: "{T}, Discard a card: Tap target creature." Cast on turn 1 with Mox Pearl's {W}, so it is not summoning sick on turn 3.
+# On turn 3 Bot1 is refused Bot2's Island (no creature) and Bot2 (a player), then discards an Island and taps Bot2's Memnite. Once
+# tapped, the Constable is refused again (CR 602.2b, 701.9, 701.26).
+
+[Bot1 Deck]
+Stern Constable
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stern Constable.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Stern Constable.Activate(Bot2.Battlefield.Island)
+! Bot1.Battlefield.Stern Constable.Activate(Bot2)
+Bot1.Battlefield.Stern Constable.Activate(Bot2.Battlefield.Memnite)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+! Bot1.Battlefield.Stern Constable.Activate(Bot2.Battlefield.Memnite; Cost: short)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Stern Constable.Tapped = true
+Bot1.Graveyard = Island
