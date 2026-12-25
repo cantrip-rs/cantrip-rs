@@ -101,8 +101,37 @@ static BRUTE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn on_a_cast_or_an_activation(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    if matches!(event, Event::SpellCast { .. } | Event::AbilityActivated { .. }) { Fired::PLAIN } else { None }
+}
+
+/// "When you spend this mana to cast a spell or activate an ability" (Sunken Palace's shape).
+static EITHER_PROBE: CardDef = CardDef {
+    name: "Rider Test Either Probe",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(life(1), add(Mana::R).when_spent(0), "Pay 1 life: Add {R}. When you spend this mana to cast a spell or activate an ability, you gain 1 life.")],
+    delayed: &[triggered(
+        when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::ABILITY_ACTIVATED.0), on_a_cast_or_an_activation),
+        gain_one,
+        "When you spend this mana to cast a spell or activate an ability, you gain 1 life.",
+    )],
+    ..CardDef::BLANK
+};
+
+fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> {
+    Ok(())
+}
+
+/// An ability for {R} that uses the stack.
+static ENGINE: CardDef = CardDef {
+    name: "Rider Test Engine",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(cost("{R}"), nothing, "{R}: Do nothing.")],
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &PROBE, &SPHERE, &IMP, &BRUTE, &RESTRICTED_PROBE])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &PROBE, &SPHERE, &IMP, &BRUTE, &RESTRICTED_PROBE, &EITHER_PROBE, &ENGINE])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     g.verify = true;
@@ -374,4 +403,40 @@ fn the_mana_ability_whose_rider_paid_for_a_kept_one_stays_beside_the_same_source
     assert_eq!(riders(&g), want, "the mana from before, and the Sphere's");
     assert_eq!(g.state.player(YOU).pool.get(Mana::R), 2, "the pool is the mana of its sources");
     assert_eq!(g.state.player(YOU).life, life - 1, "the activation that paid for the Sphere stays");
+}
+
+/// CR 603.7a, 602.2b: mana spent to activate an ability makes "when you spend this mana to cast a spell or activate an ability"
+/// trigger, for that activation alone, and not a rider that says only "to cast a spell".
+#[test]
+fn a_rider_may_trigger_on_an_ability_its_mana_activates() {
+    let mut g = game();
+    let probe = put(&mut g, &EITHER_PROBE, Zone::BATTLEFIELD);
+    let other = put(&mut g, &PROBE, Zone::BATTLEFIELD);
+    let engine = put(&mut g, &ENGINE, Zone::BATTLEFIELD);
+    let life = g.state.player(YOU).life;
+    let run = |g: &mut Game, from: ObjectId| {
+        activate(g, from, 0);
+        choose(g, |o| o.kind == ActionKind::ActivateAbility && o.source == Some(engine), "the engine");
+        resolve(g);
+    };
+    run(&mut g, probe);
+    assert_eq!(g.state.player(YOU).life, life, "one life paid, and one gained as the mana was spent");
+    run(&mut g, other);
+    assert_eq!(g.state.player(YOU).life, life - 1, "neither rider: the first one's mana is spent, the other's names only a spell");
+    run(&mut g, probe);
+    assert_eq!(g.state.player(YOU).life, life - 1, "once for this activation, not again for the first one's mana");
+}
+
+/// A mana ability paid for with the mana is activated and uses no stack: the rider does not trigger (CR 605.3b).
+#[test]
+fn a_rider_does_not_trigger_on_a_mana_ability() {
+    let mut g = game();
+    let probe = put(&mut g, &EITHER_PROBE, Zone::BATTLEFIELD);
+    let sphere = put(&mut g, &SPHERE, Zone::BATTLEFIELD);
+    let life = g.state.player(YOU).life;
+    activate(&mut g, probe, 0);
+    activate(&mut g, sphere, 0);
+    next(&mut g);
+    resolve(&mut g);
+    assert_eq!(g.state.player(YOU).life, life - 1);
 }
