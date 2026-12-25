@@ -1,0 +1,59 @@
+# Yare {2}{W} targets a creature the defending player controls: refused in Bot1's own main phase, when there is none, and refused on an
+# attacking Kobold. On Bot1's Ornithopter it gives +3/+0 and two additional blocks: four attackers are too many, three are blocked and
+# killed, the fourth deals no damage as a 0/1.
+
+[Bot1 Deck]
+Ornithopter
+Mox Pearl
+Mox Ruby
+Yare
+Plains
+Plains x24
+
+[Bot2 Deck]
+Kobolds of Kher Keep
+Kobolds of Kher Keep
+Kobolds of Kher Keep
+Kobolds of Kher Keep
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Hand.Kobolds of Kher Keep.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Yare.Cast(Bot1.Battlefield.Ornithopter)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Kobolds of Kher Keep > Bot1; Kobolds of Kher Keep#2 > Bot1; Kobolds of Kher Keep#3 > Bot1; Kobolds of Kher Keep#4 > Bot1)
+Bot2.Pass
+! Bot1.Hand.Yare.Cast(Bot2.Battlefield.Kobolds of Kher Keep)
+Bot1.Hand.Yare.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Pass
+Bot1.Pass
+! Bot1.Block(Ornithopter > Kobolds of Kher Keep; Ornithopter > Kobolds of Kher Keep#2; Ornithopter > Kobolds of Kher Keep#3; Ornithopter > Kobolds of Kher Keep#4)
+Bot1.Block(Ornithopter > Kobolds of Kher Keep; Ornithopter > Kobolds of Kher Keep#2; Ornithopter > Kobolds of Kher Keep#3)
+Bot2.Pass
+Bot1.Pass
+Bot1.AssignDamage(Ornithopter > Kobolds of Kher Keep: 1; Ornithopter > Kobolds of Kher Keep#2: 1; Ornithopter > Kobolds of Kher Keep#3: 1)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Kobolds of Kher Keep; Kobolds of Kher Keep; Kobolds of Kher Keep
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Yare
