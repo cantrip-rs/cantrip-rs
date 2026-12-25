@@ -285,7 +285,7 @@ pub struct Marks {
     pub phased: Option<Phased>,
     /// The face-down values of a face-down permanent (CR 708.2a; a cloaked one's ward {2}, CR 701.58a): the intrinsic card
     /// whose values its face-down status gives it in layer 1b, over its copy effects (CR 613.2b). Set as it enters face
-    /// down, gone as it is turned face up.
+    /// down or is turned face down, gone as it is turned face up.
     pub face_down_as: Option<CardId>,
 }
 
@@ -1040,8 +1040,8 @@ impl Obj {
         }
     }
 
-    /// The face-down values a face-down permanent has in layer 1b (`Marks::face_down_as`): set only as a permanent enters
-    /// face down and cleared as it is turned face up, and a new object starts with none, so a card exiled face down
+    /// The face-down values a face-down permanent has in layer 1b (`Marks::face_down_as`): set as a permanent enters face
+    /// down or is turned face down, cleared as it is turned face up, and a new object starts with none, so a card exiled face down
     /// (which has no characteristics at all) never has them.
     pub fn face_down_values(&self) -> Option<CardId> {
         self.marks.face_down_as

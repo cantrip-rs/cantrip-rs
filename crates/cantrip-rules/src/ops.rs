@@ -1538,6 +1538,33 @@ pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: b
     cx.emit(Event::TurnedFaceUp { permanent: id, player });
 }
 
+/// A face-up permanent is turned face down by an effect that lists no characteristics for it (CR 708.2a): the face-down
+/// values lie over its copiable values in layer 1b (CR 613.2b), so its own static abilities stop with its text. It is the same
+/// object, and keeps its status, its counters and what is attached to it. Nothing happens to a face-down permanent (CR
+/// 708.2b), a double-faced one (CR 712.13), a meld card or a melded permanent (CR 713.7), or a merged permanent with a
+/// double-faced component (CR 731.2j).
+pub fn turn_face_down(cx: &mut Cx, id: ObjectId) {
+    if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) || cx.s().obj(id).face_down {
+        return;
+    }
+    let two_faced = |card: CardId| cx.cards().get(card).double_faced() || cx.cards().get(card).meld.is_some();
+    let stays_up = match cx.s().merge_of(id) {
+        Some(merge) => two_faced(cx.s().obj(id).card) || merge.parts.iter().any(|p| two_faced(p.card)),
+        // A token that is a copy of a meld card is no card.
+        None => cx.double_faced(id) || (!cx.s().obj(id).token && cx.cards().get(cx.s().obj(id).card).meld.is_some()),
+    };
+    if stays_up {
+        return;
+    }
+    let values = cx.cards().face_down_values(FaceDown::Bare);
+    cx.st().update_obj(id, |o| {
+        o.face_down = true;
+        o.marks.face_down_as = Some(values);
+    });
+    cx.st().give_new_timestamp(id);
+    note_statics(cx, id);
+}
+
 /// CR 406.3a: a card exiled face down that is played is turned face up just before the player announces it (CR 601.2) or
 /// plays it as a land (CR 305.1), so the spell or land it becomes is the card it is. (A card cast face down from exile
 /// would be the exception, CR 708.4; nothing casts one face down from there.)

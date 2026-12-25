@@ -798,7 +798,9 @@ searches only the values those players have. An activated ability's defined X is
   `CardDef::face_down`, never by comparing card ids, and the special action that turns either face up is each one's ability
   `intrinsic::TURN_FACE_UP` (`CardTable::turns_face_up`, `CardTable::turn_up`), paid with its card's mana cost (701.40b, 701.58b). Ward {N}
   (`intrinsic::ward`) is defined with them, since a cloaked permanent has it by the rules; cards reach it as
-  `cantrip_mechanics::triggers::ward`, and cloak itself as `cantrip_mechanics::cloak`.
+  `cantrip_mechanics::triggers::ward`, and cloak itself as `cantrip_mechanics::cloak`. An effect that turns a face-up
+  permanent face down (`Game::turn_face_down`, Obscuring Aether) gives it the plain 2/2's values (708.2a) in the same place,
+  with a new timestamp (613.7f); a face-down one, a double-faced one and a meld card stay as they are (708.2b, 712.13, 713.7).
 - **Morph, megamorph and disguise cast a card face down (702.37c, 702.168b, 708.4)**: a card's way of `WayKind::Morph`,
   `Megamorph` or `Disguise` (`cantrip_api::face_down_way`, made by the keyword modules `cantrip_mechanics::morph`,
   `megamorph`, `disguise`) costs {3} and casts the face `intrinsic::MORPHED` or `intrinsic::DISGUISED` (`cast::as_cast::cast_face`),
