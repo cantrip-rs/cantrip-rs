@@ -115,6 +115,11 @@ fn return_all_to_the_next(g: &mut dyn cantrip_api::Game, _: &StackItem) -> Resul
     g.put_all_onto_battlefield(&cards)?;
     Ok(())
 }
+fn return_all_face_down_to_the_next(g: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> {
+    let cards: Vec<(ObjectId, PlayerId)> = in_graveyards(&*g).into_iter().map(|(card, p)| (card, PlayerId((p.0 + 1) % 3))).collect();
+    g.put_all_onto_battlefield_face_down_under(&cards, FaceDown::Bare)?;
+    Ok(())
+}
 static EFFECTS: CardDef = CardDef {
     name: "Order Test Effects",
     abilities: &[
@@ -123,6 +128,7 @@ static EFFECTS: CardDef = CardDef {
         triggered(when(EventMask::LIFE_CHANGE, never), attach_all, "Whenever ..., attach all Equipment to a Bear."),
         triggered(when(EventMask::LIFE_CHANGE, never), return_all_face_down, "Whenever ..., return all cards to the battlefield face down."),
         triggered(when(EventMask::LIFE_CHANGE, never), return_all_to_the_next, "Whenever ..., return all cards under the next player's control."),
+        triggered(when(EventMask::LIFE_CHANGE, never), return_all_face_down_to_the_next, "Whenever ..., return all cards face down under the next player's control."),
     ],
     ..STONE
 };
@@ -131,6 +137,7 @@ const COPY: u8 = 1;
 const ATTACH: u8 = 2;
 const FACE_DOWN: u8 = 3;
 const GIVE_AWAY: u8 = 4;
+const GIVE_AWAY_FACE_DOWN: u8 = 5;
 
 /// A game of `players` on P1's turn 5, nothing under way, their libraries of `library`.
 fn game_of(players: usize, library: &'static CardDef) -> Game {
@@ -500,6 +507,15 @@ fn what_enters_face_down_is_not_ordered() {
     resolve(&mut g, FACE_DOWN);
     assert_eq!(asked(&g), None);
     assert_eq!(g.state.battlefield().iter().filter(|&&id| g.state.obj(id).face_down).count(), 2);
+    // Nor are those that enter at one time under several players (CR 101.4), each under the one given with it.
+    let mut g = game_of(3, &WEAVE);
+    bury(&mut g, &[&FOUR, &ONE], P1);
+    bury(&mut g, &[&FOUR, &ONE], P2);
+    resolve(&mut g, GIVE_AWAY_FACE_DOWN);
+    assert_eq!(asked(&g), None);
+    let mut under: Vec<PlayerId> = g.state.battlefield().iter().filter(|&&id| g.state.obj(id).face_down).map(|&id| g.state.obj(id).controller).collect();
+    under.sort_by_key(|p| p.0);
+    assert_eq!(under, [P2, P2, P3, P3]);
 }
 
 /// CR 613.7e, 613.7m: Equipment one instruction attaches to one creature: their controller says which is attached first, and the
