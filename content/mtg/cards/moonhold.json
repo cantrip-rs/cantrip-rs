@@ -1,0 +1,6 @@
+{
+  "name": "Moonhold",
+  "manaCost": "{2}{R/W}",
+  "type": "Instant",
+  "oracleText": "Target player can't play lands this turn if {R} was spent to cast this spell and can't cast creature spells this turn if {W} was spent to cast this spell. (Do both if {R}{W} was spent.)"
+}
