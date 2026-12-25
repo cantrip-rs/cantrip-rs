@@ -1,0 +1,72 @@
+# Ian Malcolm, Chaotician: "Whenever a player draws their second card each turn, that player exiles the top card of their
+# library. During each player's turn, that player may cast a spell from among the cards they don't own exiled with Ian Malcolm,
+# and mana of any type can be spent to cast it." Bot2 draws its second card with Opt on turns 2 and 4 and exiles a Lightning
+# Bolt each time. Bot2 owns them and can't cast them; Bot1 can't on Bot2's turn, instant or not. On turn 5 Bot1 casts one for a
+# blue mana and the second is refused; on turn 7 Bot1 casts the second.
+
+[Bot1 Deck]
+Gleemox x4
+Ian Malcolm, Chaotician
+Island x20
+
+[Bot2 Deck]
+Opt
+Opt
+Island x7
+Lightning Bolt
+Island x2
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ian Malcolm, Chaotician.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+? Exile.Count = 0
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island)
+Bot2.Pass
+Bot1.Pass
+? Exile = Lightning Bolt
+! Bot2.Exile.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island)
+Bot2.Pass
+Bot1.Pass
+? Exile = Lightning Bolt; Lightning Bolt
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Exile.Lightning Bolt#1.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Mana =
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Exile.Count = 0
