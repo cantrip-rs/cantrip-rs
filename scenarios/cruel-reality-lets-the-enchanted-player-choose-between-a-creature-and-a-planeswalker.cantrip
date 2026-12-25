@@ -1,0 +1,63 @@
+# Cruel Reality (CR 503.1a, 701.21a): "that player sacrifices a creature or planeswalker of their choice." Bot1 casts it on Bot2 on turn
+# 1. Bot2 has nothing to sacrifice in its upkeep on turn 2 and loses 5, then casts Elvish Mystic and Liliana of the Veil. In its upkeep
+# on turn 5 it may choose either, but no Mox: it sacrifices the Mystic, keeps Liliana and loses nothing more.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Lotus
+Cruel Reality
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Emerald
+Elvish Mystic
+Liliana of the Veil
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cruel Reality.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 15
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+[T5 Bot2.Upkeep]
+! Bot2.Choose(Mox Jet)
+Bot2.Choose(Elvish Mystic)
+[T5 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Elvish Mystic
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
