@@ -1,0 +1,49 @@
+# Consign to Dust at two targets costs {4}{G}{G} (strive, CR 601.2f). The pool of {W}{B}{B}{B}{B}{G} has enough mana in all but
+# only one green, so the cast is taken back (CR 601.2h, 734.1) with the mana still there; at one Memnite it costs {2}{G}, and
+# the other Memnite stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Consign to Dust
+Island x15
+
+[Bot2 Deck]
+Memnite
+Memnite
+Darksteel Citadel
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Consign to Dust.Cast
+Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2)
+Bot1.Cancel
+? Stack.Count = 0
+? Bot1.Mana = {W}{B}{B}{B}{B}{G}
+Bot1.Hand.Consign to Dust.Cast
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+? Stack = Consign to Dust
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Memnite; Darksteel Citadel
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Consign to Dust; Black Lotus

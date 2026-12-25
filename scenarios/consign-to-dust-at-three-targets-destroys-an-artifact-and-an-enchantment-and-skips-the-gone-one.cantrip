@@ -1,0 +1,65 @@
+# Consign to Dust at three targets, Bot1's own Mox Pearl and Bot2's two Seals of Fire, costs {6}{G}{G}{G} (strive, CR 601.2f):
+# two Black Lotuses and three Moxen pay it exactly. A creature that is neither artifact nor enchantment is refused as a target.
+# Bot2 sacrifices one Seal in response, and the artifact and the other enchantment are destroyed (CR 608.2b, 701.8a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Consign to Dust
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Seal of Fire
+Seal of Fire
+Crimson Kobolds
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Seal of Fire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Seal of Fire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Consign to Dust.Cast
+! Bot1.Target(Bot2.Battlefield.Crimson Kobolds)
+Bot1.Target(Bot1.Battlefield.Mox Pearl; Bot2.Battlefield.Seal of Fire#1; Bot2.Battlefield.Seal of Fire#2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Seal of Fire#1.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Emerald; Mox Jet
+Bot2.Battlefield = Crimson Kobolds; Mox Ruby; Mox Ruby
+Bot2.Graveyard = Seal of Fire; Seal of Fire
+Bot1.Graveyard = Consign to Dust; Mox Pearl; Black Lotus; Black Lotus
