@@ -1,0 +1,36 @@
+# Walking Atlas has no timing restriction: on turn 4, Bot2's turn, the untapped Atlas (under Bot1's control since turn 1) puts
+# the Plains from hand onto the battlefield untapped, at Bot2's main phase. The ruling: this is not playing a land, so it is
+# allowed on an opponent's turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Walking Atlas
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Walking Atlas.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Walking Atlas.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Battlefield.Plains.Tapped = false
+? Bot1.LandsPlayed = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Walking Atlas.Tapped = true
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.LandsPlayed = 0
