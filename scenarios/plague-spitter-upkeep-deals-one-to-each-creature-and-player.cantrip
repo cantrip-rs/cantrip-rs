@@ -1,0 +1,33 @@
+# Plague Spitter (2/2): "At the beginning of your upkeep, Plague Spitter deals 1 damage to each creature and each player." Nothing
+# happens in Bot2's upkeep; in turn 3's Bot1's Memnite dies, the Spitter itself and Bot2's Phyrexian Walker (0/3) show 1 damage,
+# and each player takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Plague Spitter
+Memnite
+Island x17
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Spitter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 20
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Upkeep]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Plague Spitter.Damage = 1
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield = Plague Spitter

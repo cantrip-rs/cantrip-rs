@@ -1,0 +1,35 @@
+# Plague Spitter (2/2): "When Plague Spitter dies, it deals 1 damage to each creature and each player." Bot2's Bolt kills it on
+# turn 2: Bot1's Memnite dies, Bot2's Phyrexian Walker (0/3) shows 1 damage, and each player takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Plague Spitter
+Memnite
+Island x17
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Phyrexian Walker
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Spitter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Plague Spitter)
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Graveyard = Memnite; Plague Spitter; Black Lotus
+Bot2.Battlefield = Mountain; Phyrexian Walker
