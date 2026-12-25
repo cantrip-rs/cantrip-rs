@@ -1,0 +1,50 @@
+# Psychic Symbiont, three players: "target opponent" is not Bot1 itself (CR 115.1). Bot3 discards a card of its choice, and Bot1, not
+# Bot3, draws one: Divination, the top card of its library (CR 121.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Psychic Symbiont
+Swamp
+Swamp
+Swamp
+Divination
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Psychic Symbiont.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand = Swamp; Swamp; Swamp; Divination
+Bot2.Hand.Count = 7
+Bot3.Hand = Forest; Island; Island; Island; Island; Island
+Bot3.Graveyard = Memnite

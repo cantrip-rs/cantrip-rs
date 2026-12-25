@@ -1,0 +1,11 @@
+{
+  "name": "Psychic Symbiont",
+  "manaCost": "{4}{U}{B}",
+  "type": "Creature — Nightmare Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, target opponent discards a card and you draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
