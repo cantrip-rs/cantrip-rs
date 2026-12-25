@@ -1,0 +1,38 @@
+# Shadow of the Grave returns only cards cycled or discarded THIS turn. Duress makes Bot1 discard Lightning Bolt on turn 2; on turn 3 Shadow
+# (cast with Mox Jet and Swamp) finds nothing to return, so the Bolt stays in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Lightning Bolt
+Shadow of the Grave
+Island x10
+
+[Bot2 Deck]
+Duress
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Choose(Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shadow of the Grave.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Shadow of the Grave; Lightning Bolt
