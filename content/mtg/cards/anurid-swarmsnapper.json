@@ -1,0 +1,11 @@
+{
+  "name": "Anurid Swarmsnapper",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Frog Beast",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Reach (This creature can block creatures with flying.)\n{1}{G}: This creature can block an additional creature this turn.",
+  "keywords": [
+    "Reach"
+  ]
+}
