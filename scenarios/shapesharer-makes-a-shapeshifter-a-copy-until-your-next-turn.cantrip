@@ -1,0 +1,65 @@
+# Shapesharer: the first target must be a Shapeshifter, which Memnite is not. Shapesharer becomes a copy of Memnite; it still is one
+# on Bot2's turn, and itself again as Bot1's next turn begins (CR 611.2a). Then both targets are Shapesharer itself, which changes
+# nothing. A Cemetery Puca, a Shapeshifter without changeling, is a target too.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Shapesharer
+Memnite
+Black Lotus x3
+Cemetery Puca
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shapesharer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Shapesharer.Activate
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Shapesharer)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Memnite
+? Bot1.Battlefield.Memnite#1.Keywords = (absent)
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Memnite; Memnite
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Memnite; Shapesharer
+? Bot1.Battlefield.Shapesharer.Keywords = Changeling
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Shapesharer.Activate
+Bot1.Target(Bot1.Battlefield.Shapesharer)
+Bot1.Target(Bot1.Battlefield.Shapesharer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cemetery Puca.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Shapesharer.Activate
+Bot1.Target(Bot1.Battlefield.Cemetery Puca)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Memnite; Shapesharer
+Stack.Count = 0

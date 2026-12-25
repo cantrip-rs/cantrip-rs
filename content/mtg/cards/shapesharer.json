@@ -1,0 +1,11 @@
+{
+  "name": "Shapesharer",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Changeling (This card is every creature type.)\n{2}{U}: Target Shapeshifter becomes a copy of target creature until your next turn.",
+  "keywords": [
+    "Changeling"
+  ]
+}
