@@ -1631,6 +1631,14 @@ pub fn artifacts_you_control(q: &dyn Query, player: PlayerId) -> usize {
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Artifact)).count()
 }
 
+/// Metalcraft (CR 207.2c), "if you control three or more artifacts", as the condition of an ability: "you" is the ability's
+/// controller, and the artifacts are counted through the layers whenever the condition is asked. On an activated ability it is
+/// "activate only if" (CR 602.5b), on a triggered one the intervening "if" (CR 603.4). Mox Opal, Argent Sphinx and Bleak Coven
+/// Vampires print it. (A static ability's metalcraft is `statics::itself_with_metalcraft`.)
+pub fn metalcraft(q: &dyn Query, asker: &Asker) -> bool {
+    artifacts_you_control(q, asker.controller) >= 3
+}
+
 /// "If you control an enchantment": `player` controls at least one enchantment permanent now, its types read through the layers,
 /// whenever the caller asks: as Roadside Reliquary's second draw and Taken by Nightmares's scry resolve (CR 608.2c), and as
 /// Geistlight Snare's total cost is determined (CR 601.2f).
