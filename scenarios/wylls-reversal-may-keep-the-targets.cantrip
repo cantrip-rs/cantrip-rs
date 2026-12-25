@@ -1,0 +1,43 @@
+# "You may": Bot1 keeps the target both times, and is dealt 3 by the spell and 3 by the copy. Without a creature nothing is
+# added to the 15.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Wyll's Reversal
+Memnite
+Grizzly Bears
+Island x9
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x12
+
+[Dice]
+15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wyll's Reversal.Cast(Stack.Lightning Bolt)
+Bot1.Target()
+Bot1.Target()
+[Bot2.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 15
+Bot1.Life = 14
+Bot2.Life = 20

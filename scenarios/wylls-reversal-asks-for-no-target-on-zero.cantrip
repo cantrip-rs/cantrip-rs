@@ -1,0 +1,46 @@
+# Night Shift of the Living Dead makes a natural 1 a 0 for 1 life: on no row, so Bot1 is asked for no new target and
+# Lightning Bolt deals it 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Night Shift of the Living Dead
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Wyll's Reversal
+Island x9
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x12
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wyll's Reversal.Cast(Stack.Lightning Bolt)
+Bot1.Modes(Pay 1 life to make it 0)
+! Bot1.Target
+[Bot2.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 0 (natural 1)
+Bot1.Life = 16
+Bot2.Life = 20
