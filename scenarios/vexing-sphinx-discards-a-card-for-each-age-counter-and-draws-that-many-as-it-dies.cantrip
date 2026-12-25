@@ -1,0 +1,51 @@
+# Vexing Sphinx: "Cumulative upkeep—Discard a card" for each age counter (CR 702.24a): Bot1 chooses one card, then two at once.
+# At the third upkeep Bot1 has two cards and can't discard three: none is discarded, it dies with three age counters, and Bot1
+# draws three cards (CR 608.2h).
+
+[Bot1 Deck]
+Vexing Sphinx
+Gleemox x3
+Memnite
+Shock
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vexing Sphinx.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Shock)
+? Bot1.Graveyard = Shock
+? Bot1.Hand = Memnite; Murder
+? Bot1.Battlefield.Vexing Sphinx.Keywords = Flying
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Memnite; Murder)
+? Bot1.Graveyard = Murder; Memnite; Shock
+? Bot1.Hand = Island
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Vexing Sphinx; Murder; Memnite; Shock
+Bot1.Hand.Count = 6

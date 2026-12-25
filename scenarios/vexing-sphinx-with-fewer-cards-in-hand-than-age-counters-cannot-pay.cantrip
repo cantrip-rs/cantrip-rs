@@ -1,0 +1,33 @@
+# Vexing Sphinx: all of the cost is paid or none of it (CR 702.24a). With no card in hand at the first upkeep Bot1 can't discard
+# one: it is sacrificed unasked, and Bot1 draws a card for its one age counter.
+
+[Bot1 Deck]
+Vexing Sphinx
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vexing Sphinx.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Vexing Sphinx
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 2
