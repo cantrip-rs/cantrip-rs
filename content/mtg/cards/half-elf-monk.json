@@ -1,0 +1,11 @@
+{
+  "name": "Half-Elf Monk",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Elf Monk",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Vigilance\nStunning Strike — {1}{W}, {T}: Tap target creature.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
