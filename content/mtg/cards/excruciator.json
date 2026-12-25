@@ -1,0 +1,8 @@
+{
+  "name": "Excruciator",
+  "manaCost": "{6}{R}{R}",
+  "type": "Creature — Avatar",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Damage that would be dealt by this creature can't be prevented."
+}

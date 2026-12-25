@@ -1,0 +1,47 @@
+# Excruciator: "Damage that would be dealt by this creature can't be prevented" (CR 615.12), combat damage or not. Bushwhack makes it
+# fight Cho-Manno, Revolutionary, who prevents all damage dealt to him: the 7 is dealt all the same and he dies. The 2 he deals to
+# Excruciator is dealt too.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Excruciator
+Bushwhack
+Forest
+Mountain x20
+[Bot2 Deck]
+Plains
+Black Lotus
+Cho-Manno, Revolutionary
+Plains x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Excruciator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Cho-Manno, Revolutionary.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bushwhack.Cast
+Bot1.Modes(2)
+Bot1.Target(Excruciator)
+Bot1.Target(Bot2.Battlefield.Cho-Manno, Revolutionary)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+[Expect]
+Bot2.Graveyard = Cho-Manno, Revolutionary; Black Lotus
+Bot1.Battlefield.Excruciator.Damage = 2
