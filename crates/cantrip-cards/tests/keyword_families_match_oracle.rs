@@ -3,7 +3,7 @@ use cantrip_api::*;
 fn family(line:&str)->Option<KeywordFamily> {
     let line=line.trim_start();
     if line.starts_with("Cumulative upkeep") {Some(KeywordFamily::CumulativeUpkeep)}
-    else if line.starts_with("Rampage") {Some(KeywordFamily::Rampage)}
+    else if line.starts_with("Rampage") || line.starts_with("Trample; rampage") {Some(KeywordFamily::Rampage)}
     else if line.starts_with("Exploit") {Some(KeywordFamily::Exploit)} else {None}
 }
 #[test]

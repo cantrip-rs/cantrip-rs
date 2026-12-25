@@ -1,0 +1,59 @@
+# Varchild's War-Riders among three players: a Survivor for Bot3 on T4, then on T7 one for each opponent, chosen one at a time.
+# Blocked by Bot3's two Survivors, it is 4/5 (rampage 1), kills both and tramples for 2.
+
+[Bot1 Deck]
+Varchild's War-Riders
+Gleemox x2
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Bot3 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Varchild's War-Riders.Cast
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.ChoosePlayer(Bot3)
+? Bot3.Battlefield = Survivor Token
+? Bot3.Battlefield.Survivor Token.Power = 1
+? Bot3.Battlefield.Survivor Token.Colors = Red
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.ChoosePlayer(Bot2)
+Bot1.ChoosePlayer(Bot3)
+? Bot2.Battlefield = Survivor Token
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Varchild's War-Riders > Bot3)
+[T7 Bot1.DeclareBlockers]
+Bot3.Block(Survivor Token#1 > Varchild's War-Riders; Survivor Token#2 > Varchild's War-Riders)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Varchild's War-Riders.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.AssignDamage(Varchild's War-Riders > Survivor Token#1: 1; Varchild's War-Riders > Survivor Token#2: 1; Varchild's War-Riders > Bot3: 2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 18
+Bot3.Battlefield =
+Bot2.Battlefield = Survivor Token
+Bot1.Battlefield.Varchild's War-Riders.Counters.Age = 2
