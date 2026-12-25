@@ -1,0 +1,12 @@
+{
+  "name": "Firja, Judge of Valor",
+  "manaCost": "{2}{W}{B}{B}",
+  "type": "Legendary Creature — Angel Cleric",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying, lifelink\nWhenever you cast your second spell each turn, look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}

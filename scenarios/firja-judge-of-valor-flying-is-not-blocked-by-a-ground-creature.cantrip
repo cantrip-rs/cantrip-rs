@@ -1,0 +1,50 @@
+# Firja has flying (CR 702.9b): Bot2's Memnite, a creature without flying or reach, cannot block her on turn 3. The 2 damage goes through (18),
+# and lifelink gains Bot1 the same 2 (22).
+[Bot1 Deck]
+Firja, Judge of Valor
+Black Lotus
+Mox Pearl
+Mox Jet
+Island
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firja, Judge of Valor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Firja, Judge of Valor > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Firja, Judge of Valor)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
