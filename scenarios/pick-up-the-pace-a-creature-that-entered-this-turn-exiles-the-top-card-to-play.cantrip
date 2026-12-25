@@ -1,0 +1,62 @@
+# Pick Up the Pace: "Whenever a creature you control that entered this turn attacks, exile the top card of your library" and "You may
+# play cards exiled with this enchantment as long as you attacked this turn." Bot1's Monastery Swiftspear (haste) attacks on turn 3, the
+# turn it enters, and Forest is exiled and played that turn. On turn 5 it attacks again and exiles nothing. On turn 7 a second Swiftspear
+# exiles Mox Pearl; on turn 9 the Mox can be cast only once Bot1 has attacked.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Pick Up the Pace
+Monastery Swiftspear
+Monastery Swiftspear
+Mountain
+Mountain
+Island
+Forest
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pick Up the Pace.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Monastery Swiftspear.Cast
+Bot1.Attack(Monastery Swiftspear > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Forest
+[T3 Bot1.Main2]
+Bot1.Exile.Forest.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Monastery Swiftspear > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Monastery Swiftspear.Cast
+Bot1.Attack(Monastery Swiftspear#1 > Bot2; Monastery Swiftspear#2 > Bot2)
+[T7 Bot1.Main2]
+? Exile = Mox Pearl
+[T9 Bot1.Main1]
+! Bot1.Exile.Mox Pearl.Cast
+Bot1.Attack(Monastery Swiftspear#1 > Bot2)
+[T9 Bot1.Main2]
+Bot1.Exile.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false

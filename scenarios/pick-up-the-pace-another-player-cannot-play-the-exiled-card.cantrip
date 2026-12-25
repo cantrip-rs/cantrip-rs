@@ -1,0 +1,47 @@
+# Pick Up the Pace: "You may play cards exiled with this enchantment" is said to its controller alone. On turn 3 Bot1's Monastery Swiftspear exiles
+# Shock as it attacks. Bot2, with an untapped Mountain and priority, can't cast it; Bot1 can, for its {R}: the black mana of Mox Jet does not pay for it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Pick Up the Pace
+Monastery Swiftspear
+Mountain
+Mountain
+Mountain
+Island
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pick Up the Pace.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Monastery Swiftspear.Cast
+Bot1.Attack(Monastery Swiftspear > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Exile.Shock.Cast(Bot1)
+[T3 Bot1.Main2]
+! Bot1.Exile.Shock.Cast(Bot2; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Shock.Cast(Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Exile.Count = 0
