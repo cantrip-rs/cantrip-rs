@@ -1,0 +1,6 @@
+{
+  "name": "Shameless Charlatan",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Enchantment — Background",
+  "oracleText": "Commander creatures you own have \"{2}{U}: This creature becomes a copy of another target creature.\""
+}
