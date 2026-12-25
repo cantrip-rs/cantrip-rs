@@ -1,0 +1,88 @@
+# Illusionist's Gambit, two players. With the mana floating Bot1 can't cast it in its own declare blockers step on turn 3, nor on turn 6
+# as Bot2's Memnite is declared as an attacker. On turn 8 it can, once blockers are declared: both Memnites leave combat, unhurt, and
+# Bot2's untaps. In the additional combat phase it can't attack Bot1, so it needn't attack at all; Savannah Lions, which had not
+# attacked, may: 2 damage. On turn 10 Bot2's Memnite may attack Bot1 again.
+
+[Bot1 Deck]
+Illusionist's Gambit
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Memnite
+Forest
+Forest x14
+
+[Bot2 Deck]
+Memnite
+Plains
+Savannah Lions
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block()
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Illusionist's Gambit.Cast
+[T6 Bot2.Main1]
+? Bot2.Life = 19
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Illusionist's Gambit.Cast
+Bot1.Pass
+Bot1.Block()
+[T8 Bot2.Main1]
+? Bot1.Life = 19
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Memnite > Memnite)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Illusionist's Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+? Combat.Attackers =
+[T8 Bot2.EndCombat]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+Bot2.Pass
+Bot1.Pass
+? Step = Attackers
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block()
+[T8 Bot2.Main2]
+? Bot1.Life = 17
+[T10 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block()
+[T10 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Graveyard = Illusionist's Gambit
