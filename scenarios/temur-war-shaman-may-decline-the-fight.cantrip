@@ -1,0 +1,39 @@
+# "You may have it fight": Bot1 declines, and Memnite lives.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Temur War Shaman
+Island x2
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Memnite
+Swamp x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Temur War Shaman.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.#1.Activate(Ability: mana cost)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Grizzly Bears.FaceDown = (absent)

@@ -1,0 +1,47 @@
+# Temur War Shaman ({4}{G}{G}) manifests Grizzly Bears as it enters. On turn 3 Bot1 turns them up for {1}{G}: the trigger targets
+# Bot2's Memnite, Bot1 accepts and the Bears fight it (CR 701.14a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Temur War Shaman
+Island x2
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Memnite
+Swamp x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Temur War Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDownName = Grizzly Bears
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.#1.Activate(Ability: mana cost)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Battlefield.Temur War Shaman.Damage = 0
