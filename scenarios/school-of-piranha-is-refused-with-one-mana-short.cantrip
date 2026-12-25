@@ -1,0 +1,22 @@
+# School of Piranha costs {1}{U} (2 mana). On turn 1 only an Island is available: one mana, one short, so the cast is refused (Mana: short) and the
+# Piranha stays in hand.
+
+[Bot1 Deck]
+Island
+School of Piranha
+Swamp
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.School of Piranha.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 1
+Bot1.Hand.Count = 6
