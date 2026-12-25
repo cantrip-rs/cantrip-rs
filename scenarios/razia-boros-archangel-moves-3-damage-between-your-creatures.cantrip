@@ -1,0 +1,108 @@
+# Razia, Boros Archangel: "{T}: The next 3 damage that would be dealt to target creature you control this turn is dealt
+# to another target creature instead" (CR 614.9). {4}{R}{R}{W}{W} can't be paid with one red mana. Razia flies: Bot2's
+# Yoked Ox may block Memnite but not her. Bot1 casts Flame Slash (4 damage) at its own Yoked Ox. Bot2's Ox is refused as
+# the first target, and Bot1's Ox for both ("another", CR 115.3). From Bot1's Ox to Bot2's, 3 damage is moved and 1 is
+# dealt to Bot1's.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Mox Pearl x7
+Mox Ruby
+Yoked Ox
+Memnite
+Razia, Boros Archangel
+Mox Ruby x2
+Flame Slash
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Razia, Boros Archangel.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Razia, Boros Archangel.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Razia, Boros Archangel > Bot2; Memnite > Bot2)
+! Bot2.Block(Yoked Ox > Razia, Boros Archangel)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flame Slash.Cast(Bot1.Battlefield.Yoked Ox)
+Bot1.Battlefield.Razia, Boros Archangel.Activate
+! Bot1.Target(Bot2.Battlefield.Yoked Ox)
+Bot1.Target(Bot1.Battlefield.Yoked Ox)
+! Bot1.Target(Bot1.Battlefield.Yoked Ox)
+Bot1.Target(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Yoked Ox.Damage = 1
+Bot2.Battlefield.Yoked Ox.Damage = 3

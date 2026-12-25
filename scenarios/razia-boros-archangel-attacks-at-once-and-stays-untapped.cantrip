@@ -1,0 +1,99 @@
+# Razia, Boros Archangel (6/3) has haste and vigilance (CR 702.10b, 702.20b): cast on turn 1, she attacks at once, deals
+# Bot2 6, and is still untapped; {4}{R}{R}{W}{W} can't be paid with one white mana. Her {T} ability can be activated the
+# same turn, and lasts "this turn" (CR 611.2a): on Bot2's turn Flame Slash deals its 4 damage to Yoked Ox, which it
+# named, and none to Ornithopter.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x7
+Mox Pearl
+Ornithopter
+Razia, Boros Archangel
+Mox Pearl x2
+Yoked Ox
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Flame Slash
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Razia, Boros Archangel.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Razia, Boros Archangel.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Razia, Boros Archangel > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield.Razia, Boros Archangel.Tapped = false
+Bot1.Battlefield.Razia, Boros Archangel.Activate
+Bot1.Target(Bot1.Battlefield.Yoked Ox)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Razia, Boros Archangel.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Yoked Ox
+Bot1.Battlefield.Ornithopter.Damage = 0
