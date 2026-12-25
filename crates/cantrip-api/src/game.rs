@@ -1568,6 +1568,10 @@ pub trait Game: Query {
     /// event, so "whenever this deals damage" triggers once. Each entry is a source, a recipient and an amount; an effect
     /// that heals the damage already marked does not heal what the event itself dealt. How much each was dealt, in order.
     fn damage_together(&mut self, damage: &[(ObjectId, Target, u32)]) -> Vec<u32>;
+    /// `damage_together` of damage that "can't be prevented" (CR 615.12): no prevention effect applies to this event, whatever a
+    /// replacement effect makes of it (CR 616.1f), and those that would have are not used up. Damage dealt later may be prevented.
+    /// Volcano Hellion.
+    fn damage_together_unpreventable(&mut self, damage: &[(ObjectId, Target, u32)]) -> Vec<u32>;
     /// "[source] deals `amount` damage to [target]. Prevent `prevent` of that damage" (CR 608.2c, 615.1, 615.7): the later
     /// sentence modifies the damage the earlier one deals, so the two are one instruction. The prevention effect - the
     /// definition `card` lists `index`th in its `granted_preventions`, of damage whose source is `source`

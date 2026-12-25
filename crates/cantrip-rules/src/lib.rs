@@ -3954,6 +3954,21 @@ impl cantrip_api::Game for Cx<'_> {
         ops::damage_together(self, damage)
     }
 
+    fn damage_together_unpreventable(&mut self, damage: &[(ObjectId, Target, u32)]) -> Vec<u32> {
+        // CR 608.2c, 615.12: "The damage can't be prevented" modifies the damage the sentence before deals - one instruction, for
+        // which alone damage can't be prevented (`ops::damage_can_be_prevented`).
+        self.instruction(
+            |cx| {
+                let turn = cx.s().turn;
+                cx.st().update_turn(|t| t.no_prevention_turn = t.number);
+                let dealt = ops::damage_together(cx, damage);
+                cx.st().update_turn(|t| t.no_prevention_turn = turn.no_prevention_turn);
+                dealt
+            },
+            |_| true,
+        )
+    }
+
     fn damage_preventing(&mut self, source: ObjectId, target: Target, amount: u32, prevent: u32, card: CardId, index: u8) -> u32 {
         if prevent == 0 {
             return ops::damage(self, source, target, amount, false);
