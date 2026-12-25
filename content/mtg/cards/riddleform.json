@@ -1,0 +1,6 @@
+{
+  "name": "Riddleform",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a noncreature spell, you may have this enchantment become a 3/3 Sphinx creature with flying in addition to its other types until end of turn.\n{2}{U}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}

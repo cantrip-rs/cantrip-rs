@@ -1,0 +1,73 @@
+# Riddleform: "Whenever you cast a noncreature spell, you may have this enchantment become a 3/3 Sphinx creature with flying in addition to
+# its other types until end of turn." and "{2}{U}: Scry 1." Riddleform is cast for {1}{U} on turn 3. Casting Mox Pearl (a noncreature
+# spell that costs nothing) asks Bot1 whether to animate it: Bot1 accepts, so Riddleform is a 3/3 Sphinx flier that is still an
+# enchantment. On turn 5 the effect has ended; a second Mox Pearl is cast and Bot1 declines, so Riddleform stays a plain enchantment
+# (CR 603.2, 608.2d). The scry ability then costs {2}{U} from the three Islands and keeps the top card on top.
+
+[Bot1 Deck]
+Island
+Island
+Riddleform
+Mox Pearl
+Mox Pearl
+Island
+Island
+Forest
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Riddleform.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Riddleform.Power = 3
+? Bot1.Battlefield.Riddleform.Toughness = 3
+? Bot1.Battlefield.Riddleform.Subtypes = Sphinx
+? Bot1.Battlefield.Riddleform.Types = Enchantment; Creature
+? Bot1.Battlefield.Riddleform.Keywords = Flying
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Riddleform.Power = (absent)
+? Bot1.Battlefield.Riddleform.Types = Enchantment
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Riddleform.Power = (absent)
+? Bot1.Battlefield.Riddleform.Subtypes = (absent)
+? Bot1.Battlefield.Riddleform.Types = Enchantment
+? Bot1.Library.Top = Swamp
+Bot1.Battlefield.Riddleform.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp)
+? Bot1.Library.Top = Swamp
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Riddleform.Power = (absent)
+? Bot1.Battlefield.Riddleform.Types = Enchantment
+
+[Expect]
+Bot1.Battlefield.Riddleform.Types = Enchantment
+Bot1.Battlefield.Riddleform.Power = (absent)
