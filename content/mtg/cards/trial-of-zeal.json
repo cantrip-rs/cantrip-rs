@@ -1,0 +1,6 @@
+{
+  "name": "Trial of Zeal",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, it deals 3 damage to any target.\nWhen a Cartouche you control enters, return this enchantment to its owner's hand."
+}
