@@ -1,0 +1,37 @@
+# Maralen of the Mornsong: players can't draw, so Night's Whisper ("You draw two cards and you lose 2 life") draws nothing on turn 3
+# but still costs Bot1 its 2 life. Bot1 loses 3 on its draw step (17), then 2 more (15), and its hand is 3 Islands.
+
+[Bot1 Deck]
+Black Lotus
+Maralen of the Mornsong
+Mox Jet
+Night's Whisper
+Island x13
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Maralen of the Mornsong.Cast
+Bot1.Pass
+[T2 Bot2.Draw]
+Bot2.Search(Island)
+[T3 Bot1.Draw]
+Bot1.Search(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Night's Whisper.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot1.Hand.Count = 3
+Bot2.Life = 17

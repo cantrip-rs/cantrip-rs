@@ -1,0 +1,8 @@
+{
+  "name": "Maralen of the Mornsong",
+  "manaCost": "{1}{B}{B}",
+  "type": "Legendary Creature — Elf Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Players can't draw cards.\nAt the beginning of each player's draw step, that player loses 3 life, searches their library for a card, puts it into their hand, then shuffles."
+}
