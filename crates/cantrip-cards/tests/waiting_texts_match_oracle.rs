@@ -49,6 +49,7 @@ fn keyword_abilities() -> Vec<(&'static str, &'static str)> {
         (text(mobilize::SACRIFICE), "mobilize"),
         (text(myriad::EXILE), "myriad"),
         (text(paradigm::TRIGGER), "paradigm"),
+        (text(epic::TRIGGER), "epic"),
         (text(earthbend::RETURN), "earthbend"),
         (text(cipher::TRIGGER), "cipher"),
         (text(evoke::GIVEN_SACRIFICE), "evoke"),

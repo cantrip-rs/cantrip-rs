@@ -102,6 +102,7 @@ pub mod enduring;
 pub mod enlist;
 pub mod entwine;
 pub mod escalate;
+pub mod epic;
 pub mod fabricate;
 pub mod fading;
 pub mod ferocious;
