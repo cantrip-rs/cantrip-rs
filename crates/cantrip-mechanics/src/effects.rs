@@ -366,6 +366,16 @@ pub fn target_creature_gets_plus_x_x_for_creatures_you_control(g: &mut dyn Game,
     Ok(())
 }
 
+/// "Target creature gets +X/+X until end of turn, where X is the number of lands you control" (CR 608.2h, 611.2a): X is counted
+/// once, as the spell or ability resolves; with the target illegal nothing happens (CR 608.2b). Strength of Cedars and Rubblehulk's
+/// bloodrush ability print it.
+pub fn target_creature_gets_plus_x_x_for_lands_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let x = crate::lands_you_control(g, item.controller) as i32;
+    crate::pump(g, item.object, creature, x, x);
+    Ok(())
+}
+
 /// "Until end of turn, target creature gets +`P`/+`T` and gains 'When this creature dies, …'" (CR 611.2a, 613.1f): both are continuous
 /// effects of the resolving spell or ability on its first target, one instruction (CR 608.2b: nothing if it is no longer a legal
 /// target), the granted ability being the card's delayed ability `N`. Fake Your Own Death, Perigee Beckoner and Presumed Dead print it.
