@@ -1,0 +1,44 @@
+# Zimone, Mystery Unraveler: Evolving Wilds entering manifests dread; the Forest it fetches is the second time this turn, so Bot1 turns the
+# manifested Grizzly Bears up instead, for no cost.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Zimone, Mystery Unraveler
+Evolving Wilds
+Island x3
+Grizzly Bears
+Lightning Bolt
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zimone, Mystery Unraveler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Lightning Bolt)
+? Bot1.Battlefield..FaceDownName = Grizzly Bears
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(#1)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Grizzly Bears.FaceDown = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Count = 4

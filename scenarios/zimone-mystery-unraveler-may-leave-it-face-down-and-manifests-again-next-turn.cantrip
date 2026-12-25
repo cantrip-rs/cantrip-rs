@@ -1,0 +1,47 @@
+# The second time Bot1 turns nothing up. On turn 3 the first landfall of that turn manifests dread again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Zimone, Mystery Unraveler
+Evolving Wilds
+Island x3
+Grizzly Bears
+Lightning Bolt
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zimone, Mystery Unraveler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Lightning Bolt)
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Count: 0)
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield.Count = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Island)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.#2.FaceDown = true
+Bot1.Battlefield.Count = 6
