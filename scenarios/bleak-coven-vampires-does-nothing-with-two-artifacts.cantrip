@@ -1,0 +1,53 @@
+# Bleak Coven Vampires without metalcraft: on turn 5 Bot1 controls only two artifacts (Mox Jet, Sol Ring), so the enters trigger's
+# intervening "if" is false (CR 603.4) and nothing triggers. Both life totals stay at 20, and Ajani's Pridemate, which grows whenever Bot1
+# gains life, stays 2/2: a trigger aimed at Bot1 itself would leave 20 life too, but not the Pridemate.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Sol Ring
+Plains
+Ajani's Pridemate
+Bleak Coven Vampires
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Ajani's Pridemate.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bleak Coven Vampires.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+? Bot1.Life = 20
+[T6 Bot2.End]
+
+[Expect]
+Turn = 6
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Ajani's Pridemate.Power = 2
