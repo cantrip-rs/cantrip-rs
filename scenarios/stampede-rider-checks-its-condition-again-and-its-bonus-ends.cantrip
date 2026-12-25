@@ -1,0 +1,82 @@
+# Stampede Rider's "if you control a creature with power 4 or greater" is asked as the ability would trigger and again as it resolves
+# (CR 603.4). On turn 1 Memnite is 4/4 from Giant Growth, and Swords to Plowshares exiles it with the trigger on the stack: the Rider
+# stays 2/3. On turn 2 Bot2's Memnite is 4/4, but Bot1 does not control it: no trigger. On turn 3 Ornithopter is 3/5 from another Giant
+# Growth, power 3: no trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Stampede Rider
+Memnite
+Giant Growth
+Swords to Plowshares
+Giant Growth
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Memnite
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stampede Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Stampede Rider.Power = 2
+? Bot1.Battlefield.Stampede Rider.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+? Bot2.Battlefield.Memnite.Toughness = 4
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+? Stack.Count = 0
+? Bot1.Battlefield.Stampede Rider.Power = 2
+? Bot1.Battlefield.Stampede Rider.Toughness = 3
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Stampede Rider.Power = 2
+Bot1.Battlefield.Stampede Rider.Toughness = 3
