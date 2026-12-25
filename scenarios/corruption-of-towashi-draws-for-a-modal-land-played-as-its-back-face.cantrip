@@ -1,5 +1,6 @@
-# Corruption of Towashi: "enters transformed" is for transforming double-faced cards (its ruling). Barkchannel Pathway, a modal
-# double-faced card (CR 712.3), is played on turn 3 as its back face, the land Tidechannel Pathway, and the ability does not trigger.
+# Corruption of Towashi: any double-faced permanent that enters with its back face up "enters transformed" (CR 701.27h, 712.11a).
+# Barkchannel Pathway, a modal double-faced card (CR 712.3), is played on turn 3 as its back face, the land Tidechannel Pathway
+# (CR 712.9): the ability triggers, and Bot1 draws a card.
 
 [Bot1 Deck]
 Black Lotus
@@ -29,9 +30,12 @@ Bot1.Pass
 Bot2.Pass
 [T3 Bot1.Main1]
 Bot1.Hand.Barkchannel Pathway.Play(Ability: back face)
-? Stack.Count = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
 
 [Expect]
 Stack.Count = 0
 Bot1.Battlefield.Tidechannel Pathway.Types = Land
-Bot1.Hand = Island; Island
+Bot1.Hand = Island; Island; Island

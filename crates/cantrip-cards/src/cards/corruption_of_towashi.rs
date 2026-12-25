@@ -5,21 +5,15 @@ use cantrip_oracle as oracle;
 
 const MAY_DRAW_ONCE_EACH_TURN: Question = Question::new("Draw", "draw a card?", "Only once each turn", "Draw", "Don't draw");
 
-/// Whether an object on the battlefield is "transformed" as it stands (CR 712.11, the rulings): a transforming double-faced
-/// permanent with its back face up. A modal double-faced card played as its back face is not one.
-fn is_transformed(q: &dyn Query, id: ObjectId) -> bool {
-    let obj = q.obj(id);
-    let front = q.card(obj.card);
-    obj.transformed && front.back.is_some_and(|back| !front.back_land && !back.has_cost)
-}
-
-/// "Whenever a permanent you control transforms or a permanent you control enters transformed" (CR 701.27a, 712.11): turned over in
-/// either direction, or entering with its back face up. Not at all once its controller has chosen to draw with it this turn (CR
+/// "Whenever a permanent you control transforms or a permanent you control enters transformed" (CR 701.27a, 701.27h): turned over in
+/// either direction, or a double-faced permanent entering with its back face up, a modal one played as that face included (CR
+/// 712.9). The card's 2023-04-14 ruling, that modal ones can't enter transformed, is of the rules before they could transform (the
+/// 2025-09-19 rulings: "a change from previous rules"). Not at all once its controller has chosen to draw with it this turn (CR
 /// 603.2h). Only Corruption of Towashi prints it.
 fn yours_transforms_or_enters_transformed(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let transformed = match event {
         Event::Transformed { object, .. } => *object,
-        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && is_transformed(q, *new) => *new,
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.obj(*new).transformed => *new,
         _ => return None,
     };
     if q.controller(transformed) == me.controller && !done_this_turn(q, me) { Fired::PLAIN } else { None }
