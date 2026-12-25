@@ -1,0 +1,40 @@
+# School of Piranha {1}{U}, 3/3: "At the beginning of your upkeep, sacrifice this creature unless you pay {1}{U}." Turn 1: Island and Mox Pearl make U and W,
+# exactly {1}{U}, so the Piranha is cast. Turn 3 upkeep: the Island and the Pearl untap and pay {1}{U}, so the Piranha stays a 3/3.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+School of Piranha
+Swamp
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.School of Piranha.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.School of Piranha.Power = 3
+Bot1.Battlefield.School of Piranha.Toughness = 3
+Bot1.Graveyard =

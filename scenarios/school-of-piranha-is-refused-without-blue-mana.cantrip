@@ -1,0 +1,33 @@
+# School of Piranha {1}{U}: Mox Jet and Mox Pearl make two mana with no blue, so the cast is refused. At the turn 3 upkeep of a
+# Piranha that Black Lotus paid for, the same two sources cannot pay {1}{U} either, and it is sacrificed (CR 118.3, 118.12a).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+School of Piranha
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.School of Piranha.Cast(Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.School of Piranha.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = School of Piranha; Black Lotus
+Bot1.Battlefield = Mox Pearl; Mox Jet

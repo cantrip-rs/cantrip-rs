@@ -1,0 +1,8 @@
+{
+  "name": "School of Piranha",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Fish",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of your upkeep, sacrifice this creature unless you pay {1}{U}."
+}
