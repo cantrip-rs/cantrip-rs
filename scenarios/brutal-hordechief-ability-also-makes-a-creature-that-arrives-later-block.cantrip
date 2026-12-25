@@ -1,0 +1,60 @@
+# Brutal Hordechief's ability resolves in Bot1's main phase of turn 3, with no creature of Bot2's on the battlefield. Bot2 then flashes
+# in Briarpack Alpha (3/3): "creatures your opponents control block this turn if able" is a rule of the game for the turn (CR 611.2c), so
+# the Alpha must block too, and Bot1 chooses its block. The Alpha kills the Hordechief.
+
+[Bot1 Deck]
+Black Lotus
+Brutal Hordechief
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Briarpack Alpha
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Brutal Hordechief.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Brutal Hordechief.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Briarpack Alpha.Cast
+Bot2.Target(Bot2.Battlefield.Briarpack Alpha)
+Bot1.Attack(Brutal Hordechief > Bot2)
+! Bot1.Block(Count: 0)
+Bot1.Block(Briarpack Alpha > Brutal Hordechief)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot1.Graveyard = Brutal Hordechief; Black Lotus

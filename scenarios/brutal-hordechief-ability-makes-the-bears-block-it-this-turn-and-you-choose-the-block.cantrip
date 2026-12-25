@@ -1,0 +1,80 @@
+# Brutal Hordechief is cast on turn 1 with Black Lotus's black and a Swamp. On turn 9, with four Mountains and that Swamp for {3}{R/W}{R/W}
+# (the red of the Mountains), its ability makes Bot2's Grizzly Bears block it this turn, and Bot1 (you choose how they block) declares
+# the block. The Bears die to its 3 power, Bot2 loses 1 from the attack trigger (20 to 19) and Bot1 gains 1 (20 to 21).
+
+[Bot1 Deck]
+Black Lotus
+Brutal Hordechief
+Swamp
+Mountain x4
+Swamp x10
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Brutal Hordechief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Brutal Hordechief.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Brutal Hordechief > Bot2)
+! Bot1.Block(Count: 0)
+Bot1.Block(Grizzly Bears > Brutal Hordechief)
+? Combat.Blocks = Grizzly Bears > Brutal Hordechief
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot2.Graveyard = Grizzly Bears

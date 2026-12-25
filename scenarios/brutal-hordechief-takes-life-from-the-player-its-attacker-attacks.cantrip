@@ -1,0 +1,33 @@
+# In a game of three, Brutal Hordechief attacks Bot2 on turn 4 and Bot1's Memnite attacks Bot3. For each attacker "defending player" is the
+# player it attacks (CR 508.5): Bot2 loses 1 and 3, Bot3 loses 1 and 1, and Bot1 gains 2.
+
+[Bot1 Deck]
+Black Lotus
+Brutal Hordechief
+Swamp
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Brutal Hordechief.Cast
+
+[T4 Bot1.Main1]
+Bot1.Attack(Brutal Hordechief > Bot2; Memnite > Bot3)
+
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 16
+Bot3.Life = 18
