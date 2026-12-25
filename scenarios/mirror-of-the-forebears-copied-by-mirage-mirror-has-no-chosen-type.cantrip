@@ -1,0 +1,45 @@
+# Mirage Mirror becomes a copy of Mirror of the Forebears after that chose Construct. The copy did not enter with a choice (CR
+# 707.2, 607.2d), so its ability has no legal target; the original's has Memnite.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mirror of the Forebears
+Memnite
+Black Lotus
+Mirage Mirror
+Black Lotus x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mirror of the Forebears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirage Mirror.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Mirror of the Forebears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Mirror of the Forebears; Mirror of the Forebears
+! Bot1.Battlefield.Mirror of the Forebears#2.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mirror of the Forebears#1.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Memnite; Mirror of the Forebears

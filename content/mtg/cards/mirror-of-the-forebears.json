@@ -1,0 +1,6 @@
+{
+  "name": "Mirror of the Forebears",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "As this artifact enters, choose a creature type.\n{1}: Until end of turn, this artifact becomes a copy of target creature you control of the chosen type, except it's an artifact in addition to its other types."
+}
