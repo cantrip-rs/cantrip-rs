@@ -1,0 +1,6 @@
+{
+  "name": "Overburden",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player puts a nontoken creature onto the battlefield, that player returns a land they control to its owner's hand."
+}
