@@ -1,0 +1,68 @@
+# Malignant Growth among three players: on T5 Bot2 draws one card more for the one growth counter and is dealt 1 damage, on T6
+# Bot3 too, and after Bot1's next upkeep Bot2 draws two more for 2. Bot1's own draw step is as ever.
+
+[Bot1 Deck]
+Malignant Growth
+Gleemox x5
+Island
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Bot3 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Malignant Growth.Cast
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+? Bot2.Life = 20
+[T4 Bot1.Upkeep]
+Bot1.Triggers(growth counter; Cumulative upkeep)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Malignant Growth.Counters.Growth = 1
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 3
+[T5 Bot2.Main1]
+? Bot2.Hand.Count = 9
+? Bot2.Life = 19
+[T6 Bot3.Main1]
+? Bot3.Hand.Count = 9
+? Bot3.Life = 19
+[T7 Bot1.Upkeep]
+Bot1.Triggers(growth counter; Cumulative upkeep)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Hand.Count = 4
