@@ -1,0 +1,57 @@
+# Melek, Izzet Paragon: "You may cast instant and sorcery spells from the top of your library." Shows: on Bot2's turn 2 the sorcery
+# Divination on top is refused and so, on turn 3, is the creature card Grizzly Bears (CR 601.3); on Bot2's turn 4 the instant on top is cast.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Melek, Izzet Paragon
+Divination
+Grizzly Bears
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Melek, Izzet Paragon.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+? Bot1.Library.Top = Divination
+! Bot1.Library.Divination.Cast
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Grizzly Bears
+! Bot1.Library.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+? Bot1.Library.Top = Lightning Bolt
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot2.Life = 14
