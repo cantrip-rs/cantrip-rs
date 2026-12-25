@@ -1,0 +1,64 @@
+# Awe for the Guilds {2}{R} sorcery: "Monocolored creatures can't block this turn." (CR 105.2a, 611.2c). Bot1's Memnite (colorless) attacks on turn 3 after the Awe,
+# paid by the five moxen (the Ruby's red). Bot2's Grizzly Bears (green, monocolored) may not block; its Ornithopter (colorless, not monocolored) still may. Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Memnite
+Awe for the Guilds
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Awe for the Guilds.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 1
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+? Bot2.Life = 20
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Graveyard.Count = 1
+Stack.Count = 0
