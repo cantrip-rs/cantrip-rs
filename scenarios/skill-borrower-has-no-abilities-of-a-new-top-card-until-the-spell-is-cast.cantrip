@@ -1,0 +1,62 @@
+# Skill Borrower with Magus of the Future, {U}{U} in the pool. Grizzly Bears is cast from the top of the library, and Llanowar Elves
+# under it is not revealed until the Bears are cast (CR 401.5): Skill Borrower has no {T}: Add {G} to pay with, and the cast is
+# cancelled. With a fifth Gleemox paying the {G} the Bears are cast, the Elves are revealed, and Skill Borrower taps for {G}.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Skill Borrower
+Magus of the Future
+Gleemox
+Grizzly Bears
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Skill Borrower.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magus of the Future.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Grizzly Bears
+? Bot1.Mana = {U}{U}
+Bot1.Library.Grizzly Bears.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Library.Top = Grizzly Bears
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Library.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Llanowar Elves
+Bot1.Battlefield.Skill Borrower.Activate
+? Bot1.Mana = {U}{G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Skill Borrower.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Power = 2
