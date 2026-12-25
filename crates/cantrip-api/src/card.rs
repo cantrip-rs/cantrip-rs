@@ -3055,6 +3055,11 @@ pub enum LastingRuleKind {
     CantBeBlocked,
     /// The affected set can block this many additional attackers; u32::MAX means any number.
     AdditionalBlocks(u32),
+    /// "Can't be blocked by more than one creature" (CR 509.1b): a limit on each attacker the rule takes in, whichever creature
+    /// blocks it, read with the printed limits as blockers are declared, the smallest holding (`turn::maximum_blockers`). It is no
+    /// ability, unlike `Keyword::CantBeBlockedByMoreThanOne`, so the creature keeps it when it loses its abilities, and with menace
+    /// nothing can block it. Glorfindel, Dauntless Rescuer's "can't be blocked by more than one creature each combat this turn".
+    CantBeBlockedByMoreThanOne,
     /// "Attacks [this turn] if able" (CR 508.1d): one requirement for each such effect. The creature's controller still
     /// chooses what it attacks (the Goblin Diplomats ruling). Goblin Diplomats, Bident of Thassa.
     MustAttack,

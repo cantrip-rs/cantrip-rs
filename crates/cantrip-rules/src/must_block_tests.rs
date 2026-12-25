@@ -73,7 +73,7 @@ static MENACE: CardDef = creature("Must Block Test Menace", Keywords::of(&[Keywo
 static FLYER: CardDef = creature("Must Block Test Flyer", Keywords::of(&[Keyword::Flying]));
 static LONE: CardDef = creature("Must Block Test Lone", Keywords::of(&[Keyword::CantBeBlockedByMoreThanOne]));
 static LURE: CardDef = CardDef { block_requirements: &[lures], ..creature("Must Block Test Lure", Keywords::NONE) };
-static RULE_BAIT: CardDef = CardDef { name: "Must Block Test Rule Bait", lasting_rules: &[LastingRule { text: "Creatures must be blocked this turn if able.", rule: LastingRuleKind::MustBeBlocked, applies: affected_creatures }], ..CardDef::BLANK };
+static RULE_BAIT: CardDef = CardDef { name: "Must Block Test Rule Bait", lasting_rules: &[LastingRule { text: "Creatures must be blocked this turn if able.", rule: LastingRuleKind::MustBeBlocked, applies: affected_creatures }, LastingRule { text: "Creatures can't be blocked by more than one creature this turn.", rule: LastingRuleKind::CantBeBlockedByMoreThanOne, applies: affected_creatures }], ..CardDef::BLANK };
 fn affected_others(q: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool { about != Target::Object(id) && q.chars(id).is(CardType::Creature) }
 static RULE_LURE: CardDef = CardDef { name: "Must Block Test Rule Lure", lasting_rules: &[LastingRule { text: "All creatures able to block target creature this turn do so.", rule: LastingRuleKind::MustBlockTheOneNamed, applies: affected_others }], ..CardDef::BLANK };
 static BAIT: CardDef = CardDef { must_be_blocked: &[must_be_blocked], ..creature("Must Block Test Bait", Keywords::NONE) };
@@ -421,6 +421,41 @@ fn a_resolved_rule_that_creatures_must_be_blocked_is_one_requirement_on_each_att
     let (mut g, ids) = game(&[(&FLYER, P0), (&BEAR, P1)]);
     let card = g.cards.id_of(&RULE_BAIT);
     put_block_effect(&mut g, ids[0], ids[0], EffectKind::LastingRule { card, index: 0, about: Target::None, value: 0 });
+    assert!(attack(&mut g, &[], &[ids[0]]).is_none());
+}
+
+/// A resolved "can't be blocked by more than one creature this turn" (CR 509.1b, `LastingRuleKind::CantBeBlockedByMoreThanOne`): each
+/// attacker it takes in may have one blocker and not two, two such effects allow no fewer, the limit stays when the attacker loses its
+/// abilities, it leaves one legal block where the attacker must be blocked as well, and with menace nothing can block.
+#[test]
+fn a_resolved_rule_that_creatures_cant_be_blocked_by_more_than_one_allows_one_blocker() {
+    let limit = |g: &mut Game, id| {
+        let card = g.cards.id_of(&RULE_BAIT);
+        put_block_effect(g, id, id, EffectKind::LastingRule { card, index: 1, about: Target::None, value: 0 });
+    };
+    let (mut g, ids) = game(&[(&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
+    let (a, x, y) = (ids[0], ids[1], ids[2]);
+    let ask = declare(&mut g, &[], &[a]);
+    assert!(legal(&g, &ask, &[(x, a), (y, a)]));
+
+    for (effects, lost) in [(1usize, false), (2, false), (1, true)] {
+        let (mut g, ids) = game(&[(&BEAR, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
+        let (a, b, x, y) = (ids[0], ids[1], ids[2], ids[3]);
+        for _ in 0..effects { limit(&mut g, a); }
+        if lost { put_block_effect(&mut g, a, a, EffectKind::LoseAllAbilities); }
+        let ask = declare(&mut g, &[], &[a, b]);
+        assert!(!legal(&g, &ask, &[(x, a), (y, a)]) && !legal(&g, &ask, &[(x, b), (y, b)]));
+        assert!(legal(&g, &ask, &[]) && legal(&g, &ask, &[(x, a)]) && legal(&g, &ask, &[(x, a), (y, b)]));
+    }
+
+    let (mut g, ids) = game(&[(&BAIT, P0), (&BEAR, P1), (&BEAR, P1)]);
+    let (bait, x, y) = (ids[0], ids[1], ids[2]);
+    limit(&mut g, bait);
+    let ask = declare(&mut g, &[], &[bait]);
+    assert!(!legal(&g, &ask, &[]) && !legal(&g, &ask, &[(x, bait), (y, bait)]) && legal(&g, &ask, &[(y, bait)]));
+
+    let (mut g, ids) = game(&[(&MENACE_BAIT, P0), (&BEAR, P1), (&BEAR, P1)]);
+    limit(&mut g, ids[0]);
     assert!(attack(&mut g, &[], &[ids[0]]).is_none());
 }
 
