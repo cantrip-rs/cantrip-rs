@@ -1,0 +1,54 @@
+# Alabaster Dragon ({4}{W}{W}, "When this creature dies, shuffle it into its owner's library."): the same turns as Angel of
+# Fury: cast on turn 5 with Black Lotus (white) and three Plains; destroyed on turn 6. The shuffle is mandatory, so there is
+# no choice to make, and the library holds nine cards (eight Plains and the Dragon).
+
+[Bot1 Deck]
+Black Lotus
+Alabaster Dragon
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alabaster Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alabaster Dragon.Keywords = Flying
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Alabaster Dragon)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Library.Count = 9
+Bot1.Shuffles = 1
+Bot1.Graveyard = Black Lotus
