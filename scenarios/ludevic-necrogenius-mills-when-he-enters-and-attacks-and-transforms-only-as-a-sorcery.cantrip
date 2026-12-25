@@ -1,0 +1,56 @@
+# Ludevic, Necrogenius mills a card when he enters and when he attacks. With a creature card in the graveyard and the mana to pay,
+# his ability is refused during combat and allowed in the second main phase: "activate only as a sorcery" (CR 307.5).
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Ludevic, Necrogenius
+Black Lotus x4
+Memnite
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ludevic, Necrogenius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ludevic, Necrogenius > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Ludevic, Necrogenius.Activate(X: 1)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ludevic, Necrogenius.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Ludevic, Necrogenius.Activate(X: 1)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Olag, Ludevic's Hubris
+Bot1.Battlefield.Olag, Ludevic's Hubris.Types = Artifact; Creature
+Bot1.Battlefield.Olag, Ludevic's Hubris.Power = 5
+Exile.Count = 1

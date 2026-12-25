@@ -1,0 +1,65 @@
+# Ludevic, Necrogenius enters and mills Memnite; Sweet Oblivion mills Hill Giant, Phyrexian Walker and two Islands. With X = 2 Bot1
+# pays {2}{U}{U}{B}{B} and exiles two creature cards, no more and no fewer. As he transforms, Olag becomes a copy of the exiled Hill
+# Giant he chooses, except he is Olag, a legendary 4/4 blue and black Zombie Giant besides (CR 701.27i, 707.9b), and gets two +1/+1
+# counters. The copy lasts (CR 611.2a).
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Ludevic, Necrogenius
+Black Lotus
+Sweet Oblivion
+Black Lotus x2
+Memnite
+Hill Giant
+Phyrexian Walker
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ludevic, Necrogenius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Memnite.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sweet Oblivion.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Ludevic, Necrogenius.Activate(X: 2)
+! Bot1.Battlefield.Ludevic, Necrogenius.Activate(X: 0)
+! Bot1.Choose(Memnite; Hill Giant; Phyrexian Walker)
+! Bot1.Choose(Island)
+Bot1.Choose(Memnite; Hill Giant)
+? Bot1.Mana = {U}{U}{U}{B}{B}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Hill Giant)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Olag, Ludevic's Hubris
+Bot1.Battlefield.Olag, Ludevic's Hubris.Transformed = true
+Bot1.Battlefield.Olag, Ludevic's Hubris.Power = 6
+Bot1.Battlefield.Olag, Ludevic's Hubris.Toughness = 6
+Bot1.Battlefield.Olag, Ludevic's Hubris.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Olag, Ludevic's Hubris.Subtypes = Giant; Zombie
+Bot1.Battlefield.Olag, Ludevic's Hubris.Supertypes = Legendary
+Bot1.Battlefield.Olag, Ludevic's Hubris.Colors = Black; Blue; Red
+Exile.Count = 2
