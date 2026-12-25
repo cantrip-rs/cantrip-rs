@@ -1,0 +1,65 @@
+# Suppressor Skyguard's prevention lasts for one combat, not the turn. World at War gives Bot2 a second combat on turn 5: in the
+# first Bot2 attacks Bot1 alone and the damage is prevented; in the second Bot2 attacks Bot1 and Bot3, nothing triggers, and Goblin
+# Piker's 2 reaches Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Suppressor Skyguard
+Island x10
+
+[Bot2 Deck]
+Memnite
+Goblin Piker
+Black Lotus
+Mox Ruby
+Mox Ruby
+World at War
+Mountain
+Black Lotus
+Mountain x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Suppressor Skyguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Attack(Goblin Piker > Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T5 Bot2.Main2]
+? Bot1.Life = 20
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.World at War.Cast
+Bot2.Attack(Goblin Piker > Bot1; Memnite > Bot3)
+? Turn = 5
+? Stack.Count = 0
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 18
+Bot3.Life = 19
