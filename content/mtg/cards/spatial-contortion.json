@@ -1,0 +1,6 @@
+{
+  "name": "Spatial Contortion",
+  "manaCost": "{1}{C}",
+  "type": "Instant",
+  "oracleText": "({C} represents colorless mana.)\nTarget creature gets +3/-3 until end of turn."
+}
