@@ -1,0 +1,11 @@
+{
+  "name": "Ornitharch",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Archon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nTribute 2 (As this creature enters, an opponent of your choice may put two +1/+1 counters on it.)\nWhen this creature enters, if tribute wasn't paid, create two 1/1 white Bird creature tokens with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

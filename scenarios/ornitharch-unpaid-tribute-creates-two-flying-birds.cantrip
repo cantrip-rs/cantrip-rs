@@ -1,0 +1,38 @@
+# Ornitharch: Bot2 does not pay, so Bot1 creates two 1/1 white Bird creature tokens with flying, and Ornitharch stays a 3/3.
+
+[Bot1 Deck]
+Ornitharch
+Black Lotus
+Mox Pearl
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ornitharch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Plains; Mox Pearl; Ornitharch; Bird Token; Bird Token
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#1.Toughness = 1
+Bot1.Battlefield.Bird Token#1.Colors = White
+Bot1.Battlefield.Bird Token#1.Keywords = Flying
+Bot1.Battlefield.Ornitharch.Power = 3
+Bot1.Battlefield.Ornitharch.Toughness = 3
