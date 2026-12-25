@@ -1,0 +1,138 @@
+# Ascent of the Worthy. {1}{W}{B} can't be paid without black. I (turn 3): Bot1 can't choose Bot2's Memnite (CR 608.2d)
+# and chooses Yoked Ox (0/4). On Bot2's turn Shock at Bot1's Memnite is dealt to the Ox (CR 614.9), and Shock at Bot1,
+# no creature, to Bot1. II (turn 5): the first effect has ended, and Bot1 chooses Memnite, which dies of Bot2's Shock at
+# the Ox. III (turn 7): an instant card and Bot2's Ornithopter are refused; Memnite returns with a flying counter (CR
+# 122.1b), a Construct Angel Warrior. It enters as an Angel (CR 611.2e), so Bot1's Seraph Sanctuary, whose own entry gained 1
+# life, gains 1 more.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x2
+Mox Pearl
+Memnite
+Ornithopter
+Shock
+Yoked Ox
+Mox Pearl
+Ascent of the Worthy
+Mox Jet
+Seraph Sanctuary
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x3
+Memnite
+Ornithopter
+Shock x4
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ascent of the Worthy.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ascent of the Worthy.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Yoked Ox.Damage = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T5 Bot1.Main1]
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Seraph Sanctuary.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Ornithopter; Shock
+[T7 Bot1.Main1]
+! Bot1.Target(Shock)
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Memnite.Counters.Flying = 1
+Bot1.Battlefield.Memnite.Subtypes = Angel; Construct; Warrior
+Bot1.Battlefield.Yoked Ox.Damage = 0
+Bot1.Life = 20
