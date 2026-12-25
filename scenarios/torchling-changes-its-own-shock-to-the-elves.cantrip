@@ -1,0 +1,54 @@
+# Bot1 casts Shock at Torchling, the one creature it targets, and Torchling's "{R}: Change the target of target spell that targets only
+# this creature" changes that Shock's target to Bot2's Llanowar Elves, chosen by Bot1 as the new target. The Elves die; Torchling, which
+# the Shock would have dealt 2 to, is undamaged and still on the battlefield, and Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Torchling
+Shock
+Mountain x17
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Torchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Torchling)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Torchling.Activate(Ability: change the target of target spell; Stack.Shock)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot2.Life = 20

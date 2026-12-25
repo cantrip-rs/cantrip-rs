@@ -1,0 +1,53 @@
+# Torchling ({3}{R}{R}, 3/3) is cast on turn 3 with Black Lotus's red and two Mountains. On turn 5 it attacks an empty board, so it hits
+# Bot2 for 3 (20 to 17) and stays tapped. In the second main phase Bot1 pays {R} for its "{R}: Untap this creature" ability and it untaps.
+
+[Bot1 Deck]
+Black Lotus
+Torchling
+Mountain x17
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Torchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Torchling > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Torchling.Tapped = true
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Torchling.Activate(Ability: Untap this creature)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Torchling.Tapped = false
