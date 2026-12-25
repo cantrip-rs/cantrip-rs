@@ -1,0 +1,44 @@
+# Fathom Trawl: "reveal ... until you reveal three nonland cards ... put the rest of the revealed cards on the bottom of your library in any order"
+# (CR 701.20a, 401.4). Bot1 takes Sol Ring, Memnite and Juggernaut and puts the Forest and the Island under the rest as Island then Forest. The
+# Ornithopter, below the third nonland card, is not revealed and is now on top.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Fathom Trawl
+Swamp x3
+Sol Ring
+Forest
+Memnite
+Island
+Juggernaut
+Ornithopter
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fathom Trawl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Forest)
+
+[Expect]
+Stack.Count = 0
+Bot1.Library = Ornithopter; Plains; Island; Forest
+Bot1.Hand = Swamp; Swamp; Swamp; Sol Ring; Memnite; Juggernaut
+Bot1.Shuffles = 0
