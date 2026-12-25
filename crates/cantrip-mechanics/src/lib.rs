@@ -108,6 +108,7 @@ pub mod for_mirrodin;
 pub mod forage;
 pub mod delayed;
 pub mod effects;
+pub mod forecast;
 pub mod foretell;
 pub mod freerunning;
 pub mod frenzy;
@@ -336,7 +337,7 @@ pub fn this_has_a_plus_one_counter(q: &dyn Query, asker: &Asker) -> bool {
 }
 
 /// "Activate only during your upkeep" (CR 602.5b): the ability's controller is the active player and the step is the
-/// upkeep. Life Chisel and Life Matrix print it.
+/// upkeep. Life Chisel and Life Matrix print it, and every forecast ability has it (CR 702.57b, `forecast`).
 pub fn your_upkeep(q: &dyn Query, asker: &Asker) -> bool {
     q.state().turn.active == asker.controller && q.state().turn.step() == Step::Upkeep
 }
@@ -1415,7 +1416,7 @@ pub fn choose_color_among(g: &mut dyn Game, player: PlayerId, source: ObjectId, 
 
 /// "The color or colors of your choice" (CR 105.1, 608.2d): one to five of the five colors, asked of `player` in one question.
 /// The options are `card`'s first five `labels`, in the order white, blue, black, red, green (color names that are options
-/// of the choice, not words of the card's rules text). Dream Coat and Shyft print it.
+/// of the choice, not words of the card's rules text). Dream Coat, Govern the Guildless and Shyft print it.
 pub fn choose_one_or_more_colors(g: &mut dyn Game, player: PlayerId, source: ObjectId, card: CardId) -> Result<ColorSet, Suspend> {
     let Answer::Modes(picked) = g.ask(
         player,

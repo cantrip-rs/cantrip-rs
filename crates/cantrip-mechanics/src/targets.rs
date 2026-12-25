@@ -434,6 +434,14 @@ pub fn creature_you_control_other_than_that_creature(q: &dyn Query, asker: &Aske
 /// Tap and Coordinated Clobbering print it.
 pub const UNTAPPED_CREATURE_YOU_CONTROL: TargetSpec = target(untapped_creature_you_control_filter);
 
+fn untapped_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.obj(id).tapped)
+}
+
+/// "Target untapped creature" (CR 115.1, 608.2b): any player's, untapped when chosen and, legality being checked again on
+/// resolution, still untapped then. Traitor's Roar, Backlash and Asphyxiate print it.
+pub const UNTAPPED_CREATURE: TargetSpec = target(untapped_creature_filter);
+
 /// "Target creature you own": a creature on the battlefield whose owner is the caster, whoever controls it (CR 108.3, 115.1).
 /// The Eagles Are Coming! and Northampton Farm print it.
 pub fn creature_you_own_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -2162,6 +2170,14 @@ fn creature_card_with_mana_value_3_or_less_in_your_graveyard_filter(q: &dyn Quer
 /// "Target creature card with mana value 3 or less from your graveyard". Unearth, Helping Hand, Carnage, Crimson Chaos,
 /// Call a Surprise Witness and Leonardo's Technique print it.
 pub const CREATURE_CARD_WITH_MANA_VALUE_3_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_with_mana_value_3_or_less_in_your_graveyard_filter);
+
+fn creature_card_with_mana_value_1_or_less_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Creature], 1)
+}
+
+/// "Target creature card with mana value 1 or less from your graveyard" (CR 115.1, 202.3). Eddie Brock and Proclamation of
+/// Rebirth print it.
+pub const CREATURE_CARD_WITH_MANA_VALUE_1_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_with_mana_value_1_or_less_in_your_graveyard_filter);
 
 fn creature_card_with_mana_value_2_or_less_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Creature], 2)

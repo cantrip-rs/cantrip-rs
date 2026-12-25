@@ -3,16 +3,6 @@ use cantrip_mechanics::triggers::{self, THIS_ENTERS};
 use cantrip_mechanics::{effects, hand, history, select, targets};
 use cantrip_oracle as oracle;
 
-fn creature_card_with_mana_value_1_or_less_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Creature], 1)
-}
-
-/// "Return target creature card with mana value 1 or less from your graveyard to the battlefield" (CR 400.7, 608.2b): under its
-/// owner's control, and nothing happens if the target is no longer there.
-fn return_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::return_first_target_to_battlefield(g, item)
-}
-
 /// "Whenever Venom attacks, you may sacrifice another creature. If you do, draw X cards, then you may put a permanent card with
 /// mana value X or less from your hand onto the battlefield, where X is the sacrificed creature's mana value." (CR 701.21a,
 /// 608.2c, 608.2h, 202.3.) X is the mana value the creature last had on the battlefield; the hand is judged after the draw, a
@@ -42,10 +32,10 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             THIS_ENTERS,
-            return_target,
+            effects::return_first_target_to_battlefield,
             "When Eddie Brock enters, return target creature card with mana value 1 or less from your graveyard to the battlefield.",
         )
-        .targets(&[target(creature_card_with_mana_value_1_or_less_in_your_graveyard)]),
+        .targets(&[targets::CREATURE_CARD_WITH_MANA_VALUE_1_OR_LESS_IN_YOUR_GRAVEYARD]),
         ability(cost("{3}{B}{R}{G}"), effects::transform_self, "{3}{B}{R}{G}: Transform Eddie Brock. Activate only as a sorcery.").sorcery_speed(),
     ],
     back: Some(&BACK),
