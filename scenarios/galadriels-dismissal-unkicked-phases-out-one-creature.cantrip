@@ -1,0 +1,42 @@
+# Galadriel's Dismissal, not kicked, for {W}: "Target creature phases out." Any creature will do, its caster's own too;
+# Bot2's Island is refused. Only Bot1's Memnite phases out, its Ornithopter stays.
+
+[Bot1 Deck]
+Gleemox
+Memnite
+Ornithopter
+Galadriel's Dismissal
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Galadriel's Dismissal.Cast
+! Bot1.Target(Bot2.Battlefield.Island)
+! Bot1.Target(Bot2)
+Bot1.Target(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Memnite
+? Bot1.Battlefield = Gleemox; Ornithopter
+[T5 Bot1.Upkeep]
+
+[Expect]
+Turn = 5
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield = Gleemox; Ornithopter; Memnite
