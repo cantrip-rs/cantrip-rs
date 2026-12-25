@@ -1,0 +1,8 @@
+{
+  "name": "Seeker of Skybreak",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Untap target creature."
+}
