@@ -1,0 +1,48 @@
+# Painsmith {1}{B}, 2/1: whenever you cast an artifact spell, you may have target creature get +2/+0 and gain deathtouch until end of turn. Bot1 casts
+# Black Lotus and Painsmith on turn 1 (Lotus for three black). On turn 3 Bot1 casts Mox Jet (an artifact) and accepts the may: its only creature,
+# Painsmith, is 4/1 with deathtouch for turn 3, and back to 2/1 without it on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Painsmith
+Mox Jet
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Hand.Painsmith.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Painsmith.Power = 2
+? Bot1.Battlefield.Painsmith.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Painsmith.Power = 4
+? Bot1.Battlefield.Painsmith.Toughness = 1
+? Bot1.Battlefield.Painsmith.Keywords = Deathtouch
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Painsmith.Power = 2
+? Bot1.Battlefield.Painsmith.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Painsmith.Power = 2
+Bot1.Battlefield.Painsmith.Toughness = 1
+Bot1.Battlefield.Painsmith.Keywords = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Painsmith",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast an artifact spell, you may have target creature get +2/+0 and gain deathtouch until end of turn."
+}
