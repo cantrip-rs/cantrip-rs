@@ -1,0 +1,52 @@
+# Turn 1's 1 exiled Shock, and its copy wasn't cast. On turn 3 Lightning Bolt is exiled and 20 copies both cards: each copy is
+# cast for nothing, 5 damage. Both cards stay exiled, copied again if another 20 comes.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Island
+Shock
+Wizard's Spellbook
+Lightning Bolt
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Wizard's Spellbook.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wizard's Spellbook.Cast
+? Bot1.Mana = {R}
+Bot1.Battlefield.Wizard's Spellbook.Activate(Bot1.Graveyard.Shock)
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Wizard's Spellbook.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 1; d20: 20
+Bot2.Life = 10
+Exile = Lightning Bolt; Shock

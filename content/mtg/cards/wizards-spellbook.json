@@ -1,0 +1,6 @@
+{
+  "name": "Wizard's Spellbook",
+  "manaCost": "{5}{U}{U}",
+  "type": "Artifact — Book",
+  "oracleText": "{T}: Exile target instant or sorcery card from a graveyard. Roll a d20. Activate only as a sorcery.\n1—9 | Copy that card. You may cast the copy.\n10—19 | Copy that card. You may cast the copy by paying {1} rather than paying its mana cost.\n20 | Copy each card exiled with this artifact. You may cast any number of the copies without paying their mana costs."
+}
