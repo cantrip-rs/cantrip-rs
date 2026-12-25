@@ -1,0 +1,70 @@
+# Infest kills Bot1's three Memnites on turn 1, so Kuon flips at that turn's end step. Kuon's Essence then has the player whose upkeep it
+# is sacrifice: nothing from Bot2 on turn 3, Bot1's upkeep, and one creature on turn 4, Bot2's own. Bot2, not Bot1, chooses which (CR
+# 701.21a): Ornithopter goes and Merfolk Looter stays.
+
+[Bot1 Deck]
+Black Lotus x2
+Kuon, Ogre Ascendant
+Infest
+Memnite x3
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Merfolk Looter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Kuon, Ogre Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infest.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kuon, Ogre Ascendant.Power = 0
+? Bot1.Battlefield.Kuon, Ogre Ascendant.Toughness = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Kuon's Essence.Flipped = true
+? Bot1.Battlefield.Kuon's Essence.Types = Enchantment
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Merfolk Looter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Merfolk Looter.Power = 1
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Ornithopter)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Merfolk Looter.Power = 1
