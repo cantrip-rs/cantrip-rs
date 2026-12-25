@@ -1,0 +1,68 @@
+# Sharkey, Tyrant of the Shire: "Activated abilities of lands your opponents control can't be activated unless they're mana
+# abilities. Sharkey has all activated abilities of lands your opponents control except mana abilities. Mana of any type can be
+# spent to activate Sharkey's abilities." On turn 4 Bot2 can't make a Human with its Castle Ardenvale but can tap it for {W} (CR
+# 602.5, 605.1a). On turn 5 Bot1 makes the Human with Sharkey, paying {2}{W}{W} with four black mana and tapping Sharkey, not
+# the Castle. Sharkey has neither Ardenvale's mana ability nor anything of Bot1's own Castle Embereth, and that land's ability
+# is not barred: it gives Sharkey +1/+0.
+
+[Bot1 Deck]
+Gleemox x5
+Sharkey, Tyrant of the Shire
+Castle Embereth
+Gleemox x2
+Swamp x18
+
+[Bot2 Deck]
+Castle Ardenvale
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Sharkey, Tyrant of the Shire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Castle Embereth.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Castle Ardenvale.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+! Bot2.Battlefield.Castle Ardenvale.Activate(Ability: Create a 1/1)
+Bot2.Battlefield.Castle Ardenvale.Activate
+? Bot2.Mana = {W}
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sharkey, Tyrant of the Shire.Activate(Ability: Add {W})
+! Bot1.Battlefield.Sharkey, Tyrant of the Shire.Activate(Ability: Creatures you control get)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Sharkey, Tyrant of the Shire.Activate(Ability: Create a 1/1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Token.Power = 1
+? Bot1.Battlefield.Sharkey, Tyrant of the Shire.Tapped = true
+? Bot2.Battlefield.Castle Ardenvale.Tapped = true
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Castle Embereth.Activate(Ability: Creatures you control get)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sharkey, Tyrant of the Shire.Power = 3
+Bot1.Battlefield.Human Token.Power = 2
