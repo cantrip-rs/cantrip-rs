@@ -1,0 +1,64 @@
+# Each time Bot1 pays for Hibernation's End they may search for a creature card with mana value equal to its age counters:
+# Savannah Lions at one, not the Memnite, the Bears or Sol Ring; at two the search is turned down, and the library isn't shuffled. Unpaid
+# on T7, nothing triggers.
+
+[Bot1 Deck]
+Hibernation's End
+Gleemox x5
+Island
+Island x6
+Savannah Lions
+Grizzly Bears
+Memnite
+Sol Ring
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hibernation's End.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Memnite)
+! Bot1.Search(Sol Ring)
+Bot1.Search(Savannah Lions)
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+? Bot1.Shuffles = 1
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Shuffles = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hibernation's End = (absent)
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Shuffles = 1

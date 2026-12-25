@@ -1,0 +1,74 @@
+# Bot1 pays Braid of Fire's cumulative upkeep and Hibernation's End's: only the second lets them search. In response Vampire
+# Hexmage removes the age counter, and as the ability resolves the number is 0 (CR 608.2h): Memnite is found, not Savannah Lions.
+
+[Bot1 Deck]
+Hibernation's End
+Gleemox x5
+Braid of Fire
+Island
+Island
+Savannah Lions
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Vampire Hexmage
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hibernation's End.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Vampire Hexmage.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Hibernation's End)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hibernation's End.Counters.Age = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Savannah Lions)
+Bot1.Search(Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Braid of Fire.Cast
+[T5 Bot1.Upkeep]
+Bot1.Triggers(Hibernation's End; Braid of Fire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Braid of Fire.Counters.Age = 1
+Stack.Count = 0
