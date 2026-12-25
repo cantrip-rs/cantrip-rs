@@ -122,7 +122,8 @@ core-feature agents and review agents run on Opus. Agents read only what their w
    stacked as a new Card commit costs the reviewer a restructuring round; the reviewer confirms the fix the same
    way, with a fresh token, and fixes any test-only remainder itself. **The reviewer's verdict is final:** the
    coordinator lands on it and does not review the card a second time - it reads the report for what it must act on
-   (a code finding to dispatch, a core gap, a question only the user can answer) and checks only what landing needs.
+   (a code finding to dispatch, a core gap, a question the judge found unclear, which only the user can
+   answer) and checks only what landing needs.
 5. **Land through the queue: a passed review is queued, and the landing loop lands it** (owner, 2026-12-14: a card's
    own review runs only that card's tests; one loop merges every change that is ready and runs a single full run for
    the batch while other cards are in flight, and keeps repeating that while changes are ready - no author or reviewer

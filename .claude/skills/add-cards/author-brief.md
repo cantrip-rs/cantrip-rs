@@ -131,7 +131,10 @@ with a break that makes that line fail - a line, not a scenario of its own. Skip
   own keeps `targets::permanent`, and the break without it is caught with an X spell on the stack.
 - **An official ruling beats your reading of the rules.** The card's own ruling decides for the card; if it has none on the point, the
   newest ruling of a card with the same wording; then the rules. Follow it, name it in the comment, and go on: it is no question
-  for the owner (decided on Ardyn, the Usurper, 2026-12-13).
+  for the owner (decided on Ardyn, the Usurper, 2026-12-13). A ruling made under rules that have changed since gives way to the
+  current rules (decided on Gargantuan Slabhorn, 2026-12-25).
+- **A question they leave open goes to the judge:** the `judge` skill, which you call yourself. What the judge finds unclear goes in
+  your report, "For the owner"; never pick a reading.
 - **A phased-out permanent doesn't exist** (CR 702.26b): no count, condition or trigger ("creatures attacking you", "a Saga you
   control") sees one, and not by its last-known information either (decided on Mangara, the Diplomat, 2026-12-13).
 - Another card's ruling may name this one: `scryfall.py` prints the card's own, so look at the rulings of the cards whose
