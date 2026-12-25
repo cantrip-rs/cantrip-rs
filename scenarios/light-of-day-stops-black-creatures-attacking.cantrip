@@ -1,0 +1,49 @@
+# Light of Day: "Black creatures can't attack or block." (CR 508.1c, 509.1b). Bot1 casts Light of Day on turn 1 with its four Moxes. On
+# turn 4 Bot2's black Carrion Feeder may not attack Bot1 (the refusal), while its colorless Ornithopter may: it deals no damage
+# (power 0), but it taps. Carrion Feeder can't block, so only its attack is tested.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Light of Day
+Plains
+Plains x14
+
+[Bot2 Deck]
+Swamp
+Carrion Feeder
+Ornithopter
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Light of Day.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Carrion Feeder.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Carrion Feeder > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Carrion Feeder.Tapped = false
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Light of Day.Types = Enchantment

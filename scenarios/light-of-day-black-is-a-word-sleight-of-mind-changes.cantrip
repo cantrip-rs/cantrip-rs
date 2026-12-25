@@ -1,0 +1,50 @@
+# Sleight of Mind changes "black" to "green" in Light of Day (CR 612.1, 612.2): on turn 4 Bot2's green Llanowar Elves may not attack, and
+# its black Bog Rats may.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Light of Day
+Sleight of Mind
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Llanowar Elves
+Bog Rats
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Light of Day.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bog Rats.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Light of Day)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Attack(Bog Rats > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
