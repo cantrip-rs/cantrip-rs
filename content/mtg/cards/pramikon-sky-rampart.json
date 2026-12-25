@@ -1,0 +1,12 @@
+{
+  "name": "Pramikon, Sky Rampart",
+  "manaCost": "{U}{R}{W}",
+  "type": "Legendary Creature — Wall",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Flying, defender\nAs Pramikon enters, choose left or right.\nEach player may attack only the nearest opponent in the chosen direction and planeswalkers controlled by that opponent.",
+  "keywords": [
+    "Flying",
+    "Defender"
+  ]
+}
