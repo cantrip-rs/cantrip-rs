@@ -1,0 +1,52 @@
+# Waterkin Shaman says "a creature you control with flying", not "another". With Levitation in play it enters with flying (CR 603.6a),
+# so its own entry triggers it: 3/2. On turn 4 it is 2/1 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Levitation
+Mox Ruby
+Waterkin Shaman
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Levitation.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Waterkin Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Waterkin Shaman.Power = 3
+? Bot1.Battlefield.Waterkin Shaman.Toughness = 2
+? Bot1.Battlefield.Waterkin Shaman.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Waterkin Shaman.Power = 2
+? Bot1.Battlefield.Waterkin Shaman.Toughness = 1
+? Bot1.Battlefield.Waterkin Shaman.Keywords = Flying
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Waterkin Shaman.Power = 2
+Bot1.Battlefield.Waterkin Shaman.Toughness = 1
+Bot1.Battlefield.Waterkin Shaman.Keywords = Flying

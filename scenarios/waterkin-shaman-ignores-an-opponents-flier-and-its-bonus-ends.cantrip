@@ -1,0 +1,47 @@
+# Waterkin Shaman triggers for "a creature you control with flying": Bot2's Ornithopter does nothing for it. Bot1's own on turn 3 makes
+# it 3/2; on turn 4 it is 2/1 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Waterkin Shaman
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Waterkin Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Waterkin Shaman.Power = 2
+? Bot1.Battlefield.Waterkin Shaman.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Waterkin Shaman.Power = 3
+? Bot1.Battlefield.Waterkin Shaman.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Waterkin Shaman.Power = 2
+? Bot1.Battlefield.Waterkin Shaman.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Waterkin Shaman.Power = 2
+Bot1.Battlefield.Waterkin Shaman.Toughness = 1
