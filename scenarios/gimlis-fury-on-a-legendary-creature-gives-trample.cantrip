@@ -1,0 +1,36 @@
+# Gimli's Fury {1}{R}: target creature gets +3/+2 until end of turn, and if it is legendary it also gains trample (CR 205.4a, 702.19a).
+# Agent Maria Hill, a legendary 2/1, becomes 5/3 with trample; the Mountain pays the red and the Plains the generic.
+
+[Bot1 Deck]
+Plains
+Agent Maria Hill
+Memnite
+Gimli's Fury
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Agent Maria Hill.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Gimli's Fury.Cast(Bot1.Battlefield.Agent Maria Hill)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Agent Maria Hill.Power = 5
+? Bot1.Battlefield.Agent Maria Hill.Keywords = Trample
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Agent Maria Hill.Toughness = 3
