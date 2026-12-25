@@ -1,0 +1,11 @@
+{
+  "name": "Guardian Archon",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Archon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nAs this creature enters, secretly choose an opponent.\nReveal the player you chose: You and target permanent you control each gain protection from the chosen player until end of turn. Activate only once.",
+  "keywords": [
+    "Flying"
+  ]
+}

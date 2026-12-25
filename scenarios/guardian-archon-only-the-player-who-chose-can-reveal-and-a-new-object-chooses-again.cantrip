@@ -1,0 +1,76 @@
+# Guardian Archon: "Reveal the player you chose" is a cost only the player who chose can pay (its ruling): Bot2, who takes the
+# Archon with Control Magic, chose nobody and can't activate it. Each time Ephemerate returns the Archon it is a new object (CR 400.7):
+# an opponent is chosen for it again, and the ability already activated once can be activated once more.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Black Lotus
+Guardian Archon
+Ephemerate
+Ephemerate
+Plains x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Control Magic
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Guardian Archon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Battlefield.Guardian Archon.Activate(Bot1.Battlefield.Guardian Archon)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Stack.Count = 0
+! Bot1.Battlefield.Guardian Archon.Activate(Bot1.Battlefield.Guardian Archon)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Guardian Archon)
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Battlefield.Guardian Archon.Activate(Bot1.Battlefield.Guardian Archon)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Guardian Archon)
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+? Bot1.Battlefield.Guardian Archon.SecretPlayer = Bot2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Guardian Archon)
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Stack.Count = 0
+? Bot2.Battlefield.Guardian Archon.Subtypes = Archon
+! Bot2.Battlefield.Guardian Archon.Activate(Bot2.Battlefield.Guardian Archon; Cost: short)
+
+[Expect]
+Bot2.Battlefield.Guardian Archon.Subtypes = Archon
+Bot2.Battlefield.Guardian Archon.SecretPlayer = Bot2
+Bot2.Battlefield.Guardian Archon.SecretPlayerChooser = Bot1
+Stack.Count = 0

@@ -1,0 +1,88 @@
+# Guardian Archon's ability knows the revealed player once the cost is paid (CR 608.2h): Swords to Plowshares exiles the Archon in
+# response, and Bot1 and Ornithopter still gain protection from Bot2. Where the one target is gone instead, the ability doesn't resolve
+# and Bot1 gains nothing (CR 608.2b): on turn 3 Bot2's Lightning Bolt destroys Ornithopter, and a second one is legal at Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Guardian Archon
+Ornithopter
+Black Lotus
+Black Lotus
+Guardian Archon
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Mox Ruby
+Swords to Plowshares
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Guardian Archon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Guardian Archon.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Guardian Archon)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Exile.Guardian Archon.Subtypes = Archon
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Stack.Count = 0
+? Bot1.Life = 25
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Guardian Archon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Battlefield.Guardian Archon.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot1.Exile.Guardian Archon.Subtypes = Archon
