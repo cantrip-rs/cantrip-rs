@@ -1,0 +1,40 @@
+# Taste for Mayhem: enchanted Grizzly Bears (2/2) gets +2/+0 and, while Bot1's hand is empty, another +2/+0: 6/2. Bears on T1; on T3 Bot1
+# draws Mox Sapphire, casts it, and Taste for Mayhem (cast with Ruby's red) leaves the hand empty.
+
+[Bot1 Deck]
+Grizzly Bears
+Mountain
+Mox Emerald
+Mox Jet
+Taste for Mayhem
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Taste for Mayhem.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 6
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
