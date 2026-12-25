@@ -1,0 +1,12 @@
+{
+  "name": "Froghemoth",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Frog Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample, haste\nWhenever this creature deals combat damage to a player, exile up to that many target cards from their graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way. You gain 1 life for each noncreature card exiled this way.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}
