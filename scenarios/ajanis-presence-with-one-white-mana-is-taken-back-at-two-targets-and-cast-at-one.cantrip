@@ -1,0 +1,45 @@
+# Ajani's Presence at two targets costs {2}{W}{W} (strive, CR 601.2f). The pool of {W}{B}{B}{B} has enough mana in all but only
+# one white, so the cast is taken back (CR 601.2h, 734.1) with the mana still there; at Memnite alone it costs {W}. Memnite
+# alone gets +1/+1 and indestructible, and the Ornithopter nothing.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Mox Pearl
+Ajani's Presence
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Presence.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Cancel
+? Stack.Count = 0
+? Bot1.Mana = {W}{B}{B}{B}
+Bot1.Hand.Ajani's Presence.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Bot1.Mana = {B}{B}{B}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Graveyard = Ajani's Presence; Black Lotus

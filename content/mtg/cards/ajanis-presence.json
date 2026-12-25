@@ -1,0 +1,6 @@
+{
+  "name": "Ajani's Presence",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Strive — This spell costs {2}{W} more to cast for each target beyond the first.\nAny number of target creatures each get +1/+1 and gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)"
+}

@@ -1,0 +1,46 @@
+# Ajani's Presence at two targets costs {W} plus {2}{W} (CR 601.2f): Black Lotus (white) and two Plains pay it. Bot1's Memnite gets +1/+1 and
+# indestructible (CR 702.12b): attacked as a 2/2, Bot2's two Memnites double-block it for two damage, lethal for a 2/2, yet it survives.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Plains
+Memnite
+Ornithopter
+Ajani's Presence
+Island
+Island x16
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ajani's Presence.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite#1 > Memnite; Memnite#2 > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Graveyard = Ajani's Presence; Black Lotus
