@@ -1,0 +1,37 @@
+# Amplify reveals "any number of cards that share a creature type with it" (CR 702.38a). Llanowar Elves (Elf Druid) and Island share none with
+# a Bird Soldier and are refused; City Pigeon could be revealed, but any number is also none: no counter, and nothing shown.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Aven Warhawk
+Llanowar Elves
+City Pigeon
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aven Warhawk.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves)
+! Bot1.Choose(Island)
+Bot1.Choose()
+
+[Expect]
+Turn = 1
+Bot1.Revealed = (absent)
+Bot1.Battlefield.Aven Warhawk.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Aven Warhawk.Power = 2
+Bot1.Battlefield.Aven Warhawk.Toughness = 2

@@ -1,0 +1,46 @@
+# Aven Warhawk ({4}{W} 2/2 flying, amplify 1), paid with exactly {W}{W}{W} from Black Lotus, {W} and {R}. As it enters Bot1 reveals Aven Envoy
+# (a Bird and a Soldier, one card and so one counter), City Pigeon (a Bird) and Benalish Hero (a Soldier): three +1/+1 counters (CR 702.38a).
+# The cards stay in the hand. On turn 3 it attacks, Bot2's Memnite cannot block a flyer, and Bot2 takes 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Aven Warhawk
+Aven Envoy
+City Pigeon
+Benalish Hero
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aven Warhawk.Cast
+? Bot1.Mana =
+Bot1.Choose(Aven Envoy; City Pigeon; Benalish Hero)
+? Bot1.Revealed = Aven Envoy; Benalish Hero; City Pigeon
+? Bot1.Hand.Count = 3
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Aven Warhawk > Bot2)
+! Bot2.Block(Memnite > Aven Warhawk)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot1.Battlefield.Aven Warhawk.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Aven Warhawk.Power = 5
+Bot1.Battlefield.Aven Warhawk.Toughness = 5
+Bot1.Battlefield.Aven Warhawk.Keywords = Flying
