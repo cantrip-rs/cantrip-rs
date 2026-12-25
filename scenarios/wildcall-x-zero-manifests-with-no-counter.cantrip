@@ -1,0 +1,27 @@
+# With X = 0 the card is manifested all the same, a 2/2 with no counter on it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Wildcall
+Island x4
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Wildcall.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Counters.PlusOnePlusOne = (absent)

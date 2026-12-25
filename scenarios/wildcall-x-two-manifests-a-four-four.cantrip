@@ -1,0 +1,29 @@
+# Wildcall ({X}{G}{G}) with X = 2 costs four mana and puts two +1/+1 counters on the manifested card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Wildcall
+Island x4
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wildcall.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 1
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 4
+Bot1.Battlefield..Toughness = 4
+Bot1.Battlefield..Counters.PlusOnePlusOne = 2
