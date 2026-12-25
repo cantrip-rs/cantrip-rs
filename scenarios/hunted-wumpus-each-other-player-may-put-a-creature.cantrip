@@ -1,0 +1,35 @@
+# Hunted Wumpus: "When this creature enters, each other player may put a creature card from their hand onto the battlefield."
+# Turn 1 Bot1 casts the Wumpus for {3}{G} (three Moxen and the Forest). Bot2 holds Drover Grizzly, which Bot2 puts onto the
+# battlefield untapped; the Wumpus does not need Bot1 to choose anything.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Hunted Wumpus
+Forest x12
+
+[Bot2 Deck]
+Drover Grizzly
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hunted Wumpus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Drover Grizzly)
+
+[Expect]
+Turn = 1
+Bot2.Battlefield = Drover Grizzly
+Bot2.Battlefield.Drover Grizzly.Tapped = false
+Bot1.Battlefield.Hunted Wumpus.Tapped = false
