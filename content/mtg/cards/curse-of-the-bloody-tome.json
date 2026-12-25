@@ -1,0 +1,6 @@
+{
+  "name": "Curse of the Bloody Tome",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nAt the beginning of enchanted player's upkeep, that player mills two cards."
+}
