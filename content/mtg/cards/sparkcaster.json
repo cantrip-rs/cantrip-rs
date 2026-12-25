@@ -1,0 +1,8 @@
+{
+  "name": "Sparkcaster",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Kavu",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "When this creature enters, return a red or green creature you control to its owner's hand.\nWhen this creature enters, it deals 1 damage to target player or planeswalker."
+}
