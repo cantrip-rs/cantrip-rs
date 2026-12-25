@@ -936,8 +936,9 @@ pub(crate) struct Helpers<'a> {
     pub any: AnyMana,
     /// The static ability of a permanent or an emblem `any` is given by, "you may cast ... and mana of any type can be spent
     /// to cast those spells" (Tinybones, Bauble Burglar's, CR 604.1): it applies only while it is there (CR 611.3a), so it
-    /// is asked again as each unit is spent (`spend_any_now`). `None` where `any` is an effect's, which lasts (Gonti's).
-    pub any_by: Option<Grant>,
+    /// is asked again as each unit is spent (`spend_any_now`), with the player who controlled it as the paying began, who need
+    /// not be the payer (Ian Malcolm, Chaotician lets each player cast). `None` where `any` is an effect's, which lasts (Gonti's).
+    pub any_by: Option<(Grant, PlayerId)>,
     /// The symbols of the total that are the spell's mana cost's (CR 601.2f), kept apart from its additional costs and cost
     /// increases for a rule that reaches only them (`EffectKind::ManaCostRuleForOneSpell`, CR 609.4b: "to pay that spell's mana
     /// cost"), and what that rule lets be spent on them (`mana_cost_any`). `ManaCost::ZERO` and `AnyMana::No` for every other
@@ -1263,7 +1264,7 @@ fn checkpoint_mana(cx: &mut Cx, player: PlayerId, source: ObjectId, purpose: Pay
 pub(crate) fn spend_any_now(cx: &Cx, player: PlayerId, source: ObjectId, helpers: &Helpers) -> Spending {
     let given = match helpers.any_by {
         // A permanent's permission gone, or no longer its controller's (CR 109.5, 611.3a), lets nothing.
-        Some(g) if helpers.any != AnyMana::No && !exile_casts_of(cx.cards(), cx.s(), &cx.g.log).iter().any(|c| c.grant == g && c.controller == player) => AnyMana::No,
+        Some((g, controller)) if helpers.any != AnyMana::No && !exile_casts_of(cx.cards(), cx.s(), &cx.g.log).iter().any(|c| c.grant == g && c.controller == controller) => AnyMana::No,
         _ => helpers.any,
     };
     let spenders = static_rules::any_mana_spenders(cx);

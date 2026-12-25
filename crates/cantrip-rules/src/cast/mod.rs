@@ -934,7 +934,9 @@ pub(crate) fn cast(
         any,
         // A permanent's (or an emblem's) permission to cast cards in exile is a static ability (CR 604.1): what it lets be spent
         // is asked again as the mana is (`spend_any_now`). The card's own (CR 113.6e) is the spell's, and an effect's lasts.
-        any_by: by.by.filter(|g| any != AnyMana::No && g.object != card && g.ability.as_exile_cast().is_some()),
+        // Its controller is kept with it: usually the caster, but not where it lets each player cast (Ian Malcolm, Chaotician).
+        any_by: by.by.filter(|g| any != AnyMana::No && g.object != card && g.ability.as_exile_cast().is_some())
+            .map(|g| (g, named_exile_cast(&*cx, cx.cards(), g).map_or(player, |c| c.controller))),
         // Less the symbols announced to be paid with life, where some were (`announce_symbol_life`).
         mana_cost: if mana_cost_any == AnyMana::No {
             ManaCost::ZERO
