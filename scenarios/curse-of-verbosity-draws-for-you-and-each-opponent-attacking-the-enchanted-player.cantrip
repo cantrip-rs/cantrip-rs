@@ -1,0 +1,55 @@
+# Curse of Verbosity, an Aura that enchants a player (CR 303.4): "Whenever enchanted player is attacked, you draw a card. Each
+# opponent attacking that player does the same." Bot1 enchants Bot2 on turn 1 (Mox Sapphire and Mox Pearl pay for it). On turn 6
+# Bot3, an opponent of Bot1 and not the enchanted player, attacks Bot2 with Elvish Mystic: Bot1 draws a card, and so does Bot3.
+# Bot2, the enchanted player, draws nothing from the Curse: it plays an Island on each of its turns, so its hand never reaches
+# the hand-size limit at cleanup (which would hide an extra card). Hand sizes as the engine counts them: Bot1 7 + 1 (T1) - 4
+# (Island, two Moxen, Curse) + 1 (T4) + 1 (Curse draw) = 6; Bot2 7 + 1 (T2) - 1 + 1 (T5) - 1 = 7; Bot3 7 + 1 (T3) - 2 (Forest,
+# Elvish Mystic) + 1 (T6) + 1 (Curse draw) = 8.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Curse of Verbosity
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curse of Verbosity.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Attack(Elvish Mystic > Bot2)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
+Bot2.Battlefield.Count = 2
+Bot3.Hand.Count = 8
