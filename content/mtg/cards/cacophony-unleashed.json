@@ -1,0 +1,6 @@
+{
+  "name": "Cacophony Unleashed",
+  "manaCost": "{5}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, if you cast it, destroy all nonenchantment creatures.\nWhenever this enchantment or another enchantment you control enters, until end of turn, this enchantment becomes a legendary 6/6 Nightmare God creature with menace and deathtouch. It's still an enchantment."
+}

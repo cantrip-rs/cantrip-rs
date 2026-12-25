@@ -1,0 +1,58 @@
+# Cacophony Unleashed: "destroy all nonenchantment creatures". Bot2's Memnite is one and is destroyed. Bot1's Nyxborn Rollicker is an
+# enchantment creature and stays, and so does Cacophony Unleashed itself: Bot1 has its other trigger resolve first (CR 603.3b), so
+# it is a creature too as the creatures are destroyed.
+
+[Bot1 Deck]
+Mox Ruby
+Nyxborn Rollicker
+Black Lotus
+Black Lotus
+Swamp
+Cacophony Unleashed
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nyxborn Rollicker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cacophony Unleashed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(destroy all; becomes a legendary)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Cacophony Unleashed.Power = 6
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Nyxborn Rollicker.Types = Enchantment; Creature
+Bot1.Battlefield.Cacophony Unleashed.Power = 6

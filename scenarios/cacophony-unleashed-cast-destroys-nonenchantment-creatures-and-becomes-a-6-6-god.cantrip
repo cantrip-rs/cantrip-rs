@@ -1,0 +1,83 @@
+# Cacophony Unleashed: "When this enchantment enters, if you cast it, destroy all nonenchantment creatures." and "Whenever this enchantment
+# or another enchantment you control enters, until end of turn, this enchantment becomes a legendary 6/6 Nightmare God creature with menace
+# and deathtouch. It's still an enchantment." Bot1 holds Black Lotus until turn 7 (its mana is spent once), so it casts Cacophony with
+# Lotus (BBB) and four Swamps. Bot2's Grizzly Bears (cast turn 4) is destroyed. The enchantment becomes a 6/6 until the end of turn 7
+# and is an enchantment again on turn 8 (CR 613.1d, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Swamp x5
+Cacophony Unleashed
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cacophony Unleashed.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Cacophony Unleashed.Power = 6
+? Bot1.Battlefield.Cacophony Unleashed.Toughness = 6
+? Bot1.Battlefield.Cacophony Unleashed.Types = Enchantment; Creature
+? Bot1.Battlefield.Cacophony Unleashed.Subtypes = God; Nightmare
+? Bot1.Battlefield.Cacophony Unleashed.Keywords = Deathtouch; Menace
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Cacophony Unleashed.Power = (absent)
+? Bot1.Battlefield.Cacophony Unleashed.Types = Enchantment
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Cacophony Unleashed.Types = Enchantment
+Bot1.Battlefield.Cacophony Unleashed.Power = (absent)
