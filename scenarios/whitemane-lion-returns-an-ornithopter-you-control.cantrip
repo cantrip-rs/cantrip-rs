@@ -1,0 +1,34 @@
+# Whitemane Lion {1}{W} has flash: Bot1 casts it in Bot2's turn 2 (CR 702.8a). "Return a creature you control to its owner's hand":
+# Bot1's Mox and Bot2's Phyrexian Walker are refused; the Ornithopter returns (CR 608.2d).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Whitemane Lion
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whitemane Lion.Cast
+! Bot1.Choose()
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Choose(Ornithopter)
+? Bot1.Hand.Ornithopter.Power = 0
+? Turn = 2
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Whitemane Lion
+Bot2.Battlefield = Phyrexian Walker
