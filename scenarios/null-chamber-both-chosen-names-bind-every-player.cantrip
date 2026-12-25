@@ -1,0 +1,51 @@
+# Null Chamber: "you and an opponent each choose a card name other than a basic land card name" (CR 614.12a, 201.4). Bot1 chooses Bot3,
+# may not name Forest, and names Memnite; Bot3 names Tundra. Neither Bot1 nor Bot2, who chose nothing, may cast a Memnite or play a Tundra
+# (CR 101.2, 305.1); cards of other names are free.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Null Chamber
+Memnite
+Tundra
+Forest
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Memnite
+Tundra
+Ornithopter
+Island x17
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Null Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+! Bot1.Name(Forest)
+Bot1.Name(Memnite)
+Bot3.Name(Tundra)
+? Bot1.Battlefield.Null Chamber.ChosenName = Memnite
+? Bot1.Battlefield.Null Chamber.ChosenNames = Tundra
+! Bot1.Hand.Memnite.Cast
+! Bot1.Hand.Tundra.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+! Bot2.Hand.Memnite.Cast
+! Bot2.Hand.Tundra.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Null Chamber; Ornithopter; Forest
+Bot2.Battlefield = Ornithopter; Island
