@@ -1,0 +1,11 @@
+{
+  "name": "Argent Sphinx",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nMetalcraft — {U}: Exile this creature. Return it to the battlefield under your control at the beginning of the next end step. Activate only if you control three or more artifacts.",
+  "keywords": [
+    "Flying"
+  ]
+}

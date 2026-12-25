@@ -1,0 +1,53 @@
+# Argent Sphinx with only two artifacts (Memnite, Ornithopter) cannot activate its metalcraft {U} ability on turn 9 even with an Island's
+# mana ready to pay it (CR 602.5b): the refused activation leaves it on the battlefield, nothing is exiled. It is cast on turn 7 off four Islands.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Island
+Memnite
+Ornithopter
+Argent Sphinx
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Argent Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Argent Sphinx.Activate
+? Exile.Count = 0
+
+[Expect]
+Turn = 9
+Exile.Count = 0
+Bot1.Battlefield.Argent Sphinx.Power = 4
+Bot1.Battlefield.Ornithopter.Power = 0
