@@ -1075,7 +1075,7 @@ fn consider(
         if let AbilityDef::Triggered(t) = cx.cards().ability(ability)
             && let Some(state) = t.state
         {
-            if (later.is_some() || !look_back) && state(own, &asker()) {
+            if (later.is_some() || !look_back) && state_true(t, state, own, &asker()) {
                 let trigger = state_trigger(source, ability, controller, acquisition_at(nth), words);
                 if !state_trigger_waiting(cx, &trigger, found, later.as_deref()) {
                     found.push((trigger, t, Again::new()));
@@ -1275,6 +1275,13 @@ pub(crate) fn state_not_met_anew(cx: &Cx, trigger: &PendingTrigger, waiting: &[P
         && (waiting.iter().any(this) || !states_true(cx, trigger.source).iter().any(|(t, _, _)| this(t)))
 }
 
+/// Whether the state trigger `t` triggers now (CR 603.8): its `state` is true, and so is its intervening "if" (CR 603.4), which is
+/// asked again as it resolves (`still_holds`). So "When you have 10 or less life, if this permanent is an enchantment, it becomes a
+/// 3/5 Soldier creature" (Opal Avenger) does not trigger again and again of the creature it has become.
+fn state_true(t: &TriggeredDef, state: TriggerCondition, q: &dyn Query, asker: &Asker) -> bool {
+    state(q, asker) && t.condition.is_none_or(|condition| condition(q, asker))
+}
+
 /// The state triggers of `source` whose states are true: each asked, and put on the stack, in the words of its own text, the
 /// giving text's for one an effect gave `source` (`layers::granted_words_at`, CR 612.3: Koh, the Face Stealer with the
 /// chosen Dandân's "when you control no Islands").
@@ -1293,7 +1300,7 @@ fn states_true(cx: &Cx, source: ObjectId) -> Found {
             let asker = cx.triggered_asker(source, controller, &chars, nth, ability);
             let given_text = crate::resolve::Given::worded(cx, words.map(|w| (source, w)));
             let own: &dyn Query = if words.is_some() { &given_text } else { cx };
-            if state(own, &asker) {
+            if state_true(t, state, own, &asker) {
                 let acquired = layers::acquired_instance(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot);
                 found.push((state_trigger(source, ability, controller, acquired, words), t, Again::new()));
             }

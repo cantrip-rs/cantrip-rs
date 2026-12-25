@@ -2014,7 +2014,8 @@ pub struct TriggeredDef {
     pub chapter: u8,
     /// A state trigger (CR 603.8): it triggers when this game state is true, asked of its source and controller, rather
     /// than on an event - at once, and again only once it has left the stack (resolved, countered or otherwise) and the
-    /// state still holds. `listens` and `matches` are not used; the core owns the trigger.
+    /// state still holds. Its intervening "if", where it has one, is its `condition`: it triggers only with that true as well (CR
+    /// 603.4), asked again as it resolves. `listens` and `matches` are not used; the core owns the trigger.
     pub state: Option<TriggerCondition>,
     /// A modal ability's modes (CR 700.2): "choose one". Chosen, with each chosen mode's targets, as the ability is put on
     /// the stack (CR 603.3c); `effect` and `targets` are then unused.

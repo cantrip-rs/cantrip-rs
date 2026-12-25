@@ -175,3 +175,47 @@ fn a_new_timestamp_makes_a_lent_state_trigger_no_other_ability() {
         assert_eq!(on_the_stack(&g, holder).len(), 1, "copy: {copy}");
     }
 }
+
+fn you_have_10_or_less_life(q: &dyn Query, me: &Asker) -> bool {
+    q.state().player(me.controller).life <= 10
+}
+/// "When you have 10 or less life, if you control no Islands, [nothing]."
+static CONDITIONAL: CardDef = CardDef {
+    name: "State Instance Conditional",
+    abilities: &[state_triggered(you_have_10_or_less_life, nothing, "When you have 10 or less life, if you control no Islands, nothing.")
+        .condition(lands::you_control_no_islands)],
+    ..BEAR
+};
+
+/// A state trigger's intervening "if" is asked as it would trigger (CR 603.4, 603.8), whether an event makes the state true or a
+/// player would receive priority with it true: with the "if" false it doesn't trigger, and doesn't go onto the stack again and
+/// again. It triggers once the "if" is true too. It is asked again as the ability resolves, and false then, the ability has left
+/// the stack and doesn't return.
+#[test]
+fn a_state_trigger_asks_its_intervening_if_as_it_would_trigger() {
+    let mut g = game_with(&[&CONDITIONAL, &ISLE]);
+    let isle = put(&mut g, &ISLE);
+    let source = put(&mut g, &CONDITIONAL);
+    to_priority(&mut g);
+    cantrip_api::Game::lose_life(&mut cx(&mut g), YOU, 10);
+    assert_eq!(g.state.player(YOU).life, 10);
+    priority_anew(&mut g);
+    assert!(on_the_stack(&g, source).is_empty(), "the state is true and the \"if\" is not");
+    settle::state_triggers_now(&mut cx(&mut g));
+    assert!(g.state.triggers.is_empty(), "nor does a change with no event make it trigger");
+
+    cantrip_api::Game::return_to_hand(&mut cx(&mut g), &[isle]);
+    priority_anew(&mut g);
+    assert_eq!(on_the_stack(&g, source).len(), 1, "both are true");
+
+    put(&mut g, &ISLE);
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    let serial = g.state.stack[0].serial;
+    g.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
+    g.run();
+    assert!(g.state.stack.is_empty());
+    priority_anew(&mut g);
+    assert!(on_the_stack(&g, source).is_empty(), "it left the stack with the \"if\" false and stays off it");
+}
