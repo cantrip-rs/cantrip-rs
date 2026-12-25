@@ -1,0 +1,12 @@
+{
+  "name": "Captain America, Skybound",
+  "manaCost": "{3}{W}{W}",
+  "type": "Legendary Creature — Human Soldier Hero",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying, vigilance\nBattalion — Whenever Captain America and at least two other creatures attack, put a +1/+1 counter on each attacking creature. They gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

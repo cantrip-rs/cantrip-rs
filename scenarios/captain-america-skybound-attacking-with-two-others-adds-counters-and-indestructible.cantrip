@@ -1,0 +1,73 @@
+# Captain America, Skybound (3WW, 3/5): on attack with two others, each attacking creature gets a +1/+1 counter and they gain indestructible.
+# Turn 11 Inspector, Squire and Captain attack: counters make 2/3, 2/2 and 4/6; damage 2 + 2 + 4 = 8, Bot2 20 -> 12.
+# Memnite stays home: no counter and no indestructible.
+
+[Bot1 Deck]
+Plains
+Captain America, Skybound
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Memnite
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Captain America, Skybound.Cast
+Bot1.Pass
+[T10 Bot2.End]
+[T11 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Akrasan Squire > Bot2; Captain America, Skybound > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Thraben Inspector.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Akrasan Squire.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Captain America, Skybound.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Captain America, Skybound.Keywords = Flying; Indestructible; Vigilance
+? Bot1.Battlefield.Thraben Inspector.Keywords = Indestructible
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T12 Bot2.End]
+[T13 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 20
+Bot1.Battlefield.Thraben Inspector.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Captain America, Skybound.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Captain America, Skybound.Power = 4
+Bot1.Battlefield.Captain America, Skybound.Keywords = Flying; Vigilance
