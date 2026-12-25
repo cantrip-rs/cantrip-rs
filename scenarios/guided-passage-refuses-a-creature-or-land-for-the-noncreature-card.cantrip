@@ -1,0 +1,43 @@
+# Guided Passage: the three kinds are told apart by card type (CR 205.2a). The library holds two non-artifact creatures (Elvish Mystic,
+# Llanowar Elves), an artifact creature (Memnite), two lands (Forest, Island) and Counterspell. Bot2 takes Elvish Mystic as the creature and
+# Island as the land; for the noncreature, nonland card it is refused Llanowar Elves (a creature) and Forest (a land), then takes Counterspell.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Guided Passage
+Lightning Bolt
+Swamp
+Mountain
+Elvish Mystic
+Memnite
+Llanowar Elves
+Forest
+Island
+Counterspell
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Guided Passage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Elvish Mystic)
+Bot2.Choose(Island)
+! Bot2.Choose(Llanowar Elves)
+! Bot2.Choose(Forest)
+Bot2.Choose(Counterspell)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1

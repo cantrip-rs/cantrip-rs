@@ -1,0 +1,39 @@
+# Guided Passage: "Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature,
+# nonland card. You put the chosen cards into your hand. Then shuffle." (CR 701.20a). The library holds Memnite, Forest and Counterspell,
+# one of each kind, so Bot2 picks all three. Bot1 casts it with Mox Emerald (G), Mox Sapphire (U) and Mox Ruby (R).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Guided Passage
+Lightning Bolt
+Island
+Swamp
+Memnite
+Forest
+Counterspell
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Guided Passage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+Bot2.Choose(Forest)
+Bot2.Choose(Counterspell)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 0
+Bot1.Revealed = Counterspell; Forest; Memnite
+Bot1.Shuffles = 1
