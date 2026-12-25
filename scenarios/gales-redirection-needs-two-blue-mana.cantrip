@@ -1,0 +1,44 @@
+# Five mana with one blue among them don't cast {3}{U}{U}: Grizzly Bears resolve.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Plains
+Gale's Redirection
+Memnite
+Island x9
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x12
+
+[Dice]
+12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Gale's Redirection.Cast(Mana: short)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.DiceRolled = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2
