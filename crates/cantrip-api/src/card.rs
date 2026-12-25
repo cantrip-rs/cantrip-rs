@@ -92,6 +92,9 @@ pub struct Entering {
     pub controller: PlayerId,
     pub tapped: bool,
     pub counters: [i32; CounterKind::COUNT],
+    /// Those of `counters` that a player other than its controller puts on it (CR 122.6a), as its own "as this enters" says
+    /// (`CardDef::enters`: tribute's chosen opponent). `None`: its controller puts them all.
+    pub counters_by_another: Option<CountersByAnother>,
     pub copy: Option<Copiable>,
     /// Those of `counters` that its copy replacement gives it (`CardDef::enters_as_copy`: Spark Double's "except it enters with an
     /// additional loyalty counter on it"), noted by the engine as it applies that. They are in addition to the loyalty, defense
@@ -187,6 +190,7 @@ impl Entering {
             controller,
             tapped: false,
             counters: [0; CounterKind::COUNT],
+            counters_by_another: None,
             copy: None,
             copy_counters: [0; CounterKind::COUNT],
             copied: None,
@@ -226,6 +230,21 @@ impl Entering {
         self.copy = Some(values);
         self.copied = Some(CopyMade { original, also });
     }
+}
+
+/// Counters a permanent enters with that a player other than its controller puts on it (`Entering::counters_by_another`): "the
+/// effect causing the object to be given counters may specify which player puts those counters on it" (CR 122.6a). They are
+/// among `Entering::counters` too, which stays every counter it enters with. A replacement effect about
+/// who puts counters applies to them as put by that player (CR 614.1a: "if an opponent would put ..."), apart from those its
+/// controller puts; one that applies whoever puts them applies once, to them all (CR 614.5).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CountersByAnother {
+    pub by: PlayerId,
+    pub counts: [i32; CounterKind::COUNT],
+    /// The word the permanent keeps (`Entering::chosen_option`) if it enters with none of them after all, as they can't be put on
+    /// it (Solemnity) or a replacement effect leaves none: tribute is paid only by a creature that enters with the counters (CR
+    /// 702.104b).
+    pub if_none: Option<ChosenOption>,
 }
 
 /// A copy effect applied to a permanent as it enters (`Entering::copied`).

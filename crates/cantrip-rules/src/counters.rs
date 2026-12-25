@@ -573,6 +573,12 @@ pub fn entering(cx: &mut Cx, id: ObjectId, controller: PlayerId, by: PlayerId, c
     replace::counters(cx, id, controller, by, true, true, counts)
 }
 
+/// `entering`, of counters its controller and another player put on it (`Entering::counters_by_another`), each player's in
+/// `counts`: one event, what each puts still theirs.
+pub fn entering_by_each<const N: usize>(cx: &mut Cx, id: ObjectId, controller: PlayerId, counts: [(PlayerId, [i32; CounterKind::COUNT]); N]) -> [[i32; CounterKind::COUNT]; N] {
+    replace::counters_by_each(cx, id, controller, counts)
+}
+
 /// Puts the counters an object arrives with on it as it arrives, before anything sees it (CR 614.1c: a permanent enters
 /// with them), and announces them as counters `by` put on it (CR 122.6) into `events`, which the caller records after
 /// the move's own event: a Saga's lore counter too, so its first chapter triggers (CR 715.3a, 715.2b), and all of them, so
