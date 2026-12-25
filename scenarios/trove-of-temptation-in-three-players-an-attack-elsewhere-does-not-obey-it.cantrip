@@ -1,0 +1,56 @@
+# With three players each opponent must attack Bot1 or a planeswalker Bot1 controls with one creature (CR 508.1d). On turn 5 Bot2 may not
+# send its creatures at Bot3 alone; the Memnite at Ajani Resolute obeys, and the Ornithopter is then free to attack Bot3. On turn 6 Bot3
+# is bound as well.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Trove of Temptation
+Ajani Resolute
+Mox Pearl
+Plains
+Island x14
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Bot3 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trove of Temptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Resolute.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Memnite > Bot3; Alone: yes)
+! Bot2.Attack(Memnite > Bot3; Ornithopter > Bot3)
+Bot2.Attack(Memnite > Ajani Resolute; Ornithopter > Bot3)
+[T6 Bot3.DeclareAttackers]
+? Bot1.Battlefield.Ajani Resolute.Counters.Loyalty = 1
+! Bot3.Attack(Memnite > Bot2; Alone: yes)
+Bot3.Attack(Memnite > Bot1)
+[T6 Bot3.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Life = 20

@@ -1,0 +1,43 @@
+# Trove of Temptation: "Each opponent must attack you or a planeswalker you control with at least one creature each combat if able." (CR
+# 508.1d). On turn 4 Bot2 may not stay home, and its Memnite alone is enough: the Ornithopter need not attack. Bot1 itself is free to stay
+# home on turn 3. "At the beginning of your end step, create a Treasure token.": one on turn 1, none on Bot2's turn 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Trove of Temptation
+Memnite
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trove of Temptation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Memnite; Mox Ruby; Trove of Temptation; Treasure Token
+Bot1.Attack()
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Tapped = false

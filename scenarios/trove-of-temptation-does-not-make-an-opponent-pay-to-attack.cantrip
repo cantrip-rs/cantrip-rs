@@ -1,0 +1,50 @@
+# "If able" asks no player to pay a cost to attack (CR 508.1d, the ruling): under Bot1's Ghostly Prison Bot2, with two Islands untapped,
+# may keep its Memnite home on turn 4. When it does attack, on turn 6, it pays {2}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Trove of Temptation
+Ghostly Prison
+Mox Pearl
+Plains x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trove of Temptation.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ghostly Prison.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack()
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Combat.AttackCost = {2}
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Battlefield.Island#1.Tapped = true
+Bot2.Battlefield.Island#2.Tapped = true
