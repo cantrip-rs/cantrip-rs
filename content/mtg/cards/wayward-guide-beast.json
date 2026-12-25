@@ -1,0 +1,12 @@
+{
+  "name": "Wayward Guide-Beast",
+  "manaCost": "{R}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample, haste\nWhenever this creature deals combat damage to a player, return a land you control to its owner's hand.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}
