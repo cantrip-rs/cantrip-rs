@@ -1,0 +1,38 @@
+# Reflector Mage {1}{W}{U}, 2/3 (CR 611.2a, 608.2h): on turn 3 it returns Bot2's Memnite. On turn 4 Bot2 can't cast Memnite but casts
+# Ornithopter, a spell with another name. The effect ends as Bot1's turn 5 begins, so Bot2 casts Memnite on turn 6.
+
+[Bot1 Deck]
+Reflector Mage
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reflector Mage.Cast
+[T4 Bot2.Main1]
+? Bot2.Hand.Memnite.Power = 1
+! Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Reflector Mage.Power = 2
+Bot1.Battlefield.Reflector Mage.Toughness = 3
+Bot2.Battlefield = Memnite; Ornithopter

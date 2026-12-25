@@ -1,0 +1,40 @@
+# Reflector Mage (CR 608.2b): in response to the trigger Bot2 returns its own Memnite with Unsummon. The target is illegal, the ability
+# does nothing, and Bot2 casts Memnite on turn 4.
+
+[Bot1 Deck]
+Reflector Mage
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reflector Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Unsummon
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Reflector Mage.Power = 2

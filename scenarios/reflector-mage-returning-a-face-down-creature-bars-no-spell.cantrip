@@ -1,0 +1,45 @@
+# Reflector Mage (CR 708.2a, 201.2a; ruling 2016-01-22): Bot2's Battering Craghorn is face down, a creature with no name, as the Mage
+# returns it. No spell has the same name as it, so Bot2 casts Battering Craghorn face up on turn 4, and later face down.
+
+[Bot1 Deck]
+Reflector Mage
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Battering Craghorn
+Mox Ruby
+Mox Jet
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Battering Craghorn.Cast(Ability: Morph)
+[T3 Bot1.Main1]
+? Bot2.Battlefield..FaceDown = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reflector Mage.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Battering Craghorn.Cast
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Battering Craghorn.Power = 3

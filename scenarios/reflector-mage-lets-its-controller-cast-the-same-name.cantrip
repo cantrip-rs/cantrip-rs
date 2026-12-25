@@ -1,0 +1,33 @@
+# Reflector Mage (CR 611.2a): only the returned creature's owner is barred. Bot1 returns Bot2's Memnite and casts its own Memnite in the
+# same turn; on turn 4 Bot2 can't cast the one it got back.
+
+[Bot1 Deck]
+Reflector Mage
+Mox Pearl
+Mox Sapphire
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reflector Mage.Cast
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+! Bot2.Hand.Memnite.Cast
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Hand.Memnite.Power = 1
