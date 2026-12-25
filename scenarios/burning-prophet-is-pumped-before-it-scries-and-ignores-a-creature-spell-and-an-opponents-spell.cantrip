@@ -1,0 +1,69 @@
+# Burning Prophet (1/3): "Whenever you cast a noncreature spell, this creature gets +1/+0 until end of turn, then scry 1." Bot2's
+# Ancestral Recall and Bot1's own Memnite trigger nothing. Bot1's Shock does: the Prophet is already 2/3 while Bot1 looks at the
+# card to scry (CR 608.2c). Bot1 puts that Forest on the bottom, so turn 5 draws the Swamp under it.
+
+[Bot1 Deck]
+Gleemox x3
+Burning Prophet
+Memnite x2
+Shock
+Island
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Burning Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burning Prophet.Power = 1
+? Bot1.Battlefield.Burning Prophet.Toughness = 3
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burning Prophet.Power = 2
+? Bot1.Battlefield.Burning Prophet.Toughness = 3
+Bot1.Arrange( | Forest)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Burning Prophet.Power = 1
+? Bot1.Battlefield.Burning Prophet.Toughness = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Swamp; Island; Memnite
+Bot2.Life = 18
