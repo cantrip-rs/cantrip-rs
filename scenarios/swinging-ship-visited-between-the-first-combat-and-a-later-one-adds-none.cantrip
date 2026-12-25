@@ -1,0 +1,67 @@
+# "After the first combat phase this turn" is that phase and no later one (CR 500.8). World at War, cast in the second main
+# phase, has one more combat phase and main phase on the way; Swinging Ship is then visited by Line Cutter's roll, with the
+# first combat over: it adds nothing. The Attendant, which World at War untaps, attacks once more and is tapped at the end.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Black Lotus
+Line Cutter
+Black Lotus
+World at War
+Swinging Ship
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Stack.Count = 0
+Bot1.Attack(Deadbeat Attendant)
+[T3 Bot1.Main2]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.World at War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Line Cutter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack = Swinging Ship
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Deadbeat Attendant)
+[T3 Bot1.End]
+? Bot2.Life = 18
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Deadbeat Attendant.Tapped = true
