@@ -1,0 +1,28 @@
+# Tempting Wurm, "each opponent": as its trigger resolves, Bot1, who controls it and holds Ornithopter, is asked nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Tempting Wurm
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tempting Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Tempting Wurm.Power = 5
+Bot1.Hand = Forest; Forest; Forest; Ornithopter
