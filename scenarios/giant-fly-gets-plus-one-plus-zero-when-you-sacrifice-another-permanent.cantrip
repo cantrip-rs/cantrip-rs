@@ -1,0 +1,50 @@
+# Giant Fly {2}{B}, 2/2 flying: whenever you sacrifice another permanent, this creature gets +1/+0 until end of turn.
+# Bot1 casts Giant Fly on turn 1 by sacrificing one Black Lotus for its mana, then sacrifices the second Black Lotus: Giant Fly is 3/2 that turn.
+# On turn 4 Bot2's Diabolic Edict makes Bot1 sacrifice the Fly itself, which is not another permanent.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Giant Fly
+Swamp x20
+
+[Bot2 Deck]
+Diabolic Edict
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Hand.Giant Fly.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giant Fly.Power = 2
+? Bot1.Battlefield.Giant Fly.Toughness = 2
+? Bot1.Battlefield.Giant Fly.Keywords = Flying
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giant Fly.Power = 3
+? Bot1.Battlefield.Giant Fly.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Giant Fly.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Diabolic Edict.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Count = 0

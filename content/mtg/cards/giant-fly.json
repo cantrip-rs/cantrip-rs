@@ -1,0 +1,11 @@
+{
+  "name": "Giant Fly",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Insect",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you sacrifice another permanent, this creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
