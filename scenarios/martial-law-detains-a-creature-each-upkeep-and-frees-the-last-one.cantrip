@@ -1,0 +1,70 @@
+# Martial Law {2}{W}{W}: "At the beginning of your upkeep, detain target creature an opponent controls." Two Islands, a Mox
+# Jet and a Mox Pearl can't pay for it, having only one white. Nothing triggers in Bot2's upkeep, and the Llanowar Elves attack
+# on turn 4. In Bot1's upkeep on turn 5 its own Memnite, Bot2's Mox Ruby and Bot2's Forest are refused and the Elves are
+# detained: on turn 6 they can't attack, and the Ornithopter can. On turn 7 the Ornithopter is detained in its turn, and the
+# Elves' detain is over (CR 701.35a): on turn 8 the Elves attack and the Ornithopter can't.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Memnite
+Martial Law
+Island
+Mox Pearl
+Island x24
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Mox Ruby
+Plains x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Martial Law.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Martial Law.Cast
+? Bot1.Mana =
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+? Turn = 4
+[T5 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+[T6 Bot2.Main1]
+! Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+? Turn = 6
+[T7 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T8 Bot2.Main1]
+! Bot2.Attack(Ornithopter > Bot1)
+Bot2.Attack(Llanowar Elves > Bot1)
+? Turn = 8
+[T8 Bot2.Main2]
+
+[Expect]
+Turn = 8
+Bot1.Life = 18
+Bot2.Life = 20
