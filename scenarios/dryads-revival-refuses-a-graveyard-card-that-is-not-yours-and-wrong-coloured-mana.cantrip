@@ -1,0 +1,60 @@
+# Dryad's Revival, {2}{G}: on turn 5 Bot1 has three mana (two Islands and Mox Jet) but no green, so the cast is refused (CR 601.2f-h). On turn 7
+# Bot2's Bump in the Night in Bot2's graveyard and Bot1's Forest on the battlefield are refused as targets (only cards in your graveyard
+# qualify), and Bot1's own Bump in the Night is chosen.
+
+[Bot1 Deck]
+Dryad's Revival
+Bump in the Night
+Mox Jet
+Forest x3
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Bump in the Night
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bump in the Night.Cast(Bot1)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bump in the Night.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Dryad's Revival.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Dryad's Revival.Cast(Bot2.Graveyard.Bump in the Night)
+! Bot1.Hand.Dryad's Revival.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Dryad's Revival.Cast(Bot1.Graveyard.Bump in the Night)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Dryad's Revival
+Bot2.Life = 17
