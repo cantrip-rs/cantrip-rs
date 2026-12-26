@@ -1,0 +1,51 @@
+# Lost Auramancers dies with no time counters, as Vampire Hexmage took them all off (CR 603.10a, 603.4). The search is for an
+# enchantment card: Memnite is refused, and of the two enchantments in the library Bot1 puts Gaea's Anthem onto the
+# battlefield and Four Knocks stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Vampire Hexmage
+Lost Auramancers
+Plains
+Four Knocks
+Plains
+Gaea's Anthem
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lost Auramancers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Lost Auramancers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Gaea's Anthem)
+
+[Expect]
+Bot1.Battlefield = Gaea's Anthem; Mox Jet; Mox Pearl; Swamp
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1

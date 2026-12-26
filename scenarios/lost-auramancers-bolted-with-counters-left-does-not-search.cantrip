@@ -1,0 +1,52 @@
+# Lost Auramancers: "When Lost Auramancers dies, if it had no time counters on it, you may search your library for an enchantment
+# card, put it onto the battlefield, then shuffle." Bot2's Lightning Bolt kills it (3/3) on turn 2 while it still has three time
+# counters, so the intervening "if" is false: no search question is asked, Four Knocks stays in the library, and nothing shuffles.
+# Cast on turn 1 for {2}{W}{W} from Black Lotus (white) and Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Lost Auramancers
+Plains x4
+Plains x8
+Four Knocks
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lost Auramancers.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Lost Auramancers.Counters.Time = 3
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lost Auramancers)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Mox Pearl
+Bot1.Graveyard = Lost Auramancers; Black Lotus
+Bot1.Shuffles = 0
