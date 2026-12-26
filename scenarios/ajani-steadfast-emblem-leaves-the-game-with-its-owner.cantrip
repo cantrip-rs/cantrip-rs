@@ -1,0 +1,62 @@
+# With Bot2's emblem, Bot3's Shock deals 1 damage to Bot2. Then Bot2 concedes: the emblem leaves the game with its owner,
+# the other two play on, and Bot3's next Shock deals its whole 2 damage to Bot1 (CR 114.2, 615.1, 800.4a).
+
+[Bot1 Deck]
+Plains x47
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Ajani Steadfast
+Island x44
+
+[Bot3 Deck]
+Mox Ruby
+Shock
+Mox Ruby
+Shock
+Island x43
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ajani Steadfast.Cast
+Bot2.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot2.Main1]
+Bot2.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T9 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T11 Bot2.Main1]
+Bot2.Battlefield.Ajani Steadfast.Activate(Ability: emblem)
+[T12 Bot3.Main1]
+? Bot2.Emblems.Count = 1
+Bot3.Battlefield.Mox Ruby#1.Activate
+Bot3.Hand.Shock.Cast(Bot2)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot2.Concede
+? Bot2.Emblems.Count = 0
+Bot3.Battlefield.Mox Ruby#2.Activate
+Bot3.Hand.Shock.Cast(Bot1)
+[T12 Bot3.Main2]
+
+[Expect]
+Bot2.LostTo = Conceded
+Bot1.Life = 18
+Bot3.Life = 20

@@ -1,0 +1,51 @@
+# -2 on turn 3, with Gideon, Ally of Zendikar an animated 5/5: Memnite gets a +1/+1 counter, Gideon both a +1/+1 and a
+# loyalty counter (the card's ruling), Ajani himself none, and Bot2's Memnite and Liliana none (CR 122.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Steadfast
+Black Lotus
+Mox Sapphire
+Gideon, Ally of Zendikar
+Memnite
+Plains x40
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Memnite
+Island x44
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Steadfast.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gideon, Ally of Zendikar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gideon, Ally of Zendikar.Activate(Ability: #1)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: each creature you control)
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Ajani Steadfast.Counters.Loyalty = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.Loyalty = 6
+Bot1.Battlefield.Gideon, Ally of Zendikar.Power = 6
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3

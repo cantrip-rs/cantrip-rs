@@ -1,0 +1,41 @@
+# With Bot1's emblem, Bot2's Shock deals its whole 2 damage to Bot2's own Liliana of the Veil (3 to 1): the emblem names
+# only planeswalkers its owner controls (CR 114.4, 615.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Steadfast
+Plains x44
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Mox Ruby
+Shock
+Island x43
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Steadfast.Cast
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: emblem)
+[T8 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Liliana of the Veil)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Emblems.Count = 1
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 1

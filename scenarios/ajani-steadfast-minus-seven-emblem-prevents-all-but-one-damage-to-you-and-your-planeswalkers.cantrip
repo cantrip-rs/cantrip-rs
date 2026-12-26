@@ -1,0 +1,67 @@
+# -7 is refused at 6 loyalty. With the emblem, Lightning Bolt deals 1 to Bot1 and 1 to Bot1's Gideon, and Bot1's own
+# Shock deals 1 to Bot1 as well. Bot1's creature takes 3, and so does Bot2 (CR 114.4, 615.1; the emblem doesn't ask who
+# controls the source).
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Steadfast
+Black Lotus
+Mox Sapphire
+Gideon, Ally of Zendikar
+Mox Ruby
+Shock
+Shield Sphere
+Plains x40
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Mox Ruby
+Lightning Bolt x3
+Island x41
+
+[Actions]
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Steadfast.Cast
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Ajani Steadfast.Activate(Ability: emblem; Cost: short)
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: emblem)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gideon, Ally of Zendikar.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+[T8 Bot2.Main1]
+? Bot1.Emblems.Count = 1
+? Bot1.Life = 19
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gideon, Ally of Zendikar)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Shield Sphere)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 17
+Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.Loyalty = 3
+Bot1.Battlefield.Shield Sphere.Damage = 3

@@ -1,0 +1,42 @@
+# With the emblem, two Runeclaw Bears that deal combat damage to Bot1 at the same time deal 1 each, not 1 in all (CR
+# 615.1, 615.7).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Steadfast
+Plains x44
+
+[Bot2 Deck]
+Black Lotus
+Runeclaw Bear
+Black Lotus
+Runeclaw Bear
+Island x43
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Steadfast.Cast
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: first strike)
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Runeclaw Bear.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Runeclaw Bear.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ajani Steadfast.Activate(Ability: emblem)
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Bot2.Battlefield.Runeclaw Bear#1 > Bot1; Bot2.Battlefield.Runeclaw Bear#2 > Bot1)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
