@@ -603,10 +603,19 @@ mod tests {
         ];
         let found = own_names(true);
         assert_eq!(found, DECIDED, "\n{}\n", found.join("\n"));
-        // Of every card's own one-word names, wherever its text says them, only those three are types.
+        // Of every card's own one-word names, wherever its text says them, only these are read as types. No text change changes the
+        // planeswalker types Garruk and Gideon (CR 612.2, 205.3j), nor the Feroz that begins the name of a Feroz's Ban token.
         let every = own_names(false);
-        let types: Vec<&String> = every.iter().filter(|line| line.ends_with("| type")).collect();
-        assert_eq!(types.len(), 3, "{types:#?}");
+        const TYPES: &[&str] = &[
+            "Aurochs",
+            "Coward",
+            "Feroz, Ulgrotha's Warden",
+            "Garruk, Cursed Huntsman",
+            "Gideon, the Oathsworn",
+            "Lizard, Connors's Curse",
+        ];
+        let types: Vec<&str> = every.iter().filter(|line| line.ends_with("| type")).filter_map(|line| line.split(" | ").next()).collect();
+        assert_eq!(types, TYPES);
         assert!(every.len() > 700, "{}", every.len());
 
         let cards = crate::cards();
