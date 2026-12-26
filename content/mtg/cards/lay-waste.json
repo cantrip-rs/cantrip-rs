@@ -1,0 +1,6 @@
+{
+  "name": "Lay Waste",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

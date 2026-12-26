@@ -1,0 +1,31 @@
+# Lay Waste cycling {2}: Mountain alone is refused (Mana: short); Mountain and Mox Pearl pay exactly {2}. Lay Waste goes to the graveyard, no land is destroyed, and one card is drawn. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Lay Waste
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Lay Waste.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lay Waste.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Lay Waste
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Lay Waste
+Bot1.Battlefield = Mountain; Mox Pearl
+Bot1.Hand.Count = 5

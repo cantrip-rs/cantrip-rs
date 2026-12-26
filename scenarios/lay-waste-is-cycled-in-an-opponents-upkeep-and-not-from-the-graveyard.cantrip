@@ -1,0 +1,32 @@
+# Lay Waste, a sorcery, cycled for {2} in Bot2's upkeep: cycling is an activated ability, usable whenever Bot1 has priority (CR 602.2, 702.29a), and only from the hand. In the graveyard it is refused.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Lay Waste
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lay Waste.Activate(Ability: Cycling)
+? Turn = 2
+? Step = Upkeep
+? Stack.Count = 1
+? Bot1.Graveyard = Lay Waste
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Lay Waste.Activate(Ability: Cycling)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Lay Waste
+Bot1.Hand.Count = 5
+Bot1.Battlefield = Mountain; Mox Pearl
