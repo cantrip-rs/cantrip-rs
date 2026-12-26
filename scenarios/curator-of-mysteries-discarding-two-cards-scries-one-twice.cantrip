@@ -1,0 +1,47 @@
+# Curator of Mysteries: "Whenever you cycle or discard another card, scry 1." Faithless Looting draws Forest and Plains and
+# discards two cards, so there are two triggers, each a scry 1 of its own (CR 603.2c, 701.9a): Mountain goes to the bottom, then
+# Swamp stays on top.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Curator of Mysteries
+Faithless Looting
+Mox Ruby
+Island x2
+Lightning Bolt
+Forest
+Plains
+Mountain
+Swamp
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curator of Mysteries.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Faithless Looting; Plains; Forest; Black Lotus
+Bot1.Library.Top = Swamp

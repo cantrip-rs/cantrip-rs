@@ -1,0 +1,38 @@
+# Curator of Mysteries cycles itself from hand for {U} (CR 702.29a): Black Lotus's blue pays it and Bot1 draws the top card (Plains). Curator's trigger is for another card, so nothing is scried (CR 603.2, 702.29a).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Curator of Mysteries
+Island
+Mountain
+Plains
+Swamp
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Curator of Mysteries.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Curator of Mysteries; Black Lotus
+Bot1.Library.Top = Island
