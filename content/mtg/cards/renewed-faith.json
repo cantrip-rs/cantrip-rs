@@ -1,0 +1,6 @@
+{
+  "name": "Renewed Faith",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "You gain 6 life.\nCycling {1}{W} ({1}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, you may gain 2 life."
+}

@@ -1,0 +1,29 @@
+# Renewed Faith's cycling {1}{W} (CR 702.29a) and its cycling trigger (CR 702.29c): on turn 3 two Plains pay it, Bot1 accepts
+# the optional 2 life, from 20 to 22; one card is drawn.
+
+[Bot1 Deck]
+Plains
+Renewed Faith
+Plains x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Renewed Faith.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Renewed Faith.Activate
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard = Renewed Faith
+Bot1.Hand.Count = 6
