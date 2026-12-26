@@ -1,0 +1,34 @@
+# Foresee: on turn 1 Bot1 pays {3}{U} with Black Lotus blue and Island. Scry 4 looks at Forest, Mountain, Plains, Ornithopter: Ornithopter
+# and Plains stay on top, Mountain and Forest go to the bottom. Then Bot1 draws those two, so Lightning Bolt is the next top card.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Foresee
+Island x4
+Forest
+Mountain
+Plains
+Ornithopter
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Foresee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter; Plains | Mountain; Forest)
+! Bot1.Arrange
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot1.Library.Top = Lightning Bolt
