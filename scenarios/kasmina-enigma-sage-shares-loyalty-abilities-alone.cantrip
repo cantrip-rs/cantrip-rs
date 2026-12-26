@@ -1,0 +1,51 @@
+# Kasmina, Enigma Sage: "the loyalty abilities of Kasmina". Liquimetal Torque and Karn, the Great Creator make her an artifact creature, so
+# Cryptolith Rite gives her a mana ability; Karn, who has her scry, does not have that one.
+
+[Bot1 Deck]
+Black Lotus x3
+Cryptolith Rite
+Kasmina, Enigma Sage
+Karn, the Great Creator
+Liquimetal Torque
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cryptolith Rite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kasmina, Enigma Sage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Karn, the Great Creator.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Liquimetal Torque.Cast
+Bot1.Battlefield.Liquimetal Torque.Activate(Kasmina, Enigma Sage; Ability: becomes an artifact)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Karn, the Great Creator.Activate(Kasmina, Enigma Sage; Ability: Until your next turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kasmina, Enigma Sage.Types = Planeswalker; Artifact; Creature
+! Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: Add one mana)
+Bot1.Battlefield.Kasmina, Enigma Sage.Activate(Ability: Add one mana; Color: Red)
+? Bot1.Mana = {U}{R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: Scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+
+[Expect]
+Bot1.Battlefield.Karn, the Great Creator.Counters.Loyalty = 8

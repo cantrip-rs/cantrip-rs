@@ -1,0 +1,47 @@
+# Kasmina, Enigma Sage's -8, used by her on turn 5 beside Doubling Season: she finds a sorcery, the blue Divination, and Bot1 casts it.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Doubling Season
+Kasmina, Enigma Sage
+Island x8
+Divination
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kasmina, Enigma Sage.Cast
+Bot1.Battlefield.Kasmina, Enigma Sage.Activate(Ability: Scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kasmina, Enigma Sage.Activate(Ability: Scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Kasmina, Enigma Sage.Counters.Loyalty = 8
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Kasmina, Enigma Sage.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Divination)
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Divination; Kasmina, Enigma Sage; Black Lotus; Black Lotus; Black Lotus

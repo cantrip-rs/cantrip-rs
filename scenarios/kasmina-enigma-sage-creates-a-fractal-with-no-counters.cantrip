@@ -1,0 +1,25 @@
+# Kasmina, Enigma Sage's own -X with X 0: the Fractal is 0/0 and dies; she keeps her 2 loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Kasmina, Enigma Sage
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kasmina, Enigma Sage.Cast
+Bot1.Battlefield.Kasmina, Enigma Sage.Activate(Ability: Fractal creature token; X: 0)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Kasmina, Enigma Sage; Mox Sapphire
+Bot1.Battlefield.Kasmina, Enigma Sage.Counters.Loyalty = 2
