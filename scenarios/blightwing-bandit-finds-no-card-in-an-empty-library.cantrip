@@ -1,0 +1,41 @@
+# Blightwing Bandit: Bot2 drew the last card of its library on turn 2, so when Bot1 casts its first spell of that turn there is no
+# top card and nothing is exiled (CR 609.3). Shock still resolves.
+
+[Bot1 Deck]
+Blightwing Bandit
+Black Lotus
+Mox Jet
+Mox Ruby
+Shock
+Island x15
+
+[Bot2 Deck]
+Plains x8
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blightwing Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+? Bot2.Library.Count = 0
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Exile.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Exile.Count = 0
+Bot2.Life = 18
+Bot2.Hand.Count = 8

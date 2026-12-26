@@ -1,0 +1,60 @@
+# Blightwing Bandit's rulings: Bot1 may look at and cast the card even when Bot2 has taken the Bandit with Control Magic, and
+# Bot2 may not look at it. An instant is cast in Bot2's turn: Bot2's own Lightning Bolt, for {R}, hits it for 3 and triggers
+# nothing for Bot2, whose turn it is.
+
+[Bot1 Deck]
+Blightwing Bandit
+Black Lotus
+Black Lotus
+Mox Ruby
+Shock
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Control Magic
+Black Lotus
+Mox Sapphire
+Plains x5
+Lightning Bolt
+Plains x11
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blightwing Bandit.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.FaceDown = Lightning Bolt
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Blightwing Bandit)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Blightwing Bandit.Power = 2
+? Bot2.Sees.Bot2.FaceDownExile =
+? Bot1.Sees.Bot2.FaceDownExile = Lightning Bolt
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot2.Life = 15
+Exile.Count = 0
+Bot2.Graveyard = Lightning Bolt; Black Lotus

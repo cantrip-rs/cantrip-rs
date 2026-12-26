@@ -1,0 +1,82 @@
+# Blightwing Bandit with three players: "Whenever you cast your first spell during each opponent's turn, look at the top card
+# of that player's library, then exile it face down. You may play that card for as long as it remains exiled, and mana of any
+# type can be spent to cast it." Bot1's Shock on Bot2's turn exiles Bot2's Grizzly Bears; a second Shock that turn exiles nothing.
+# On Bot3's turn the first Shock takes Bot3's Memnite. Bot1 alone may look, and casts both on its own turn, Grizzly Bears with
+# blue mana; spells cast then exile nothing.
+
+[Bot1 Deck]
+Blightwing Bandit
+Black Lotus
+Black Lotus
+Mox Ruby
+Shock
+Shock
+Shock
+Mox Ruby
+Black Lotus
+Island x11
+
+[Bot2 Deck]
+Plains x8
+Grizzly Bears
+Plains x11
+
+[Bot3 Deck]
+Swamp x8
+Memnite
+Swamp x11
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blightwing Bandit.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = (face down)
+? Bot1.Sees.Bot2.FaceDownExile = Grizzly Bears
+? Bot2.Sees.Bot2.FaceDownExile =
+? Bot3.Sees.Bot2.FaceDownExile =
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+[T3 Bot3.Main1]
+? Exile.Count = 1
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot3)
+[T4 Bot1.Main1]
+? Exile.FaceDown = Grizzly Bears; Memnite
+Bot1.Exile.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Exile.Grizzly Bears.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Blightwing Bandit.Keywords = Deathtouch; Flying
+Bot2.Life = 16
+Bot3.Life = 18
