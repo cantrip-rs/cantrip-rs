@@ -1,5 +1,5 @@
 # Summoner's Egg exiles one card from Bot1's hand face down, not two: Serra Angel (CR 406.3). Murder kills the Egg: the Angel is
-# turned face up and, a creature card, is put onto the battlefield under Bot1's control (CR 607.2a).
+# turned face up and, a creature card, is put onto the battlefield under Bot1's control (CR 607.2a). Nobody may look at it meanwhile, not even Bot1 (CR 406.3).
 
 [Bot1 Deck]
 Summoner's Egg
@@ -28,7 +28,7 @@ Bot2.Pass
 ! Bot1.Choose(Murder; Serra Angel)
 Bot1.Choose(Serra Angel)
 ? Exile = (face down)
-? Bot1.Sees.Bot1.FaceDownExile = Serra Angel
+? Bot1.Sees.Bot1.FaceDownExile =
 ? Bot2.Sees.Bot1.FaceDownExile =
 ? Bot1.Hand.Count = 3
 Bot1.Hand.Black Lotus.Cast

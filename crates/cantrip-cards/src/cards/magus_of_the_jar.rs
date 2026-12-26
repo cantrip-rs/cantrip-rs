@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// the cards remembered as exiled with the jar, which has been sacrificed by now but is still the object the ability
 /// came from. At the beginning of the next end step, of anyone's turn, the cards come back.
 ///
-/// Face down (CR 406.3): each hand's owner may look at what was theirs, nobody else may.
+/// Face down (CR 406.3): no player may look at them, whoever's hand they were in.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     let hands: Vec<ObjectId> = players.iter().flat_map(|&p| g.state().zone(Zone::hand(p)).to_vec()).collect();

@@ -1469,14 +1469,11 @@ pub fn encode(cx: &mut Cx, card: ObjectId, creature: ObjectId) -> Option<ObjectI
     Some(new)
 }
 
-/// Exiles cards together face down (CR 406.3, 708.2): linked to `by` when an ability exiled them (CR 607.2a). A face-down
-/// card in exile has no characteristics for a player who may not look at it; those who could see where it came from may
-/// (CR 406.3): its owner for a card from a hand, everyone for one from a public zone, nobody for one from a library.
+/// Exiles cards together face down (CR 406.3, 708.2): linked to `by` when an ability exiled them (CR 607.2a). No player
+/// may look at one, wherever it came from - its owner's hand and the battlefield included - until an instruction allows it (CR 406.3):
+/// `look_at`, `controller_may_look`, or its being foretold (CR 702.143a, `Game::allow_play`).
 pub fn exile_face_down(cx: &mut Cx, cards: &[ObjectId], by: Option<Linked>) -> Vec<ObjectId> {
-    // Only what is still the object it was is exiled (CR 400.7), so each new object is read with where it came from.
     let cards = &live_ones(cx, cards)[..];
-    let from: Vec<Zone> = cards.iter().map(|&c| cx.s().obj(c).zone).collect();
-    let owners: Vec<PlayerId> = cards.iter().map(|&c| cx.s().obj(c).owner).collect();
     let new = match by {
         Some(by) => exile_with(cx, cards, by, false),
         None => {
@@ -1484,17 +1481,11 @@ pub fn exile_face_down(cx: &mut Cx, cards: &[ObjectId], by: Option<Linked>) -> V
             move_together(cx, &moves, ZoneReason::Exile)
         }
     };
-    let everyone = cx.s().seats().fold(0u8, |mask, p| mask | 1 << p.0);
-    for ((&n, from), owner) in new.iter().zip(from).zip(owners) {
+    for &n in &new {
         if cx.s().obj(n).zone.is(ZoneKind::Exile) {
-            let seen_by = match from.kind() {
-                ZoneKind::Hand => 1 << owner.0,
-                ZoneKind::Library => 0,
-                _ => everyone,
-            };
             cx.st().update_obj(n, |o| {
                 o.face_down = true;
-                o.seen_by = seen_by;
+                o.seen_by = 0;
             });
         }
     }

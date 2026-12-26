@@ -1,6 +1,6 @@
 //! Who may look at a card hideaway hid (CR 702.75a: "The player who controls the permanent that exiled this card may look at
 //! this card in the exile zone"; its ruling: "Any player who has controlled a permanent with a hideaway ability since a card was
-//! exiled with it may look at that card"), over test cards.
+//! exiled with it may look at that card"), and at any card exiled face down (CR 406.3), over test cards.
 
 use crate::{Cx, Game, Setup, ops};
 use cantrip_api::*;
@@ -154,4 +154,35 @@ fn an_exiled_card_turned_face_up_is_still_exiled_with_what_hid_it() {
     assert!(before.obj(library) == game.state.obj(library));
     game.state.rollback(mark);
     assert!(game.state == before);
+}
+
+/// "Cards exiled face down can't be examined by any player except when instructions allow it" (CR 406.3): not by the owner of
+/// one that was in their hand, nor by those who saw one on the battlefield or in a graveyard.
+#[test]
+fn no_player_may_look_at_a_card_exiled_face_down_wherever_it_was() {
+    for zone in [Zone::hand(A), Zone::BATTLEFIELD, Zone::graveyard(A), Zone::library(A)] {
+        let (mut game, _) = game();
+        let card = put(&mut game, &CAGE, A, zone);
+        let exiled = ops::exile_face_down(&mut cx(&mut game), &[card], None)[0];
+        assert!(game.state.obj(exiled).face_down);
+        assert!(seers(&game, exiled).is_empty(), "{zone:?}");
+        ops::look_at(&mut cx(&mut game), B, &[exiled]);
+        assert_eq!(seers(&game, exiled), [B], "{zone:?}");
+    }
+}
+
+/// "That card's owner may look at that card as long as it remains in exile" (CR 702.143a, 702.143d): the owner alone, whoever's
+/// ability foretold it, and nobody through a permission that is no foretelling. It is no look recorded in the game's log.
+#[test]
+fn a_foretold_card_is_its_owners_to_look_at() {
+    let (mut game, _) = game();
+    let foretold = put(&mut game, &CAGE, B, Zone::BATTLEFIELD);
+    let foretold = ops::exile_face_down(&mut cx(&mut game), &[foretold], None)[0];
+    cantrip_api::Game::allow_play(&mut cx(&mut game), foretold, B, PlayGrant { foretell: Foretell::ManaCostLess(2), later_turns: true, ..PlayGrant::CAST });
+    assert_eq!(seers(&game, foretold), [B]);
+    let other = put(&mut game, &CAGE, B, Zone::hand(B));
+    let other = ops::exile_face_down(&mut cx(&mut game), &[other], None)[0];
+    cantrip_api::Game::allow_play(&mut cx(&mut game), other, B, PlayGrant::CAST);
+    assert!(seers(&game, other).is_empty());
+    assert_eq!(looks(&game), 0);
 }

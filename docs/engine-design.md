@@ -877,8 +877,10 @@ searches only the values those players have. An activated ability's defined X is
 - **A card exiled face down has no characteristics (406.3a)**: `layers::chars` gives a face-down card outside the
   battlefield and the stack (`Obj::face_down_card`) those of `intrinsic::NO_CHARACTERISTICS` - no name, no mana value, no
   types, no abilities - for every reader, so nothing that counts or matches cards in exile sees what it is, and its abilities
-  function nowhere. Who may look at it (`seen_by`, 406.3) is knowledge, not characteristics: the host view shows them the
-  card, and a script names it by its card (`Game::known_name`). Playing it is asked of the resulting spell or land (406.3a-b,
+  function nowhere. Who may look at it (`seen_by`, 406.3) is knowledge, not characteristics: nobody as
+  it is exiled, wherever it came from, then those an instruction lets look (`Game::look_at`, `Game::controller_may_look`; a
+  foretold card's owner, 702.143a). The host view shows them the card, and a script names it by its card (`Game::known_name`).
+  Playing it is asked of the resulting spell or land (406.3a-b,
   601.3): while the offers, the costs a menu row shows and a cast during resolution are worked out, `layers::judged_face_up`
   names that one card on `GameState::judged_face_up` and the layers give it the card's characteristics; as it is played,
   `ops::turn_up_to_play` turns it face up just before the announcement (601.2) or the land play.

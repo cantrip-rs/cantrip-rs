@@ -32,6 +32,7 @@ Bot1.Hand.Suppress.Cast(Bot2)
 Bot1.Pass
 Bot2.Pass
 ? Exile.Count = 7
+? Bot2.Sees.Bot2.FaceDownExile =
 ? Bot2.Hand.Count = 0
 [T3 Bot1.End]
 ? Exile.Count = 7
