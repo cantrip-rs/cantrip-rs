@@ -1,0 +1,19 @@
+{
+  "name": "Era of Enlightenment",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI — Scry 2.\nII — You gain 2 life.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+  "backFace": {
+    "name": "Hand of Enlightenment",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment Creature — Human Monk",
+    "power": 2,
+    "toughness": 2,
+    "oracleText": "First strike",
+    "keywords": [
+      "FirstStrike"
+    ]
+  }
+}
