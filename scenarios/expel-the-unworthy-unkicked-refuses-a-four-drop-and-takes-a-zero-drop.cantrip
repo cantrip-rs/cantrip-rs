@@ -1,0 +1,50 @@
+# Expel the Unworthy {1}{W} with five mana but one white, and its kicker is {2}{W}, so the kicked cast, which may take Bot2's
+# Mold Shambler of mana value 4, can't be paid. Cast unkicked from the same pool, the Shambler is refused. Bot2's Phyrexian
+# Walker of mana value 0 is exiled and Bot2 gains no life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Expel the Unworthy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mold Shambler
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mold Shambler.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Expel the Unworthy.Cast(Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Mold Shambler)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Expel the Unworthy.Cast
+! Bot1.Target(Bot2.Battlefield.Mold Shambler)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Target
+Bot1.Pass
+? Bot1.Mana = {U}{U}{U}
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Exile = Phyrexian Walker
+Bot2.Battlefield = Mold Shambler; Mox Jet

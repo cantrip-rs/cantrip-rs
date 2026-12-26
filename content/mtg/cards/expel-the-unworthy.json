@@ -1,0 +1,6 @@
+{
+  "name": "Expel the Unworthy",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)\nChoose target creature with mana value 3 or less. If this spell was kicked, instead choose target creature. Exile the chosen creature, then its controller gains life equal to its mana value."
+}

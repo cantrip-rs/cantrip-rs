@@ -1,0 +1,47 @@
+# Expel the Unworthy cast with its kicker {2}{W}, five mana in all. Kicked, it may target any creature, so Bot2's Mold
+# Shambler of mana value 4 is a legal target. The Shambler is exiled and its controller, Bot2, gains 4 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Expel the Unworthy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mold Shambler
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mold Shambler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Expel the Unworthy.Cast(Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Mold Shambler)
+! Bot1.Target
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 24
+Bot1.Graveyard = Expel the Unworthy; Black Lotus
+Bot2.Graveyard = Black Lotus
+Exile = Mold Shambler
