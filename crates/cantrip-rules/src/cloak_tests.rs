@@ -241,3 +241,19 @@ fn a_card_put_onto_the_battlefield_face_down_as_an_effect_says_is_that_until_it_
         assert_ne!(cx.chars(exiled).name, "", "it is its card again");
     }
 }
+
+#[test]
+fn cards_put_face_down_together_as_an_effect_says_enter_at_once_each_as_that() {
+    let (mut game, beast, bolt, _) = game();
+    let values = game.cards.id_of(&PERFORMER);
+    let mut cx = cx(&mut game);
+    let gone = cx.st().push_obj(Obj::new(values, YOU, Zone::BATTLEFIELD));
+    cx.st().zone_push(Zone::BATTLEFIELD, gone);
+    let entered = cantrip_api::Game::put_all_onto_battlefield_face_down_as(&mut cx, &[(beast, YOU), (gone, YOU), (bolt, THEM)], values).expect("nothing is asked");
+    let [Some(first), None, Some(second)] = entered[..] else { panic!("the two cards enter, the permanent already there does not: {entered:?}") };
+    for down in [first, second] {
+        assert_eq!((cx.chars(down).name, cx.chars(down).power), ("", Some(3)));
+        assert!(cx.s().obj(down).face_down);
+    }
+    assert_eq!((cx.s().obj(first).controller, cx.s().obj(second).controller), (YOU, THEM), "each under the player given with it");
+}

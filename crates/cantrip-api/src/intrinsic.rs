@@ -475,7 +475,11 @@ pub static CLOAKED: CardDef = CardDef {
 /// and no mana cost, as a spell and as the permanent it becomes. Turned face up for its morph cost, or its disguise cost
 /// (CR 702.37e, 702.168d), never for its mana cost: it was not manifested. What a permanent an effect puts onto the
 /// battlefield face down without manifesting or cloaking it is too (CR 708.2a, `FaceDown::Bare`: Yarus, Roar of the Old Gods).
-pub static MORPHED: CardDef = CardDef {
+pub static MORPHED: CardDef = BARE;
+
+/// `MORPHED` for an effect that lists other characteristics to be made over (CR 708.2a: "It's a 2/2 Cyberman artifact creature"): a
+/// face-down permanent, whatever it is, may be turned face up for the morph or disguise cost it would have (CR 702.37e, 702.168d).
+pub const BARE: CardDef = CardDef {
     name: "",
     has_cost: false,
     types: TypeSet::of(&[CardType::Creature]),

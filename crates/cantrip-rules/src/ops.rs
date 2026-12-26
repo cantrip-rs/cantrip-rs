@@ -1486,6 +1486,12 @@ pub(crate) fn hidden_shown_to_controller(cx: &mut Cx, permanent: ObjectId) {
     }
 }
 
+/// `put_onto_battlefield_face_down_as` for several objects at once, each under the player given with it (CR 110.2a, 708.2a).
+pub fn put_all_face_down_listed(cx: &mut Cx, under: &[(ObjectId, PlayerId)], values: CardId) -> R<Vec<Option<ObjectId>>> {
+    debug_assert!(cx.card(values).face_down, "the characteristics of a face-down permanent");
+    put_all_onto_battlefield_face_down_as(cx, under, values, false)
+}
+
 /// Puts an object onto the battlefield face down (CR 708.3; manifest, CR 701.40a; cloak, CR 701.58a): it is turned face
 /// down before it enters, so what replaces its entering judges the face-down permanent `how` lists (a nameless 2/2
 /// creature, with ward {2} if cloaked), and its card's own "enters" replacements do not apply. The permanent, if it entered
