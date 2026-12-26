@@ -1,0 +1,77 @@
+# Chariot of Victory ({3}, Equip {1}) gives the equipped creature first strike, trample and haste. Turn 3: Lotus and Forest pay
+# the cast and the equip exactly. Memnite attacks, Bot2's Memnite blocks and dies without striking back (CR 702.7b). Turn 5:
+# Savannah Lions (2/1), cast this turn, takes the Chariot and attacks because of haste (CR 702.10b); the second Memnite blocks,
+# one damage kills it before it strikes, and the other one tramples over (CR 702.19b, 20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Chariot of Victory
+Memnite
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chariot of Victory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chariot of Victory.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike; Haste; Trample
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite#1 > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Memnite.Damage = 0
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Chariot of Victory.Activate(Bot1.Battlefield.Savannah Lions; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Bot1.Battlefield.Savannah Lions.Keywords = FirstStrike; Haste; Trample
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Memnite > Savannah Lions)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+? Bot2.Graveyard = Memnite; Memnite
+? Bot1.Battlefield.Savannah Lions.Damage = 0

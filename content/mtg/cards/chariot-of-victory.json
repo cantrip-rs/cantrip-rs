@@ -1,0 +1,6 @@
+{
+  "name": "Chariot of Victory",
+  "manaCost": "{3}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature has first strike, trample, and haste.\nEquip {1}"
+}
