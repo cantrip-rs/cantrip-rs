@@ -1,0 +1,42 @@
+# Kadena's Silencer counters only the abilities on the stack as its trigger resolves (the ruling): Bot2's Bottle Gnomes'
+# ability activated afterwards gives Bot2 its 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Kadena's Silencer
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Bottle Gnomes
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Kadena's Silencer.Cast(Ability: Megamorph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Bottle Gnomes.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+Bot2.Battlefield.Bottle Gnomes.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Life = 23
