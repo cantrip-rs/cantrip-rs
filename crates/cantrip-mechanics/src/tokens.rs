@@ -1581,6 +1581,13 @@ pub fn create_two_soldiers(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+/// "Create `COUNT` 1/1 white Soldier creature tokens" (CR 111.1, 701.7a) as an effect: `COUNT` `SOLDIER`s at once under `item`'s
+/// controller, the card file listing it in its `EXTRA`. Elspeth, Sun's Champion and Elspeth Tirel print it, of three.
+pub fn create_soldiers<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SOLDIER, COUNT)?;
+    Ok(())
+}
+
 /// The 1/1 white Soldier creature token with lifelink (CR 111.4, 702.15). Merry, Warden of Isengard and Haazda Marshal make it
 /// (`create_a_soldier_with_lifelink`).
 pub static SOLDIER_LIFELINK: CardDef = CardDef {
@@ -1777,6 +1784,15 @@ pub fn create_insects<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+/// The 1/1 black and green Insect creature token (CR 111.1, 111.4). Grist, the Hunger Tide and Grist, the Plague Swarm make it.
+pub static INSECT_BLACK_GREEN: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Black).0 | ColorSet::of(Color::Green).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Insect)
+};
+
 /// The 1/1 black and green Insect creature token with flying (CR 111.4, 205.3m). The Swarmweaver and Infestation Sage make it.
 pub static INSECT_BLACK_GREEN_FLYING: CardDef = CardDef {
     // Black and green: bits 2 and 4 of W, U, B, R, G.
@@ -1830,6 +1846,17 @@ pub fn create_a_white_flying_angel(g: &mut dyn Game, item: &StackItem) -> Result
     create(g, item.controller, &WHITE_FLYING_ANGEL, 1)?;
     Ok(())
 }
+
+/// The 3/3 white Angel creature token with flying (CR 111.1, 111.4). Seraphic Steed and Elspeth Resplendent make it.
+pub static ANGEL_3_3_FLYING: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Angel)
+};
 
 /// The 2/1 green Spider creature token with reach. Spiders-Man, Heroic Horde and Peter Parker make it.
 pub static SPIDER: CardDef = CardDef {
