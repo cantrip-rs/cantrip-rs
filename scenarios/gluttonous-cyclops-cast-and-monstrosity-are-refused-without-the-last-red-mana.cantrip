@@ -1,0 +1,77 @@
+# Gluttonous Cyclops ({5}{R}; {5}{R}{R}: Monstrosity 3): each cost wants its colours (CR 107.4, 601.2h). With 6 Moxen, none
+# of them red, the cast is refused: the mana is enough and one red is missing. A Mox more pays it exactly. With 7 untapped
+# Moxen, only 1 of them red, the monstrosity is refused the same way; the red one makes it payable, and 3 counters go on it.
+
+[Variant]
+Bot1: hand 15; maximum 30
+
+[Bot1 Deck]
+Gluttonous Cyclops
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Gluttonous Cyclops.Cast(Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gluttonous Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Gluttonous Cyclops.Monstrous = (absent)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gluttonous Cyclops.Activate(Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gluttonous Cyclops.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gluttonous Cyclops.Monstrous = true
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Gluttonous Cyclops.Counters.PlusOnePlusOne = 3
+Bot1.Life = 20
