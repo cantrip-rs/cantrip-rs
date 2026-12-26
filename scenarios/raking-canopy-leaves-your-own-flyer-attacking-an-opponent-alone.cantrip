@@ -1,0 +1,35 @@
+# Raking Canopy (CR 508.1, 120.3): "Whenever a creature with flying attacks YOU". Bot1's own Ornithopter (0/2 flying) attacks Bot2 on turn 3.
+# Bot2 is not Bot1, so the trigger does not fire: Ornithopter takes no damage and stays on the battlefield, tapped from attacking.
+# Bot2 has no blockers and Ornithopter has 0 power, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Raking Canopy
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Raking Canopy.Cast
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot2.Life = 20
