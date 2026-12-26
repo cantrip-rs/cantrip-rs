@@ -1,0 +1,34 @@
+# +1 with no target only adds loyalty. On turn 3 it puts one +1/+1 counter on Memnite, which has vigilance until end of
+# turn and keeps the counter (CR 115.6, 611.2a).
+
+[Bot1 Deck]
+Black Lotus x2
+Basri, Devoted Paladin
+Memnite
+Plains x43
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Basri, Devoted Paladin.Cast
+Bot1.Battlefield.Basri, Devoted Paladin.Activate(Ability: up to one target creature)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Basri, Devoted Paladin.Counters.Loyalty = 5
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Basri, Devoted Paladin.Activate(Bot1.Battlefield.Memnite; Ability: up to one target creature)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Basri, Devoted Paladin.Counters.Loyalty = 6
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
