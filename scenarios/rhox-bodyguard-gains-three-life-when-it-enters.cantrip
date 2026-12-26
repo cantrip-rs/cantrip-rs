@@ -1,0 +1,42 @@
+# "When this creature enters, you gain 3 life" (CR 603.2): Black Lotus (green), Mox Emerald and Mox Pearl pay {3}{G}{W}, and the
+# enters trigger resolves to put Bot1 from 20 to 23. On turn 3 the Rhox attacks alone as a 3/4 with exalted (Bot2 takes 3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Rhox Bodyguard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rhox Bodyguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T3 Bot1.Main1]
+Bot1.Attack(Rhox Bodyguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Rhox Bodyguard.Power = 3
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
