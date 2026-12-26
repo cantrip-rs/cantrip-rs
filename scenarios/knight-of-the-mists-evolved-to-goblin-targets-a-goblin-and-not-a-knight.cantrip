@@ -1,0 +1,61 @@
+# Knight of the Mists' "Knight" is a word of its text (CR 612.2). Artificial Evolution replaces it with Goblin while the spell is on the stack, and the
+# creature it becomes keeps the change (CR 400.7a): it can't target Bot2's Black Knight and destroys Mons's Goblin Raiders when Bot1 declines to pay {U}.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Knight of the Mists
+Artificial Evolution
+Island x15
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Black Knight
+Mons's Goblin Raiders
+Swamp x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Black Knight.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight of the Mists.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Artificial Evolution.Cast(Knight of the Mists)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Black Knight)
+Bot1.Target(Bot2.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Mons's Goblin Raiders
+Bot2.Battlefield.Black Knight.Power = 2
+Bot1.Battlefield.Knight of the Mists.Subtypes = Goblin; Human

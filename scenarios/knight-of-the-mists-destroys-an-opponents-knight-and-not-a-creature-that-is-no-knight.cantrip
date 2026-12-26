@@ -1,0 +1,48 @@
+# Knight of the Mists: "destroy target Knight": any player's. Bot2 has a Black Knight and a Memnite, which is no Knight and is refused as the target. Bot1
+# declines to pay {U}, though its Island could, and the Black Knight is destroyed; Knight of the Mists stays.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Knight of the Mists
+Island x15
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Black Knight
+Memnite
+Swamp x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Black Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight of the Mists.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Black Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Black Knight
+Bot1.Battlefield.Knight of the Mists.Power = 2
+Bot1.Battlefield.Island.Tapped = false

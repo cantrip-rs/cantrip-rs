@@ -1,0 +1,54 @@
+# Knight of the Mists: "destroy target Knight and it can't be regenerated" (CR 701.19c). It targets Bot2's Silver Knight, and Bot2 answers with Death Ward,
+# whose regeneration shield is ready as the ability resolves. Bot1 declines to pay {U}: the shield does nothing and the Silver Knight is destroyed.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Knight of the Mists
+Island x15
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Silver Knight
+Death Ward
+Plains x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Hand.Silver Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight of the Mists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Silver Knight)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Death Ward.Cast(Bot2.Battlefield.Silver Knight)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Death Ward
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Silver Knight; Death Ward
+Bot1.Battlefield.Knight of the Mists.Power = 2

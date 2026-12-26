@@ -1,0 +1,34 @@
+# Knight of the Mists {2}{U} (Human Knight): "When this creature enters, you may pay {U}. If you don't, destroy target Knight and it can't be regenerated."
+# It is the only Knight, so it is the target (CR 603.3d). Bot1 could pay with its Island but doesn't: the Knight is destroyed.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Knight of the Mists
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight of the Mists.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Knight of the Mists
+Bot1.Battlefield.Island.Tapped = false
