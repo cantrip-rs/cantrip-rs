@@ -1,0 +1,66 @@
+# Deadwood Treefolk, vanishing 3 (CR 702.63a), and "When this creature enters or leaves the battlefield, return another target creature
+# card from your graveyard to your hand." Cast on turn 1 for {5}{G} from Black Lotus (green) and the three Moxen, with no creature card in
+# the graveyard, so the enter trigger has no target. Ornithopter is cast on turn 3 with two Moxen and Bot2's Lightning Bolt kills it on
+# turn 4. Counters go 3 -> 2 (turn 3) -> 1 (turn 5) -> 0 (turn 7), and at the turn-7 upkeep Treefolk is sacrificed; its leave trigger
+# returns Ornithopter, the only other creature card in the graveyard, to hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Deadwood Treefolk
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deadwood Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deadwood Treefolk.Counters.Time = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Deadwood Treefolk.Counters.Time = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Deadwood Treefolk.Counters.Time = 1
+[T7 Bot1.Main1]
+? Bot1.Graveyard.Count = 2
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby
+Bot1.Graveyard = Deadwood Treefolk; Black Lotus

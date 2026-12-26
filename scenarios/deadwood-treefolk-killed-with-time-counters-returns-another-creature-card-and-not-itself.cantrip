@@ -1,0 +1,51 @@
+# Deadwood Treefolk's trigger is for leaving in any way, with time counters or none. Bot2's Wrath of God destroys it with
+# Memnite and Ornithopter: they are in the graveyard together as the trigger is put on the stack, "another" refuses the
+# Treefolk itself, and Bot1 returns the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Deadwood Treefolk
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Wrath of God
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deadwood Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Deadwood Treefolk)
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Memnite
+Bot1.Graveyard = Deadwood Treefolk; Ornithopter; Black Lotus
