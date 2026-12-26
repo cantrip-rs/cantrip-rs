@@ -1,0 +1,26 @@
+# -3: 4 damage to target creature. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Pyrogenius
+Island x20
+
+[Bot2 Deck]
+Shivan Dragon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Shivan Dragon)
+Bot1.Hand.Chandra, Pyrogenius.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra, Pyrogenius.Activate(Shivan Dragon; Ability: 4 damage)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Shivan Dragon.Damage = 4
+Bot1.Battlefield.Chandra, Pyrogenius.Counters.Loyalty = 2

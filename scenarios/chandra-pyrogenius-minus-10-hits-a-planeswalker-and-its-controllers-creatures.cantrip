@@ -1,0 +1,40 @@
+# -10: 6 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls. Show and Tell
+# puts Omniscience onto the battlefield, so spells from hand are free. Vorinclex, Monstrous Raider doubles her starting loyalty: ten. Aimed
+# at Bot2's Liliana of the Veil on turn 3: she and Enormous Baloth are dealt damage, Bot2 none.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Chandra, Pyrogenius
+Island x20
+
+[Bot2 Deck]
+Enormous Baloth
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Enormous Baloth)
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Chandra, Pyrogenius.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra, Pyrogenius.Activate(Liliana of the Veil; Ability: 6 damage)
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield = Enormous Baloth
+Bot2.Battlefield.Enormous Baloth.Damage = 6
+Bot1.Battlefield.Vorinclex, Monstrous Raider.Damage = 0
+Bot1.Battlefield.Chandra, Pyrogenius = (absent)
