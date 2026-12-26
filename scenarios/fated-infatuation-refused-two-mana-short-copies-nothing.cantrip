@@ -1,0 +1,39 @@
+# Fated Infatuation costs {U}{U}{U}. With Mox Sapphire and one Island (two blue) it is refused, so no copy is made and no scry happens (CR 601.2f, 601.2h).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Fated Infatuation
+Island
+Island
+Plains
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Fated Infatuation.Cast(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 3
+Bot1.Library.Top = Mountain
