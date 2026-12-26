@@ -1,0 +1,50 @@
+# Subterranean Shambler: "When this creature enters or leaves the battlefield, it deals 1 damage to each creature without flying." Ornithopter
+# (flyer) and Memnite come down first, then the Shambler for {3}{R} (four Moxes). Its enters trigger kills Memnite and spares Ornithopter; the
+# Shambler, a creature without flying, takes 1 itself.
+
+[Bot1 Deck]
+Ornithopter
+Memnite
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Subterranean Shambler
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Subterranean Shambler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Subterranean Shambler.Damage = 1
