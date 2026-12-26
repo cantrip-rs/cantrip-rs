@@ -1,0 +1,60 @@
+# Veiled Ascension: "When this enchantment enters, put a flying counter on each face-down creature you control. Face-down
+# creatures you control enter with a flying counter on them." Bot1's Zombie Cutthroat gets one as the Ascension enters, Bot2's
+# face-down Spined Basher and Bot1's face-up Memnite get none. On Bot1's upkeep it cloaks the top card, which enters with a
+# flying counter (CR 614.1c). Turned face up, the Cutthroat keeps its counter and flies (CR 708.8).
+
+[Bot1 Deck]
+Veiled Ascension
+Zombie Cutthroat
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Plains x2
+Ornithopter
+Plains x11
+
+[Bot2 Deck]
+Spined Basher
+Black Lotus
+Swamp x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Spined Basher.Cast(Ability: Morph)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Veiled Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield..Counters.Flying = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Counters.Flying = 1
+? Bot1.Battlefield..Keywords = Flying
+? Bot1.Battlefield.Memnite.Counters.Flying = (absent)
+? Bot2.Battlefield..Counters.Flying = (absent)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Zombie Cutthroat.Keywords = Flying; Morph
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield..FaceDownName = Ornithopter
+? Bot1.Battlefield..Counters.Flying = 1
+? Bot2.Sees.Bot1.FaceDown =
+
+[Expect]
+Turn = 5
+Bot1.Battlefield..Keywords = Flying
+Bot1.Battlefield.Zombie Cutthroat.Counters.Flying = 1

@@ -1,0 +1,62 @@
+# Two Veiled Ascensions each replace how a face-down creature enters (CR 616.1): Zombie Cutthroat enters with two flying
+# counters. Memnite, cast face up, enters with none, and so does Bot2's face-down Spined Basher ("you control"). Declining to
+# cloak leaves the library as it is.
+
+[Bot1 Deck]
+Veiled Ascension
+Veiled Ascension
+Zombie Cutthroat
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Plains x12
+
+[Bot2 Deck]
+Spined Basher
+Black Lotus
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Veiled Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Veiled Ascension.Cast
+? Bot1.Mana = {W}
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Spined Basher.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield..FaceDown = true
+? Bot2.Battlefield..Counters.Flying = (absent)
+[T3 Bot1.Upkeep]
+Bot1.Triggers(Veiled Ascension; Veiled Ascension)
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Decline
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 12
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield..Counters.Flying = 2
+Bot1.Battlefield.Memnite.Counters.Flying = (absent)

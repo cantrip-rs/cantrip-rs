@@ -1,0 +1,58 @@
+# Veiled Ascension: "Face-down creatures". Yedora, Grave Gardener returns the dead Memnite face down as a Forest land; it is no
+# creature as it enters (CR 614.12, 708.3), so it gets no flying counter, while Zombie Cutthroat cast face down gets one.
+
+[Bot1 Deck]
+Veiled Ascension
+Yedora, Grave Gardener
+Memnite
+Shock
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Black Lotus
+Zombie Cutthroat
+Plains x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yedora, Grave Gardener.Cast(Spend: G, G, G, G)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Veiled Ascension.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield..FaceDownName = Memnite
+? Bot1.Battlefield..Counters.Flying = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.#1.Types = Land
+Bot1.Battlefield.#1.Counters.Flying = (absent)
+Bot1.Battlefield.#2.Types = Creature
+Bot1.Battlefield.#2.Counters.Flying = 1
