@@ -1,0 +1,48 @@
+# Shorecrasher Elemental's {1}: +1/-1 or -1/+1, chosen as each activation resolves, until end of turn: twice +1/-1 is
+# 5/1, and once -1/+1 on turn 3 is 2/4.
+
+[Bot1 Deck]
+Black Lotus
+Shorecrasher Elemental
+Mox Sapphire
+Island
+Sol Ring
+Mox Ruby
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shorecrasher Elemental.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Shorecrasher Elemental.Activate(Ability: gets)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(+1/-1)
+Bot1.Battlefield.Shorecrasher Elemental.Activate(Ability: gets)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(+1/-1)
+? Bot1.Battlefield.Shorecrasher Elemental.Power = 5
+? Bot1.Battlefield.Shorecrasher Elemental.Toughness = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Shorecrasher Elemental.Power = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shorecrasher Elemental.Activate(Ability: gets)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(-1/+1)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Shorecrasher Elemental.Power = 2
+Bot1.Battlefield.Shorecrasher Elemental.Toughness = 4

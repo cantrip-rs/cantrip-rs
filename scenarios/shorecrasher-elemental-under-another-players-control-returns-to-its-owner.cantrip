@@ -1,0 +1,51 @@
+# Shorecrasher Elemental returns "under its owner's control": Bot2 controls it with Control Magic and exiles it; it
+# comes back face down on Bot1's side.
+
+[Bot1 Deck]
+Black Lotus
+Shorecrasher Elemental
+Mox Sapphire
+Island
+Sol Ring
+Mox Ruby
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island
+Mox Pearl
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shorecrasher Elemental.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Control Magic.Cast(Shorecrasher Elemental)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Shorecrasher Elemental.Activate(Ability: Exile)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield..FaceDownName = Shorecrasher Elemental
+Bot2.Battlefield.Shorecrasher Elemental = (absent)
+Bot2.Graveyard = Control Magic; Black Lotus

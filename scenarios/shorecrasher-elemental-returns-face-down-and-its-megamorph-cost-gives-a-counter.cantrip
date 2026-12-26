@@ -1,0 +1,57 @@
+# Shorecrasher Elemental's {U} exiles it with a Lightning Bolt on the stack and returns it face down, a new object the
+# Bolt does not find (CR 400.7). On turn 3 megamorph {4}{U} turns it up with a +1/+1 counter, a 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Shorecrasher Elemental
+Mox Sapphire
+Island
+Sol Ring
+Mox Ruby
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shorecrasher Elemental.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Shorecrasher Elemental)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Shorecrasher Elemental.Activate(Ability: Exile)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Shorecrasher Elemental
+? Bot1.Battlefield..Power = 2
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Damage = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Shorecrasher Elemental.Power = 4
+Bot1.Battlefield.Shorecrasher Elemental.Counters.PlusOnePlusOne = 1
