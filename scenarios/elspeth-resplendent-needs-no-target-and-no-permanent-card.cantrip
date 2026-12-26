@@ -1,0 +1,60 @@
+# +1 may have no target; Omniscience is no legal one. Two turns later -3: Bot1 takes no card though Centaur Courser is there, and all seven go to the
+# bottom. Loyalty 5 -> 6 -> 3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elspeth Resplendent
+Grizzly Bears
+Hill Giant
+Island
+Island
+Opt
+Opt
+Centaur Courser
+Opt
+Opt
+Opt
+Opt
+Forest
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Elspeth Resplendent.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Elspeth Resplendent.Activate(Bot1.Battlefield.Omniscience; Ability: Choose up to one)
+Bot1.Battlefield.Elspeth Resplendent.Activate(Ability: Choose up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elspeth Resplendent.Counters.Loyalty = 6
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Elspeth Resplendent.Activate(Ability: Look at the top seven)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Centaur Courser = (absent)
+Bot1.Library.Count = 11
+Bot1.Library.Top = Forest
+Bot1.Battlefield.Elspeth Resplendent.Counters.Loyalty = 3

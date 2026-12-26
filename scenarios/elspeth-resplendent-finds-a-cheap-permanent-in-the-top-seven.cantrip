@@ -1,0 +1,50 @@
+# -3: from the top seven cards Bot1 may put Centaur Courser onto the battlefield untapped with a shield counter, and only that one; Hill Giant (mana value 4), Opt (no permanent
+# card) and the eighth card, Savannah Lions, are no choice. Loyalty 5 -> 2.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elspeth Resplendent
+Island
+Island
+Island
+Hill Giant
+Opt
+Grizzly Bears
+Centaur Courser
+Swamp
+Swamp
+Swamp
+Savannah Lions
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Elspeth Resplendent.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elspeth Resplendent.Activate(Ability: Look at the top seven)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hill Giant)
+! Bot1.Choose(Opt)
+! Bot1.Choose(Savannah Lions)
+! Bot1.Choose(Grizzly Bears; Centaur Courser)
+Bot1.Choose(Centaur Courser)
+
+[Expect]
+Bot1.Battlefield.Centaur Courser.Counters.Shield = 1
+Bot1.Battlefield.Centaur Courser.Tapped = false
+Bot1.Battlefield.Elspeth Resplendent.Counters.Loyalty = 2
+Bot1.Library.Count = 7
+Bot1.Library.Top = Savannah Lions
