@@ -1,0 +1,77 @@
+# Tales of Master Seshiro. I and II put a +1/+1 counter on a creature or Vehicle its controller controls and give it
+# vigilance until end of turn, a Vehicle nobody has crewed included (CR 301.7), but no other artifact and no
+# opponent's creature. III returns it as Seshiro's Living Legacy, a 5/5 with vigilance and haste that attacks at
+# once and stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Tales of Master Seshiro
+Memnite
+Black Lotus
+Cultivator's Caravan
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cultivator's Caravan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tales of Master Seshiro.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Mox Jet)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Target(Cultivator's Caravan)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cultivator's Caravan.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Cultivator's Caravan.Keywords = Vigilance
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Seshiro's Living Legacy.Power = 5
+? Bot1.Battlefield.Seshiro's Living Legacy.Toughness = 5
+? Bot1.Battlefield.Seshiro's Living Legacy.Keywords = Haste; Vigilance
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Seshiro's Living Legacy)
+Bot2.Block()
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Seshiro's Living Legacy.Tapped = false
+Bot1.Battlefield.Seshiro's Living Legacy.Transformed = true
+Bot1.Battlefield.Cultivator's Caravan.Counters.PlusOnePlusOne = 1
