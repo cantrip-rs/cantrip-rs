@@ -1,0 +1,31 @@
+# Swat {1}{B}{B}: "Destroy target creature with power 2 or less." Swamp, Mox Jet and Mox Pearl pay; Mox Pearl, an artifact that is not a creature, is refused; Ornithopter (power 0) is destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Ornithopter
+Swat
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Swat.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Swat.Cast(Bot1.Battlefield.Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Swat; Ornithopter
+Bot1.Battlefield = Swamp; Mox Jet; Mox Pearl
+Bot1.Hand.Count = 2

@@ -1,0 +1,46 @@
+# Swat {1}{B}{B}: "Destroy target creature with power 2 or less." Hill Giant (3/3) is cast on turn one with four sources; on turn three Swamp and Mox Jet make BB and Mox Pearl pays the generic; Hill Giant is refused and Ornithopter (power 0) is destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ornithopter
+Hill Giant
+Swat
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Swat.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Hand.Swat.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Swat; Ornithopter
+Bot1.Battlefield = Hill Giant; Swamp; Mox Jet; Mox Ruby; Mox Pearl
+Bot1.Hand.Count = 1

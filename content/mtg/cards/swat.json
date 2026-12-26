@@ -1,0 +1,6 @@
+{
+  "name": "Swat",
+  "manaCost": "{1}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with power 2 or less.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
