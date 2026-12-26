@@ -1,0 +1,33 @@
+# +1: Bot1 loses 1 life, takes Memnite of the top three cards, and Hill Giant and Grizzly Bears go to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Professor Onyx
+Swamp x3
+Hill Giant
+Memnite
+Grizzly Bears
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Professor Onyx.Cast(Ability: Without paying)
+Bot1.Battlefield.Professor Onyx.Activate(Ability: You lose 1 life)
+Bot1.Arrange(Memnite | Hill Giant; Grizzly Bears)
+[T1 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+
+[Expect]
+Bot1.Battlefield.Professor Onyx.Counters.Loyalty = 6
+Bot1.Life = 19
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Grizzly Bears; Hill Giant; Show and Tell; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
