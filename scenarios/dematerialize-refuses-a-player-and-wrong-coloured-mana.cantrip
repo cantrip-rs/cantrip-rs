@@ -1,0 +1,42 @@
+# Dematerialize, {3}{U}: on turn 3 two Mountains, Mox Ruby and Mox Emerald give four mana with no blue, so it is not offered (CR 601.2f-h).
+# Mox Sapphire stays in hand until then. Once Mox Sapphire is cast, blue is available, but Bot2 is a player and not a permanent, so it is
+# refused as a target (CR 115.1, the target filter). One of Bot1's own Mountains, a land, is a legal target, and goes back to Bot1's hand.
+
+[Bot1 Deck]
+Dematerialize
+Mountain x2
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Dematerialize.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Dematerialize.Cast(Bot2)
+Bot1.Hand.Dematerialize.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Dematerialize
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Emerald; Mox Sapphire
+Bot2.Battlefield = Island

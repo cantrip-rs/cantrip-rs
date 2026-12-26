@@ -1,0 +1,6 @@
+{
+  "name": "Dematerialize",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return target permanent to its owner's hand.\nFlashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
