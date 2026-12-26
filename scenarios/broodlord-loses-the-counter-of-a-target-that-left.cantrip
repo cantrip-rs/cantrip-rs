@@ -1,0 +1,41 @@
+# Broodlord with X = 2 gives one counter each to Memnite and Ornithopter. Bot1 exiles Memnite with Swords to Plowshares in response: its
+# counter is lost and Ornithopter still gets only its own one (Broodlord's ruling, 2022-10-07).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Swords to Plowshares
+Memnite
+Ornithopter
+Broodlord
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Broodlord.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide(Memnite: 1; Ornithopter: 1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Broodlord.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
