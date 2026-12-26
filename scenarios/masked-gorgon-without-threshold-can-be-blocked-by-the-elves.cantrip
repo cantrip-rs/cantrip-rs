@@ -1,0 +1,97 @@
+# Masked Gorgon: without threshold the Gorgon has no protection from green (CR 207.2c, 702.16a). Opt stays in hand, so the
+# graveyard is six, and Bot2's Llanowar Elves may block the Gorgon on turn 7 (the block is accepted, CR 509.1b). No damage reaches
+# Bot2: 20 stays 20. The Elves survive the block: the printed protection from Gorgons (green creatures) prevents its 5 damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Thought Scour
+Thought Scour
+Opt
+Masked Gorgon
+Island
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Island
+Forest
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Masked Gorgon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Masked Gorgon.Power = 5
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Masked Gorgon > Bot2)
+Bot2.Block(Llanowar Elves > Masked Gorgon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot2.Battlefield.Llanowar Elves.Power = 1

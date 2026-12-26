@@ -1,0 +1,8 @@
+{
+  "name": "Masked Gorgon",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Gorgon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Green creatures and white creatures have protection from Gorgons.\nThreshold — This creature has protection from green and from white as long as there are seven or more cards in your graveyard."
+}
