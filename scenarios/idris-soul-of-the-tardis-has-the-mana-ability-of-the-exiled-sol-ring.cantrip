@@ -1,0 +1,36 @@
+# Idris has "all activated and triggered abilities of the exiled card" (CR 613.1f): with Sol Ring exiled it has "{T}: Add {C}{C}",
+# and on turn 5, no longer new to the battlefield, it taps for {C}{C}.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Mox Ruby
+Idris, Soul of the TARDIS
+Island x21
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Idris, Soul of the TARDIS.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Idris, Soul of the TARDIS.Activate
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Idris, Soul of the TARDIS.Tapped = true
+Exile = Sol Ring

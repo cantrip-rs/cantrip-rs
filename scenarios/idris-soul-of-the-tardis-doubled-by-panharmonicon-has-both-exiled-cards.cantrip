@@ -1,0 +1,58 @@
+# Panharmonicon makes Idris's enters ability trigger twice: Sol Ring and Mind Stone are both exiled with it, and "the exiled card"
+# is each of them (CR 607.3). X is 1 + 2, so Idris is a 6/6, and it has the abilities of both: it taps for Sol Ring's {C}{C} on turn
+# 5 and Mind Stone's {C} on turn 7.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Sol Ring
+Panharmonicon
+Mind Stone
+Idris, Soul of the TARDIS
+Island x21
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mind Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mind Stone.Activate(Ability: Add)
+Bot1.Hand.Idris, Soul of the TARDIS.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+Bot1.Target(Bot1.Battlefield.Mind Stone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+? Bot1.Battlefield.Idris, Soul of the TARDIS.Power = 6
+? Bot1.Battlefield.Idris, Soul of the TARDIS.Toughness = 6
+[T5 Bot1.Main1]
+Bot1.Battlefield.Idris, Soul of the TARDIS.Activate(Ability: {C}{C})
+? Bot1.Mana = {C}{C}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Idris, Soul of the TARDIS.Activate(Ability: {T}: Add {C}.)
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 7
+Exile.Count = 2

@@ -1,0 +1,38 @@
+# Mycosynth Lattice makes every permanent an artifact, Idris too. Its enters ability exiles "another artifact you control" (CR
+# 109.2, 115.1): Idris itself is refused, and Mox Ruby is exiled. The Mox has mana value 0, so Idris is a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mycosynth Lattice
+Mox Ruby
+Idris, Soul of the TARDIS
+Island x21
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mycosynth Lattice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Idris, Soul of the TARDIS.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Idris, Soul of the TARDIS)
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mox Ruby
+Bot1.Battlefield.Idris, Soul of the TARDIS.Power = 3
+Bot1.Battlefield.Idris, Soul of the TARDIS.Toughness = 3

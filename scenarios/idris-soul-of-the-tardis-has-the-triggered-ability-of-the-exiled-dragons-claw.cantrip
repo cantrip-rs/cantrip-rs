@@ -1,0 +1,46 @@
+# Idris has the exiled card's triggered abilities too (CR 613.1f): Dragon's Claw is exiled (Bot1 has declined its life for Idris, a
+# red spell itself). Bot1 casts Lightning Bolt and Idris's "Whenever a player casts a red spell, you may gain 1 life" puts Bot1 at
+# 21.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Idris, Soul of the TARDIS
+Dragon's Claw
+Lightning Bolt
+Island x21
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dragon's Claw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Idris, Soul of the TARDIS.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Dragon's Claw
+? Bot1.Battlefield.Idris, Soul of the TARDIS.Power = 5
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 17

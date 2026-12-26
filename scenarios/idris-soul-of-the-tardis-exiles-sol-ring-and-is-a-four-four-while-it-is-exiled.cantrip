@@ -1,0 +1,35 @@
+# Idris (CR 610.3, 613.4c): the artifact it exiles is Sol Ring, mana value 1, so Idris is 3/3 plus 1/1 = 4/4 while Sol Ring is exiled
+# with it. Mox Sapphire pays for Sol Ring on turn 1; on turn 3 Mox Ruby, Mox Sapphire and Sol Ring's two colourless pay for Idris.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Mox Ruby
+Idris, Soul of the TARDIS
+Island x21
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Idris, Soul of the TARDIS.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Sol Ring
+Bot1.Battlefield.Idris, Soul of the TARDIS.Power = 4
+Bot1.Battlefield.Idris, Soul of the TARDIS.Toughness = 4

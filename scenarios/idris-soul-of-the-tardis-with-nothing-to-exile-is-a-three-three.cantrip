@@ -1,0 +1,31 @@
+# Idris entering with no other artifact of Bot1's on the battlefield: its enters ability has no legal target (CR 603.3d), nothing is
+# exiled, and Idris is the 3/3 it is printed as. Bot2's Mox Pearl stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Idris, Soul of the TARDIS
+Island x21
+
+[Bot2 Deck]
+Mox Pearl
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Idris, Soul of the TARDIS.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Idris, Soul of the TARDIS.Power = 3
+Bot1.Battlefield.Idris, Soul of the TARDIS.Toughness = 3
+Bot2.Battlefield = Mox Pearl
