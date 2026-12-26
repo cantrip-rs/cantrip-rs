@@ -1,0 +1,66 @@
+# Viral Spawning ({2}{G}) makes a 3/3 green Beast with toxic 1. From the graveyard it can't be cast while Bot2 has no
+# poison, though Bot1 has mana for it. Glistener Elf with Giant Growth gives Bot2 four poison counters, and the card then
+# has flashback {2}{G}. The Beast's combat damage gives one more.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Glistener Elf
+Giant Growth
+Viral Spawning
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Viral Spawning.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Beast Token.Power = 3
+? Bot1.Battlefield.Phyrexian Beast Token.Toughness = 3
+? Bot1.Battlefield.Phyrexian Beast Token.Colors = Green
+? Bot1.Battlefield.Phyrexian Beast Token.Toxic = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Graveyard.Viral Spawning.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Glistener Elf > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Glistener Elf)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Poison = 4
+? Bot2.Life = 20
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Graveyard.Viral Spawning.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Viral Spawning
+[T5 Bot1.Main1]
+Bot1.Attack(Phyrexian Beast Token#1 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 5
+Bot2.Life = 17
+Bot1.Battlefield.Phyrexian Beast Token#2.Power = 3
