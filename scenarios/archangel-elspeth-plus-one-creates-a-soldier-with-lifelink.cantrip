@@ -1,0 +1,28 @@
+# +1 creates one 1/1 white Soldier creature token with lifelink (CR 111.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Archangel Elspeth
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archangel Elspeth.Cast
+Bot1.Battlefield.Archangel Elspeth.Activate(Ability: Create a 1/1)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Archangel Elspeth.Counters.Loyalty = 5
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Battlefield.Soldier Token.Subtypes = Soldier
+Bot1.Battlefield.Soldier Token.Keywords = Lifelink
+Bot1.Battlefield.Soldier Token#2 = (absent)

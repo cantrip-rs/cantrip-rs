@@ -1,0 +1,41 @@
+# -2 puts two +1/+1 counters on Memnite, which becomes an Angel besides a Construct and gains flying; on turn 3 it still
+# is one. Bot2's Memnite may be the target too, and stays an Angel after Elspeth has left (CR 205.1b, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Archangel Elspeth
+Memnite
+Plains x43
+
+[Bot2 Deck]
+Memnite
+Island x46
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archangel Elspeth.Cast
+Bot1.Battlefield.Archangel Elspeth.Activate(Bot1.Battlefield.Memnite; Ability: Put two +1/+1)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Archangel Elspeth.Counters.Loyalty = 2
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Memnite.Subtypes = Angel; Construct
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Memnite.Subtypes = Angel; Construct
+Bot1.Battlefield.Archangel Elspeth.Activate(Bot2.Battlefield.Memnite; Ability: Put two +1/+1)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Archangel Elspeth = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Keywords = Flying
+Bot2.Battlefield.Memnite.Subtypes = Angel; Construct

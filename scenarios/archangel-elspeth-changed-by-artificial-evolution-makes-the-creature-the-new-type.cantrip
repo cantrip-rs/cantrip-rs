@@ -1,0 +1,33 @@
+# Artificial Evolution changes Angel to Goblin in Elspeth's text (CR 612.2): the -2 makes Memnite a Goblin besides a
+# Construct.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Archangel Elspeth
+Mox Sapphire
+Artificial Evolution
+Memnite
+Plains x41
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archangel Elspeth.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Archangel Elspeth)
+Bot1.Modes(Angel)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Archangel Elspeth.Activate(Bot1.Battlefield.Memnite; Ability: Put two +1/+1)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin
+Bot1.Battlefield.Memnite.Keywords = Flying

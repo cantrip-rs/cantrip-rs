@@ -1,0 +1,55 @@
+# -6 is refused at 5 loyalty. At 6 it returns Memnite, Centaur Courser (mana value 3) and Black Lotus from Bot1's
+# graveyard. Hill Giant (mana value 4), a Plains, the instants and Elspeth stay, and so does the Memnite in Bot2's
+# graveyard (CR 110.4a, 202.3).
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Archangel Elspeth
+Mox Jet
+One with Nothing
+Memnite
+Centaur Courser
+Hill Giant
+Shock
+Plains x41
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Memnite
+Island x44
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archangel Elspeth.Cast
+Bot1.Battlefield.Archangel Elspeth.Activate(Ability: Create a 1/1)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Archangel Elspeth.Activate(Ability: Return all nonland; Cost: short)
+Bot1.Battlefield.Archangel Elspeth.Activate(Ability: Create a 1/1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Archangel Elspeth.Activate(Ability: Return all nonland)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Centaur Courser.Power = 3
+Bot1.Battlefield.Black Lotus.Tapped = false
+Bot1.Battlefield.Hill Giant = (absent)
+Bot1.Battlefield.Plains = (absent)
+Bot1.Graveyard.Count = 5
+Bot1.Graveyard.Hill Giant.Power = 3
+Bot2.Graveyard.Memnite.Power = 1
