@@ -1,0 +1,6 @@
+{
+  "name": "Bane's Contingency",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. If that spell targets a commander you control, instead counter that spell, scry 2, then draw a card."
+}

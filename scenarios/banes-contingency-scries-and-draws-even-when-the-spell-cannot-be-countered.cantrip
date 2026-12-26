@@ -1,0 +1,55 @@
+# Bane's Contingency on Bot2's Abrupt Decay ("This spell can't be countered."), which targets the commander Bot1 controls: the
+# Decay stays on the stack, but Bot1 still scries 2 and draws Mountain (CR 101.2, 608.2c). Then the Decay destroys Isamaru, which
+# Bot1 leaves in the graveyard.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Bane's Contingency
+Island x4
+Mountain
+Swamp
+Forest
+Island x30
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Abrupt Decay
+Island x37
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Abrupt Decay.Cast(Isamaru, Hound of Konda)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bane's Contingency.Cast(Stack.Abrupt Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Swamp | )
+? Stack.Count = 1
+? Bot1.Hand.Count = 5
+Bot1.Decline
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Isamaru, Hound of Konda; Bane's Contingency; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Mountain
+Bot1.Library.Top = Swamp
