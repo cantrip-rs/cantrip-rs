@@ -1,0 +1,52 @@
+# Gift of Doom face down is a 2/2 creature; its morph cost sacrifices another creature, not itself (CR 702.37c). As it
+# is turned face up Bot1 may attach it to a creature (CR 708.11): White Knight, with protection from black, may not be
+# chosen (the ruling), Bot2's Memnite could be, and Bot1 chooses Ornithopter. Nothing uses the stack, and the
+# Ornithopter has deathtouch and indestructible.
+
+[Bot1 Deck]
+Black Lotus
+Gift of Doom
+Memnite
+Ornithopter
+White Knight
+Mox Pearl
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gift of Doom.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..FaceDownName = Gift of Doom
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+! Bot1.Choose(#1)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+! Bot1.Choose(White Knight)
+! Bot1.Choose(Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Choose(Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Gift of Doom.AttachedTo = Ornithopter
+Bot1.Battlefield.Gift of Doom.Types = Enchantment
+Bot1.Battlefield.Ornithopter.Keywords = Deathtouch; Flying; Indestructible
+Bot1.Battlefield.White Knight.Keywords = FirstStrike
+Bot1.Graveyard = Memnite; Black Lotus
