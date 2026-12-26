@@ -1,0 +1,41 @@
+# Aberrant with X = 5 (seven mana: Mox Pearl, Mox Sapphire, Mox Jet, Sol Ring for two, a Forest for G and a Mountain): ravenous draws a
+# card at X = 5 or more, leaving Bot1's hand at 2, and Aberrant is a 5/5 trample.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Sol Ring
+Aberrant
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Aberrant.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Aberrant.Power = 5
+Bot1.Battlefield.Aberrant.Counters.PlusOnePlusOne = 5
+Bot1.Hand.Count = 2

@@ -1,0 +1,51 @@
+# Aberrant (X = 1, a 1/1 trample, cost {1}{1}{G}): Bot2 has no creature, so Aberrant's combat damage hits Bot2 for 1 (20 to 19). Its
+# trigger then asks for a target among Bot2's artifacts, the Sol Ring and Mox Jet; Bot1 picks the Sol Ring, which is destroyed, and the
+# Mox Jet is untouched.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Aberrant
+Mountain x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aberrant.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aberrant > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 19
+Bot2.Graveyard = Sol Ring
