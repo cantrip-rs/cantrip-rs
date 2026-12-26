@@ -1,0 +1,44 @@
+# The second +1 gives any player's creature +3/+3 and flying until end of turn; a noncreature permanent is refused.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elspeth, Knight-Errant
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Elspeth, Knight-Errant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Elspeth, Knight-Errant.Activate(Bot1.Battlefield.Omniscience; Ability: gets +3/+3)
+Bot1.Battlefield.Elspeth, Knight-Errant.Activate(Bot2.Battlefield.Hill Giant; Ability: gets +3/+3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elspeth, Knight-Errant.Counters.Loyalty = 5
+? Bot2.Battlefield.Hill Giant.Power = 6
+? Bot2.Battlefield.Hill Giant.Toughness = 6
+? Bot2.Battlefield.Hill Giant.Keywords = Flying
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant.Keywords = (absent)

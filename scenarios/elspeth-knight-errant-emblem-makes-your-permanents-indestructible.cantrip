@@ -1,0 +1,65 @@
+# -8 (paid from the 8 loyalty Doubling Season gives) makes an emblem (CR 114.2): Bot1's artifact, creature, enchantments and land have
+# indestructible, those that enter later too; the creature survives Wrath of God; Bot1's other planeswalker does not have it, nor
+# Bot2's creature, which dies.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elspeth, Knight-Errant
+Doubling Season
+Sol Ring
+Garruk Wildspeaker
+Grizzly Bears
+Wrath of God
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elspeth, Knight-Errant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Garruk Wildspeaker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elspeth, Knight-Errant.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elspeth, Knight-Errant = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Garruk Wildspeaker.Keywords = (absent)
+? Bot1.Battlefield.Island.Keywords = Indestructible
+? Bot1.Battlefield.Sol Ring.Keywords = Indestructible
+? Bot1.Battlefield.Omniscience.Keywords = Indestructible
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+Bot1.Hand.Wrath of God.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Emblems.Count = 1
+Bot1.Battlefield = Doubling Season; Garruk Wildspeaker; Grizzly Bears; Island; Omniscience; Sol Ring
+Bot2.Battlefield =
