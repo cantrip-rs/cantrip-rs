@@ -1,0 +1,56 @@
+# "−8: Gain control of all artifacts and creatures target opponent controls." Refused at 7 loyalty on turn 5 and used at exactly 8 on turn 7.
+# Bot1 gets Mox Jet and Grizzly Bears; the Forest stays with Bot2, and so does the Sol Ring Bot2 casts on
+# turn 8. On turn 9 the Bears are still Bot1's and attack.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Master of Metal
+Swamp x3
+Island
+Ornithopter x12
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Grizzly Bears
+Sol Ring
+Forest x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Master of Metal.Cast
+Bot1.Battlefield.Tezzeret, Master of Metal.Activate(Ability: Reveal cards)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tezzeret, Master of Metal.Activate(Ability: Reveal cards)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Tezzeret, Master of Metal.Activate(Bot2; Ability: Gain control; Cost: short)
+Bot1.Battlefield.Tezzeret, Master of Metal.Activate(Ability: Reveal cards)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Tezzeret, Master of Metal.Counters.Loyalty = 8
+Bot1.Battlefield.Tezzeret, Master of Metal.Activate(Bot2; Ability: Gain control)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; Grizzly Bears
+? Bot2.Battlefield = Forest
+[T8 Bot2.Main1]
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Forest.Activate
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Jet; Grizzly Bears
+Bot2.Battlefield = Forest; Sol Ring

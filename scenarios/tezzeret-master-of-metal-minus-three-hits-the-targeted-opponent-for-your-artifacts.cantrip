@@ -1,0 +1,49 @@
+# "−3: Target opponent loses life equal to the number of artifacts you control." Bot1 has two artifacts, Bot2 one: Bot3, the target, loses 2
+# and Bot2 none. Bot1 is no opponent of its own and no legal target.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Master of Metal
+Mox Ruby
+Sol Ring
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Master of Metal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Tezzeret, Master of Metal.Activate(Bot1; Ability: loses life)
+Bot1.Battlefield.Tezzeret, Master of Metal.Activate(Bot3; Ability: loses life)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 18
+Bot1.Battlefield.Tezzeret, Master of Metal.Counters.Loyalty = 2

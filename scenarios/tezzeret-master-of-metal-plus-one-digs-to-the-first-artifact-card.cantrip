@@ -1,0 +1,41 @@
+# "+1: Reveal cards from the top of your library until you reveal an artifact card. Put that card into your hand and the rest on the bottom of
+# your library in a random order." Island, Grizzly Bears and Sol Ring are revealed: Sol Ring goes to the hand, the two others under the rest.
+# On turn 3 Mox Ruby, then on top, is drawn; no artifact card is left, so the whole library is revealed and stays the library (the 2017
+# ruling).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Master of Metal
+Swamp x3
+Island
+Grizzly Bears
+Sol Ring
+Mox Ruby
+Forest
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Master of Metal.Cast
+Bot1.Battlefield.Tezzeret, Master of Metal.Activate(Ability: Reveal cards)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Island; Grizzly Bears; Sol Ring
+? Bot1.Hand = Swamp; Swamp; Swamp; Swamp; Sol Ring
+? Bot1.Library.Count = 5
+? Bot1.Library.Top = Mox Ruby
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tezzeret, Master of Metal.Activate(Ability: Reveal cards)
+
+[Expect]
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp; Sol Ring; Mox Ruby
+Bot1.Library.Count = 4
+Bot1.Battlefield.Tezzeret, Master of Metal.Counters.Loyalty = 7

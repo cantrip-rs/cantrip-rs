@@ -1,0 +1,7 @@
+{
+  "name": "Tezzeret, Master of Metal",
+  "manaCost": "{4}{U}{B}",
+  "type": "Legendary Planeswalker — Tezzeret",
+  "loyalty": 5,
+  "oracleText": "+1: Reveal cards from the top of your library until you reveal an artifact card. Put that card into your hand and the rest on the bottom of your library in a random order.\n−3: Target opponent loses life equal to the number of artifacts you control.\n−8: Gain control of all artifacts and creatures target opponent controls."
+}
