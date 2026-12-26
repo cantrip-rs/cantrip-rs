@@ -1,0 +1,68 @@
+# Brainspoil {3}{B}{B}: "Destroy target creature that isn't enchanted. It can't be regenerated." (CR 701.8, 701.19c). Bot1 pays
+# exactly {3}{B}{B} from five Moxen (the two Jets give the black, the other three the generic) and the pool is empty afterwards.
+# Bot2's Drudge Skeletons makes its regeneration shield ready in response (paying {B}), and the destruction still puts it in
+# Bot2's graveyard: the shield does nothing.
+
+[Bot1 Deck]
+Brainspoil
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Drudge Skeletons
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Brainspoil.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Brainspoil.Cast(Bot2.Battlefield.Drudge Skeletons)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Drudge Skeletons.Tapped = false
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Brainspoil
+Bot2.Graveyard = Drudge Skeletons
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Count = 5
