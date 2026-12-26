@@ -1,0 +1,63 @@
+# Logic Knot: "Delve" pays generic mana only; "Counter target spell unless its controller pays {X}" (CR 702.66a, 118.12). Turn 2 Bot2
+# plays an Island and turns Black Lotus (blue) into three Thought Scours: ten cards in its graveyard. Turn 4 Bot2 plays a second Island.
+# Turn 5 Bot1 casts Mox Jet; Bot2 answers with Logic Knot, X = 1, Delve: 1: one card pays the {1}, the two Islands pay {U}{U}.
+# Bot1 declines to pay {1}, so Mox Jet is countered.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Logic Knot
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 10
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Logic Knot.Cast(Stack.Mox Jet; X: 1; Delve: 1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Exile.Count = 1
+
+[Expect]
+Bot1.Graveyard = Mox Jet
+Exile.Count = 1
