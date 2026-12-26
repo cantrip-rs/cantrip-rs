@@ -1,0 +1,6 @@
+{
+  "name": "Unburden",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards two cards.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

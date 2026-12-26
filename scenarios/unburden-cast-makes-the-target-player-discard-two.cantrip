@@ -1,0 +1,29 @@
+# Unburden {1}{B}{B}: "Target player discards two cards." Swamp, Mox Jet and Mox Pearl pay on turn one; a land is refused as the target (wrong kind) once all three sources are in the pool; then Bot2 discards two cards and Bot1 does not.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Unburden
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Unburden.Cast(Bot1.Battlefield.Swamp)
+Bot1.Hand.Unburden.Cast(Bot2)
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Island; Island
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Unburden

@@ -1,0 +1,31 @@
+# Unburden cycling {2}: Swamp alone is refused (Mana: short); Swamp and Mox Jet pay exactly {2}. Unburden goes to the graveyard, Bot2 discards nothing, and one card is drawn. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Unburden
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Unburden.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unburden.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Unburden
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Unburden
+Bot2.Hand.Count = 7
+Bot1.Hand.Count = 5
