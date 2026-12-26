@@ -1,0 +1,101 @@
+# Seize the Storm's ({4}{R}) Elemental counts Bot1's Lightning Bolt and Seize the Storm itself in the graveyard, 2/2, and
+# not Bot2's Bolt nor a creature card. The flashback {6}{R} exiles Seize the Storm, a card with flashback in exile, which
+# counts: Bolt plus it still make 2. An exiled Zurgo Bellstriker, with dash and no flashback, and Bot2's exiled Think Twice don't.
+
+[Variant]
+Bot1: hand 14; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Shock
+Seize the Storm
+Memnite
+Zurgo Bellstriker
+Swords to Plowshares
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Think Twice
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Think Twice.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Graveyard.Think Twice.Cast(Ability: Flashback)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zurgo Bellstriker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Seize the Storm.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 2
+? Bot1.Battlefield.Elemental Token.Toughness = 2
+? Bot1.Battlefield.Elemental Token.Colors = Red
+? Bot1.Battlefield.Elemental Token.Keywords = Trample
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Zurgo Bellstriker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Seize the Storm.Cast(Ability: Flashback)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Seize the Storm; Think Twice; Zurgo Bellstriker
+Bot1.Battlefield.Elemental Token#1.Power = 4
+Bot1.Battlefield.Elemental Token#1.Toughness = 4
+Bot1.Battlefield.Elemental Token#2.Power = 4

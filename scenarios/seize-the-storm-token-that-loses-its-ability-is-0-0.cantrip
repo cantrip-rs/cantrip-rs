@@ -1,0 +1,49 @@
+# The Elemental of Seize the Storm has its size from its own ability (CR 604.3), so once Dress Down takes all abilities from
+# creatures nothing gives it a size and it is 0/0 (CR 208.2a): with Bot1's Glorious Anthem 1/1, not 2/2, and without trample.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Seize the Storm
+Glorious Anthem
+Dress Down
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Seize the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 2
+? Bot1.Battlefield.Elemental Token.Toughness = 2
+? Bot1.Battlefield.Elemental Token.Keywords = Trample
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 1
+? Bot1.Battlefield.Elemental Token.Toughness = 1
+? Bot1.Battlefield.Elemental Token.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield = Dress Down; Elemental Token; Glorious Anthem
