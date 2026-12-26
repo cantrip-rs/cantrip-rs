@@ -1,0 +1,61 @@
+# "−2: Target creature gets +X/-X until end of turn, where X is the number of artifacts you control." On turn 3 Bot1 has two artifacts (Bot2's
+# does not count): Hill Giant, chosen over Grizzly Bears, is 5/1, and stays so when a third artifact comes (the 2017 ruling). On turn 4 it is
+# 3/3 again.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret the Schemer
+Mox Ruby
+Mox Pearl
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Emerald
+Mox Jet
+Hill Giant
+Grizzly Bears
+Sol Ring
+Mountain x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret the Schemer.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tezzeret the Schemer.Activate(Bot2.Battlefield.Hill Giant; Ability: Target creature gets)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 5
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 5
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant.Toughness = 3
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Tezzeret the Schemer.Counters.Loyalty = 3

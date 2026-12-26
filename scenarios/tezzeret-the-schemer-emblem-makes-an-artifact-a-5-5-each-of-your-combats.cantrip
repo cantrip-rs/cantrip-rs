@@ -1,0 +1,61 @@
+# "−7: You get an emblem with "At the beginning of combat on your turn, target artifact you control becomes an artifact creature with base power
+# and toughness 5/5."" Refused at 6 loyalty on turn 3 and used at exactly 7 on turn 5. That combat Smuggler's Copter, a Vehicle, becomes a 5/5
+# (the 2017 ruling) and attacks; Bot2's Mox Jet is no legal target. In Bot2's combat nothing triggers, and on turn 7 an Etherium Cell follows
+# while the Copter is still 5/5.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret the Schemer
+Smuggler's Copter
+Island x15
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret the Schemer.Cast
+Bot1.Battlefield.Tezzeret the Schemer.Activate(Ability: Etherium Cell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Smuggler's Copter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tezzeret the Schemer.Activate(Ability: emblem; Cost: short)
+Bot1.Battlefield.Tezzeret the Schemer.Activate(Ability: Etherium Cell)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Tezzeret the Schemer.Counters.Loyalty = 7
+Bot1.Battlefield.Tezzeret the Schemer.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tezzeret the Schemer = (absent)
+[T5 Bot1.BeginCombat]
+! Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Smuggler's Copter)
+Bot1.Decline
+[T6 Bot2.BeginCombat]
+? Stack.Count = 0
+[T7 Bot1.BeginCombat]
+Bot1.Target(Etherium Cell#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Emblems.Count = 1
+Bot1.Battlefield.Smuggler's Copter.Power = 5
+Bot1.Battlefield.Etherium Cell#2.Power = 5
+Bot1.Battlefield.Etherium Cell#2.Toughness = 5
+Bot1.Battlefield.Etherium Cell#1.Types = Artifact

@@ -1,0 +1,35 @@
+# "+1: Create a colorless artifact token named Etherium Cell with "{T}, Sacrifice this token: Add one mana of any color."" On turn 3 the Cell is
+# sacrificed for {G}, which casts Llanowar Elves.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret the Schemer
+Llanowar Elves
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret the Schemer.Cast
+Bot1.Battlefield.Tezzeret the Schemer.Activate(Ability: Etherium Cell)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tezzeret the Schemer.Counters.Loyalty = 6
+? Bot1.Battlefield.Etherium Cell.Types = Artifact
+? Bot1.Battlefield.Etherium Cell.Colors = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Etherium Cell.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Tezzeret the Schemer; Llanowar Elves
