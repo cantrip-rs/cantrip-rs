@@ -1,0 +1,36 @@
+# Bot2's Indomitable Ancients attacked on turn 2 and is still tapped. Turn 3: Bot1 has drawn four cards, one for the turn and three with
+# Ancestral Recall, so the -1 deals it 8 damage. Bot1's untapped Memnite can't be the target.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Niko Aris
+Memnite
+Ancestral Recall
+Swamp x30
+
+[Bot2 Deck]
+Indomitable Ancients
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Indomitable Ancients)
+Bot1.Hand.Niko Aris.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Indomitable Ancients > Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Niko Aris.Activate(Bot1.Battlefield.Memnite; Ability: deals 2 damage to target tapped creature)
+Bot1.Battlefield.Niko Aris.Activate(Bot2.Battlefield.Indomitable Ancients; Ability: deals 2 damage to target tapped creature)
+
+[Expect]
+Bot1.Battlefield.Niko Aris.Counters.Loyalty = 2
+Bot2.Battlefield.Indomitable Ancients.Damage = 8

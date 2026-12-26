@@ -1,0 +1,7 @@
+{
+  "name": "Niko Aris",
+  "manaCost": "{X}{W}{U}{U}",
+  "type": "Legendary Planeswalker — Niko",
+  "loyalty": 3,
+  "oracleText": "When Niko Aris enters, create X Shard tokens. (They're enchantments with \"{2}, Sacrifice this token: Scry 1, then draw a card.\")\n+1: Up to one target creature you control can't be blocked this turn. Whenever that creature deals damage this turn, return it to its owner's hand.\n−1: Niko Aris deals 2 damage to target tapped creature for each card you've drawn this turn.\n−1: Create a Shard token."
+}
