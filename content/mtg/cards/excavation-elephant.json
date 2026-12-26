@@ -1,0 +1,8 @@
+{
+  "name": "Excavation Elephant",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Elephant",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Kicker {1}{W} (You may pay an additional {1}{W} as you cast this spell.)\nWhen this creature enters, if it was kicked, return target artifact card from your graveyard to your hand."
+}

@@ -1,0 +1,46 @@
+# Excavation Elephant {4}{W} kicked for {1}{W}: its trigger can target neither Bot1's Shock, which is no artifact, nor the
+# Lotus in Bot2's graveyard, and returns one of Bot1's Lotuses to hand.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Excavation Elephant
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Excavation Elephant.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Shock)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Black Lotus#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Black Lotus; Island; Island
+Bot1.Graveyard = Black Lotus; Shock
+Stack.Count = 0
