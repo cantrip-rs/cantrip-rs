@@ -1,0 +1,56 @@
+# Magmatic Sinkhole: "Delve" pays generic mana only (CR 702.66a); "deals 5 damage to target creature or planeswalker" (CR 120.3).
+# Turn 1 Bot1 has Black Lotus with three Thought Scours: ten cards in its graveyard. Turn 3 Bot1 taps its Mountain for {R}; a Forest
+# of Bot2 is not a creature or planeswalker, so it is refused as the target. Bot2's Llanowar Elves is then taken: five damage, five delved
+# cards pay the {5}, the Mountain pays the {R}.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Magmatic Sinkhole
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Magmatic Sinkhole.Cast(Bot2.Battlefield.Forest; Delve: 5)
+Bot1.Hand.Magmatic Sinkhole.Cast(Bot2.Battlefield.Llanowar Elves; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Llanowar Elves
+? Exile.Count = 5
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot2.Battlefield = Forest
+Bot2.Graveyard = Llanowar Elves
+Exile.Count = 5
