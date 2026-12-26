@@ -1,0 +1,34 @@
+# Foresee: scry 4 puts all four cards (Forest, Mountain, Plains, Ornithopter) on the bottom, so the draw of two takes Lightning Bolt and
+# Island from the new top. Bot1 ends with six cards in hand, not five.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Foresee
+Island x4
+Forest
+Mountain
+Plains
+Ornithopter
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Foresee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest; Mountain; Plains; Ornithopter)
+! Bot1.Arrange
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot1.Library.Top = Island

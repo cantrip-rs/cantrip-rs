@@ -1,0 +1,6 @@
+{
+  "name": "Foresee",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Scry 4, then draw two cards."
+}
