@@ -1,0 +1,46 @@
+# "You may": Bot1 declines to copy Bot2's Memnite, and Imposter Mech is itself, a blue 3/1 Vehicle with crew 3.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Hill Giant
+Imposter Mech
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Imposter Mech.Cast
+Bot1.Decline
+[Bot1.Main2]
+? Bot1.Battlefield.Imposter Mech.Types = Artifact
+Bot1.Battlefield.Imposter Mech.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Imposter Mech.Types = Artifact; Creature
+Bot1.Battlefield.Imposter Mech.Power = 3
+Bot1.Battlefield.Imposter Mech.Colors = Blue
