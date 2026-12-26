@@ -1,0 +1,6 @@
+{
+  "name": "Boon of Erebos",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+0 until end of turn. Regenerate it. You lose 2 life."
+}

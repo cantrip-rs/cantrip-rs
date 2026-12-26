@@ -1,0 +1,52 @@
+# Boon of Erebos on turn 1 makes Grizzly Bears 4/2 and costs Bot1 2 life. On turn 2 both the +2/+0 and the unused
+# shield are gone: the Bears are 2/2 and Bot2's Fell destroys them.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Grizzly Bears
+Mox Jet
+Boon of Erebos
+Forest x20
+
+[Bot2 Deck]
+Fell
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boon of Erebos.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Life = 18
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Grizzly Bears; Boon of Erebos
+Bot1.Life = 18
