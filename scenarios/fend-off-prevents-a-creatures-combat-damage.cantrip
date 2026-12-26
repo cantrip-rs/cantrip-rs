@@ -1,0 +1,37 @@
+# Fend Off (CR 615.1a): on turn 3 Bot1's attacking Savannah Lions is targeted by Fend Off in the declare attackers step, so its
+# combat damage to Bot2 is prevented and Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Fend Off
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Forest x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Fend Off.Cast(Bot1.Battlefield.Plains#1)
+Bot1.Hand.Fend Off.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Fend Off
+Bot1.Battlefield.Savannah Lions.Power = 2
