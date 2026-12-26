@@ -1,0 +1,34 @@
+# Bump in the Night, {B}: with only Mox Ruby (red) on the battlefield there is no black, so it is not offered against Bot2 (wrong colour,
+# CR 601.2f-h), with Mox Jet still in hand. Mox Jet is then cast and tapped, and Bump in the Night is still refused against Bot1 itself,
+# which is not an opponent (target filter, CR 115.1).
+
+[Bot1 Deck]
+Bump in the Night
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Bump in the Night.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Bump in the Night.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 20

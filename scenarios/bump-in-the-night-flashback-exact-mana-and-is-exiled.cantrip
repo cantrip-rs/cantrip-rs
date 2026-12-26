@@ -1,0 +1,49 @@
+# Bump in the Night, cast from hand on turn 1 (Bot2 to 17), is flashed back on turn 4 for exactly {5}{R}: all six sources (Mox Jet, Mox Ruby,
+# Mox Sapphire, Mox Pearl, Mox Emerald and the Mountain) are tapped and the pool is empty afterwards. The flashback targets Bot2 again, so Bot2
+# goes to 14 and Bot3 stays at 20. Bump in the Night is then exiled.
+
+[Bot1 Deck]
+Bump in the Night
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bump in the Night.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Bump in the Night.Cast(Bot2; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile = Bump in the Night
+Bot2.Life = 14
+Bot3.Life = 20
