@@ -1,0 +1,40 @@
+# Deathforge Shaman {4}{R} with six mana but one red, and each kick costs {R}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, its trigger still targets a player, here its controller, and deals twice zero.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Mox Ruby
+Deathforge Shaman
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deathforge Shaman.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Deathforge Shaman.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Deathforge Shaman.Power = 4
+Bot1.Battlefield.Deathforge Shaman.Toughness = 3
+Bot1.Battlefield.Deathforge Shaman.Keywords = (absent)
