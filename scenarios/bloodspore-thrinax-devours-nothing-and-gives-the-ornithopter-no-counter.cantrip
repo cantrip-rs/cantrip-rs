@@ -1,0 +1,51 @@
+# Bloodspore Thrinax devours nothing (Choose() with Llanowar Elves untouched): Thrinax is a 2/2 with no counters, so X is 0 and the
+# Ornithopter that enters after it gets no counter (0/2, no +1/+1 counters). Paid with {2}{G}{G}: Black Lotus (GGG) and Forest (G).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Ornithopter
+Bloodspore Thrinax
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bloodspore Thrinax.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodspore Thrinax.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bloodspore Thrinax.Power = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

@@ -1,0 +1,36 @@
+# Bloodspore Thrinax devours Ornithopter and Memnite and has two +1/+1 counters, so X is 2 for the next creature Bot1 controls that enters:
+# Shield Sphere (0/6) enters as a 2/8.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Ornithopter
+Memnite
+Shield Sphere
+Bloodspore Thrinax
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bloodspore Thrinax.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Memnite)
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bloodspore Thrinax.Power = 4
+Bot1.Battlefield.Shield Sphere.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Shield Sphere.Power = 2
+Bot1.Battlefield.Shield Sphere.Toughness = 8
