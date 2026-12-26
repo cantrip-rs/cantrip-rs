@@ -1,0 +1,5 @@
+{
+  "name": "Tolaria West",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {U}.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with mana value 0, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)"
+}

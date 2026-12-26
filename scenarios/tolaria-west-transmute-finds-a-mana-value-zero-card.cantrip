@@ -1,0 +1,48 @@
+# Tolaria West's transmute {1}{U}{U} (CR 702.53a). With {W}{R}{U} in the pool, three mana but one {U} short, it is refused; on turn
+# 3 two Mox Sapphire cards and Mox Pearl pay it exactly, and the pool ends empty. Tolaria West has mana value 0: the search refuses
+# Llanowar Elves (mana value 1) and finds Memnite, and both cards are revealed.
+
+[Bot1 Deck]
+Tolaria West
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Island
+Llanowar Elves
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Tolaria West.Activate(Ability: Transmute; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tolaria West.Activate(Ability: Transmute)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Memnite)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Memnite
+Bot1.Graveyard = Tolaria West
+Bot1.Revealed = Tolaria West; Memnite
