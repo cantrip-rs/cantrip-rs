@@ -1,0 +1,40 @@
+# Uncivil Unrest (CR 614.1a): "a creature you control with a +1/+1 counter on it". Memnite enters on turn 3 with riot (Uncivil Unrest is
+# already out) and takes haste instead of the counter, so it carries no counter and deals its 1 damage unchanged: Bot2 goes 20 to 19.
+
+[Bot1 Deck]
+Black Lotus
+Uncivil Unrest
+Mox Ruby
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Uncivil Unrest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Name(Haste)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,45 @@
+# Uncivil Unrest (CR 614.1a, 702.136a): "If a creature you control with a +1/+1 counter on it would deal damage to a permanent or
+# player, it deals double that damage instead." Bot1 casts it on turn 1 for {4}{R}, paid exactly by Black Lotus (red x3), Mox Ruby
+# and Mox Pearl: five mana, no more. Memnite enters on turn 3 with riot and takes the +1/+1 counter (2/2), so it cannot attack that
+# turn. On turn 5 it attacks Bot2 unblocked for 2, doubled to 4: Bot2 goes 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Uncivil Unrest
+Mox Ruby
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Uncivil Unrest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
