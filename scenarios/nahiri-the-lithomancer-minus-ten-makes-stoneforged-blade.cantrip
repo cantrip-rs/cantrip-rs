@@ -1,0 +1,57 @@
+# Nahiri, the Lithomancer, "-10: Create a colorless Equipment artifact token named Stoneforged Blade. It has
+# indestructible, 'Equipped creature gets +5/+5 and has double strike,' and equip {0}." Doubling Season makes her enter
+# with 6 loyalty, and makes two of each token. A Kor Soldier with one Blade is 6/6 with double strike and hits Bot2 for
+# 12.
+
+[Bot1 Deck]
+Nahiri, the Lithomancer
+Doubling Season
+Black Lotus x4
+Island x17
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Lithomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: Create a colorless)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stoneforged Blade#1.Colors = (absent)
+? Bot1.Battlefield.Stoneforged Blade#1.Types = Artifact
+? Bot1.Battlefield.Stoneforged Blade#1.Subtypes = Equipment
+? Bot1.Battlefield.Stoneforged Blade#1.Keywords = Indestructible
+Bot1.Battlefield.Stoneforged Blade#1.Activate(Kor Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kor Soldier Token#1.Power = 6
+? Bot1.Battlefield.Kor Soldier Token#1.Toughness = 6
+? Bot1.Battlefield.Kor Soldier Token#1.Keywords = DoubleStrike
+Bot1.Attack(Kor Soldier Token#1 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot2.Life = 8
+Stack.Count = 0

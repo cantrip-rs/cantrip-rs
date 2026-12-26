@@ -1,0 +1,29 @@
+# Nahiri, the Lithomancer's "-2" says "you may": Bot1 keeps Bonesplitter in hand.
+
+[Bot1 Deck]
+Nahiri, the Lithomancer
+Black Lotus x2
+Bonesplitter
+Island x19
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Lithomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: You may put)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Nahiri, the Lithomancer.Counters.Loyalty = 1
+Bot1.Battlefield = Nahiri, the Lithomancer
+Bot1.Hand = Bonesplitter; Island; Island; Island
+Stack.Count = 0
