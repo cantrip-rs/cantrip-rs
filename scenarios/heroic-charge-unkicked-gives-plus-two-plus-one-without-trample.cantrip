@@ -1,0 +1,46 @@
+# Heroic Charge {2}{W}{W} with six mana but no red for its kicker {1}{R}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, Bot1's Phyrexian Walker 0/3 becomes 2/4 without trample. A Memnite cast afterwards stays 1/1, and on
+# turn 2 the Walker is 0/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl x2
+Heroic Charge
+Phyrexian Walker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Heroic Charge.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Heroic Charge.Cast
+Bot1.Pass
+? Bot1.Mana = {U}{U}
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = 2
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 4
+? Bot1.Battlefield.Phyrexian Walker.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
