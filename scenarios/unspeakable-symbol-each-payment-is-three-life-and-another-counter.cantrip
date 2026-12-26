@@ -1,0 +1,51 @@
+# Unspeakable Symbol: the ability has no tap or turn limit, so each activation is its own payment of 3 life and its own counter
+# (CR 602.2, 118.3, 122.1). Same turn-1 setup as the first scenario. On turn 3 Bot1 activates twice at Bot2's Bears: 20 -> 17 -> 14
+# life, and the Bears gets two counters (4/4).
+
+[Bot1 Deck]
+Black Lotus
+Unspeakable Symbol
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Unspeakable Symbol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Unspeakable Symbol.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Battlefield.Unspeakable Symbol.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+? Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Bot1.Life = 14
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Grizzly Bears.Power = 4
+Bot2.Battlefield.Grizzly Bears.Toughness = 4
