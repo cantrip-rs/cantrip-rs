@@ -1,0 +1,6 @@
+{
+  "name": "Saving Grasp",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature you own to your hand.\nFlashback {W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
