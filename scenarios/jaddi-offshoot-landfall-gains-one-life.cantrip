@@ -1,0 +1,29 @@
+# Jaddi Offshoot, {G}, 0/3 defender: landfall gains its controller 1 life (CR 603.2, 119.3). Bot1 casts it with Mox Emerald, then plays a Forest: Bot1 is at 21 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Jaddi Offshoot
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jaddi Offshoot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Jaddi Offshoot.Power = 0
+Bot1.Battlefield.Jaddi Offshoot.Toughness = 3
+Bot1.Battlefield.Jaddi Offshoot.Keywords = Defender

@@ -1,0 +1,11 @@
+{
+  "name": "Jaddi Offshoot",
+  "manaCost": "{G}",
+  "type": "Creature — Plant",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender\nLandfall — Whenever a land you control enters, you gain 1 life.",
+  "keywords": [
+    "Defender"
+  ]
+}

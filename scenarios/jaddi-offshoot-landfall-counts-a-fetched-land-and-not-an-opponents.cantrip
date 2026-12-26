@@ -1,0 +1,34 @@
+# Jaddi Offshoot: a land you control entering for any reason triggers landfall, played or put onto the battlefield by an effect
+# (CR 603.2). Turn 1: Bot1 plays Evolving Wilds and then fetches a basic Island with it. Each gains Bot1 1 life. Bot2's own
+# Island on turn 2 puts nothing on the stack.
+
+[Bot1 Deck]
+Mox Emerald
+Jaddi Offshoot
+Evolving Wilds
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jaddi Offshoot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T2 Bot2.Main1]
+? Bot1.Life = 22
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Life = 22
