@@ -1,0 +1,45 @@
+# Artificial Evolution changes Synth to Goblin in the text of the Synth Infiltrator spell (CR 612.1): the copy of Bear Cub
+# is an artifact and a Goblin in addition to its other types.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Bear Cub
+Synth Infiltrator
+Artificial Evolution
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Synth Infiltrator.Cast
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Synth Infiltrator)
+Bot1.Modes(Synth)
+Bot1.Modes(Goblin)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bear Cub#2.Subtypes = Bear; Goblin
+Bot1.Battlefield.Bear Cub#2.Types = Creature; Artifact
