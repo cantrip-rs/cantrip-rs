@@ -1,0 +1,12 @@
+{
+  "name": "Infernal Sovereign",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying, trample\nSkip your draw step.\nWhenever you play a land or cast a spell, you draw a card and you lose 1 life.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

@@ -1,0 +1,42 @@
+# Infernal Sovereign: "Skip your draw step. Whenever you play a land or cast a spell, you draw a card and you lose 1
+# life." Its own casting draws nothing (it is not yet on the battlefield). The Swamp and the Mox each draw one and
+# cost one life. In turn 3 there is no draw step.
+
+[Bot1 Deck]
+Black Lotus x2
+Infernal Sovereign
+Swamp
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infernal Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Infernal Sovereign.Keywords = Flying; Trample
+? Bot1.Hand.Count = 4
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot1.Hand.Count = 4
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Hand.Count = 4
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
+Bot1.Life = 18
