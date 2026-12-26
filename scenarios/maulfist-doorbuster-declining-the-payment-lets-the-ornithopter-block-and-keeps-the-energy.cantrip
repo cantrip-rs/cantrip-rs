@@ -1,0 +1,42 @@
+# Maulfist Doorbuster (4/2) enters with two energy. Turn 3 it attacks, the target is Bot2's Ornithopter, and Bot1 declines the {E} payment:
+# nothing is paid, the Ornithopter can block, and it blocks the Doorbuster, so Bot2 stays at 20 and energy stays at two (CR 603.2, 118.12).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Maulfist Doorbuster
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Maulfist Doorbuster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Maulfist Doorbuster > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Block(Ornithopter > Maulfist Doorbuster)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Energy = 2
+Bot1.Battlefield.Maulfist Doorbuster.Power = 4

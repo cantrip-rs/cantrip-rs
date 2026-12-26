@@ -1,0 +1,53 @@
+# Maulfist Doorbuster attacks and its trigger targets Bot2's Ornithopter. With the trigger on the stack Bot2 kills the
+# Ornithopter with Lightning Bolt: the trigger has no legal target, so it does not resolve and the payment is not offered (CR
+# 608.2b). Both energy counters are kept.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Maulfist Doorbuster
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Maulfist Doorbuster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Maulfist Doorbuster > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Energy = 2
+Bot2.Battlefield = Memnite; Mountain

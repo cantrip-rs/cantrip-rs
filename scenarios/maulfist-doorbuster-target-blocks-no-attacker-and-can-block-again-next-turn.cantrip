@@ -1,0 +1,73 @@
+# Maulfist Doorbuster and Memnite attack on turn 3. Bot1 pays {E}: Bot2's Ornithopter can block neither of them, though Bot2's
+# Memnite can block (CR 509.1b). On turn 5 Bot1 pays its last {E}. On turn 7 the target is still chosen but no payment is
+# offered with no energy (CR 118.3, 118.12), and the Ornithopter, free of the earlier turns' effects (CR 514.2), blocks the
+# Doorbuster. Bot2 takes 4, 4 and 0.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Maulfist Doorbuster
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Maulfist Doorbuster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Maulfist Doorbuster > Bot2; Memnite > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot2.Block(Ornithopter > Maulfist Doorbuster)
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Energy = 1
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+Bot1.Attack(Maulfist Doorbuster > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Energy = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Attack(Maulfist Doorbuster > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+Bot2.Block(Ornithopter > Maulfist Doorbuster)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Energy = 0
+Bot2.Graveyard = Ornithopter; Memnite

@@ -1,0 +1,43 @@
+# Maulfist Doorbuster (4/2) is cast on turn 1 with Black Lotus (Red) and Mox Emerald for {3}{R}: it enters and gives two energy. Turn 3 it
+# attacks and Bot2's Ornithopter is the target chosen as the trigger goes on the stack. Bot1 accepts the {E} payment as the trigger
+# resolves: the Ornithopter can't block, energy goes to 1, and the Doorbuster deals 4 (Bot2 at 16) (CR 603.2, 118.12, 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Maulfist Doorbuster
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Maulfist Doorbuster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Maulfist Doorbuster > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot2.Block(Ornithopter > Maulfist Doorbuster)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Energy = 1
+Bot1.Battlefield = Maulfist Doorbuster; Mox Emerald
