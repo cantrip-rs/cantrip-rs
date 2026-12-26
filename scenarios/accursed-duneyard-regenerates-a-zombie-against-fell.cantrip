@@ -1,0 +1,56 @@
+# Accursed Duneyard ({2}, {T}: Regenerate target Zombie, among other types): Bot1 casts Boneknitter (a Zombie) on turn 3 with the Duneyard's
+# colorless mana and a Swamp. Bot2's Fell destroys it on turn 8; Bot1 pays {2} from two Swamps and taps the Duneyard in response, so the
+# shield saves the Zombie: tapped, with no damage.
+
+[Bot1 Deck]
+Accursed Duneyard
+Boneknitter
+Swamp x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Accursed Duneyard.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #1)
+Bot1.Hand.Boneknitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Boneknitter)
+? Stack.Count = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #2; Bot1.Battlefield.Boneknitter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Boneknitter.Tapped = true
+Bot1.Battlefield.Boneknitter.Damage = 0
+Bot1.Battlefield.Accursed Duneyard.Tapped = true

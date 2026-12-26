@@ -1,0 +1,121 @@
+# Accursed Duneyard ({2}, {T}: Regenerate target Shade, Skeleton, Specter, Spirit, Vampire, Wraith, or Zombie): each listed type but
+# Zombie gets one creature with only that type (Asphodel Wanderer Skeleton, Blood Artist Vampire, Hypnotic Specter Specter, Dirtwater
+# Wraith Wraith, Bile Urchin Spirit, Dread Shade Shade). Bot1 casts one, then regenerates it with the Duneyard on its own turn, one per
+# turn from turn 3 to turn 17.
+# Duneyard untaps each Bot1 turn, so one activation per turn; Swamps are Bot1's only other mana (one drawn per Bot1 turn).
+
+[Bot1 Deck]
+Accursed Duneyard
+Asphodel Wanderer
+Blood Artist
+Hypnotic Specter
+Dirtwater Wraith
+Bile Urchin
+Dread Shade
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Accursed Duneyard.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Asphodel Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #2; Bot1.Battlefield.Asphodel Wanderer)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #2; Bot1.Battlefield.Blood Artist)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hypnotic Specter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #2; Bot1.Battlefield.Hypnotic Specter)
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dirtwater Wraith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #2; Bot1.Battlefield.Dirtwater Wraith)
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #2; Bot1.Battlefield.Bile Urchin)
+Bot1.Pass
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T17 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dread Shade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #2; Bot1.Battlefield.Dread Shade)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Accursed Duneyard.Tapped = true
+Bot1.Battlefield.Dread Shade.Tapped = false
+Bot1.Graveyard.Count = 0

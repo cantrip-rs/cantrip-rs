@@ -1,0 +1,60 @@
+# Artificial Evolution changes Zombie to Bear in Accursed Duneyard's text (CR 612.1), so it can target Bot2's Grizzly
+# Bears ("target", not "you control"). Bot1's own Lightning Bolt would then destroy the Bears, and the shield saves
+# them.
+
+[Bot1 Deck]
+Accursed Duneyard
+Mox Sapphire
+Artificial Evolution
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Accursed Duneyard.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Accursed Duneyard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Bear)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #2; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Damage = 0

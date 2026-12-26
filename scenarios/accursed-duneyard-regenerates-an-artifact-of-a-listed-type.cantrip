@@ -1,0 +1,52 @@
+# Accursed Duneyard targets any permanent of a listed type, not only a creature: Firdoch Core is a Kindred artifact
+# with changeling, so it is a Zombie. Bot2's Shatter would destroy it, and the shield taps it instead.
+
+[Bot1 Deck]
+Accursed Duneyard
+Mox Jet
+Mox Emerald
+Black Lotus
+Firdoch Core
+Swamp x20
+
+[Bot2 Deck]
+Shatter
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Accursed Duneyard.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Firdoch Core)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Accursed Duneyard.Activate(Ability: #2; Bot1.Battlefield.Firdoch Core)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Firdoch Core.Tapped = true
+Bot2.Graveyard = Shatter
