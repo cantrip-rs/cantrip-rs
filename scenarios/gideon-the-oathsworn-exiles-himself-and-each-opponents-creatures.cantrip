@@ -1,0 +1,59 @@
+# Three players. -9 (from 10: Doubling Season's 8 and the +2 before it): Gideon and the creatures of both opponents are exiled; Bot1's Bears stay. At 8 loyalty he can't.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon, the Oathsworn
+Doubling Season
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot3.Choose(Craw Wurm)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gideon, the Oathsworn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Gideon, the Oathsworn.Activate(Ability: Exile Gideon; Cost: short)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gideon, the Oathsworn.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Gideon, the Oathsworn.Counters.Loyalty = 10
+Bot1.Battlefield.Gideon, the Oathsworn.Activate(Ability: Exile Gideon)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile = Craw Wurm; Gideon, the Oathsworn; Hill Giant
+Bot1.Battlefield = Doubling Season; Grizzly Bears; Omniscience

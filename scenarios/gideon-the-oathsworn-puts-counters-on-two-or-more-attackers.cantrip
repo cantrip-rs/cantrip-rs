@@ -1,0 +1,68 @@
+# Attacking with Bears and Hill Giant puts a +1/+1 counter on each of the two; Llanowar Elves, at home, gets none. Attacking with one creature
+# two turns later does not trigger, nor does Bot2's attack with two.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon, the Oathsworn
+Grizzly Bears
+Hill Giant
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Savannah Lions
+Raptor Companion
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Gideon, the Oathsworn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Savannah Lions.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Raptor Companion.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2; Hill Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1; Raptor Companion > Bot1)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 9
+Bot1.Battlefield.Hill Giant.Power = 4
