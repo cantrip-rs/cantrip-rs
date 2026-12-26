@@ -1,0 +1,102 @@
+# Three players. Lidless Gaze ({2}{B}{R}) exiles the top card of each library. Bot1 casts Bot2's Hill Giant ({3}{R}) for
+# white mana, and on its next turn plays Bot3's Swamp as its land. The flashback {2}{B}{R} exiles three more cards. On
+# turn 7 Bot1's own Savannah Lions, exiled on turn 1, can't be cast any more, while the Memnite exiled on turn 4 still
+# can.
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lidless Gaze
+Mox Jet
+Mox Ruby
+Lotus Petal
+Mox Pearl
+Forest
+Forest
+Forest
+Savannah Lions
+Forest
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lidless Gaze.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Hill Giant; Savannah Lions; Swamp
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Exile.Hill Giant.Cast
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T4 Bot1.Main1]
+Bot1.Exile.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot1.Graveyard.Lidless Gaze.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Island; Island; Lidless Gaze; Memnite; Savannah Lions
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Exile.Savannah Lions.Cast
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile = Island; Island; Lidless Gaze; Savannah Lions
+Bot1.Battlefield.Memnite.Power = 1
