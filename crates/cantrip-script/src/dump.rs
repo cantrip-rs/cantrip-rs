@@ -1121,6 +1121,10 @@ impl StateDump {
                     if c.protection_snow {
                         d.set(format!("{key}.ProtectionFromSnow"), true);
                     }
+                    // Its protection from permanents with corruption counters on them (CR 702.16a).
+                    if c.protection_corrupted {
+                        d.set(format!("{key}.ProtectionFromCorrupted"), true);
+                    }
                     if c.is(CardType::Creature) {
                         d.set(format!("{key}.Power"), c.power.unwrap_or(0));
                         d.set(format!("{key}.Toughness"), c.toughness.unwrap_or(0));
@@ -1339,6 +1343,7 @@ const PERMANENT_KEYS: &[&str] = &[
     "Solved", "Renowned", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "CantBlockAttacker", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "FirstChosenPlayer", "SecondChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject",
     "ProtectionFromMulticolored",
     "ProtectionFromSnow",
+    "ProtectionFromCorrupted",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
     "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
 ];

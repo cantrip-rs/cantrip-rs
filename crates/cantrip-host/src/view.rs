@@ -1557,6 +1557,7 @@ impl<'a> Projector<'a> {
             given.protection_colored_spells = false;
             given.protection_multicolored = false;
             given.protection_snow = false;
+            given.protection_corrupted = false;
             given.protection_everything = false;
             given.protection_name = None;
             for e in self.game.state.effects.iter().filter(|e| e.affected == id) {
@@ -2440,6 +2441,9 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     }
     if c.protection_snow {
         words.push("snow".to_string());
+    }
+    if c.protection_corrupted {
+        words.push("permanents with corruption counters on them".to_string());
     }
     for p in 0..8u8 {
         if c.protection_players & (1 << p) != 0 {
@@ -3366,6 +3370,9 @@ mod tests {
         c.protection_creatures_without = SubtypeSet::NONE;
         c.protection_snow = true;
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from snow"));
+        c.protection_snow = false;
+        c.protection_corrupted = true;
+        assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from permanents with corruption counters on them"));
     }
 
     /// The creature type chosen at cast (Celestial Reunion's behold) is shown on the spell on the stack, so the opponent can
