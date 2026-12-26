@@ -1,0 +1,44 @@
+# Muddle the Mixture's "Counter target instant or sorcery spell" (CR 115.1, 701.6a): a creature spell on the stack is refused as its
+# target while two Mox Sapphires are untapped, and Lightning Bolt (an instant) is countered; Bot1's Memnite survives.
+
+[Bot1 Deck]
+Muddle the Mixture
+Mox Sapphire
+Mox Sapphire
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Hand.Muddle the Mixture.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Muddle the Mixture.Cast(Stack.Lightning Bolt)
+? Stack = Muddle the Mixture; Lightning Bolt
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Memnite
+Bot1.Graveyard = Muddle the Mixture
+Bot2.Graveyard = Lightning Bolt
