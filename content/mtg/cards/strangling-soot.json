@@ -1,0 +1,6 @@
+{
+  "name": "Strangling Soot",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with toughness 3 or less.\nFlashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

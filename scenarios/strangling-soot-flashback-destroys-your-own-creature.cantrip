@@ -1,0 +1,34 @@
+# Strangling Soot, flashback {5}{R}: discarded to Lion's Eye Diamond on turn 1 and cast from the graveyard for exactly six mana, it destroys
+# Bot1's own Memnite, a creature with toughness 3 or less whoever controls it.
+
+[Bot1 Deck]
+Strangling Soot
+Lion's Eye Diamond
+Mountain
+Sol Ring
+Mox Jet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Graveyard.Strangling Soot.Cast(Bot1.Battlefield.Memnite; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Strangling Soot
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield = Mountain; Sol Ring; Mox Jet
