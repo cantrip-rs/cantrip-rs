@@ -1,0 +1,6 @@
+{
+  "name": "Commandeer",
+  "manaCost": "{5}{U}{U}",
+  "type": "Instant",
+  "oracleText": "You may exile two blue cards from your hand rather than pay this spell's mana cost.\nGain control of target noncreature spell. You may choose new targets for it. (If that spell is an artifact, enchantment, or planeswalker, the permanent enters under your control.)"
+}
