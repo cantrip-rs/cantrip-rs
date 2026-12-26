@@ -1,0 +1,7 @@
+{
+  "name": "Davriel, Rogue Shadowmage",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Planeswalker — Davriel",
+  "loyalty": 3,
+  "oracleText": "At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, Davriel deals 2 damage to them.\n−1: Target player discards a card."
+}
