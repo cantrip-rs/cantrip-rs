@@ -1,0 +1,43 @@
+# Samut's +1: up to one target creature gains double strike until end of turn. Turn 1 no creature is chosen. Turn 3 Memnite gets it and deals
+# 1 damage twice; on turn 4 it is gone. A Mox is no creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Samut, the Tested
+Memnite
+Plains x3
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Samut, the Tested.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Samut, the Tested.Activate(Ability: double strike)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Samut, the Tested.Counters.Loyalty = 5
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Samut, the Tested.Activate(Bot1.Battlefield.Mox Emerald; Ability: double strike)
+Bot1.Battlefield.Samut, the Tested.Activate(Bot1.Battlefield.Memnite; Ability: double strike)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Samut, the Tested.Counters.Loyalty = 6

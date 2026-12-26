@@ -1,0 +1,7 @@
+{
+  "name": "Samut, the Tested",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Planeswalker — Samut",
+  "loyalty": 4,
+  "oracleText": "+1: Up to one target creature gains double strike until end of turn.\n−2: Samut deals 2 damage divided as you choose among one or two targets.\n−7: Search your library for up to two creature and/or planeswalker cards, put them onto the battlefield, then shuffle."
+}

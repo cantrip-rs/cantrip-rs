@@ -1,0 +1,40 @@
+# Bot1 divides Samut's 2 damage 1 to Bot2 and 1 to Memnite, then kills Memnite in response. The division stands (CR 608.2b, 601.2d): Bot2 is
+# dealt 1, not 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Samut, the Tested
+Mox Ruby
+Lightning Bolt
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Samut, the Tested.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Samut, the Tested.Activate(Ability: divided as you choose)
+Bot1.Divide(Bot2: 1; Memnite: 1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Samut, the Tested.Counters.Loyalty = 2
