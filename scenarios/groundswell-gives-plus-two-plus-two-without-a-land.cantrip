@@ -1,0 +1,20 @@
+# Groundswell: Ornithopter (0/2) cast for free; Mox Emerald pays {G}; no land entered this turn, so the target gets +2/+2: 2/4.
+[Bot1 Deck]
+Mox Emerald
+Ornithopter
+Groundswell
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Groundswell.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4

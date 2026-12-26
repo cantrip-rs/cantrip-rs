@@ -1,0 +1,32 @@
+# Groundswell: "if you had a land enter the battlefield under your control this turn". Bot1's Forest entered on turn 1 and
+# Bot2's Forest this turn, so on turn 2 Bot2's Llanowar Elves (1/1) gets only +2/+2. On turn 3 it is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Forest
+Groundswell
+Island x5
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Groundswell.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 3
+? Bot2.Battlefield.Llanowar Elves.Toughness = 3
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1

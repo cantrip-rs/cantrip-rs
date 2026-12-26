@@ -1,0 +1,21 @@
+# Groundswell: Bot1 plays a Forest first, so the landfall condition holds: the target gets +4/+4 instead, 4/6.
+[Bot1 Deck]
+Mox Emerald
+Ornithopter
+Groundswell
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Forest.Play
+Bot1.Hand.Groundswell.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 4
+? Bot1.Battlefield.Ornithopter.Toughness = 6

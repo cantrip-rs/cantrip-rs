@@ -1,0 +1,32 @@
+# Groundswell looks for the land as it resolves (CR 608.2h), and a land put onto the battlefield by an effect counts. On turn 3
+# Bot1, which has had no land enter this turn, casts it and in response fetches an Island with the Evolving Wilds of turn 1:
+# the Llanowar Elves (1/1) gets +4/+4.
+
+[Bot1 Deck]
+Evolving Wilds
+Groundswell
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Groundswell.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 5
+? Bot1.Battlefield.Llanowar Elves.Toughness = 5
