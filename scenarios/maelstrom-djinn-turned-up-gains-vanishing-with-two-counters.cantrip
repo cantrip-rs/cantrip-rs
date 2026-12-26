@@ -1,0 +1,45 @@
+# Maelstrom Djinn turned face up for {2}{U} gets two time counters and vanishing: one counter goes at Bot1's upkeep of
+# turn 5, the last at that of turn 7, and it is then sacrificed (CR 702.63a). Bot2's upkeeps take none. It flies:
+# Memnite can't block it.
+
+[Bot1 Deck]
+Black Lotus
+Maelstrom Djinn
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Maelstrom Djinn.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 1
+? Bot1.Battlefield.Maelstrom Djinn.Counters.Time = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maelstrom Djinn.Counters.Time = 2
+? Bot1.Battlefield.Maelstrom Djinn.Power = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Bot1.Battlefield.Maelstrom Djinn.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Maelstrom Djinn.Counters.Time = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Maelstrom Djinn > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Maelstrom Djinn)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Maelstrom Djinn; Black Lotus; Black Lotus
