@@ -1686,6 +1686,17 @@ pub fn destroy_all_of_subtype<const SUBTYPE: u16>(g: &mut dyn Game, item: &Stack
     Ok(())
 }
 
+/// "Destroy all non-[subtype] creatures", `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): every creature on the battlefield without the
+/// creature type as the spell or ability resolves, whoever controls it, destroyed at once (CR 701.8a, 608.2c, 101.4), the type read
+/// through the words of the source's text (CR 612.2). It spares its own source only while that has the type. Wakening Sun's Avatar
+/// (Dinosaur), Crux of Fate (Dragon) and Hythonia the Cruel (Gorgon) print it.
+pub fn destroy_all_creatures_not_of_subtype<const SUBTYPE: u16>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let word = g.words(item.object).subtype(crate::lands::printed(SUBTYPE));
+    let doomed: Vec<ObjectId> = creatures_on_the_battlefield(g).into_iter().filter(|&id| !g.chars(id).has_subtype(word)).collect();
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
 /// "Target creature can't block this turn" (CR 509.1b, 611.2a): the resolving object's first target, if it is still legal (CR
 /// 608.2b), can't block until end of turn - an effect on the creature, not an ability it gains. Zirda, the Dawnwaker, Aragorn,
 /// King of Gondor (up to one target) and Hawkeye, Master Marksman print it.
