@@ -1,0 +1,43 @@
+# Crusader of Odric's "power and toughness are each equal to the number of creatures you control" works in exile (CR 604.3) for its
+# owner, and Duplicant follows it (the 2020-08-07 rulings): 1/1 with Duplicant alone, 2/2 once Memnite enters.
+
+[Bot1 Deck]
+Duplicant
+Black Lotus
+Black Lotus
+Black Lotus
+Crusader of Odric
+Memnite
+Island x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Crusader of Odric.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Duplicant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Crusader of Odric
+? Bot1.Battlefield.Duplicant.Power = 1
+? Bot1.Battlefield.Duplicant.Toughness = 1
+? Bot1.Battlefield.Duplicant.Subtypes = Human; Shapeshifter; Soldier
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Duplicant.Power = 2
+Bot1.Battlefield.Duplicant.Toughness = 2
+Bot1.Battlefield.Duplicant.Subtypes = Human; Shapeshifter; Soldier

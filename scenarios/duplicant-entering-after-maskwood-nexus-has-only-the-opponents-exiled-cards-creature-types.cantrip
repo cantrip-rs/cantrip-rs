@@ -1,0 +1,44 @@
+# Maskwood Nexus makes Bot1's creatures every creature type; Duplicant's ability, with the later timestamp, then gives it "the
+# creature types of the last creature card exiled with it" (CR 613.1d, 613.7a). That card is Bot2's Memnite, which the Nexus does
+# not change, so Duplicant is a Construct and a Shapeshifter and nothing else.
+
+[Bot1 Deck]
+Duplicant
+Maskwood Nexus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Island x24
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Maskwood Nexus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Duplicant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Duplicant.Power = 1
+Bot1.Battlefield.Duplicant.Toughness = 1
+Bot1.Battlefield.Duplicant.Subtypes = Construct; Shapeshifter
