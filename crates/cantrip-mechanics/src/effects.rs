@@ -1661,6 +1661,20 @@ pub fn destroy_all_creatures_no_regen(g: &mut dyn Game, _: &StackItem) -> Result
     Ok(())
 }
 
+/// "Destroy all artifacts, creatures, and lands. They can't be regenerated" (CR 701.19c): every one of them on the battlefield,
+/// whoever controls it, destroyed at once. Jokulhaups and Obliterate print it.
+pub fn destroy_all_artifacts_creatures_and_lands_no_regen(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let doomed: Vec<ObjectId> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| [CardType::Artifact, CardType::Creature, CardType::Land].iter().any(|&kind| g.chars(id).is(kind)))
+        .collect();
+    g.destroy_all_no_regen(&doomed);
+    Ok(())
+}
+
 /// "Destroy all [card type]" as a spell's whole effect, `TYPE` a `CardType` as `u8`: every permanent of that type on the
 /// battlefield as the spell resolves, whoever controls it, destroyed at once (CR 701.8a, 608.2c, 101.4); regeneration and
 /// indestructible are the verb's business. Armageddon (lands) and Tranquility (enchantments) print it.
