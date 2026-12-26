@@ -1,0 +1,31 @@
+# Call of the Herd, {2}{G}: with Mountain, Mox Ruby and Mox Sapphire on the battlefield there are three mana but no green, so it is not offered
+# (CR 601.2f-h). The Forest stays in hand, so no green source is on the battlefield. Call of the Herd stays in hand.
+
+[Bot1 Deck]
+Call of the Herd
+Forest
+Mox Ruby
+Mox Sapphire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Call of the Herd.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Sapphire

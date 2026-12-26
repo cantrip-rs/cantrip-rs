@@ -1,0 +1,44 @@
+# Call of the Herd, flashback {3}{G}: cast from hand on turn 3 (one Elephant token), then flashed back on turn 5 for exactly four mana from three
+# Forests and Mox Emerald. The pool is empty afterwards. A second Elephant token is created and Call of the Herd is then exiled.
+
+[Bot1 Deck]
+Call of the Herd
+Forest x3
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Call of the Herd.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Call of the Herd.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Call of the Herd
+Bot1.Battlefield = Forest; Mox Emerald; Forest; Elephant Token; Forest; Elephant Token

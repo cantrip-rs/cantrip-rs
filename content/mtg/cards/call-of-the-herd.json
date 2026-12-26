@@ -1,0 +1,6 @@
+{
+  "name": "Call of the Herd",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Create a 3/3 green Elephant creature token.\nFlashback {3}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
