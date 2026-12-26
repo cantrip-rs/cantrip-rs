@@ -1,0 +1,48 @@
+# Jiang Yanggu's -1: Bot1 creates one Mowu beside its Essence Warden (which sees each enter: 2 life in all). Bot2 creates its own Mowu
+# though Bot1 controls one ("you control"), and Bot1's second activation creates none.
+
+[Bot1 Deck]
+Black Lotus x2
+Jiang Yanggu
+Essence Warden
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Jiang Yanggu
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Essence Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Jiang Yanggu.Cast
+Bot1.Battlefield.Jiang Yanggu.Activate(Ability: create Mowu)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mowu.Tapped = False
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Jiang Yanggu.Cast
+Bot2.Battlefield.Jiang Yanggu.Activate(Ability: create Mowu)
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Jiang Yanggu; Mowu
+Bot1.Battlefield.Jiang Yanggu.Activate(Ability: create Mowu)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Essence Warden; Jiang Yanggu; Mowu
+Bot1.Life = 22
+Bot1.Battlefield.Jiang Yanggu.Counters.Loyalty = 2
+Bot1.Battlefield.Mowu.Power = 3
+Bot1.Battlefield.Mowu.Toughness = 3
+Bot1.Battlefield.Mowu.Types = Creature
+Bot1.Battlefield.Mowu.Subtypes = Dog
+Bot1.Battlefield.Mowu.Supertypes = Legendary
+Bot1.Battlefield.Mowu.Colors = Green
+Bot1.Battlefield.Mowu.Token = True

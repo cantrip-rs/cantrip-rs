@@ -1,0 +1,41 @@
+# Jiang Yanggu's -1: "a creature named Mowu". Imprisoned in the Moon makes Bot1's Mowu a land, so another is created: Essence Warden sees
+# it enter. The legend rule then leaves one of them.
+
+[Bot1 Deck]
+Black Lotus x3
+Jiang Yanggu
+Essence Warden
+Imprisoned in the Moon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Essence Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Jiang Yanggu.Cast
+Bot1.Battlefield.Jiang Yanggu.Activate(Ability: create Mowu)
+[T3 Bot1.Main1]
+? Bot1.Life = 21
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imprisoned in the Moon.Cast(Mowu)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mowu.Types = Land
+Bot1.Battlefield.Jiang Yanggu.Activate(Ability: create Mowu)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mowu#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Essence Warden; Jiang Yanggu; Mowu
+Bot1.Battlefield.Mowu.Types = Creature
+Bot1.Life = 22
