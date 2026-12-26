@@ -1,0 +1,45 @@
+# Artifact Mutation: "It can't be regenerated" (CR 701.19c). Bot2 answers with Welding Jar, which gives Worn Powerstone a
+# regeneration shield; the Powerstone is destroyed all the same. Its mana value is 3, so Bot1 creates three Saprolings (CR
+# 608.2h).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Artifact Mutation
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Black Lotus
+Worn Powerstone
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Worn Powerstone.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Artifact Mutation.Cast(Bot2.Battlefield.Worn Powerstone)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Worn Powerstone)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Worn Powerstone; Welding Jar; Black Lotus
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Saproling Token; Saproling Token; Saproling Token

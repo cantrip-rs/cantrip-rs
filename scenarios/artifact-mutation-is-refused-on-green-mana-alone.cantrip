@@ -1,0 +1,37 @@
+# Artifact Mutation's {R} is refused on the green mana of two Mox Emeralds: no red mana, so the cast is refused, nothing is destroyed, and no
+# Saproling is made.
+
+[Bot1 Deck]
+Mox Emerald x2
+Artifact Mutation
+Island x6
+
+[Bot2 Deck]
+Sol Ring
+Island x7
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Artifact Mutation.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Saproling Token = (absent)
