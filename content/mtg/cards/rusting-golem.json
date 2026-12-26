@@ -1,0 +1,8 @@
+{
+  "name": "Rusting Golem",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Fading 5 (This creature enters with five fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\nRusting Golem's power and toughness are each equal to the number of fade counters on it."
+}

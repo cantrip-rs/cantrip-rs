@@ -1,0 +1,43 @@
+# Rusting Golem, {4} artifact creature, fading 5 (CR 702.32a) with power and toughness each equal to its fade counters (CR
+# 604.3). Cast on turn 1 for {4}: Black Lotus (WWW) and a Plains. It is 5/5; then 4/4 after the turn-3 upkeep, 3/3 after turn
+# 5, 1/1 after turn 9. Its last counter comes off at the turn-11 upkeep: it is 0/0 and dies to state-based actions (CR
+# 704.5f), two turns before fading would sacrifice it.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Rusting Golem
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rusting Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Rusting Golem.Counters.Fade = 5
+? Bot1.Battlefield.Rusting Golem.Power = 5
+? Bot1.Battlefield.Rusting Golem.Toughness = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Rusting Golem.Power = 4
+? Bot1.Battlefield.Rusting Golem.Toughness = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Rusting Golem.Power = 3
+? Bot1.Battlefield.Rusting Golem.Toughness = 3
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Rusting Golem.Power = 1
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Plains; Plains; Plains
+Bot1.Graveyard = Rusting Golem; Black Lotus

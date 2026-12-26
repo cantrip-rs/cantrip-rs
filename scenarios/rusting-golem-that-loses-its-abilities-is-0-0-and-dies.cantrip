@@ -1,0 +1,55 @@
+# Rusting Golem's power and toughness come only from its characteristic-defining ability (CR 604.3, 613.4a), which counts its
+# fade counters. Cast on turn 1 for {4} with Black Lotus (WWW) and a Plains, it is 5/5; it is 4/4 after the turn-3 upkeep and
+# 3/3 after the turn-5 upkeep. On turn 5 Bot1 casts Enchanted River's Grasp on it (CR 303.4a): the Aura makes it lose all
+# abilities (CR 613.1f), so the ability that sets its power and toughness is gone and it is 0/0 with three fade counters on
+# it. It dies before the Aura's own trigger resolves (CR 704.5f), and the Aura, attached to nothing, follows it (CR 704.5m).
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Rusting Golem
+Island
+Enchanted River's Grasp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rusting Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rusting Golem.Power = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Rusting Golem.Power = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Rusting Golem.Power = 3
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Enchanted River's Grasp.Cast(Bot1.Battlefield.Rusting Golem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Plains; Plains
+Bot1.Graveyard = Enchanted River's Grasp; Rusting Golem; Black Lotus
