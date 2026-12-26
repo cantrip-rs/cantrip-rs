@@ -1,0 +1,38 @@
+# Bubble Snare {U} with three mana, one short of its kicker {2}{U}, so the kicked cast can't be paid. Cast unkicked from the
+# same pool on Bot2's Phyrexian Walker, nothing triggers and the Walker stays untapped. It attacks on turn 4, and as it
+# doesn't untap in Bot2's untap step it is still tapped on turn 6.
+
+[Bot1 Deck]
+Mox Sapphire x3
+Bubble Snare
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Bubble Snare.Cast(Kicked: 1; Bot2.Battlefield.Phyrexian Walker)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Bubble Snare.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana = {U}{U}
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Phyrexian Walker.Tapped = false
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Tapped = true
