@@ -370,6 +370,14 @@ pub fn itself_while_you_gained_life(q: &dyn LayerQuery, source: ObjectId, affect
     source == affected && q.history().life_gained(q.state().obj(source).controller) > 0
 }
 
+/// "As long as this creature is monstrous" (CR 701.37b, 611.3a) as a static ability's `StaticDef::affects`: only the source
+/// itself, and only while its monstrous mark is on the object. The mark goes with the object when it leaves the battlefield
+/// (CR 400.7), and a token copy of the creature has none (CR 701.37b: the copy isn't monstrous). Chillerpillar and Sinuous
+/// Vermin print it.
+pub fn itself_while_monstrous(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    source == affected && q.state().obj(source).marks.monstrous
+}
+
 /// "As long as you've completed a dungeon" (CR 309.7, 611.3a) as a static ability's condition: whether the controller of `source`
 /// has completed one this game, before the permanent arrived too. Nadaar, Selfless Paladin, Cloister Gargoyle and Precipitous
 /// Drop print it, each of its own creatures.

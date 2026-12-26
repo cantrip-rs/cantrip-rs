@@ -153,6 +153,7 @@ pub mod miracle;
 pub mod melee;
 pub mod mentor;
 pub mod monarch;
+pub mod monstrosity;
 pub mod more_than_meets_the_eye;
 pub mod mutate;
 pub mod myriad;

@@ -84,6 +84,23 @@ pub fn this_becomes_untapped(_: &dyn Query, source: ObjectId, event: &Event) -> 
     }
 }
 
+/// "When this creature becomes monstrous" (CR 701.37a-b): its own monstrosity, by any ability. A permanent already monstrous
+/// doesn't become monstrous again, so no event comes. The ability carries the X of that monstrosity (CR 701.37c) as
+/// `StackItem::data[0]`, which "up to X target" and "X damage divided" read too (`AbilityDef::counted_by_amount`). Alpha
+/// Deathclaw, Wildfire Cerberus and Keepsake Gorgon print it; Hydra Broodmaster and Polukranos, World Eater read its X.
+pub fn this_becomes_monstrous(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Monstrous { permanent, x, .. } if *permanent == source => Some(Fired { subject: Target::None, data: [*x, 0] }),
+        _ => None,
+    }
+}
+
+/// "When this creature enters or becomes monstrous" (CR 603.2, 603.6a, 701.37a): one triggered ability with two events. Alpha Deathclaw
+/// and Protector of the Wastes print it.
+pub fn this_enters_or_becomes_monstrous(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    this_enters(q, source, event).or_else(|| this_becomes_monstrous(q, source, event))
+}
+
 /// "Whenever a [subtype] an opponent controls becomes tapped" (CR 701.26a, 603.2), by any means; the permanent is the
 /// subject. `SUBTYPE` is a `Subtype` as `u16` (`lands::sub`), read through the words of the source's text (CR 612.2).
 /// Lifetap (Forest) and Lifeblood (Mountain) print it.
@@ -5143,6 +5160,7 @@ pub const THIS_ENTERS_FROM_A_GRAVEYARD: Trigger = when(EventMask::ZONE_CHANGE, t
 pub const THIS_ENTERS_UNTAPPED: Trigger = when(EventMask::ZONE_CHANGE, this_enters_untapped);
 pub const THIS_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, this_becomes_tapped);
 pub const THIS_BECOMES_UNTAPPED: Trigger = when(EventMask::UNTAPPED, this_becomes_untapped);
+pub const THIS_BECOMES_MONSTROUS: Trigger = when(EventMask::MONSTROUS, this_becomes_monstrous);
 pub const ATTACHED_PERMANENT_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, attached_permanent_becomes_tapped);
 pub const YOU_TAP_AN_UNTAPPED_CREATURE_AN_OPPONENT_CONTROLS: Trigger =
     when_asked(EventMask::TAPPED, you_tap_an_untapped_creature_an_opponent_controls);
@@ -5316,6 +5334,8 @@ pub const THIS_ENTERS_OR_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger =
     when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::DAMAGE.0), this_enters_or_deals_combat_damage_to_player);
 pub const YOU_SACRIFICE_THIS: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_this);
 pub const THIS_ENTERS_OR_ATTACKS: Trigger = when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::ATTACKS.0), this_enters_or_attacks);
+pub const THIS_ENTERS_OR_BECOMES_MONSTROUS: Trigger =
+    when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::MONSTROUS.0), this_enters_or_becomes_monstrous);
 pub const THIS_ATTACKS_DEFENDER: Trigger = when(EventMask::ATTACKS, this_attacks_defender);
 pub const EQUIPPED_CREATURE_ATTACKS: Trigger = when(EventMask::ATTACKS, equipped_creature_attacks);
 pub const ATTACHED_CREATURE_ATTACKS_SUBJECT: Trigger = when(EventMask::ATTACKS, attached_creature_attacks_subject);
