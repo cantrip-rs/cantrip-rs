@@ -1,0 +1,20 @@
+# Desert of the Indomitable enters tapped (CR 614.1d): it cannot tap for mana on the turn it is played, and on the next turn it taps for {G} (CR 605.1a).
+
+[Bot1 Deck]
+Desert of the Indomitable
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Desert of the Indomitable.Play
+? Bot1.Battlefield.Desert of the Indomitable.Tapped = true
+! Bot1.Battlefield.Desert of the Indomitable.Activate(Ability: Add {G})
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Desert of the Indomitable.Activate(Ability: Add {G})
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Desert of the Indomitable.Tapped = true

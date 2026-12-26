@@ -1,0 +1,26 @@
+# Desert of the Indomitable's cycling {1}{G} (CR 702.29a): with one Forest the cycling is not offered; two Forests pay {1}{G}
+# exactly, the pool ends empty, the card goes to the graveyard, and one card is drawn.
+
+[Bot1 Deck]
+Forest
+Desert of the Indomitable
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Desert of the Indomitable.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Desert of the Indomitable.Activate
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Desert of the Indomitable
+Bot1.Hand.Count = 6
