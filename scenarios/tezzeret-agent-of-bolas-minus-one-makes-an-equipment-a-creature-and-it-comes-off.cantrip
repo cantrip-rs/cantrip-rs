@@ -1,0 +1,51 @@
+# "−1: Target artifact becomes an artifact creature with base power and toughness 5/5." On turn 3 Bonesplitter, attached to Grizzly Bears,
+# is the target: it is an artifact creature, still an Equipment, and as a creature it becomes unattached (the 2011 ruling; CR 301.5c).
+# It is still a 5/5 on turn 5: the effect has no end.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Agent of Bolas
+Bonesplitter
+Grizzly Bears
+Forest
+Mox Emerald
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bonesplitter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tezzeret, Agent of Bolas.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Tezzeret, Agent of Bolas.Activate(Bot1.Battlefield.Bonesplitter; Ability: becomes an artifact creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Bonesplitter.Types = Artifact; Creature
+Bot1.Battlefield.Bonesplitter.Subtypes = Equipment
+Bot1.Battlefield.Bonesplitter.Power = 5
+Bot1.Battlefield.Bonesplitter.Toughness = 5
+Bot1.Battlefield.Tezzeret, Agent of Bolas.Counters.Loyalty = 2

@@ -1,0 +1,32 @@
+# Tezzeret's +1 says "you may reveal": with Sol Ring among the five cards Bot1 takes none. All five go to the bottom.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Agent of Bolas
+Island x3
+Grizzly Bears
+Sol Ring
+Mox Ruby
+Swamp
+Forest
+Plains x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Agent of Bolas.Cast
+Bot1.Battlefield.Tezzeret, Agent of Bolas.Activate(Ability: Look at the top five)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Sol Ring; Mox Ruby; Swamp; Forest; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library = Plains; Plains; Sol Ring; Mox Ruby; Swamp; Forest; Grizzly Bears

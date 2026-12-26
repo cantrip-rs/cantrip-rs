@@ -1,0 +1,37 @@
+# "+1: Look at the top five cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest
+# on the bottom of your library in any order." Taking two artifact cards, or the Grizzly Bears, is refused. Bot1 takes Sol Ring; the four
+# others go under the four cards that were below them, in the order Bot1 names.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Agent of Bolas
+Island x3
+Grizzly Bears
+Sol Ring
+Mox Ruby
+Swamp
+Forest
+Plains x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Agent of Bolas.Cast
+Bot1.Battlefield.Tezzeret, Agent of Bolas.Activate(Ability: Look at the top five)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Sol Ring; Mox Ruby | Grizzly Bears; Swamp; Forest)
+! Bot1.Arrange(Grizzly Bears | Sol Ring; Mox Ruby; Swamp; Forest)
+Bot1.Arrange(Sol Ring | Forest; Mox Ruby; Swamp; Grizzly Bears)
+
+[Expect]
+Bot1.Revealed = Sol Ring
+Bot1.Library = Plains; Plains; Plains; Plains; Forest; Mox Ruby; Swamp; Grizzly Bears
+Bot1.Battlefield.Tezzeret, Agent of Bolas.Counters.Loyalty = 4

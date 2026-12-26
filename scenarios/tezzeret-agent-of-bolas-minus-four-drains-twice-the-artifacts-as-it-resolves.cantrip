@@ -1,0 +1,52 @@
+# "−4: Target player loses X life and you gain X life, where X is twice the number of artifacts you control." Refused at 3 loyalty on turn 1;
+# after +1 it is 4 and is used at exactly its cost on turn 3. Bot1 has three artifacts as it is activated; Bot2 destroys Mox Ruby in response,
+# so X is 4 (counted as it resolves). Tezzeret has 0 loyalty and is gone. Bot2's own Mox does not count.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Agent of Bolas
+Mox Ruby
+Mox Jet
+Sol Ring
+Island x13
+
+[Bot2 Deck]
+Mountain
+Mox Emerald
+Shatter
+Mox Ruby
+Mountain x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Agent of Bolas.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tezzeret, Agent of Bolas.Activate(Bot2; Ability: loses X life; Cost: short)
+Bot1.Battlefield.Tezzeret, Agent of Bolas.Activate(Ability: Look at the top five)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island; Island; Island; Island; Island)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tezzeret, Agent of Bolas.Counters.Loyalty = 4
+Bot1.Battlefield.Tezzeret, Agent of Bolas.Activate(Bot2; Ability: loses X life)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Ruby)
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16
+Bot1.Battlefield.Tezzeret, Agent of Bolas = (absent)
