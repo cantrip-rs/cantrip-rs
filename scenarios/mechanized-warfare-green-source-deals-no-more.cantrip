@@ -1,0 +1,32 @@
+# Mechanized Warfare: a green creature that is neither red nor an artifact deals its normal damage. Llanowar Elves attacks Bot2
+# unblocked and deals 1, so Bot2 is at 19, not 18.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Mechanized Warfare
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mechanized Warfare.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19

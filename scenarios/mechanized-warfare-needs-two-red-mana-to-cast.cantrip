@@ -1,0 +1,21 @@
+# Mechanized Warfare costs {1}{R}{R}: three black mana from Black Lotus is refused (no red), and the card stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mechanized Warfare
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Mechanized Warfare.Cast(Mana: short)
+? Bot1.Hand.Count = 6
+? Bot1.Battlefield.Mechanized Warfare = (absent)
+
+[Expect]
+Bot1.Battlefield.Mechanized Warfare = (absent)

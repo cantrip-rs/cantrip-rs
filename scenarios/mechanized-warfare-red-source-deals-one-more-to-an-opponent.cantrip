@@ -1,0 +1,42 @@
+# Mechanized Warfare: a red source you control that would deal damage to an opponent deals 1 more. Prodigal Pyromancer (red)
+# pings Bot2 for 2, not 1. Mechanized Warfare costs {1}{R}{R}, paid exactly by Black Lotus (three red).
+
+[Bot1 Deck]
+Black Lotus
+Mechanized Warfare
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Prodigal Pyromancer
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mechanized Warfare.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prodigal Pyromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Prodigal Pyromancer.Tapped = true
