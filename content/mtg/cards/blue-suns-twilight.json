@@ -1,0 +1,6 @@
+{
+  "name": "Blue Sun's Twilight",
+  "manaCost": "{X}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of target creature with mana value X or less. If X is 5 or more, create a token that's a copy of that creature."
+}

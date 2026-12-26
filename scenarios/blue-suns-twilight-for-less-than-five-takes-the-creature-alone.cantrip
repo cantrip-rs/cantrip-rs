@@ -1,0 +1,51 @@
+# X is 4: Bot2's Hill Giant (mana value 4) and Memnite are legal targets, Craw Wurm (6) and Mox Ruby, no creature, are not.
+# Bot1 has the Giant for good, and no token.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Blue Sun's Twilight
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Hill Giant
+Craw Wurm
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blue Sun's Twilight.Cast(X: 4)
+! Bot1.Target(Mox Ruby)
+! Bot1.Target(Craw Wurm)
+Bot1.Target(Hill Giant)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Hill Giant
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Hill Giant
+Bot2.Battlefield = Craw Wurm; Memnite; Mox Ruby
