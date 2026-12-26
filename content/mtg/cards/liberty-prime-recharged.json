@@ -1,0 +1,13 @@
+{
+  "name": "Liberty Prime, Recharged",
+  "manaCost": "{2}{U}{R}{W}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Vigilance, trample, haste\nWhenever Liberty Prime attacks or blocks, sacrifice it unless you pay {E}{E} (two energy counters).\n{2}, {T}, Sacrifice an artifact: You get {E}{E} and draw a card.",
+  "keywords": [
+    "Vigilance",
+    "Trample",
+    "Haste"
+  ]
+}

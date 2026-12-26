@@ -1,0 +1,32 @@
+# Liberty Prime, Recharged (8/8, haste) is cast on turn 1 with Black Lotus (Blue), Mox Pearl and Mox Ruby. It attacks the same turn on
+# haste (CR 702.10b); with no energy its attack trigger sacrifices it, so no damage is dealt (CR 603.2, 118.12a, 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Liberty Prime, Recharged
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Liberty Prime, Recharged.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+Bot1.Attack(Liberty Prime, Recharged)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Energy = 0
+Bot1.Graveyard = Liberty Prime, Recharged; Black Lotus

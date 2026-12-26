@@ -1,0 +1,49 @@
+# Liberty Prime, Recharged is cast on turn 1 as in the sacrifice scenario. On turn 3 Bot1 pays {2} from two Islands and taps Liberty to
+# sacrifice Mox Pearl: it gets {E}{E} and draws a card (the draw is the Island in hand). Liberty untaps on turn 5 and attacks; the
+# attack trigger is paid with {E}{E} and Liberty stays, so its 8 trample damage hits Bot2 (20 -> 12) and Bot1's energy is spent (CR
+# 603.2, 118.12a, 602.2, 701.21a, 107.14).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Liberty Prime, Recharged
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Liberty Prime, Recharged.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Liberty Prime, Recharged.Activate
+Bot1.Choose(Mox Pearl)
+? Bot1.Battlefield.Liberty Prime, Recharged.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Liberty Prime, Recharged)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Energy = 0
+Bot1.Battlefield.Liberty Prime, Recharged.Power = 8
+Bot1.Hand.Count = 4

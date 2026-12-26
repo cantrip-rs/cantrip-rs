@@ -1,0 +1,40 @@
+# Liberty Prime is an artifact, so on turn 3 it can be the artifact sacrificed for its own ability; an Island can't (CR 118.3,
+# 701.21a). The ability still resolves without it: Bot1 gets {E}{E} and draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Liberty Prime, Recharged
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Liberty Prime, Recharged.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Liberty Prime, Recharged.Activate
+! Bot1.Choose(Island)
+Bot1.Choose(Liberty Prime, Recharged)
+? Bot1.Energy = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Liberty Prime, Recharged; Black Lotus
+Bot1.Battlefield = Island; Mox Pearl; Mox Ruby
