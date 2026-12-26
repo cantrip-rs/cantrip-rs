@@ -1,0 +1,52 @@
+# Kaya the Inexorable's emblem casts Isamaru free from the hand on turn 1 (the nonlegendary Savannah Lions is refused), from exile on turn 3,
+# where Swords to Plowshares put it, and from the graveyard on turn 5, where Shock put it. There is no trigger in Bot2's upkeeps.
+
+[Variant]
+Bot1: emblem Kaya the Inexorable emblem
+
+[Bot1 Deck]
+Isamaru, Hound of Konda
+Savannah Lions
+Island x20
+Kaya the Inexorable
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+[T1 Bot1.Upkeep]
+? Stack = Kaya the Inexorable emblem
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Savannah Lions)
+Bot1.Choose(Isamaru, Hound of Konda)
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Isamaru, Hound of Konda
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Isamaru, Hound of Konda)
+[T3 Bot1.Upkeep]
+? Exile = Isamaru, Hound of Konda
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Isamaru, Hound of Konda)
+[T4 Bot2.Main1]
+? Bot1.Battlefield = Isamaru, Hound of Konda
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Isamaru, Hound of Konda)
+[T5 Bot1.Upkeep]
+? Bot1.Graveyard = Isamaru, Hound of Konda
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Isamaru, Hound of Konda)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Isamaru, Hound of Konda
+Bot1.Hand.Savannah Lions.Power = 2
+Bot1.Life = 22

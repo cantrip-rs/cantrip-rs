@@ -1,0 +1,36 @@
+# The ruling for Kaya the Inexorable's emblem: X is 0. Maga, Traitor to Mortals enters with no counters and dies, and Bot2, its target, loses no
+# life. Two spells may not be named. On turn 3 Bot1 casts nothing.
+
+[Variant]
+Bot1: emblem Kaya the Inexorable emblem
+
+[Bot1 Deck]
+Maga, Traitor to Mortals
+Isamaru, Hound of Konda
+Island x20
+Kaya the Inexorable
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Maga, Traitor to Mortals; Isamaru, Hound of Konda)
+Bot1.Choose(Maga, Traitor to Mortals)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+[T1 Bot1.Main1]
+? Bot1.Graveyard = Maga, Traitor to Mortals
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Count = 0
+Bot1.Hand.Isamaru, Hound of Konda.Power = 2

@@ -1,0 +1,30 @@
+# Kaya the Inexorable's -3: Bot2's Mox is exiled for good; its Island is refused.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya the Inexorable
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya the Inexorable.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Kaya the Inexorable.Activate(Bot2.Battlefield.Island; Ability: Exile target nonland permanent)
+Bot1.Battlefield.Kaya the Inexorable.Activate(Mox Ruby; Ability: Exile target nonland permanent)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Mox Ruby
+Bot1.Battlefield.Kaya the Inexorable.Counters.Loyalty = 2

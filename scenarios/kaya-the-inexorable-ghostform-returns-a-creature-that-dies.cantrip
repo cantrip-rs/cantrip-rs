@@ -1,0 +1,49 @@
+# Kaya the Inexorable's +1 on the Memnite: Bot2's Shock kills it on turn 2, it returns to Bot1's hand and Bot1 has a 1/1 white Spirit with flying.
+# The Goblin token is refused as a target.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya the Inexorable
+Memnite
+Mox Ruby
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya the Inexorable.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kaya the Inexorable.Activate(Goblin Token; Ability: Put a ghostform counter)
+Bot1.Battlefield.Kaya the Inexorable.Activate(Memnite; Ability: Put a ghostform counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kaya the Inexorable.Counters.Loyalty = 6
+? Bot1.Battlefield.Memnite.Counters.Ghostform = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Memnite)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Hand = Memnite; Island
+Bot1.Graveyard = Dragon Fodder; Black Lotus; Black Lotus
+Bot1.Battlefield = Kaya the Inexorable; Mox Ruby; Goblin Token; Goblin Token; Spirit Token
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Colors = White
+Bot1.Battlefield.Spirit Token.Subtypes = Spirit
+Bot1.Battlefield.Spirit Token.Keywords = Flying

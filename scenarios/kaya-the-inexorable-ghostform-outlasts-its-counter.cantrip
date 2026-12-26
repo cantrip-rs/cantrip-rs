@@ -1,0 +1,38 @@
+# The ruling for Kaya the Inexorable: Vampire Hexmage removes the ghostform counter and the Memnite still returns when Shock kills it.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya the Inexorable
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Vampire Hexmage
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya the Inexorable.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Kaya the Inexorable.Activate(Memnite; Ability: Put a ghostform counter)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Hexmage.Cast
+Bot2.Battlefield.Vampire Hexmage.Activate(Memnite)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Counters.Ghostform = (absent)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Memnite; Island; Island
+Bot1.Battlefield = Kaya the Inexorable; Mox Ruby; Spirit Token
