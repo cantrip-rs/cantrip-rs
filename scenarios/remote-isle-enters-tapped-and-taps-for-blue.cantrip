@@ -1,0 +1,30 @@
+# Remote Isle enters tapped: a tap is refused on its entry turn; on turn three it untaps, taps for one Blue, and that exact {U} pays the cycling of a Lonely Sandbar in hand, which proves the colour. The one on the battlefield cannot be cycled (CR 702.29a).
+
+[Bot1 Deck]
+Remote Isle
+Lonely Sandbar
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Remote Isle.Play
+? Bot1.Battlefield.Remote Isle.Tapped = true
+! Bot1.Battlefield.Remote Isle.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Remote Isle.Activate(Ability: Cycling)
+Bot1.Battlefield.Remote Isle.Activate
+Bot1.Hand.Lonely Sandbar.Activate(Ability: Cycling)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Lonely Sandbar
+Bot1.Battlefield = Remote Isle
+Bot1.Battlefield.Remote Isle.Tapped = true
+Bot1.Hand.Count = 7
