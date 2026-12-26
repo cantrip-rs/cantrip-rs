@@ -1,0 +1,45 @@
+# Blessing of Leeches: "At the beginning of your upkeep, you lose 1 life." Cast on turn 5 and resolved, it triggers at Bot1's upkeep on turn 7:
+# Bot1 goes from 20 to 19 life while Bot2 stays at 20.
+
+[Bot1 Deck]
+Grizzly Bears
+Blessing of Leeches
+Forest
+Forest
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Blessing of Leeches.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+? Bot1.Life = 19
+? Bot2.Life = 20
+
+[Expect]
+Turn = 7
+Bot1.Life = 19
+Bot2.Life = 20
