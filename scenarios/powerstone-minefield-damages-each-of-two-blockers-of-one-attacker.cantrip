@@ -1,0 +1,39 @@
+# Powerstone Minefield triggers for each creature that blocks: one Phyrexian Walker (0/3) attacks and two block it, so it triggers
+# once and then twice, and every Walker is dealt 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Powerstone Minefield
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Powerstone Minefield.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Block(Bot2.Battlefield.Phyrexian Walker#1 > Bot1.Battlefield.Phyrexian Walker; Bot2.Battlefield.Phyrexian Walker#2 > Bot1.Battlefield.Phyrexian Walker)
+Bot1.Triggers(Powerstone Minefield; Powerstone Minefield)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Phyrexian Walker#1.Damage = 2
+Bot2.Battlefield.Phyrexian Walker#2.Damage = 2
