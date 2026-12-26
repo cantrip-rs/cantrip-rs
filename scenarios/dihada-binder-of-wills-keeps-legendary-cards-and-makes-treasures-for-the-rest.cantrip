@@ -1,0 +1,40 @@
+# -3: reveal four, put any number of legendary cards into your hand and the rest into your graveyard, a Treasure for each card put there.
+# Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. Two of the four are legendary; all four are revealed
+# (CR 701.20a), and Bot1 keeps one: three cards in the graveyard, three Treasures.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dihada, Binder of Wills
+Island
+Island
+Island
+Isamaru, Hound of Konda
+Vorinclex, Monstrous Raider
+Island
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Dihada, Binder of Wills.Cast(Ability: Without paying)
+Bot1.Battlefield.Dihada, Binder of Wills.Activate(Ability: Reveal the top four)
+! Bot1.Choose(Shock)
+Bot1.Choose(Isamaru, Hound of Konda)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Isamaru, Hound of Konda
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot1.Revealed = Isamaru, Hound of Konda; Island; Shock; Vorinclex, Monstrous Raider
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Shock; Island; Vorinclex, Monstrous Raider; Show and Tell; Black Lotus
+Bot1.Battlefield.Dihada, Binder of Wills.Counters.Loyalty = 2

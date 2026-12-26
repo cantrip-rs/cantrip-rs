@@ -1,0 +1,50 @@
+# -11 is refused at 10 loyalty and paid with the last counter at exactly 11, and still resolves (CR 606.6, 113.7a). Show and Tell puts
+# Omniscience onto the battlefield, so spells from hand are free. Bot1's Prodigal Sorcerer deals 1 to her on turns 5 and 7: ten on turn 7,
+# refused, and eleven on turn 9, when Bot1 takes Bot2's Hill Giant.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dihada, Binder of Wills
+Prodigal Sorcerer
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Prodigal Sorcerer.Cast(Ability: Without paying)
+Bot1.Hand.Dihada, Binder of Wills.Cast(Ability: Without paying)
+Bot1.Battlefield.Dihada, Binder of Wills.Activate(Ability: +2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dihada, Binder of Wills.Activate(Ability: +2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Dihada, Binder of Wills.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Dihada, Binder of Wills)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Dihada, Binder of Wills.Counters.Loyalty = 10
+! Bot1.Battlefield.Dihada, Binder of Wills.Activate(Ability: Gain control; Cost: short)
+Bot1.Battlefield.Dihada, Binder of Wills.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Dihada, Binder of Wills)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Dihada, Binder of Wills.Counters.Loyalty = 11
+Bot1.Battlefield.Dihada, Binder of Wills.Activate(Ability: Gain control)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Hill Giant.Keywords = Haste
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Dihada, Binder of Wills = (absent)

@@ -1,0 +1,38 @@
+# -3 makes a Treasure for each card put into your graveyard this way. Show and Tell puts Omniscience and Bot2's Leyline of the Void onto the
+# battlefield: the three cards Bot1 doesn't keep are exiled instead (CR 614.6), so no Treasure is made. Show and Tell is exiled too.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dihada, Binder of Wills
+Island
+Island
+Island
+Isamaru, Hound of Konda
+Vorinclex, Monstrous Raider
+Island
+Shock
+Island x20
+
+[Bot2 Deck]
+Leyline of the Void
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Leyline of the Void)
+Bot1.Hand.Dihada, Binder of Wills.Cast(Ability: Without paying)
+Bot1.Battlefield.Dihada, Binder of Wills.Activate(Ability: Reveal the top four)
+! Bot1.Choose(Shock)
+Bot1.Choose(Isamaru, Hound of Konda)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Isamaru, Hound of Konda
+Bot1.Graveyard = Black Lotus
+Exile.Count = 4
+Bot1.Battlefield.Count = 2
