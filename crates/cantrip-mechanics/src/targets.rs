@@ -260,6 +260,15 @@ fn nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// 608.2b). Dark Banishing, Dark Withering and Snuff Out print it.
 pub const NONBLACK_CREATURE: TargetSpec = target(nonblack_creature_filter);
 
+fn nonartifact_nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    nonblack_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).is(CardType::Artifact))
+}
+
+/// "Target nonartifact, nonblack creature" (CR 115.1, 105.2): a creature that is neither an artifact nor black, read through the
+/// words of the asking object's text (CR 612.2). Checked again as the ability resolves (CR 608.2b). Bone Shredder, Shriekmaw,
+/// Terror, Nekrataal, Expunge and Feast or Famine print it.
+pub const NONARTIFACT_NONBLACK_CREATURE: TargetSpec = target(nonartifact_nonblack_creature_filter);
+
 fn nonlegendary_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     nonlegendary_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
 }
