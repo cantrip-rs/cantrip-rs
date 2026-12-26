@@ -1,0 +1,38 @@
+# Cast for {2}{U}{U}, with Ninja changed to Goblin in its text by Artificial Evolution (CR 612.1), Sakashima's Student is a
+# copy of Memnite that is a Goblin in addition to its other types.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Sakashima's Student
+Artificial Evolution
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Sakashima's Student.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Sakashima's Student)
+Bot1.Modes(Ninja)
+Bot1.Modes(Goblin)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite#2.Subtypes = Construct; Goblin
