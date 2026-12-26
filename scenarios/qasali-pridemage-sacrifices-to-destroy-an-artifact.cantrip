@@ -1,0 +1,36 @@
+# "{1}, Sacrifice this creature: Destroy target artifact or enchantment" (CR 701.8a, 701.21a): on turn 3 Bot1 pays {1} with an Island, sacrifices
+# the Pridemage and destroys Bot2's Mox Sapphire. The Pridemage's exalted is not needed here.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Qasali Pridemage
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Qasali Pridemage.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Qasali Pridemage.Activate(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Sapphire
+Bot1.Graveyard = Qasali Pridemage

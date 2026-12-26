@@ -1,0 +1,41 @@
+# Qasali Pridemage: "{1}, Sacrifice this creature: Destroy target artifact or enchantment" (CR 115.1). On turn 3 Bot2's Savannah Lions,
+# neither, are refused, and the Holy Strength on them is destroyed.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Qasali Pridemage
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Holy Strength
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Qasali Pridemage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Savannah Lions)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Qasali Pridemage.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Qasali Pridemage.Activate(Bot2.Battlefield.Holy Strength)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Qasali Pridemage
+? Bot2.Graveyard = Holy Strength
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Savannah Lions.Toughness = 1

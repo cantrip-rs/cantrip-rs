@@ -1,0 +1,33 @@
+# Exalted (CR 702.83a) on Qasali Pridemage (2/2): on turn 5 it attacks alone and gets +1/+1, so it is 3/3 and Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Qasali Pridemage
+Forest
+Plains
+Forest x4
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Qasali Pridemage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Qasali Pridemage > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Qasali Pridemage.Power = 3
+? Bot1.Battlefield.Qasali Pridemage.Toughness = 3
+
+[Expect]
+Bot2.Life = 17
