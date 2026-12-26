@@ -1,0 +1,40 @@
+# Orcish Hellraiser: its dies trigger deals 2 damage to target player or planeswalker, and its controller is a legal target. Cast on turn 1
+# (Mox Ruby and Mox Jet); the echo is declined on turn 3, the Hellraiser is sacrificed, and the trigger targets Bot1 itself (20 to 18).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Orcish Hellraiser
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Orcish Hellraiser.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Graveyard = Orcish Hellraiser
