@@ -1,0 +1,35 @@
+# Scarlet Witch, Chaotic Avenger with one card left in Bot1's library: she exiles that one (CR 609.3), and Bot1 casts it for free.
+
+[Bot1 Deck]
+Scarlet Witch, Chaotic Avenger
+Black Lotus
+Mox Ruby
+Island x5
+Lightning Bolt
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scarlet Witch, Chaotic Avenger.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Scarlet Witch, Chaotic Avenger > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot1.Library.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Exile.Count = 0
+Bot1.Library.Count = 0
+Result = InProgress
