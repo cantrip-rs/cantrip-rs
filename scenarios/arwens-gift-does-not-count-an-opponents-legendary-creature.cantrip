@@ -1,0 +1,38 @@
+# Arwen's Gift counts only the legendary creatures its caster controls: with Aunt May on Bot1's side and Basri, Tomorrow's
+# Champion on Bot2's, it still costs {3}{U}, and the three blue mana of Bot1's second Black Lotus do not pay it (CR 601.2f).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aunt May
+Arwen's Gift
+Island x3
+Lightning Bolt
+Ornithopter
+Forest
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Basri, Tomorrow's Champion
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aunt May.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Basri, Tomorrow's Champion.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Arwen's Gift.Cast(Mana: short)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Basri, Tomorrow's Champion.Tapped = false
+Bot1.Mana = {U}{U}{U}
+Bot1.Library.Top = Ornithopter

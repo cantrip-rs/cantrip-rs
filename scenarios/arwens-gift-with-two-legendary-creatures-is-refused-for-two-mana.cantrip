@@ -1,0 +1,38 @@
+# With Aunt May and Basri, Tomorrow's Champion under Bot1's control Arwen's Gift costs {1} less, {2}{U}, not {2} less: two blue
+# mana from Mox Sapphire and an Island do not pay it (CR 601.2f).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Aunt May
+Basri, Tomorrow's Champion
+Arwen's Gift
+Mox Sapphire
+Island
+Lightning Bolt
+Ornithopter
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aunt May.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Basri, Tomorrow's Champion.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Arwen's Gift.Cast(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Mana = {U}{U}
+Bot1.Battlefield.Count = 4
+Bot1.Library.Top = Ornithopter
