@@ -1,0 +1,56 @@
+# Lathnu Hellion's {E}{E} is paid at Bot1's end step on turn 1. At Bot2's end step on turn 2 nothing triggers, so the Hellion
+# stays with no energy to pay (CR 603.2). On turn 3 Decoction Module gives one energy for Memnite: that is too little for
+# {E}{E}, so at the end step the payment is not offered and the Hellion is sacrificed, the energy kept (CR 118.3, 118.12a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Lathnu Hellion
+Decoction Module
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lathnu Hellion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Energy = 0
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Lathnu Hellion.Power = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Decoction Module.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Graveyard = Lathnu Hellion; Black Lotus
+Bot1.Battlefield = Decoction Module; Memnite; Mox Jet; Mox Pearl
