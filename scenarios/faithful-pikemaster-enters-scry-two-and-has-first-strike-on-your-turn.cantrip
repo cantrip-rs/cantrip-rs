@@ -1,0 +1,36 @@
+# Faithful Pikemaster is cast on turn 1 with Black Lotus's three white and a Plains. Its enters trigger scries 2, keeping Mountain on top; on Bot1's turn it has first strike (CR 603.6a, 611.3a, 702.7, 701.22a).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Faithful Pikemaster
+Plains
+Plains
+Mountain
+Island
+Forest
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Faithful Pikemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Forest)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Faithful Pikemaster.Keywords = FirstStrike
+Bot1.Battlefield.Faithful Pikemaster.Power = 3
+Bot1.Library.Top = Mountain
