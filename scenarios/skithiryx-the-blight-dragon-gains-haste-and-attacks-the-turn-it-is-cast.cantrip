@@ -1,0 +1,58 @@
+# Skithiryx costs five ({3}{B}{B}). On turn 5 Bot1 has three Swamps and three Moxes (six mana): five pay for Skithiryx and {B} from
+# Mox Jet gives it haste. It attacks the same turn and is unblocked: its 4 infect damage to the player is 4 poison counters.
+# Bot2 has no creatures.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Swamp
+Swamp
+Skithiryx, the Blight Dragon
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Skithiryx, the Blight Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Skithiryx, the Blight Dragon.Activate(Ability: haste)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Skithiryx, the Blight Dragon > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 4
+Bot2.Life = 20
+Bot1.Battlefield.Skithiryx, the Blight Dragon.Power = 4

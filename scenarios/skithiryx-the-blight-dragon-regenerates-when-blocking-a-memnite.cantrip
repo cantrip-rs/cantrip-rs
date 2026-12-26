@@ -1,0 +1,88 @@
+# Turn 6 as in the blocks-an-infect-attacker scenario: Skithiryx blocks the Ichorclaw Myr and is left 1/1 by three -1/-1 counters.
+# On turn 6 Bot2 casts a Memnite (1/1). On turn 8 the Memnite attacks and Skithiryx blocks it. Its 1 damage is lethal to the 1/1
+# Skithiryx, so Bot1 activates the {B}{B} regeneration shield during combat. Skithiryx survives as a 1/1 with no damage, and the Memnite dies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Swamp
+Swamp
+Skithiryx, the Blight Dragon
+Swamp x20
+
+[Bot2 Deck]
+Ichorclaw Myr
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Skithiryx, the Blight Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Ichorclaw Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Ichorclaw Myr > Bot1)
+Bot1.Block(Skithiryx, the Blight Dragon > Ichorclaw Myr)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Skithiryx, the Blight Dragon > Memnite)
+Bot1.Battlefield.Skithiryx, the Blight Dragon.Activate(Ability: Regenerate)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ichorclaw Myr = (absent)
+Bot1.Battlefield.Skithiryx, the Blight Dragon.Power = 1
+Bot1.Battlefield.Skithiryx, the Blight Dragon.Toughness = 1
+Bot1.Battlefield.Skithiryx, the Blight Dragon.Damage = 0
+Bot1.Poison = 0
+Bot1.Life = 20

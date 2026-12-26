@@ -1,0 +1,57 @@
+# Skithiryx (4/4 flying infect) is cast on turn 3 with three Moxen and two Swamps and attacks on turn 5 with Bot1's Memnite. Bot2's Memnite
+# is not offered as a blocker of the flying Skithiryx (the refusal line holds), and Bot2 does not block Bot1's Memnite. Skithiryx's
+# 4 infect damage is 4 poison counters on Bot2; the Memnite's 1 damage is life loss: Bot2 is at 19.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Swamp
+Memnite
+Skithiryx, the Blight Dragon
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Skithiryx, the Blight Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Skithiryx, the Blight Dragon > Bot2; Memnite > Bot2)
+! Bot2.Block(Memnite > Skithiryx, the Blight Dragon)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 4
+Bot2.Life = 19

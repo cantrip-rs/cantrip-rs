@@ -1,0 +1,66 @@
+# Skithiryx (4/4 flying infect) is cast on turn 3. On turn 4 Bot2 casts Ichorclaw Myr (1/1 infect, +2/+2 when blocked). On turn 6 the Myr
+# attacks Bot1 and Skithiryx blocks: the Myr is blocked, so it is 3/3 and its 3 infect damage puts three -1/-1 counters on Skithiryx,
+# leaving it 1/1. Skithiryx's 4 damage kills the 3/3 Myr. Bot1 gets no poison.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Swamp
+Swamp
+Skithiryx, the Blight Dragon
+Swamp x20
+
+[Bot2 Deck]
+Ichorclaw Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Skithiryx, the Blight Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Ichorclaw Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Ichorclaw Myr > Bot1)
+Bot1.Block(Skithiryx, the Blight Dragon > Ichorclaw Myr)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ichorclaw Myr = (absent)
+Bot1.Poison = 0
+Bot1.Life = 20
+Bot1.Battlefield.Skithiryx, the Blight Dragon.Power = 1
+Bot1.Battlefield.Skithiryx, the Blight Dragon.Toughness = 1
