@@ -1,0 +1,57 @@
+# Life of Toshiro Umezawa: the mode of a chapter ability is chosen as it is put on the stack (CR 603.3c, 700.2b). I
+# gives an opponent's creature +2/+2 until end of turn; II gives another -1/-1 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Life of Toshiro Umezawa
+Ornithopter
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Life of Toshiro Umezawa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Target creature gets +2/+2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T5 Bot1.Main1]
+Bot1.Modes(Target creature gets -1/-1)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Life = 20

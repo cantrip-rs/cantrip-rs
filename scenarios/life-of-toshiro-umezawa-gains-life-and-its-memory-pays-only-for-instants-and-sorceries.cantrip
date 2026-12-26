@@ -1,0 +1,56 @@
+# Life of Toshiro Umezawa: each of chapters I and II gains 2 life with no creature on the battlefield, the one mode
+# left to choose (CR 700.2b). III returns it as Memory of Toshiro, a 2/3 whose {B} costs 1 life and is spent only on
+# an instant or sorcery spell (CR 106.6): not on a creature spell, but on Duress.
+
+[Bot1 Deck]
+Black Lotus
+Life of Toshiro Umezawa
+Muck Rats
+Duress
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Life of Toshiro Umezawa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memory of Toshiro.Power = 2
+? Bot1.Battlefield.Memory of Toshiro.Toughness = 3
+? Bot1.Battlefield.Memory of Toshiro.Transformed = true
+[T7 Bot1.Main1]
+Bot1.Battlefield.Memory of Toshiro.Activate
+? Bot1.Life = 23
+? Bot1.Battlefield.Memory of Toshiro.Tapped = true
+! Bot1.Hand.Muck Rats.Cast(Mana: short)
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt; Island; Island; Island
+Bot1.Life = 23
