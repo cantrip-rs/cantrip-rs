@@ -1,0 +1,6 @@
+{
+  "name": "Refresh",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Regenerate target creature.\nDraw a card."
+}

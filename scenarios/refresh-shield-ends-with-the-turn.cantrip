@@ -1,0 +1,49 @@
+# Refresh on turn 1 gives Grizzly Bears a shield and draws Bot1 a card (two left in hand, then three). The unused
+# shield is gone on turn 2, so Bot2's Fell destroys the Bears.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Grizzly Bears
+Black Lotus
+Refresh
+Forest x20
+
+[Bot2 Deck]
+Fell
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Refresh.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Grizzly Bears; Refresh; Black Lotus
