@@ -1,0 +1,33 @@
+# Hooded Hydra turned face up by Bot2's Break Open, no cost paid, has five +1/+1 counters all the same (the ruling),
+# whichever way it is turned up.
+
+[Bot1 Deck]
+Black Lotus
+Hooded Hydra
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Break Open
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Hooded Hydra.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Break Open.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Hooded Hydra.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Hooded Hydra.Toughness = 5

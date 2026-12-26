@@ -1,0 +1,8 @@
+{
+  "name": "Hooded Hydra",
+  "manaCost": "{X}{G}{G}",
+  "type": "Creature — Snake Hydra",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with X +1/+1 counters on it.\nWhen this creature dies, create a 1/1 green Snake creature token for each +1/+1 counter on it.\nMorph {3}{G}{G}\nAs this creature is turned face up, put five +1/+1 counters on it."
+}

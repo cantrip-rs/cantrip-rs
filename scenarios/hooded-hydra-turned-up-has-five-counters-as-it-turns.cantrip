@@ -1,0 +1,53 @@
+# Hooded Hydra turned face up for its morph cost {3}{G}{G}: "as this creature is turned face up, put five +1/+1 counters
+# on it" (CR 708.11), so it is a 5/5 at once, nothing on the stack and never a 0/0. When Terror destroys it Bot1 creates
+# five Snakes.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Hooded Hydra
+Black Lotus
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Terror
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Hooded Hydra.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.Hooded Hydra.Power = 5
+? Bot1.Battlefield.Hooded Hydra.Toughness = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Terror.Cast(Hooded Hydra)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Snake Token#5.Power = 1
