@@ -1,0 +1,40 @@
+# Sporocyst with X = 2 enters as a 2/2. Bot1 exiles it with Swords to Plowshares (2 life) with Spore Chimney on the stack; the search is
+# still for up to X = 2 basic lands (CR 608.2h). Three lands are refused, and Bot1 takes only one Forest, which enters tapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Swords to Plowshares
+Sporocyst
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sporocyst.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Sporocyst)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sporocyst = (absent)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest; Forest; Forest)
+Bot1.Search(Forest)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 22
+Bot1.Battlefield = Mox Pearl; Forest
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Shuffles = 1

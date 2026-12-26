@@ -1,0 +1,29 @@
+# Sporocyst with X = 1 ({1}{1}{G} with X: three mana, a Forest for G and Sol Ring for two). It enters as a 1/1 defender and Spore Chimney
+# searches for up to 1 basic land: one Forest goes onto the battlefield tapped, so the library goes from 15 to 14, not down to 13.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Sporocyst
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sporocyst.Cast(X: 1)
+Bot1.Pass
+! Bot1.Search(Forest; Forest)
+Bot1.Search(Forest)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Sporocyst.Power = 1
+Bot1.Library.Count = 14

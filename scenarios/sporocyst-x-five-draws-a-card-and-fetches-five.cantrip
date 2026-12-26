@@ -1,0 +1,49 @@
+# Sporocyst with X = 5 ({5}{5}{G} with X: eleven mana). Turn 1: Forest, Sol Ring, Black Lotus and four Moxes. Turn 5 the library's Sporocyst is
+# drawn and paid with two Forests (2), Sol Ring (2), Black Lotus (3, Green) and four Moxes (4). Ravenous draws a card at X = 5 (hand 0 to 1),
+# and Spore Chimney searches for five basics (library 20, minus the draw, minus five, is 14). It enters as a 5/5 defender.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Forest
+Sporocyst
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sporocyst.Cast(X: 5)
+Bot1.Pass
+Bot1.Search(Forest; Forest; Forest; Forest; Forest)
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Sporocyst.Power = 5
+Bot1.Library.Count = 14
+Bot1.Hand.Count = 1

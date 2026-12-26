@@ -1,0 +1,11 @@
+{
+  "name": "Sporocyst",
+  "manaCost": "{X}{X}{G}",
+  "type": "Creature — Tyranid",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)\nDefender\nSpore Chimney — When this creature enters, search your library for up to X basic land cards, put them onto the battlefield tapped, then shuffle.",
+  "keywords": [
+    "Defender"
+  ]
+}

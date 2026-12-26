@@ -1,0 +1,34 @@
+# Sporocyst with X = 2 ({2}{2}{G} with X: five mana from two Forests, Sol Ring for two and Mox Emerald for G). Spore Chimney searches for up
+# to 2 basic lands: both Forests go onto the battlefield, and the library goes from 17 to 15.
+
+[Bot1 Deck]
+Forest
+Forest
+Sol Ring
+Sporocyst
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sporocyst.Cast(X: 2)
+Bot1.Pass
+Bot1.Search(Forest; Forest)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Sporocyst.Power = 2
+Bot1.Library.Count = 15
