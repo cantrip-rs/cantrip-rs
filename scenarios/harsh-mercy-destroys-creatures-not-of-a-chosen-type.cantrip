@@ -1,0 +1,44 @@
+# Harsh Mercy ({2}{W}): on turn 3 Bot1 pays {2}{W} with Black Lotus tapped for white (WWW). On resolution each player chooses a creature type:
+# Bot1 names Bear, Bot2 names Elf. Bot2's Memnite (a Construct, not an Elf or a Bear) is destroyed; its Llanowar Elves is of a chosen type
+# and survives (CR 608.2d, 101.4: the choice order is active player first).
+
+[Bot1 Deck]
+Black Lotus
+Harsh Mercy
+Island x8
+
+[Bot2 Deck]
+Llanowar Elves
+Memnite
+Forest
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Harsh Mercy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot2.Modes(Elf)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1

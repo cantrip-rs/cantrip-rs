@@ -1,0 +1,6 @@
+{
+  "name": "Harsh Mercy",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Each player chooses a creature type. Destroy all creatures that aren't of a type chosen this way. They can't be regenerated."
+}

@@ -1,0 +1,37 @@
+# Harsh Mercy ({2}{W}) is refused on turn 3 with three mana of black and red only (Black Lotus BBB and Mountains RR): no {W} can be paid
+# (CR 601.2h). No creature types are chosen and Bot2's Memnite is not destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Harsh Mercy
+Mountain x3
+Island x8
+
+[Bot2 Deck]
+Memnite
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Harsh Mercy.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Power = 1
