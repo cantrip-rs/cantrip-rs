@@ -1,0 +1,23 @@
+# Rush of Inspiration is played as its back face, Crackling Falls, on turn 1: it enters tapped (CR 614.1d). On turn 3 it untaps and
+# taps for one {U} or one {R} chosen as the ability is activated (CR 605.1a, 106.1); Green is refused. The deck is read top first,
+# so the opening seven are Rush of Inspiration and six Islands.
+
+[Bot1 Deck]
+Rush of Inspiration
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rush of Inspiration.Play
+? Bot1.Battlefield.Crackling Falls.Tapped = True
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Crackling Falls.Tapped = False
+! Bot1.Battlefield.Crackling Falls.Activate(Color: Green)
+Bot1.Battlefield.Crackling Falls.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Crackling Falls.Tapped = true
