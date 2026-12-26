@@ -1,0 +1,62 @@
+# {R}{R}: this creature gains first strike until end of turn (CR 702.7a). Burning Shield Askari (2/2, flanking) attacks on turn 3 and
+# Bot2's Centaur Courser (3/3) blocks it. Paying {R}{R} from Mox Ruby and a Mountain gives the Askari first strike. The flanking
+# trigger makes the Courser 2/2, and the Askari's 2 first-strike damage kills it before it deals any damage. The Askari takes none.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Burning Shield Askari
+Mountain x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Centaur Courser
+Forest
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burning Shield Askari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Burning Shield Askari > Bot2)
+Bot2.Block(Centaur Courser > Burning Shield Askari)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Burning Shield Askari.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Centaur Courser
+Bot1.Battlefield.Burning Shield Askari.Damage = 0
+Bot2.Life = 20

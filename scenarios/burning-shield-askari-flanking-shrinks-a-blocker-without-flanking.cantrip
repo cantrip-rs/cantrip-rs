@@ -1,0 +1,52 @@
+# Flanking (CR 702.25a): Burning Shield Askari (2/2) attacks on turn 3 and Bot2's Balduvian Bears (2/2, no flanking) blocks it. Blocking
+# triggers flanking (CR 509.3d), so the Bears get -1/-1 until end of turn: a 1/1 that deals only 1 damage. The Askari survives with
+# 1 damage marked, and the 1/1 Bears die to its 2 damage. Without flanking both 2/2s would die.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Burning Shield Askari
+Mountain x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Balduvian Bears
+Forest x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burning Shield Askari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Burning Shield Askari > Bot2)
+Bot2.Block(Balduvian Bears > Burning Shield Askari)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Balduvian Bears.Power = 1
+? Bot2.Battlefield.Balduvian Bears.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Balduvian Bears
+Bot1.Battlefield.Burning Shield Askari.Damage = 1
+Bot2.Life = 20
