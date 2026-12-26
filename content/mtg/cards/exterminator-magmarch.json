@@ -1,0 +1,8 @@
+{
+  "name": "Exterminator Magmarch",
+  "manaCost": "{2}{B}{R}",
+  "type": "Artifact Creature — Phyrexian Construct",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an instant or sorcery spell that targets only a single nonland permanent an opponent controls, if another opponent controls one or more nonland permanents that spell could target, choose one of those permanents. Copy that spell. The copy targets the chosen permanent.\n{1}{B}: Regenerate this creature."
+}
