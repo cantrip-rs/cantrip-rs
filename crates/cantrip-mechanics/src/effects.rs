@@ -3094,6 +3094,13 @@ pub fn you_skip_your_next_turns<const N: u32>(g: &mut dyn Game, item: &StackItem
     Ok(())
 }
 
+/// "You get {E}..." (CR 107.14, 122.1), `N` energy counters, as an ability's whole effect. Primal Prayers and Gonti's Aether Heart
+/// (two) print it.
+pub fn you_get_energy<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.change_energy(item.controller, N);
+    Ok(())
+}
+
 /// "Scry N" (CR 701.22) for the ability's controller. The scry lands (Crystal Grotto, Temple of Deceit) print it.
 pub fn scry(g: &mut dyn Game, item: &StackItem, n: usize) -> Result<(), Suspend> {
     crate::scry(g, item.controller, item.object, n)

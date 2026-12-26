@@ -119,6 +119,7 @@ pub mod forage;
 pub mod delayed;
 pub mod demonstrate;
 pub mod effects;
+pub mod energy;
 pub mod forecast;
 pub mod foretell;
 pub mod freerunning;
