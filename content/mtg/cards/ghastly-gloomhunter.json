@@ -1,0 +1,12 @@
+{
+  "name": "Ghastly Gloomhunter",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Bat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Kicker {3}{B} (You may pay an additional {3}{B} as you cast this spell.)\nFlying, lifelink\nIf this creature was kicked, it enters with two +1/+1 counters on it.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
