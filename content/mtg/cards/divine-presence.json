@@ -1,0 +1,6 @@
+{
+  "name": "Divine Presence",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "If a source would deal 4 or more damage to a permanent or player, that source deals 3 damage to that permanent or player instead."
+}
