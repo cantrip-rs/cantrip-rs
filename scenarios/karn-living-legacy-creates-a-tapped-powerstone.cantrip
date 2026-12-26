@@ -1,0 +1,39 @@
+# Karn, Living Legacy's +1: the Powerstone token enters tapped. On turn 3 its {C} pays for Mind Stone, an artifact, and not for Echoing Truth,
+# which the Island and it could otherwise pay for.
+
+[Bot1 Deck]
+Black Lotus x2
+Karn, Living Legacy
+Echoing Truth
+Mind Stone
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Karn, Living Legacy.Cast
+Bot1.Battlefield.Karn, Living Legacy.Activate(Ability: Create a tapped Powerstone)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Powerstone Token.Tapped = True
+? Bot1.Battlefield.Karn, Living Legacy.Counters.Loyalty = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Powerstone Token.Tapped = False
+Bot1.Battlefield.Powerstone Token.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Echoing Truth.Cast(Memnite; Mana: short)
+Bot1.Hand.Mind Stone.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Karn, Living Legacy; Mind Stone; Powerstone Token; Island

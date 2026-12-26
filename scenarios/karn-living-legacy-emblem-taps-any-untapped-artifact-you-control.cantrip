@@ -1,0 +1,41 @@
+# Karn, Living Legacy's emblem: Bot1 taps a Mox and a summoning-sick Memnite (the ruling) for 1 damage each, to Bot2 and to Bot2's Memnite. A
+# tapped artifact, a nonartifact and Bot2's artifact cannot be tapped for it.
+
+[Variant]
+Bot1: emblem Karn, Living Legacy emblem
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Raging Goblin
+Island x20
+Karn, Living Legacy
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+! Bot1.Command.Karn, Living Legacy emblem.Activate(Bot2; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Command.Karn, Living Legacy emblem.Activate(Bot2; Tap: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = True
+! Bot1.Command.Karn, Living Legacy emblem.Activate(Bot2; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Command.Karn, Living Legacy emblem.Activate(Bot2.Battlefield.Memnite; Tap: Mox Ruby)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter
