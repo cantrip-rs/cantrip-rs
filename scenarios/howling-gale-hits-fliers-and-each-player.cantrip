@@ -1,0 +1,64 @@
+# Three players. Howling Gale ({1}{G}) deals 1 to each player, its caster included, and to each creature with flying,
+# Bot1's own Ornithopter (0/2) and Bot2's Storm Crow (1/2), and none to Bot3's Memnite. Its flashback {1}{G} does it again
+# and kills both fliers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ornithopter
+Howling Gale
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Storm Crow
+Island x20
+
+[Bot3 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howling Gale.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 19
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Bot1.Battlefield.Ornithopter.Damage = 1
+? Bot2.Battlefield.Storm Crow.Damage = 1
+? Bot3.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Howling Gale.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield = Mox Emerald
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield = Memnite
+Exile = Howling Gale
