@@ -1,0 +1,69 @@
+# Exiled Doomsayer: a megamorph cost is a morph cost (CR 702.37b), so Misthoof Kirin's {1}{W} becomes {3}{W}. "Morph-Pay 5
+# life" becomes {2} and 5 life. Vengeful Creeper's disguise cost (CR 702.168d) is none: it stays {5}{G}.
+
+[Bot1 Deck]
+Exiled Doomsayer
+Misthoof Kirin
+Zombie Cutthroat
+Vengeful Creeper
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Plains
+Black Lotus
+Black Lotus
+Plains x8
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Exiled Doomsayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Misthoof Kirin.Cast(Ability: Megamorph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vengeful Creeper.Cast(Ability: Disguise)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.#2.Activate(Ability: morph cost; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Battlefield.#2.Activate(Ability: morph cost)
+? Bot1.Mana = {W}
+? Bot1.Life = 15
+? Bot1.Battlefield.Zombie Cutthroat.Power = 3
+[T11 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.#2.Activate(Ability: disguise cost)
+? Bot1.Mana =
+? Bot1.Battlefield.Vengeful Creeper.Power = 5
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield..FaceDownName = Misthoof Kirin

@@ -1,0 +1,61 @@
+# Exiled Doomsayer: "All morph costs cost {2} more. (This doesn't affect the cost to cast creature spells face down.)" Each
+# player casts Monastery Flock face down for exactly {3}, and turns it up for {2}{U} instead of {U} (CR 702.37e, 601.2f): one
+# Island can't pay it, and three mana are used up.
+
+[Bot1 Deck]
+Exiled Doomsayer
+Monastery Flock
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sol Ring
+Island x14
+
+[Bot2 Deck]
+Monastery Flock
+Black Lotus
+Mox Sapphire
+Sol Ring
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Exiled Doomsayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Monastery Flock.Cast(Ability: Morph)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+? Bot1.Battlefield.Monastery Flock.Toughness = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Monastery Flock.Cast(Ability: Morph)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+? Bot2.Mana =
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Monastery Flock.Toughness = 5
