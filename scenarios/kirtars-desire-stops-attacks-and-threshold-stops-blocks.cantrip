@@ -1,0 +1,101 @@
+# Kirtar's Desire {W}, enchant creature: "Enchanted creature can't attack. Threshold — Enchanted creature can't block as long as
+# there are seven or more cards in your graveyard." (CR 508.1c, 509.1b, 207.2c, 604.1). The attack rule is unconditional; the
+# block rule is gated on threshold. Turn 1: Thought Scour (3), Forest, Grizzly Bears. Turn 3: Plains, Kirtar's Desire on the
+# Bears; the Bears' attack is refused. Turn 4: Bot2 Crazed Goblin (must attack) is blocked by the Bears at 3 cards. Turn 5:
+# Thought Scour (6), Opt (7). Turn 6: Bot2's second Crazed Goblin attacks and the Bears' block is refused; Bot1 takes 1 (19 life).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Opt
+Grizzly Bears
+Kirtar's Desire
+Island
+Island
+Forest
+Plains
+Island
+Island
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Crazed Goblin
+Mountain
+Crazed Goblin
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Crazed Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kirtar's Desire.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Attack(Crazed Goblin > Bot1)
+Bot1.Block(Grizzly Bears > Crazed Goblin)
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Crazed Goblin.Cast
+? Bot2.Graveyard.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Crazed Goblin > Bot1)
+! Bot1.Block(Grizzly Bears > Crazed Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Life = 19
+Bot2.Graveyard.Count = 1
