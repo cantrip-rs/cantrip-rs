@@ -1,0 +1,11 @@
+{
+  "name": "Centaur Chieftain",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Centaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\nThreshold — As long as there are seven or more cards in your graveyard, this creature has \"When this creature enters, creatures you control get +1/+1 and gain trample until end of turn.\"",
+  "keywords": [
+    "Haste"
+  ]
+}

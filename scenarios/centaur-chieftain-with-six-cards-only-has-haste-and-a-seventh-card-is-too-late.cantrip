@@ -1,0 +1,76 @@
+# Centaur Chieftain enters with six cards in the graveyard, so nothing triggers (CR 603.6a). Haste is printed: it attacks at once,
+# a 3/3 without trample whose damage Ornithopter's block stops. Opt makes the seventh card after combat: the Chieftain has the
+# ability now, but it has already entered.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Emerald
+Sol Ring
+Forest
+Centaur Chieftain
+Opt
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Centaur Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Centaur Chieftain.Power = 3
+Bot1.Attack(Centaur Chieftain > Bot2)
+Bot2.Block(Ornithopter > Centaur Chieftain)
+[T3 Bot1.Main2]
+? Turn = 3
+? Bot2.Life = 20
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Centaur Chieftain.Power = 3
+Bot1.Battlefield.Centaur Chieftain.Keywords = Haste

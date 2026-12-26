@@ -1,0 +1,100 @@
+# Centaur Chieftain at seven cards: it and the Bears get +1/+1 and trample (CR 611.2c: the creatures Bot1 controls as the trigger
+# resolves), Bot2's creatures don't. With haste it attacks at once: blocked by Ornithopter (0/2) the 4/4 Chieftain tramples for 2,
+# and the Bears, 3/3, are blocked by Memnite (1/1) and trample for 2. A Memnite cast after combat gets nothing. On turn 7 the
+# bonus and the trample are gone.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Forest
+Grizzly Bears
+Mox Emerald
+Sol Ring
+Centaur Chieftain
+Memnite
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x5
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Centaur Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Centaur Chieftain.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Attack(Centaur Chieftain > Bot2; Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter > Centaur Chieftain; Memnite > Grizzly Bears)
+[T5 Bot1.Main2]
+? Turn = 5
+? Bot2.Life = 16
+? Bot2.Graveyard = Memnite; Ornithopter
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Centaur Chieftain.Power = 4
+? Bot1.Battlefield.Centaur Chieftain.Keywords = Haste; Trample
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Centaur Chieftain.Keywords = Haste
+
+[Expect]
+Bot1.Battlefield.Centaur Chieftain.Power = 3
+Bot1.Battlefield.Centaur Chieftain.Toughness = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
