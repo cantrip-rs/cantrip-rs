@@ -568,6 +568,10 @@ const INERT: &[(&str, &str)] = &[
         "its power effect counts the party of its controller, and the synthetic boards hold no Cleric, Rogue, Warrior or Wizard; its scenarios show +1/+0 for each creature in the party",
     ),
     (
+        "Helm of the Gods",
+        "its effect counts the enchantments its controller controls, and the synthetic boards hold none; its scenario shows none, one and two Alms counted for the creature the Helm is on, and an opponent's Alms not counted",
+    ),
+    (
         "Tangleweave Armor",
         "its effect reads the mana values of its controller's commanders, and no synthetic object is a commander; its scenarios show the greatest among them in any zone, none of an opponent's, not a phased-out one, and +0/+0 with none",
     ),
