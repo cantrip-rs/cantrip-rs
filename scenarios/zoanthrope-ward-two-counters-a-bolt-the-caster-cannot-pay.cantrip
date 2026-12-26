@@ -1,0 +1,56 @@
+# Zoanthrope's ward {2} (CR 702.21a): Warp Blast X = 1 takes Bot2 from 20 to 19. On turn 4 Bot2 casts Lightning Bolt at the 1/1 with Mox
+# Ruby's mana and has exactly one more mana floating, from Mox Jet: enough for a ward {1}, not for {2}. Paying is refused, the Bolt is
+# countered and Zoanthrope is undamaged.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Zoanthrope
+Island
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zoanthrope.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Zoanthrope)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {B}
+! Bot2.PayCost (Cost: short)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Life = 19
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Zoanthrope.Power = 1
+Bot1.Battlefield.Zoanthrope.Damage = 0

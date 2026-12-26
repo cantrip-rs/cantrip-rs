@@ -1,0 +1,56 @@
+# Zoanthrope's ward {2} (CR 702.21a) paid with exactly two. Warp Blast X = 1 takes Bot2 from 20 to 19. On turn 4 Bot2 taps its three Moxes:
+# one mana pays the Bolt's {R}, and the other two pay the ward {2} exactly. The ward is paid, the Bolt resolves and kills the 1/1 Zoanthrope.
+# A ward that cost three could not be paid with the two mana left, so the Bolt would be countered and the 1/1 would survive.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Zoanthrope
+Island
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zoanthrope.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Zoanthrope)
+Bot2.PayCost
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Life = 19
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Zoanthrope = (absent)
