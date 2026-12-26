@@ -1,0 +1,11 @@
+{
+  "name": "Spire Serpent",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Serpent",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Defender\nMetalcraft — As long as you control three or more artifacts, this creature gets +2/+2 and can attack as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}

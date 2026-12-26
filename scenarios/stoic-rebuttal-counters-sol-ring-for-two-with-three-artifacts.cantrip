@@ -1,0 +1,50 @@
+# Stoic Rebuttal with three artifacts costs {U}{U} (CR 601.2f): Bot2 holds two Islands (played on T2 and T4) with three Memnites
+# in play, and counters Bot1's Sol Ring on T5. The Islands are the only mana; a full {1}{U}{U} would be one short.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Sol Ring
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island
+Island
+Memnite
+Memnite
+Memnite
+Stoic Rebuttal
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+? Stack = Sol Ring
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Stoic Rebuttal.Cast(Sol Ring)
+? Stack = Stoic Rebuttal; Sol Ring
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Sol Ring
+Bot2.Graveyard = Stoic Rebuttal
+Bot2.Battlefield = Island; Island; Memnite; Memnite; Memnite

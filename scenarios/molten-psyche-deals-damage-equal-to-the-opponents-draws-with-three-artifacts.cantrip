@@ -1,0 +1,45 @@
+# Molten Psyche cast on turn 5 off three Mountains with three artifacts (Sol Ring, Memnite, Ornithopter): Bot2 has 7 cards in hand, shuffles them
+# into its library and draws 7, so the metalcraft damage to Bot2 is 7 (20 to 13). Bot1 is not damaged by its own draws.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Sol Ring
+Memnite
+Ornithopter
+Molten Psyche
+Mountain x20
+
+[Bot2 Deck]
+Plains x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Psyche.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+
+[Expect]
+Turn = 5
+Bot2.Life = 13
+Bot1.Life = 20
+Bot1.Graveyard = Molten Psyche

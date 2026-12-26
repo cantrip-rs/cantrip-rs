@@ -1,0 +1,60 @@
+# Spire Serpent (3/5 Defender, metalcraft: +2/+2 and can attack as though it didn't have defender while its controller controls three
+# or more artifacts). Bot1 controls only Mox Pearl and Mox Sapphire, two artifacts, so the Serpent stays 3/5 with Defender and its
+# attack on turn 9 is refused. Merfolk Looter (not an artifact) attacks alongside it, so the attack declaration is reached: Bot2 20 -> 19.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Merfolk Looter
+Spire Serpent
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spire Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spire Serpent.Power = 3
+? Bot1.Battlefield.Spire Serpent.Toughness = 5
+? Bot1.Battlefield.Spire Serpent.Keywords = Defender
+[T9 Bot1.Main1]
+[T9 Bot1.DeclareAttackers]
+! Bot1.Attack(Spire Serpent > Bot2)
+Bot1.Attack(Merfolk Looter > Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot2.Life = 19
+Bot1.Battlefield.Spire Serpent.Tapped = false
+Bot1.Battlefield.Merfolk Looter.Tapped = true

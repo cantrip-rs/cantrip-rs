@@ -1,0 +1,47 @@
+# Rusted Relic with only two artifacts (Memnite and the Relic) is a plain artifact, not a creature, on turn 9: Bot1 cannot attack with it (CR 207.2c,
+# 613.1d), so the attempt is refused and Bot2 stays at 20. The Relic is cast on turn 7 off four Mountains.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Memnite
+Rusted Relic
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Plains x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rusted Relic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rusted Relic.Power = (absent)
+[T8 Bot2.End]
+[T9 Bot1.DeclareAttackers]
+! Bot1.Attack(Rusted Relic > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Turn = 9
+Bot2.Life = 20

@@ -1,0 +1,52 @@
+# Argent Sphinx with three artifacts (Memnite, Ornithopter, Sol Ring) is cast on turn 5 off two Islands and Sol Ring, then its {U} metalcraft
+# ability (paid by the third Island) exiles it; it returns under Bot1's control at the beginning of turn 5's end step as a new, summoning-sick
+# object (CR 603.7, 400.7).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Memnite
+Ornithopter
+Sol Ring
+Argent Sphinx
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Argent Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Argent Sphinx.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = Argent Sphinx
+? Bot1.Battlefield.Argent Sphinx = (absent)
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Argent Sphinx.Power = 4
+Bot1.Battlefield.Argent Sphinx.SummoningSick = true
+Bot1.Battlefield.Argent Sphinx.Keywords = Flying

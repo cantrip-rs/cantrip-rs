@@ -1,0 +1,59 @@
+# Jor Kadeen, the Prevailer (5/4 first strike, metalcraft: creatures you control get +3/+0 while you control three or more artifacts). Bot1 has Mox Ruby,
+# Mox Pearl and Mox Emerald on turn 5 when Jor is cast with six mana, so Jor is 8/4 (it is one of its controller's creatures) and
+# Bot1's Eager Cadet is 4/1, while Bot2's Eager Cadet stays 1/1.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Jor Kadeen, the Prevailer
+Eager Cadet
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Eager Cadet
+Plains
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Eager Cadet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Eager Cadet.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jor Kadeen, the Prevailer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jor Kadeen, the Prevailer.Power = 8
+? Bot1.Battlefield.Jor Kadeen, the Prevailer.Toughness = 4
+? Bot1.Battlefield.Jor Kadeen, the Prevailer.Keywords = FirstStrike
+? Bot1.Battlefield.Eager Cadet.Power = 4
+? Bot1.Battlefield.Eager Cadet.Toughness = 1
+? Bot2.Battlefield.Eager Cadet.Power = 1
+
+[Expect]
+Turn = 5

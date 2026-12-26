@@ -1,0 +1,11 @@
+{
+  "name": "Vedalken Infiltrator",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Vedalken Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "This creature can't be blocked.\nMetalcraft — This creature gets +1/+0 as long as you control three or more artifacts.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}

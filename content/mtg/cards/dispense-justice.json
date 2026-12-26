@@ -1,0 +1,6 @@
+{
+  "name": "Dispense Justice",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Target player sacrifices an attacking creature of their choice.\nMetalcraft — That player sacrifices two attacking creatures of their choice instead if you control three or more artifacts."
+}

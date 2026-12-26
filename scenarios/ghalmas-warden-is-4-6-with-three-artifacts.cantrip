@@ -1,0 +1,43 @@
+# Ghalma's Warden (2/4, metalcraft: +2/+2 while its controller controls three or more artifacts). Bot1 has Mox Pearl, Mox Sapphire
+# and Sol Ring on turn 3, so the Warden (cast for {3}{W}: Sol Ring's two colourless, a Plains, Mox Pearl's white) is 4/6.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Ghalma's Warden
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghalma's Warden.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghalma's Warden.Power = 4
+? Bot1.Battlefield.Ghalma's Warden.Toughness = 6
+
+[Expect]
+Turn = 3

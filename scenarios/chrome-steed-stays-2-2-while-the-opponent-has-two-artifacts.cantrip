@@ -1,0 +1,51 @@
+# Chrome Steed (artifact creature 2/2, metalcraft: +2/+2 while its controller controls three or more artifacts). Bot1 controls
+# only Mox Pearl and the Steed, two artifacts, while Bot2 controls Sol Ring and Mox Jet. Bot2's artifacts do not count: 2/2.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Chrome Steed
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island
+Mox Jet
+Sol Ring
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chrome Steed.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chrome Steed.Power = 2
+? Bot1.Battlefield.Chrome Steed.Toughness = 2
+
+[Expect]
+Turn = 5

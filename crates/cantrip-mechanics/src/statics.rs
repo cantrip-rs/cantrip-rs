@@ -693,6 +693,13 @@ pub fn itself_while_you_control_an_artifact(view: &dyn LayerQuery, source: Objec
     affected == source && artifacts_you_control(view, source) > 0
 }
 
+/// Metalcraft (CR 207.2c) on a static ability, "as long as you control three or more artifacts, this creature gets ...": the
+/// source itself, while its controller controls three or more artifacts as the earlier layers left them (CR 613.1f, 604.1).
+/// Ardent Recruit, Carapace Forger, Chrome Steed, Ghalma's Warden and Razorfield Rhino print it with a +P/+T effect (`plus_pt`).
+pub fn itself_with_metalcraft(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    affected == source && artifacts_you_control(view, source) >= 3
+}
+
 /// "If you control another [subtype]" / "as long as you control another [subtype]" (CR 603.4, 604.1) as a condition asked of the
 /// ability's controller, `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): another permanent than the source, under that player's
 /// control, with that creature type as the layers have it now, read through the words of the source's text (CR 612.2); an

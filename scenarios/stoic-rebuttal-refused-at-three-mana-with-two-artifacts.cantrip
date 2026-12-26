@@ -1,0 +1,49 @@
+# Stoic Rebuttal with two artifacts costs the full {1}{U}{U} (no metalcraft reduction): Bot2 has two Islands and two Memnites on T5,
+# so the cast is refused one mana short. Sol Ring resolves and stays on Bot1's battlefield.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Sol Ring
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island
+Island
+Memnite
+Memnite
+Stoic Rebuttal
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+? Stack = Sol Ring
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Stoic Rebuttal.Cast(Sol Ring; Mana: short)
+? Stack = Sol Ring
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield = Plains; Plains; Plains; Sol Ring
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield = Island; Island; Memnite; Memnite

@@ -1,0 +1,38 @@
+# Snapsail Glider's own metalcraft grant and Whiteout's "all creatures lose flying until end of turn" both work in layer 6 (CR 613.1f), so
+# the later one wins (CR 613.7): with three artifacts still out the Glider does not fly this turn, and flies again on turn 2.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Black Lotus
+Snapsail Glider
+Whiteout
+Memnite
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Snapsail Glider.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapsail Glider.Keywords = Flying
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Whiteout.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapsail Glider.Keywords = (absent)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Snapsail Glider.Keywords = Flying
