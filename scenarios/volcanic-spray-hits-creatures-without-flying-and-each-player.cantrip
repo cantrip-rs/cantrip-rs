@@ -1,0 +1,58 @@
+# Three players. Volcanic Spray ({1}{R}) deals 1 to each player, its caster included, and to each creature without flying,
+# Bot1's own Shield Sphere (0/6) and Bot3's Phyrexian Walker (0/3), and none to Bot2's Ornithopter. Its flashback {1}{R}
+# does it again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Shield Sphere
+Volcanic Spray
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Phyrexian Walker
+Swamp x20
+
+[Actions]
+Bot1.Hand.Shield Sphere.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Volcanic Spray.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 19
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Bot1.Battlefield.Shield Sphere.Damage = 1
+? Bot2.Battlefield.Ornithopter.Damage = 0
+? Bot3.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Volcanic Spray.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Shield Sphere.Damage = 2
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot3.Battlefield.Phyrexian Walker.Damage = 2
+Exile = Volcanic Spray
