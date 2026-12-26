@@ -219,7 +219,8 @@ pub(crate) fn special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, in
     let helpers = Helpers { purpose: special_action_paying(cx, source, ability, def), life: life + whole.life(), ..Helpers::NONE };
     let scope = PaymentScope::SpecialAction { asker: Asker::ability(source, player, instance, by) };
     pay_bill(cx, &Bill { life, x: x.unwrap_or(0), ..Bill::of(player, source, scope, &whole, mana, &helpers) })?;
-    if let Some(n) = x {
+    // Turned face up for a cost with no X, an X chosen for the permanent before - as it was cast, say - is not this cost's.
+    if let Some(n) = x.or_else(|| cx.cards().turn_up(ability).map(|_| 0)) {
         cx.st().update_obj(source, |o| o.x = n);
     }
     let mut item = stack_item(StackKind::Activated, source, ability, player, about);

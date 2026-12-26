@@ -376,7 +376,7 @@ pub const RIOT_HASTE: u8 = 1;
 /// time its controller has priority, by paying its mana cost. A special action (CR 116.2): no stack. The cost is the card's
 /// own, which the rules read off the permanent (`special::special_action`), not off this ability.
 fn turn_face_up(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.turn_face_up(item.object, item.controller);
+    g.turn_face_up_as(item.object, item.controller, false);
     Ok(())
 }
 
