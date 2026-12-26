@@ -1,0 +1,38 @@
+# Glint-Sleeve Siphoner (2/1 menace) is cast on turn 1 with Black Lotus (Black) and Mox Jet; it enters with one energy. On turn 3 it attacks
+# and gets another energy (2). Bot2's lone Memnite is refused as a blocker, because menace needs two or more blockers (CR 509.1b, 702.110b).
+# The 2 damage goes to Bot2 (18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Glint-Sleeve Siphoner
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Glint-Sleeve Siphoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Glint-Sleeve Siphoner > Bot2)
+! Bot2.Block(Memnite > Glint-Sleeve Siphoner)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Energy = 2
+Bot2.Battlefield = Memnite

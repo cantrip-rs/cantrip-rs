@@ -1,0 +1,42 @@
+# Glint-Sleeve Siphoner (2/1 menace) is cast on turn 1 with Black Lotus (Black) and Mox Jet; it enters and Bot1 gets {E} (energy 1).
+# It attacks on turn 3 for 2 and gets another {E} (energy 2). At the beginning of Bot1's upkeep on turn 5 Bot1 pays {E}{E}: it draws
+# a card and loses 1 life (19), and energy goes to 0. Bot2 takes 2 from the attack on turn 3 (18). (CR 603.2, 118.12, 503.1a.)
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Glint-Sleeve Siphoner
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Glint-Sleeve Siphoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Glint-Sleeve Siphoner > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Energy = 2
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 19
+Bot1.Energy = 0
+Bot1.Battlefield.Glint-Sleeve Siphoner.Power = 2
+Bot1.Hand.Count = 6
