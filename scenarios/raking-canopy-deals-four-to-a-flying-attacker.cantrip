@@ -1,0 +1,36 @@
+# Raking Canopy (CR 508.1, 120.3): "Whenever a creature with flying attacks you, this enchantment deals 4 damage to it."
+# Bot1 casts it on turn 1 for {1}{G}{G}, paid exactly by Black Lotus (green x3): three mana, none left over. Bot2's Ornithopter
+# (0/2 flying) is cast on turn 2 and attacks Bot1 on turn 4. The trigger deals 4 damage to the attacker, so Ornithopter dies.
+# Bot1 takes no combat damage: Ornithopter has 0 power, so Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Raking Canopy
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Raking Canopy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Life = 20

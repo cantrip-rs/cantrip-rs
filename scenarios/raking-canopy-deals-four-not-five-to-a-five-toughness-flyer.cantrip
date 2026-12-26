@@ -1,0 +1,44 @@
+# Raking Canopy (CR 508.1, 120.3): "this enchantment deals 4 damage to it". Baneslayer Angel (5/5 flying, first strike) survives 4 damage,
+# so it attacks and deals its 5 combat damage to Bot1: Bot1 goes 20 to 15 and Baneslayer ends tapped. Five damage would kill it before combat.
+# Bot2 on turn 2 plays Plains, casts Black Lotus and Mox Pearl, and pays Baneslayer's {3}{W}{W} exactly with Lotus (white x3), Pearl and Plains.
+
+[Bot1 Deck]
+Black Lotus
+Raking Canopy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Baneslayer Angel
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Raking Canopy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Baneslayer Angel.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Baneslayer Angel > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Baneslayer Angel.Tapped = true
+Bot1.Life = 15

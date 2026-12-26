@@ -1,0 +1,34 @@
+# Raking Canopy (CR 508.1, 120.3): the trigger needs a creature WITH FLYING. Bot2's Memnite (1/1, no flying) attacks Bot1 on turn 4 and
+# the trigger does not fire: no 4 damage, so Memnite survives (tapped from attacking) and Bot1 takes its 1 combat damage: 19.
+
+[Bot1 Deck]
+Black Lotus
+Raking Canopy
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Raking Canopy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Life = 19
