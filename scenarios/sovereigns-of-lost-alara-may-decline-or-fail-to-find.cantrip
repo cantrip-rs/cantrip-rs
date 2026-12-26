@@ -1,0 +1,48 @@
+# Sovereigns of Lost Alara: "you may search" (CR 701.23b). On turn 3 Memnite and Ornithopter attack together and nothing triggers. On turn
+# 5 Memnite attacks alone and Bot1 declines: no search and no shuffle. On turn 7 Bot1 searches and finds nothing, though Holy Strength is
+# in the library: the library is shuffled and no Aura enters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sovereigns of Lost Alara
+Memnite
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Holy Strength
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sovereigns of Lost Alara.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot1.Shuffles = 0
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Accept
+Bot1.Search()
+[T7 Bot1.Main2]
+? Bot1.Shuffles = 1
+
+[Expect]
+Turn = 7
+Bot2.Life = 15
+Bot1.Library.Holy Strength.Colors = White

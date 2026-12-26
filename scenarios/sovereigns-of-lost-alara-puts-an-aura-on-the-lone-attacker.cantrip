@@ -1,0 +1,55 @@
+# Sovereigns of Lost Alara ({4}{W}{U}, 4/5): "Whenever a creature you control attacks alone, you may search your library for an Aura card
+# that could enchant that creature, put it onto the battlefield attached to that creature, then shuffle" (CR 303.4f, 701.23a). On turn 3
+# White Knight (2/2, first strike, protection from black) attacks alone. The search refuses Unholy Strength, a black Aura the Knight's
+# protection keeps off, Spreading Seas, which enchants a land, Memnite, and Short Sword, which could be attached to the Knight but is an
+# Equipment, no Aura; it also refuses two Auras together. Holy Strength (+1/+2) is found and enters attached to
+# the Knight. With exalted the Knight deals 2 + 1 + 1 = 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Sovereigns of Lost Alara
+White Knight
+Island
+Island
+Island
+Unholy Strength
+Spreading Seas
+Memnite
+Short Sword
+Holy Armor
+Holy Strength
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sovereigns of Lost Alara.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.White Knight.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(White Knight > Bot2)
+Bot1.Triggers(+1/+1; search your library)
+? Stack.Count = 2
+Bot1.Accept
+! Bot1.Search(Unholy Strength)
+! Bot1.Search(Spreading Seas)
+! Bot1.Search(Memnite)
+! Bot1.Search(Short Sword)
+! Bot1.Search(Holy Strength; Holy Armor)
+Bot1.Search(Holy Strength)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Holy Strength.AttachedTo = White Knight
+? Bot1.Battlefield.White Knight.Power = 4
+
+[Expect]
+Turn = 3
+Bot1.Shuffles = 1
+Bot2.Life = 16
