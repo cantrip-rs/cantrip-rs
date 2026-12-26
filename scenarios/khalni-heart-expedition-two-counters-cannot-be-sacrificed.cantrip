@@ -1,0 +1,41 @@
+# Khalni Heart Expedition: two Forest plays (turns 1 and 3) give two quest counters, not three; the sacrifice ability is not legal, so the
+# activation is refused and the enchantment stays on the battlefield with two counters.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Khalni Heart Expedition
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Khalni Heart Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Accept
+? Bot1.Battlefield.Khalni Heart Expedition.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Accept
+? Bot1.Battlefield.Khalni Heart Expedition.Counters.Quest = 2
+! Bot1.Battlefield.Khalni Heart Expedition.Activate(Cost: short)
+? Bot1.Battlefield.Khalni Heart Expedition.Counters.Quest = 2

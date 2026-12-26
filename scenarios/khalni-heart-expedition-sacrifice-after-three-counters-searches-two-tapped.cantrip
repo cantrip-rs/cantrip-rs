@@ -1,0 +1,57 @@
+# Khalni Heart Expedition: one Forest per turn for three turns gives three quest counters; then the sacrifice ability searches for a Plains and an Island,
+# which enter the battlefield tapped. Bot1 plays only Forests, so the Plains and Island are the only tapped basics.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Khalni Heart Expedition
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Khalni Heart Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Accept
+? Bot1.Battlefield.Khalni Heart Expedition.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Accept
+? Bot1.Battlefield.Khalni Heart Expedition.Counters.Quest = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Accept
+? Bot1.Battlefield.Khalni Heart Expedition.Counters.Quest = 3
+Bot1.Battlefield.Khalni Heart Expedition.Activate
+Bot1.Search(Plains; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Khalni Heart Expedition
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Island.Tapped = true

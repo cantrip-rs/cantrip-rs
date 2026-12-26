@@ -1,0 +1,22 @@
+# Khalni Heart Expedition: the landfall "may" declined; no quest counter.
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Khalni Heart Expedition
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Khalni Heart Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Decline
+? Bot1.Battlefield.Khalni Heart Expedition.Counters.Quest = (absent)
