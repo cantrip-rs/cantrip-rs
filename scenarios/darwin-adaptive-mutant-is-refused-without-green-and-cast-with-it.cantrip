@@ -1,0 +1,41 @@
+# Darwin, Adaptive Mutant ({1}{G}): Mox Sapphire, Mox Pearl and Mox Jet make three mana, none of it green, so the cast is refused (Mana: short).
+# On turn 3 Mox Emerald (G) and Mox Sapphire (U) pay {1}{G} exactly, the pool is empty after the cast, and Darwin is on the stack.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Darwin, Adaptive Mutant
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Darwin, Adaptive Mutant.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Darwin, Adaptive Mutant.Cast
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darwin, Adaptive Mutant.Power = 2
+Bot1.Hand.Darwin, Adaptive Mutant = (absent)

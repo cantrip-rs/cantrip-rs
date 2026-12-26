@@ -1,0 +1,53 @@
+# Evolve (CR 702.100a, 603.4): "if that creature has greater power or toughness than this creature." Ornithopter (0/2) enters beside
+# Darwin (2/1): its toughness is greater and its power is not, and that is enough for a counter (3/2). A second Ornithopter is no greater
+# in either, so nothing triggers. Then Phyrexian Walker (0/3) triggers evolve, and in response Giant Growth makes Darwin a 6/5: the
+# comparison is made again on resolution, and there is no second counter.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Darwin, Adaptive Mutant
+Ornithopter
+Ornithopter
+Phyrexian Walker
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Darwin, Adaptive Mutant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Darwin, Adaptive Mutant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Darwin, Adaptive Mutant.Counters.PlusOnePlusOne = 1

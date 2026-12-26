@@ -1,0 +1,51 @@
+# Darwin, Adaptive Mutant: "Remove two +1/+1 counters from Darwin: He gains indestructible until end of turn" (CR 118.3, 702.12b). On turn
+# 3 Memnite dies to Shock and Hunger of the Howlpack puts three counters on Darwin (5/4). Two pay for the ability; the one left does not
+# pay for a second time. Murder then does not destroy him.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Darwin, Adaptive Mutant
+Memnite
+Black Lotus
+Shock
+Hunger of the Howlpack
+Murder
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Darwin, Adaptive Mutant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Darwin, Adaptive Mutant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Darwin, Adaptive Mutant.Activate
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Counters.PlusOnePlusOne = 1
+! Bot1.Battlefield.Darwin, Adaptive Mutant.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Keywords = Indestructible
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Darwin, Adaptive Mutant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Murder; Black Lotus; Hunger of the Howlpack; Memnite; Shock
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Darwin, Adaptive Mutant.Power = 3

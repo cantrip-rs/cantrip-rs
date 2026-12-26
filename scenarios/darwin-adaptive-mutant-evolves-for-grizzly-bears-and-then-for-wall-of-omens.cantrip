@@ -1,0 +1,57 @@
+# Darwin, Adaptive Mutant (2/1, {1}{G}, evolve): Grizzly Bears (2/2) enters on turn 5 with greater toughness than Darwin, so Darwin gets a
+# +1/+1 counter (3/2). Wall of Omens (0/4) enters on turn 7 with greater toughness than Darwin's 3/2, so Darwin gets a second counter (4/3).
+
+[Bot1 Deck]
+Forest
+Island
+Darwin, Adaptive Mutant
+Grizzly Bears
+Plains
+Wall of Omens
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Darwin, Adaptive Mutant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Counters.PlusOnePlusOne = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wall of Omens.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darwin, Adaptive Mutant.Power = 4
+Bot1.Battlefield.Darwin, Adaptive Mutant.Toughness = 3
+Bot1.Battlefield.Darwin, Adaptive Mutant.Counters.PlusOnePlusOne = 2

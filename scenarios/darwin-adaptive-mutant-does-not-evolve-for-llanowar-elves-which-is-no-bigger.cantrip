@@ -1,0 +1,42 @@
+# Darwin, Adaptive Mutant (2/1, evolve): Llanowar Elves (1/1) enters on turn 5. It has less power and equal toughness (1, not greater than
+# Darwin's 1), so evolve does not trigger: Darwin keeps no counter and stays 2/1.
+
+[Bot1 Deck]
+Forest
+Island
+Darwin, Adaptive Mutant
+Llanowar Elves
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Darwin, Adaptive Mutant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darwin, Adaptive Mutant.Power = 2
+Bot1.Battlefield.Darwin, Adaptive Mutant.Counters.PlusOnePlusOne = (absent)

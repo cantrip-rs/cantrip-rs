@@ -1,0 +1,94 @@
+# Darwin, Adaptive Mutant: after two evolves Darwin is 4/3 with two counters. On turn 8 Bot2's Lightning Bolt (3 damage) targets it, and Bot1
+# responds by removing two counters (Darwin becomes 2/1 with 3 damage, lethal, but indestructible until end of turn). Darwin survives turn 8. On turn 9
+# it has lost indestructible and its damage is gone; on turn 10 a second Bolt kills it.
+
+[Bot1 Deck]
+Forest
+Island
+Darwin, Adaptive Mutant
+Grizzly Bears
+Plains
+Wall of Omens
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Darwin, Adaptive Mutant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wall of Omens.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Darwin, Adaptive Mutant)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Darwin, Adaptive Mutant.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Power = 2
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Damage = 3
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Keywords = Indestructible
+? Bot2.Graveyard.Count = 1
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Keywords = (absent)
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Damage = 0
+[T10 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Darwin, Adaptive Mutant)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+? Bot2.Graveyard.Count = 2
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 2

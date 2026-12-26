@@ -1,0 +1,44 @@
+# Darwin, Adaptive Mutant: its ability removes two +1/+1 counters as a cost. After Grizzly Bears evolves it on turn 5 it has one counter, so
+# activating it is refused (Cost: short). The counter stays, and Darwin keeps its 3/2 stats.
+
+[Bot1 Deck]
+Forest
+Island
+Darwin, Adaptive Mutant
+Grizzly Bears
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Darwin, Adaptive Mutant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Darwin, Adaptive Mutant.Activate(Cost: short)
+? Bot1.Battlefield.Darwin, Adaptive Mutant.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Darwin, Adaptive Mutant.Power = 3
+Bot1.Battlefield.Darwin, Adaptive Mutant.Counters.PlusOnePlusOne = 1
