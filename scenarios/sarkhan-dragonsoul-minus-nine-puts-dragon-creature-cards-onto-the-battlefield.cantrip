@@ -1,0 +1,45 @@
+# Sarkhan, Dragonsoul's -9, with the 10 loyalty Doubling Season gave him: Shivan Dragon and Dragon Whelp from the library onto the battlefield.
+# Hill Giant is no Dragon, and Dragon Egg stays because any number may be found.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Sarkhan, Dragonsoul
+Plains x1
+Shivan Dragon
+Dragon Whelp
+Dragon Egg
+Hill Giant
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarkhan, Dragonsoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan, Dragonsoul.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Hill Giant)
+Bot1.Search(Shivan Dragon; Dragon Whelp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shivan Dragon.Power = 5
+Bot1.Battlefield.Dragon Whelp.Power = 2
+Bot1.Battlefield.Count = 4
+Bot1.Shuffles = 1
+Bot1.Battlefield.Sarkhan, Dragonsoul.Counters.Loyalty = 1
