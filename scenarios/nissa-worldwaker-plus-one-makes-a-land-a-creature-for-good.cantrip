@@ -1,0 +1,30 @@
+# +1 on turn 1: the Swamp becomes a 4/4 Elemental with trample, with no duration (CR 611.2a), and attacks on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Worldwaker
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa, Worldwaker.Cast(Ability: Without paying)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Nissa, Worldwaker.Activate(Bot1.Battlefield.Swamp; Ability: Target land you control)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Nissa, Worldwaker.Counters.Loyalty = 4
+Bot2.Life = 16
+Bot1.Battlefield.Swamp.Types = Land; Creature
+Bot1.Battlefield.Swamp.Subtypes = Elemental; Swamp
+Bot1.Battlefield.Swamp.Keywords = Trample
