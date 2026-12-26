@@ -1,0 +1,8 @@
+{
+  "name": "Loathsome Troll",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Troll",
+  "power": 6,
+  "toughness": 2,
+  "oracleText": "{3}{G}: Roll a d20. Activate only if this card is in your graveyard.\n1—9 | Put this card on top of your library.\n10—19 | Return this card to your hand.\n20 | Return this card to the battlefield tapped."
+}
