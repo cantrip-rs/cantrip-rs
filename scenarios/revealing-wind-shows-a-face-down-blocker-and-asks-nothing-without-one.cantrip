@@ -1,0 +1,57 @@
+# Revealing Wind: a face-down creature that is blocking is looked at too, here the Zombie Cutthroat with which Bot2 blocks Hill
+# Giant, and both live, all combat damage being prevented. The second copy is cast in the main phase after combat, when no
+# creature is attacking or blocking (the ruling: it can be), and asks nothing.
+
+[Bot1 Deck]
+Revealing Wind
+Revealing Wind
+Hill Giant
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Forest x13
+
+[Bot2 Deck]
+Zombie Cutthroat
+Black Lotus
+Swamp x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(#1 > Hill Giant)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Revealing Wind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Looked.Count = 1
+[T3 Bot1.Main2]
+? Bot2.Battlefield..Damage = 0
+? Bot1.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Revealing Wind.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Looked.Count = 1
+Bot2.Battlefield..FaceDown = true
+Bot1.Graveyard.Count = 5
