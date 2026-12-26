@@ -1,0 +1,42 @@
+# Cadaverous Knight's flanking (CR 702.25a): Bot1's Knight attacks on turn 7 and Bot2's Grizzly Bears (no flanking) block it. The trigger
+# gives the Bears -1/-1, so they are 1/1: they die to the Knight's 2 damage, and the Knight survives with 1 damage from the 1-power Bears.
+
+[Bot1 Deck]
+Cadaverous Knight
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cadaverous Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Cadaverous Knight > Bot2)
+Bot2.Block(Grizzly Bears > Cadaverous Knight)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
+Bot1.Battlefield.Cadaverous Knight.Damage = 1

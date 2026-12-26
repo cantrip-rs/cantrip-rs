@@ -1,0 +1,8 @@
+{
+  "name": "Cadaverous Knight",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)\n{1}{B}{B}: Regenerate this creature."
+}

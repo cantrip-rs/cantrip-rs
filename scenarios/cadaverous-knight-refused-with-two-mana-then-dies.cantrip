@@ -1,0 +1,46 @@
+# Cadaverous Knight refuses {1}{B}{B} with only two untapped Swamps: Bot1 casts the Knight on turn 5 with its three Swamps, taps one Swamp for
+# mana it does not spend on turn 7, so on turn 8 only two Swamps are untapped. Bot2's Fell destroys the Knight, the regeneration
+# activation is refused, and the Knight goes to the graveyard.
+
+[Bot1 Deck]
+Cadaverous Knight
+Swamp x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cadaverous Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Cadaverous Knight)
+? Stack.Count = 1
+! Bot1.Battlefield.Cadaverous Knight.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Graveyard = Cadaverous Knight
+Bot1.Battlefield.Cadaverous Knight = (absent)
