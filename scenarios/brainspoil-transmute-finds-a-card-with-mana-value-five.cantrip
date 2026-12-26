@@ -1,0 +1,50 @@
+# Brainspoil's transmute {1}{B}{B} (CR 702.53a). With {W}{R}{B} in the pool, three mana but one {B} short, it is refused; on turn 3
+# two Mox Jet cards and Mox Pearl pay it exactly, and the pool ends empty. Brainspoil has mana value 5: the search refuses Abyssal
+# Specter (mana value 4) and Nightmare (mana value 6) and finds Baneslayer Angel, and both cards are revealed.
+
+[Bot1 Deck]
+Brainspoil
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Jet
+Island
+Island
+Island
+Abyssal Specter
+Nightmare
+Baneslayer Angel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Brainspoil.Activate(Ability: Transmute; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brainspoil.Activate(Ability: Transmute)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Abyssal Specter)
+! Bot1.Search(Nightmare)
+Bot1.Search(Baneslayer Angel)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Baneslayer Angel
+Bot1.Graveyard = Brainspoil
+Bot1.Revealed = Brainspoil; Baneslayer Angel
