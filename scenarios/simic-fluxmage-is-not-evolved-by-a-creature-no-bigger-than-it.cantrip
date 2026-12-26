@@ -1,0 +1,44 @@
+# "Evolve" (CR 702.100a): Ornithopter (0/2) entering on turn 3 is no greater than the Fluxmage (1/2) in power or toughness, so the
+# evolve trigger does not happen. The Fluxmage stays 1/2 with no counter, and the Ornithopter has none either.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Simic Fluxmage
+Ornithopter
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Simic Fluxmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Simic Fluxmage.Power = 1
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Simic Fluxmage.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)

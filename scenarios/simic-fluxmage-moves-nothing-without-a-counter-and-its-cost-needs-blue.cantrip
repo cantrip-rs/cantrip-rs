@@ -1,0 +1,49 @@
+# Simic Fluxmage: "{1}{U}, {T}: Move a +1/+1 counter from this creature onto target creature" (CR 122.5). On turn 3 three red mana do not
+# pay it (Mox Sapphire has paid for a Sol Ring). On turn 5 a blue and a green one do, but the Fluxmage, a 1/2, has no counter to move:
+# Memnite, the target, gets none.
+
+[Bot1 Deck]
+Black Lotus
+Simic Fluxmage
+Memnite
+Black Lotus
+Mox Sapphire
+Phyrexian Walker
+Mox Emerald
+Sol Ring
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Simic Fluxmage.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Simic Fluxmage.Activate(Bot1.Battlefield.Memnite; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Simic Fluxmage.Activate(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Simic Fluxmage.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Simic Fluxmage.Tapped = true

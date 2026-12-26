@@ -1,0 +1,58 @@
+# "Evolve" (CR 702.100a) and "{1}{U}, {T}: Move a +1/+1 counter from this creature onto target creature" (CR 602.2, 118.3): Grizzly Bears
+# (2/2) entering on turn 3 evolves the Fluxmage (1/2) into a 2/3. On turn 5 Island and Forest pay {1}{U}, the counter moves to the Bears
+# (3/3), and the Fluxmage is 1/2 with its mana pool empty. A second activation is refused because the Fluxmage is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Simic Fluxmage
+Grizzly Bears
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Simic Fluxmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Simic Fluxmage.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Simic Fluxmage.Power = 2
+? Bot1.Battlefield.Simic Fluxmage.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Simic Fluxmage.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Simic Fluxmage.Power = 1
+? Bot1.Battlefield.Simic Fluxmage.Tapped = true
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+! Bot1.Battlefield.Simic Fluxmage.Activate(Bot1.Battlefield.Grizzly Bears; Cost: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Simic Fluxmage.Counters.PlusOnePlusOne = (absent)
