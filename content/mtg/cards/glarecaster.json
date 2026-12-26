@@ -1,0 +1,11 @@
+{
+  "name": "Glarecaster",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Bird Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{5}{W}: The next time damage would be dealt to this creature and/or you this turn, that damage is dealt to any target instead.",
+  "keywords": [
+    "Flying"
+  ]
+}

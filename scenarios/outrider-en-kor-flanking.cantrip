@@ -1,0 +1,48 @@
+# Outrider en-Kor has flanking (CR 702.25a): Bot2's Yoked Ox (0/4), without flanking, blocks it and gets -1/-1 until end
+# of turn; the Outrider then deals it 2 damage.
+
+[Bot1 Deck]
+Mox Pearl x3
+Outrider en-Kor
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Outrider en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Outrider en-Kor > Bot2)
+Bot2.Block(Yoked Ox > Outrider en-Kor)
+[T3 Bot1.EndCombat]
+? Bot2.Battlefield.Yoked Ox.Power = -1
+? Bot2.Battlefield.Yoked Ox.Toughness = 3
+? Bot2.Battlefield.Yoked Ox.Damage = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Toughness = 4

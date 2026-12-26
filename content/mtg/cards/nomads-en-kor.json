@@ -1,0 +1,8 @@
+{
+  "name": "Nomads en-Kor",
+  "manaCost": "{W}",
+  "type": "Creature — Kor Nomad Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead."
+}

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{replacements, targets};
 use cantrip_oracle as oracle;
 
 /// "All damage that would be dealt this turn by target sorcery spell is dealt to that spell's controller instead." (CR 115.1).
@@ -23,13 +23,6 @@ fn made_1_applies(
     false
 }
 
-/// "All damage that would be dealt this turn by target sorcery spell is dealt to that spell's controller instead." (CR 614.1a).
-fn made_1_apply(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
-    if let Proposal::Damage(e) = proposal {
-        e.target = Target::Player(q.controller(e.source));
-    }
-}
-
 /// "All damage that would be dealt this turn by target sorcery spell is dealt to that spell's controller instead." (CR 608.2, 611.2a).
 fn all_damage_would_be_dealt(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
@@ -46,7 +39,7 @@ pub static CARD: CardDef = CardDef {
         granted_replacement(
                 ReplacementKind::Damage,
                 made_1_applies,
-                made_1_apply,
+                replacements::dealt_to_its_sources_controller_instead,
                 "All damage that would be dealt this turn by target sorcery spell is dealt to that spell's controller instead.",
             )
             .text(

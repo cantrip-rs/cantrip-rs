@@ -1527,6 +1527,12 @@ absent/non-damageable permanents or departed players cannot be its origin/destin
 resource is consumed by an invalid redirection. Earlier replacement effects retain their one opportunity (CR 614.5).
 A lasting redirection effect names the recipient it was made with in `EffectKind::Replacement`'s `into` (Nova Pentacle's
 target creature), which its card's functions read as `Query::redirected_to` (`cast::as_cast::WithWords::effect`).
+A redirection of a number of damage ("the next 2 damage that would be dealt to target creature this turn is dealt to you
+instead") is a `GrantedReplacementDef::counted` definition; the effect's `value` is how much it has left. It redirects that much
+of an event, deals the rest as it would have been, and ends once it has none left (`replace::spend`, which prevention shields
+share). Where it does not cover the simultaneous damage of several sources, or of several recipients, the choices are those of a
+prevention shield (`ops::order_for_shields`, `replace::DividedShields`). Unlike a shield it also takes damage that can't be
+prevented (CR 615.12).
 A live player at zero life still receives simultaneous damage before state-based actions. Life changes,
 including lifelink from a departed source-controller's independent ability, likewise affect only players still in the
 game. The original simultaneous batch and each source's live damage totals are preserved.

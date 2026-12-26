@@ -1,0 +1,78 @@
+# Redirected damage is still dealt by its source, so deathtouch and lifelink apply to it (CR 614.9, 702.2b, 702.15b).
+# Spirit en-Kor (2/2 flying) blocks Bot2's Vampire Nighthawk (2/3 flying, deathtouch, lifelink), which only a creature
+# with flying or reach can do (CR 702.9b): Yoked Ox is refused. Bot1 redirects 1 of its 2 damage to the Ox (0/4): 1
+# deathtouch damage destroys the Ox as well as the Spirit, and Bot2 gains 2 life in all.
+
+[Bot1 Deck]
+Mox Pearl x5
+Yoked Ox
+Spirit en-Kor
+Island x25
+
+[Bot2 Deck]
+Mox Jet x3
+Vampire Nighthawk
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spirit en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Vampire Nighthawk > Bot1; Memnite > Bot1)
+! Bot1.Block(Yoked Ox > Vampire Nighthawk)
+Bot1.Block(Spirit en-Kor > Vampire Nighthawk)
+[T4 Bot2.DeclareBlockers]
+Bot1.Battlefield.Spirit en-Kor.Activate(Bot1.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 22
+Bot1.Graveyard = Spirit en-Kor; Yoked Ox
+Bot2.Battlefield.Vampire Nighthawk.Damage = 2

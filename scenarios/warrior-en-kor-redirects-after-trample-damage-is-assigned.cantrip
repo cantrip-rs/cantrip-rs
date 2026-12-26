@@ -1,0 +1,80 @@
+# Combat damage is assigned before any of it is redirected, so an attacker with trample need assign the blocker only
+# lethal damage whatever is done with it (CR 510.1c, 702.19b, 614.9). Bot2's Stampeding Rhino (4/4 trample) attacks and
+# Warrior en-Kor (2/2) blocks; Bot1 activates the Warrior twice on its Yoked Ox. The Rhino assigns 2 to the Warrior and
+# 2 to Bot1: the first 2 are dealt to the Ox, combat damage the Warrior survives.
+
+[Bot1 Deck]
+Mox Pearl x3
+Yoked Ox
+Warrior en-Kor
+Island x25
+
+[Bot2 Deck]
+Mox Emerald x5
+Stampeding Rhino
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Warrior en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Stampeding Rhino.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Stampeding Rhino > Bot1)
+Bot1.Block(Warrior en-Kor > Stampeding Rhino)
+[T4 Bot2.DeclareBlockers]
+Bot1.Battlefield.Warrior en-Kor.Activate(Bot1.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Warrior en-Kor.Activate(Bot1.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.AssignDamage(Stampeding Rhino > Warrior en-Kor: 2; Stampeding Rhino > Bot1: 2)
+Bot1.Replace(Warrior en-Kor)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Warrior en-Kor.Damage = 0
+Bot1.Battlefield.Yoked Ox.Damage = 2
+Bot2.Battlefield.Stampeding Rhino.Damage = 2

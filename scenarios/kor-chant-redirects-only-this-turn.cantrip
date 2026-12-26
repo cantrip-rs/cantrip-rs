@@ -1,0 +1,65 @@
+# Kor Chant lasts "this turn" (CR 611.2a, 514.2): cast on Bot1's turn from Memnite to Ornithopter with Bot2's Prodigal
+# Pyromancer as the source, it has ended on Bot2's turn, when the Pyromancer's ability deals the Memnite its 1 damage.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Pearl x3
+Kor Chant
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x3
+Prodigal Pyromancer
+Island x25
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Pyromancer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kor Chant.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Prodigal Pyromancer)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Pyromancer.Activate(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite; Kor Chant
+Bot1.Battlefield.Ornithopter.Damage = 0

@@ -197,6 +197,7 @@ pub mod ravenous;
 pub mod recover;
 pub mod recruit;
 pub mod reconfigure;
+pub mod redirection;
 pub mod regenerate;
 pub mod renown;
 pub mod saddle;

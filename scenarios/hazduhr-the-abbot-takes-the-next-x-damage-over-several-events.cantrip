@@ -1,0 +1,106 @@
+# Hazduhr the Abbot (2/5): "{X}, {T}: The next X damage that would be dealt this turn to target white creature you
+# control is dealt to Hazduhr instead" (CR 614.9, 107.3a). {3}{W}{W} can't be paid with one white. Bot1's Memnite
+# (colorless) and Bot2's Yoked Ox (not Bot1's) are refused; with X=3 on Bot1's Yoked Ox, Bot2's first Shock is dealt
+# whole to Hazduhr, and of the second's 2 damage only the 1 that is left. Hazduhr is tapped, so it can't be activated
+# again.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x4
+Mox Pearl
+Memnite
+Hazduhr the Abbot
+Mox Pearl
+Yoked Ox
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby x2
+Yoked Ox
+Shock x2
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hazduhr the Abbot.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hazduhr the Abbot.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+! Bot1.Battlefield.Hazduhr the Abbot.Activate(Bot1.Battlefield.Memnite; X: 3)
+! Bot1.Battlefield.Hazduhr the Abbot.Activate(Bot2.Battlefield.Yoked Ox; X: 3)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hazduhr the Abbot.Activate(Bot1.Battlefield.Yoked Ox; X: 3)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Hazduhr the Abbot.Tapped = true
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hazduhr the Abbot.Damage = 2
+? Bot1.Battlefield.Yoked Ox.Damage = 0
+! Bot1.Battlefield.Hazduhr the Abbot.Activate(Bot1.Battlefield.Yoked Ox; X: 0; Cost: short)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Hazduhr the Abbot.Damage = 3
+Bot1.Battlefield.Yoked Ox.Damage = 1

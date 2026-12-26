@@ -1,0 +1,71 @@
+# Two Gideon's Sacrifices in one turn: all damage that would be dealt at once is dealt to one of the chosen permanents and
+# can't be split between them (CR 616.1; ruling of 2019-05-03). Bot1 chooses Yoked Ox (0/4) for the first to resolve and
+# Steel Wall (0/4) for the second. Bot2's Pyroclasm would deal 2 to each of those two and to Bot1's Memnite. Bot1 is asked
+# once which effect comes first and takes the older: it sends all 6 to the Ox, then the other sends all 6 on to the Wall,
+# which dies.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Pearl x3
+Yoked Ox
+Steel Wall
+Memnite
+Gideon's Sacrifice x2
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x2
+Pyroclasm
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gideon's Sacrifice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Yoked Ox)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gideon's Sacrifice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Steel Wall)
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Gideon's Sacrifice)
+
+[Expect]
+Bot1.Graveyard = Steel Wall; Gideon's Sacrifice; Gideon's Sacrifice
+Bot1.Battlefield.Yoked Ox.Damage = 0
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Life = 20

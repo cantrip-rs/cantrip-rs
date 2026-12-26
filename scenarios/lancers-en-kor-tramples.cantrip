@@ -1,0 +1,55 @@
+# Lancers en-Kor (3/3 trample, CR 702.19b): blocked by Bot2's Sanctuary Cat (1/2), it assigns 2 damage to the Cat and
+# the last 1 to Bot2.
+
+[Bot1 Deck]
+Mox Pearl x5
+Lancers en-Kor
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Sanctuary Cat
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lancers en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sanctuary Cat.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lancers en-Kor > Bot2)
+Bot2.Block(Sanctuary Cat > Lancers en-Kor)
+Bot1.AssignDamage(Lancers en-Kor > Sanctuary Cat: 2; Lancers en-Kor > Bot2: 1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Sanctuary Cat
+Bot1.Battlefield.Lancers en-Kor.Damage = 1

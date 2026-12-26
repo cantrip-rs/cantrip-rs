@@ -1,0 +1,11 @@
+{
+  "name": "Spirit en-Kor",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Kor Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.",
+  "keywords": [
+    "Flying"
+  ]
+}

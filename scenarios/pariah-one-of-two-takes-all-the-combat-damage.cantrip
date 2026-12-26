@@ -1,0 +1,80 @@
+# Two Pariahs on different creatures: Bot1 chooses which one applies, and combat damage dealt by several creatures at once
+# can't be divided between them (CR 616.1; ruling of 2024-04-12). Bot2's two Memnites attack: Bot1 chooses the first
+# Pariah once and Yoked Ox is dealt both points. On the next attack Bot1 chooses the second, and Bot1's Memnite (1/1) is
+# dealt both and dies. Bot1 loses no life.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Pearl x5
+Yoked Ox
+Memnite
+Pariah x2
+Island x25
+
+[Bot2 Deck]
+Memnite x2
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pariah.Cast(Bot1.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pariah.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Pariah#1)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Yoked Ox.Damage = 2
+? Bot1.Battlefield.Memnite.Damage = 0
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Pariah#2)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Pariah; Memnite
+Bot1.Battlefield.Yoked Ox.Damage = 0
+Bot1.Life = 20

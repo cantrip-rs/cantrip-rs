@@ -5695,18 +5695,19 @@ pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: Pl
     for to in recipients {
         // The assignments to it that a shield applies to, and what the shields have left between them.
         let mut shielded: Vec<usize> = Vec::new();
-        let (mut by, mut left) = (ObjectId(0), 0u32);
+        let (mut by, mut left, mut redirect) = (ObjectId(0), 0u32, true);
         for (i, d) in hits.iter().enumerate() {
             let (target, amount) = (d.target, d.amount);
             if target != to || amount == 0 {
                 continue;
             }
-            if let Some((s, n)) = replace::shields(cx, d) {
+            if let Some(shields) = replace::shields(cx, d) {
                 if shielded.is_empty() {
-                    by = s;
+                    by = shields.by;
                 }
                 shielded.push(i);
-                left = n;
+                left = shields.left;
+                redirect &= shields.redirect;
             }
         }
         // The amounts are as assigned; where a replacement effect may yet change them ("that much damage plus 1", or less),
@@ -5735,15 +5736,12 @@ pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: Pl
             if sources.len() < 2 {
                 break;
             }
-            let ask = RequestKind::choose_cards(
-                by,
-                Purpose::PreventDamageFrom(left),
-                sources.clone(),
-                sources,
-                1,
-                false,
-                "",
-            );
+            let ask = if redirect {
+                let first = Selection::new(Count::Exactly(1)).called("source whose damage is redirected first").by_rule();
+                RequestKind::ChooseCards { source: by, purpose: Purpose::Choose, cards: sources, rule: Box::new(first) }
+            } else {
+                RequestKind::choose_cards(by, Purpose::PreventDamageFrom(left), sources.clone(), sources, 1, false, "")
+            };
             // Unanswered yet, the run goes on with the first and is replayed with the answer (`Cx::ask_core`).
             let pick = match cx.ask_told(chooser, ask) {
                 Ok(Answer::Cards(c)) if c.len() == 1 => rest

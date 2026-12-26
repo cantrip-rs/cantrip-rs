@@ -2335,7 +2335,9 @@ pub enum EffectKind {
     ///
     /// `value` is a number the effect's words fix as it is made (CR 608.2h), which each such effect keeps as its own, so
     /// two made by the same card are told apart (CR 616.1): the X of Aladdin's Lamp's "look at the top X cards of your
-    /// library". Its card's functions read it (`Query::replacement_value`). 0 for every other replacement effect.
+    /// library". Its card's functions read it (`Query::replacement_value`). Of a redirection of the next N damage
+    /// (`GrantedReplacementDef::counted`) it is how much the effect has left to redirect, less by what it has taken. 0 for every
+    /// other replacement effect.
     Replacement { card: CardId, index: u8, to: Target, into: Target, value: u32 },
     /// The same, about a player or the game and not an object ("if a card would be put into your graveyard from
     /// anywhere this turn, exile it instead"): its `affected` object is only the source, or the permanent its words target
@@ -2568,6 +2570,16 @@ impl EffectKind {
     /// object is no longer in the zone it used to be in" (CR 609.7a).
     pub fn outlives(self, affected: ObjectId) -> bool {
         self.outlives_affected() || matches!(self, EffectKind::Prevention { to, .. } if to.object() != Some(affected))
+    }
+
+    /// This prevention shield of the next so much damage (CR 615.7), or redirection of as much (CR 614.9), with `n` left.
+    pub const fn with_left(self, n: u32) -> EffectKind {
+        match self {
+            EffectKind::Prevention { card, index, to, .. } => EffectKind::Prevention { card, index, to, shield: Shield::Next(n) },
+            EffectKind::Replacement { card, index, to, into, .. } => EffectKind::Replacement { card, index, to, into, value: n },
+            EffectKind::ReplacementRule { card, index, player, .. } => EffectKind::ReplacementRule { card, index, value: n, player },
+            other => other,
+        }
     }
 
     /// The number a lasting replacement effect's words fixed as it was made (`Replacement`'s `value`, CR 608.2h); 0 for

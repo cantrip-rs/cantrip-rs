@@ -1,0 +1,93 @@
+# Ascent of the Worthy's first chapter lasts until Bot1's next turn (CR 611.2a). {1}{W}{B} can't be paid without white.
+# Bot1 chooses Yoked Ox. Its effect reads "creatures you control" as damage would be dealt, so Phyrexian Walker (0/3),
+# cast after it, is covered: on turn 2 Bot2's Shock at the Walker is dealt to the Ox, and its Shock at its own Memnite
+# to that. On turn 3, in Bot1's upkeep and before the second chapter, Bot2's third Shock is dealt to the Walker.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x2
+Mox Jet
+Mox Pearl
+Yoked Ox
+Ascent of the Worthy
+Mox Pearl
+Phyrexian Walker
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x3
+Memnite
+Shock x3
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ascent of the Worthy.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ascent of the Worthy.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Shock
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Yoked Ox.Damage = 2
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Yoked Ox.Damage = 0

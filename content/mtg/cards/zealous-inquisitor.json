@@ -1,0 +1,8 @@
+{
+  "name": "Zealous Inquisitor",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{W}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature instead."
+}

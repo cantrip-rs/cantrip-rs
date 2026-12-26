@@ -755,6 +755,13 @@ pub struct GrantedReplacementDef {
     /// "The next time [an event] would happen this turn, ... instead" (CR 614.1a): the effect is used up by the one event it
     /// replaces, and ends as it applies; a second such effect waits for the next event.
     pub once: bool,
+    /// "The next N damage that would be dealt to ... this turn is dealt to ... instead" (CR 614.9): a redirection of a number of
+    /// damage, its `applies` and `apply` written as for all of the damage. The core has it take no more than its effect has left
+    /// (`EffectKind::Replacement`'s `value`, N as it is made): what it takes is dealt as `apply` says, the rest as it would have
+    /// been, each 1 damage it takes leaves it 1 less, and with none left it ends. It lasts from event to event until then, as a
+    /// shield of the next N damage does (`Shield::Next`), and is shared out as one is where several damage comes to it at once
+    /// (CR 615.7).
+    pub counted: bool,
     /// Made about a permanent spell, it applies to the permanent the spell becomes as it resolves (CR 608.3): Illusionary
     /// Mask's "if the creature that spell becomes as it resolves ... would ...". The core carries it from the spell onto that
     /// permanent as it enters (`ops::carry_effects`); an effect about a spell otherwise ends as the spell leaves the stack
