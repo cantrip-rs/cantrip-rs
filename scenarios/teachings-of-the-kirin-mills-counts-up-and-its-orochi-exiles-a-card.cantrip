@@ -1,0 +1,93 @@
+# Teachings of the Kirin. I mills three cards and makes a 1/1 colorless Spirit; II puts a +1/+1 counter on a
+# creature its controller controls, never an opponent's. III returns it as Kirin-Touched Orochi, a 1/1. Its attack
+# exiles a creature card from any graveyard and makes a Spirit, or a noncreature card, a land here, and puts a +1/+1
+# counter on a creature, whose target is chosen only then (CR 603.12).
+
+[Bot1 Deck]
+Black Lotus
+Teachings of the Kirin
+Phyrexian Walker
+Island
+Island
+Island
+Island
+Grizzly Bears
+Forest
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Ruby
+Faithless Looting
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Teachings of the Kirin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Ornithopter; Forest; Grizzly Bears; Black Lotus
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+? Bot1.Battlefield.Spirit Token.Colors = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Ornithopter; Island)
+[T3 Bot1.Main1]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Spirit Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kirin-Touched Orochi.Power = 1
+? Bot1.Battlefield.Kirin-Touched Orochi.Toughness = 1
+? Bot1.Battlefield.Kirin-Touched Orochi.Transformed = true
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Kirin-Touched Orochi)
+Bot1.Modes(Exile target creature card)
+! Bot1.Target(Forest)
+Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Kirin-Touched Orochi; Phyrexian Walker; Spirit Token; Spirit Token
+Bot2.Block()
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Kirin-Touched Orochi)
+Bot1.Modes(Exile target noncreature card)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Forest)
+Bot1.Pass
+Bot2.Pass
+? Exile = Forest; Ornithopter
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Kirin-Touched Orochi)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block()
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kirin-Touched Orochi.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Ornithopter; Grizzly Bears; Black Lotus
+Bot2.Life = 17

@@ -1,0 +1,61 @@
+# Kirin-Touched Orochi's "when you do" triggers only if the card was exiled (CR 603.12): Bot2 exiles Bot1's
+# graveyard with Tormod's Crypt in response, the target is illegal and no Spirit is made (CR 608.2b). A card of an
+# opponent's graveyard may be the target.
+
+[Bot1 Deck]
+Black Lotus
+Teachings of the Kirin
+Island
+Island
+Island
+Island
+Island
+Memnite
+Forest
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Tormod's Crypt
+Lightning Bolt
+Mox Ruby
+Ornithopter
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Teachings of the Kirin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Kirin-Touched Orochi)
+Bot1.Modes(Exile target creature card)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Kirin-Touched Orochi; Spirit Token
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Kirin-Touched Orochi)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Spirit Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spirit Token.Counters.PlusOnePlusOne = 2
+Bot2.Graveyard = Island; Tormod's Crypt
