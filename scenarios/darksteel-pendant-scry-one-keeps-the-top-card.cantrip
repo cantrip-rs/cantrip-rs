@@ -1,0 +1,35 @@
+# Darksteel Pendant: cast for {2} with the Lotus, then {1}, {T} scries 1 and Forest stays on top.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Darksteel Pendant
+Island x4
+Forest
+Mountain
+Plains
+Ornithopter
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Darksteel Pendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Darksteel Pendant.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Library.Top = Forest
