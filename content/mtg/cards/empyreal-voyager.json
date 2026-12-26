@@ -1,0 +1,12 @@
+{
+  "name": "Empyreal Voyager",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Vedalken Scout",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying, trample\nWhenever this creature deals combat damage to a player, you get that many {E} (energy counters).",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

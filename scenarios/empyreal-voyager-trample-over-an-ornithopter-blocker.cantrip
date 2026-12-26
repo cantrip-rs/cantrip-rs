@@ -1,0 +1,48 @@
+# Empyreal Voyager is cast on turn 1 for {1}{G}{U}. On turn 3 Highspire Infusion makes it 5/6 (Bot1 gets two energy). It attacks, and Bot2's
+# flying Ornithopter (0/2) blocks: 2 damage is lethal, so trample sends the other 3 to Bot2 (17) and Bot1 gets 3 more energy from the
+# damage trigger, 5 in total (CR 702.19b, 510.1c, 702.9).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Empyreal Voyager
+Highspire Infusion
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Empyreal Voyager.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Highspire Infusion.Cast(Empyreal Voyager)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Empyreal Voyager > Bot2)
+Bot2.Block(Ornithopter > Empyreal Voyager)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Energy = 5
+Bot2.Graveyard = Ornithopter

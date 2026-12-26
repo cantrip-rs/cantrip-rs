@@ -1,0 +1,52 @@
+# Empyreal Voyager is cast on turn 1. On turn 3 Highspire Infusion (+3/+3, and its own {E}{E}) is cast on it: it is 5/6 and attacks
+# unblocked, so the trigger's "that many" is the damage dealt, 5, not the Voyager's printed 2 (CR 510.2, 107.14). Bot2 goes to 15.
+# Energy: 2 from the Infusion plus 5 from the combat damage trigger = 7.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Empyreal Voyager
+Highspire Infusion
+Forest
+Forest
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Empyreal Voyager.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Highspire Infusion.Cast(Bot1.Battlefield.Empyreal Voyager)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Empyreal Voyager.Power = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Empyreal Voyager > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Energy = 7
+Bot1.Battlefield.Empyreal Voyager.Power = 5
