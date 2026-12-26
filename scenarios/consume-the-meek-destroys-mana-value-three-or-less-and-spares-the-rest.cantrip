@@ -1,0 +1,62 @@
+# Consume the Meek ({3}{B}{B}, paid exactly by a Black Lotus's three black and two Mox Jets): destroys every creature of mana value
+# 3 or less, Bot1's Memnite and Bot2's Memnite, and spares Bot2's Hill Giant (mana value 4), which Bot2 casts on turn 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet x2
+Memnite
+Consume the Meek
+Island x3
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Memnite
+Island x4
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Consume the Meek.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Hill Giant.Toughness = 3

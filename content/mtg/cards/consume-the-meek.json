@@ -1,0 +1,6 @@
+{
+  "name": "Consume the Meek",
+  "manaCost": "{3}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy each creature with mana value 3 or less. They can't be regenerated."
+}
