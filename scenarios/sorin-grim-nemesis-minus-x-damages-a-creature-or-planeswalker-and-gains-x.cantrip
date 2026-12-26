@@ -1,0 +1,53 @@
+# Sorin, Grim Nemesis's -X: on turn 3 X is 4, for Bot2's Shivan Dragon (toughness 5); 7 is more than his loyalty and a player is no legal target.
+# On turn 5 X is 2, for Bot2's Chandra: 4 to 2 loyalty. Bot1 gains 4 and then 2 life.
+
+[Bot1 Deck]
+Black Lotus x2
+Sorin, Grim Nemesis
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Black Lotus x3
+Shivan Dragon
+Mox Ruby
+Chandra, Torch of Defiance
+Island x1
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin, Grim Nemesis.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sorin, Grim Nemesis.Activate(Bot2; Ability: X damage; X: 4)
+Bot1.Battlefield.Sorin, Grim Nemesis.Activate(Bot2.Battlefield.Shivan Dragon; Ability: X damage; X: 4)
+! Bot1.Battlefield.Sorin, Grim Nemesis.Activate(Ability: X damage; X: 7)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shivan Dragon.Damage = 4
+? Bot1.Life = 24
+? Bot1.Battlefield.Sorin, Grim Nemesis.Counters.Loyalty = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sorin, Grim Nemesis.Activate(Bot2.Battlefield.Chandra, Torch of Defiance; Ability: X damage; X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 20
+Bot2.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 2
+Bot1.Battlefield.Sorin, Grim Nemesis = (absent)
