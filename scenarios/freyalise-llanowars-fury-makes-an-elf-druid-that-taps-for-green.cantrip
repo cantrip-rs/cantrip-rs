@@ -1,0 +1,37 @@
+# +2 creates a 1/1 green Elf Druid that taps for {G}: loyalty 3 -> 5.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Freyalise, Llanowar's Fury
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Freyalise, Llanowar's Fury.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Freyalise, Llanowar's Fury.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Druid Token.Power = 1
+? Bot1.Battlefield.Elf Druid Token.Toughness = 1
+? Bot1.Battlefield.Elf Druid Token.Colors = Green
+[T3 Bot1.Main1]
+Bot1.Battlefield.Elf Druid Token.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield = Elf Druid Token; Freyalise, Llanowar's Fury; Omniscience
+Bot1.Battlefield.Freyalise, Llanowar's Fury.Counters.Loyalty = 5
