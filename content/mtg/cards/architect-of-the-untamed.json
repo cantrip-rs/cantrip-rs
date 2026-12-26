@@ -1,0 +1,8 @@
+{
+  "name": "Architect of the Untamed",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Artificer Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Landfall — Whenever a land you control enters, you get {E} (an energy counter).\nPay eight {E}: Create a 6/6 colorless Beast artifact creature token."
+}

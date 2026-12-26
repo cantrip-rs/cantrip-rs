@@ -1,0 +1,40 @@
+# Architect of the Untamed: a land you control entering for any reason triggers landfall, played or put onto the battlefield by
+# an effect (CR 603.2). Turn 1: Bot1 plays Evolving Wilds and then fetches a basic Island with it. Each gives Bot1 one energy
+# counter. Bot2's own Island on turn 2 puts nothing on the stack.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Architect of the Untamed
+Evolving Wilds
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Architect of the Untamed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+? Bot1.Energy = 2
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Energy = 2

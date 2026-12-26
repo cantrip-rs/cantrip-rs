@@ -1,0 +1,29 @@
+# Architect of the Untamed: its landfall gets Bot1 one {E}; the Architect itself is a 2/3.
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Architect of the Untamed
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Architect of the Untamed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+? Bot1.Battlefield.Architect of the Untamed.Power = 2
+? Bot1.Battlefield.Architect of the Untamed.Toughness = 3
+? Bot1.Battlefield.Beast Token = (absent)
