@@ -1,0 +1,45 @@
+# The emblem's ability, sacrificing Ornithopter under Weakness, a -2/1: a negative X counts as 0 (CR 107.1b), so Bot1 neither gains nor
+# loses life and draws nothing.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Ob Nixilis of the Black Oath
+Ornithopter
+Weakness
+Mox Jet
+Mox Emerald
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Ob Nixilis of the Black Oath.Cast(Ability: Without paying)
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Battlefield.Ob Nixilis of the Black Oath.Activate(Ability: Each opponent loses 1 life)
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Ornithopter; Ability: Without paying)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Power = -2
+Bot1.Battlefield.Ob Nixilis of the Black Oath.Activate(Ability: You get an emblem)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Ob Nixilis of the Black Oath emblem.Activate
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Life = 21
+Bot1.Hand.Count = 1

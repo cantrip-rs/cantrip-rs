@@ -1,0 +1,44 @@
+# Doubling Season lets Ob Nixilis enter with 6 loyalty and the +2 of turn 1 makes it 8 (Bot1 at 21). Turn 3, the -8: Bot1 activates the
+# emblem's ability, {1}{B} and sacrificing Hill Giant, power 3: 3 life and three cards.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Ob Nixilis of the Black Oath
+Hill Giant
+Mox Jet
+Mox Emerald
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Ob Nixilis of the Black Oath.Cast(Ability: Without paying)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Battlefield.Ob Nixilis of the Black Oath.Activate(Ability: Each opponent loses 1 life)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ob Nixilis of the Black Oath.Activate(Ability: You get an emblem)
+[T3 Bot1.Main2]
+? Bot1.Emblems = Ob Nixilis of the Black Oath emblem
+? Bot1.Hand.Count = 2
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Ob Nixilis of the Black Oath emblem.Activate
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Bot1.Life = 24
+Bot1.Hand.Count = 3
+Bot1.Emblems.Count = 1
+Bot1.Battlefield.Hill Giant = (absent)
+Bot1.Battlefield.Ob Nixilis of the Black Oath = (absent)
