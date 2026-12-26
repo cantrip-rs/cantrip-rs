@@ -1,0 +1,35 @@
+# The 2014-09-20 ruling: "if you control more than one Ugin's Nexus, all but one will be exiled and an extra turn
+# created for each." The one that remains is there as the extra turn would begin, so it is skipped: turn 2 is Bot2's.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Ugin's Nexus x2
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ugin's Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ugin's Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ugin's Nexus#1)
+? Exile = Ugin's Nexus
+? Bot1.Battlefield = Mox Jet; Ugin's Nexus
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3

@@ -1,0 +1,39 @@
+# "If Ugin's Nexus would be put into a graveyard from the battlefield, instead exile it and take an extra turn after
+# this one." Bot2 destroys it with Shatter in turn 2: it is exiled, and with no Nexus left to skip it Bot1 takes the
+# extra turn 3 before its own turn 4.
+
+[Bot1 Deck]
+Black Lotus x2
+Ugin's Nexus
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ugin's Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Ugin's Nexus)
+Bot2.Pass
+Bot1.Pass
+? Exile = Ugin's Nexus
+? Bot1.Graveyard = Black Lotus; Black Lotus
+[T3 Bot1.Main1]
+[T4 Bot1.Main1]
+[T5 Bot2.Main1]
+
+[Expect]
+Turn = 5
