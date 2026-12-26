@@ -1,0 +1,83 @@
+# Splitting Slime ({3}{G}{G}, 3/3; {4}{G}{G}: Monstrosity 3; "When this creature becomes monstrous, create a token that's a copy of this
+# creature."): on turn 1 its cast is refused with five sources of which one is green (colour). On turn 3 Bot1 plays a second Forest and
+# casts it exactly with five of six sources (Mox Sapphire left). Its monstrosity is refused one short (one untapped source, six needed).
+# On turn 5 it is paid exactly with all six sources (pool empty). It becomes a 6/6 with three counters, the trigger resolves, and the token
+# copy is a 3/3 with no counters that is not monstrous (The token has no counters and isn't monstrous).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Splitting Slime
+Island
+Forest
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Splitting Slime.Cast(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Splitting Slime.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Splitting Slime.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Splitting Slime.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Splitting Slime.Monstrous = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Splitting Slime#1.Power = 6
+Bot1.Battlefield.Splitting Slime#1.Toughness = 6
+Bot1.Battlefield.Splitting Slime#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Splitting Slime#2.Power = 3
+Bot1.Battlefield.Splitting Slime#2.Toughness = 3
+Bot1.Battlefield.Splitting Slime#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Splitting Slime#2.Monstrous = (absent)
+Bot1.Mana =

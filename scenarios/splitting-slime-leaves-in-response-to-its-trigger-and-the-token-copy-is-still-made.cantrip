@@ -1,0 +1,90 @@
+# Splitting Slime: its trigger ("When this creature becomes monstrous, create a token that's a copy of this creature") still resolves after
+# the Slime has left (CR 608.2h: the copy is of the Slime as it last existed). On turn 5 Bot1 makes it a 6/6 monstrous, and the trigger
+# goes on the stack. Bot2 answers the trigger with two Lightning Bolts at the Slime: 3 damage, then 3 more, which is lethal at 6 toughness.
+# The Slime dies while the trigger is still on the stack, and the trigger then resolves: the token is a 3/3 copy with no counters, not
+# monstrous. Bot2 is at 20 and Bot1 at 20 (the Bolts target the Slime, not a player).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Splitting Slime
+Island
+Forest
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Splitting Slime.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Splitting Slime.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Splitting Slime)
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Splitting Slime)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Splitting Slime
+Bot1.Battlefield.Splitting Slime.Power = 3
+Bot1.Battlefield.Splitting Slime.Toughness = 3
+Bot1.Battlefield.Splitting Slime.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Splitting Slime.Monstrous = (absent)
+Bot1.Life = 20
+Bot2.Life = 20

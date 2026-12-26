@@ -1,0 +1,101 @@
+# Splitting Slime ({3}{G}{G}, 3/3; monstrosity {4}{G}{G}): as in the other Slime scenario, the cast on turn 3 uses two Forests, Mox Pearl, Mox Jet
+# and Mox Ruby, and Mox Sapphire is left untapped. On turn 5 Sol Ring is drawn; one Forest's green casts it, so that Forest is spent. Sol Ring
+# taps for two colourless, the other Forest gives the only green, and Pearl (white), Jet, Ruby and Sapphire make seven mana with one green and
+# one white. Monstrosity {4}{G}{G} is refused for colour. A mutant asking for {4}{G}{W} would accept that pool, so this scenario kills it. On
+# turn 7 the two Forests, Pearl, Jet, Ruby and Sapphire pay exactly six; the pool is empty, the Slime becomes a 6/6 with three counters, and the
+# token copy is a 3/3 with no counters that is not monstrous.
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Splitting Slime
+Island
+Forest
+Sol Ring
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Splitting Slime.Cast(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Splitting Slime.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Splitting Slime.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Splitting Slime.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Splitting Slime.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Splitting Slime.Monstrous = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Splitting Slime#1.Power = 6
+Bot1.Battlefield.Splitting Slime#1.Toughness = 6
+Bot1.Battlefield.Splitting Slime#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Splitting Slime#2.Power = 3
+Bot1.Battlefield.Splitting Slime#2.Toughness = 3
+Bot1.Battlefield.Splitting Slime#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Splitting Slime#2.Monstrous = (absent)
+Bot1.Mana =
