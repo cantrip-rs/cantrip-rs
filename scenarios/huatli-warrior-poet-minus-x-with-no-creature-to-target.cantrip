@@ -1,0 +1,25 @@
+# Huatli, Warrior Poet's -X: "any number of target creatures" may be none. With no creature on the battlefield Bot1 still activates it with
+# X = 2; nothing is dealt and the loyalty is paid.
+
+[Bot1 Deck]
+Black Lotus x2
+Huatli, Warrior Poet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Huatli, Warrior Poet.Cast
+Bot1.Battlefield.Huatli, Warrior Poet.Activate(X: 2; Ability: deals X damage)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Huatli, Warrior Poet.Counters.Loyalty = 1
+Bot2.Life = 20

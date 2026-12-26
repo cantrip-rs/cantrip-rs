@@ -1,0 +1,31 @@
+# Huatli, Warrior Poet's -X with X = 0: no damage is divided, so no creature can be a target (CR 601.2d), no loyalty is lost and Bot2's
+# Memnite is untouched.
+
+[Bot1 Deck]
+Black Lotus x2
+Huatli, Warrior Poet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Huatli, Warrior Poet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Huatli, Warrior Poet.Activate(X: 0; Ability: deals X damage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Huatli, Warrior Poet; Memnite
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Huatli, Warrior Poet.Counters.Loyalty = 3

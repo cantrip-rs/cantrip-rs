@@ -1,0 +1,57 @@
+# Huatli, Warrior Poet's -X with X = 2, divided between Bot2's Ornithopter (0/2) and Phyrexian Walker (0/3): both survive and can't block on
+# this turn, the Hill Giant that was dealt none can, and on Bot1's next turn the two may block again. The loyalty paid is X (3 - 2 = 1).
+
+[Bot1 Deck]
+Black Lotus x2
+Huatli, Warrior Poet
+Memnite x2
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Huatli, Warrior Poet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Huatli, Warrior Poet.Activate(X: 2; Ability: deals X damage)
+! Bot1.Divide(Ornithopter: 2; Phyrexian Walker: 1)
+Bot1.Divide(Ornithopter: 1; Phyrexian Walker: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Huatli, Warrior Poet.Counters.Loyalty = 1
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+? Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Attack(Memnite#1 > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+! Bot2.Block(Phyrexian Walker > Memnite)
+Bot2.Block(Hill Giant > Memnite)
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Huatli, Warrior Poet; Memnite
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Life = 20
