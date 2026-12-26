@@ -1,0 +1,6 @@
+{
+  "name": "Oath of Kaya",
+  "manaCost": "{1}{W}{B}",
+  "type": "Legendary Enchantment",
+  "oracleText": "When Oath of Kaya enters, it deals 3 damage to any target and you gain 3 life.\nWhenever an opponent attacks a planeswalker you control with one or more creatures, Oath of Kaya deals 2 damage to that player and you gain 2 life."
+}

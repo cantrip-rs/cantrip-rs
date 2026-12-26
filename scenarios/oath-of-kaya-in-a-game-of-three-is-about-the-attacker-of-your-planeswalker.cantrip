@@ -1,0 +1,58 @@
+# Oath of Kaya in a game of three: Bot3 attacks both Bot1's Liliana of the Veil and Bot2's Karn, Scion of Urza with a Memnite each.
+# Only the attack on the planeswalker Oath's controller controls triggers it, and "that player" is Bot3, the attacker: Bot3 goes
+# to 18 and Bot2 stays at the 17 Oath of Kaya left it as it entered.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Liliana of the Veil
+Oath of Kaya
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Karn, Scion of Urza
+Island x20
+
+[Bot3 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oath of Kaya.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+[T6 Bot3.DeclareAttackers]
+? Bot2.Life = 17
+? Bot1.Life = 23
+Bot3.Attack(Memnite#1 > Karn, Scion of Urza; Memnite#2 > Liliana of the Veil)
+? Stack.Count = 1
+[T6 Bot3.Main2]
+
+[Expect]
+Bot3.Life = 18
+Bot2.Life = 17
+Bot1.Life = 25

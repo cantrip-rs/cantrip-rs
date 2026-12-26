@@ -1,0 +1,28 @@
+# Oath of Kaya ({1}{W}{B}) cast on turn 1 with Black Lotus (WWW) and Swamp (B): when it enters, its trigger deals 3 damage to Bot2
+# (20 -> 17) and Bot1 gains 3 (20 -> 23) (CR 603.6a, 120.3, 119.3).
+
+[Bot1 Deck]
+Black Lotus
+Oath of Kaya
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oath of Kaya.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 23
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 23

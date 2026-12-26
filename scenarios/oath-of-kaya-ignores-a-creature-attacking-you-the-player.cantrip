@@ -1,0 +1,52 @@
+# Oath of Kaya on Bot1's side as in the planeswalker scenario beside it: Oath's trigger is for a planeswalker attacked, not the player.
+# On turn 4 Bot2's Memnite (1/1) attacks Bot1 directly, so Oath's trigger does not fire: Bot2 stays at 17 (after the ETB), Bot1 takes
+# 1 combat damage from 23 to 22, and Liliana is not attacked and stays at 3 (CR 508.1, 603.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Liliana of the Veil
+Oath of Kaya
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Oath of Kaya.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 22
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 3

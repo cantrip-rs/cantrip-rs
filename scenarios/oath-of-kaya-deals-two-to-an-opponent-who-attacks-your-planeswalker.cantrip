@@ -1,0 +1,56 @@
+# Oath of Kaya and Liliana of the Veil (loyalty 3) belong to Bot1. Oath enters on turn 3 (ETB: Bot2 20 -> 17, Bot1 20 -> 23). On turn 4
+# Bot2's Memnite (1/1) attacks Liliana: the trigger deals 2 damage to Bot2 (17 -> 15) and Bot1 gains 2 (23 -> 25), then the Memnite's
+# combat damage leaves Liliana at 2 (CR 508.1, 603.2, 120.3, 119.3). The planeswalker attack, not the player, is what triggers it.
+
+[Bot1 Deck]
+Black Lotus x2
+Liliana of the Veil
+Oath of Kaya
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Oath of Kaya.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 23
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Liliana of the Veil)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 15
+? Bot1.Life = 25
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 25
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
