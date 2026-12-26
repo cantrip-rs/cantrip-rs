@@ -1,0 +1,36 @@
+# Conduit Goblin enters on turn 1 and gives two energy, and Ornithopter is there to be its target. Its ability is for combat on
+# Bot1's turn: at Bot2's beginning of combat on turn 2 nothing triggers, and both energy are kept (CR 507.1, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Conduit Goblin
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Conduit Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 2
+Bot1.Energy = 2
+Bot1.Battlefield.Ornithopter.Power = 0
