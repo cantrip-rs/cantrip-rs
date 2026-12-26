@@ -1,0 +1,28 @@
+# -2: 1 damage each to three targets, Bot2's Memnite, Bot2 and Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ral, Caller of Storms
+Swamp x30
+
+[Bot2 Deck]
+Memnite
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Ral, Caller of Storms.Cast(Ability: Without paying)
+Bot1.Battlefield.Ral, Caller of Storms.Activate(Ability: deals 3 damage divided)
+Bot1.Divide(Bot2.Battlefield.Memnite: 1; Bot2: 1; Bot1: 1)
+
+[Expect]
+Bot1.Battlefield.Ral, Caller of Storms.Counters.Loyalty = 2
+Bot2.Life = 19
+Bot1.Life = 19
+Bot2.Graveyard = Memnite
