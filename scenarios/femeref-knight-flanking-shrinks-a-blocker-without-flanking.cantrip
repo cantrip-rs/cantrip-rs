@@ -1,0 +1,53 @@
+# Flanking (CR 702.25a): Femeref Knight (2/2) attacks on turn 3 and Bot2's Balduvian Bears (2/2, no flanking) blocks it. The blocking
+# Bears get -1/-1 until end of turn, so they are a 1/1 that deals only 1 damage. The Knight survives with 1 damage marked, and the
+# 1/1 Bears die to its 2 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Femeref Knight
+Plains x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Balduvian Bears
+Forest x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Femeref Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Femeref Knight > Bot2)
+Bot2.Block(Balduvian Bears > Femeref Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Balduvian Bears.Power = 1
+? Bot2.Battlefield.Balduvian Bears.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Balduvian Bears
+Bot1.Battlefield.Femeref Knight.Damage = 1
+Bot2.Life = 20
