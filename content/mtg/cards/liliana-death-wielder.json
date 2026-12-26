@@ -1,0 +1,7 @@
+{
+  "name": "Liliana, Death Wielder",
+  "manaCost": "{5}{B}{B}",
+  "type": "Legendary Planeswalker — Liliana",
+  "loyalty": 5,
+  "oracleText": "+2: Put a -1/-1 counter on up to one target creature.\n−3: Destroy target creature with a -1/-1 counter on it.\n−10: Return all creature cards from your graveyard to the battlefield."
+}

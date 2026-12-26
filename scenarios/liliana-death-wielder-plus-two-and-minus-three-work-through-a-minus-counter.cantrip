@@ -1,0 +1,55 @@
+# Liliana, Death Wielder, "+2: Put a -1/-1 counter on up to one target creature." and "-3: Destroy target creature with
+# a -1/-1 counter on it." The Hill Giant with the counter, 2/2, can be destroyed; the Grizzly Bears without one is no
+# legal target. Turn 5's +2 has no target.
+
+[Bot1 Deck]
+Liliana, Death Wielder
+Hill Giant
+Black Lotus x4
+Island x17
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Liliana, Death Wielder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Death Wielder.Activate(Bot1.Battlefield.Hill Giant; Ability: Put a -1/-1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana, Death Wielder.Counters.Loyalty = 7
+? Bot1.Battlefield.Hill Giant.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Hill Giant.Power = 2
+? Bot1.Battlefield.Hill Giant.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Liliana, Death Wielder.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Destroy)
+Bot1.Battlefield.Liliana, Death Wielder.Activate(Bot1.Battlefield.Hill Giant; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana, Death Wielder.Counters.Loyalty = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Liliana, Death Wielder.Activate(Ability: Put a -1/-1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, Death Wielder.Counters.Loyalty = 6
+Bot1.Battlefield = Liliana, Death Wielder
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Stack.Count = 0
