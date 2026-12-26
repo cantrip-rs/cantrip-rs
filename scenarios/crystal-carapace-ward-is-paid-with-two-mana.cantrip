@@ -1,0 +1,61 @@
+# Crystal Carapace grants ward {2} (CR 702.21a, 118.12): on turn 8 three Mountains make RRR; Bot2's Lightning Bolt pays {R} from the pool
+# (PayCost), leaving RR, which is exactly the ward's {2}. Bot2 accepts, so the Bolt resolves and Bot1's 5/5 Grizzly Bears takes 3 and survives.
+# The pool is then empty: a second Bolt is refused (no mana left), which would fail if the ward cost were {1} rather than {2}.
+[Bot1 Deck]
+Forest
+Grizzly Bears
+Crystal Carapace
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Crystal Carapace.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.PayCost
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears; Mana: short)
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Grizzly Bears.Damage = 3
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Grizzly Bears.Toughness = 5
+Bot1.Battlefield.Crystal Carapace.AttachedTo = Grizzly Bears
