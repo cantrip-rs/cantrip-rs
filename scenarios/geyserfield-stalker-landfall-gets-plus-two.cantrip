@@ -1,0 +1,33 @@
+# Geyserfield Stalker, {4}{B}, 3/2 with menace: landfall gives it +2/+2 until end of turn (CR 611.2a). Bot1 casts it with Black Lotus and two Moxen, then plays a Swamp: it is 5/4 and keeps menace.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Geyserfield Stalker
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Geyserfield Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Geyserfield Stalker.Power = 5
+Bot1.Battlefield.Geyserfield Stalker.Toughness = 4
+Bot1.Battlefield.Geyserfield Stalker.Keywords = Menace
