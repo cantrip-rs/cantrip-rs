@@ -1,0 +1,8 @@
+{
+  "name": "Roil Cartographer",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Landfall — Whenever a land you control enters, you get {E} (an energy counter).\n{T}, Pay six {E}: Draw three cards."
+}

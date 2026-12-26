@@ -1,0 +1,74 @@
+# Roil Cartographer: landfall gives one energy a land, Sage of Shaila's Claim gives three. Turn 3: Forest (+1), Sage (+3) = 4. Turn 5: Forest
+# (+1) = 5, and the ability is refused with five ({T}, pay six {E}: exactly six, CR 118.3). Turn 7: Island (+1) = 6, the ability is
+# activated, and it draws three (Bot1 hand 2 + 3 = 5). Energy goes to 0.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Roil Cartographer
+Sage of Shaila's Claim
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Roil Cartographer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sage of Shaila's Claim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 5
+! Bot1.Battlefield.Roil Cartographer.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 6
+Bot1.Battlefield.Roil Cartographer.Activate
+? Bot1.Battlefield.Roil Cartographer.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Hand.Count = 5
+Bot1.Life = 20
+Bot2.Life = 20

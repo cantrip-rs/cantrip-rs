@@ -1,0 +1,40 @@
+# Roil Cartographer (1/3) is cast on turn 1 with Mox Pearl and Mox Sapphire. Bot2's Island entering on turn 2 gives Bot1 nothing; Bot1's
+# Forest entering on turn 3 gives Bot1 one energy (CR 603.2, 107.14: landfall is for a land you control).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Roil Cartographer
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Roil Cartographer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+? Bot1.Energy = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Energy = 0
+Bot1.Life = 20
+Bot2.Life = 20
