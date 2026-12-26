@@ -1,0 +1,11 @@
+{
+  "name": "Riparian Tiger",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Cat",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nWhen this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, it gets +2/+2 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

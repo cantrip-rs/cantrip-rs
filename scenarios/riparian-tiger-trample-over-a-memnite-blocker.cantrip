@@ -1,0 +1,44 @@
+# Riparian Tiger (4/4 trample) is cast on turn 1 with Black Lotus, Mox Emerald and Forest ({3}{G}{G}); it enters with two energy. On turn
+# 3 Bot1 accepts the {E}{E} payment (6/6 trample), and Bot2's Memnite (1/1) blocks: 5 damage tramples over to Bot2 (15) (CR 702.19b,
+# 510.1c, 603.2, 118.12).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Riparian Tiger
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Riparian Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Riparian Tiger)
+Bot1.Accept
+Bot2.Block(Memnite > Riparian Tiger)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Energy = 0
+Bot1.Battlefield.Riparian Tiger.Power = 6
+Bot1.Battlefield.Riparian Tiger.Toughness = 6
+Bot2.Graveyard = Memnite
