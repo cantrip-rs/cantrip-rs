@@ -1,0 +1,39 @@
+# Artisan's Sorrow: same destroy line. Bot1 keeps Mountain and Plains both on top, Mountain first, so Mountain is the top card.
+
+[Bot1 Deck]
+Black Lotus
+Artisan's Sorrow
+Forest
+Island x4
+Lightning Bolt
+Mountain
+Plains
+Forest
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Artisan's Sorrow.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Plains | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot1.Library.Top = Mountain
