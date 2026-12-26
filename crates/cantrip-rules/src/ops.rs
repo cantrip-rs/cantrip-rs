@@ -5425,7 +5425,7 @@ pub fn reselect_targets_at_random(cx: &mut Cx, of: Target, allowed: &dyn Fn(&dyn
             .into_iter()
             // One instance of "target" can't have it twice (CR 115.3).
             .filter(|&t| !(0..changed.len()).any(|other| other != slot && spec_of[other] == spec_of[slot] && changed[other] == t))
-            .filter(|&t| allowed(&*cx, t) && fits_together(cx, &item, &changed, slot, &spec, t))
+            .filter(|&t| allowed(&*cx, t) && fits_together(&cx.reader(), &item, &changed, slot, &spec, t))
             .collect();
         if !pool.is_empty() {
             changed[slot] = pool[cantrip_api::Game::choose_at_random(cx, pool.len())];
