@@ -1,0 +1,41 @@
+# Phyrexian Prowler, {3}{B} 3/3, fading 3: "Remove a fade counter from this creature: This creature gets +1/+1 until end of turn."
+# Cast on turn 1 for {3}{B}: Black Lotus (BBB) and a Swamp. It has three counters. One removed on turn 1 makes it 4/4 with two
+# counters; the pump ends at the cleanup step, so on turn 2 it is a 3/3 again, and in turn 3's upkeep one more counter comes off.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Phyrexian Prowler
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Phyrexian Prowler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Phyrexian Prowler.Counters.Fade = 3
+? Bot1.Battlefield.Phyrexian Prowler.Power = 3
+Bot1.Battlefield.Phyrexian Prowler.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Prowler.Counters.Fade = 2
+? Bot1.Battlefield.Phyrexian Prowler.Power = 4
+? Bot1.Battlefield.Phyrexian Prowler.Toughness = 4
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Phyrexian Prowler.Power = 3
+? Bot1.Battlefield.Phyrexian Prowler.Toughness = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Phyrexian Prowler.Counters.Fade = 1
+
+[Expect]
+Bot1.Battlefield = Swamp; Phyrexian Prowler
+Bot1.Graveyard = Black Lotus
