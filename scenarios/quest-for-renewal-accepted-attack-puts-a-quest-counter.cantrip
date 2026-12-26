@@ -1,0 +1,47 @@
+# Quest for Renewal: Bot1's Grizzly Bears becomes tapped by attacking on Bot1's turn, a creature Bot1 controls, so the
+# may-trigger fires; Bot1 accepts and the enchantment gets one quest counter (CR 508.1f, 701.26a, 603.2). Bot2 takes 2 (CR 510.2).
+
+[Bot1 Deck]
+Forest x3
+Quest for Renewal
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Quest for Renewal.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Quest for Renewal.Counters.Quest = 1
+Bot2.Life = 18

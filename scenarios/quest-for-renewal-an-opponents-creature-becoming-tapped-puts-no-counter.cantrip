@@ -1,0 +1,54 @@
+# Quest for Renewal: the trigger is for a creature YOU control becoming tapped (CR 603.2, 701.26a). Bot2's Ornithopter attacks
+# Bot1 on turn 4 while Bot1's Quest for Renewal is out: it becomes tapped, but Bot1 does not control it, so no trigger and no
+# quest counter, so no may-prompt is offered to Bot1 (refused with "! Bot1.Accept" after the attack).
+
+[Bot1 Deck]
+Forest
+Forest
+Quest for Renewal
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Quest for Renewal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Quest for Renewal.Counters.Quest = (absent)
