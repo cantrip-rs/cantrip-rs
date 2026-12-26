@@ -1,0 +1,59 @@
+# Artificial Evolution changes Faerie to Goblin in the text of the Malleable Impostor spell (CR 612.1): as a copy of Bot2's
+# Memnite it is a Goblin Shapeshifter in addition to its other types. A second one, with Shapeshifter changed to Goblin, is
+# a Faerie Goblin.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Malleable Impostor x2
+Artificial Evolution x2
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Malleable Impostor.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Malleable Impostor)
+Bot1.Modes(Faerie)
+Bot1.Modes(Goblin)
+Bot1.Accept
+[Bot1.Main2]
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin; Shapeshifter
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Malleable Impostor.Cast
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Malleable Impostor)
+Bot1.Modes(Shapeshifter)
+Bot1.Modes(Goblin)
+Bot1.Accept
+[Bot1.End]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite#2.Subtypes = Construct; Faerie; Goblin
