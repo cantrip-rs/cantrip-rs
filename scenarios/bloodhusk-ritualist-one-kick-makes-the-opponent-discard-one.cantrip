@@ -1,0 +1,45 @@
+# Bloodhusk Ritualist {2}{B} kicked once. With its trigger on the stack Bot2 kills it with Shock; the trigger still knows it
+# was kicked once (CR 608.2h) and Bot2 discards one card of its choice.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Mox Jet x2
+Bloodhusk Ritualist
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Bloodhusk Ritualist.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Bloodhusk Ritualist)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Bloodhusk Ritualist
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Hill Giant)
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Shock
+Stack.Count = 0

@@ -1,0 +1,41 @@
+# Bloodhusk Ritualist {2}{B} kicked twice, {B} each (CR 702.33c), with three players: its controller is no legal target, and
+# the chosen opponent, Bot3, discards two cards of its choice. Bot2 discards nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Bloodhusk Ritualist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Hill Giant
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Bloodhusk Ritualist.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Hill Giant; Craw Wurm)
+
+[Expect]
+Bot3.Graveyard = Craw Wurm; Hill Giant
+Bot2.Hand.Count = 7
+Stack.Count = 0

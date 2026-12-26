@@ -1,0 +1,8 @@
+{
+  "name": "Bloodhusk Ritualist",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Multikicker {B} (You may pay an additional {B} any number of times as you cast this spell.)\nWhen this creature enters, target opponent discards a card for each time it was kicked."
+}
