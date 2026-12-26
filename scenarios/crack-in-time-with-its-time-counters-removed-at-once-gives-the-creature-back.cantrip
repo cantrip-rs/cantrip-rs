@@ -1,0 +1,46 @@
+# "Until this enchantment leaves the battlefield" (CR 610.3): Vampire Hexmage takes Crack in Time's three time counters off,
+# vanishing sacrifices it (CR 702.63a), and the Memnite it exiled as it entered returns to Bot2 in that same turn.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Vampire Hexmage
+Black Lotus
+Mox Pearl
+Crack in Time
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crack in Time.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Crack in Time)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Graveyard = Crack in Time; Vampire Hexmage; Black Lotus
+Bot2.Battlefield = Memnite
+Exile.Count = 0

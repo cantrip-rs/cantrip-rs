@@ -1,0 +1,62 @@
+# Crack in Time, vanishing 3 (CR 702.63a), and "When this enchantment enters and at the beginning of your first main phase, exile target
+# creature an opponent controls until this enchantment leaves the battlefield." Ornithopter is cast on turn 1 with Mox Pearl and Mox Jet,
+# leaving Black Lotus for turn 3. Crack in Time is cast on turn 3 for {3}{W} from Black Lotus (white) and Mox Pearl. Its entry trigger exiles
+# Bot2's Memnite#1; on turn 5 the first-main trigger exiles the second, the only legal target. Counters go 3 -> 2 (turn 5) -> 1 (turn 7) -> 0
+# (turn 9), so it is sacrificed at the turn-9 upkeep and both Memnites return to Bot2's battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Crack in Time
+Ornithopter
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Crack in Time.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Bot1.Battlefield.Crack in Time.Counters.Time = 3
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+? Bot1.Battlefield.Crack in Time.Counters.Time = 2
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Ornithopter
+Bot1.Graveyard = Crack in Time; Black Lotus
+Bot2.Battlefield = Memnite; Memnite
+Exile =
