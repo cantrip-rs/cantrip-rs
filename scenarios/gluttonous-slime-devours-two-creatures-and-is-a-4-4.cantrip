@@ -1,0 +1,52 @@
+# Gluttonous Slime devour 1 (CR 702.82a): Bot1 sacrifices both Grizzly Bears and Llanowar Elves as it enters. Each one counts
+# once, so Slime enters with two +1/+1 counters and is a 4/4 (not a 2/2 with one counter per creature's power).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Llanowar Elves
+Black Lotus
+Gluttonous Slime
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gluttonous Slime.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gluttonous Slime.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Gluttonous Slime.Power = 4
+Bot1.Battlefield.Gluttonous Slime.Toughness = 4
+# The graveyard lists the most recent first, and the order of the two sacrifices is not the point: check the count and
+# that neither creature is still on the battlefield.
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Llanowar Elves = (absent)
