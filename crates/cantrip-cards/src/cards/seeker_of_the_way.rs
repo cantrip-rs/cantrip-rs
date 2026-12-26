@@ -9,13 +9,9 @@ pub static CARD: CardDef = CardDef {
         triggers::PROWESS,
         triggered(
             triggers::NONCREATURE_SPELL_YOU_CAST,
-            gains_lifelink,
+            effects::this_gains_lifelink,
             "Whenever you cast a noncreature spell, this creature gains lifelink until end of turn.",
         ),
     ],
     ..oracle::SEEKER_OF_THE_WAY
 };
-
-fn gains_lifelink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::this_gains_until_end_of_turn(g, item, Keyword::Lifelink)
-}

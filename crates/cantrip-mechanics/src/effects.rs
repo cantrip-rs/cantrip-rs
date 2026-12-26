@@ -6460,6 +6460,12 @@ pub fn this_gains_indestructible(g: &mut dyn Game, item: &StackItem) -> Result<(
     this_gains_until_end_of_turn(g, item, Keyword::Indestructible)
 }
 
+/// "This creature gains lifelink until end of turn" (CR 702.15b): `this_gains_until_end_of_turn` for lifelink. Cabal Initiate,
+/// Cult Healer, Seeker of the Way and Aang, the Last Airbender print it.
+pub fn this_gains_lifelink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gains_until_end_of_turn(g, item, Keyword::Lifelink)
+}
+
 /// "`target` gains hexproof and indestructible until end of turn" (CR 702.11b, 702.12b, 611.2a): both keywords from one
 /// effect, a layer 6 change for the rest of the turn. Invasion of Gobakhan's Lightshield Array, Spectacular Spider-Man,
 /// Restoration Magic and Defend the Rider print it.

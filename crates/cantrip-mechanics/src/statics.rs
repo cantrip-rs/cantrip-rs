@@ -436,6 +436,18 @@ pub fn source_has_threshold(q: &dyn LayerQuery, source: ObjectId) -> bool {
     state.graveyard_cards(state.obj(source).controller).count() >= 7
 }
 
+/// "Enchanted creature ... as long as there are seven or more cards in your graveyard" (CR 207.2c, 604.1, 613.1f): the creature the
+/// source is attached to, while the source's controller has threshold. Aboshan's Desire, Kamahl's Desire and Patriarch's Desire print it.
+pub fn attached_creature_with_threshold(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    crate::attach::attached_object(q, source, affected, so_far) && source_has_threshold(q, source)
+}
+
+/// "[It] is black" (CR 105.3, layer 5): the object is black and no other colour, read through the source's own text (CR 612).
+/// Eaten by Piranhas' "Enchanted creature is black" and the Possessed creatures' "this creature ... is black" print it.
+pub fn is_black(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    chars.colors = view.words(source).colors(ColorSet::of(Color::Black));
+}
+
 /// "Descend N - This creature has/gets ... as long as there are N or more permanent cards in your graveyard" (CR 207.2c, 604.1,
 /// 611.3a) as a static ability's `StaticDef::affects`: only the source itself, and only while its controller's graveyard holds N or
 /// more permanent cards (CR 110.4a; never tokens), each judged as the layers make it, asked again whenever characteristics are

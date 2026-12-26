@@ -61,6 +61,13 @@ pub fn this_cant_block_power_two_or_greater(q: &dyn Query, source: ObjectId, blo
     source != blocker || q.chars(attacker).power.unwrap_or(0) < 2
 }
 
+/// "This creature can't block as long as there are seven or more cards in your graveyard" (CR 509.1b, 207.2c) as a
+/// `CardDef::block_rules` entry: the source may not block while its controller has threshold, asked as blockers are declared.
+/// Childhood Horror and Frightcrawler print it.
+pub fn this_cant_block_while_threshold(q: &dyn Query, source: ObjectId, blocker: ObjectId, _: ObjectId) -> bool {
+    blocker != source || !crate::threshold(q, q.controller(source))
+}
+
 /// "Creatures with power less than this creature's power can't block it" (CR 509.1b): of a possible block with the source as
 /// the attacker, the blocker's power must be at least its own, both as they are as blockers are declared. A block that has been
 /// made stands if powers change afterwards, since this is only asked when blocks are declared. Formation Breaker and Elusive

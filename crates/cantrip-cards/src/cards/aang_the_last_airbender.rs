@@ -8,7 +8,7 @@ pub static CARD: CardDef = CardDef {
             .targets(&[up_to_one(targets::other_nonland_permanent_filter)]),
         triggered(
             when_asked(EventMask::SPELL_CAST, triggers::subtype_spell_you_cast::<{ lands::sub(Subtype::Lesson) }>),
-            |g, item| effects::this_gains_until_end_of_turn(g, item, Keyword::Lifelink),
+            effects::this_gains_lifelink,
             "Whenever you cast a Lesson spell, Aang gains lifelink until end of turn.",
         ),
     ],
