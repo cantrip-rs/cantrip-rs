@@ -424,7 +424,8 @@ fn untapped_entry_of_kind<const WHICH: u8>(q: &dyn Query, proposal: &Proposal) -
     (z.to.is(ZoneKind::Battlefield) && !z.tapped && kind).then_some(z.controller)
 }
 
-fn opponents_enter_tapped_applies<const WHICH: u8>(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+/// The condition of `opponents_enter_tapped`, also for an effect that lasts a while (CR 611.2): Cone of Cold's "until your next turn".
+pub fn opponents_enter_tapped_applies<const WHICH: u8>(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     untapped_entry_of_kind::<WHICH>(q, proposal).is_some_and(|controller| controller != asker.controller)
 }
 
