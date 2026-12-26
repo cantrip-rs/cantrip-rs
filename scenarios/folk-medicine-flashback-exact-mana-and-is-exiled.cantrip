@@ -1,0 +1,46 @@
+# Folk Medicine, cast from hand on turn 1 with two Memnites (Bot1 to 22), is flashed back on turn 3 for exactly {1}{W}: Mox Pearl and Mox Sapphire
+# are the only sources tapped, and the pool is empty afterwards. Bot2's Memnite is not counted, so Bot1 gains 2 more and goes to 24.
+# Folk Medicine is then exiled.
+
+[Bot1 Deck]
+Folk Medicine
+Memnite
+Memnite
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Folk Medicine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Folk Medicine.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Folk Medicine
+Bot1.Life = 24
