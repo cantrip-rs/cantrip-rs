@@ -1,7 +1,7 @@
 //! Kicker and multikicker (CR 702.33): an optional additional cost, paid once or any number of times. The cost and the
 //! count of payments (`Obj::kicked`) are the core's (`CardDef::kicker`); what a card does with them is its own, except
-//! "enters with a counter for each time it was kicked" (CR 702.33d, 614.1c), which Batroc, the Leaper (+1/+1) and
-//! Everflowing Chalice (charge) print.
+//! what several cards print: "enters with a counter for each time it was kicked" (CR 702.33d, 614.1c), which Batroc, the Leaper (+1/+1)
+//! and Everflowing Chalice (charge) print, "if this creature was kicked, it enters with N +1/+1 counters on it" and "... and with [keyword]".
 //!
 //! "Kicker [cost 1] and/or [cost 2]" (CR 702.33b) is a `kicker` and an `and_or` beside it; `with_first` and `with_second` say which
 //! was paid (CR 702.33f). Illuminate prints it.
@@ -15,6 +15,26 @@ use cantrip_api::*;
 pub fn enters_with_counters<const KIND: usize>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     entering.counters[KIND] += g.obj(entering.object).kicked as i32;
     Ok(())
+}
+
+/// "If this creature was kicked, it enters with `N` +1/+1 counters on it" (CR 702.33d, 614.1c), for a single kicker: it was kicked
+/// at most once, and an object put onto the battlefield without being cast was never kicked and enters bare. Gnarlid Colony and
+/// Academy Drake print it with two, Baloth Gorger with three, Cragplate Baloth with four and Ardent Soldier with one.
+pub fn enters_with_plus_one_counters_if_kicked<const N: i32>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    if g.obj(entering.object).kicked > 0 {
+        entering.counters[CounterKind::PlusOne as usize] += N;
+    }
+    Ok(())
+}
+
+/// "If this creature was kicked, it enters with ... and with [keyword]" (CR 702.33d, 613.1f), as the creature's static ability: `KEYWORDS`
+/// (`Keywords::of(..).0`) are its own while it has been kicked, which is for as long as it stays on the battlefield (a card that returns
+/// is a new object, kicked only if cast again). Duskwalker (fear), Faerie Squadron (flying), Benalish Lancer (first strike) and Kavu Titan
+/// (trample) print it.
+pub fn keywords_if_kicked<const KEYWORDS: u128>(q: &dyn LayerQuery, this: ObjectId, chars: &mut Chars) {
+    if q.state().obj(this).kicked > 0 {
+        chars.keywords = Keywords(chars.keywords.0 | KEYWORDS);
+    }
 }
 
 /// A kicker whose cost is not mana (CR 702.33a: "Kicker - Sacrifice an artifact or creature"), a card's `optional_cost`.
