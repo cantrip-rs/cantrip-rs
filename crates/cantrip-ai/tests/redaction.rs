@@ -1134,6 +1134,46 @@ fn a_world_deals_anew_a_face_down_creature_whose_attack_kept_it_as_declared() {
     assert_eq!(declared(&world), real, "the world's attacker as declared is the real one's: nothing of its face");
 }
 
+/// The faces of `player`'s face-down permanents, in the order they entered.
+fn face_down_names(game: &Game, player: PlayerId) -> Vec<&'static str> {
+    let s = &game.state;
+    s.battlefield().iter().filter(|&&id| s.obj(id).face_down && s.obj(id).owner == player).map(|&id| game.cards.get(s.obj(id).card).name).collect()
+}
+
+/// Cards seen in a graveyard or on the battlefield, exiled in a face-down pile, shuffled and put face down onto the battlefield (CR
+/// 406.3, 701.24a, 708.5): the opponent knows which cards they are and not which is which, so its worlds hold them in either order -
+/// beside a library card nobody has seen (Jeskai Infiltrator) as any card that library may hold - and its owner's worlds as they are.
+#[test]
+fn which_card_of_a_shuffled_pile_is_which_is_not_in_the_opponents_worlds() {
+    let conscription = include_str!("../../../scenarios/ghastly-conscription-manifests-the-creature-cards-of-the-target-players-graveyard-shuffled.cantrip");
+    let infiltrator = include_str!("../../../scenarios/jeskai-infiltrator-alone-is-unblockable-and-hides-among-two-manifested-cards.cantrip");
+    // Who owns the pile is not who looks: in the first, Bot2 is the owner and Bot1 the one who manifested it.
+    for (text, stop, owner, known) in [
+        (conscription, "[T4 Bot2.Main1]", PlayerId(1), &["Memnite", "Ornithopter"][..]),
+        (infiltrator, "[T3 Bot1.Main2]", PlayerId(0), &["Jeskai Infiltrator"][..]),
+    ] {
+        let game = handed_over(&format!("{}{stop}\n[Handover {}.Pass]\n", text.split(stop).next().unwrap(), &stop[4..8]));
+        let real = face_down_names(&game, owner);
+        assert_eq!(real.len(), 2);
+        let deal = |seat: PlayerId, seed: u64| {
+            let mut world = game.fork_for_search();
+            world.reseed(seed);
+            determinize(&mut world, &Knowledge::of(&game, seat), seat, InfoMode::Decklist, prior(), &mut Rng::new(seed));
+            face_down_names(&world, owner)
+        };
+        let mut places = [0; 2];
+        for seed in 0..32 {
+            let names = deal(PlayerId(1), seed);
+            for card in known {
+                assert_eq!(names.iter().filter(|n| *n == card).count(), 1, "{names:?} of {real:?}");
+            }
+            places[names.iter().position(|n| *n == known[0]).unwrap()] += 1;
+            assert_eq!(deal(PlayerId(0), seed), real, "who controls them may look at them");
+        }
+        assert!(places.iter().all(|&n| n > 0), "{} is always the same permanent: {places:?}", known[0]);
+    }
+}
+
 /// Bot1's face-down Ainok Tracker (cast by morph, CR 702.37c), a non-Human 2/2 it owns, with Cubwarden mutated on top of
 /// it (CR 702.140c): the merged permanent is face up (CR 731.2e), but its own card stays face down under Cubwarden, and Bot2
 /// has never seen what it is. Bot1 then has priority in its main phase.

@@ -239,8 +239,25 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
         }).collect()
     };
     let mut shown: HashSet<ObjectId> = HashSet::new();
+    // The permanents put onto the battlefield face down out of a face-down pile that was exiled and shuffled (CR 406.3, 701.24a:
+    // Ghastly Conscription, Jeskai Infiltrator, Expose the Culprit), by the record that finished the pile, and those turned face up since.
+    let mut piled: HashMap<ObjectId, u32> = HashMap::new();
+    let mut pile: Option<(u32, bool)> = None;
     for record in &game.log {
         match record.event {
+            Event::ZoneChange { to, .. } if to.is(ZoneKind::Exile) => pile = Some((record.serial, false)),
+            Event::ChosenAtRandom { .. } => pile = pile.map(|(serial, _)| (serial, true)),
+            Event::ZoneChange { old, new, from, to, .. } if from.is(ZoneKind::Exile) && to.is(ZoneKind::Battlefield) => {
+                if let Some((serial, true)) = pile
+                    && s.obj(old).face_down
+                    && s.obj(new).face_down
+                {
+                    piled.insert(new, serial);
+                }
+            }
+            Event::TurnedFaceUp { permanent, .. } => {
+                piled.remove(&permanent);
+            }
             Event::Revealed { card, .. } => {
                 shown.insert(card);
             }
@@ -270,6 +287,8 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
     let mut unplaced: Vec<ObjectId> = Vec::new();
     let mut accounted: BTreeMap<(PlayerId, Origin), Vec<CardId>> = BTreeMap::new();
     let mut rows: Vec<ObjectId> = Vec::new();
+    // The face-down permanents of one shuffled pile and one owner: the seat may know which cards they are, not which is which.
+    let mut mixed: BTreeMap<(u32, PlayerId), Vec<ObjectId>> = BTreeMap::new();
     for id in s
         .zones
         .iter()
@@ -285,6 +304,15 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
         }
         if !component {
             rows.push(id);
+            // Whose card each is, is public (Jeskai Infiltrator's ruling). A commander is told by its designation (CR 903.3).
+            if let Some(&serial) = piled.get(&id)
+                && dealt(o.owner)
+                && o.commander_id.is_none()
+                && !shown.contains(&id)
+                && !sees(id)
+            {
+                mixed.entry((serial, o.owner)).or_default().push(id);
+            }
         }
         let mut chain = vec![id];
         let mut root = id;
@@ -551,6 +579,17 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
                 }
             }
             game.rebind_hidden(&u.chain, card);
+        }
+    }
+    // The cards of a shuffled pile lie under its face-down permanents in an order nobody but who may look at them knows. The rows
+    // they became from, which the seat saw, keep their cards: only which permanent each is now is dealt again.
+    for ids in mixed.values() {
+        let mut cards: Vec<CardId> = ids.iter().map(|&id| game.state.obj(id).card).collect();
+        cards.sort();
+        shuffle(&mut cards, rng);
+        for (&id, card) in ids.iter().zip(cards) {
+            changed |= game.state.obj(id).card != card;
+            game.rebind_hidden(&[id], card);
         }
     }
     // When an object arrived is the seat's to know only if an event records the arrival; one whose move no event
