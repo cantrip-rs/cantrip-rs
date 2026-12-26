@@ -1,0 +1,51 @@
+# "−8: Exile the top ten cards of your library. Put all artifact cards from among them onto the battlefield." Refused at 7 loyalty on turn 3;
+# Teyo, Lightshield Expert's counter makes it exactly 8. Sol Ring and Ornithopter, the first and the tenth of the ten cards, are put onto the
+# battlefield; the eight others stay exiled, and Mox Pearl, the eleventh, is still in the library.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Master of the Bridge
+Black Lotus
+Teyo, Lightshield Expert
+Forest
+Island
+Sol Ring
+Island x5
+Grizzly Bears
+Lightning Bolt
+Island
+Ornithopter
+Mox Pearl
+Island x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Master of the Bridge.Cast
+Bot1.Battlefield.Tezzeret, Master of the Bridge.Activate(Ability: deals X damage)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tezzeret, Master of the Bridge.Activate(Ability: top ten; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Tezzeret, Master of the Bridge)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tezzeret, Master of the Bridge.Counters.Loyalty = 8
+Bot1.Battlefield.Tezzeret, Master of the Bridge.Activate(Ability: top ten)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Teyo, Lightshield Expert; Sol Ring; Ornithopter
+Bot1.Exile.Grizzly Bears.Power = 2
+Bot1.Exile.Lightning Bolt.Colors = Red
+Bot1.Library.Top = Mox Pearl
+Bot1.Library.Count = 3

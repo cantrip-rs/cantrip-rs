@@ -1,0 +1,49 @@
+# "+2: Tezzeret deals X damage to each opponent, where X is the number of artifacts you control. You gain X life." With two artifacts, and one
+# of Bot2's that doesn't count, Bot2 and Bot3 are each dealt 2 and Bot1 gains 2 once.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Master of the Bridge
+Mox Ruby
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Master of the Bridge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Tezzeret, Master of the Bridge.Activate(Ability: deals X damage)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Tezzeret, Master of the Bridge.Counters.Loyalty = 7

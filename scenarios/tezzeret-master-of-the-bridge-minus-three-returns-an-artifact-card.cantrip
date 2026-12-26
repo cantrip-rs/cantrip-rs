@@ -1,0 +1,42 @@
+# "−3: Return target artifact card from your graveyard to your hand." Lightning Bolt in the same graveyard and the Black Lotus in Bot2's are no
+# legal targets; Mox Ruby, which Shatter destroyed, comes back.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Master of the Bridge
+Mox Ruby
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Shatter
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Master of the Bridge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Ruby)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tezzeret, Master of the Bridge.Activate(Bot1.Graveyard.Lightning Bolt; Ability: Return target)
+! Bot1.Battlefield.Tezzeret, Master of the Bridge.Activate(Bot2.Graveyard.Black Lotus; Ability: Return target)
+Bot1.Battlefield.Tezzeret, Master of the Bridge.Activate(Bot1.Graveyard.Mox Ruby; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp; Island; Island; Mox Ruby
+Bot1.Graveyard = Black Lotus; Black Lotus; Lightning Bolt
+Bot1.Battlefield.Tezzeret, Master of the Bridge.Counters.Loyalty = 2

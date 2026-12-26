@@ -1,0 +1,60 @@
+# "Creature and planeswalker spells you cast have affinity for artifacts." With three artifacts Air Elemental, {3}{U}{U}, costs {U}{U}:
+# refused with one Island on turn 3, cast with two on turn 5. The sorcery Concentrate, {2}{U}{U}, is refused with the same two on turn 7.
+# Teyo, the Shieldmage, a planeswalker spell of {2}{W}, still needs its {W}, though there are more artifacts than generic mana (the 2019
+# ruling): refused with only Islands on turn 9, cast with one Plains on turn 11.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tezzeret, Master of the Bridge
+Ornithopter
+Ornithopter
+Memnite
+Air Elemental
+Island
+Island
+Concentrate
+Teyo, the Shieldmage
+Plains
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tezzeret, Master of the Bridge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Air Elemental.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Air Elemental.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Air Elemental.Power = 4
+[T7 Bot1.Main1]
+! Bot1.Hand.Concentrate.Cast(Mana: short)
+[T9 Bot1.Main1]
+! Bot1.Hand.Teyo, the Shieldmage.Cast(Mana: short)
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Teyo, the Shieldmage.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Teyo, the Shieldmage.Counters.Loyalty = 5
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = false
