@@ -1,0 +1,52 @@
+# -9: any number of red instant and sorcery cards from graveyard and library are exiled, the library is shuffled, they may be cast this
+# turn, and {R}{R}{R}{R}{R}{R} is added. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. Vorinclex,
+# Monstrous Raider doubles her starting loyalty: ten. Lightning Bolt comes from the graveyard and Shock from the library; Ponder and Hill
+# Giant may not be chosen. The shuffle is fixed to turn the library over, so its last card, a Forest, is drawn on turn 3.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Chandra, Heart of Fire
+Lightning Bolt
+Island
+Island
+Ponder
+Hill Giant
+Shock
+Island x20
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Chandra, Heart of Fire.Cast(Ability: Without paying)
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Battlefield.Chandra, Heart of Fire.Activate(Ability: Search your graveyard)
+! Bot1.Choose(Ponder)
+! Bot1.Choose(Hill Giant)
+Bot1.Choose(Lightning Bolt; Shock)
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Life = 12
+Bot1.Hand = Island; Forest
+Bot1.Battlefield.Chandra, Heart of Fire.Counters.Loyalty = 1
