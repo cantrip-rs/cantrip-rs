@@ -1,0 +1,70 @@
+# Druids' Repository: "Whenever a creature you control attacks, put a charge counter on this enchantment." (CR 508.3a, 122.1) and
+# "Remove a charge counter from this enchantment: Add one mana of any color." (CR 605.1a). Bot1 casts Grizzly Bears on turn 1
+# (Mox Emerald + Forest) and Druids' Repository on turn 3 for {1}{G}{G} (Mox Emerald, the turn-1 Forest, a new Forest). The Bears
+# attacks on turn 3 (counter 1) and turn 5 (counter 2). Bot2's own attack on turn 4 puts no counter on Bot1's enchantment.
+
+[Bot1 Deck]
+Grizzly Bears
+Forest
+Mox Emerald
+Druids' Repository
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Druids' Repository.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Druids' Repository.Counters.Charge = 1
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Druids' Repository.Counters.Charge = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Druids' Repository.Counters.Charge = 2
+
+[Expect]
+Bot1.Battlefield.Druids' Repository.Counters.Charge = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Druids' Repository.Types = Enchantment
