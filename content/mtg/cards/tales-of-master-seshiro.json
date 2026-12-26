@@ -1,0 +1,20 @@
+{
+  "name": "Tales of Master Seshiro",
+  "manaCost": "{4}{G}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI, II — Put a +1/+1 counter on target creature or Vehicle you control. It gains vigilance until end of turn.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+  "backFace": {
+    "name": "Seshiro's Living Legacy",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Enchantment Creature — Snake Warrior",
+    "power": 5,
+    "toughness": 5,
+    "oracleText": "Vigilance, haste",
+    "keywords": [
+      "Vigilance",
+      "Haste"
+    ]
+  }
+}
