@@ -1,0 +1,38 @@
+# Bot2's Merfolk Trickster makes the Avatar lose all abilities, the one that sets its power and toughness too: it is 0/0
+# and is put into the graveyard, though Bot1 has 24 life (CR 208.2a, 604.3, 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Goldmane
+Plains x44
+
+[Bot2 Deck]
+Mox Sapphire x2
+Merfolk Trickster
+Island x44
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Goldmane.Cast
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain 2 life)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain 2 life)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: Avatar)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Avatar Token.Toughness = 24
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk Trickster.Cast
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Avatar Token = (absent)
+Bot1.Battlefield.Count = 1

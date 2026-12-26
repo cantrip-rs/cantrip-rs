@@ -1,0 +1,46 @@
+# Bot2's Merfolk Trickster makes the Avatar lose all abilities, the one that sets its power and toughness too: the printed stars
+# are 0 (CR 208.2a), so under Bot1's Glorious Anthem the Avatar is 1/1, though Bot1 has 24 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Goldmane
+Glorious Anthem
+Plains x43
+
+[Bot2 Deck]
+Mox Sapphire x2
+Merfolk Trickster
+Island x44
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Goldmane.Cast
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain 2 life)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain 2 life)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: Avatar)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Avatar Token.Power = 25
+? Bot1.Battlefield.Avatar Token.Toughness = 25
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk Trickster.Cast
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Avatar Token.Power = 1
+Bot1.Battlefield.Avatar Token.Toughness = 1

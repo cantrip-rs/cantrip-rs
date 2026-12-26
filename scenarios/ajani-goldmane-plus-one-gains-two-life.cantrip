@@ -1,0 +1,24 @@
+# +1: Bot1 gains exactly 2 life and Bot2 none; Ajani goes from 4 loyalty to 5 (CR 119.3, 606.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Goldmane
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Goldmane.Cast
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain 2 life)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Ajani Goldmane.Counters.Loyalty = 5

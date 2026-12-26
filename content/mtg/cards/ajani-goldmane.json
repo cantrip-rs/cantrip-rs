@@ -1,0 +1,7 @@
+{
+  "name": "Ajani Goldmane",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Planeswalker — Ajani",
+  "loyalty": 4,
+  "oracleText": "+1: You gain 2 life.\n−1: Put a +1/+1 counter on each creature you control. Those creatures gain vigilance until end of turn.\n−6: Create a white Avatar creature token. It has \"This token's power and toughness are each equal to your life total.\""
+}

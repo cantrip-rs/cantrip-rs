@@ -1,0 +1,47 @@
+# -1 puts one +1/+1 counter on each creature Bot1 controls and gives those creatures vigilance until end of turn. Bot2's
+# creature and a creature cast afterwards get neither, and the counters stay when vigilance ends (CR 611.2a, 611.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Goldmane
+Memnite
+Ornithopter
+Shield Sphere
+Plains x41
+
+[Bot2 Deck]
+Memnite
+Island x46
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Goldmane.Cast
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain 2 life)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain vigilance)
+[T3 Bot1.Main2]
+Bot1.Hand.Shield Sphere.Cast
+[T3 Bot1.End]
+? Bot1.Battlefield.Ajani Goldmane.Counters.Loyalty = 4
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Shield Sphere.Keywords = Defender
+? Bot1.Battlefield.Shield Sphere.Toughness = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Keywords = Flying

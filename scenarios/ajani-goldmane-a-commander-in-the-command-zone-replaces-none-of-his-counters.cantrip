@@ -1,0 +1,47 @@
+# An emblem's replacement effect works from the command zone; a commander's there does not (CR 113.6, 114.4). With Pir,
+# Imaginative Rascal in the command zone, Ajani enters with 4 loyalty counters and his -1 puts one counter on Memnite. Once
+# Pir is on the battlefield, the -1 puts two.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Pir, Imaginative Rascal
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Goldmane
+Memnite
+Black Lotus
+Plains x42
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Goldmane.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Command = Pir, Imaginative Rascal
+? Bot1.Battlefield.Ajani Goldmane.Counters.Loyalty = 4
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain vigilance)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.Pir, Imaginative Rascal.Cast
+Bot1.Target(Bot1)
+Bot1.Decline
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain vigilance)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ajani Goldmane.Counters.Loyalty = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Pir, Imaginative Rascal.Counters.PlusOnePlusOne = 2
