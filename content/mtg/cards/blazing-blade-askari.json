@@ -1,0 +1,8 @@
+{
+  "name": "Blazing Blade Askari",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)\n{2}: This creature becomes colorless until end of turn."
+}
