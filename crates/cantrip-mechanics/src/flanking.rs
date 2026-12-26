@@ -7,8 +7,9 @@
 use crate::pump;
 use cantrip_api::*;
 
-/// Whether the creature has a flanking ability now (CR 702.25a), one it prints or one it was given, and has not lost.
-fn has_flanking(q: &dyn Query, creature: ObjectId) -> bool {
+/// Whether the creature has a flanking ability now (CR 702.25a), one it prints or one it was given, and has not lost. Knight of
+/// Valor ("each creature without flanking") and Telim'Tor ("creatures with flanking") ask it too.
+pub fn has_flanking(q: &dyn Query, creature: ObjectId) -> bool {
     q.chars(creature).abilities().any(|a| q.triggered_ability(a).is_some_and(|t| t.flanking))
 }
 
