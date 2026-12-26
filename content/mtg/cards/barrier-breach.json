@@ -1,0 +1,6 @@
+{
+  "name": "Barrier Breach",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Exile up to three target enchantments.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

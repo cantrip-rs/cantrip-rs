@@ -1,0 +1,66 @@
+# Barrier Breach {2}{G}: "Exile up to three target enchantments." Ornithopter, an artifact creature, and a Forest are refused; Bot2's Fastbond and Wild Growth are the targets. Disenchant destroys both in response: every target is illegal, so nothing is exiled and the spell goes to the graveyard (CR 608.2b).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Black Lotus
+Barrier Breach
+Disenchant x2
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Ornithopter
+Fastbond
+Wild Growth
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Barrier Breach.Cast
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Fastbond; Bot2.Battlefield.Wild Growth)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Fastbond)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Wild Growth)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Barrier Breach; Disenchant; Disenchant; Black Lotus
+Bot2.Graveyard = Wild Growth; Fastbond
+Exile =

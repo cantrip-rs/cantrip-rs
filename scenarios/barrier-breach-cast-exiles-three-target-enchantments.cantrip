@@ -1,0 +1,48 @@
+# Barrier Breach {2}{G}: "Exile up to three target enchantments." Three Fastbonds are cast with one green each: one on turn one, two on turn three; on turn five three Forests pay {2}{G} and all three Fastbonds are exiled.
+
+[Bot1 Deck]
+Forest x3
+Fastbond x3
+Barrier Breach
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Barrier Breach.Cast
+Bot1.Target(Bot1.Battlefield.Fastbond; Bot1.Battlefield.Fastbond#2; Bot1.Battlefield.Fastbond#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Barrier Breach
+Exile = Fastbond; Fastbond; Fastbond
+Bot1.Battlefield = Forest; Forest; Forest
+Bot1.Hand.Count = 2
