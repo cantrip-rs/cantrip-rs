@@ -1,0 +1,48 @@
+# Magical Hack changes "Mountain" to "Island" in Koth, Fire of Resistance's text (CR 612.2): his "-3" counts Bot1's two
+# Islands and not the Mountain, 2 damage to Craw Wurm.
+
+[Bot1 Deck]
+Koth, Fire of Resistance
+Black Lotus x3
+Magical Hack
+Mountain
+Island x17
+
+[Bot2 Deck]
+Craw Wurm
+Black Lotus x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Koth, Fire of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Koth, Fire of Resistance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Koth, Fire of Resistance.Activate(Bot2.Battlefield.Craw Wurm; Ability: damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Craw Wurm.Damage = 2
+Stack.Count = 0

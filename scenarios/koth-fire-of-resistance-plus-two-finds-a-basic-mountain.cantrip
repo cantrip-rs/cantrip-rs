@@ -1,0 +1,35 @@
+# Koth, Fire of Resistance, "+2: Search your library for a basic Mountain card, reveal it, put it into your hand, then
+# shuffle." Stomping Ground is a Mountain but not basic, and Forest is basic but no Mountain: neither can be found.
+
+[Bot1 Deck]
+Koth, Fire of Resistance
+Black Lotus x2
+Island x5
+Stomping Ground
+Forest
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Koth, Fire of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Koth, Fire of Resistance.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Stomping Ground)
+! Bot1.Search(Forest)
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Battlefield.Koth, Fire of Resistance.Counters.Loyalty = 6
+Bot1.Revealed = Mountain
+Bot1.Hand = Island; Island; Island; Island; Mountain
+Stack.Count = 0
