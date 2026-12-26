@@ -1,0 +1,8 @@
+{
+  "name": "Thunder-Thrash Elder",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Lizard Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)"
+}
