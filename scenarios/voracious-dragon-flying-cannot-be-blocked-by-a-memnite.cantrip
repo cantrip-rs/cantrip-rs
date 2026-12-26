@@ -1,0 +1,66 @@
+# Voracious Dragon devour 1 with no creature sacrificed: a plain 4/4 flier. Its enters trigger deals twice zero damage (Bot2 stays at 20).
+# On turn 5 Bot2's Memnite (no flying) cannot block it, so the 4 flying damage hits (20 to 16).
+# Paid with {3}{R}{R}: Black Lotus (RRR), Forest and Mox Emerald.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Goblin Piker
+Voracious Dragon
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Voracious Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose()
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Voracious Dragon > Bot2)
+! Bot2.Block(Memnite > Voracious Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Voracious Dragon.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Voracious Dragon.Power = 4
+Bot1.Battlefield.Voracious Dragon.Toughness = 4
+Bot2.Life = 16

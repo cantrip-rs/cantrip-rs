@@ -1,0 +1,46 @@
+# Artificial Evolution, cast on the Voracious Dragon spell, replaces Goblin with Elf in its text (CR 612.1), so its trigger counts the Elves
+# it devoured. It devours Llanowar Elves only and deals twice one, 2 damage, to Shield Sphere, a creature, which is any target too.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Llanowar Elves
+Shield Sphere
+Artificial Evolution
+Voracious Dragon
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Voracious Dragon.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Voracious Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot1.Target(Bot1.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Voracious Dragon.Power = 5
+Bot1.Battlefield.Shield Sphere.Damage = 2
+Bot2.Life = 20
