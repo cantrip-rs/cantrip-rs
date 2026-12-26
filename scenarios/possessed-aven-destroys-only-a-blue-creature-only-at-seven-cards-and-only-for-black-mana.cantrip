@@ -1,0 +1,118 @@
+# Possessed Aven with six cards in the graveyard has no activated ability. Opt makes the seventh card: the ability may target
+# Bot2's blue Merfolk of the Pearl Trident, not its red Raging Goblin nor the Aven itself, which is black now, and mana without
+# {B} can't pay for it. Bot2 exiles the graveyard with it on the stack: Possessed Aven is a 3/3 blue creature again, and the
+# ability still destroys the Merfolk of the Pearl Trident (CR 113.7a).
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Sol Ring
+Sol Ring
+Possessed Aven
+Opt
+Island x30
+
+[Bot2 Deck]
+Tormod's Crypt
+Mox Sapphire
+Mox Ruby
+Merfolk of the Pearl Trident
+Raging Goblin
+Island x2
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Possessed Aven.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Possessed Aven.Activate(Bot2.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Possessed Aven.Colors = Black
+! Bot1.Battlefield.Possessed Aven.Activate(Bot2.Battlefield.Merfolk of the Pearl Trident; Mana: short)
+! Bot1.Battlefield.Possessed Aven.Activate(Bot2.Battlefield.Raging Goblin)
+! Bot1.Battlefield.Possessed Aven.Activate(Bot1.Battlefield.Possessed Aven)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Possessed Aven.Activate(Bot2.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+? Stack.Count = 1
+? Bot1.Battlefield.Possessed Aven.Colors = Blue
+? Bot1.Battlefield.Possessed Aven.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Merfolk of the Pearl Trident; Tormod's Crypt
+Bot1.Battlefield.Possessed Aven.Tapped = true
+Bot2.Battlefield.Raging Goblin.Power = 1
