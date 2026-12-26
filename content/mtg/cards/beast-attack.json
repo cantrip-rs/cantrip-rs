@@ -1,0 +1,6 @@
+{
+  "name": "Beast Attack",
+  "manaCost": "{2}{G}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Create a 4/4 green Beast creature token.\nFlashback {2}{G}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
