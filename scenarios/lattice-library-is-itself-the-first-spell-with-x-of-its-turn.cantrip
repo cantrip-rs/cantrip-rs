@@ -1,0 +1,38 @@
+# Lattice Library: "your first spell with {X} in its mana cost each turn". Bot1 casts the Library itself with X = 1 and then Nyxborn Hydra
+# (X = 0) in the same turn. The Library was the first such spell, though it was not on the battlefield to see it (the ruling), so the
+# Hydra makes no Fractal: the only one is from the Library entering.
+
+[Bot1 Deck]
+Lattice Library
+Nyxborn Hydra
+Mox Emerald x5
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Lattice Library.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fractal Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Battlefield.Mox Emerald#5.Activate
+Bot1.Hand.Nyxborn Hydra.Cast(X: 0)
+
+[Expect]
+Bot1.Battlefield.Fractal Token.Power = 1
+Bot1.Battlefield.Fractal Token#2 = (absent)
+Bot1.Battlefield.Nyxborn Hydra.Power = 0

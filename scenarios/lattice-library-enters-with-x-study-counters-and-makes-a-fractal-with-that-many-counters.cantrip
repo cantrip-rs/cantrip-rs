@@ -1,0 +1,46 @@
+# Lattice Library cast with X = 2 (four Moxen, {2}{G}{G}) enters with two study counters (CR 614.1c, 107.3). Its enters
+# trigger makes a 0/0 Fractal token and puts two +1/+1 counters on it: the Fractal is 2/2, and the library keeps its two study counters.
+
+[Bot1 Deck]
+Lattice Library
+Mox Emerald x4
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Lattice Library.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fractal Token.Power = 2
+
+[Expect]
+Bot1.Battlefield.Lattice Library.Types = Enchantment
+Bot1.Battlefield.Lattice Library.Counters.Study = 2
+Bot1.Battlefield.Fractal Token.Power = 2
+Bot1.Battlefield.Fractal Token.Toughness = 2
+Bot1.Battlefield.Fractal Token.Counters.PlusOnePlusOne = 2
