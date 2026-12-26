@@ -1,0 +1,35 @@
+# The 2006-09-25 ruling: "If two Paradox Hazes enchant the same player, they'll both trigger when that player's first
+# upkeep of the turn begins. The player will get two additional upkeep steps." Neither triggers in the added ones:
+# Phyrexian Arena triggers three times in turn 3.
+
+[Bot1 Deck]
+Black Lotus x3
+Paradox Haze x2
+Phyrexian Arena
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Arena.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Paradox Haze.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Paradox Haze.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot1.Hand.Count = 5

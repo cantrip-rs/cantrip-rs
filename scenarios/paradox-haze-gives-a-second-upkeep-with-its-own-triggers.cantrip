@@ -1,0 +1,33 @@
+# Paradox Haze: "At the beginning of enchanted player's first upkeep each turn, that player gets an additional upkeep
+# step after this step." Bot1 enchants itself. Phyrexian Arena triggers in both upkeeps of turn 3: two cards, two
+# life, and one more card in the one draw step.
+
+[Bot1 Deck]
+Black Lotus x2
+Paradox Haze
+Phyrexian Arena
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Arena.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Paradox Haze.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+? Bot1.Hand.Count = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 20

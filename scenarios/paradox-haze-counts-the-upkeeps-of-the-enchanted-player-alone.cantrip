@@ -1,0 +1,39 @@
+# With three players Bot1 enchants Bot3. Sulfuric Vortex deals 2 damage to each player at the beginning of that
+# player's upkeep: Bot2 has one upkeep in turn 2, Bot3 two in turn 3 and Bot1 one in turn 4.
+
+[Bot1 Deck]
+Black Lotus x2
+Paradox Haze
+Sulfuric Vortex
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sulfuric Vortex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Paradox Haze.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+[T3 Bot3.Main1]
+? Bot3.Life = 16
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Life = 18
+Bot3.Life = 16
