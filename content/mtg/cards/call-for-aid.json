@@ -1,0 +1,6 @@
+{
+  "name": "Call for Aid",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of all creatures target opponent controls until end of turn. Untap those creatures. They gain haste until end of turn. You can't attack that player this turn. You can't sacrifice those creatures this turn."
+}

@@ -1,0 +1,40 @@
+# Bot2 has no creature to take. "You can't attack that player this turn" holds all the same, for this turn only: Memnite, refused on turn 4
+# (Bot3 could be attacked), attacks Bot2 on turn 7.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Call for Aid
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Call for Aid.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Mox Emerald
