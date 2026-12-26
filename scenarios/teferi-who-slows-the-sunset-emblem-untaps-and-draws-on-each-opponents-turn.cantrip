@@ -1,0 +1,63 @@
+# Teferi, Who Slows the Sunset's -7, with the 8 loyalty Doubling Season gave him. In the untap steps of turns 2 and 3, Bot2's and Bot3's, Bot1's Mox Sapphire untaps, and Bot1 draws a card in each of their draw
+# steps; in its own turn 4 it draws only the one. Bot2 draws only its own card, and on Bot3's turn Bot2's Mox stays tapped.
+
+[Bot1 Deck]
+Black Lotus x3
+Doubling Season
+Mox Sapphire
+Teferi, Who Slows the Sunset
+Plains x1
+Plains x41
+
+[Bot2 Deck]
+Mox Ruby
+Sol Ring
+Island x5
+Island x40
+
+[Bot3 Deck]
+Swamp x7
+Swamp x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Teferi, Who Slows the Sunset.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Teferi, Who Slows the Sunset.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Emblems.Count = 1
+? Bot1.Library.Count = 40
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot1.Library.Count = 39
+? Bot2.Library.Count = 39
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+? Bot1.Library.Count = 38
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Library.Count = 37
+Bot2.Library.Count = 39
+Bot1.Battlefield.Teferi, Who Slows the Sunset.Counters.Loyalty = 1
