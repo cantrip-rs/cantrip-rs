@@ -1,0 +1,75 @@
+# Eater of Hope ({B}, Sacrifice another creature: Regenerate this creature): Black Lotus and four Swamps cast the 7-mana Eater on turn 7. On turn
+# 10 Bot2's Fell destroys it; Bot1 pays {B} from a fifth Swamp and sacrifices its second Boneknitter in response, so the shield saves the
+# Eater: tapped, with no damage. The Eater keeps flying, and the Boneknitter is in the graveyard with the Lotus.
+
+[Bot1 Deck]
+Eater of Hope
+Black Lotus
+Boneknitter
+Boneknitter
+Swamp x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Boneknitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Boneknitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Eater of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eater of Hope.Keywords = Flying
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Eater of Hope)
+? Stack.Count = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Eater of Hope.Activate(Ability: #1; Sacrifice: Boneknitter#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 10
+Bot1.Battlefield.Eater of Hope.Tapped = true
+Bot1.Battlefield.Eater of Hope.Damage = 0
+Bot1.Battlefield.Boneknitter#2 = (absent)
+Bot1.Graveyard.Count = 2
