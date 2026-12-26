@@ -1,0 +1,6 @@
+{
+  "name": "Fevered Convulsions",
+  "manaCost": "{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "{2}{B}{B}: Put a -1/-1 counter on target creature."
+}

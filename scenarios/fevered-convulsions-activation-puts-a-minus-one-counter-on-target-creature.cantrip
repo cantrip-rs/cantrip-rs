@@ -1,0 +1,59 @@
+# Fevered Convulsions: "{2}{B}{B}: Put a -1/-1 counter on target creature." (CR 602.2, 122.1.) Bot1 casts the enchantment on turn 1 for
+# {B}{B} (Mox Jet and Swamp). On turn 3 Black Lotus (BBB) and the Swamp pay {2}{B}{B} exactly; Bot2's Grizzly Bears (2/2) gets a -1/-1
+# counter and is a 1/1. Pool is empty after the payment.
+
+[Bot1 Deck]
+Fevered Convulsions
+Mox Jet
+Swamp
+Black Lotus
+Swamp
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fevered Convulsions.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fevered Convulsions.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Fevered Convulsions.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Battlefield.Fevered Convulsions.Types = Enchantment
