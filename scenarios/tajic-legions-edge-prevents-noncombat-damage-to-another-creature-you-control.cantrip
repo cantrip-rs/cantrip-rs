@@ -1,0 +1,55 @@
+# Tajic, Legion's Edge: "Prevent all noncombat damage that would be dealt to other creatures you control" (CR 615.1). On turn 2 Bot2's Lightning
+# Bolt (3 damage) targets Bot1's Ornithopter (0/2) and the damage is prevented, so the Ornithopter survives with no damage. On turn 4 Bot2's
+# second Bolt targets Tajic itself: Tajic is not "other", so the 3 damage is dealt and Tajic (3/2) dies.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Tajic, Legion's Edge
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tajic, Legion's Edge.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Damage = 0
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tajic, Legion's Edge)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Life = 20
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 2

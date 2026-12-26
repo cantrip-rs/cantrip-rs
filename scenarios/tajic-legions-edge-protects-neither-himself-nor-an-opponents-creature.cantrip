@@ -1,0 +1,54 @@
+# Tajic, Legion's Edge: "Prevent all noncombat damage that would be dealt to other creatures you control" (CR 615.1). On turn 5 Bot1's
+# Pyroclasm deals 2 to each creature. Bot1's Grizzly Bears (2/2) are protected and live, though Tajic (3/2), not one of the "other"
+# creatures, dies at the same moment, and so do Bot2's Bears.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Tajic, Legion's Edge
+Mox Emerald
+Forest
+Grizzly Bears
+Pyroclasm
+Mox Ruby
+Mountain
+Island x30
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tajic, Legion's Edge.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Damage = 0
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Tajic, Legion's Edge; Pyroclasm; Black Lotus
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 2

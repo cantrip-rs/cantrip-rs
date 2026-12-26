@@ -1,0 +1,59 @@
+# Tajic, Legion's Edge: "{R}{W}: Tajic gains first strike until end of turn." On turn 3 three red mana do not pay it, and on turn 5 three
+# white mana do not either (the other Mox pays for a Steel Wall each time). On turn 7 a red and a white one do, and on turn 8 first strike
+# is gone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Tajic, Legion's Edge
+Black Lotus
+Mox Ruby
+Steel Wall
+Steel Wall
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tajic, Legion's Edge.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Tajic, Legion's Edge.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Tajic, Legion's Edge.Activate(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tajic, Legion's Edge.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tajic, Legion's Edge.Keywords = FirstStrike; Haste
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Tajic, Legion's Edge.Keywords = Haste
+
+[Expect]
+Turn = 8

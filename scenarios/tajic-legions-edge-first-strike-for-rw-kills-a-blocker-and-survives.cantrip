@@ -1,0 +1,59 @@
+# Tajic, Legion's Edge ({1}{R}{W}, 3/2 haste; "{R}{W}: Tajic gains first strike until end of turn"; CR 702.7). On turn 3 Bot2's Grizzly Bears
+# (2/2) blocks Tajic. Mountain (R) and Mox Pearl (W) pay {R}{W} exactly (pool empty). First strike kills the Bears before it deals damage, so Tajic survives. On turn 5 Tajic has only haste: the first strike ended.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Tajic, Legion's Edge
+Mountain
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tajic, Legion's Edge.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tajic, Legion's Edge > Bot2)
+Bot2.Block(Grizzly Bears > Tajic, Legion's Edge)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tajic, Legion's Edge.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tajic, Legion's Edge.Power = 3
+? Bot1.Battlefield.Tajic, Legion's Edge.Toughness = 2
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Tajic, Legion's Edge.Keywords = FirstStrike; Haste
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Tajic, Legion's Edge.Keywords = Haste
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Tajic, Legion's Edge.Power = 3
+Bot1.Battlefield.Tajic, Legion's Edge.Toughness = 2
+Bot1.Battlefield.Tajic, Legion's Edge.Keywords = Haste
