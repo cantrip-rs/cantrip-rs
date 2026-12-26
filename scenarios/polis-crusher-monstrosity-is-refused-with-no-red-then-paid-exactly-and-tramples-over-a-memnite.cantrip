@@ -1,0 +1,104 @@
+# Polis Crusher ({2}{R}{G}, 4/4 trample; monstrosity {4}{R}{G}). Turn 7: Mountain, two Forests and an Island cast it exactly. Turn 9: Mountain is spent on
+# Sol Ring (drawn that turn), so no red source is untapped. Sol Ring's two colourless, two Forests and two Islands make six mana with no red:
+# {4}{R}{G} is refused for colour (a mutant that asks for {4}{G}{G} would accept the same pool). Turn 11: Mountain, two Forests, one Island and Sol
+# Ring pay six exactly; Polis Crusher becomes 7/7 with three counters. It attacks Bot2, whose Memnite blocks: trample sends six through (20 -> 14).
+# A mutant without trample would deal no damage to Bot2.
+[Bot1 Deck]
+Forest
+Forest
+Mountain
+Polis Crusher
+Island
+Island
+Island
+Island
+Island
+Island
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Polis Crusher.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Polis Crusher.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Polis Crusher.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Polis Crusher.Monstrous = true
+Bot1.Attack(Polis Crusher > Bot2)
+Bot2.Block(Memnite > Polis Crusher)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Polis Crusher.Power = 7
+Bot1.Battlefield.Polis Crusher.Toughness = 7
+Bot1.Battlefield.Polis Crusher.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Polis Crusher.Monstrous = true
+Bot1.Mana =

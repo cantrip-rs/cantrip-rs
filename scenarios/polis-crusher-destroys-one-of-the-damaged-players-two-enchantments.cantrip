@@ -1,0 +1,108 @@
+# Polis Crusher, three players, monstrous. It deals combat damage to Bot2, who controls two enchantments and a Mox. Bot1's
+# own enchantment, Bot3's enchantment and Bot2's Mox are refused as targets; Bot2's Seal of Cleansing is chosen and Authority
+# stays.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 5; maximum 30
+Bot3: hand 2; maximum 30
+
+[Bot1 Deck]
+Polis Crusher
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Authority of the Consuls
+Island x20
+
+[Bot2 Deck]
+Authority of the Consuls
+Seal of Cleansing
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot3 Deck]
+Authority of the Consuls
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Polis Crusher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Authority of the Consuls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Polis Crusher.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Polis Crusher.Monstrous = true
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Seal of Cleansing.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Authority of the Consuls.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Polis Crusher > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1.Battlefield.Authority of the Consuls)
+! Bot1.Target(Bot3.Battlefield.Authority of the Consuls)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Seal of Cleansing)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Turn = 4
+
+[Expect]
+Bot2.Life = 13
+Bot2.Graveyard = Seal of Cleansing
+Bot2.Battlefield = Mox Pearl; Mox Pearl; Mox Pearl; Authority of the Consuls

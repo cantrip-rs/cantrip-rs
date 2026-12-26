@@ -1,0 +1,61 @@
+# Polis Crusher ({2}{R}{G}, 4/4 trample, protection from enchantments). On turn 5 Bot1 has four untapped lands (Mountain, Mox Ruby, two Plains) and no
+# green source: the cast is refused for colour. On turn 7 Forest and Mox Emerald come in; the cast is paid exactly with Mountain (R), Forest (G) and two
+# Plains, leaving Mox Ruby and Mox Emerald untapped. The pool is empty afterwards.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Mox Emerald
+Polis Crusher
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Polis Crusher.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Polis Crusher.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Polis Crusher.Power = 4
+Bot1.Battlefield.Polis Crusher.Toughness = 4
+Bot1.Battlefield.Polis Crusher.Monstrous = (absent)
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Mana =

@@ -1,0 +1,73 @@
+# Polis Crusher is cast on turn 7 (not monstrous). On turn 8 Bot2 casts Journey to Nowhere: its exile trigger cannot target Polis Crusher (protection from
+# enchantments), so it has no target and does nothing. On turn 9 Polis Crusher attacks Bot2 unblocked while not monstrous: Bot2 takes 4 (life 16) and
+# Journey to Nowhere is not destroyed, because the combat-damage trigger needs the creature to be monstrous.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Mox Emerald
+Polis Crusher
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Journey to Nowhere
+Plains x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Polis Crusher.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Journey to Nowhere.Cast
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Polis Crusher > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot1.Battlefield.Polis Crusher.Power = 4
+Bot1.Battlefield.Polis Crusher.Monstrous = (absent)
+Bot2.Graveyard =

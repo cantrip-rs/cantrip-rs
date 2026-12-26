@@ -1,0 +1,91 @@
+# Polis Crusher, monstrosity {4}{R}{G}. Cast on turn 7; the monstrosity is refused on the same turn with only two untapped sources (Mox Ruby and Mox Emerald,
+# four short of six). On turn 9 six sources are untapped and the ability is paid exactly (Mountain, Forest, two Plains, Mox Ruby, Mox Emerald): Polis
+# Crusher becomes 7/7 with three counters. It attacks Bot2 and deals 7 combat damage: its monstrous combat-damage trigger destroys Journey to Nowhere,
+# Bot2's only enchantment.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Mox Emerald
+Polis Crusher
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Journey to Nowhere
+Plains x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Polis Crusher.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Polis Crusher.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Journey to Nowhere.Cast
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Polis Crusher.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Polis Crusher > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13
+Bot1.Battlefield.Polis Crusher.Power = 7
+Bot1.Battlefield.Polis Crusher.Toughness = 7
+Bot1.Battlefield.Polis Crusher.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Polis Crusher.Monstrous = true
+Bot2.Graveyard = Journey to Nowhere
+Bot1.Mana =

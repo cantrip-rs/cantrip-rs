@@ -1,0 +1,11 @@
+{
+  "name": "Polis Crusher",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Cyclops",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample, protection from enchantments\n{4}{R}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhenever this creature deals combat damage to a player, if this creature is monstrous, destroy target enchantment that player controls.",
+  "keywords": [
+    "Trample"
+  ]
+}
