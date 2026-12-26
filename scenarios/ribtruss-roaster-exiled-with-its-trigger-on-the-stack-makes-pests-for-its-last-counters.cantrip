@@ -1,0 +1,45 @@
+# Ribtruss Roaster devours Ornithopter and Memnite and enters as a 5/5 with two counters. Bot1 exiles it with Swords to Plowshares (5 life)
+# with its end step trigger on the stack: the counters it last had count (its ruling, 2026-03-20), so two Pest tokens are created.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Memnite
+Mox Pearl
+Swords to Plowshares
+Ribtruss Roaster
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ribtruss Roaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Memnite)
+[T1 Bot1.End]
+? Bot1.Battlefield.Pest Token = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Ribtruss Roaster)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ribtruss Roaster = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 25
+Bot1.Battlefield.Pest Token#1.Power = 1
+Bot1.Battlefield.Pest Token#2.Power = 1
+Bot1.Battlefield.Pest Token#3 = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Ribtruss Roaster",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Troll Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Devour 1 (As this creature enters, you may sacrifice any number of creatures. This creature enters with that many +1/+1 counters on it.)\nAt the beginning of your end step, create a number of 1/1 black and green Pest creature tokens equal to the number of +1/+1 counters on this creature. They have \"When this token dies, you gain 1 life.\""
+}

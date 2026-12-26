@@ -1,0 +1,47 @@
+# Ribtruss Roaster devour 1 (CR 702.82a): Bot1 sacrifices Llanowar Elves as it enters, so it has one +1/+1 counter (4/4). At the
+# beginning of Bot1's end step (ruling: counters on it, here one) it creates one 1/1 Pest token, which the scenario checks by its
+# 1/1 stats. Black Lotus (GGG), Forest and Mox Ruby pay {4}{G}.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Ribtruss Roaster
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ribtruss Roaster.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ribtruss Roaster.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ribtruss Roaster.Power = 4
+Bot1.Battlefield.Ribtruss Roaster.Toughness = 4
+Bot1.Battlefield.Pest Token.Power = 1
+Bot1.Battlefield.Pest Token.Toughness = 1
+Bot1.Battlefield.Llanowar Elves = (absent)
