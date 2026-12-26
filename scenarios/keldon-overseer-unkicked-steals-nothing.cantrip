@@ -1,0 +1,38 @@
+# Keldon Overseer {2}{R} with seven mana but one red, and its kicker is {3}{R}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, nothing triggers and Bot2 keeps its Memnite.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Keldon Overseer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Keldon Overseer.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Keldon Overseer.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}{U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Keldon Overseer.Power = 3
+Bot1.Battlefield.Keldon Overseer.Toughness = 1
+Bot1.Battlefield.Keldon Overseer.Keywords = Haste

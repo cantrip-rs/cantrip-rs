@@ -1,0 +1,49 @@
+# Keldon Overseer {2}{R} kicked for {3}{R} after Bot2's Memnite attacked and stayed tapped: its trigger can't target a Mox;
+# Bot1 gains control of the Memnite, untaps it, and both attack with haste for 4. On turn 6 Bot2 has it back, without haste.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Mox Ruby x2
+Keldon Overseer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Keldon Overseer.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mox Ruby#1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Attack(Keldon Overseer > Bot2; Memnite > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 16
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite = (absent)
