@@ -1,0 +1,6 @@
+{
+  "name": "Reap the Seagraf",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Create a 2/2 black Zombie creature token.\nFlashback {4}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

@@ -1,0 +1,30 @@
+# Reap the Seagraf, {2}{B} sorcery: cast from hand on turn 1 for exactly three mana (Island, Mox Sapphire and Mox Jet, the black from Mox Jet), creates
+# one 2/2 black Zombie creature token (CR 111.1). Reap the Seagraf goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Reap the Seagraf
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reap the Seagraf.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Reap the Seagraf
+Bot1.Battlefield = Island; Mox Jet; Mox Sapphire; Zombie Token
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield.Zombie Token.Subtypes = Zombie
