@@ -1,0 +1,39 @@
+# Kavu Aggressor {2}{R} kicked for {4}, all seven mana: it enters with a +1/+1 counter (CR 702.33d, 614.1c), a 4/3. On turn 4
+# it can't block Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Kavu Aggressor
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kavu Aggressor.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Kavu Aggressor > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Kavu Aggressor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kavu Aggressor.Power = 4
+Bot1.Battlefield.Kavu Aggressor.Toughness = 3
+Bot1.Battlefield.Kavu Aggressor.Keywords = CantBlock
+Bot1.Life = 19
