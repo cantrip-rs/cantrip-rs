@@ -1,0 +1,48 @@
+# Drannith Healer triggers for each card its controller cycles, and works only on the battlefield. Bot1 cycles a second Healer:
+# the one on the battlefield gives 1 life, the cycled one nothing, so Bot1 is at 21. Bot2 then cycles Flourishing Fox: "you" is
+# not Bot2, so Bot1 stays at 21 and Bot2 at 20.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Drannith Healer
+Drannith Healer
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Flourishing Fox
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Drannith Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Drannith Healer.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Life = 21
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Flourishing Fox.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot2.Graveyard = Flourishing Fox
+Bot1.Graveyard = Drannith Healer
