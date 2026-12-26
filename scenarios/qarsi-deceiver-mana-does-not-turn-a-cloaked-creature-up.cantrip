@@ -1,0 +1,52 @@
+# Unexplained Absence on Bot1's own Memnite cloaks Grizzly Bears: a cloaked creature is not a manifested one, so Qarsi
+# Deceiver's mana does not help pay its mana cost {1}{G} (the ruling). Black Lotus's mana does.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Qarsi Deceiver
+Memnite
+Unexplained Absence
+Mox Pearl
+Mox Emerald
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Qarsi Deceiver.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unexplained Absence.Cast
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Grizzly Bears
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Qarsi Deceiver.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.#1.Activate(Ability: mana cost; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.#1.Activate(Ability: mana cost)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.FaceDown = (absent)

@@ -1,0 +1,40 @@
+# Qarsi Deceiver's {C} is spent, with a Mox Jet's and a Mox Pearl's mana, on a face-down creature spell, and on turn 5
+# on that Willbender's morph cost {1}{U}.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Qarsi Deceiver
+Mox Pearl
+Willbender
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Qarsi Deceiver.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Qarsi Deceiver.Activate
+? Bot1.Mana = {C} (AnyOf(FaceDownSpells+MorphOrManifested))
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Willbender.Cast(Ability: Morph)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Qarsi Deceiver.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Willbender.Power = 1
+Bot1.Battlefield.Willbender.FaceDown = (absent)

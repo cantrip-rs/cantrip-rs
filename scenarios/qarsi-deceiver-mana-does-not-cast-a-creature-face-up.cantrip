@@ -1,0 +1,31 @@
+# Qarsi Deceiver's mana can't pay for Grizzly Bears cast face up, though it is a creature spell; with a Black Lotus the
+# Bears are cast, and the Deceiver's mana is still there.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Qarsi Deceiver
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Qarsi Deceiver.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Qarsi Deceiver.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Battlefield.Qarsi Deceiver.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
