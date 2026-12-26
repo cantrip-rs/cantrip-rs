@@ -1,0 +1,38 @@
+# Dictate of the Twin Gods costs {3}{R}{R}. On Bot2's turn 2 Bot1 has five mana but only one of it is red: Black Lotus (blue x3), Mox Sapphire
+# (blue) and Mox Ruby (red). The flash cast is refused for colour, Dictate stays in hand, and Bot2 takes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Dictate of the Twin Gods
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Prodigal Pyromancer
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Dictate of the Twin Gods.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand = Dictate of the Twin Gods; Prodigal Pyromancer; Island
