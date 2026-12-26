@@ -1,0 +1,44 @@
+# Bucknard's Everfull Purse, turn 1: Black Lotus is sacrificed for three black mana, two Moxen add one more each, the Purse costs {2}
+# and its ability costs {1}, {T}. The roll of 1 makes one Treasure under Bot1, and then the player to Bot1's right (in a duel,
+# Bot2) gains control of the Purse with no end. The Purse stays tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Bucknard's Everfull Purse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bucknard's Everfull Purse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bucknard's Everfull Purse.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d4: 1
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Treasure Token
+Bot2.Battlefield = Bucknard's Everfull Purse
+Bot2.Battlefield.Bucknard's Everfull Purse.Tapped = true
+Stack.Count = 0

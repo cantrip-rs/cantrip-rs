@@ -1,0 +1,38 @@
+# Bucknard's Everfull Purse with two opponents rolls 3: Bot1 gets three Treasures, and the player to its right, the one whose turn comes
+# just before Bot1's, is Bot3, not Bot2 (CR 103.1).
+
+[Bot1 Deck]
+Black Lotus
+Bucknard's Everfull Purse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bucknard's Everfull Purse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Bucknard's Everfull Purse.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.DiceRolled = d4: 3
+Bot1.Battlefield = Treasure Token; Treasure Token; Treasure Token
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield = Bucknard's Everfull Purse
+Stack.Count = 0
