@@ -1,0 +1,39 @@
+# Jeska, Thrice Reborn's -X with X 2 deals 2 to each of Bot2, the Phyrexian Walker (0/3) and the Memnite; a fourth target is refused.
+[Format]
+Commander
+[Bot1 Commander]
+Jeska, Thrice Reborn
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Black Lotus
+Mountain x39
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Plains x38
+
+[Actions]
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Jeska, Thrice Reborn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jeska, Thrice Reborn.Activate(Ability: Jeska deals X; X: 2)
+! Bot1.Target(Bot2; Memnite; Phyrexian Walker; Bot1)
+Bot1.Target(Bot2; Memnite; Phyrexian Walker)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 40
+Bot2.Life = 38
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Command = Jeska, Thrice Reborn

@@ -1,0 +1,53 @@
+# Jeska, Thrice Reborn: casts of either of Bot1's commanders from the command zone count, her own among them (the ruling): Rograkh and Jeska
+# make 2. Recast on turn 3 for {2} more she enters with 3; Bot2's Isamaru, cast on turn 2, counts for nothing.
+[Format]
+Commander
+[Bot1 Commander]
+Jeska, Thrice Reborn
+Rograkh, Son of Rohgahh
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain x37
+
+[Bot2 Deck]
+Mox Pearl
+Plains x39
+
+[Actions]
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Jeska, Thrice Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jeska, Thrice Reborn.Counters.Loyalty = 2
+Bot1.Battlefield.Jeska, Thrice Reborn.Activate(Ability: Jeska deals X; X: 2)
+Bot1.Target(Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 38
+? Bot1.Command = Jeska, Thrice Reborn
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Command.Jeska, Thrice Reborn.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Jeska, Thrice Reborn.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jeska, Thrice Reborn.Counters.Loyalty = 3
+Bot1.Commander.Jeska, Thrice Reborn.CastCount = 2

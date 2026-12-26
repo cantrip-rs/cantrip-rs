@@ -1,0 +1,7 @@
+{
+  "name": "Jeska, Thrice Reborn",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Planeswalker — Jeska",
+  "loyalty": 0,
+  "oracleText": "Jeska enters with a loyalty counter on her for each time you've cast a commander from the command zone this game.\n0: Choose target creature. Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead.\n−X: Jeska deals X damage to each of up to three targets.\nJeska, Thrice Reborn can be your commander.\nPartner"
+}

@@ -1,0 +1,44 @@
+# Jeska, Thrice Reborn: "from the command zone". Returned by Boomerang to Bot1's hand and cast from there, she enters with 1 counter, for the
+# first cast alone.
+[Format]
+Commander
+[Bot1 Commander]
+Jeska, Thrice Reborn
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Boomerang
+Mox Ruby
+Mox Sapphire
+Mountain
+Mountain
+Mountain x33
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Jeska, Thrice Reborn.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Jeska, Thrice Reborn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Jeska, Thrice Reborn.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jeska, Thrice Reborn.Counters.Loyalty = 1

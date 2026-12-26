@@ -1,0 +1,33 @@
+# Jeska, Thrice Reborn chosen on turn 1 for a Raging Goblin: it deals Bot2 3 that turn, and on turn 3, Bot1's next, 1 again.
+[Format]
+Commander
+[Bot1 Commander]
+Jeska, Thrice Reborn
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Raging Goblin
+Mountain x37
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Jeska, Thrice Reborn.Cast
+Bot1.Battlefield.Jeska, Thrice Reborn.Activate(Raging Goblin; Ability: Choose target creature)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 37
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 36
