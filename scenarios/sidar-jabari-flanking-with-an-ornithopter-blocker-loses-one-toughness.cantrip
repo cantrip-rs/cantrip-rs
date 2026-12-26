@@ -1,0 +1,66 @@
+# Sidar Jabari (2/2, flanking) attacks on turn 3. Its attack trigger taps Balduvian Bears, its target, so Bot2's
+# Ornithopter (0/2) is the untapped blocker. Flanking gives it -1/-1 once, so it has toughness 1 mid-combat (checked with `?`). Sidar's
+# 2 damage then kills it, and Sidar takes 0. A doubled flanking trigger would make it 0/0 before damage, which the mid-combat check catches.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Sidar Jabari
+Plains x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Forest
+Ornithopter
+Balduvian Bears
+Forest x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sidar Jabari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sidar Jabari > Bot2)
+Bot1.Target(Bot2.Battlefield.Balduvian Bears)
+Bot2.Block(Ornithopter > Sidar Jabari)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Balduvian Bears.Tapped = true
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Sidar Jabari.Damage = 0
+Bot2.Life = 20
