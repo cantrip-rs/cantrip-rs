@@ -1,0 +1,46 @@
+# Coordinated Charge (CR 613.4c, 611.2a): on turn 9 five Plains pay {4}{W} exactly; Bot1's Savannah Lions (2/1) is 4/2 once it resolves,
+# and on turn 10 the bonus has ended at cleanup, so the Lions is 2/1 again. Coordinated Charge goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Coordinated Charge
+Plains x20
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Coordinated Charge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Coordinated Charge
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
