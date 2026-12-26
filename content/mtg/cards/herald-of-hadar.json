@@ -1,0 +1,8 @@
+{
+  "name": "Herald of Hadar",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Human Warlock",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Circle of Death — {5}{B}: Roll a d20.\n1—9 | Each opponent loses 2 life.\n10—19 | Each opponent loses 2 life and you gain 2 life.\n20 | Each opponent loses 2 life and you gain 2 life. Create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
