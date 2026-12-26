@@ -1,0 +1,8 @@
+{
+  "name": "Kavu Aggressor",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Kavu",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nThis creature can't block.\nIf this creature was kicked, it enters with a +1/+1 counter on it."
+}

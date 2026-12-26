@@ -1,0 +1,37 @@
+# Kavu Aggressor {2}{R} with six mana, one short of its kicker {4}, so the kicked cast can't be paid. Cast unkicked from the
+# same pool, it enters with no counters, a 3/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Mox Ruby
+Kavu Aggressor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kavu Aggressor.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Kavu Aggressor.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Kavu Aggressor.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Kavu Aggressor.Power = 3
+Bot1.Battlefield.Kavu Aggressor.Toughness = 2
+Bot1.Battlefield.Kavu Aggressor.Keywords = CantBlock
