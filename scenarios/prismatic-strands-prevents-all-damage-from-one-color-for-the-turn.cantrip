@@ -1,0 +1,86 @@
+# Bot2 attacks with a red Mons's Goblin Raiders, a white Savannah Lions and a colorless Memnite. Bot1's Prismatic Strands
+# ({2}{W}) names red: the Raiders deal nothing and neither does Bot2's red Lightning Bolt after combat. The flashback,
+# paid by tapping Bot1's white Suntail Hawk and not its green Llanowar Elves, names white, so the Lions deal nothing
+# either; only Memnite's 1 gets through. Next turn a Bolt deals 3 again.
+
+[Variant]
+Bot2: hand 9
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Prismatic Strands
+Suntail Hawk
+Llanowar Elves
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mons's Goblin Raiders
+Savannah Lions
+Memnite
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Suntail Hawk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Mons's Goblin Raiders > Bot1; Savannah Lions > Bot1; Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Prismatic Strands.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot2.Pass
+Bot1.Graveyard.Prismatic Strands.Cast(Ability: Flashback)
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Suntail Hawk)
+? Bot1.Battlefield.Suntail Hawk.Tapped = true
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Exile = Prismatic Strands

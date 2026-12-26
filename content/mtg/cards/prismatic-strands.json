@@ -1,0 +1,6 @@
+{
+  "name": "Prismatic Strands",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Prevent all damage that sources of the color of your choice would deal this turn.\nFlashback—Tap an untapped white creature you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
