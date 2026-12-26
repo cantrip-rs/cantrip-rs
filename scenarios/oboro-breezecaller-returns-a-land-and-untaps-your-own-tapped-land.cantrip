@@ -1,0 +1,46 @@
+# Oboro Breezecaller's "{2}, Return a land you control to its owner's hand: Untap target land." (CR 602.2b, 118.8): on turn 3 Bot1 pays {2}
+# with its tapped Forest and Mox Sapphire, returns its Island as the cost, and untaps its own tapped Forest. Pool empty after paying.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Oboro Breezecaller
+Island
+Forest
+Mountain
+Shock
+Giant Growth x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oboro Breezecaller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Oboro Breezecaller.Activate(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Forest.Tapped = false
+? Bot1.Battlefield.Oboro Breezecaller.Keywords = Flying
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Forest; Oboro Breezecaller
+Bot1.Battlefield.Forest.Tapped = false

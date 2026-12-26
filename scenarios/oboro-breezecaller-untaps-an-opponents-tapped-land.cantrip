@@ -1,0 +1,46 @@
+# Oboro Breezecaller's ability targets any land: on turn 2 Bot2 taps its Island for mana, which stays tapped into turn 3.
+# On turn 3 Bot1 pays {2} with Mox Sapphire and its tapped Forest, returns its Island as the cost, and untaps Bot2's tapped Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Oboro Breezecaller
+Island
+Forest
+Mountain
+Shock
+Giant Growth x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oboro Breezecaller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot2.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Oboro Breezecaller.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Island.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Forest; Oboro Breezecaller
+Bot2.Battlefield.Island.Tapped = false

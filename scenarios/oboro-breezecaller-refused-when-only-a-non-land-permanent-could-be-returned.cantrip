@@ -1,0 +1,43 @@
+# Oboro Breezecaller's cost returns a land you control (CR 118.8): on turn 3 Bot1 has two Moxes untapped (2 mana, enough for {2}) and no
+# land on the battlefield, so its activation targeting Bot2's Island is refused. Mox Sapphire, Mox Pearl and Breezecaller stay on the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Oboro Breezecaller
+Mountain
+Shock
+Lightning Bolt
+Giant Growth
+Giant Growth x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oboro Breezecaller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Oboro Breezecaller.Activate(Bot2.Battlefield.Island; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Sapphire; Mox Pearl; Oboro Breezecaller
+? Bot2.Battlefield.Island.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Oboro Breezecaller
+Bot2.Battlefield.Island.Tapped = false

@@ -1,0 +1,49 @@
+# Oboro Breezecaller's target must be a land (CR 115.1). On turn 3 Bot1 has lands to return. With one mana in the pool the activation is
+# refused (CR 118.3), and with two it is refused for its own tapped Mox Sapphire and for Bot2. The tapped Island is a legal target.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Oboro Breezecaller
+Island
+Forest
+Mountain
+Shock
+Giant Growth x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oboro Breezecaller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Oboro Breezecaller.Activate(Bot1.Battlefield.Island; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Oboro Breezecaller.Activate(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Battlefield.Oboro Breezecaller.Activate(Bot2)
+? Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Oboro Breezecaller.Activate(Bot1.Battlefield.Island)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Island; Oboro Breezecaller
+Bot1.Battlefield.Island.Tapped = false
