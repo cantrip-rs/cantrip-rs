@@ -1,0 +1,8 @@
+{
+  "name": "Fledgling Griffin",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Griffin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Landfall — Whenever a land you control enters, this creature gains flying until end of turn."
+}

@@ -1,0 +1,45 @@
+# Fledgling Griffin: a land you control entering for any reason triggers landfall, played or put onto the battlefield by an
+# effect (CR 603.2). Turn 1: Bot1 plays Evolving Wilds and then fetches a basic Island with it. The keyword is there after each
+# and gone on turn 2 (CR 514.2). Bot2's own Island on turn 2 puts nothing on the stack.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Fledgling Griffin
+Evolving Wilds
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fledgling Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fledgling Griffin.Power = 2
+? Bot1.Battlefield.Fledgling Griffin.Toughness = 2
+? Bot1.Battlefield.Fledgling Griffin.Keywords = Flying
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fledgling Griffin.Power = 2
+? Bot1.Battlefield.Fledgling Griffin.Toughness = 2
+? Bot1.Battlefield.Fledgling Griffin.Keywords = Flying
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Fledgling Griffin.Power = 2
+? Bot1.Battlefield.Fledgling Griffin.Toughness = 2
+? Bot1.Battlefield.Fledgling Griffin.Keywords = (absent)
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Fledgling Griffin.Power = 2
+? Bot1.Battlefield.Fledgling Griffin.Toughness = 2
+? Bot1.Battlefield.Fledgling Griffin.Keywords = (absent)
