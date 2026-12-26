@@ -1,0 +1,47 @@
+# Artificial Evolution changes "Zombie" to "Elf" and Sleight of Mind "black" to "blue" in Liliana, Death's Majesty's
+# text (CR 612.2): her "-3" makes the returned Craw Wurm a blue Elf in addition to its other colors and types.
+
+[Bot1 Deck]
+Liliana, Death's Majesty
+Black Lotus x3
+Entomb
+Artificial Evolution
+Sleight of Mind
+Craw Wurm
+Island x15
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Death's Majesty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Liliana, Death's Majesty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Liliana, Death's Majesty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Craw Wurm; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Craw Wurm.Colors = Blue; Green
+Bot1.Battlefield.Craw Wurm.Subtypes = Elf; Wurm
+Stack.Count = 0

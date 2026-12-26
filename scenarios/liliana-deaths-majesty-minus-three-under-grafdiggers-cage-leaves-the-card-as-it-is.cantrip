@@ -1,0 +1,44 @@
+# Liliana, Death's Majesty, "-3", under Bot2's Grafdigger's Cage: Craw Wurm can't enter from the graveyard (CR 614.17) and
+# stays there. No creature returned, so nothing is a black Zombie: the card is still a green Wurm card.
+
+[Bot1 Deck]
+Liliana, Death's Majesty
+Black Lotus x2
+Entomb
+Island x4
+Craw Wurm
+Island x14
+
+[Bot2 Deck]
+Grafdigger's Cage
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Death's Majesty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grafdigger's Cage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Bot1.Graveyard.Craw Wurm; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Liliana, Death's Majesty
+Bot1.Battlefield.Liliana, Death's Majesty.Counters.Loyalty = 2
+Bot1.Graveyard.Craw Wurm.Colors = Green
+Bot1.Graveyard.Craw Wurm.Subtypes = Wurm
+Stack.Count = 0

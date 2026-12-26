@@ -1,0 +1,51 @@
+# Artificial Evolution changes "Zombie" to "Elf" in Liliana, Death's Majesty's text (CR 612.2): "+1" makes Elf tokens,
+# and "-7" destroys all non-Elf creatures, Walking Corpse and not Llanowar Elves.
+
+[Bot1 Deck]
+Liliana, Death's Majesty
+Black Lotus x3
+Artificial Evolution
+Island x18
+
+[Bot2 Deck]
+Walking Corpse
+Llanowar Elves
+Black Lotus x2
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Death's Majesty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Liliana, Death's Majesty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Ability: Mill two)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Ability: Mill two)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Ability: Destroy all)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Elf Token; Elf Token
+Bot2.Battlefield = Llanowar Elves
+Stack.Count = 0

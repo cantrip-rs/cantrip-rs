@@ -1,0 +1,53 @@
+# Liliana, Death's Majesty, "-3: Return target creature card from your graveyard to the battlefield. That creature is a
+# black Zombie in addition to its other colors and types." Craw Wurm comes back as a black and green Zombie Wurm, and is
+# one still on turn 5. Entomb is no creature card, and Llanowar Elves is in the opponent's graveyard.
+
+[Bot1 Deck]
+Liliana, Death's Majesty
+Black Lotus x2
+Entomb
+Island x4
+Craw Wurm
+Island x14
+
+[Bot2 Deck]
+Entomb
+Swamp
+Island x6
+Llanowar Elves
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Death's Majesty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Llanowar Elves)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Liliana, Death's Majesty.Activate(Bot1.Graveyard.Entomb; Ability: Return target)
+! Bot1.Battlefield.Liliana, Death's Majesty.Activate(Bot2.Graveyard.Llanowar Elves; Ability: Return target)
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Bot1.Graveyard.Craw Wurm; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Craw Wurm.Tapped = false
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Liliana, Death's Majesty.Counters.Loyalty = 2
+Bot1.Battlefield.Craw Wurm.Colors = Black; Green
+Bot1.Battlefield.Craw Wurm.Subtypes = Wurm; Zombie
+Bot1.Battlefield.Craw Wurm.Power = 6
+Stack.Count = 0
