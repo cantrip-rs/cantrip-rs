@@ -1,0 +1,51 @@
+# Mila's other face, Lukka, Wayward Bonder, "+1: You may discard a card. If you do, draw a card. If a creature card was
+# discarded this way, draw two cards instead." Forest on turn 1: one card; Craw Wurm on turn 3: two; nothing on turn 5:
+# none.
+
+[Bot1 Deck]
+Mila, Crafty Companion
+Black Lotus x2
+Forest
+Craw Wurm
+Plains x2
+Swamp
+Mountain
+Island
+Swamp
+Mountain
+Island x11
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mila, Crafty Companion.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lukka, Wayward Bonder.Counters.Loyalty = 5
+Bot1.Battlefield.Lukka, Wayward Bonder.Activate(Ability: You may discard)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest; Craw Wurm)
+Bot1.Choose(Forest)
+? Bot1.Hand = Craw Wurm; Plains; Plains; Swamp
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lukka, Wayward Bonder.Activate(Ability: You may discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Craw Wurm)
+? Bot1.Hand = Island; Mountain; Plains; Plains; Swamp; Swamp
+[T5 Bot1.Main1]
+Bot1.Battlefield.Lukka, Wayward Bonder.Activate(Ability: You may discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Lukka, Wayward Bonder.Counters.Loyalty = 8
+Bot1.Hand = Island; Mountain; Mountain; Plains; Plains; Swamp; Swamp
+Stack.Count = 0

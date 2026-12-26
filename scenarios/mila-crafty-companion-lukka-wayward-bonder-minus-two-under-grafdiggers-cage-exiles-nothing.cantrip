@@ -1,0 +1,49 @@
+# Lukka, Wayward Bonder, "-2", under Bot2's Grafdigger's Cage: Craw Wurm can't enter from the graveyard (CR 614.17), so it
+# gains no haste, and nothing is exiled at Bot1's next upkeep.
+
+[Bot1 Deck]
+Mila, Crafty Companion
+Black Lotus x2
+Mox Jet
+Entomb
+Island x2
+Craw Wurm
+Island x15
+
+[Bot2 Deck]
+Grafdigger's Cage
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mila, Crafty Companion.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grafdigger's Cage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lukka, Wayward Bonder.Activate(Bot1.Graveyard.Craw Wurm; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Lukka, Wayward Bonder; Mox Jet
+Bot1.Battlefield.Lukka, Wayward Bonder.Counters.Loyalty = 3
+Bot1.Graveyard = Entomb; Craw Wurm; Black Lotus; Black Lotus
+Stack.Count = 0

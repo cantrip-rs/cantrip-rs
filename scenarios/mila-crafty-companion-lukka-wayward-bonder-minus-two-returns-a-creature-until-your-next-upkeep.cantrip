@@ -1,0 +1,46 @@
+# Lukka, Wayward Bonder, "-2: Return target creature card from your graveyard to the battlefield. It gains haste. Exile
+# it at the beginning of your next upkeep." Craw Wurm attacks at once, stays through Bot2's turn and is exiled in Bot1's
+# next upkeep. Entomb is no target.
+
+[Bot1 Deck]
+Mila, Crafty Companion
+Black Lotus x2
+Mox Jet
+Entomb
+Island x2
+Craw Wurm
+Island x15
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mila, Crafty Companion.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+! Bot1.Battlefield.Lukka, Wayward Bonder.Activate(Bot1.Graveyard.Entomb; Ability: Return target)
+Bot1.Battlefield.Lukka, Wayward Bonder.Activate(Bot1.Graveyard.Craw Wurm; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Craw Wurm.Keywords = Haste
+Bot1.Attack(Craw Wurm > Bot2)
+[T2 Bot2.End]
+? Bot2.Life = 14
+? Bot1.Battlefield = Craw Wurm; Lukka, Wayward Bonder; Mox Jet
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lukka, Wayward Bonder.Counters.Loyalty = 3
+Bot1.Battlefield = Lukka, Wayward Bonder; Mox Jet
+Exile = Craw Wurm
+Stack.Count = 0

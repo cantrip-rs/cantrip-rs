@@ -1,0 +1,56 @@
+# Mila, Crafty Companion's first ability needs an attacked planeswalker: Bot3's Raging Goblin attacks Bot1's Invasion of
+# Gobakhan, a battle Bot2 protects, and Liliana of the Veil gets no loyalty counter.
+
+[Bot1 Deck]
+Mila, Crafty Companion
+Liliana of the Veil
+Black Lotus x3
+Invasion of Gobakhan
+Island x17
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Raging Goblin
+Mountain
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mila, Crafty Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Invasion of Gobakhan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Raging Goblin.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Attack(Raging Goblin > Bot1.Battlefield.Invasion of Gobakhan)
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield.Invasion of Gobakhan.Counters.Defense = 2
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+Stack.Count = 0
