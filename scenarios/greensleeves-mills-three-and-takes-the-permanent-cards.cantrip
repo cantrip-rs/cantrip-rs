@@ -1,0 +1,39 @@
+# -3: of the three milled cards the permanent cards, Hill Giant and Forest, go to Bot1's hand; Shock stays in the graveyard. Loyalty 5 -> 2.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Greensleeves
+Island
+Island
+Island
+Hill Giant
+Shock
+Forest
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Greensleeves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Greensleeves.Activate(Ability: Mill three)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Hill Giant; Island; Island; Island
+Bot1.Graveyard = Shock; Show and Tell; Black Lotus
+Bot1.Library.Count = 5
+Bot1.Battlefield.Greensleeves.Counters.Loyalty = 2
