@@ -1,0 +1,6 @@
+{
+  "name": "Return the Past",
+  "manaCost": "{4}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "During your turn, each instant and sorcery card in your graveyard has flashback. Its flashback cost is equal to its mana cost."
+}
