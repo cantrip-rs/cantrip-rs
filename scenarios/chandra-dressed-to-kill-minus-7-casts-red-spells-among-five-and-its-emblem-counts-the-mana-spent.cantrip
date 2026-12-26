@@ -1,0 +1,68 @@
+# -7 exiles five cards, lets you cast red spells from among them this turn (the spell is judged, CR 601.3e: the red Adventure Blow Off Steam
+# of the blue Frolicking Familiar, but neither that creature nor Ponder), and gives an emblem: whenever you cast a red spell, X damage, X
+# the mana spent on it (CR 601.2h). Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. Vorinclex, Monstrous
+# Raider doubles her starting loyalty. Lightning Bolt from exile for {R}: 1 and 3. Blow Off Steam for {R}: 1 and 1. Shock from the hand for
+# nothing: 0 and 2.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Chandra, Dressed to Kill
+Mountain
+Shock
+Mountain
+Lightning Bolt
+Ponder
+Frolicking Familiar
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Chandra, Dressed to Kill.Cast(Ability: Without paying)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Chandra, Dressed to Kill.Activate(Ability: Add)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Chandra, Dressed to Kill.Activate(Ability: Exile the top five)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+? Exile.Count = 5
+! Bot1.Exile.Ponder.Cast
+! Bot1.Exile.Frolicking Familiar.Cast(Ability: #1)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Exile.Frolicking Familiar.Cast(Bot2; Ability: Adventure)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying)
+Bot1.Target(Bot2)
+
+[Expect]
+Turn = 3
+Bot2.Life = 12
+Bot1.Battlefield.Chandra, Dressed to Kill.Counters.Loyalty = 1

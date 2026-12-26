@@ -1,0 +1,51 @@
+# The second +1 exiles the top card; if it's red, you may cast it this turn (CR 611.2a). Show and Tell puts Omniscience onto the
+# battlefield, so spells from hand are free. Turn 1 exiles Lightning Bolt: cast with Bot1's Mountain. Turn 3 exiles Ponder, blue: no cast.
+# Turn 5 exiles Shock, which Bot1 leaves: on turn 7 it can't be cast.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Dressed to Kill
+Mountain
+Island
+Island
+Lightning Bolt
+Island
+Ponder
+Island
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Dressed to Kill.Cast(Ability: Without paying)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Chandra, Dressed to Kill.Activate(Ability: Exile the top card)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra, Dressed to Kill.Activate(Ability: Exile the top card)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Ponder.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Chandra, Dressed to Kill.Activate(Ability: Exile the top card)
+Bot1.Pass
+Bot2.Pass
+? Exile = Ponder; Shock
+[T7 Bot1.Main1]
+! Bot1.Exile.Shock.Cast
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Exile = Ponder; Shock
+Bot1.Battlefield.Chandra, Dressed to Kill.Counters.Loyalty = 6
