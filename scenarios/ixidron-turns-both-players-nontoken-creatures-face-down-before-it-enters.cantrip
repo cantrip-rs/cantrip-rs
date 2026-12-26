@@ -1,0 +1,71 @@
+# Ixidron: "As this creature enters, turn all other nontoken creatures face down" and "power and toughness are each equal to
+# the number of face-down creatures on the battlefield" (CR 614.1c, 604.3). Bot1's Memnite and Bot2's Memnite and Soul Warden
+# are turned face down; Bot1's two Goblin tokens are not. Three face-down creatures make Ixidron 3/3, in the hand it was 0/0.
+# Soul Warden lost its ability before Ixidron was on the battlefield (the ruling), so Bot2 gains no life for it. As one of the
+# face-down creatures dies, Ixidron shrinks to 2/2.
+
+[Bot1 Deck]
+Ixidron
+Memnite
+Dragon Fodder
+Black Lotus
+Black Lotus
+Black Lotus
+Shock
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Memnite
+Soul Warden
+Plains x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+Bot2.Hand.Soul Warden.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Ixidron.Power = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ixidron.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+? Bot1.Battlefield.Ixidron.Power = 3
+? Bot1.Battlefield.Ixidron.Toughness = 3
+? Bot1.Battlefield.Goblin Token#1.Power = 1
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+? Bot1.Battlefield..FaceDownName = Memnite
+? Bot2.Battlefield.#1.FaceDown = true
+? Bot2.Battlefield.#2.FaceDown = true
+? Bot2.Battlefield.#2.Power = 2
+? Bot2.Battlefield.#2.Colors = (absent)
+? Bot1.Sees.Bot2.FaceDown =
+? Bot2.Sees.Bot1.FaceDown =
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Ixidron.Power = 2
+Bot1.Battlefield.Ixidron.Toughness = 2
