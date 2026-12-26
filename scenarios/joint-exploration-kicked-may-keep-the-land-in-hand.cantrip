@@ -1,0 +1,35 @@
+# Joint Exploration cast with its kicker {G}, three mana in all. Bot1 draws the Forest and declines to put a land onto the
+# battlefield, so the Forest and the two Islands stay in its hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Joint Exploration
+Memnite
+Island x2
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Joint Exploration.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Mountain)
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Sapphire
+Bot1.Hand = Forest; Island; Island; Memnite

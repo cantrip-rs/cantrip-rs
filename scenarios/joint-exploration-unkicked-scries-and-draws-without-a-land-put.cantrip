@@ -1,0 +1,37 @@
+# Joint Exploration {1}{U} with four mana but no green for its kicker {G}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, Bot1 scries 2, puts the Forest on the bottom, draws the Mountain, and is not asked to put a land onto
+# the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Joint Exploration
+Island x4
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Joint Exploration.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Joint Exploration.Cast
+Bot1.Pass
+? Bot1.Mana = {B}{B}
+Bot2.Pass
+Bot1.Arrange(Mountain | Forest)
+! Bot1.Choose
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire
+Bot1.Hand = Island; Island; Island; Island; Mountain
+Bot1.Library.Top = Plains

@@ -1,0 +1,6 @@
+{
+  "name": "Joint Exploration",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Kicker {G} (You may pay an additional {G} as you cast this spell.)\nScry 2, then draw a card. If this spell was kicked, you may put a land card from your hand onto the battlefield."
+}

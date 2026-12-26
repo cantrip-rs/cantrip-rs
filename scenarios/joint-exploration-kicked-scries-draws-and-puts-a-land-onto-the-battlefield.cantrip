@@ -1,0 +1,41 @@
+# Joint Exploration cast with its kicker {G}, three mana in all. Bot1 scries 2, keeps the Forest on top, puts the Mountain on
+# the bottom and draws the Forest. It may then put a land card from its hand onto the battlefield: the Memnite is refused,
+# the Forest just drawn enters untapped. That was no land play, so Bot1 still plays an Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Joint Exploration
+Memnite
+Island x2
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Joint Exploration.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Arrange(Forest | Mountain)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Tapped = false
+? Bot1.LandsPlayed = 0
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield = Forest; Island; Mox Emerald; Mox Jet; Mox Sapphire
+Bot1.Hand = Island; Memnite
+Bot1.Library.Top = Plains
