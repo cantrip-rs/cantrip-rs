@@ -1,0 +1,41 @@
+# Gift of Growth cast with its kicker {2}, four mana in all, on Bot1's attacking Phyrexian Walker 0/3. The Walker untaps and
+# gets +4/+4, not +2/+2 and +4/+4: it is a 4/7 and deals 4 damage to Bot2. On turn 4 it is 0/3 again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire x3
+Gift of Growth
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+? Bot1.Battlefield.Phyrexian Walker.Tapped = true
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Gift of Growth.Cast(Kicked: 1; Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Tapped = false
+? Bot1.Battlefield.Phyrexian Walker.Power = 4
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 7
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3

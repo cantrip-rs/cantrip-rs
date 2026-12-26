@@ -1,0 +1,36 @@
+# Gift of Growth {1}{G} with three mana, one short of its kicker {2}, so the kicked cast can't be paid. Cast unkicked from
+# the same pool on Bot2's Phyrexian Walker 0/3, it makes it a 2/5. On turn 4 it is 0/3 again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire x2
+Gift of Growth
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Gift of Growth.Cast(Kicked: 1; Bot2.Battlefield.Phyrexian Walker)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Gift of Growth.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana = {U}
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = 2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3

@@ -1,0 +1,37 @@
+# Gift of Growth cast for {1}{G} during combat (Mox Emerald and Mox Jet) on Bot1's attacking Phyrexian Walker. The attacker is tapped
+# (no vigilance), and the spell untaps it (CR 701.26a), so it is untapped after the spell resolves. Bot2 has no creatures to block.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Gift of Growth
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gift of Growth.Cast(Target: Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Tapped = false
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Graveyard = Gift of Growth
