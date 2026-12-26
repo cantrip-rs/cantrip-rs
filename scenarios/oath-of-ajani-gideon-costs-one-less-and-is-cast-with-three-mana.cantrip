@@ -1,0 +1,54 @@
+# Oath of Ajani: "Planeswalker spells you cast cost {1} less to cast" (CR 601.2f). Gideon, Ally of Zendikar costs {2}{W}{W}; the
+# reduction removes only the generic {1}, so it costs {1}{W}{W}: exactly three mana. On turn 3 Oath is cast with Mox Emerald's {G} and
+# Plains' {W}. On turn 5 the only mana is Plains, Plains and Mox Emerald: three mana pays {1}{W}{W} with nothing left over. Reducing by
+# two would cost {W}{W} and leave {G} in the pool; not reducing would cost four and be refused.
+
+[Bot1 Deck]
+Oath of Ajani
+Gideon, Ally of Zendikar
+Mox Emerald
+Plains
+Plains
+Forest x12
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Oath of Ajani.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oath of Ajani.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Gideon, Ally of Zendikar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Oath of Ajani.Types = Enchantment
+Bot1.Battlefield.Gideon, Ally of Zendikar.Types = Planeswalker
