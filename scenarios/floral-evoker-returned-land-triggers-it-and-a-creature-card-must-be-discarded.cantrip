@@ -1,0 +1,61 @@
+# Floral Evoker: Bot1's Evolving Wilds and the Island it fetches put two counters on it on turn 1, Bot2's Wilds and its Island
+# none. On turn 3 Bot1 has {G} but no creature card to discard, so the ability is refused. On turn 5, with Grizzly Bears in
+# hand, Bot2's graveyard is no legal target; Bot1's Wilds returns tapped, and that land entering is a third counter (CR 603.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Floral Evoker
+Evolving Wilds
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Evolving Wilds
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Floral Evoker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Floral Evoker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Floral Evoker.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Evolving Wilds.Play
+? Stack.Count = 0
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Search(Island)
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Floral Evoker.Activate(Bot1.Graveyard.Evolving Wilds; Cost: short)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Floral Evoker.Activate(Bot2.Graveyard.Evolving Wilds)
+Bot1.Battlefield.Floral Evoker.Activate(Bot1.Graveyard.Evolving Wilds)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Evolving Wilds.Tapped = true
+? Bot1.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Floral Evoker.Power = 5
+? Bot1.Battlefield.Floral Evoker.Toughness = 6
+? Bot1.Battlefield.Floral Evoker.Counters.PlusOnePlusOne = 3

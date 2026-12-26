@@ -1,0 +1,28 @@
+# Floral Evoker: three moxen pay {2}{G}; Bot1 plays a Forest and the Evoker gets a +1/+1 counter: 3/4.
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Floral Evoker
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Floral Evoker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Floral Evoker.Power = 3
+? Bot1.Battlefield.Floral Evoker.Toughness = 4
+? Bot1.Battlefield.Floral Evoker.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,45 @@
+# Floral Evoker: on turn 3 Bot1 sacrifices Strip Mine (played turn 1) to destroy Bot2's Island, so Strip Mine is the land card in Bot1's graveyard.
+# Bot1 pays {G} from a Forest and discards Grizzly Bears; Strip Mine returns to the battlefield tapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Floral Evoker
+Grizzly Bears
+Strip Mine
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Floral Evoker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Strip Mine.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Floral Evoker.Activate(Bot1.Graveyard.Strip Mine)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Strip Mine.Tapped = true
+? Bot1.Graveyard = Grizzly Bears

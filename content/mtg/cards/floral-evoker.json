@@ -1,0 +1,8 @@
+{
+  "name": "Floral Evoker",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Snake Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.\n{G}, Discard a creature card: Return target land card from your graveyard to the battlefield tapped."
+}
