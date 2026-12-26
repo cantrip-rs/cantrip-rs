@@ -1,0 +1,6 @@
+{
+  "name": "Panoptic Projektor",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{T}: The next face-down creature spell you cast this turn costs {3} less to cast.\nIf turning a face-down permanent face up causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+}

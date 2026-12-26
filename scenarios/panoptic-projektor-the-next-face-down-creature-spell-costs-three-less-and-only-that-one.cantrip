@@ -1,0 +1,43 @@
+# Panoptic Projektor: "{T}: The next face-down creature spell you cast this turn costs {3} less to cast." Memnite, cast face up
+# in between, does not use it up. The first Zombie Cutthroat is free with {B}{B} still in the pool; the second costs {3}, which
+# those two can't pay.
+
+[Bot1 Deck]
+Panoptic Projektor
+Zombie Cutthroat
+Zombie Cutthroat
+Memnite
+Black Lotus
+Black Lotus
+Swamp x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Panoptic Projektor.Cast
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph; Mana: short)
+Bot1.Battlefield.Panoptic Projektor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+! Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph; Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Zombie Cutthroat; Swamp
+Bot1.Battlefield = Memnite; Panoptic Projektor; 

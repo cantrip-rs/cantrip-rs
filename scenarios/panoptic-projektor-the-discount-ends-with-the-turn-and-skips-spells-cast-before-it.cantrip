@@ -1,0 +1,52 @@
+# Panoptic Projektor: "the next ... this turn". A face-down spell cast before the ability doesn't use it up: Bot1 casts Zombie
+# Cutthroat for {3}, then taps the Projektor and casts Spined Basher for nothing. On turn 3 it taps the Projektor and casts no
+# face-down spell; on turn 4 that effect is over, and on turn 5 a face-down spell costs {3} again.
+
+[Bot1 Deck]
+Panoptic Projektor
+Zombie Cutthroat
+Spined Basher
+Spined Basher
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Panoptic Projektor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Panoptic Projektor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spined Basher.Cast(Ability: Morph)
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Panoptic Projektor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Spined Basher.Cast(Ability: Morph; Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.#1.FaceDown = true
+Bot1.Battlefield.#2.FaceDown = true
+Bot1.Hand = Spined Basher
