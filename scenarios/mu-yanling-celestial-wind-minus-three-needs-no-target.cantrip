@@ -1,0 +1,25 @@
+# Mu Yanling, Celestial Wind's "-3" returns up to two target creatures: with no creature in play it can still be used.
+
+[Bot1 Deck]
+Mu Yanling, Celestial Wind
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mu Yanling, Celestial Wind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mu Yanling, Celestial Wind.Activate(Ability: Return up to two)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mu Yanling, Celestial Wind.Counters.Loyalty = 2
+Stack.Count = 0
