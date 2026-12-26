@@ -1,0 +1,45 @@
+# Krosan Druid cast with its kicker {4}{G} (eight mana, two green: Black Lotus for three green, plus Mountain, Mox Emerald, Mox Jet,
+# Mox Ruby and Mox Sapphire; CR 702.33a). "When this creature enters, if it was kicked, you gain 10 life": Bot1 goes from 20 to 30.
+# Bot2 is untouched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mountain
+Mox Ruby
+Mox Sapphire
+Krosan Druid
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Krosan Druid.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 30
+Bot2.Life = 20
+Bot1.Battlefield.Krosan Druid.Power = 2
+Bot1.Battlefield.Krosan Druid.Toughness = 3
