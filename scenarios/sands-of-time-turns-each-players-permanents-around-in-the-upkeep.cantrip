@@ -1,0 +1,48 @@
+# Sands of Time: "Each player skips their untap step. At the beginning of each player's upkeep, that player
+# simultaneously untaps each tapped artifact, creature, and land they control and taps each untapped artifact,
+# creature, and land they control." In turn 2 only Bot2's permanents would turn. In turn 3 Bot1's tapped Mox untaps,
+# and the Sands, Rograkh and the Island tap. In turn 4 Bot2's tapped Swamp untaps and its untapped one taps.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sands of Time
+Rograkh, Son of Rohgahh
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sands of Time.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mox Jet.Tapped = true
+? Bot1.Battlefield.Rograkh, Son of Rohgahh.Tapped = false
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+[T3 Bot1.Upkeep]
+? Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Rograkh, Son of Rohgahh.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Battlefield.Sands of Time.Tapped = true
+? Bot2.Battlefield.Swamp.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Swamp.Tapped = false
+Bot2.Hand.Swamp.Play
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Swamp#1.Tapped = true
+Bot2.Battlefield.Swamp#2.Tapped = true

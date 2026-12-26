@@ -1,0 +1,35 @@
+# The 2009-10-01 ruling: "You can tap lands for mana before Sands of Time toggles your permanents." In the upkeep of
+# turn 3 Bot1 taps the untapped Island with the trigger on the stack, and both Island and Mox untap as it resolves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sands of Time
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sands of Time.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Island.Activate
+? Bot1.Battlefield.Island.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Sands of Time.Tapped = true
