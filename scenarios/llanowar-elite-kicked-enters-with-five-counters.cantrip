@@ -1,0 +1,41 @@
+# Llanowar Elite cast with its kicker {8}, nine mana in all. It enters with five +1/+1 counters, a 6/6 with trample. On turn
+# 3 it attacks, Bot2's Ornithopter 0/2 blocks, and the 4 damage left over go to Bot2.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire x2
+Mox Emerald
+Llanowar Elite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elite.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elite.Counters.PlusOnePlusOne = 5
+? Bot1.Battlefield.Llanowar Elite.Power = 6
+? Bot1.Battlefield.Llanowar Elite.Toughness = 6
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elite > Bot2)
+Bot2.Block(Ornithopter > Llanowar Elite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Ornithopter

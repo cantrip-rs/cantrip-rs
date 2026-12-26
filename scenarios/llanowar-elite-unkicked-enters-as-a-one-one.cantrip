@@ -1,0 +1,36 @@
+# Llanowar Elite {G} with eight mana, one short of its kicker {8}, so the kicked cast can't be paid. Cast unkicked from the
+# same pool, it enters as a 1/1 with trample and without counters.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mox Emerald
+Llanowar Elite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elite.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Llanowar Elite.Cast
+Bot1.Pass
+? Bot1.Mana = {U}{U}{U}{U}{U}{U}{U}
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Llanowar Elite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Llanowar Elite.Power = 1
+Bot1.Battlefield.Llanowar Elite.Toughness = 1
+Bot1.Battlefield.Llanowar Elite.Keywords = Trample

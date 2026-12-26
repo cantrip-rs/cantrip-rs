@@ -1,0 +1,11 @@
+{
+  "name": "Llanowar Elite",
+  "manaCost": "{G}",
+  "type": "Creature — Elf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Kicker {8} (You may pay an additional {8} as you cast this spell.)\nTrample\nIf this creature was kicked, it enters with five +1/+1 counters on it.",
+  "keywords": [
+    "Trample"
+  ]
+}
