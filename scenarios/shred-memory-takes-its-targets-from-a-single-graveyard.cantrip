@@ -1,0 +1,38 @@
+# Shred Memory: "up to four target cards from a single graveyard" (CR 115.1). One Black Lotus from each player's graveyard is
+# refused; the two in Bot2's are exiled, and Bot1's stays.
+
+[Bot1 Deck]
+Shred Memory
+Black Lotus
+Mox Jet
+Mox Ruby
+Island x24
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shred Memory.Cast
+! Bot1.Target(Bot1.Graveyard.Black Lotus; Bot2.Graveyard.Black Lotus)
+Bot1.Target(Bot2.Graveyard.Black Lotus#1; Bot2.Graveyard.Black Lotus#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Black Lotus; Black Lotus
+Bot1.Graveyard = Shred Memory; Black Lotus
+Bot2.Graveyard.Count = 0
