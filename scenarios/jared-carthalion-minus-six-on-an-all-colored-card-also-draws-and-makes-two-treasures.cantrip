@@ -1,0 +1,53 @@
+# Jared Carthalion's -6 on turn 5 (5 + 1 loyalty): the Fusion Elemental discarded to Faithless Looting was all five colors, so Bot1 also draws
+# a card and creates two Treasures. The red Lightning Bolt in the graveyard isn't multicolored and is no target.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Jared Carthalion
+Fusion Elemental
+Faithless Looting
+Lightning Bolt
+Watchwolf
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jared Carthalion.Cast
+Bot1.Battlefield.Jared Carthalion.Activate(Ability: Create a 3/3)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fusion Elemental; Lightning Bolt)
+! Bot1.Battlefield.Jared Carthalion.Activate(Bot1.Graveyard.Lightning Bolt; Ability: Return target)
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Jared Carthalion.Activate(Bot1.Graveyard.Fusion Elemental; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Mox Ruby; Mox Emerald; Kavu Token; Treasure Token; Treasure Token
+Bot1.Hand.Fusion Elemental.Power = 8
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Treasure Token#2.Tapped = False

@@ -1,0 +1,58 @@
+# Jared Carthalion's -3 on turn 3: the all-colored Kavu token gets five +1/+1 counters and the green-white Watchwolf two; Bot2's
+# Watchwolf, a legal target not chosen, gets none; three targets are too many.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Jared Carthalion
+Watchwolf
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Watchwolf
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jared Carthalion.Cast
+Bot1.Battlefield.Jared Carthalion.Activate(Ability: Create a 3/3)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Watchwolf.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jared Carthalion.Activate(Ability: Choose up to two)
+! Bot1.Target(Kavu Token; Bot1.Battlefield.Watchwolf; Bot2.Battlefield.Watchwolf)
+Bot1.Target(Kavu Token; Bot1.Battlefield.Watchwolf)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jared Carthalion.Counters.Loyalty = 3
+Bot1.Battlefield.Kavu Token.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Watchwolf.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Watchwolf.Counters.PlusOnePlusOne = (absent)

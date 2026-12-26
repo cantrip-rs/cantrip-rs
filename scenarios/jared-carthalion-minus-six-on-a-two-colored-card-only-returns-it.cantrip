@@ -1,0 +1,48 @@
+# Jared Carthalion's -6 on the green-white Watchwolf: multicolored, so it comes back to hand, but not all colors, so no card is drawn and no
+# Treasure made. The Fusion Elemental beside it was the other legal target.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Jared Carthalion
+Fusion Elemental
+Faithless Looting
+Watchwolf
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jared Carthalion.Cast
+Bot1.Battlefield.Jared Carthalion.Activate(Ability: Create a 3/3)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fusion Elemental; Watchwolf)
+Bot1.Battlefield.Jared Carthalion.Activate(Bot1.Graveyard.Watchwolf; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Watchwolf; Island
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Graveyard = Jared Carthalion; Faithless Looting; Fusion Elemental
