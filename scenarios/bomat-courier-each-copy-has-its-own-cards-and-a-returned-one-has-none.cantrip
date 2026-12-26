@@ -1,0 +1,57 @@
+# Bomat Courier's rulings: each Courier has its own cards, and one that left and came back is a new object (CR 400.7, 607.2a).
+# Two Couriers exile a card each on turn 1. Bot1 returns the first to its hand with Unsummon and casts it again; sacrificed, it
+# gives back nothing. The other one, sacrificed with an empty hand (the ruling), gives back one card; the first one's card
+# stays exiled.
+
+[Bot1 Deck]
+Bomat Courier
+Bomat Courier
+Black Lotus
+Mox Ruby
+Black Lotus
+Mox Sapphire
+Unsummon
+Memnite x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bomat Courier.Cast
+Bot1.Hand.Bomat Courier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Bomat Courier#1 > Bot2; Bomat Courier#2 > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+? Exile.Count = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Bomat Courier#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Bomat Courier
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bomat Courier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bomat Courier#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Bomat Courier.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile = (face down)
+Bot1.Hand = Memnite
+Bot1.Graveyard = Bomat Courier; Bomat Courier; Black Lotus; Unsummon; Black Lotus

@@ -1,0 +1,44 @@
+# Bomat Courier: "Haste. Whenever this creature attacks, exile the top card of your library face down. (You can't look at it.)
+# {R}, Discard your hand, Sacrifice this creature: Put all cards exiled with this creature into their owners' hands." It
+# attacks on turns 1 and 3, exiling Memnite and Ornithopter, which no player may look at. Bot1 then discards its hand and has
+# those two cards.
+
+[Bot1 Deck]
+Bomat Courier
+Mox Ruby
+Forest x5
+Memnite
+Forest
+Ornithopter
+Forest x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bomat Courier.Cast
+Bot1.Attack(Bomat Courier > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+? Exile = (face down)
+? Exile.FaceDown = Memnite
+? Bot1.Sees.Bot1.FaceDownExile =
+? Bot2.Sees.Bot1.FaceDownExile =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bomat Courier > Bot2)
+[T3 Bot1.Main2]
+? Exile.FaceDown = Memnite; Ornithopter
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bomat Courier.Activate
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Hand = Memnite; Ornithopter
+Bot1.Graveyard.Count = 7
