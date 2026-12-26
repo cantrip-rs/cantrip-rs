@@ -1,0 +1,42 @@
+# +1 exiles the top card, a land or a spell, to be played this turn, at its usual time and cost (CR 601.3, 305.1). Show and Tell puts
+# Omniscience onto the battlefield, so spells from hand are free. Turn 1 exiles a Mountain: played. Turn 3 exiles Lightning Bolt: left, so
+# on turn 5 it can't be cast.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Fire Artisan
+Island
+Island
+Island
+Mountain
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Fire Artisan.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra, Fire Artisan.Activate(Ability: Exile the top card)
+Bot1.Exile.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra, Fire Artisan.Activate(Ability: Exile the top card)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mountain.Tapped = false
+Exile = Lightning Bolt
+Bot2.Life = 20
+Bot1.Battlefield.Chandra, Fire Artisan.Counters.Loyalty = 6

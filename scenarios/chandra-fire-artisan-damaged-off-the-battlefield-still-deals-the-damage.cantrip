@@ -1,0 +1,42 @@
+# Damage removes that many loyalty counters (CR 120.3c). Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+# Bot2's Lightning Bolt takes three of her five: she deals 3 to Bot2. A second takes the two left, and she deals 2 although she has left the
+# battlefield (CR 113.7a, and her ruling of 2019-05-03).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Fire Artisan
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Fire Artisan.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra, Fire Artisan.Activate(Ability: Exile the top card)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Chandra, Fire Artisan)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Target(Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 17
+? Bot1.Battlefield.Chandra, Fire Artisan.Counters.Loyalty = 2
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Chandra, Fire Artisan)
+Bot2.Battlefield.Mountain.Activate
+
+[Expect]
+Turn = 4
+Bot2.Life = 15
+Bot1.Battlefield.Chandra, Fire Artisan = (absent)
