@@ -1,0 +1,33 @@
+# Karn, the Great Creator's -2: Bot1 takes the Memnite from its sideboard. Shock, no artifact, is refused, and so are two cards.
+
+[Bot1 Deck]
+Black Lotus x2
+Karn, the Great Creator
+Island x20
+
+[Bot1 Sideboard]
+Memnite
+Shock
+Ornithopter
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Karn, the Great Creator.Cast
+Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: You may reveal an artifact)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shock)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Memnite
+Bot1.Sideboard = Shock; Ornithopter
+Bot1.Battlefield.Karn, the Great Creator.Counters.Loyalty = 3

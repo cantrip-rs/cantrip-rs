@@ -1,0 +1,31 @@
+# Karn, the Great Creator's -2 with only Shock outside the game: Shock can't be chosen, and Bot1 is still asked and chooses nothing, for the
+# cards outside the game are not known to Bot2.
+
+[Bot1 Deck]
+Black Lotus x2
+Karn, the Great Creator
+Island x20
+
+[Bot1 Sideboard]
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Karn, the Great Creator.Cast
+Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: You may reveal an artifact)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shock)
+Bot1.Choose()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Sideboard = Shock
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Karn, the Great Creator.Counters.Loyalty = 3

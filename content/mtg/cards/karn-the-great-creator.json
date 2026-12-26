@@ -1,0 +1,7 @@
+{
+  "name": "Karn, the Great Creator",
+  "manaCost": "{4}",
+  "type": "Legendary Planeswalker — Karn",
+  "loyalty": 5,
+  "oracleText": "Activated abilities of artifacts your opponents control can't be activated.\n+1: Until your next turn, up to one target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value.\n−2: You may reveal an artifact card you own from outside the game or choose a face-up artifact card you own in exile. Put that card into your hand."
+}
