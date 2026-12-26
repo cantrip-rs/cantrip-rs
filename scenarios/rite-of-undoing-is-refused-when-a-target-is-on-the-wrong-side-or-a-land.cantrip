@@ -1,0 +1,50 @@
+# Rite of Undoing {4}{U} (delve): its first target is "nonland permanent you control" and its second "nonland permanent you don't
+# control" (CR 115.1, 115.3). Turn 3 Bot1 pays {4}{U} with Black Lotus, a Swamp and an Island. Two Target lines are refused, each in the first slot:
+# Bot2's Llanowar Elves, and a Swamp (a land), which is not a nonland permanent. The accepted pair, Bog Rats and
+# Llanowar Elves, then returns to hand.
+[Bot1 Deck]
+Swamp
+Bog Rats
+Black Lotus
+Island
+Rite of Undoing
+Plains x2
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rite of Undoing.Cast
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot1.Battlefield.Swamp)
+Bot1.Target(Bot1.Battlefield.Bog Rats)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Island
+Bot2.Battlefield = Forest

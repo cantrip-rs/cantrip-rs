@@ -1,0 +1,7 @@
+{
+  "name": "Rite of Undoing",
+  "manaCost": "{4}{U}",
+  "type": "Instant",
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nReturn target nonland permanent you control and target nonland permanent you don't control to their owners' hands.",
+  "delve": true
+}

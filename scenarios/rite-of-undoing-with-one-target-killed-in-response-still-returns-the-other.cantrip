@@ -1,0 +1,45 @@
+# With one of its two targets gone, Rite of Undoing still returns the other (CR 608.2b): Bot2 answers with Shock on Bot1's Memnite, and Bot2's
+# Ornithopter goes back to Bot2's hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Thought Scour
+Thought Scour
+Memnite
+Rite of Undoing
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Shock
+Forest x27
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Rite of Undoing.Cast(Delve: 4)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Memnite)
+[T3 Bot1.Main2]
+? Bot2.Hand.Ornithopter.Toughness = 2
+? Bot2.Battlefield = Mox Ruby
+? Bot2.Graveyard = Shock
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire
+Bot1.Graveyard.Count = 4
