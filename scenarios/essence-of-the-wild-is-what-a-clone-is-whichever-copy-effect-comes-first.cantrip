@@ -1,0 +1,64 @@
+# Clone's own copy effect and Essence of the Wild's both apply (CR 616.1c), and Bot1 orders them. The first Clone applies
+# its own first and copies Memnite, then Essence of the Wild applies; the second applies Essence of the Wild first, and has
+# no copy ability left to ask with. Both are Essences of the Wild (the ruling).
+
+[Variant]
+Bot1: hand 18; maximum 30
+
+[Bot1 Deck]
+Gleemox x14
+Memnite
+Essence of the Wild
+Clone x2
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Essence of the Wild.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Replace(Clone)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Bot1.Battlefield.Essence of the Wild#2.ManaValue = 6
+? Bot1.Battlefield.Essence of the Wild#3 = (absent)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Replace(Essence of the Wild)
+! Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Essence of the Wild#3.ManaValue = 6
+Bot1.Battlefield.Essence of the Wild#4 = (absent)
+Bot1.Battlefield.Memnite.Power = 1

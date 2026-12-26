@@ -1,0 +1,72 @@
+# Bot1's Synth Infiltrator is a copy of Bot2's Essence of the Wild and a Synth artifact; what enters copies that too (the
+# ruling). With Bot2's own taken by Act of Treason there are two effects, and the one applied last is the one copied (CR
+# 616.1c; the ruling): the first Memnite is a plain Essence of the Wild, and has the ability as well; the second is a Synth
+# artifact, the other two applied before.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Synth Infiltrator
+Act of Treason
+Memnite x2
+Island x25
+
+[Bot2 Deck]
+Gleemox x6
+Essence of the Wild
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot2.Hand.Essence of the Wild.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Synth Infiltrator.Cast
+Bot1.Accept
+? Bot1.Battlefield.Essence of the Wild.Subtypes = Avatar; Synth
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Essence of the Wild)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Essence of the Wild#1.Types = Creature
+Bot1.Hand.Memnite.Cast
+Bot1.Replace(Bot1.Battlefield.Essence of the Wild#2)
+? Bot1.Battlefield.Essence of the Wild#3.Subtypes = Avatar
+? Bot1.Battlefield.Essence of the Wild#3.Types = Creature
+Bot1.Hand.Memnite.Cast
+Bot1.Replace(Bot1.Battlefield.Essence of the Wild#1)
+Bot1.Replace(Bot1.Battlefield.Essence of the Wild#3)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Essence of the Wild#4.Types = Creature; Artifact
+Bot1.Battlefield.Essence of the Wild#4.Subtypes = Avatar; Synth
