@@ -1,0 +1,46 @@
+# Solitary Confinement: "At the beginning of your upkeep, sacrifice this enchantment unless you discard a card. Skip
+# your draw step. You have shroud. Prevent all damage that would be dealt to you." Bot2's Lightning Bolt can't target
+# Bot1 but can target Bot2. In turn 3 Bot1 discards and doesn't draw. Memnite's attack in turn 4 does no damage.
+
+[Bot1 Deck]
+Black Lotus
+Solitary Confinement
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solitary Confinement.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+? Bot1.Graveyard = Island; Black Lotus
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield = Solitary Confinement

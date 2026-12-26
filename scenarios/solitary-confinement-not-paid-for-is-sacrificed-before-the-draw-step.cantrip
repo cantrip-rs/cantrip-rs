@@ -1,0 +1,37 @@
+# The 2021-06-18 ruling: "If you choose not to pay Solitary Confinement's upkeep cost, you'll sacrifice it. That
+# turn's draw step will happen." Bot1 declines in turn 3 and draws: five cards become six. In turn 4 Memnite hits for
+# one.
+
+[Bot1 Deck]
+Black Lotus
+Solitary Confinement
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solitary Confinement.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard = Solitary Confinement; Black Lotus
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19

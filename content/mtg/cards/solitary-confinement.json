@@ -1,0 +1,6 @@
+{
+  "name": "Solitary Confinement",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, sacrifice this enchantment unless you discard a card.\nSkip your draw step.\nYou have shroud. (You can't be the target of spells or abilities.)\nPrevent all damage that would be dealt to you."
+}
