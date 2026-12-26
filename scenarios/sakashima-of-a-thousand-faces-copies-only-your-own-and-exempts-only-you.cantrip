@@ -1,0 +1,58 @@
+# "Another creature you control": not Bot2's Isamaru. Bot1 declines to copy Memnite, and Sakashima is a 3/1 with the same
+# static ability: two Isamarus of Bot1's stay. "Permanents you control" are Bot1's: Bot2's second Isamaru meets the legend
+# rule (CR 704.5j).
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Memnite
+Isamaru, Hound of Konda x2
+Sakashima of a Thousand Faces
+Hill Giant
+Island x25
+
+[Bot2 Deck]
+Gleemox x2
+Isamaru, Hound of Konda x2
+Island x3
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Sakashima of a Thousand Faces.Cast
+Bot1.Decline
+? Bot1.Battlefield.Sakashima of a Thousand Faces.Power = 3
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Choose(Bot2.Battlefield.Isamaru, Hound of Konda#1)
+[Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Isamaru, Hound of Konda#2.ManaValue = 1
+Bot1.Battlefield.Isamaru, Hound of Konda#3 = (absent)
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2

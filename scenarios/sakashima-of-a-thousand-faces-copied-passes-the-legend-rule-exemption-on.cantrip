@@ -1,0 +1,53 @@
+# A creature that becomes a copy of Sakashima has Sakashima's other abilities too (CR 707.9a; the ruling): a Clone of it
+# keeps the two other Isamarus from the "legend rule" after Lightning Bolt killed Sakashima.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Isamaru, Hound of Konda
+Sakashima of a Thousand Faces
+Clone
+Lightning Bolt
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Sakashima of a Thousand Faces.Cast
+Bot1.Accept
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Isamaru, Hound of Konda#2)
+[Bot1.Main2]
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda#2)
+[Bot1.End]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Isamaru, Hound of Konda#2.ManaValue = 1
+Bot1.Battlefield.Isamaru, Hound of Konda#3 = (absent)
+Bot1.Graveyard = Sakashima of a Thousand Faces; Lightning Bolt

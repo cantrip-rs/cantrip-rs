@@ -1,0 +1,8 @@
+{
+  "name": "Sakashima of a Thousand Faces",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "You may have Sakashima enter as a copy of another creature you control, except it has Sakashima's other abilities.\nThe \"legend rule\" doesn't apply to permanents you control.\nPartner (You can have two commanders if both have partner.)"
+}
