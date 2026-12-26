@@ -1,0 +1,51 @@
+# Sicken {B}: "Enchant creature. Enchanted creature gets -1/-1." On turn two Bot2 has a Forest, two Moxen, Ornithopter, Fastbond and Grizzly Bears. Fastbond, a Mox and the Forest are refused; the Bears become 1/1, and Ornithopter keeps its 0/2.
+
+[Bot1 Deck]
+Swamp
+Sicken
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ornithopter
+Fastbond
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Sicken.Cast(Bot2.Battlefield.Fastbond)
+! Bot1.Hand.Sicken.Cast(Bot2.Battlefield.Mox Pearl)
+! Bot1.Hand.Sicken.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Sicken.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Sicken; Swamp
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
