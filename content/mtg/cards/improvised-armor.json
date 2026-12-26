@@ -1,0 +1,6 @@
+{
+  "name": "Improvised Armor",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +2/+5.\nCycling {3} ({3}, Discard this card: Draw a card.)"
+}
