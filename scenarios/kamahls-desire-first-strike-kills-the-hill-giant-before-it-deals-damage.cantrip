@@ -1,0 +1,82 @@
+# Kamahl's Desire at seven cards: the 5/2 Bears are blocked by a Hill Giant (3/3). First strike (CR 702.7b) deals 5 before the
+# Giant deals its 3, so the Giant dies and the Bears live with no damage. The Aura enchants only a creature (CR 303.4a): Mox
+# Sapphire is refused.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Forest
+Grizzly Bears
+Mox Ruby
+Kamahl's Desire
+Island x6
+Mountain
+Island x30
+
+[Bot2 Deck]
+Mountain
+Hill Giant
+Sol Ring
+Mountain
+Island x3
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Kamahl's Desire.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Hand.Kamahl's Desire.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Hill Giant > Grizzly Bears)
+[T5 Bot1.Main2]
+? Turn = 5
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Hill Giant = (absent)
+Bot2.Graveyard = Hill Giant
