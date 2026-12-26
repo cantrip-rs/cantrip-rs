@@ -1,0 +1,42 @@
+# Thrill of the Hunt, cast from hand on turn 3 (pumping Bot2's Ornithopter until end of turn), is flashed back on turn 5 for exactly {W}:
+# Mox Pearl is the only source tapped. The Ornithopter is 1/4 again until end of turn, and Thrill of the Hunt is exiled.
+
+[Bot1 Deck]
+Thrill of the Hunt
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thrill of the Hunt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Thrill of the Hunt.Cast(Bot2.Battlefield.Ornithopter; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+
+[Expect]
+Exile = Thrill of the Hunt
+Bot2.Battlefield = Ornithopter; Island; Island

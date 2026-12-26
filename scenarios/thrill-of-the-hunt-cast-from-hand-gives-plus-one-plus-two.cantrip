@@ -1,0 +1,38 @@
+# Thrill of the Hunt, {G} instant: target creature gets +1/+2 until end of turn. On turn 3 Mox Emerald pays {G} and Bot2's Ornithopter (0/2)
+# becomes 1/4 until end of turn: 0/2 again on turn 4. Thrill of the Hunt goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Thrill of the Hunt
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Hand.Thrill of the Hunt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Thrill of the Hunt
+Bot2.Battlefield = Ornithopter; Island
