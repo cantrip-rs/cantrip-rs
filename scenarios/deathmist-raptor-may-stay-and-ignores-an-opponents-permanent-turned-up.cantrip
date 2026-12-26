@@ -1,0 +1,59 @@
+# Deathmist Raptor's trigger is for permanents "you control": Bot2 turning its own Zombie Cutthroat face up does not
+# trigger it. When Bot1's Cutthroat is turned up it triggers, and Bot1 leaves it in the graveyard (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Deathmist Raptor
+Mox Ruby
+Black Lotus
+Mox Emerald
+Sol Ring
+Forest
+Zombie Cutthroat
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Zombie Cutthroat
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deathmist Raptor.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Deathmist Raptor)
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Deathmist Raptor; Black Lotus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Deathmist Raptor; Black Lotus
+Bot1.Life = 15
+Bot2.Life = 15
