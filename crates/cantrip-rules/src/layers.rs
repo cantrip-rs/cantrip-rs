@@ -3464,6 +3464,8 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
 ///
 /// The crowded game's history is of this turn: the source, the object and the other of its card entered, and then the creatures
 /// among them were declared as attackers. The other scenes have none.
+///
+/// In the scene with the object under the other player's control, that player has a black permanent beside it.
 const SCENES: usize = 7;
 
 fn contract_scene(cards: &'static CardTable, card: CardId, target: CardId, scene: usize) -> (GameState, Vec<Record>, ObjectId, ObjectId) {
@@ -3484,6 +3486,16 @@ fn contract_scene(cards: &'static CardTable, card: CardId, target: CardId, scene
     state.zone_push(Zone::BATTLEFIELD, source);
     let object = state.push_obj(object);
     state.zone_push(Zone::BATTLEFIELD, object);
+    if scene == 3 {
+        // For what counts the black permanents opponents control (Nantuko Blightcutter). Not in the crowded game: with a permanent
+        // of each player there, swapping every controller would hide a reach that reads a stored one (`apply_contract_check`).
+        if let Some(black) = cards.find("Bloodghast") {
+            let mut black = Obj::new(black, PlayerId(1), Zone::BATTLEFIELD);
+            black.timestamp = 3;
+            let black = state.push_obj(black);
+            state.zone_push(Zone::BATTLEFIELD, black);
+        }
+    }
     // On the objects once they exist: a new object has none (`GameState::push_obj`, CR 400.7).
     if scene == 2 {
         let every = [1; CounterKind::COUNT];
