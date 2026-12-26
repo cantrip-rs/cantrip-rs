@@ -1,0 +1,7 @@
+{
+  "name": "Tezzeret, Cruel Machinist",
+  "manaCost": "{4}{U}{U}",
+  "type": "Legendary Planeswalker — Tezzeret",
+  "loyalty": 4,
+  "oracleText": "+1: Draw a card.\n0: Until your next turn, target artifact you control becomes a 5/5 creature in addition to its other types.\n−7: Put any number of cards from your hand onto the battlefield face down. They're 5/5 artifact creatures."
+}

@@ -1,0 +1,63 @@
+# "−7: Put any number of cards from your hand onto the battlefield face down. They're 5/5 artifact creatures." Three +1s draw a card each;
+# −7 is refused at 6 loyalty on turn 5 and used at exactly 7 on turn 7. Bot1 puts Lightning Bolt, Swamp and Branchsnap Lorian and keeps
+# Grizzly Bears. On turn 9 Lorian is turned up for its morph cost, {G}: a 4/1 creature with trample, no artifact any more (the 2018 ruling).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Tezzeret, Cruel Machinist
+Lightning Bolt
+Branchsnap Lorian
+Grizzly Bears
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Cruel Machinist.Cast
+Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tezzeret, Cruel Machinist.Counters.Loyalty = 5
+? Bot1.Library.Count = 12
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Ability: Draw a card)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Ability: face down; Cost: short)
+Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Ability: Draw a card)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Tezzeret, Cruel Machinist.Counters.Loyalty = 7
+Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Ability: face down)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt; Swamp; Branchsnap Lorian)
+? Bot1.Battlefield.Count = 3
+? Bot1.Battlefield.#1.Power = 5
+? Bot1.Battlefield.#1.Toughness = 5
+? Bot1.Battlefield.#1.Types = Artifact; Creature
+? Bot1.Battlefield.#1.Subtypes = (absent)
+? Bot1.Battlefield.#1.Colors = (absent)
+? Bot1.Battlefield.#1.FaceDownName = Lightning Bolt
+? Bot1.Battlefield.#2.FaceDownName = Swamp
+? Bot1.Battlefield.#2.Power = 5
+? Bot1.Battlefield.#3.FaceDownName = Branchsnap Lorian
+! Bot1.Battlefield.#1.Activate(Ability: morph cost)
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#3.Activate(Ability: morph cost)
+
+[Expect]
+Bot1.Battlefield.Branchsnap Lorian.Types = Creature
+Bot1.Battlefield.Branchsnap Lorian.Power = 4
+Bot1.Battlefield.Branchsnap Lorian.Toughness = 1
+Bot1.Battlefield.Branchsnap Lorian.Keywords = Morph; Trample
+Bot1.Battlefield.Lightning Bolt = (absent)
+Bot1.Battlefield.Tezzeret, Cruel Machinist = (absent)

@@ -1,0 +1,66 @@
+# What −7 puts down: Bot2's Clone becomes a 5/5 artifact creature with no other characteristics (the 2018 ruling).
+# On turn 9 one of Bot1's two attacks for 5, and the other, returned to hand by Unsummon, is Grizzly Bears again.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Cruel Machinist
+Unsummon
+Grizzly Bears
+Swamp
+Forest x13
+
+[Bot2 Deck]
+Clone
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Cruel Machinist.Cast
+Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Ability: Draw a card)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Ability: Draw a card)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Ability: Draw a card)
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Ability: face down)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Swamp)
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[Bot2.Main2]
+? Bot2.Battlefield..Power = 5
+? Bot2.Battlefield..Types = Artifact; Creature
+? Bot2.Battlefield..Colors = (absent)
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Grizzly Bears.Colors = Green
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(#1)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

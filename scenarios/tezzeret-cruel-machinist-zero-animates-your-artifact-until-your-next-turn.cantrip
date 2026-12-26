@@ -1,0 +1,44 @@
+# "0: Until your next turn, target artifact you control becomes a 5/5 creature in addition to its other types." Bonesplitter keeps its type,
+# subtype and is still a 5/5 in Bot2's turn 4; it is no creature any more in the upkeep of turn 5. Bot2's Mox Jet is no legal target.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Cruel Machinist
+Mox Ruby
+Bonesplitter
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Cruel Machinist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Bot2.Battlefield.Mox Jet; Ability: Until your next turn)
+Bot1.Battlefield.Tezzeret, Cruel Machinist.Activate(Bot1.Battlefield.Bonesplitter; Ability: Until your next turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tezzeret, Cruel Machinist.Counters.Loyalty = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Bonesplitter.Types = Artifact; Creature
+? Bot1.Battlefield.Bonesplitter.Subtypes = Equipment
+? Bot1.Battlefield.Bonesplitter.Power = 5
+? Bot1.Battlefield.Bonesplitter.Toughness = 5
+? Bot1.Battlefield.Mox Ruby.Types = Artifact
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Bonesplitter.Types = Artifact
+Bot1.Battlefield.Bonesplitter.Power = (absent)
