@@ -1,0 +1,48 @@
+# Hammerheim Deadeye: "When this creature enters, destroy target creature with flying." Ornithopter (0/2 flyer) and Memnite (1/1, no flying) come
+# down first, then Deadeye for {3}{R} (four Moxes). Ornithopter is the only legal target, so it is destroyed; Memnite stays.
+
+[Bot1 Deck]
+Ornithopter
+Memnite
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Hammerheim Deadeye
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hammerheim Deadeye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Memnite.Power = 1
