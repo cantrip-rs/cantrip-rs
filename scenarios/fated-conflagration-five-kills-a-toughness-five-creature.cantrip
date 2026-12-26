@@ -1,0 +1,47 @@
+# Fated Conflagration deals 5 to Bot2's Archers' Parapet (0/5) on turn 3: 5 damage is lethal, so the Parapet dies. Bot1's own turn scry 2 keeps Mountain and Plains on top.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Fated Conflagration
+Mountain
+Island x3
+Forest
+Mountain
+Plains
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Archers' Parapet
+Forest
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Archers' Parapet.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fated Conflagration.Cast(Archers' Parapet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Plains | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Archers' Parapet; Black Lotus
+Bot1.Library.Top = Mountain
