@@ -1,0 +1,35 @@
+# Dream Twist, {U}, on turn 3: with only Mox Ruby (red) it is not offered against Bot2 (wrong colour, CR 601.2f-h). Mox Sapphire is cast
+# then, and Dream Twist is still refused against Bot2's Island, a permanent and not a player (target filter, CR 115.1). Bot1 itself is a
+# legal target, and mills three.
+
+[Bot1 Deck]
+Dream Twist
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Dream Twist.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Dream Twist.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Dream Twist.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Dream Twist; Island; Island; Island
+Bot2.Graveyard.Count = 0
