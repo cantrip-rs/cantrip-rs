@@ -1,0 +1,29 @@
+# Sulfuric Vapors costs {3}{R}. On turn 1 Bot1 has four or more mana, but none of it is red: Black Lotus (blue x3), Mox Pearl (white)
+# and Mox Sapphire (blue). The cast is refused for colour; Sulfuric Vapors stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Sulfuric Vapors
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Sulfuric Vapors.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Sulfuric Vapors; Island; Island; Island
+Bot2.Life = 20
