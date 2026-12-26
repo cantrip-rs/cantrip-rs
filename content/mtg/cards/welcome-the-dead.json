@@ -1,0 +1,6 @@
+{
+  "name": "Welcome the Dead",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Draw two cards, then discard a card and you lose 2 life. Create X tapped 2/2 black Zombie Druid creature tokens, where X is the number of cards that were put into your graveyard from your hand or library this turn.\nFlashback {5}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
