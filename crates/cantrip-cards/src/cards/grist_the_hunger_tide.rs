@@ -1,16 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{targets, tokens};
 use cantrip_oracle as oracle;
-
-/// The 1/1 black and green Insect creature token the +1 makes.
-pub static INSECT: CardDef = CardDef {
-    colors: Some(ColorSet(0b10100)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    ..token!(Insect)
-};
 
 /// "As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types": a
 /// characteristic-defining ability (CR 604.3) that works in every zone, in two layers (CR 613.1d, 613.4a).
@@ -37,7 +28,7 @@ fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let grist = item.object;
     let insect = g.words(grist).subtype(Subtype::Insect);
     loop {
-        cantrip_mechanics::tokens::create(g, player, &INSECT, 1)?;
+        tokens::create(g, player, &tokens::INSECT_BLACK_GREEN, 1)?;
         let milled = g.mill(player, 1);
         if !milled.iter().any(|&card| g.chars(card).has_subtype(insect)) {
             return Ok(());
@@ -78,4 +69,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::GRIST_THE_HUNGER_TIDE
 };
 
-pub static EXTRA: &[&CardDef] = &[&INSECT];
+pub static EXTRA: &[&CardDef] = &[&tokens::INSECT_BLACK_GREEN];

@@ -3,19 +3,8 @@ use cantrip_mechanics::triggers::THIS_ATTACKS_WHILE_SADDLED;
 use cantrip_mechanics::{saddle, tokens};
 use cantrip_oracle as oracle;
 
-/// The 3/3 white Angel creature token with flying.
-pub static ANGEL: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(3),
-    toughness: Some(3),
-    keywords: Keywords::of(&[Keyword::Flying]),
-    text: "Flying",
-    ..token!(Angel)
-};
-
 fn create_an_angel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &ANGEL, 1)?;
+    tokens::create(g, item.controller, &tokens::ANGEL_3_3_FLYING, 1)?;
     Ok(())
 }
 
@@ -32,4 +21,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::SERAPHIC_STEED
 };
 
-pub static EXTRA: &[&CardDef] = &[&ANGEL];
+pub static EXTRA: &[&CardDef] = &[&tokens::ANGEL_3_3_FLYING];

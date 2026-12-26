@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, statics, tokens};
 use cantrip_oracle as oracle;
 
-/// "+1: Create three 1/1 white Soldier creature tokens." Made together, as one event (CR 111.1, 701.7a).
-fn make_soldiers(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::SOLDIER, 3)?;
-    Ok(())
-}
-
 /// "\u{2212}3: Destroy all creatures with power 4 or greater." Each creature's power is read through the layers as the
 /// ability resolves (CR 608.2h), whoever controls it, and they are destroyed at once (CR 701.8a); indestructible and
 /// regeneration are the verb's.
@@ -40,7 +34,7 @@ fn emblem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        ability(loyalty(1), make_soldiers, "+1: Create three 1/1 white Soldier creature tokens."),
+        ability(loyalty(1), tokens::create_soldiers::<3>, "+1: Create three 1/1 white Soldier creature tokens."),
         ability(loyalty(-3), destroy_big_creatures, "\u{2212}3: Destroy all creatures with power 4 or greater."),
         ability(loyalty(-7), emblem, "\u{2212}7: You get an emblem with \"Creatures you control get +2/+2 and have flying.\""),
     ],
