@@ -370,8 +370,8 @@ pub fn creature_with_power_at_most<const N: i32>(q: &dyn Query, asker: &Asker, t
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|v| v <= N))
 }
 /// "Target creature with toughness `N` or less" (CR 115.1, 208.1) as the layers give the toughness now, judged as it is chosen and
-/// again as the spell or ability resolves (CR 608.2b). A creature with no toughness cannot be one. Errant Doomsayers (2) and
-/// Unidentified Hovership (5) print it.
+/// again as the spell or ability resolves (CR 608.2b). A creature with no toughness cannot be one. Errant Doomsayers (2),
+/// Strangling Soot (3) and Unidentified Hovership (5) print it.
 pub fn creature_with_toughness_at_most<const N: i32>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).toughness.is_some_and(|v| v <= N))
 }

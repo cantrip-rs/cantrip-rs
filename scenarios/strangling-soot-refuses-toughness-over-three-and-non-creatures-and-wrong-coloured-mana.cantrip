@@ -1,0 +1,74 @@
+# Strangling Soot, {2}{B}: on turn 5 Bot1 has three mana (two Mountains and an Island) but no black, so the cast is refused (CR 601.2f-h).
+# On turn 9, with Mox Jet cast, Bot2's Desperate Futurescribe (toughness 4) and Bot2's Plains (not a creature) are refused as targets, and
+# Dour Port-Mage (toughness 3, a creature) is chosen.
+
+[Bot1 Deck]
+Strangling Soot
+Mox Jet
+Mountain x3
+Island x20
+
+[Bot2 Deck]
+Desperate Futurescribe
+Plains
+Memnite
+Dour Port-Mage
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Dour Port-Mage.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Strangling Soot.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Desperate Futurescribe.Cast
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Strangling Soot.Cast(Bot2.Battlefield.Desperate Futurescribe)
+! Bot1.Hand.Strangling Soot.Cast(Bot2.Battlefield.Plains)
+Bot1.Hand.Strangling Soot.Cast(Bot2.Battlefield.Dour Port-Mage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Strangling Soot
+Bot2.Graveyard = Dour Port-Mage
