@@ -1,0 +1,41 @@
+# -3 gains the greatest toughness among Bot1's creatures: 4 for Giant Spider, not 2 (Bears), nor the 6 of Bot2's Colossal Dreadmaw. Loyalty 7 -> 4.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Huatli, the Sun's Heart
+Giant Spider
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Colossal Dreadmaw
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Colossal Dreadmaw)
+Bot1.Hand.Huatli, the Sun's Heart.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Spider.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Huatli, the Sun's Heart.Activate(Ability: You gain life)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Huatli, the Sun's Heart.Counters.Loyalty = 4
