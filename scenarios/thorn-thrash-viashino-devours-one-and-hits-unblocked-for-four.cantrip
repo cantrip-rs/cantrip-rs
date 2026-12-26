@@ -1,0 +1,55 @@
+# Thorn-Thrash Viashino devour 2 with one creature (CR 702.82a): Bot1 sacrifices only Llanowar Elves, so it enters with two +1/+1
+# counters (4/4). No blockers: Bot2 takes 4 (20 to 16). Ornithopter stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Ornithopter
+Thorn-Thrash Viashino
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thorn-Thrash Viashino.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Thorn-Thrash Viashino > Bot2)
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Thorn-Thrash Viashino.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Thorn-Thrash Viashino.Power = 4
+Bot1.Battlefield.Thorn-Thrash Viashino.Toughness = 4
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Life = 16
