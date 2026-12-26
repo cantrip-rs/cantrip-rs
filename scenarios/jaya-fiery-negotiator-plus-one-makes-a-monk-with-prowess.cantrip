@@ -1,0 +1,40 @@
+# Jaya, Fiery Negotiator's +1: a 1/1 red Monk creature token with prowess, which is 2/2 for the turn after Bot1 casts Shock.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Jaya, Fiery Negotiator
+Mountain
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jaya, Fiery Negotiator.Cast
+Bot1.Battlefield.Jaya, Fiery Negotiator.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jaya, Fiery Negotiator.Counters.Loyalty = 5
+? Bot1.Battlefield.Monk Token.Types = Creature
+? Bot1.Battlefield.Monk Token.Subtypes = Monk
+? Bot1.Battlefield.Monk Token.Colors = Red
+? Bot1.Battlefield.Monk Token.Power = 1
+? Bot1.Battlefield.Monk Token.Toughness = 1
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monk Token.Power = 2
+? Bot1.Battlefield.Monk Token.Toughness = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Monk Token.Power = 1
+Bot2.Life = 18

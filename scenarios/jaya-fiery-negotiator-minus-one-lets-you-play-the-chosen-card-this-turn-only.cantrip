@@ -1,0 +1,46 @@
+# Jaya, Fiery Negotiator's -1 exiles the top two cards; Bot1 chooses the Mountain and may play it, but not the Memnite. On turn 3 it chooses
+# the Ornithopter, doesn't cast it, and may not on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Jaya, Fiery Negotiator
+Island x4
+Mountain
+Memnite
+Island
+Ornithopter
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jaya, Fiery Negotiator.Cast
+Bot1.Battlefield.Jaya, Fiery Negotiator.Activate(Ability: Exile the top two)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mountain; Memnite)
+Bot1.Choose(Mountain)
+! Bot1.Exile.Memnite.Cast
+Bot1.Exile.Mountain.Play
+? Exile = Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jaya, Fiery Negotiator.Activate(Ability: Exile the top two)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+? Exile.Count = 3
+[T5 Bot1.Main1]
+! Bot1.Exile.Ornithopter.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Exile.Count = 3
+Bot1.Battlefield = Mox Ruby; Jaya, Fiery Negotiator; Mountain
+Bot1.Battlefield.Jaya, Fiery Negotiator.Counters.Loyalty = 2

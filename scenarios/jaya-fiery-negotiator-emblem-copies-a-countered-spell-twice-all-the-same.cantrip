@@ -1,0 +1,42 @@
+# The ruling for Jaya, Fiery Negotiator's emblem: Shock countered with the trigger waiting is copied twice all the same, 4 damage in all. An
+# opponent's red instant is not copied.
+
+[Variant]
+Bot1: emblem Jaya, Fiery Negotiator emblem
+
+[Bot1 Deck]
+Mox Ruby
+Shock
+Island x20
+Jaya, Fiery Negotiator
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Counterspell
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack = Shock
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Shock)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Shock
