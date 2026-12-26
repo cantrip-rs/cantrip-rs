@@ -1,0 +1,51 @@
+# Fleshtaker on turn 1: Bot1 pays {1} and sacrifices Memnite. The sacrifice triggers Fleshtaker, above the ability on the stack:
+# Bot1 gains 1 life and scries 1, Mountain to the bottom. Then Fleshtaker gets +2/+2 until end of turn: 4/4, and 2/2 again on turn
+# 2 (CR 603.2, 514.2).
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Fleshtaker
+Swamp
+Island x2
+Mountain
+Forest
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fleshtaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Fleshtaker.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+! Bot1.Arrange
+? Bot1.Life = 21
+? Bot1.Battlefield.Fleshtaker.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fleshtaker.Power = 4
+? Bot1.Battlefield.Fleshtaker.Toughness = 4
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Fleshtaker.Power = 2
+Bot1.Battlefield.Fleshtaker.Toughness = 2
+Bot1.Life = 21
+Bot1.Graveyard = Memnite
+Bot1.Library.Top = Forest
