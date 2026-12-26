@@ -1,0 +1,34 @@
+# -6 may instead target an artifact on the battlefield, an opponent's too. Show and Tell puts Omniscience onto the battlefield, so spells
+# from hand are free. Vorinclex, Monstrous Raider doubles his starting loyalty: six. Bot1 gets three copies of Bot2's Ornithopter; Grizzly
+# Bears is no target.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Daretti, Ingenious Iconoclast
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Daretti, Ingenious Iconoclast.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Daretti, Ingenious Iconoclast.Activate(Vorinclex, Monstrous Raider; Ability: Choose target)
+Bot1.Battlefield.Daretti, Ingenious Iconoclast.Activate(Bot2.Battlefield.Ornithopter; Ability: Choose target)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Ornithopter#3.Tapped = false
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield = Ornithopter

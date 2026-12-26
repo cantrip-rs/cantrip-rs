@@ -1,0 +1,36 @@
+# -6: three tokens that are copies of target artifact card in a graveyard (CR 707.2). Show and Tell puts Omniscience onto the battlefield,
+# so spells from hand are free. Vorinclex, Monstrous Raider doubles his starting loyalty: six. The target is Black Lotus in the graveyard;
+# the sorcery there is none, nor is Ornithopter in the hand, nor a player.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Daretti, Ingenious Iconoclast
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Daretti, Ingenious Iconoclast.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Daretti, Ingenious Iconoclast.Activate(Bot2; Ability: Choose target)
+! Bot1.Battlefield.Daretti, Ingenious Iconoclast.Activate(Bot1.Hand.Ornithopter; Ability: Choose target)
+! Bot1.Battlefield.Daretti, Ingenious Iconoclast.Activate(Bot1.Graveyard.Show and Tell; Ability: Choose target)
+Bot1.Battlefield.Daretti, Ingenious Iconoclast.Activate(Bot1.Graveyard.Black Lotus; Ability: Choose target)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Black Lotus#3.Tapped = false
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Daretti, Ingenious Iconoclast; Show and Tell; Black Lotus

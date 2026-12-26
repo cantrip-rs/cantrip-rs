@@ -1,0 +1,7 @@
+{
+  "name": "Daretti, Ingenious Iconoclast",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Planeswalker — Daretti",
+  "loyalty": 3,
+  "oracleText": "+1: Create a 1/1 colorless Construct artifact creature token with defender.\n−1: You may sacrifice an artifact. If you do, destroy target artifact or creature.\n−6: Choose target artifact card in a graveyard or artifact on the battlefield. Create three tokens that are copies of it."
+}
