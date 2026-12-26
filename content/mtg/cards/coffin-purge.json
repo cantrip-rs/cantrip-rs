@@ -1,0 +1,6 @@
+{
+  "name": "Coffin Purge",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Exile target card from a graveyard.\nFlashback {B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

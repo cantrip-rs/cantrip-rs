@@ -1,0 +1,47 @@
+# Coffin Purge, {B}: with Mox Ruby and Mox Sapphire (no black) it is not offered against Bot2's graveyard Island (wrong colour, CR
+# 601.2f-h). Mox Jet is cast then, and Coffin Purge is still refused against Bot2's battlefield Island, which is not a card in a graveyard
+# (target filter, CR 115.1). The Dream Twist in Bot1's own graveyard is a legal target, and is exiled.
+
+[Bot1 Deck]
+Coffin Purge
+Dream Twist
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dream Twist.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Coffin Purge.Cast(Bot2.Graveyard.Island; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Coffin Purge.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Coffin Purge.Cast(Bot1.Graveyard.Dream Twist)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Island; Island; Island
+Bot2.Battlefield = Island; Island
+Bot1.Hand.Count = 4
+Exile = Dream Twist
+Bot1.Graveyard = Coffin Purge
