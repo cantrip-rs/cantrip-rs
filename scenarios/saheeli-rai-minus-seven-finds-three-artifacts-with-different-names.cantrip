@@ -1,0 +1,58 @@
+# Saheeli Rai's -7 on turn 3, from the 6 loyalty Doubling Season gave her and one +1: up to three artifact cards with different names onto the
+# battlefield. Two Sol Rings, a creature that is no artifact, or four cards are refused.
+
+[Bot1 Deck]
+Black Lotus x3
+Doubling Season
+Mox Ruby
+Saheeli Rai
+Plains x1
+Plains
+Plains
+Sol Ring
+Sol Ring
+Darksteel Ingot
+Memnite
+Mind Stone
+Grizzly Bears
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Saheeli Rai.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saheeli Rai.Activate(Ability: Scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | )
+[T3 Bot1.Main1]
+Bot1.Battlefield.Saheeli Rai.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Sol Ring#1; Sol Ring#2)
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Sol Ring; Darksteel Ingot; Memnite; Mind Stone)
+Bot1.Search(Sol Ring; Darksteel Ingot; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Darksteel Ingot.Tapped = false
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Saheeli Rai = (absent)
+Bot1.Shuffles = 1
