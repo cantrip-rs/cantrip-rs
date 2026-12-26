@@ -108,6 +108,17 @@ pub fn gain_control_of_target_while_you_control_source(g: &mut dyn Game, item: &
     Ok(())
 }
 
+/// "The player to your right gains control of this artifact" (CR 103.1: turns go clockwise, to each player's left, so the player
+/// to your right is the one before you in turn order; in a duel, the other player). Seats emptied by players who have left the
+/// game are passed over (CR 800.4a). The new control has no end (CR 611.2a, 613.1b). Nothing happens once the artifact is no
+/// longer the permanent that was activated (CR 400.7). Hithlain Rope and Bucknard's Everfull Purse print it.
+pub fn player_to_your_right_gains_control_of_this(g: &mut dyn Game, item: &StackItem) {
+    let right = g.state().turn_order_from(item.controller).last().unwrap_or(item.controller);
+    if g.is_on_battlefield(item.object) {
+        g.gain_control(item.object, item.object, right, Duration::Indefinite);
+    }
+}
+
 /// "[That creature] can't attack or block for as long as you control this [permanent]" (CR 508.1c, 509.1b, 611.2b): both
 /// restrictions on `object` use the uninterrupted `Duration::WhileSourceControlled` interval. Extraction Specialist (the
 /// creature it returned) and Possession Engine (the creature it took) print it.
