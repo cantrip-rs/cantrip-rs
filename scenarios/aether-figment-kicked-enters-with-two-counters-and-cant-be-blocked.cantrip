@@ -1,0 +1,39 @@
+# Aether Figment {1}{U} kicked for {3}, all five mana: it enters with two +1/+1 counters (CR 702.33d, 614.1c). As a 3/3 it
+# attacks, Bot2's Memnite can't block it, and Bot2 goes to 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Aether Figment
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aether Figment.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Aether Figment > Bot2)
+! Bot2.Block(Memnite > Aether Figment)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Aether Figment.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Aether Figment.Power = 3
+Bot1.Battlefield.Aether Figment.Toughness = 3
+Bot1.Battlefield.Aether Figment.Keywords = CantBeBlocked
+Bot2.Life = 17
