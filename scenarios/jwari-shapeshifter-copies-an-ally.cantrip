@@ -1,0 +1,37 @@
+# "Any Ally creature on the battlefield", an opponent's included: Jwari Shapeshifter may be a copy of Bot2's Expedition
+# Envoy, a Human Scout Ally (CR 614.1c, 707.2), and not of Memnite, which is no Ally: there is one creature to choose, so
+# Bot1 is only asked whether to.
+
+[Bot1 Deck]
+Gleemox x2
+Memnite
+Jwari Shapeshifter
+Island x3
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Expedition Envoy
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Expedition Envoy.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Jwari Shapeshifter.Cast
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Expedition Envoy.Subtypes = Ally; Human; Scout
+Bot1.Battlefield.Expedition Envoy.Power = 2
+Bot1.Battlefield.Expedition Envoy.Colors = White

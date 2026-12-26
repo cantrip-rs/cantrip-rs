@@ -1,0 +1,8 @@
+{
+  "name": "Jwari Shapeshifter",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Shapeshifter Ally",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "You may have this creature enter as a copy of any Ally creature on the battlefield."
+}

@@ -1,0 +1,44 @@
+# Artificial Evolution changes Ally to Bear in the text of the Jwari Shapeshifter spell (CR 612.1): Bear Cub may be copied,
+# and Expedition Envoy, an Ally, may not: with one creature to copy, Bot1 is only asked whether to.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Bear Cub
+Expedition Envoy
+Jwari Shapeshifter
+Artificial Evolution
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Expedition Envoy.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Jwari Shapeshifter.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Jwari Shapeshifter)
+Bot1.Modes(Ally)
+Bot1.Modes(Bear)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bear Cub#2.ManaValue = 2
+Bot1.Battlefield.Bear Cub#3 = (absent)
+Bot1.Graveyard = Artificial Evolution
