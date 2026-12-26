@@ -1,0 +1,49 @@
+# Deranged Hermit's "Squirrel" is a word of its text (CR 612.2). Once its four Squirrels are made, Artificial Evolution replaces the word with Goblin: the
+# Squirrels are 1/1s again, and Bot2's Mons's Goblin Raiders (1/1) are 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Deranged Hermit
+Artificial Evolution
+Forest x14
+
+[Bot2 Deck]
+Mountain
+Mons's Goblin Raiders
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deranged Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Token#1.Power = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Deranged Hermit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Squirrel)
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Squirrel Token#1.Power = 1
+Bot2.Battlefield.Mons's Goblin Raiders.Power = 2
+Bot2.Battlefield.Mons's Goblin Raiders.Toughness = 2

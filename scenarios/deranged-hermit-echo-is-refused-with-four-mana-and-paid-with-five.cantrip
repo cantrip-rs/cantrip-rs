@@ -1,0 +1,62 @@
+# Deranged Hermit: "Echo {3}{G}{G}." Cast on turn 3 for five mana (Forest on turns 1 and 3, Mox Emerald, Mox Jet, Mox Sapphire; both Forests make green).
+# At Bot1's turn 5 upkeep four sources are refused; Mox Sapphire makes the five-mana echo payable and the Hermit stays as a 1/1.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Deranged Hermit
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deranged Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Deranged Hermit.Power = 1

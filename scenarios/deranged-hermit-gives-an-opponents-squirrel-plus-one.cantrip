@@ -1,0 +1,44 @@
+# Deranged Hermit: "Squirrel creatures get +1/+1": every player's. Bot2 enchants its Forest with Squirrel Nest on turn 2 and taps the Forest for a Squirrel
+# token, a 2/2 while Bot1's Hermit is on the battlefield. The Hermit, an Elf Druid, stays a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Deranged Hermit
+Forest x16
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Squirrel Nest
+Forest x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deranged Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Squirrel Nest.Cast(Bot2.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate(Ability: Create a 1/1 green Squirrel)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Squirrel Token.Power = 2
+Bot2.Battlefield.Squirrel Token.Toughness = 2
+Bot1.Battlefield.Deranged Hermit.Power = 1
