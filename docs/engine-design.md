@@ -531,6 +531,8 @@ searches only the values those players have. An activated ability's defined X is
   (`protection_mana_values`, a `ManaValueSet`: Mistmeadow Skulk's 3 or greater), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
   when the protection reads it) at each of those sites. Protection from snow (`protection_snow`: Ronom Hulk) reads its supertypes.
+  Protection from permanents with corruption counters on them (`protection_corrupted`: Geyadrone Dihada) reads `Chars::corrupted`,
+  a fact of the object that the layers fill in from its counters, so that it is kept as last known information too.
   Protection whose effect "doesn't remove this Aura" or "doesn't
   remove Auras" (702.16n: Black Ward, Cho-Manno's Blessing, Tattoo Ward, Spectra Ward) is `Chars::protection_spared`
   (`Chars::protect_sparing`, `Spares`), from colors and card types, kept apart from `protection`: it is protection everywhere

@@ -110,6 +110,8 @@ mod tests {
                 protection_colored_spells: false,
                 protection_multicolored: false,
                 protection_snow: false,
+                corrupted: false,
+                protection_corrupted: false,
                 protection_everything: false,
                 hexproof_from: HexproofFrom::NONE,
                 must_attack: 0,

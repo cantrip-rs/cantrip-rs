@@ -3418,6 +3418,9 @@ pub struct LastKnown {
     pub protection_multicolored: bool,
     /// Its protection from snow as it last had it (`Chars::protection_snow`).
     pub protection_snow: bool,
+    /// Whether it was a permanent with a corruption counter on it (`Chars::corrupted`), and its protection from those.
+    pub corrupted: bool,
+    pub protection_corrupted: bool,
     pub protection_everything: bool,
     pub hexproof_from: HexproofFrom,
     pub must_attack: u32,

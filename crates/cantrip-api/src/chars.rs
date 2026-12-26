@@ -57,6 +57,11 @@ pub struct Chars {
     pub protection_multicolored: bool,
     /// Protection from snow (CR 702.16a, 205.4a): from every source that has the snow supertype, permanent, spell or card.
     pub protection_snow: bool,
+    /// A permanent with a corruption counter on it (CR 122.1), or one that had one as it last was: what Geyadrone Dihada's protection
+    /// is about. Of the object, not of its values, as `spell` is.
+    pub corrupted: bool,
+    /// "Protection from permanents with corruption counters on them" (CR 702.16a): Geyadrone Dihada.
+    pub protection_corrupted: bool,
     /// Protection from everything (CR 702.16e): from every source, whatever it is.
     pub protection_everything: bool,
     /// Protection from objects with this name (CR 702.16a, 201.2a): "protection from the chosen card name" (Runed Halo). One
@@ -359,6 +364,8 @@ impl Chars {
         protection_colored_spells: false,
         protection_multicolored: false,
         protection_snow: false,
+        corrupted: false,
+        protection_corrupted: false,
         protection_everything: false,
         protection_name: None,
         hexproof_from: HexproofFrom::NONE,
@@ -419,6 +426,8 @@ impl Chars {
         self.protection_colored_spells = last.protection_colored_spells;
         self.protection_multicolored = last.protection_multicolored;
         self.protection_snow = last.protection_snow;
+        self.corrupted = last.corrupted;
+        self.protection_corrupted = last.protection_corrupted;
         self.protection_everything = last.protection_everything;
         self.protection_name = last.protection_name;
         self.hexproof_from = last.hexproof_from;
@@ -455,7 +464,7 @@ impl Chars {
     }
 
     /// Whether it has any protection (CR 702.16a) - a quality `protected_from` or `protected_from_by` reads: from a color,
-    /// colorless, a player, a card type, a subtype, creatures without one, a mana value, snow, colored spells or everything.
+    /// colorless, a player, a card type, a subtype, creatures without one, a mana value, snow, corruption counters, colored spells or everything.
     pub fn has_protection(&self) -> bool {
         self.protection_reads_source() || self.protection_players != 0 || self.protection_everything
     }
@@ -474,6 +483,7 @@ impl Chars {
             || self.protection_colored_spells
             || self.protection_multicolored
             || self.protection_snow
+            || self.protection_corrupted
     }
 
     /// Whether its protection covers every source `controller` controls, whatever its characteristics: from everything (CR
@@ -483,7 +493,7 @@ impl Chars {
     }
 
     /// Whether its protection covers a source with these characteristics (CR 702.16a): a color it is protected
-    /// from, colorless, a card type, a subtype, creatures without one, a mana value, or snow. `mana_value` is the source's,
+    /// from, colorless, a card type, a subtype, creatures without one, a mana value, snow, or corruption counters. `mana_value` is the source's,
     /// worked out only when the protection reads it.
     pub fn protected_from(&self, source: &Chars, mana_value: impl FnOnce() -> u32) -> bool {
         self.covers(self.protection_colors(), self.protection_card_types(), source, mana_value)
@@ -502,6 +512,7 @@ impl Chars {
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
             || (self.protection_multicolored && source.colors.iter().count() >= 2)
             || (self.protection_snow && source.supertypes.snow)
+            || (self.protection_corrupted && source.corrupted)
     }
 
     /// Whether its protection covers a source with these characteristics controlled by `controller` (CR 702.16a):
@@ -561,6 +572,7 @@ impl Chars {
         self.protection_colored_spells = false;
         self.protection_multicolored = false;
         self.protection_snow = false;
+        self.protection_corrupted = false;
         self.protection_everything = false;
         self.protection_name = None;
         self.hexproof_from = HexproofFrom::NONE;

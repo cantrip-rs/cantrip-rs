@@ -286,3 +286,34 @@ fn protection_from_snow_covers_snow_sources_and_goes_with_all_abilities() {
     let judged = sources.map(|source| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
     assert_eq!(judged, [false, true], "only the snow source is covered");
 }
+
+/// Protection from permanents with corruption counters on them (CR 702.16a): a permanent with one is covered as long as it has it,
+/// one with another counter and a card with none are not, and what is covered is still covered as it last was (CR 608.2h).
+#[test]
+fn protection_from_corrupted_permanents_follows_their_counters_and_what_they_last_were() {
+    fn from_corrupted(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+        chars.protection_corrupted = true;
+    }
+    static WARDED: CardDef = CardDef {
+        name: "Corruption Warded Test Creature",
+        statics: &[static_ability(Layer::Ability, itself, from_corrupted, "Protection from permanents with corruption counters on them")],
+        ..PLAIN_CREATURE
+    };
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&PLAIN_CREATURE, &WARDED])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let warded = put(&mut game, &WARDED, 0);
+    let lost = put(&mut game, &WARDED, 0);
+    grant(&mut game, lost, EffectKind::LoseAllAbilities);
+    let sources = [0, 1, 2].map(|_| put(&mut game, &PLAIN_CREATURE, 1));
+    let mut cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: Some(PlayerId(0)), producing: None, reached: None };
+    let judged = |q: &dyn Query, by: ObjectId| sources.map(|source| q.chars(by).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
+    assert_eq!(judged(&cx, warded), [false; 3], "no permanent has a counter yet");
+    let g: &mut dyn cantrip_api::Game = &mut cx;
+    g.add_counters(sources[0], CounterKind::Corruption, 1);
+    g.add_counters(sources[1], CounterKind::Charge, 1);
+    assert_eq!(judged(&cx, warded), [true, false, false], "only the one with a corruption counter is covered");
+    assert_eq!(judged(&cx, lost), [false; 3], "CR 613.1f: the protection is lost with every ability");
+    let g: &mut dyn cantrip_api::Game = &mut cx;
+    g.exile(sources[0]);
+    assert_eq!(judged(&cx, warded), [true, false, false], "CR 608.2h: it is as it last was");
+}
