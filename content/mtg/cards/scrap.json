@@ -1,0 +1,6 @@
+{
+  "name": "Scrap",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

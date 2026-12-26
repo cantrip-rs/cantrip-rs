@@ -1,0 +1,30 @@
+# Scrap {2}{R}: "Destroy target artifact." Mountain, Mox Ruby and Mox Pearl are tapped into the pool on turn one. Bot1's Mountain, a land, is refused as the target; Mox Sapphire, an artifact, is destroyed.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Scrap
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Scrap.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Scrap.Cast(Bot1.Battlefield.Mox Sapphire)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Scrap; Mox Sapphire
+Bot1.Hand.Count = 2
