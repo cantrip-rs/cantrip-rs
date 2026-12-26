@@ -1,0 +1,34 @@
+# "0: Create a 2/2 white Samurai creature token with double strike." On turn 3 her +1 exiles that token, which ceases to exist (CR 111.7), and
+# nothing returns at Bot1's end step.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+The Eternal Wanderer
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Eternal Wanderer.Cast
+Bot1.Battlefield.The Eternal Wanderer.Activate(Ability: Samurai)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Eternal Wanderer.Counters.Loyalty = 5
+? Bot1.Battlefield.Samurai Token.Power = 2
+? Bot1.Battlefield.Samurai Token.Toughness = 2
+? Bot1.Battlefield.Samurai Token.Colors = White
+? Bot1.Battlefield.Samurai Token.Keywords = DoubleStrike
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Eternal Wanderer.Activate(Bot1.Battlefield.Samurai Token; Ability: Exile up to one)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = The Eternal Wanderer
+Bot1.Battlefield.The Eternal Wanderer.Counters.Loyalty = 6

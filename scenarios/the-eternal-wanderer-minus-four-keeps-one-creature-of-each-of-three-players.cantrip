@@ -1,0 +1,55 @@
+# "−4: For each player, choose a creature that player controls. Each player sacrifices all creatures they control not chosen this way." With
+# three players Bot1 chooses one creature of each, and the other three are sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+The Eternal Wanderer
+Ornithopter
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Llanowar Elves
+Forest x17
+
+[Bot3 Deck]
+Black Lotus
+White Knight
+Savannah Lions
+Plains x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Eternal Wanderer.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: White)
+Bot3.Hand.White Knight.Cast
+Bot3.Hand.Savannah Lions.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.The Eternal Wanderer.Activate(Ability: For each player)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Memnite)
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Savannah Lions)
+
+[Expect]
+Bot1.Battlefield = The Eternal Wanderer; Memnite
+Bot2.Battlefield = Grizzly Bears
+Bot3.Battlefield = Savannah Lions
+Bot1.Battlefield.The Eternal Wanderer.Counters.Loyalty = 1

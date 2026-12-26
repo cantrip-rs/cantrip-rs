@@ -1,0 +1,53 @@
+# "+1: Exile up to one target artifact or creature. Return that card to the battlefield under its owner's control at the beginning of that
+# player's next end step." Bot2's Grizzly Bears, exiled on turn 3, is not back at the end of Bot1's turn 3: it returns in Bot2's end step of
+# turn 4, though two Lightning Bolts have put The Eternal Wanderer into the graveyard by then. A land is no legal target.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+The Eternal Wanderer
+Plains x16
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Eternal Wanderer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.The Eternal Wanderer.Activate(Bot2.Battlefield.Forest; Ability: Exile up to one)
+Bot1.Battlefield.The Eternal Wanderer.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Exile up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+? Bot2.Battlefield = Forest; Mox Emerald
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(The Eternal Wanderer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(The Eternal Wanderer)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The Eternal Wanderer = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield = Forest; Mox Emerald; Grizzly Bears

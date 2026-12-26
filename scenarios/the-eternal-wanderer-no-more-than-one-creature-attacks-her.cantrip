@@ -1,0 +1,40 @@
+# "No more than one creature can attack The Eternal Wanderer each combat." On turn 4 Grizzly Bears and Hill Giant can't both attack her; the
+# Bears attack her while the Giant attacks Bot1.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+The Eternal Wanderer
+Plains x16
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Hill Giant
+Forest x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Eternal Wanderer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Grizzly Bears > The Eternal Wanderer; Hill Giant > The Eternal Wanderer)
+Bot2.Attack(Grizzly Bears > The Eternal Wanderer; Hill Giant > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.The Eternal Wanderer.Counters.Loyalty = 3
+Bot1.Life = 17
