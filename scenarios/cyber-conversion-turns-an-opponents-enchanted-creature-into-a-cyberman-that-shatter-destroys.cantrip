@@ -1,0 +1,68 @@
+# Cyber Conversion: "Turn target creature face down. It's a 2/2 Cyberman artifact creature" (CR 708.2a). Bot2's Hill Giant
+# wears Unholy Strength (+2/+1). An artifact that is no creature is refused as a target. Face down the Giant is a nameless,
+# colorless 2/2 artifact creature, still with its Aura and controller (4/3); Bot1, who does not control it, may not look at it.
+# Being an artifact now, it can be destroyed by Shatter, which could not target it before, and the card in the graveyard is
+# Hill Giant again.
+
+[Bot1 Deck]
+Cyber Conversion
+Shatter
+Black Lotus
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Hill Giant
+Unholy Strength
+Mox Jet
+Black Lotus
+Black Lotus
+Swamp x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Unholy Strength.Cast(Hill Giant)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Hill Giant.Power = 5
+? Bot2.Battlefield.Hill Giant.Toughness = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Cyber Conversion.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Cyber Conversion.Cast(Bot2.Battlefield.Hill Giant)
+? Bot1.Mana = {U}{R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant = (absent)
+? Bot2.Battlefield..FaceDown = true
+? Bot2.Battlefield..FaceDownName = Hill Giant
+? Bot2.Battlefield..Types = Artifact; Creature
+? Bot2.Battlefield..Subtypes = Cyberman
+? Bot2.Battlefield..Colors = (absent)
+? Bot2.Battlefield..ManaValue = 0
+? Bot2.Battlefield..Power = 4
+? Bot2.Battlefield..Toughness = 3
+? Bot2.Battlefield..Tapped = false
+? Bot1.Sees.Bot2.FaceDown =
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.#1; Spend: R)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Mox Jet
+Bot2.Graveyard = Unholy Strength; Hill Giant; Black Lotus; Black Lotus
+Bot1.Graveyard.Count = 4
