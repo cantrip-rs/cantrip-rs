@@ -1,0 +1,44 @@
+# A result of 0 is on no line of the table (CR 706.3a): the d20 shows a 1, and Xenosquirrels makes it 0, which adds no mana.
+# The one {R} in the pool is what paying for the Goblin left of the Lotus.
+
+[Variant]
+Bot1: hand 6; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Xenosquirrels
+"Name Sticker" Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand."Name Sticker" Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(to make it 0)
+? Bot1.DiceRolled = d20: 0 (natural 1)
+? Step = Main1
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Xenosquirrels; "Name Sticker" Goblin

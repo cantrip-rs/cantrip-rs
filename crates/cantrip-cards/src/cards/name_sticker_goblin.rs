@@ -35,12 +35,12 @@ fn on_battlefield_and_nine_or_fewer(q: &dyn Query, asker: &Asker) -> bool {
 /// Roll a 20-sided die. 1-6: add {R}{R}{R}{R}. 7-14: add {R}{R}{R}{R}{R}. 15-20: add {R}{R}{R}{R}{R}{R}.
 fn roll(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let rolled = g.roll_die(item.controller, 20).result;
-    let mana = if rolled <= 6 {
-        4
-    } else if rolled <= 14 {
-        5
-    } else {
-        6
+    let mana = match rolled {
+        1..=6 => 4,
+        7..=14 => 5,
+        15..=20 => 6,
+        // A result modified past the die's faces is on no line of the table (CR 706.3a).
+        _ => return Ok(()),
     };
     g.add_mana(item.controller, Mana::R, mana);
     Ok(())

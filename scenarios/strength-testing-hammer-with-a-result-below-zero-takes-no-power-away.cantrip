@@ -1,0 +1,58 @@
+# "+X/+0, where X is the result": a result of -1 gives +0/+0 (CR 107.1b). The die shows a 1; Night Shift of the Living Dead makes it 0
+# and Xenosquirrels -1. The Ornithopter stays 0/2, and the Xenosquirrels have more power, so no card is drawn.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Xenosquirrels
+Night Shift of the Living Dead
+Strength-Testing Hammer
+Ornithopter
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Strength-Testing Hammer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Night Shift of the Living Dead.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Strength-Testing Hammer.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pay 1 life to make it 0)
+Bot1.Modes(to make it -1)
+[T3 Bot1.Main2]
+? Bot1.DiceRolled = d6: -1 (natural 1)
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Xenosquirrels.Counters.PlusOnePlusOne = 1
+Bot2.Life = 20

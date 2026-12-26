@@ -59,10 +59,12 @@ fn roll(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             loyalty(g, comet, -2);
         }
         // "[+1], and you may activate Comet's loyalty ability two more times this turn."
-        _ => {
+        6 => {
             loyalty(g, comet, 1);
             g.allow_extra_loyalty_activations(comet, 2);
         }
+        // A result modified past the die's faces is on no line of the table (CR 706.3a).
+        _ => {}
     }
     Ok(())
 }
