@@ -15,18 +15,12 @@ fn team_lifelink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Target player draws a card."
-fn draw_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::target_player_draws(g, item, 0, 1);
-    Ok(())
-}
-
 /// "Choose two" (CR 700.2): the modes are carried out in the order printed (CR 608.2c).
 static MODAL: ModalDef = modes(&[
     mode(copy::create_token_copy_of_target, "Create a token that's a copy of target Merfolk you control.")
         .targets(&[target(targets::permanent_of_subtype_you_control::<{ lands::sub(Subtype::Merfolk) }>)]),
     mode(team_lifelink, "Creatures target player controls gain lifelink until end of turn.").targets(&[targets::PLAYER]),
-    mode(draw_one, "Target player draws a card.").targets(&[targets::PLAYER]),
+    mode(effects::first_target_player_draws::<1>, "Target player draws a card.").targets(&[targets::PLAYER]),
     mode(effects::tap_and_stun::<1>, "Tap target creature. Put a stun counter on it.").targets(&[targets::CREATURE]),
 ])
 .choose(2, 2);
