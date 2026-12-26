@@ -1,0 +1,37 @@
+# Explosive Growth {G} with five mana, one short of its kicker {5}, so the kicked cast can't be paid. Cast unkicked from the
+# same pool on Bot2's Phyrexian Walker 0/3, it makes it a 2/5. On turn 4 it is 0/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Explosive Growth
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Explosive Growth.Cast(Kicked: 1; Bot2.Battlefield.Phyrexian Walker)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Explosive Growth.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana = {U}{U}{U}{U}
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = 2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
