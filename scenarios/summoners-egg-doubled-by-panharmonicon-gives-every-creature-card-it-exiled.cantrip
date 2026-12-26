@@ -1,0 +1,51 @@
+# With Panharmonicon Summoner's Egg exiles two cards, one for each trigger, and "the exiled card" is each of them (CR 607.3): when
+# the Egg dies Serra Angel and Grizzly Bears both enter.
+
+[Bot1 Deck]
+Summoner's Egg
+Panharmonicon
+Black Lotus
+Black Lotus
+Mox Ruby
+Serra Angel
+Grizzly Bears
+Murder
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Panharmonicon.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Summoner's Egg.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Exile = (face down); (face down)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Summoner's Egg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Mox Ruby; Panharmonicon; Serra Angel; Grizzly Bears

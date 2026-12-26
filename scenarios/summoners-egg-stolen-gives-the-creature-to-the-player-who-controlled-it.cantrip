@@ -1,0 +1,56 @@
+# Bot2 takes Bot1's Summoner's Egg, under which Serra Angel lies face down, with Dack Fayden and kills it with Murder. The dies
+# trigger is Bot2's (CR 603.3a), so the Angel, Bot1's card, enters under Bot2's control.
+
+[Bot1 Deck]
+Summoner's Egg
+Black Lotus
+Mox Ruby
+Serra Angel
+Island x24
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Dack Fayden
+Black Lotus
+Murder
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Summoner's Egg.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Serra Angel)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dack Fayden.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Dack Fayden.Activate(Bot1.Battlefield.Summoner's Egg; Ability: Gain control)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot2.Battlefield.Summoner's Egg)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Summoner's Egg; Black Lotus
+Bot2.Battlefield = Mox Sapphire; Mox Ruby; Mox Jet; Dack Fayden; Serra Angel
