@@ -1,0 +1,33 @@
+# Lord Windgrace's "+2" with no card in hand discards nothing and still draws one card (the ruling).
+
+[Bot1 Deck]
+Lord Windgrace
+Black Lotus
+Mox Ruby
+Mox Emerald
+Forest x19
+
+[Bot2 Deck]
+Island x23
+
+[Variant]
+Bot1: hand 4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lord Windgrace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lord Windgrace.Activate(Ability: Discard a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lord Windgrace.Counters.Loyalty = 7
+Bot1.Hand = Forest
+Stack.Count = 0
