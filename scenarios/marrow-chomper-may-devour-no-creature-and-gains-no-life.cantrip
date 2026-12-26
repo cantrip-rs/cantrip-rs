@@ -1,0 +1,48 @@
+# Marrow Chomper devour 2 (CR 702.82a), declined: Bot1 sacrifices no creature, so it enters with no counters as a 3/3 and its ETB
+# trigger gains no life: Bot1 stays at 20. Black Lotus, Forest and Mox Emerald pay {3}{B}{G}.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Marrow Chomper
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Marrow Chomper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Marrow Chomper.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Marrow Chomper.Power = 3
+Bot1.Battlefield.Marrow Chomper.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Life = 20
