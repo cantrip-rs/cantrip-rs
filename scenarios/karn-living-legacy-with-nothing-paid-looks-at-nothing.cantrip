@@ -1,0 +1,30 @@
+# The ruling for Karn, Living Legacy's -1: with no mana paid no card is looked at and none is taken.
+
+[Bot1 Deck]
+Black Lotus x2
+Karn, Living Legacy
+Island x4
+Memnite
+Shock
+Ornithopter
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Karn, Living Legacy.Cast
+Bot1.Battlefield.Karn, Living Legacy.Activate(Ability: Pay any amount of mana)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library = Memnite; Shock; Ornithopter; Island; Island; Island
+Bot1.Battlefield.Karn, Living Legacy.Counters.Loyalty = 3
