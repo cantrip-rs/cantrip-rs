@@ -1,0 +1,39 @@
+# -4: Bot1's Show and Tell, a sorcery card, can't be the target. The Hill Giant Bot2 discarded enters under Bot1's control.
+
+[Bot1 Deck]
+Black Lotus x3
+Show and Tell
+Omniscience
+Nicol Bolas, the Ravager
+Mox Sapphire
+Swamp x30
+
+[Bot2 Deck]
+Hill Giant
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Nicol Bolas, the Ravager.Cast(Ability: Without paying)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Nicol Bolas, the Ravager.Activate(Ability: Exile Nicol Bolas)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nicol Bolas, the Arisen.Activate(Bot1.Graveyard.Show and Tell; Ability: Put target creature)
+Bot1.Battlefield.Nicol Bolas, the Arisen.Activate(Bot2.Graveyard.Hill Giant; Ability: Put target creature)
+
+[Expect]
+Bot1.Battlefield.Nicol Bolas, the Arisen.Counters.Loyalty = 3
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot2.Graveyard =
