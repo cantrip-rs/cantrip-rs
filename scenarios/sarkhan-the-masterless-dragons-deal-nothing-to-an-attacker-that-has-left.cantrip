@@ -1,0 +1,45 @@
+# Bot1 destroys the attacking Hill Giant with Sarkhan's ability on the stack: his Dragon has nothing to deal damage to, and the ability
+# touches no other creature. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Omniscience
+Black Lotus
+Show and Tell
+Sarkhan the Masterless
+Hero's Downfall
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Hill Giant
+Island x6
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Sarkhan the Masterless.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan the Masterless.Activate(Ability: Create a 4/4)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Attack(Hill Giant > Bot1)
+Bot2.Pass
+Bot1.Hand.Hero's Downfall.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant = (absent)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Hill Giant.Power = 3
+Bot1.Battlefield.Dragon Token.Power = 4
+Bot1.Life = 20

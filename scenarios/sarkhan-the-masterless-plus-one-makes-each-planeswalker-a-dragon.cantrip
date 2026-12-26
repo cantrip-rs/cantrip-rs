@@ -1,0 +1,57 @@
+# Sarkhan the Masterless's +1: until end of turn each planeswalker Bot1 controls, he and Chandra, becomes a 4/4 red Dragon creature and gains flying;
+# they are no planeswalkers (CR 205.1a). On turn 3 they attack Bot2 for 8; on turn 4 they are planeswalkers again. Bot2's Sarkhan Vol is untouched.
+
+[Bot1 Deck]
+Black Lotus x3
+Sarkhan the Masterless
+Mox Ruby
+Chandra, Torch of Defiance
+Plains x1
+Plains x40
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Sarkhan Vol
+Island x4
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarkhan the Masterless.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chandra, Torch of Defiance.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sarkhan Vol.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sarkhan the Masterless.Activate(Ability: each planeswalker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sarkhan the Masterless.Types = Creature
+? Bot1.Battlefield.Chandra, Torch of Defiance.Types = Creature
+? Bot1.Battlefield.Chandra, Torch of Defiance.Subtypes = Dragon
+? Bot1.Battlefield.Chandra, Torch of Defiance.Colors = Red
+? Bot1.Battlefield.Chandra, Torch of Defiance.Power = 4
+? Bot1.Battlefield.Chandra, Torch of Defiance.Toughness = 4
+? Bot1.Battlefield.Chandra, Torch of Defiance.Keywords = Flying
+? Bot2.Battlefield.Sarkhan Vol.Types = Planeswalker
+Bot1.Attack(Sarkhan the Masterless > Bot2; Chandra, Torch of Defiance > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sarkhan the Masterless.Types = Planeswalker
+Bot1.Battlefield.Chandra, Torch of Defiance.Types = Planeswalker
+Bot1.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 4
+Bot1.Battlefield.Sarkhan the Masterless.Counters.Loyalty = 6
