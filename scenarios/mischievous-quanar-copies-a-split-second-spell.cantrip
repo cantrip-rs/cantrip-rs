@@ -1,0 +1,53 @@
+# Turning a creature face up is no spell and no ability (CR 116.2b), so Bot1 may do it with Sudden Shock, a split second
+# spell, on the stack: Mischievous Quanar's trigger copies the Sudden Shock, and Bot1 aims the copy at Bot2 (the
+# ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mischievous Quanar
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Sudden Shock
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mischievous Quanar.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sudden Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 18
+Bot2.Life = 18
