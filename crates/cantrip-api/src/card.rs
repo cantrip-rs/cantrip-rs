@@ -468,8 +468,7 @@ pub trait LayerQuery {
     }
     /// The cards in exile exiled by `by` (CR 607.2a; `Query::exiled_with`), in exile order.
     fn exiled_with(&self, by: Linked) -> Vec<ObjectId> {
-        let s = self.state();
-        s.seats().flat_map(|p| s.zone(Zone::exile(p)).iter().copied()).filter(|&id| s.obj(id).exiled.is_some_and(|l| l.is_by_in(s, by))).collect()
+        crate::history::exiled_with(self.state(), by, || self.history())
     }
     /// Another object's characteristics, through the layers before the one being applied.
     fn chars(&self, id: ObjectId) -> Chars;

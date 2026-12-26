@@ -979,10 +979,10 @@ pub trait Query {
     /// The cards in exile that were exiled with `by` (CR 607.2a): what an ability linked to the one that exiled them refers
     /// to - an ability of the same object printed in the same text (`Linked`), so cards exiled by an ability of another text
     /// the object has (a copy effect's, a granted one's) are not among them (CR 607.5). A permanent that left and came back
-    /// is a new object (CR 400.7) with none; in exile order.
+    /// is a new object (CR 400.7) with none, and a copy of a permanent spell, or the token it became, has those exiled to pay
+    /// the original's costs (CR 707.10); in exile order.
     fn exiled_with(&self, by: Linked) -> Vec<ObjectId> {
-        let s = self.state();
-        s.seats().flat_map(|p| s.zone(Zone::exile(p)).iter().copied()).filter(|&id| self.obj(id).exiled.is_some_and(|l| l.is_by_in(s, by))).collect()
+        crate::history::exiled_with(self.state(), by, || self.history())
     }
 
     /// The ability that made the emblem `emblem` (CR 114.2), where it was made with one (`tokens::emblem_as_enters`,

@@ -344,6 +344,36 @@ pub fn take_reads() -> u32 {
     READS.with(|r| r.replace(0))
 }
 
+/// The cards in exile that were exiled with `by`, in exile order (`Query::exiled_with`, `LayerQuery::exiled_with`): by that
+/// object, or by the one that became it as it entered (`ExileLink::is_by_in`). A copy of a permanent spell, and the token it
+/// becomes, has those exiled to pay the original's costs (CR 607.2q, 707.10: "it uses the objects used to pay the costs of
+/// the original spell"), but not what the original exiled in any other way, as it entered. Only that asks the `history`, and
+/// only while another spell of the same text has cards in exile: a read ends the search for a loop (`note_read`), and a loop
+/// of Oblivion Rings asks this each time round.
+pub fn exiled_with<'a>(s: &GameState, by: Linked, history: impl FnOnce() -> History<'a>) -> Vec<ObjectId> {
+    let own = |id: ObjectId| s.obj(id).exiled.is_some_and(|l| l.is_by_in(s, by));
+    let obj = s.obj(by.object);
+    let may_be_copy = obj.token || obj.zone.is(ZoneKind::Stack);
+    let spell = |id: ObjectId| s.obj(id).zone.is(ZoneKind::Stack) || s.left_stack(id).is_some();
+    let by_another_spell = |id: ObjectId| may_be_copy && s.obj(id).exiled.is_some_and(|l| l.by != by.object && l.is_by(Linked { object: l.by, ..by }) && spell(l.by));
+    let mut cards: Vec<ObjectId> = s.seats().flat_map(|p| s.zone(Zone::exile(p)).iter().copied()).filter(|&id| own(id) || by_another_spell(id)).collect();
+    if cards.iter().all(|&id| own(id)) {
+        return cards;
+    }
+    let history = history();
+    // The copy names its token before the token's entry is worked out, so a token entering finds them too.
+    let copied = history.records.iter().rev().find_map(|r| match r.event {
+        Event::Copied { copy, original, .. } if copy == by.object || obj.token && s.obj(copy).became == Some(by.object) => Some(original),
+        _ => None,
+    });
+    let original = copied.map(|spell| Linked { object: history.original_spell(spell), ..by });
+    let paid_for = |spell: ObjectId, card: ObjectId| {
+        history.records.iter().any(|r| matches!(r.event, Event::CostObjectPaid { spell: paid, object, .. } if paid == spell && s.obj(object).became == Some(card)))
+    };
+    cards.retain(|&id| own(id) || original.is_some_and(|o| s.obj(id).exiled.is_some_and(|l| l.is_by(o)) && paid_for(o.object, id)));
+    cards
+}
+
 /// The history as card code reads it: every record, and this turn's. Made by `History::new`, which notes the read.
 #[derive(Clone, Copy)]
 pub struct History<'a> {

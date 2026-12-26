@@ -58,11 +58,19 @@ pub static IMPROVISE: PayRule = PayRule {
 };
 
 /// Delve (CR 702.66a): "For each generic mana in this spell's total cost, you may exile a card from your graveyard rather than pay
-/// that mana." The cards are exiled together as the payment is made (CR 601.2h, 603.2c).
+/// that mana." The cards are exiled together as the payment is made (CR 601.2h, 603.2c). Where the delve is printed on a permanent
+/// spell, they are exiled with it, and so with the permanent it becomes (CR 607.2q, `Payment::exile_link`): what Murktide Regent,
+/// Ethereal Forager and Soulflayer ask `exiled_with` for. A delve another object gave the spell (Teval, Arbiter of Virtue) is not
+/// the ability printed on it that its other abilities refer to, and links nothing.
 pub static DELVE: PayRule = PayRule {
     does: Does::new(Act::Remove, Zones::GRAVEYARD, Zones::EXILE),
     takes: |q, p| Take { from: p.graveyard(q), rule: Selection::new(Count::AnyNumber), slots: Vec::new() },
-    pay: |g, p, chosen| Ok(Some(p.exile(g, chosen))),
+    pay: |g, p, chosen| {
+        Ok(Some(match p.exile_link(g).filter(|by| g.card(by.text).pay_with.delve) {
+            Some(by) => g.exile_with(chosen, by, false),
+            None => p.exile(g, chosen),
+        }))
+    },
     words: |_, _| "Delve".into(),
     for_mana: Some(ForMana { may_take: |_| true, colors: false, own: false, offered: PAY_DELVE }),
     ..PayRule::NOTHING
