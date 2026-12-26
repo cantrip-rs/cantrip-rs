@@ -1,0 +1,37 @@
+# "−1: Create a 4/4 green Rhino Warrior creature token." Lightning Bolt leaves Vivien at 1 loyalty, exactly the cost: Bot1 has the token and
+# Vivien goes to the graveyard.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Vivien on the Hunt
+Island x16
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien on the Hunt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vivien on the Hunt)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Vivien on the Hunt.Counters.Loyalty = 1
+Bot1.Battlefield.Vivien on the Hunt.Activate(Ability: Rhino Warrior)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vivien on the Hunt = (absent)
+Bot1.Battlefield.Rhino Warrior Token.Power = 4
+Bot1.Battlefield.Rhino Warrior Token.Toughness = 4
+Bot1.Battlefield.Rhino Warrior Token.Colors = Green
+Bot1.Battlefield.Rhino Warrior Token.Subtypes = Rhino; Warrior

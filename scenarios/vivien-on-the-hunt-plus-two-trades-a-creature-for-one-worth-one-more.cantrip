@@ -1,0 +1,52 @@
+# "+2: You may sacrifice a creature. If you do, search your library for a creature card with mana value equal to 1 plus the sacrificed
+# creature's mana value ..." Memnite, mana value 0, finds Llanowar Elves and not Grizzly Bears or another Memnite. One creature at
+# most: Bot1 can't sacrifice Ornithopter as well. On turn 3 Bot1 sacrifices nothing: no search.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Vivien on the Hunt
+Memnite
+Ornithopter
+Island
+Island
+Llanowar Elves
+Grizzly Bears
+Memnite
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien on the Hunt.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Vivien on the Hunt.Activate(Ability: sacrifice a creature)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Memnite)
+Bot1.Search(Llanowar Elves)
+? Bot1.Battlefield.Vivien on the Hunt.Counters.Loyalty = 6
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vivien on the Hunt.Activate(Ability: sacrifice a creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Searches = 1
+
+[Expect]
+Bot1.Battlefield.Vivien on the Hunt.Counters.Loyalty = 8
+Bot1.Battlefield.Llanowar Elves.Power = 1

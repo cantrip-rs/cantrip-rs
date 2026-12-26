@@ -1,0 +1,38 @@
+# "+1: Mill five cards, then put any number of creature cards milled this way into your hand." Of three creature cards Bot1 takes two;
+# Lightning Bolt can't be taken.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Vivien on the Hunt
+Island
+Island
+Island
+Memnite
+Lightning Bolt
+Grizzly Bears
+Hill Giant
+Mox Pearl
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien on the Hunt.Cast
+Bot1.Battlefield.Vivien on the Hunt.Activate(Ability: Mill five)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Memnite; Hill Giant)
+
+[Expect]
+Bot1.Battlefield.Vivien on the Hunt.Counters.Loyalty = 5
+Bot1.Hand = Forest; Island; Island; Island; Memnite; Hill Giant
+Bot1.Library.Count = 8
+Bot1.Graveyard.Grizzly Bears.Power = 2
