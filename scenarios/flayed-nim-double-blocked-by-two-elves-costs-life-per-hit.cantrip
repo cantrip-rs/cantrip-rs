@@ -1,0 +1,64 @@
+# Flayed Nim's "Whenever this creature deals combat damage to a creature, that creature's controller loses that much life": on turn 9 Bot1's Nim
+# attacks and Bot2 double-blocks with two Llanowar Elves (1/1). Nim's 2 combat damage is split one per blocker, so each hit is 1 and Bot2 loses
+# 2 life (to 18); Nim, dealt 2 damage, dies.
+
+[Bot1 Deck]
+Flayed Nim
+Swamp x20
+
+[Bot2 Deck]
+Llanowar Elves
+Llanowar Elves
+Forest
+Forest
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Flayed Nim.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Flayed Nim > Bot2)
+Bot2.Block(Llanowar Elves#1 > Flayed Nim; Llanowar Elves#2 > Flayed Nim)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Graveyard = Flayed Nim

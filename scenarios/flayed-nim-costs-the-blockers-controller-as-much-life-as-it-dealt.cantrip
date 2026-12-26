@@ -1,0 +1,55 @@
+# Flayed Nim deals 2 combat damage to the one creature that blocks it, Bot2's Grizzly Bears, so Bot2 loses "that
+# much": 2 life. Bot1 loses none for the damage the Bears deal.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Flayed Nim
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flayed Nim.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Flayed Nim > Bot2)
+Bot2.Block(Grizzly Bears > Flayed Nim)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Flayed Nim
