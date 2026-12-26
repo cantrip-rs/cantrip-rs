@@ -1,0 +1,32 @@
+# Rejuvenate {3}{G}: "You gain 6 life." Forest, Mox Emerald and Mox Pearl are tapped into the pool, then Mox Sapphire is cast and tapped; the cast is paid with exactly four mana and the pool is empty afterwards.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Rejuvenate
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rejuvenate.Cast
+? Bot1.Mana =
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot1.Graveyard = Rejuvenate
+Bot1.Hand.Count = 2

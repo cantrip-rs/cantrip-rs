@@ -1,0 +1,6 @@
+{
+  "name": "Rejuvenate",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "You gain 6 life.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
