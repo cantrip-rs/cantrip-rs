@@ -1,0 +1,58 @@
+# Telim'Tor: "Whenever Telim'Tor attacks, all attacking creatures with flanking get +1/+1 until end of turn." Telim'Tor (2/2) attacks on turn 3
+# together with Sparring Construct, a 1/1 whose one triggered ability isn't flanking (CR 702.25a). Only Telim'Tor is pumped: 3 + 1 damage, 20 to 16.
+
+[Bot1 Deck]
+Mountain
+Sparring Construct
+Mox Ruby
+Mox Pearl
+Black Lotus
+Mox Emerald
+Telim'Tor
+Mountain x14
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sparring Construct.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Telim'Tor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Telim'Tor > Bot2; Sparring Construct > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Telim'Tor.Power = 3
+Bot1.Battlefield.Telim'Tor.Toughness = 3
+Bot1.Battlefield.Sparring Construct.Power = 1
+Bot2.Life = 16

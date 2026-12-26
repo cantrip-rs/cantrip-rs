@@ -1,0 +1,55 @@
+# Telim'Tor: "all attacking creatures with flanking get +1/+1 until end of turn". On turn 3 Telim'Tor and a Benalish Cavalry (2/2, flanking) attack: both
+# get +1/+1 and deal 6 (20 to 14). A second Cavalry, cast that turn, has flanking but doesn't attack: it stays a 2/2.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Black Lotus
+Benalish Cavalry
+Telim'Tor
+Benalish Cavalry
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Benalish Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Telim'Tor.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Benalish Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Telim'Tor > Bot2; Benalish Cavalry#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Benalish Cavalry#1.Power = 3
+? Bot1.Battlefield.Benalish Cavalry#1.Toughness = 3
+? Bot1.Battlefield.Benalish Cavalry#2.Power = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Telim'Tor.Power = 3
+Bot1.Battlefield.Benalish Cavalry#2.Toughness = 2
+Bot2.Life = 14

@@ -1,0 +1,57 @@
+# Telim'Tor (2/2, flanking) attacks on turn 3 alone, and its attack trigger gives it +1/+1 (3/3). Bot2's Memnite blocks it: blocking triggers
+# flanking (CR 509.3d), so the Memnite gets -1/-1 and is a 0/0 that dies before damage. Telim'Tor takes no damage and Bot2 takes none.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Telim'Tor
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Telim'Tor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Telim'Tor > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Block(Memnite > Telim'Tor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Telim'Tor.Power = 3
+Bot1.Battlefield.Telim'Tor.Damage = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20
