@@ -1,0 +1,40 @@
+# Sarkhan Unbroken's +1: draw a card, then add one mana of any color. It is no mana ability (CR 605.1a), so it waits on the stack; Bot1 draws the
+# Lightning Bolt, chooses red, and casts it with that mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Sarkhan Unbroken
+Plains x3
+Lightning Bolt
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sarkhan Unbroken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan Unbroken.Activate(Ability: Draw a card)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Mana =
+Bot1.Battlefield.Sarkhan Unbroken.Counters.Loyalty = 5

@@ -1,0 +1,53 @@
+# Artificial Evolution makes Sarkhan Unbroken's text say Goblin for Dragon (CR 612.1): the -8 finds Raging Goblin and no longer Shivan Dragon.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Mox Sapphire
+Mox Emerald
+Sarkhan Unbroken
+Artificial Evolution
+Shivan Dragon
+Raging Goblin
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sarkhan Unbroken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sarkhan Unbroken)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Sarkhan Unbroken.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Shivan Dragon)
+Bot1.Search(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Shuffles = 1

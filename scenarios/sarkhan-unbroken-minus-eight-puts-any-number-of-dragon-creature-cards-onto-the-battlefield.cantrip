@@ -1,0 +1,49 @@
+# Sarkhan Unbroken's -8, with the 8 loyalty Doubling Season gave him: any number of Dragon creature cards from the library onto the battlefield.
+# Shivan Dragon, Dragon Whelp and Universal Automaton, a Dragon by changeling, are found; Hill Giant is no Dragon.
+
+[Bot1 Deck]
+Black Lotus x3
+Doubling Season
+Mox Sapphire
+Mox Emerald
+Sarkhan Unbroken
+Shivan Dragon
+Dragon Whelp
+Universal Automaton
+Hill Giant
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sarkhan Unbroken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan Unbroken.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Hill Giant)
+Bot1.Search(Shivan Dragon; Dragon Whelp; Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shivan Dragon.Power = 5
+Bot1.Battlefield.Dragon Whelp.Power = 2
+Bot1.Battlefield.Universal Automaton.Power = 1
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard.Count = 4
+Bot1.Shuffles = 1

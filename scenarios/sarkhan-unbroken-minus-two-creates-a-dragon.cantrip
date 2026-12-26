@@ -1,0 +1,36 @@
+# Sarkhan Unbroken's -2: one 4/4 red Dragon creature token with flying. Loyalty 4 - 2 = 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Sarkhan Unbroken
+Plains x3
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sarkhan Unbroken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan Unbroken.Activate(Ability: Create a 4/4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Dragon Token.Power = 4
+Bot1.Battlefield.Dragon Token.Toughness = 4
+Bot1.Battlefield.Dragon Token.Colors = Red
+Bot1.Battlefield.Dragon Token.Keywords = Flying
+Bot1.Battlefield.Dragon Token.Subtypes = Dragon
+Bot1.Battlefield.Sarkhan Unbroken.Counters.Loyalty = 2
