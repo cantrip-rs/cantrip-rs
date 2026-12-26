@@ -1,0 +1,72 @@
+# Maester Seymour's X counts counters of every kind on each creature its controller controls: Arcbound Worker's +1/+1 counter
+# and Devoted Druid's -1/-1 counter make 2. The four loyalty counters on Ajani, no creature, are not among them.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Maester Seymour
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Arcbound Worker
+Devoted Druid
+Ajani, Caller of the Pride
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Maester Seymour.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Devoted Druid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Devoted Druid.Activate(Ability: -1/-1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devoted Druid.Counters.MinusOneMinusOne = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Maester Seymour.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Maester Seymour.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Maester Seymour.Power = 3
+Bot1.Battlefield.Maester Seymour.Toughness = 5

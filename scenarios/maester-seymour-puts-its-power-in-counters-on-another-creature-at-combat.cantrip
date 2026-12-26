@@ -1,0 +1,56 @@
+# Maester Seymour, cast on turn 5 with a Forest and two Plains. Memnite (a 1/1 for no mana, cast on turn 1) is the other creature.
+# At the beginning of combat on turn 5 Maester puts counters equal to its power (1) on Memnite, the only other creature: Memnite
+# becomes 2/2 with one counter. Maester itself gets none, so its trigger does not target itself.
+
+[Bot1 Deck]
+Memnite
+Plains
+Plains
+Forest
+Maester Seymour
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Maester Seymour.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Maester Seymour.Power = 1
+Bot1.Battlefield.Maester Seymour.Counters.PlusOnePlusOne = (absent)
+Bot1.Mana =

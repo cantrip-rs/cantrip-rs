@@ -1,0 +1,66 @@
+# Maester Seymour is 1/3. Cast on turn 5 with three Forests; Llanowar Elves (cast on turn 3) is the other creature. In Bot1's first main phase on turn 5,
+# Bot2 answers with Tragic Slip on Maester (-1/-1 until end of turn, paid by its Swamp): Maester is 0/2, so its power is 0. The beginning-of-combat
+# trigger then resolves with power 0 and puts no counters on Elves, which stays 1/1 with none. Maester survives (it is not in the graveyard).
+# (A mutant that clamps a power of 0 to 1 would put one counter on Elves.)
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Maester Seymour
+Llanowar Elves
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Tragic Slip
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Maester Seymour.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Tragic Slip.Cast(Bot1.Battlefield.Maester Seymour)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Maester Seymour.Power = 0
+Bot1.Battlefield.Maester Seymour.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot1.Mana =

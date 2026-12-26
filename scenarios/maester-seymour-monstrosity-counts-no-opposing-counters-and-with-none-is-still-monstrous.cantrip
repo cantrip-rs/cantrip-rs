@@ -1,0 +1,56 @@
+# Maester Seymour's X is 0: the only counter is on Bot2's Arcbound Worker, and Bot1 controls no creature with one. The
+# monstrosity puts nothing on Maester, and it becomes monstrous all the same (CR 701.37a).
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Maester Seymour
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Arcbound Worker
+Mox Jet
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Maester Seymour.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Maester Seymour.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 1
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Maester Seymour.Monstrous = true
+Bot1.Battlefield.Maester Seymour.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Maester Seymour.Power = 1
