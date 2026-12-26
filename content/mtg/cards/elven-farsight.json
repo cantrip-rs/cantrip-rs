@@ -1,0 +1,6 @@
+{
+  "name": "Elven Farsight",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Scry 3, then you may reveal the top card of your library. If a creature card is revealed this way, draw a card."
+}

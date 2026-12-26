@@ -1,0 +1,30 @@
+# Elven Farsight's reveal is a "may": Bot1 leaves Grizzly Bears on top and does not reveal it, so nothing is drawn.
+
+[Bot1 Deck]
+Forest
+Elven Farsight
+Island x5
+Mountain
+Grizzly Bears
+Swamp
+Plains
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elven Farsight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Mountain; Swamp)
+Bot1.Decline
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Library.Top = Grizzly Bears
+Bot1.Revealed = (absent)
