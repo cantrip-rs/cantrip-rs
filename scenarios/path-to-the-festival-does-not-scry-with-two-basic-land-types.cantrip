@@ -1,0 +1,36 @@
+# With a Swamp out and a Forest fetched Bot1 has two basic land types, and the second Swamp counts for no third: no scry
+# is asked for.
+
+[Bot1 Deck]
+Black Lotus
+Path to the Festival
+Swamp
+Swamp
+Memnite
+Memnite
+Memnite
+Grizzly Bears
+Hill Giant
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Path to the Festival.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+! Bot1.Arrange
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Forest
+Bot1.Battlefield.Forest.Tapped = true

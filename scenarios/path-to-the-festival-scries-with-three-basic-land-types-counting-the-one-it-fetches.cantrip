@@ -1,0 +1,63 @@
+# Bot1 controls a Swamp and an Island. Path to the Festival ({2}{G}) fetches a Mountain, tapped, the third basic land
+# type: Bot1 scries 1 and puts the card on the bottom. Its flashback {4}{G} fetches a second Mountain, still three types,
+# and Bot1 scries again.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Path to the Festival
+Swamp
+Island
+Memnite
+Memnite
+Grizzly Bears
+Hill Giant
+Taiga
+Mountain
+Mountain
+Giant Growth x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Path to the Festival.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Taiga)
+Bot1.Search(Mountain)
+? Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Arrange( | Hill Giant)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Graveyard.Path to the Festival.Cast(Ability: Flashback)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+Bot1.Arrange(Taiga | )
+? Bot1.Shuffles = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Memnite; Memnite; Taiga
+Bot1.Battlefield = Swamp; Island; Mountain; Mountain
+Exile = Path to the Festival
