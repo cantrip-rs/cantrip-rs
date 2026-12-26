@@ -1,0 +1,42 @@
+# +1: Bot1 leaves the card on top and taps no artifact: no card is drawn. A creature that is no artifact, a tapped Mox or two artifacts
+# can't be chosen.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Saheeli, Filigree Master
+Memnite
+Ornithopter
+Mox Jet
+Hill Giant
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Saheeli, Filigree Master.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Saheeli, Filigree Master.Activate(Ability: Scry 1)
+Bot1.Arrange(Swamp | )
+! Bot1.Choose(Hill Giant)
+! Bot1.Choose(Mox Jet)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Saheeli, Filigree Master.Counters.Loyalty = 4
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Memnite.Tapped = false

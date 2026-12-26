@@ -1,0 +1,34 @@
+# +1: scry 1 puts Swamp on the bottom; Bot1 taps Memnite and draws the next card, Hill Giant.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Saheeli, Filigree Master
+Memnite
+Mountain x2
+Swamp
+Hill Giant
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Saheeli, Filigree Master.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Battlefield.Saheeli, Filigree Master.Activate(Ability: Scry 1)
+Bot1.Arrange( | Swamp)
+Bot1.Choose(Memnite)
+[T1 Bot1.Main2]
+? Bot1.Hand.Count = 3
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+
+[Expect]
+Bot1.Battlefield.Saheeli, Filigree Master.Counters.Loyalty = 4
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Hill Giant.Power = 3
