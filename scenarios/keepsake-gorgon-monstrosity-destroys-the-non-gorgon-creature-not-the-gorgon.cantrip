@@ -1,0 +1,107 @@
+# Keepsake Gorgon ({3}{B}{B}) is cast on turn 1 for five sources: Swamp#1 (black), Mox Jet (black), Mox Pearl, Mox Ruby and Mox
+# Sapphire. Bot2 casts a free Ornithopter (0/2) on turn 2, and on turn 8 a Gorgon Recluse ({3}{B}{B}, a Gorgon creature) with
+# Swamp#1, Swamp#2, Island#1, Island#2 and Mox Jet. On turn 9 Bot1 pays Monstrosity 1 ({5}{B}{B}) with seven of its nine sources:
+# the four Moxes and Swamp#1, Swamp#2 and Swamp#3. The Keepsake becomes monstrous (3/6). Its trigger has one legal target, the
+# Ornithopter: the Gorgon Recluse is a Gorgon and so is not a legal target. The Ornithopter dies and Bot2 keeps the Gorgon Recluse.
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Keepsake Gorgon
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Swamp
+Mox Jet
+Gorgon Recluse
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Keepsake Gorgon.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Gorgon Recluse.Cast
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+? Bot2.Battlefield.Count = 7
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Keepsake Gorgon.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Keepsake Gorgon.Monstrous = true
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Keepsake Gorgon.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Keepsake Gorgon.Monstrous = true
+Bot1.Battlefield.Keepsake Gorgon.Power = 3
+Bot1.Battlefield.Keepsake Gorgon.Keywords = Deathtouch
+Bot1.Battlefield.Keepsake Gorgon.Toughness = 6
+Bot2.Battlefield = Swamp; Swamp; Mox Jet; Island; Island; Gorgon Recluse

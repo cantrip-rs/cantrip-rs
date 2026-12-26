@@ -1,0 +1,62 @@
+# Keepsake Gorgon's trigger: Bot1's own Memnite and the Gorgon itself are no legal targets. Of Bot2's Memnite and Ornithopter
+# Bot1 chooses the Ornithopter, and only that is destroyed.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Keepsake Gorgon
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Keepsake Gorgon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Keepsake Gorgon.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Keepsake Gorgon)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield = Memnite

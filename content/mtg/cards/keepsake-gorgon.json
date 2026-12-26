@@ -1,0 +1,11 @@
+{
+  "name": "Keepsake Gorgon",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Gorgon",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Deathtouch\n{5}{B}{B}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)\nWhen this creature becomes monstrous, destroy target non-Gorgon creature an opponent controls.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

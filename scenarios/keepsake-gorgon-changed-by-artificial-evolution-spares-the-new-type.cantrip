@@ -1,0 +1,84 @@
+# Artificial Evolution changes Gorgon to Construct in Keepsake Gorgon's text (CR 612.1, 612.2): its trigger then says
+# "non-Construct". Bot2's Memnite, a Construct, is no longer a legal target; its Gorgon Recluse now is, as is its
+# Ornithopter. The Recluse is destroyed.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 6; maximum 30
+
+[Bot1 Deck]
+Keepsake Gorgon
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Gorgon Recluse
+Black Lotus
+Mox Jet
+Mox Jet
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gorgon Recluse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Keepsake Gorgon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Keepsake Gorgon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Gorgon)
+Bot1.Modes(Construct)
+? Bot1.Battlefield.Keepsake Gorgon.Subtypes = Construct
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Keepsake Gorgon.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Gorgon Recluse)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Graveyard = Gorgon Recluse; Black Lotus
+Bot2.Battlefield = Memnite; Ornithopter; Mox Jet; Mox Jet
