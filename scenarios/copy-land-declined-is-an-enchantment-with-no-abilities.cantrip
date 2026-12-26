@@ -1,0 +1,28 @@
+# "You may": declined with a Forest there, Copy Land enters as itself, an enchantment that is no land, and stays.
+
+[Bot1 Deck]
+Gleemox x3
+Forest
+Copy Land
+Island x2
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Copy Land.Cast
+Bot1.Decline
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Copy Land.Types = Enchantment
+Bot1.Battlefield.Copy Land.Colors = Blue
