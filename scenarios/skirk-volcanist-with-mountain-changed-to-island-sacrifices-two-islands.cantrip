@@ -1,0 +1,56 @@
+# Magical Hack changes Mountain to Island in the face-down Skirk Volcanist's text (CR 612.1): its morph cost sacrifices
+# the two Islands and leaves the Mountain. All 3 damage goes to Hill Giant, the one creature Bot1 targets.
+
+[Bot1 Deck]
+Black Lotus
+Skirk Volcanist
+Mox Emerald
+Fastbond
+Mountain
+Island
+Island
+Magical Hack
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Skirk Volcanist.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Island)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Choose(Island#1; Island#2)
+Bot1.Divide(Hill Giant: 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Hill Giant = (absent)
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield = Fastbond; Mountain; Mox Emerald; Skirk Volcanist
