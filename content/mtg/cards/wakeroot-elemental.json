@@ -1,0 +1,8 @@
+{
+  "name": "Wakeroot Elemental",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "{G}{G}{G}{G}{G}: Untap target land you control. It becomes a 5/5 Elemental creature with haste. It's still a land. (This effect lasts as long as that land remains on the battlefield.)"
+}

@@ -1,0 +1,64 @@
+# Wakeroot Elemental's {G}{G}{G}{G}{G} ability needs five green mana and a land you control (CR 115.1, 109.5). Turn 5 Bot1 has only four green
+# sources (Mox Emerald and three Forests), so the ability is refused on its own Forest with four mana in the pool. Turn 7 Bot1 has five
+# green sources, but Bot2's Island and its own Mox Emerald are refused as targets; the Forest is untouched and stays tapped after its mana was used.
+
+[Bot1 Deck]
+Wakeroot Elemental
+Black Lotus
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Wakeroot Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+! Bot1.Battlefield.Wakeroot Elemental.Activate(Bot1.Battlefield.Forest; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+! Bot1.Battlefield.Wakeroot Elemental.Activate(Bot2.Battlefield.Island)
+! Bot1.Battlefield.Wakeroot Elemental.Activate(Bot1.Battlefield.Mox Emerald)
+? Bot2.Battlefield.Island.Types = Land
+? Bot1.Battlefield.Forest#1.Types = Land
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot1.Battlefield.Forest#1.Tapped = true
+Bot1.Battlefield.Forest#1.Types = Land

@@ -1,0 +1,73 @@
+# Wakeroot Elemental's {G}{G}{G}{G}{G} ability untaps Bot1's Forest and makes it a 5/5 Elemental creature with haste that stays a land
+# (CR 205.1b, 611.2a). Turn 3 Bot1 casts Wakeroot Elemental from Black Lotus (green), Mox Emerald and two Forests. Turn 7 Bot1 pays
+# {G}{G}{G}{G}{G} with all five green sources, targeting the Forest it tapped for mana; the pool is empty after paying. The Forest
+# attacks for 5 on turn 7 (Bot2 goes from 20 to 15) and is still a 5/5 on turn 9, so the animation has no end of turn.
+
+[Bot1 Deck]
+Wakeroot Elemental
+Black Lotus
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Wakeroot Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Wakeroot Elemental.Activate(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest#1.Tapped = false
+? Bot1.Battlefield.Forest#1.Power = 5
+? Bot1.Battlefield.Forest#1.Toughness = 5
+? Bot1.Battlefield.Forest#1.Keywords = Haste
+? Bot1.Battlefield.Forest#1.Types = Land; Creature
+? Bot1.Battlefield.Forest#1.Subtypes = Elemental; Forest
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Forest > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot2.Life = 15
+Bot1.Battlefield.Forest#1.Power = 5
+Bot1.Battlefield.Forest#1.Toughness = 5
+Bot1.Battlefield.Forest#1.Types = Land; Creature

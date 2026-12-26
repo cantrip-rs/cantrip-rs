@@ -1,0 +1,63 @@
+# Wakeroot Elemental: "It becomes a 5/5 Elemental creature with haste. It's still a land." The land keeps the types and subtypes it had (CR 205.1b).
+# On turn 7 Mishra's Factory has become a 2/2 Assembly-Worker artifact creature until end of turn; the ability makes it a 5/5 that is an
+# Assembly-Worker and an Elemental. On turn 8 it is no Assembly-Worker and still a 5/5 Elemental land.
+
+[Bot1 Deck]
+Wakeroot Elemental
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Forest
+Forest
+Mishra's Factory
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Wakeroot Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes a 2/2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Factory.Subtypes = Assembly-Worker
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Wakeroot Elemental.Activate(Bot1.Battlefield.Mishra's Factory)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Factory.Subtypes = Assembly-Worker; Elemental
+? Bot1.Battlefield.Mishra's Factory.Power = 5
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Mishra's Factory.Subtypes = Elemental
+Bot1.Battlefield.Mishra's Factory.Types = Land; Creature
+Bot1.Battlefield.Mishra's Factory.Power = 5
+Bot1.Battlefield.Mishra's Factory.Toughness = 5
