@@ -1,0 +1,60 @@
+# Domesticated Hydra before monstrosity: a 3/3 with no keyword (Keywords absent, not monstrous). On turn 3 it attacks and Bot2's Memnite
+# (1/1) blocks. Without trample all 3 damage goes to the Memnite and none reaches Bot2, which stays at 20 (with trample it would be 18).
+# The cast and board are the same as the trample scenario, up to turn 2.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Domesticated Hydra
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Domesticated Hydra.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Domesticated Hydra.Monstrous = (absent)
+? Bot1.Battlefield.Domesticated Hydra.Keywords = (absent)
+Bot1.Attack(Domesticated Hydra > Bot2)
+Bot2.Block(Memnite > Domesticated Hydra)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Domesticated Hydra.Power = 3
+Bot1.Battlefield.Domesticated Hydra.Toughness = 3
+Bot1.Battlefield.Domesticated Hydra.Keywords = (absent)
+Bot1.Battlefield.Domesticated Hydra.Monstrous = (absent)

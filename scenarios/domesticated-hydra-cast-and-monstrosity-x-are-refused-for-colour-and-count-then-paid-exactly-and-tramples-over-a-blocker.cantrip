@@ -1,0 +1,77 @@
+# Domesticated Hydra ({2}{G}{G}, 3/3; {X}{G}{G}{G}: Monstrosity X; monstrous = trample): on turn 1 Bot1 has Forest, Mox Pearl, Mox Jet,
+# Mox Ruby and Mox Emerald. The cast ({2}{G}{G}) is refused with four sources of which only one is green (colour), then paid exactly with
+# Forest, Emerald, Jet and Ruby (Pearl left untapped). On turn 3 the monstrosity for X=2 ({2}{G}{G}{G}, five mana with three green) is
+# refused with five sources of which two are green (colour), and X=3 is refused with five sources for six mana (count). A second Forest
+# is played and X=2 is paid exactly with five of six sources (pool empty). Hydra becomes a 5/5 with trample: blocked by Bot2's Memnite
+# (1/1), it deals 1 to the Memnite and 4 to Bot2 (20 -> 16).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Domesticated Hydra
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Domesticated Hydra.Cast(Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Domesticated Hydra.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Domesticated Hydra.Activate(X: 2; Cost: short)
+! Bot1.Battlefield.Domesticated Hydra.Activate(X: 3; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Domesticated Hydra.Activate(X: 2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Domesticated Hydra.Monstrous = true
+? Bot1.Battlefield.Domesticated Hydra.Keywords = Trample
+Bot1.Attack(Domesticated Hydra > Bot2)
+Bot2.Block(Memnite > Domesticated Hydra)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Domesticated Hydra.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Domesticated Hydra.Power = 5
+Bot1.Battlefield.Domesticated Hydra.Toughness = 5
+Bot1.Battlefield.Domesticated Hydra.Keywords = Trample
+Bot1.Mana =
