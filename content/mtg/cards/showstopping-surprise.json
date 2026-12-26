@@ -1,0 +1,6 @@
+{
+  "name": "Showstopping Surprise",
+  "manaCost": "{3}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Choose target creature you control. Turn it face up if it's face down. Then it deals damage equal to its power to each other creature."
+}
