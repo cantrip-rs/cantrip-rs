@@ -1,0 +1,38 @@
+# Defy Gravity, {U} instant: Bot2's Memnite has no flying until Defy Gravity resolves on turn 3, when it gains flying until end of turn
+# (CR 611.2a). Mox Sapphire pays {U}. Defy Gravity goes to Bot1's graveyard, and the Memnite has flying on turn 3 after it resolves
+# and no flying again on turn 4.
+
+[Bot1 Deck]
+Defy Gravity
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Defy Gravity.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Flying
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Defy Gravity
+Bot2.Battlefield = Memnite; Island; Island
