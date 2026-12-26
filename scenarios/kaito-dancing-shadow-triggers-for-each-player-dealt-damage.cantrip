@@ -1,0 +1,37 @@
+# Kaito, Dancing Shadow: Memnite deals Bot2 and Isamaru deals Bot3 combat damage at once. There is one trigger for each
+# player, about the creature that damaged that player, and each returns its own.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaito, Dancing Shadow
+Memnite
+Isamaru, Hound of Konda
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaito, Dancing Shadow.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Isamaru, Hound of Konda > Bot3)
+Bot1.Choose(Isamaru, Hound of Konda)
+Bot1.Choose(Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot3.Life = 18
+Bot1.Battlefield = Kaito, Dancing Shadow; Mox Pearl

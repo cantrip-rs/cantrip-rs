@@ -1,0 +1,45 @@
+# Kaito, Dancing Shadow: the creature Bot1 returns is its commander, which it puts into the command zone instead (CR 903.9b). "If you do"
+# asks only whether Bot1 chose to return it (CR 118.12), so Kaito's loyalty abilities may still be activated twice, and no more.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Mox Sapphire
+Kaito, Dancing Shadow
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaito, Dancing Shadow.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+Bot1.Choose(Isamaru, Hound of Konda)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Command = Isamaru, Hound of Konda
+Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Ability: Draw a card)
+
+[Expect]
+Bot2.Life = 38
+Bot1.Hand.Count = 6

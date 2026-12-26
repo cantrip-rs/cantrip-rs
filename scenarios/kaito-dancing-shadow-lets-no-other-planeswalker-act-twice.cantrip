@@ -1,0 +1,40 @@
+# Kaito, Dancing Shadow: "loyalty abilities of Kaito". With the Memnite returned, Kaito acts twice and Jace Beleren beside him once.
+
+[Bot1 Deck]
+Black Lotus x3
+Kaito, Dancing Shadow
+Memnite
+Jace Beleren
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kaito, Dancing Shadow.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Jace Beleren.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Jace Beleren.Activate(Ability: Each player draws)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jace Beleren.Activate(Ability: Each player draws)
+Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 5
+Bot1.Battlefield.Kaito, Dancing Shadow.Counters.Loyalty = 3
