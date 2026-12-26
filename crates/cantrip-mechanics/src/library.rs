@@ -111,6 +111,16 @@ pub fn take_from_target_players_library_onto_battlefield(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "Search target player's library for [cards `rule` allows] and put them into that player's graveyard. Then the player shuffles" (CR
+/// 701.23a, 701.23b, 701.24a, 400.3): you search, the cards found go to the graveyard together, and the library is shuffled even if
+/// none is found; nothing if the player is no longer a legal target (CR 608.2b). Quiet Speculation prints it.
+pub fn put_from_target_players_library_into_graveyard(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    let Some(owner) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let found = search(g, item.controller, owner, item.object, SearchDestination::Graveyard, rule)?;
+    into_graveyard(g, owner, &found);
+    Ok(())
+}
+
 /// `player` searches their own library for the cards `rule` allows, revealing them with `reveal` ("reveal it").
 fn find_by(g: &mut dyn Game, player: PlayerId, source: ObjectId, destination: SearchDestination, rule: Selection, reveal: bool) -> Result<Vec<ObjectId>, Suspend> {
     let found = search(g, player, player, source, destination, rule)?;

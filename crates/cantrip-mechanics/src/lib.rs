@@ -806,6 +806,13 @@ pub fn untapped_legendary_creature_you_control(q: &dyn Query, asker: &Asker, id:
     untapped_creature_you_control(q, asker, id) && q.chars(id).supertypes.legendary
 }
 
+/// "An untapped white creature you control" as the permanents a cost taps (CR 118.3, 105.2): white as the layers made it, the word
+/// read through the text of the card whose cost it is (CR 612.2). One that came under its controller's control this turn counts:
+/// the cost is not that creature's {T} (CR 302.6). Battle Screech's flashback taps three, Prismatic Strands's one.
+pub fn untapped_white_creature_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    untapped_creature_you_control(q, asker, id) && q.chars(id).colors.has(q.words(asker.source).color(Color::White))
+}
+
 /// "An untapped artifact you control" as the permanents a cost taps (CR 118.3): Urza, Lord High Artificer's mana ability taps
 /// one, Tenured Tethermage's two, Secluded Starforge's X (`tap_x_untapped`). An artifact creature that came under your control
 /// this turn counts (CR 302.6 limits only {T}).
@@ -964,6 +971,28 @@ pub fn grant_flashback(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     {
         g.allow_play(card, item.controller, PlayGrant { expiry: Expiry::EndOfTurn, flashback: true, ..PlayGrant::CAST });
     }
+    Ok(())
+}
+
+/// "Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana
+/// cost" (CR 702.34a): `grant_flashback` for every such card in its controller's graveyard as this resolves. It changes what those
+/// cards have, so the set is fixed now: a card put there later this turn does not gain it (CR 611.2c). Past in Flames and Will of
+/// the Jeskai print it.
+pub fn grant_flashback_to_each_instant_and_sorcery_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let cards: Vec<ObjectId> = g
+        .state()
+        .graveyard_cards(you)
+        .filter(|&card| {
+            let chars = g.chars(card);
+            chars.is(CardType::Instant) || chars.is(CardType::Sorcery)
+        })
+        .collect();
+    instruction(g, |g| {
+        for &card in &cards {
+            g.allow_play(card, you, PlayGrant { expiry: Expiry::EndOfTurn, flashback: true, ..PlayGrant::CAST });
+        }
+    });
     Ok(())
 }
 

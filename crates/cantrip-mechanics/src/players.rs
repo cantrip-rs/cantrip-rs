@@ -34,6 +34,12 @@ pub fn each_in_turn(
     })
 }
 
+/// The opponents of `player` with three or more poison counters (CR 122.1f, 102.3), in turn order: what a corrupted card asks of
+/// ("corrupted" is an ability word, CR 207.2c). Viral Spawning and Wurmquake print it.
+pub fn opponents_with_three_or_more_poison_counters(q: &dyn Query, player: PlayerId) -> Vec<PlayerId> {
+    q.state().opponents(player).filter(|&p| q.state().player(p).poison() >= 3).collect()
+}
+
 const MAY_SCRY_ONE: Question = Question::new("Scry", "scry 1?", "", "Scry 1", "Don't scry");
 
 /// "Each [of `players`] may scry 1" (CR 101.4, 608.2d, 701.22c): each of them, in the order given (turn order from the active

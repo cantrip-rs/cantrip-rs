@@ -2638,10 +2638,14 @@ pub fn hand_to_library_bottom_then_draw(g: &mut dyn Game, player: PlayerId, sour
 /// hands go together (CR 701.9a), then each draws seven in that order (CR 121.2c). Wheel of Fortune and Reforge the Soul pass
 /// every player, Arc of Fortune those who chose it, Wheel and Deal the opponents it targeted.
 pub fn players_discard_hands_then_draw_seven(g: &mut dyn Game, players: &[PlayerId]) {
+    players_discard_hands_then_draw(g, players, 7);
+}
+
+fn players_discard_hands_then_draw(g: &mut dyn Game, players: &[PlayerId], count: u32) {
     let hands: Vec<ObjectId> = players.iter().flat_map(|&p| g.state().zone(Zone::hand(p)).to_vec()).collect();
     g.discard_together(&hands);
     for &p in players {
-        g.draw(p, 7);
+        g.draw(p, count);
     }
 }
 
@@ -2658,16 +2662,37 @@ const WHEEL: Question = Question::new(
 /// discards (CR 101.4, 701.9a); the consenting players then draw in APNAP order (CR 121.2c). A player who can't draw seven
 /// cards is not offered the choice (CR 121.2b). Arc of Fortune and Raphael's Technique print it.
 pub fn each_player_may_discard_hand_and_draw_seven(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    each_player_may_discard_hand_and_draw(g, item, 7, &WHEEL)?;
+    Ok(())
+}
+
+const WHEEL_OF_FIVE: Question = Question::new(
+    "DiscardHandToDrawFive",
+    "discard your hand and draw five cards?",
+    "You may discard even an empty hand",
+    "Discard hand, draw five",
+    "Keep hand",
+)
+.no_default();
+
+/// "Each player may discard their hand and draw five cards" (CR 101.4, 701.9a, 121.2c): `each_player_may_discard_hand_and_draw_seven`
+/// for five. The players who did, in APNAP order, for "each opponent who discarded their hand this way" - one whose hand was empty
+/// among them. Snort and Will of the Jeskai print it.
+pub fn each_player_may_discard_hand_and_draw_five(g: &mut dyn Game, item: &StackItem) -> Result<Vec<PlayerId>, Suspend> {
+    each_player_may_discard_hand_and_draw(g, item, 5, &WHEEL_OF_FIVE)
+}
+
+fn each_player_may_discard_hand_and_draw(g: &mut dyn Game, item: &StackItem, count: u32, question: &'static Question) -> Result<Vec<PlayerId>, Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     let mut willing = Vec::new();
     crate::players::each_in_turn(g, &players, |g, player| {
-        if !g.cant_draw(player, 7) && ask_may(g, player, item.object, Purpose::Ask(&WHEEL))? {
+        if !g.cant_draw(player, count) && ask_may(g, player, item.object, Purpose::Ask(question))? {
             willing.push(player);
         }
         Ok(())
     })?;
-    players_discard_hands_then_draw_seven(g, &willing);
-    Ok(())
+    players_discard_hands_then_draw(g, &willing, count);
+    Ok(willing)
 }
 
 /// "Target player gains N life" (CR 119.3, 608.2b): the first targeted player gains N life if still legal. Healing Salve,
@@ -3285,6 +3310,19 @@ pub fn name_a_card(g: &mut dyn Game, item: &StackItem, kind: NameKind, suggestio
     let ask = RequestKind::ChooseName { source: item.object, looked_at: Vec::new(), suggestion, kind };
     let Answer::Name(Some(name)) = g.ask(item.controller, ask)? else { return Ok(None) };
     Ok(Some(name))
+}
+
+/// "Choose a nonland card name. Target player reveals their hand and discards all cards with that name" (CR 201.4, 701.20a, 701.9a):
+/// the name is chosen as this resolves, before the hand is seen, and is asked for even when the hand is empty. Cabal Therapist
+/// and Cabal Therapy print it.
+pub fn name_a_nonland_card_first_target_discards_all_with_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let Some(name) = name_a_card(g, item, NameKind::NONLAND, None)? else { return Ok(()) };
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    g.reveal(player, &hand);
+    let named: Vec<ObjectId> = hand.into_iter().filter(|&id| crate::library::object_has_name(g, id, name)).collect();
+    g.discard_revealed(&named);
+    Ok(())
 }
 
 /// "Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle." (CR 701.23): only a card
@@ -5044,7 +5082,7 @@ pub fn may_sacrifice_a_creature_when_you_do(g: &mut dyn Game, item: &StackItem) 
 /// "You may sacrifice a [quality]. When you do, ..." (CR 701.21a, 603.12): the permanent `rule` allows is chosen as the ability
 /// resolves, not targeted; the card's `delayed` ability number 0 triggers as a reflexive ability, its targets chosen as it goes
 /// on the stack, only if one was sacrificed, whether or not the source is still on the battlefield. Boilerbilges Ripper, Dahar
-/// Master, Gastal Blockbuster, General Traag, Killmonger, Lithobraking, Selfcraft Mechan and Winter, Tormented Loner (migrated)
+/// Master, Gastal Blockbuster, General Traag, Killmonger, Lithobraking, Selfcraft Mechan, The Fugitive Doctor and Winter, Tormented Loner (migrated)
 /// and Glorifier of Suffering print it.
 pub fn may_sacrifice_when_you_do(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
     if may_sacrifice(g, item.controller, item.object, rule)?.is_empty() {
