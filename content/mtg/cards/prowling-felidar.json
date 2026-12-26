@@ -1,0 +1,11 @@
+{
+  "name": "Prowling Felidar",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Cat Beast",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Vigilance\nLandfall — Whenever a land you control enters, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
