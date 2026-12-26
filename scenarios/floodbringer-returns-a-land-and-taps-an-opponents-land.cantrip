@@ -1,0 +1,47 @@
+# Floodbringer's "{2}, Return a land you control to its owner's hand: Tap target land." (CR 602.2b, 118.8) On turn 3 Bot1 pays {2} with
+# Mox Sapphire and its only land, the Island (tapped for mana), which is returned to hand as the cost; the target is Bot2's Island, which
+# becomes tapped. The pool is empty after paying, and Floodbringer keeps its flying.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Floodbringer
+Island
+Forest
+Mountain
+Shock
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Floodbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Floodbringer.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Island.Tapped = true
+? Bot1.Battlefield.Floodbringer.Keywords = Flying
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Floodbringer
+Bot2.Battlefield.Island.Tapped = true

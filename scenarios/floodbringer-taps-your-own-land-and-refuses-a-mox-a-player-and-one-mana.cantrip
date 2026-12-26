@@ -1,0 +1,46 @@
+# Floodbringer: "{2}, Return a land you control to its owner's hand: Tap target land." On turn 3 Bot1 is refused with one mana in the pool,
+# though it has lands to return (CR 118.3). With two it is refused its own Mox Sapphire and Bot2 as targets (CR 115.1), then returns the
+# Island and taps its own Forest.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Floodbringer
+Forest
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Floodbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Floodbringer.Activate(Bot2.Battlefield.Island; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Floodbringer.Activate(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Battlefield.Floodbringer.Activate(Bot2)
+? Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Floodbringer.Activate(Bot1.Battlefield.Forest)
+Bot1.Choose(Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Floodbringer; Forest; Mox Ruby
+Bot1.Battlefield.Forest.Tapped = true
