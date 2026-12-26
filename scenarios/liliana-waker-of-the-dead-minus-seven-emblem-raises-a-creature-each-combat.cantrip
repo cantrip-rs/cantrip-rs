@@ -1,0 +1,66 @@
+# Liliana, Waker of the Dead, "-7: You get an emblem with 'At the beginning of combat on your turn, put target creature
+# card from a graveyard onto the battlefield under your control. It gains haste.'" Doubling Season makes her enter with
+# 8 loyalty. Craw Wurm attacks at once on turn 1, and on turn 3 Trained Armodon from Bot2's graveyard joins it. Entomb
+# is no creature card.
+
+[Bot1 Deck]
+Liliana, Waker of the Dead
+Doubling Season
+Black Lotus x4
+Entomb
+Craw Wurm
+Island x15
+
+[Bot2 Deck]
+Entomb
+Swamp
+Island x6
+Trained Armodon
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Waker of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+Bot1.Battlefield.Liliana, Waker of the Dead.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Craw Wurm > Bot2)
+[T2 Bot2.Main1]
+? Bot2.Life = 14
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Trained Armodon)
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trained Armodon.Keywords = Haste
+Bot1.Attack(Craw Wurm > Bot2; Trained Armodon > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Liliana, Waker of the Dead.Counters.Loyalty = 1
+Bot2.Life = 5
+Bot1.Battlefield.Craw Wurm.Keywords = Haste
+Stack.Count = 0
