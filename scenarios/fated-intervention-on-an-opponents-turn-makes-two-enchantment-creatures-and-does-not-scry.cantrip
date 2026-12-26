@@ -1,0 +1,42 @@
+# Fated Intervention on Bot2's turn 2, paid by a Forest, Mox Emerald and Black Lotus: the two Centaurs are 3/3 green enchantment
+# creatures (CR 111.4). It is not Bot1's turn, so Bot1 does not scry.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Fated Intervention
+Island x3
+Mountain
+Swamp
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fated Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Centaur Token#1.Types = Enchantment; Creature
+Bot1.Battlefield.Centaur Token#1.Subtypes = Centaur
+Bot1.Battlefield.Centaur Token#1.Colors = Green
+Bot1.Battlefield.Centaur Token#1.Power = 3
+Bot1.Battlefield.Centaur Token#1.Toughness = 3
+Bot1.Battlefield.Centaur Token#2.Types = Enchantment; Creature
+Bot1.Battlefield.Count = 4
+Bot1.Library.Top = Mountain

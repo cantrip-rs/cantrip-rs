@@ -1,0 +1,6 @@
+{
+  "name": "Fated Intervention",
+  "manaCost": "{2}{G}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Create two 3/3 green Centaur enchantment creature tokens. If it's your turn, scry 2."
+}
