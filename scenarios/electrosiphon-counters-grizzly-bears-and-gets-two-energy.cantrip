@@ -1,0 +1,48 @@
+# Electrosiphon {U}{U}{R}: counter target spell, and get energy equal to that spell's mana value (CR 107.14, 202.3, 608.2h).
+# Bot2 casts Grizzly Bears ({1}{G}, mana value 2) on turn 6; Bot1 counters it and gets exactly two energy. Bears goes to
+# Bot2's graveyard.
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Electrosiphon
+Island x16
+[Bot2 Deck]
+Forest x6
+Grizzly Bears
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Electrosiphon.Cast(Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Energy = 2
+Bot2.Graveyard = Grizzly Bears

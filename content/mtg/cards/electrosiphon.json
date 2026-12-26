@@ -1,0 +1,6 @@
+{
+  "name": "Electrosiphon",
+  "manaCost": "{U}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. You get an amount of {E} (energy counters) equal to its mana value."
+}
