@@ -1,0 +1,51 @@
+# Fathom Seer's morph cost returns two Islands: with one Island it can't be paid. With Fastbond giving more land drops,
+# Bot1 has two Islands, a Volcanic Island - an Island too - and a Mountain, which is not one, and returns the Volcanic
+# Island and an Island. It draws two cards.
+
+[Bot1 Deck]
+Black Lotus
+Fathom Seer
+Mox Emerald
+Fastbond
+Island
+Mountain
+Island
+Volcanic Island
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Fathom Seer.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Cost: short)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Volcanic Island.Play
+? Bot1.Hand.Count = 0
+? Bot1.Life = 18
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+! Bot1.Choose(Mountain)
+Bot1.Choose(Island; Volcanic Island)
+? Bot1.Hand = Island; Volcanic Island
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Memnite; Ornithopter; Volcanic Island
+Bot1.Battlefield.Island#2 = (absent)
+Bot1.Battlefield.Fathom Seer.Power = 1
+Bot1.Battlefield.Fathom Seer.Toughness = 3
