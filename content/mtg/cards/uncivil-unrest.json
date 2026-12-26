@@ -1,0 +1,6 @@
+{
+  "name": "Uncivil Unrest",
+  "manaCost": "{4}{R}",
+  "type": "Enchantment",
+  "oracleText": "Nontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)\nIf a creature you control with a +1/+1 counter on it would deal damage to a permanent or player, it deals double that damage instead."
+}
