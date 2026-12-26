@@ -3594,3 +3594,30 @@ pub fn create_a_demon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     create(g, item.controller, &DEMON, 1)?;
     Ok(())
 }
+
+/// The 9/9 blue Kraken creature token (CR 111.4). Reef Worm's Whale and Kiora, the Crashing Wave's emblem make it.
+pub static KRAKEN: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(9),
+    toughness: Some(9),
+    ..token!(Kraken)
+};
+
+/// "Create a 9/9 blue Kraken creature token" (CR 111.1): one `KRAKEN` under the controller of the resolving ability. Reef Worm's
+/// Whale token and Kiora, the Crashing Wave's emblem print it.
+pub fn create_a_kraken(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &KRAKEN, 1)?;
+    Ok(())
+}
+
+/// The 2/2 green Cat Warrior creature token with forestwalk (CR 111.4, 702.14). Jedit Ojanen of Efrava and Lord Windgrace make it.
+pub static CAT_WARRIOR_FORESTWALK: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Forestwalk]),
+    text: "Forestwalk",
+    ..token!(Cat Warrior)
+};
