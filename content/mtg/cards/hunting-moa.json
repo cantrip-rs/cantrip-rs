@@ -1,0 +1,8 @@
+{
+  "name": "Hunting Moa",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Bird Beast",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Echo {2}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters or dies, put a +1/+1 counter on target creature."
+}

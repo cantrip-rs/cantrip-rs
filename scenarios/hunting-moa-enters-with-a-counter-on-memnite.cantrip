@@ -1,0 +1,40 @@
+# Hunting Moa: "When this creature enters or dies, put a +1/+1 counter on target creature." Bot1 casts Memnite, then Hunting Moa
+# for {2}{G} (Mox Emerald, Mox Jet, Mox Pearl). Its enters trigger targets Memnite, which becomes 2/2; the Moa stays a 3/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Memnite
+Hunting Moa
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hunting Moa.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Hunting Moa.Power = 3

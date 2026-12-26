@@ -1,0 +1,52 @@
+# Hunting Moa: "Echo {2}{G}." Cast on turn 1 with Forest, Mox Emerald and Mox Jet (three mana); its enters trigger puts a counter on Memnite.
+# At Bot1's turn 3 upkeep Forest and Mox Emerald (two mana, one green) are refused; Mox Jet makes the echo {2}{G} payable and the Moa stays as a 3/2.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Memnite
+Hunting Moa
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hunting Moa.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Hunting Moa.Power = 3
+Bot1.Battlefield.Memnite.Power = 2
