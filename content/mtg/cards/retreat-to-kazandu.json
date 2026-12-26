@@ -1,0 +1,6 @@
+{
+  "name": "Retreat to Kazandu",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Landfall — Whenever a land you control enters, choose one —\n• Put a +1/+1 counter on target creature.\n• You gain 2 life."
+}

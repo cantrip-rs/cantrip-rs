@@ -1,0 +1,30 @@
+# Retreat to Kazandu: second mode, Bot1 gains 2 life (20 to 22) and no counter is put anywhere.
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Retreat to Kazandu
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Retreat to Kazandu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Ornithopter.Power = 0
