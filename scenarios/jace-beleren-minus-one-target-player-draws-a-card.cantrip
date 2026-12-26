@@ -1,0 +1,33 @@
+# Jace Beleren's -1 aimed at Bot2: only Bot2 draws. On turn 3 it is aimed at Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Jace Beleren
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Battlefield.Jace Beleren.Activate(Bot2; Ability: Target player draws)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 8
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace Beleren.Activate(Bot1; Ability: Target player draws)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 1

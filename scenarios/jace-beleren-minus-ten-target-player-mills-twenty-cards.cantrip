@@ -1,0 +1,41 @@
+# Jace Beleren's -10. Beside Doubling Season he enters with 6 and reaches 10 on turn 3 by two +2s; on turn 5 Bot2's library loses its top
+# twenty cards and Jace, with no loyalty, is put into his owner's graveyard (CR 306.9).
+
+[Bot1 Deck]
+Black Lotus x3
+Doubling Season
+Jace Beleren
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Battlefield.Jace Beleren.Activate(Ability: Each player draws)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace Beleren.Activate(Ability: Each player draws)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 10
+[T5 Bot1.Main1]
+? Bot2.Library.Count = 29
+? Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Jace Beleren.Activate(Bot2; Ability: mills twenty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 9
+Bot2.Graveyard.Count = 24
+Bot1.Battlefield = Doubling Season
+Bot1.Graveyard = Jace Beleren; Black Lotus; Black Lotus; Black Lotus
