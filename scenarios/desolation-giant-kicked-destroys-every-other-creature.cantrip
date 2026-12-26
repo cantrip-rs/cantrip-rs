@@ -1,0 +1,46 @@
+# Desolation Giant cast with its kicker {W}{W}, six mana in all: three red from Black Lotus, two white from Mox Pearl and
+# Plains, and Mox Jet. As it was kicked, its enters trigger destroys all other creatures: Bot2's Phyrexian Walker as well as
+# Bot1's Ornithopter. The Giant itself stays, and Bot2's Island is no creature and stays too.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Plains
+Ornithopter
+Desolation Giant
+Mountain x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Desolation Giant.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Desolation Giant.Toughness = 3
