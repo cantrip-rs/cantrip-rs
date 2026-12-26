@@ -5049,7 +5049,7 @@ pub struct CardDef {
     /// Its static abilities that forbid casting spells (CR 101.2).
     pub cast_rules: &'static [CastRule],
     /// Its static abilities that forbid casting spells with certain qualities (CR 101.2, 601.3), while it is on the battlefield
-    /// with its abilities.
+    /// with its abilities, or, an emblem's, in the command zone (CR 114.4).
     pub spell_rules: &'static [SpellRule],
     /// Its static abilities that limit blocking (CR 509.1b), while it is on the battlefield.
     pub block_rules: &'static [BlockRule],
