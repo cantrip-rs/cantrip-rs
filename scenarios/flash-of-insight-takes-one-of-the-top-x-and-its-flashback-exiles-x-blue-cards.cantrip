@@ -1,0 +1,78 @@
+# Flash of Insight with X of 3 ({3}{1}{U}) looks at the top three cards, takes the Hill Giant, not two of them or none,
+# without revealing it, and puts the others on the bottom in the order chosen. Its flashback is {1}{U} and X blue cards
+# exiled from the graveyard: for X of 2, Divination and Fugitive Wizard, not the red Lightning Bolt; X of 5 can't be paid
+# with four blue cards beside it, for it can't exile itself. It then sees two cards and is exiled.
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Flash of Insight
+Careful Study
+Careful Study
+Lightning Bolt
+Lotus Petal
+Forest
+Forest
+Memnite
+Divination
+Swamp
+Fugitive Wizard
+Swamp
+Mountain
+Hill Giant
+Plains
+Island
+Grizzly Bears
+Giant Growth
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination; Lightning Bolt)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fugitive Wizard; Swamp)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flash of Insight.Cast(X: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(| Hill Giant; Plains; Mountain)
+! Bot1.Arrange(Hill Giant; Plains | Mountain)
+Bot1.Arrange(Hill Giant | Plains; Mountain)
+? Bot1.Revealed = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Flash of Insight.Cast(X: 2; Ability: Flashback)
+! Bot1.Graveyard.Flash of Insight.Cast(X: 5; Ability: Flashback)
+Bot1.Choose(Confirm X)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Divination; Fugitive Wizard)
+? Bot1.Mana = {U}
+? Exile = Divination; Fugitive Wizard
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Island)
+? Bot1.Library.Count = 4
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Forest; Giant Growth; Grizzly Bears; Hill Giant; Island; Memnite; Mountain; Plains; Swamp
+Exile = Divination; Flash of Insight; Fugitive Wizard
