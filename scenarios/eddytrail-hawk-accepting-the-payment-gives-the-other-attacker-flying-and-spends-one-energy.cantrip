@@ -1,0 +1,53 @@
+# Eddytrail Hawk (1/2 flying) is cast on turn 1 with Black Lotus (Green) and Mox Pearl ({1}{W}); Bot1's Memnite and Ornithopter are cast free.
+# Turn 3 the Hawk, Memnite and Ornithopter attack. The target is Bot1's Memnite (the Ornithopter is the other legal target, so a choice is
+# offered). Bot1 accepts the {E} payment as the trigger resolves: the Memnite gains flying, so Bot2's Memnite can't block it, energy goes to
+# 1, and the Hawk and Memnite deal 2 to Bot2 (18) (CR 603.2, 118.12, 608.2c, 613.1f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Eddytrail Hawk
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Eddytrail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Eddytrail Hawk > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Energy = 1
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot1.Battlefield.Memnite.Toughness = 1

@@ -1,0 +1,11 @@
+{
+  "name": "Eddytrail Hawk",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}. If you do, another target attacking creature gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
