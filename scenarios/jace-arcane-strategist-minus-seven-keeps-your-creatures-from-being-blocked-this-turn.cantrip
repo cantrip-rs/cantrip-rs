@@ -1,0 +1,47 @@
+# Jace, Arcane Strategist's -7 (he entered with 8 beside Doubling Season): Bot2's Phyrexian Walker can't block Memnite on turn 3, and blocks
+# it on turn 5, when the rule has ended.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Jace, Arcane Strategist
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Arcane Strategist.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace, Arcane Strategist.Counters.Loyalty = 8
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace, Arcane Strategist.Activate(Ability: can't be blocked)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace, Arcane Strategist.Counters.Loyalty = 1
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

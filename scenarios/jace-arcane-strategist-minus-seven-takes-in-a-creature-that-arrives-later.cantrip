@@ -1,0 +1,43 @@
+# Jace, Arcane Strategist's -7 is a rule about "creatures you control", not an effect on the ones there as it resolves (CR 611.2c): the
+# Raging Goblin (haste) cast after it can't be blocked by Bot2's Phyrexian Walker.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Jace, Arcane Strategist
+Mountain
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Arcane Strategist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace, Arcane Strategist.Activate(Ability: can't be blocked)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Raging Goblin > Bot2)
+! Bot2.Block(Phyrexian Walker > Raging Goblin)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
