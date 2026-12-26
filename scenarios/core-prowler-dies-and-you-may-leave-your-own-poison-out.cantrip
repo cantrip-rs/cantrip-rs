@@ -1,0 +1,33 @@
+# Core Prowler: its controller proliferates, and chooses which players to give another counter (CR 701.34a). Ichor Rats has
+# given each player a poison counter; Bot1 sacrifices the Prowler to Ashnod's Altar and chooses Bot2 and not itself.
+
+[Bot1 Deck]
+Black Lotus x4
+Ichor Rats
+Core Prowler
+Ashnod's Altar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Core Prowler.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Core Prowler)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Poison = 1
+Bot2.Poison = 2

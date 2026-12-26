@@ -1,0 +1,68 @@
+# Core Prowler (2/2 infect) hits Bot2 unblocked on turn 7 (two poison). On turn 8 Bot2 casts Grizzly Bears. On turn 9 the Bears
+# block the Prowler: the Prowler's 2 infect damage kills the Bears (two -1/-1 counters), and the Bears' 2 damage kills the
+# Prowler. Its death trigger proliferates, and Bot1 chooses Bot2, so Bot2 goes from 2 poison to 3.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Core Prowler
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Core Prowler.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Core Prowler)
+[T7 Bot1.Main2]
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Core Prowler)
+Bot2.Block(Grizzly Bears > Core Prowler)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 3
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Core Prowler
