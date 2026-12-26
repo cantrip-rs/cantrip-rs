@@ -1,0 +1,42 @@
+# The 2011-09-22 ruling: "When Damia's triggered ability tries to resolve, if you have seven or more cards in your
+# hand, it will have no effect." In the upkeep of turn 5 Bot1 has six cards, so it triggers; in response Ancestral
+# Recall makes that eight, and no more are drawn.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Damia, Sage of Stone
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Damia, Sage of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Hand.Island.Play
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 8

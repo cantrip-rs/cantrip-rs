@@ -1,0 +1,11 @@
+{
+  "name": "Damia, Sage of Stone",
+  "manaCost": "{4}{B}{G}{U}",
+  "type": "Legendary Creature — Gorgon Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Deathtouch\nSkip your draw step.\nAt the beginning of your upkeep, if you have fewer than seven cards in hand, draw cards equal to the difference.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
