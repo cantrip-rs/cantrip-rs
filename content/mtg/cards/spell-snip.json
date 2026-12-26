@@ -1,0 +1,6 @@
+{
+  "name": "Spell Snip",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell unless its controller pays {1}.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
