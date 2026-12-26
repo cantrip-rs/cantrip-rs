@@ -1,0 +1,43 @@
+# Fade from Memory {B}: "Exile target card from a graveyard." Compelling Argument (Island and Mox Sapphire) mills Bot2 five Islands on turn one; Bot2 discards one Island to hand size at the end of turn two (eight cards in hand); on turn three Swamp pays {B} and Fade exiles one of Bot2's Islands. Mox Sapphire on the battlefield is refused, since it is not in a graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Compelling Argument
+Swamp
+Fade from Memory
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Compelling Argument.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Fade from Memory.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Hand.Fade from Memory.Cast(Bot2.Graveyard.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Fade from Memory; Compelling Argument
+Exile = Island
+Bot2.Graveyard = Island; Island; Island; Island; Island
+Bot1.Hand.Count = 3

@@ -1,0 +1,30 @@
+# Fade from Memory cycling {B}: Mox Sapphire's blue cannot pay {B} (Mana: short, Mox untapped); Swamp then pays exactly {B} and Fade from Memory is discarded for one card. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Mox Sapphire
+Fade from Memory
+Swamp
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+! Bot1.Hand.Fade from Memory.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fade from Memory.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Fade from Memory
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Fade from Memory
+Bot1.Battlefield = Mox Sapphire; Swamp
+Bot1.Hand.Count = 5

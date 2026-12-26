@@ -1,0 +1,6 @@
+{
+  "name": "Fade from Memory",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Exile target card from a graveyard.\nCycling {B} ({B}, Discard this card: Draw a card.)"
+}

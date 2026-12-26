@@ -1,0 +1,23 @@
+# Fade from Memory {B}: "Exile target card from a graveyard." On turn one every graveyard is empty, so with Swamp's {B} in the pool a cast with no target is not offered and is refused; the target is required, so no card leaves the hand.
+
+[Bot1 Deck]
+Swamp
+Fade from Memory
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Fade from Memory.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Swamp
+Bot1.Hand.Count = 6
