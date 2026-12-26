@@ -1,0 +1,9 @@
+{
+  "name": "Rise of the Eldrazi",
+  "manaCost": "{9}{C}{C}{C}",
+  "type": "Sorcery",
+  "oracleText": "This spell can't be countered.\nDestroy target permanent. Target player draws four cards. Take an extra turn after this one.\nExile Rise of the Eldrazi.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
