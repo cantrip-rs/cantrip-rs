@@ -1,0 +1,38 @@
+# Kor Aeronaut {W}{W} with four mana but two white, and its kicker is {1}{W}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, nothing triggers and Bot1's Memnite has no flying.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Sapphire x2
+Kor Aeronaut
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Kor Aeronaut.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Kor Aeronaut.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Kor Aeronaut.Power = 2
+Bot1.Battlefield.Kor Aeronaut.Toughness = 2
+Bot1.Battlefield.Kor Aeronaut.Keywords = Flying
