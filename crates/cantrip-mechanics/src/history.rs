@@ -194,6 +194,14 @@ pub fn cast_by_own_way(cards: &CardTable, obj: &Obj, kind: WayKind) -> bool {
     obj.cast_way > 0 && cards.get(obj.card).ways.get(obj.cast_way as usize - 1).is_some_and(|w| w.kind == kind)
 }
 
+/// "The first time [it] has become tapped this turn" (CR 701.26a, 603.4) is asked of how many times `permanent` became tapped this
+/// turn, by any means and whoever controlled it. A trigger sees the history as it was just before its event, so the first time is when
+/// this is still 0. A permanent that left and came back is another object (CR 400.7). Captain America, Living Legend and Tale of
+/// Katara and Toph ask it.
+pub fn times_tapped_this_turn(q: &dyn Query, permanent: ObjectId) -> usize {
+    q.history().count(EventQuery::kind(EventMask::TAPPED).this_turn().object(permanent))
+}
+
 /// "A creature that dealt damage this turn" (CR 120.2): `source` dealt damage this turn, to anything, combat or not. Damage that
 /// was prevented, or whose amount was zero, was not dealt (CR 615.6). The object is the one that dealt it, so a permanent that left
 /// and came back is another (CR 400.7). Red Guardian, Super-Soldier, Avenging Arrow and Executioner's Swing print it.

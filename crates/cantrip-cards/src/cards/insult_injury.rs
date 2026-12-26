@@ -2,16 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{damage_each_target, replacements, targets};
 use cantrip_oracle as oracle;
 
-/// "If a source you control would deal damage this turn, it deals double that damage instead." (CR 614.1, 120.3): the damage's
-/// source is one its controller controls as it is dealt, whatever it is and whether or not it is combat damage.
-fn source_you_control(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
-    matches!(proposal, Proposal::Damage(d) if q.controller(d.source) == asker.controller)
-}
-
-fn double(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
-    replacements::double_that_damage(q, asker, proposal);
-}
-
 /// "Damage can't be prevented this turn. If a source you control would deal damage this turn, it deals double that damage
 /// instead." (CR 615.12, 614.1): no damage can be prevented this turn, and the doubling is a replacement made for this turn
 /// by the spell, in that order (CR 608.2c); it lasts until the turn ends (CR 611.2a).
@@ -29,8 +19,13 @@ fn insult(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static INSULT: CardDef = CardDef {
     spell: spell(&[], insult),
-    granted_replacements: &[granted_replacement(ReplacementKind::Damage, source_you_control, double, "deals double that damage instead")
-        .text("If a source you control would deal damage this turn, it deals double that damage instead.")],
+    granted_replacements: &[granted_replacement(
+        ReplacementKind::Damage,
+        replacements::damage_from_a_source_you_control,
+        replacements::it_deals_double_that_damage,
+        "deals double that damage instead",
+    )
+    .text("If a source you control would deal damage this turn, it deals double that damage instead.")],
     ..oracle::INSULT
 };
 

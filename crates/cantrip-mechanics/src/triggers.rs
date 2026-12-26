@@ -94,6 +94,19 @@ pub fn subtype_you_control_becomes_tapped<const SUBTYPE: u16>(q: &dyn Query, me:
     None
 }
 
+/// "Whenever a creature you control becomes tapped" (CR 701.26a, 603.2), by any means, attacking and a cost included; the creature is
+/// the subject. One that enters tapped does not become tapped (CR 603.2e). Each creature is its own trigger, and "one or more creatures
+/// you control become tapped" is `once_per_batch` (CR 603.2c). Quest for Renewal and Rewrite History print it, and Captain America,
+/// Living Legend adds to it. The `listens` mask is `EventMask::TAPPED`.
+pub fn creature_you_control_becomes_tapped(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Tapped { permanent, .. } if q.controller(*permanent) == me.controller && q.chars(*permanent).is(CardType::Creature) => {
+            Fired::about(Target::Object(*permanent))
+        }
+        _ => None,
+    }
+}
+
 /// Whenever the attached permanent becomes tapped (CR 701.26a, 603.2), by any means; the permanent is the subject.
 /// Psychic Venom, Blight and Hawkeye's Bow print this trigger for an enchanted land and equipped creature respectively.
 pub fn attached_permanent_becomes_tapped(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
@@ -990,6 +1003,35 @@ fn noncombat_to_an_opponent(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> b
     !dealt.combat && matches!(dealt.target, Target::Player(player) if q.state().opponents(me.controller).any(|o| o == player))
 }
 
+/// "Whenever a creature you control deals combat damage" (CR 510.2, 603.2), to anything, and of more than zero (damage prevented to
+/// nothing is not dealt). The creature is the subject, so `sums_per_subject` makes one trigger of all a creature deals at once (CR
+/// 603.2c). Noble Purpose and Five-Alarm Fire print it, and Quest for the Gemblades adds "to a creature". The `listens` mask is
+/// `EventMask::DAMAGE`.
+pub fn creature_you_control_deals_combat_damage(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source, amount, kind, .. }
+            if kind.is_combat() && *amount > 0 && q.controller(*source) == me.controller && q.chars(*source).is(CardType::Creature) =>
+        {
+            Fired::about(Target::Object(*source))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever a source you control deals damage to an opponent" (CR 120.3, 603.2), combat damage or not: otherwise as
+/// `source_you_control_deals_noncombat_damage_to_an_opponent`, which is this with less. Quest for Pure Flame prints it. The `listens`
+/// mask is `EventMask::DAMAGE`.
+pub fn source_you_control_deals_damage_to_an_opponent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { target: Target::Player(p), amount, controller, .. }
+            if *amount > 0 && *controller == me.controller && q.state().opponents(me.controller).any(|o| o == *p) =>
+        {
+            Fired::about(Target::Player(*p))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a source you control deals noncombat damage to an opponent" (CR 120.3, 603.2): any source its controller controls as it
 /// dealt the damage (a spell, an ability's source or a permanent, even one that has since left; `Event::Damage::controller`), to an
 /// opponent as a player and not a permanent they control, and of more than zero (damage prevented to nothing is not dealt). Each
@@ -998,11 +1040,7 @@ fn noncombat_to_an_opponent(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> b
 /// Pyreling print it. The `listens` mask is `EventMask::DAMAGE`.
 pub fn source_you_control_deals_noncombat_damage_to_an_opponent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::Damage { target: Target::Player(p), amount, kind, controller, .. }
-            if !kind.is_combat() && *amount > 0 && *controller == me.controller && q.state().opponents(me.controller).any(|o| o == *p) =>
-        {
-            Fired::about(Target::Player(*p))
-        }
+        Event::Damage { kind, .. } if !kind.is_combat() => source_you_control_deals_damage_to_an_opponent(q, me, event),
         _ => None,
     }
 }

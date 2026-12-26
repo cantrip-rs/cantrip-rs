@@ -727,6 +727,13 @@ pub fn it_deals_double_that_damage(q: &dyn Query, asker: &Asker, _: ObjectId, pr
     double_that_damage(q, asker, proposal);
 }
 
+/// "If a source you control would deal damage this turn" (CR 614.1a, 120.3): a lasting replacement effect a spell or ability made
+/// applies to damage from any source its controller controls as it would be dealt, combat damage or not, to a permanent or a player.
+/// Insult // Injury and Quest for Pure Flame print it, with `it_deals_double_that_damage`.
+pub fn damage_from_a_source_you_control(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(d) if q.controller(d.source) == asker.controller)
+}
+
 /// "If [this card] would be put into a graveyard from anywhere, reveal [it] and shuffle it into its owner's library instead"
 /// (CR 614.1a, 701.20a, 701.24a): whether this move is that. An ability that says where it functions functions there
 /// (CR 113.6b), so the replacement is `own_everywhere`: from a hand, a library, the stack and the battlefield alike, and only
