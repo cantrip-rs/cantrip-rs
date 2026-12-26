@@ -1,0 +1,39 @@
+# Tectonic Reformation (CR 611.3a, 702.29a): once it resolves, each land card in Bot1's hand has cycling {R}. Forest is refused on turn 3
+# because both Mountains are tapped to cast the enchantment; on turn 5 a nonland Grizzly Bears in hand is refused a cycling ability (it has none),
+# then Forest is cycled for one Mountain, goes to the graveyard, and the pool ends empty.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Tectonic Reformation
+Mountain
+Forest
+Grizzly Bears
+Mountain x20
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tectonic Reformation.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Forest.Activate(Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Grizzly Bears.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Forest
