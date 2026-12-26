@@ -1,0 +1,29 @@
+# Essence Fracture's cycling {2}{U} (CR 702.29a): two Islands are refused on turn 3; three Islands pay it on turn 5, and one card is drawn.
+[Bot1 Deck]
+Island
+Essence Fracture
+Island x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Essence Fracture.Activate(Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Essence Fracture.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Essence Fracture
+Bot1.Hand.Count = 6

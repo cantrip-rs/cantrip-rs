@@ -1,0 +1,58 @@
+# Essence Fracture on Bot1's Memnite and Bot2's Ornithopter. The noncreature Gleemox is refused. In response Bot2
+# kills the Memnite with Lightning Bolt: the spell still resolves for the target left (CR 608.2b), so the Ornithopter goes to
+# its owner Bot2's hand and the untargeted Lions stays.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Essence Fracture
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Ornithopter
+Savannah Lions
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Essence Fracture.Cast
+! Bot1.Target(Bot2.Battlefield.Gleemox#1)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Essence Fracture; Memnite
+Bot2.Battlefield = Gleemox; Gleemox; Savannah Lions
+Bot2.Hand = Forest; Forest; Forest; Ornithopter
