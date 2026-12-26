@@ -341,3 +341,71 @@ fn a_rule_that_creatures_attack_you_during_a_players_next_turn_asks_for_an_attac
     }
     assert_eq!(seen, vec![(2, P1, 1), (3, P2, 0), (5, P1, 0)]);
 }
+
+static CHALLENGER: CardDef = CardDef {
+    name: "Attack Effect Test Challenger",
+    types: TypeSet::of(&[CardType::Planeswalker]),
+    loyalty: Some(5),
+    lasting_rules: &[LastingRule {
+        text: "During target opponent's next turn, creatures that player controls attack this planeswalker if able.",
+        rule: LastingRuleKind::MustAttackThis,
+        applies: creatures_of_the_player_named,
+    }],
+    ..CardDef::BLANK
+};
+
+/// "During target opponent's next turn, creatures that player controls attack [this permanent] if able" (CR 508.1d, 611.2c): P1's Bear
+/// must attack the permanent whose ability said so, not P0 and not P0's other planeswalker. Once it has left the battlefield nothing
+/// is asked.
+#[test]
+fn a_rule_that_creatures_attack_this_permanent_asks_for_an_attack_on_it_alone_while_it_is_there() {
+    for leaves in [false, true] {
+        let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &WALKER, &CHALLENGER])));
+        let deck = vec![table.id_of(&FILLER); 30];
+        let mut g = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
+        let mut put = |def: &'static CardDef, player: PlayerId| {
+            let id = g.state.push_obj(Obj::new(table.id_of(def), player, Zone::BATTLEFIELD));
+            g.state.zone_push(Zone::BATTLEFIELD, id);
+            id
+        };
+        let (bear, walker, challenger) = (put(&BEAR, P1), put(&WALKER, P0), put(&CHALLENGER, P0));
+        {
+            let mut cx = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+            for id in [walker, challenger] {
+                crate::counters::put(&mut cx, id, CounterKind::Loyalty, 5, P0, crate::counters::How::Effect);
+            }
+            let call = crate::actions::stack_item(StackKind::Spell, challenger, AbilityRef::spell(table.id_of(&CHALLENGER)), P0, &[]);
+            cantrip_api::Game::add_lasting_rule(&mut cx, &call, 0, Target::Player(P1), Duration::DuringNextTurnOf(P1));
+            if leaves {
+                cantrip_api::Game::exile(&mut cx, challenger);
+            }
+        }
+        let mut seen = Vec::new();
+        for _ in 0..1000 {
+            g.run();
+            let request = g.pending().cloned().expect("a question");
+            let turn = g.state.turn.number;
+            if turn == 5 {
+                break;
+            }
+            let answer = match &request.kind {
+                RequestKind::Priority { .. } => Answer::Pass,
+                RequestKind::DeclareAttackers { requirements, .. } => {
+                    seen.push((turn, request.player, requirements.most));
+                    if turn == 2 && !leaves {
+                        assert_eq!(requirements.suggested, vec![(bear, Target::Object(challenger))]);
+                        for wrong in [Vec::new(), vec![(bear, Target::Player(P0))], vec![(bear, Target::Object(walker))]] {
+                            assert!(g.answer(request.id, request.player, Answer::Attack(wrong)).is_err());
+                        }
+                    }
+                    Answer::Attack(requirements.suggested.clone())
+                }
+                RequestKind::DeclareBlockers { .. } => Answer::Block(Vec::new()),
+                RequestKind::DiscardToHandSize { count, hand } => Answer::Cards(hand.iter().copied().take(*count as usize).collect()),
+                other => panic!("unexpected question {other:?}"),
+            };
+            g.answer(request.id, request.player, answer).unwrap();
+        }
+        assert_eq!(seen, vec![(2, P1, u32::from(!leaves)), (4, P1, 0)], "leaves: {leaves}");
+    }
+}
