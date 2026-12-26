@@ -280,6 +280,12 @@ pub fn auras_and_equipment_attached_to(view: &dyn LayerQuery, host: ObjectId) ->
         .count()
 }
 
+/// The Equipment attached to `host` (CR 301.5), counted as the layers are worked out: every permanent on the battlefield attached to it
+/// that the earlier layers leave an Equipment, whoever controls it. Golem-Skin Gauntlets and Winter Soldier, Icy Assassin count them.
+pub fn equipment_count_attached_to(view: &dyn LayerQuery, host: ObjectId) -> usize {
+    view.state().battlefield().iter().filter(|&&id| view.state().obj(id).attached_to == Some(host) && view.chars(id).has_subtype(Subtype::Equipment)).count()
+}
+
 /// "Equipped" (CR 301.5a): an Equipment is attached to `creature`, on the battlefield now. Swordsman, Sharp Scoundrel, Barret
 /// Wallace and Item Shopkeep ask it.
 pub fn is_equipped(q: &dyn Query, creature: ObjectId) -> bool {
@@ -333,6 +339,20 @@ pub fn creatures_able_to_block_enchanted_creature_do_so(q: &dyn Query, source: O
 /// Convulsing Licid, Sluggishness and Visions of Brutality print it.
 pub fn enchanted_creature_cant_block(q: &dyn Query, source: ObjectId, blocker: ObjectId, _: ObjectId) -> bool {
     q.obj(source).attached_to != Some(blocker)
+}
+
+/// "As long as equipped creature is legendary" (CR 205.4, 613.1d) as `StaticDef::affects`: the creature this Equipment is attached to,
+/// while its characteristics so far, as the earlier layers leave them (a legendary supertype granted in layer 4 counts), say it is
+/// legendary. Champion's Helm and Hero's Heirloom print it.
+pub fn attached_creature_is_legendary(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    attached_object(view, source, affected, so_far) && so_far.supertypes.legendary
+}
+
+/// "As long as equipped creature is a Human" (CR 205.3m, 613.1d) as `StaticDef::affects`: the creature this Equipment is attached to,
+/// while its characteristics so far, as the earlier layers leave them (a Human subtype granted in layer 4 counts), have that subtype.
+/// "Human" is read through the words of the Equipment's text (CR 612.2). Butcher's Cleaver and Heavy Mattock print it.
+pub fn attached_creature_is_human(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    attached_object(view, source, affected, so_far) && so_far.has_subtype(view.words(source).subtype(Subtype::Human))
 }
 
 /// The permanent the rule's source is attached to: what a `TargetingRule` of "enchanted [permanent]" names.
@@ -461,7 +481,8 @@ pub fn tap_attached(g: &mut dyn Game, item: &StackItem) -> Option<ObjectId> {
 /// "At the beginning of the upkeep of enchanted creature's controller, put a [kind] counter on that creature" (CR 122.6), for
 /// `ENCHANTED_PERMANENTS_CONTROLLERS_UPKEEP_HOST`: the creature the Aura enchanted as the upkeep began, the trigger's subject,
 /// wherever the Aura has gone since; one that has left the battlefield gets nothing (CR 400.7). Essence Flare and Takklemaggot
-/// put a -0/-1 counter, Unstable Mutation a -1/-1 counter.
+/// put a -0/-1 counter, Unstable Mutation a -1/-1 counter. Armory of Iroas puts a
+/// +1/+1 counter on the creature that attacked, the subject of `ATTACHED_CREATURE_ATTACKS_SUBJECT`.
 pub fn put_counter_on_that_creature(g: &mut dyn Game, item: &StackItem, kind: CounterKind) -> Result<(), Suspend> {
     if let Some(creature) = item.subject.object() {
         g.add_counters(creature, kind, 1);

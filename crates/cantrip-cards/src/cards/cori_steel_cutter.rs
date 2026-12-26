@@ -2,13 +2,10 @@ use cantrip_api::*;
 use cantrip_mechanics::{flurry, tokens};
 use cantrip_mechanics::attach::{self, attached_object, equip};
 use cantrip_mechanics::tokens::MONK;
+use cantrip_mechanics::statics::have_trample_and_haste;
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new("Attach", "attach it to the Monk token?", "", "Attach it", "Don't attach");
-
-fn trample_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.keywords = chars.keywords.with(Keyword::Trample).with(Keyword::Haste);
-}
 
 /// Create the Monk; the Equipment can be offered only if it is still on the battlefield and the token entered
 /// (CR 701.3b), and then it may be attached to it.
@@ -28,7 +25,7 @@ pub static CARD: CardDef = CardDef {
     ],
     statics: &[
         static_ability(Layer::PtModify, attached_object, cantrip_mechanics::statics::plus_pt::<1, 1>, "Equipped creature gets +1/+1."),
-        static_ability(Layer::Ability, attached_object, trample_and_haste, "Equipped creature has trample and haste."),
+        static_ability(Layer::Ability, attached_object, have_trample_and_haste, "Equipped creature has trample and haste."),
     ],
     ..oracle::CORI_STEEL_CUTTER
 };
