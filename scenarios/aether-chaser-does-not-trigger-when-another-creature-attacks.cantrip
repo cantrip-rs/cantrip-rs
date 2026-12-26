@@ -1,0 +1,36 @@
+# Aether Chaser enters on turn 1 and gives two energy. On turn 3 Memnite attacks alone and Aether Chaser stays home: its ability
+# is about its own attack only, so nothing triggers and Bot1 keeps all two energy (CR 508.1m, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Aether Chaser
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aether Chaser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Energy = 2
+Bot1.Battlefield = Aether Chaser; Memnite; Mox Pearl

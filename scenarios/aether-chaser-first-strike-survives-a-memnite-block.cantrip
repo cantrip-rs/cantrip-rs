@@ -1,0 +1,36 @@
+# Aether Chaser (2/1 first strike) enters with two energy. On turn 3 it attacks, Bot1 declines the payment, and Bot2's Memnite (1/1) blocks.
+# First-strike damage kills the Memnite before it deals damage, so the Chaser survives and Bot2 takes nothing (CR 510.4, 702.7b).
+
+[Bot1 Deck]
+Black Lotus
+Aether Chaser
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aether Chaser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aether Chaser)
+Bot1.Decline
+Bot2.Block(Memnite > Aether Chaser)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Energy = 2
+Bot1.Battlefield = Aether Chaser
+Bot2.Graveyard = Memnite

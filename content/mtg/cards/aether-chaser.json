@@ -1,0 +1,11 @@
+{
+  "name": "Aether Chaser",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "First strike\nWhen this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
