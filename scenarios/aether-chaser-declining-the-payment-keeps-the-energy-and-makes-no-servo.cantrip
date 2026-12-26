@@ -1,0 +1,33 @@
+# Aether Chaser (2/1, first strike) enters with two energy. On turn 3 it attacks and Bot1 declines the {E}{E} payment: energy stays at two, no
+# Servo is created, and the 2 first-strike damage goes to Bot2 (18) (CR 603.2, 118.12).
+
+[Bot1 Deck]
+Black Lotus
+Aether Chaser
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aether Chaser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aether Chaser)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Energy = 2
+Bot1.Battlefield = Aether Chaser
