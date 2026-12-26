@@ -1,0 +1,51 @@
+# Glistening Oil goes on Bot2's Kraken Hatchling (0/4) on turn 3. At the beginning of Bot1's upkeep on turn 5 the Oil puts a -1/-1
+# counter on the Hatchling, so it is -1/3. The Oil is Bot1's, so the trigger waits for Bot1's upkeep, not Bot2's.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Swamp
+Glistening Oil
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Glistening Oil.Cast(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Kraken Hatchling.Power = -1
+Bot2.Battlefield.Kraken Hatchling.Toughness = 3
+Bot2.Poison = 0

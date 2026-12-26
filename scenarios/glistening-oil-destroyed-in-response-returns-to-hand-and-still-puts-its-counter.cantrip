@@ -1,0 +1,40 @@
+# Glistening Oil: its upkeep trigger is on the stack as Bot2 destroys it with Disenchant. It returns to Bot1's hand, and the
+# Bears it was on lose infect. The upkeep trigger still puts its -1/-1 counter on them: the creature the Oil was on as it left
+# (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus x2
+Grizzly Bears
+Glistening Oil
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Glistening Oil.Cast(Bot1.Battlefield.Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Glistening Oil)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot1.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 1

@@ -1,0 +1,46 @@
+# Glistening Oil (BB aura) gives infect to a Grizzly Bears. Bot1 casts the Bears on turn 1 with Mox Emerald and Mox Jet, then
+# on turn 3 casts the Oil on the Bears with two Swamps and attacks. The Bears (2/2 with infect) deal 2 poison damage to Bot2.
+# Bot2 has no creatures, so its life total does not change.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Glistening Oil
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Glistening Oil.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 2
+Bot2.Life = 20
+Bot1.Battlefield.Grizzly Bears.Keywords = Infect
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

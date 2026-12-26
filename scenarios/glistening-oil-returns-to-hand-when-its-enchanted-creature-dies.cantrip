@@ -1,0 +1,59 @@
+# Bot1's Memnite (1/1) wears Glistening Oil on turn 3. At Bot1's upkeep on turn 5 the Oil puts a -1/-1 counter on the Memnite, which dies.
+# The Oil goes to the graveyard from the battlefield, so its trigger returns it to Bot1's hand. Bot1 proves the Oil is back by casting it
+# again on a second Memnite on turn 5. Bot1's graveyard then holds only the first Memnite, and Bot2 takes no poison.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Glistening Oil
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Glistening Oil.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Glistening Oil.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Poison = 0
+Bot2.Life = 20

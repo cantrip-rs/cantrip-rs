@@ -1,0 +1,6 @@
+{
+  "name": "Glistening Oil",
+  "manaCost": "{B}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has infect.\nAt the beginning of your upkeep, put a -1/-1 counter on enchanted creature.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand."
+}
