@@ -1,0 +1,47 @@
+# "−2: Create a 1/1 black Assassin creature token with deathtouch ..." Vraska goes from 5 to 3 to 1 loyalty and is refused at 1 on turn 5;
+# Teyo, Lightshield Expert's counter makes it exactly 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vraska, Swarm's Eminence
+Black Lotus
+Teyo, Lightshield Expert
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vraska, Swarm's Eminence.Cast
+Bot1.Battlefield.Vraska, Swarm's Eminence.Activate(Ability: Assassin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Assassin Token.Power = 1
+? Bot1.Battlefield.Assassin Token.Toughness = 1
+? Bot1.Battlefield.Assassin Token.Colors = Black
+? Bot1.Battlefield.Assassin Token.Keywords = Deathtouch
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vraska, Swarm's Eminence.Activate(Ability: Assassin)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Vraska, Swarm's Eminence.Counters.Loyalty = 1
+! Bot1.Battlefield.Vraska, Swarm's Eminence.Activate(Ability: Assassin; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vraska, Swarm's Eminence)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vraska, Swarm's Eminence.Activate(Ability: Assassin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vraska, Swarm's Eminence = (absent)
+Bot1.Battlefield = Assassin Token; Assassin Token; Teyo, Lightshield Expert; Assassin Token

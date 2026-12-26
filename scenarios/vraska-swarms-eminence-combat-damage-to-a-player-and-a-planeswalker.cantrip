@@ -1,0 +1,55 @@
+# "Whenever a creature you control with deathtouch deals damage to a player or planeswalker, put a +1/+1 counter on that creature." The
+# Assassin deals 1 to Tibalt, at 5 loyalty, gets a counter and its own ability destroys Tibalt; Typhoid Rats deal 1 to Bot2 and get a
+# counter; Memnite, without deathtouch, deals 1 to Teyo, the Shieldmage, who stays, and gets none.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Vraska, Swarm's Eminence
+Typhoid Rats
+Memnite
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Tibalt, Rakish Instigator
+Black Lotus
+Teyo, the Shieldmage
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vraska, Swarm's Eminence.Cast
+Bot1.Battlefield.Vraska, Swarm's Eminence.Activate(Ability: Assassin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Typhoid Rats.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Tibalt, Rakish Instigator.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Teyo, the Shieldmage.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Tibalt, Rakish Instigator.Counters.Loyalty = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Assassin Token > Bot2.Battlefield.Tibalt, Rakish Instigator; Typhoid Rats > Bot2; Memnite > Bot2.Battlefield.Teyo, the Shieldmage)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Teyo, the Shieldmage.Counters.Loyalty = 4
+Bot2.Battlefield.Tibalt, Rakish Instigator = (absent)
+Bot1.Battlefield.Assassin Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Typhoid Rats.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
