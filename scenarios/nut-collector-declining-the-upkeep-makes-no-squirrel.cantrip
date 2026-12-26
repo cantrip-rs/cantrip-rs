@@ -1,0 +1,95 @@
+# Nut Collector's upkeep "may" (CR 603.5): declined on turn 9, no Squirrel token is created (CR 111.1), so none is on the
+# battlefield at all. Threshold is on (seven cards in the graveyard), which shows that the decline, not a missing threshold, is
+# why there is no Squirrel. The Collector stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Opt
+Nut Collector
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Island
+Forest
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nut Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nut Collector.Power = 1
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+Bot1.Decline
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Squirrel Token = (absent)
+? Bot1.Battlefield.Nut Collector.Power = 1
+? Bot1.Graveyard.Count = 7

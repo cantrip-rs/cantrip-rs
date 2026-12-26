@@ -1,0 +1,97 @@
+# Nut Collector {5}{G}, 1/1: "At the beginning of your upkeep, you may create a 1/1 green Squirrel creature token" (CR 603.2,
+# 111.4) and threshold "All Squirrels get +2/+2" (CR 207.2c, 613.4c). Opt is cast on turn 3, so the graveyard is seven. The
+# Collector is cast on turn 7 with six mana (four lands and two Moxes); on turn 9 its upkeep trigger is accepted, and the Squirrel
+# is 3/3 with threshold. The Collector itself stays 1/1: threshold touches only Squirrels.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Opt
+Nut Collector
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Island
+Forest
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nut Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nut Collector.Power = 1
+? Bot1.Battlefield.Nut Collector.Toughness = 1
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Squirrel Token.Power = 3
+? Bot1.Battlefield.Squirrel Token.Toughness = 3
+? Bot1.Battlefield.Nut Collector.Power = 1

@@ -1,0 +1,105 @@
+# Artificial Evolution changes Squirrel to Elf in both of Nut Collector's abilities (CR 612.2): at seven cards Llanowar Elves is
+# 3/3, the Squirrel token made on turn 3 is 1/1 again, and the token of turn 5 is an Elf (CR 111.4, 612.2a), 3/3.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Jet
+Mox Jet
+Sol Ring
+Sol Ring
+Nut Collector
+Llanowar Elves
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Nut Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Squirrel Token.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Nut Collector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Squirrel)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Squirrel Token.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+? Turn = 5
+
+[Expect]
+Bot1.Battlefield.Elf Token.Power = 3
+Bot1.Battlefield.Elf Token.Toughness = 3
+Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Battlefield.Squirrel Token.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
