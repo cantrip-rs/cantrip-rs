@@ -926,6 +926,12 @@ pub fn have_hexproof(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Hexproof);
 }
 
+/// "... has hexproof and indestructible" (CR 702.11, 702.12, layer 6) as a static ability's `StaticDef::apply`: both in the one
+/// effect. Tom Bombadil and Fleecemane Lion print it.
+pub fn have_hexproof_and_indestructible(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Hexproof).with(Keyword::Indestructible);
+}
+
 /// "... has shroud" (CR 702.18a, layer 6) as a static ability's `StaticDef::apply`. Spectral Cloak's and Whispersilk Cloak's
 /// creature and Sterling Grove's other enchantments print it.
 pub fn have_shroud(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {

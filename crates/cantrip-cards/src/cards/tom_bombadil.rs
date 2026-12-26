@@ -1,5 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::library;
+use cantrip_mechanics::statics;
 use cantrip_mechanics::triggers::FINAL_CHAPTER_ABILITY_OF_YOUR_SAGA_RESOLVES;
 use cantrip_oracle as oracle;
 
@@ -22,11 +23,6 @@ fn four_lore_counters_among_your_sagas(q: &dyn LayerQuery, source: ObjectId) -> 
 /// the lore counters among its controller's Sagas are four or more.
 fn itself_with_four_lore_counters_among_your_sagas(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     source == affected && four_lore_counters_among_your_sagas(q, source)
-}
-
-/// "... has hexproof and indestructible" (CR 702.11, 702.12, layer 6): both in the one effect.
-fn have_hexproof_and_indestructible(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.keywords = chars.keywords.with(Keyword::Hexproof).with(Keyword::Indestructible);
 }
 
 fn is_saga(q: &dyn Query, card: ObjectId) -> bool {
@@ -56,7 +52,7 @@ pub static CARD: CardDef = CardDef {
     statics: &[static_ability(
         Layer::Ability,
         itself_with_four_lore_counters_among_your_sagas,
-        have_hexproof_and_indestructible,
+        statics::have_hexproof_and_indestructible,
         "As long as there are four or more lore counters among Sagas you control, Tom Bombadil has hexproof and indestructible.",
     )],
     ..oracle::TOM_BOMBADIL
