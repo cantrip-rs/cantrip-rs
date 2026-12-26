@@ -1,0 +1,48 @@
+# At exactly 10 loyalty the -10 is paid with the last counter and still exiles Bot2's hand and graveyard (CR 113.7a,
+# 606.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ashiok, Nightmare Weaver
+Plains x43
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x45
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashiok, Nightmare Weaver.Cast
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Bot2; Ability: Exile the top three)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Bot2; Ability: Exile the top three)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Bot2; Ability: Exile the top three)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Bot2; Ability: Exile the top three)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Ashiok, Nightmare Weaver)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Ashiok, Nightmare Weaver.Counters.Loyalty = 10
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard = Island; Island; Black Lotus
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Ability: Exile all cards)
+? Bot1.Battlefield.Ashiok, Nightmare Weaver = (absent)
+? Bot2.Hand.Count = 7
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 0

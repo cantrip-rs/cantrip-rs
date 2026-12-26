@@ -1,0 +1,39 @@
+# +2 on Bot2 exiles exactly the top three cards of its library, not Bot3's. Bot1 is refused as target (CR 115.1, 406.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ashiok, Nightmare Weaver
+Plains x43
+
+[Bot2 Deck]
+Island x7
+Memnite
+Grizzly Bears
+Shock
+Ornithopter
+Island x40
+
+[Bot3 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashiok, Nightmare Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Bot1; Ability: Exile the top three)
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Bot2; Ability: Exile the top three)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Counters.Loyalty = 5
+Exile = Grizzly Bears; Memnite; Shock
+Bot2.Library.Top = Ornithopter

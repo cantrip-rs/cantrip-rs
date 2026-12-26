@@ -1,0 +1,40 @@
+# The first Ashiok exiles Runeclaw Bear and leaves the battlefield. The second is a new object with no cards exiled with
+# it: its -X with X 2 puts nothing onto the battlefield (CR 400.7, 607.2a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ashiok, Nightmare Weaver x2
+Plains x42
+
+[Bot2 Deck]
+Island x7
+Runeclaw Bear
+Island x39
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashiok, Nightmare Weaver.Cast
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Bot2; Ability: Exile the top three)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Ability: Put a creature card; X: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashiok, Nightmare Weaver = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashiok, Nightmare Weaver.Cast
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Ability: Put a creature card; X: 2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Counters.Loyalty = 1
+Bot1.Battlefield.Runeclaw Bear = (absent)
+Exile = Island; Island; Runeclaw Bear

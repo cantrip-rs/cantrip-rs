@@ -1,0 +1,35 @@
+# Artificial Evolution changes Nightmare to Goblin in Ashiok's text (CR 612.2): the creature the -X puts onto the
+# battlefield is a Goblin besides a Bear.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ashiok, Nightmare Weaver
+Artificial Evolution
+Plains x42
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashiok, Nightmare Weaver.Cast
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Bot2; Ability: Exile the top three)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ashiok, Nightmare Weaver)
+Bot1.Modes(Nightmare)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Ability: Put a creature card; X: 2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Goblin

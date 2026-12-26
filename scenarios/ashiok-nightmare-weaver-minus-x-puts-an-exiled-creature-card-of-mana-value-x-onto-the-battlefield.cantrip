@@ -1,0 +1,43 @@
+# With X 2, Bot1 chooses Runeclaw Bear among the two exiled creature cards of mana value 2; it enters under Bot1's
+# control as a Nightmare besides a Bear. With X 1 only Shock, no creature card, has that mana value and nothing enters
+# (CR 205.1b, 607.2a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ashiok, Nightmare Weaver
+Plains x43
+
+[Bot2 Deck]
+Island x7
+Runeclaw Bear
+Grizzly Bears
+Shock
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashiok, Nightmare Weaver.Cast
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Bot2; Ability: Exile the top three)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Ability: Put a creature card; X: 2)
+Bot1.Choose(Runeclaw Bear)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ashiok, Nightmare Weaver.Counters.Loyalty = 3
+? Bot1.Battlefield.Runeclaw Bear.Power = 2
+? Bot1.Battlefield.Runeclaw Bear.Subtypes = Bear; Nightmare
+? Exile = Grizzly Bears; Shock
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Activate(Ability: Put a creature card; X: 1)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ashiok, Nightmare Weaver.Counters.Loyalty = 2
+Bot1.Battlefield.Runeclaw Bear.Subtypes = Bear; Nightmare
+Exile = Grizzly Bears; Shock
