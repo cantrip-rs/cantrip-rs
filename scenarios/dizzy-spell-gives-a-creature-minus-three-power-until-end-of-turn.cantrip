@@ -1,0 +1,31 @@
+# Dizzy Spell's "Target creature gets -3/-0 until end of turn" (CR 611.2a): a player is refused as the target (only creatures are
+# targets), and the chosen creature's power falls by 3 but its toughness does not. The effect ends at the cleanup step of turn 1,
+# so on turn 2 Memnite is a 1/1 again.
+
+[Bot1 Deck]
+Dizzy Spell
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Dizzy Spell.Cast(Bot2)
+Bot1.Hand.Dizzy Spell.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = -2
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Dizzy Spell

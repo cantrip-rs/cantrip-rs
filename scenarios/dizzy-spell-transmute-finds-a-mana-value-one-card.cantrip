@@ -1,0 +1,50 @@
+# Dizzy Spell's transmute {1}{U}{U} (CR 702.53a). With {W}{R}{U} in the pool, three mana but one {U} short, it is refused; on turn 3
+# two Mox Sapphire cards and Mox Pearl pay it exactly, and the pool ends empty. Dizzy Spell has mana value 1: the search refuses
+# Memnite (mana value 0) and Counterspell (mana value 2) and finds Llanowar Elves, and both cards are revealed.
+
+[Bot1 Deck]
+Dizzy Spell
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Island
+Memnite
+Counterspell
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Dizzy Spell.Activate(Ability: Transmute; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dizzy Spell.Activate(Ability: Transmute)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite)
+! Bot1.Search(Counterspell)
+Bot1.Search(Llanowar Elves)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Llanowar Elves
+Bot1.Graveyard = Dizzy Spell
+Bot1.Revealed = Dizzy Spell; Llanowar Elves
