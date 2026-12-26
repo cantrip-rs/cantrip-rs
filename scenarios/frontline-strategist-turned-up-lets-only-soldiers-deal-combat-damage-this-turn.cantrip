@@ -1,0 +1,58 @@
+# Frontline Strategist turned face up for {W} as Grizzly Bears and Elite Vanguard, a Human Soldier, attack: the Bears'
+# combat damage is prevented and the Vanguard's 2 is dealt. Shock's damage is not combat damage. Two turns later the
+# same attack deals all 4.
+
+[Bot1 Deck]
+Black Lotus
+Frontline Strategist
+Plains
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Grizzly Bears
+Elite Vanguard
+Shock
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Frontline Strategist.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Elite Vanguard > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 16
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Elite Vanguard > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 12
+Bot1.Battlefield.Frontline Strategist.Toughness = 1
