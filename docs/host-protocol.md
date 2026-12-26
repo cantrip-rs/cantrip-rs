@@ -440,6 +440,12 @@ spell) and Arena of Glory's (`GainsHaste`, with subtypes beside it only a creatu
 only for spells whose total cost contains {X}, `Nothing` (49) for mana nothing may be paid with ("only to activate abilities" of a land
 tapped so), and `ColorlessSubtypeSpells` (50) Eldrazi Temple's without its abilities. Version 270.
 
+**Mana for morph costs.** Mana that may be spent only "to cast a face-down creature spell, pay a mana cost to turn a manifested
+creature face up, or pay a morph cost" (CR 106.6, 116.2b, 701.40b, 702.37e: Qarsi Deceiver) is the `ManaSpendFilterView`
+`FaceDownSpellsOrMorphCosts` (51): narrower than `FaceDownSpellsOrTurningCreaturesFaceUp`, for it pays neither a disguise cost nor
+the mana cost of a cloaked permanent. The pool chip reads "face-down spells, morph costs & manifested creatures", its tooltip is
+the card's sentence. Version 272.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -732,6 +738,9 @@ Piracy restricts beside the land's own ability, and `Spells` may come with an ef
 Protocol 271 adds the mana spend effect `GainsRiot` (3; CR 106.6, 702.136a), for Domri, Chaos Bringer: a creature spell the mana is
 spent on gains riot. It comes with no filter, or with `Spells` for Piracy's. The pool chip reads "riot", its tooltip "A creature spell it
 is spent on gains riot." Prior effect values are unchanged.
+
+Protocol 272 adds the mana spend filter `FaceDownSpellsOrMorphCosts` (51; CR 106.6), for Qarsi Deceiver. Prior filter values are
+unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

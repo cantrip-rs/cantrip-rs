@@ -831,6 +831,8 @@ public sealed partial class MainPage
             ManaSpendFilterView.FaceDownSpells => "Spend this mana only to cast face-down spells.",
             ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp =>
                 "Spend this mana only to cast a face-down spell or turn a creature face up.",
+            ManaSpendFilterView.FaceDownSpellsOrMorphCosts =>
+                "Spend this mana only to cast a face-down creature spell, pay a mana cost to turn a manifested creature face up, or pay a morph cost.",
             ManaSpendFilterView.ColorlessSpells => "Spend this mana only to cast colorless spells.",
             ManaSpendFilterView.Spells => "Spend this mana only to cast spells.",
             ManaSpendFilterView.SpellsWithXCosts => "Spend this mana only to cast spells whose total cost contains {X}.",

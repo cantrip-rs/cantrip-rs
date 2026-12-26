@@ -72,8 +72,16 @@ fn unlocks_a_door(cx: &Cx, ability: AbilityRef) -> bool {
 pub(crate) fn special_action_paying(cx: &Cx, source: ObjectId, ability: AbilityRef, def: &ActivatedDef) -> Paying {
     if unlocks_a_door(cx, ability) {
         Paying::Unlocking
-    } else if cx.cards().turn_up(ability).is_some() {
-        Paying::TurningUp { x_cost: special_action_x(cx, source, ability, def) }
+    } else if let Some(by) = cx.cards().turn_up(ability) {
+        let morph_or_manifested = match by {
+            TurnUp::Morph => true,
+            TurnUp::Disguise => false,
+            // Turned face down by a manifest and still a creature (CR 701.40a), not a cloaked one (CR 701.58a).
+            TurnUp::ManaCost => {
+                cx.s().obj(source).face_down_values() == Some(cx.cards().face_down) && cx.chars(source).types.has(CardType::Creature)
+            }
+        };
+        Paying::TurningUp { morph_or_manifested, x_cost: special_action_x(cx, source, ability, def) }
     } else {
         Paying::Other { x_cost: special_action_x(cx, source, ability, def) }
     }

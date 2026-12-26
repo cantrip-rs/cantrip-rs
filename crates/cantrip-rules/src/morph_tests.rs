@@ -1443,6 +1443,65 @@ fn mana_for_face_down_spells_or_turning_creatures_face_up_does_both() {
     assert!(!g.state.obj(permanent).face_down);
 }
 
+/// CR 106.6, 116.2b: mana for "a face-down creature spell, ... a mana cost to turn a manifested creature face up, or ... a morph
+/// cost" (Qarsi Deceiver) pays a morph cost of a permanent cast face down and of a manifested one, and a manifested creature's
+/// mana cost.
+#[test]
+fn mana_for_morph_costs_pays_them_and_a_manifested_creatures_mana_cost() {
+    let restriction = ManaRestriction::FACE_DOWN_SPELLS_OR_MORPH_COSTS;
+    let (mut g, permanent) = face_down_skywarden();
+    add_restricted(&mut g, Mana::W, 1, restriction);
+    add_restricted(&mut g, Mana::C, 3, restriction);
+    let option = turn_up_option(&mut g, permanent, TurnUp::Morph).expect("it pays a morph cost");
+    take(&mut g, &option);
+    assert!(!g.state.obj(permanent).face_down);
+
+    for by in [TurnUp::Morph, TurnUp::ManaCost] {
+        let mut g = game();
+        let permanent = manifest(&mut g, &SKYWARDEN);
+        add_restricted(&mut g, Mana::W, 1, restriction);
+        add_restricted(&mut g, Mana::C, 4, restriction);
+        let option = turn_up_option(&mut g, permanent, by).expect("it pays for turning a manifested creature up");
+        take(&mut g, &option);
+        assert!(!g.state.obj(permanent).face_down);
+        // {4}{W} takes all five, {3}{W} leaves one.
+        let left = g.state.restricted_of(YOU).map(|(_, pool)| pool.total()).sum::<u32>();
+        assert_eq!(left, if by == TurnUp::Morph { 1 } else { 0 });
+    }
+}
+
+/// CR 106.6: it pays no disguise cost (CR 702.168d) and not the mana cost of a cloaked creature (CR 701.58b), which is not
+/// manifested; mana for turning creatures face up pays both.
+#[test]
+fn mana_for_morph_costs_pays_no_disguise_cost_nor_a_cloaked_creatures_mana_cost() {
+    for (restriction, pays) in [(ManaRestriction::FACE_DOWN_SPELLS_OR_MORPH_COSTS, false), (ManaRestriction::TURN_CREATURES_FACE_UP, true)] {
+        for (how, by) in [(FaceDown::Manifested, TurnUp::Disguise), (FaceDown::Cloaked, TurnUp::ManaCost)] {
+            let mut g = game();
+            let card = put(&mut g, &BUBBLER, Zone::library(YOU));
+            let permanent = cantrip_api::Game::put_onto_battlefield_face_down(&mut cx(&mut g), card, YOU, how, false)
+                .expect("nothing is asked")
+                .expect("it enters face down");
+            add_restricted(&mut g, Mana::U, 1, restriction);
+            add_restricted(&mut g, Mana::C, 1, restriction);
+            assert_eq!(turn_up_option(&mut g, permanent, by).is_some(), pays, "{}", restriction.name());
+        }
+    }
+}
+
+/// CR 106.6, 708.4: it casts a face-down spell, whatever the card is, and no face-up one.
+#[test]
+fn mana_for_morph_costs_casts_a_face_down_spell_only() {
+    let mut g = game();
+    let card = put(&mut g, &SKYWARDEN, Zone::hand(YOU));
+    let bear = put(&mut g, &BEAR, Zone::hand(YOU));
+    add_restricted(&mut g, Mana::W, 1, ManaRestriction::FACE_DOWN_SPELLS_OR_MORPH_COSTS);
+    add_restricted(&mut g, Mana::C, 4, ManaRestriction::FACE_DOWN_SPELLS_OR_MORPH_COSTS);
+    let casts: Vec<_> = options(&mut g).into_iter().filter(|o| o.kind == ActionKind::CastSpell).map(|o| (o.source, o.index)).collect();
+    assert_eq!(casts, [(Some(card), 1)], "neither {bear:?} nor the Skywarden face up");
+    let spell = cast_face_down(&mut g, card);
+    assert_face_down_values(&g, spell);
+}
+
 /// CR 106.6, 116.2b: it does not turn a permanent face up, which is a special action and not casting a spell.
 #[test]
 fn mana_for_colorless_spells_does_not_turn_a_permanent_face_up() {

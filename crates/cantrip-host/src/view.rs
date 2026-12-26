@@ -230,6 +230,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             ManaSpendFilterView::EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp
         }
         r if r == ManaRestriction::FACE_DOWN_SPELLS_OR_TURNING_CREATURES_FACE_UP => ManaSpendFilterView::FaceDownSpellsOrTurningCreaturesFaceUp,
+        r if r == ManaRestriction::FACE_DOWN_SPELLS_OR_MORPH_COSTS => ManaSpendFilterView::FaceDownSpellsOrMorphCosts,
         r if r == ManaRestriction::INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS => ManaSpendFilterView::InstantOrSorcerySpellsOrGainingClassLevels,
         // The card goes beside it as the viewer's handle for it (`spend_card`).
         ManaRestriction::Card(_) => ManaSpendFilterView::Card,
