@@ -1,0 +1,68 @@
+# Phyrexian Swarmlord (4/4 infect) is cast on turn 3 with four moxes and two Forests. On turn 5 it attacks unblocked: Bot2 has no
+# creatures, so its 4 infect damage becomes 4 poison counters on Bot2. On turn 7 the upkeep trigger creates one 1/1 infect Phyrexian
+# Insect for each of those poison counters, so Bot1 has four Insects, and the turn 5 upkeep trigger (no poison yet) made none.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Forest
+Forest
+Phyrexian Swarmlord
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Phyrexian Swarmlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Swarmlord)
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Poison = 4
+Bot2.Life = 20
+Bot1.Battlefield.Phyrexian Swarmlord.Power = 4
+Bot1.Battlefield.Phyrexian Insect Token#4.Keywords = Infect
+Bot1.Battlefield.Phyrexian Insect Token#5 = (absent)

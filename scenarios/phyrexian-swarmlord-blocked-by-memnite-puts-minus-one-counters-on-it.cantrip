@@ -1,0 +1,63 @@
+# Phyrexian Swarmlord (4/4 infect) attacks on turn 5 and Bot2's Memnite (1/1, costs nothing) blocks. The Swarmlord's 4 infect damage
+# puts four -1/-1 counters on the Memnite, which kills it (a 1/1 with four -1/-1 counters). The Memnite's 1 damage to the Swarmlord is
+# not infect, so the Swarmlord stays 4/4 with no counters, and Bot2 gets no poison.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Forest
+Forest
+Phyrexian Swarmlord
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Phyrexian Swarmlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Swarmlord)
+Bot2.Block(Memnite > Phyrexian Swarmlord)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Swarmlord.Power = 4
+Bot1.Battlefield.Phyrexian Swarmlord.Toughness = 4
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Poison = 0
+Bot2.Life = 20
