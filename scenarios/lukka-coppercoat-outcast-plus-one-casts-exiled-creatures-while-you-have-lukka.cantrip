@@ -1,0 +1,51 @@
+# Lukka, Coppercoat Outcast, "+1: Exile the top three cards of your library. Creature cards exiled this way gain 'You
+# may cast this card from exile as long as you control a Lukka planeswalker.'" Grizzly Bears is cast for its cost,
+# Lightning Bolt can't be. After Bot2 kills Lukka, Llanowar Elves can't be cast either.
+
+[Bot1 Deck]
+Lukka, Coppercoat Outcast
+Black Lotus x3
+Island x3
+Grizzly Bears
+Lightning Bolt
+Llanowar Elves
+Island x13
+
+[Bot2 Deck]
+Lightning Bolt x2
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lukka, Coppercoat Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lukka, Coppercoat Outcast.Activate(Ability: Exile the top three)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lukka, Coppercoat Outcast.Counters.Loyalty = 6
+? Bot1.Library.Count = 13
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Exile.Lightning Bolt.Cast
+Bot1.Exile.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Lukka, Coppercoat Outcast)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Lukka, Coppercoat Outcast)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Exile.Llanowar Elves.Cast
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears
+Bot1.Life = 20
+Stack.Count = 0

@@ -1,0 +1,60 @@
+# Lukka, Coppercoat Outcast, "-7: Each creature you control deals damage equal to its power to each opponent." Doubling
+# Season makes him enter with 10 loyalty. Grizzly Bears and Llanowar Elves deal 3 to each of two opponents and nothing
+# to Bot1.
+
+[Bot1 Deck]
+Lukka, Coppercoat Outcast
+Doubling Season
+Black Lotus x5
+Grizzly Bears
+Llanowar Elves
+Island x14
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lukka, Coppercoat Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Lukka, Coppercoat Outcast.Activate(Ability: Each creature you control)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Lukka, Coppercoat Outcast.Counters.Loyalty = 3
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Stack.Count = 0
