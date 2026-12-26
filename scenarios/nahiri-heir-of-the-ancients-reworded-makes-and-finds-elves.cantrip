@@ -1,0 +1,45 @@
+# Artificial Evolution changes "Warrior" to "Elf" in Nahiri, Heir of the Ancients' text (CR 612.2): "+1" makes a Kor
+# Elf, and "-2" finds Llanowar Elves but not Goblin Piker, a Warrior.
+
+[Bot1 Deck]
+Nahiri, Heir of the Ancients
+Black Lotus x3
+Artificial Evolution
+Island x3
+Goblin Piker
+Llanowar Elves
+Island x13
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, Heir of the Ancients.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Nahiri, Heir of the Ancients)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Activate(Ability: Look at the top six)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Goblin Piker | Llanowar Elves; Island; Island; Island; Island)
+Bot1.Arrange(Llanowar Elves | Goblin Piker; Island; Island; Island; Island)
+
+[Expect]
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Counters.Loyalty = 3
+Bot1.Battlefield.Kor Elf Token.Subtypes = Elf; Kor
+Bot1.Hand = Island; Island; Island; Llanowar Elves
+Stack.Count = 0

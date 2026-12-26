@@ -1,0 +1,52 @@
+# Nahiri, Heir of the Ancients, "+1: Create a 1/1 white Kor Warrior creature token. You may attach an Equipment you
+# control to it." Bot1's Bonesplitter goes onto the first token; for the second Bot1 leaves it where it is. Bot2's
+# Leonin Scimitar can't be chosen.
+
+[Bot1 Deck]
+Nahiri, Heir of the Ancients
+Black Lotus x2
+Bonesplitter
+Sol Ring
+Island x18
+
+[Bot2 Deck]
+Leonin Scimitar
+Black Lotus
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, Heir of the Ancients.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Sol Ring)
+Bot1.Choose(Bonesplitter)
+? Bot1.Battlefield.Kor Warrior Token.Power = 3
+? Bot1.Battlefield.Kor Warrior Token.Toughness = 1
+? Bot1.Battlefield.Kor Warrior Token.Colors = White
+? Bot1.Battlefield.Kor Warrior Token.Subtypes = Kor; Warrior
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Leonin Scimitar.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Leonin Scimitar)
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Counters.Loyalty = 6
+Bot1.Battlefield.Kor Warrior Token#1.Power = 3
+Bot1.Battlefield.Kor Warrior Token#2.Power = 1
+Stack.Count = 0

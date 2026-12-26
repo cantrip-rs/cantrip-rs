@@ -1,0 +1,36 @@
+# Nahiri, Heir of the Ancients, "-2: ... You may reveal a Warrior or Equipment card from among them": Bot1 leaves
+# Bonesplitter and puts all six cards on the bottom.
+
+[Bot1 Deck]
+Nahiri, Heir of the Ancients
+Black Lotus x2
+Island x4
+Forest
+Bonesplitter
+Forest x3
+Swamp
+Mountain
+Island x9
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, Heir of the Ancients.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Activate(Ability: Look at the top six)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Bonesplitter; Forest; Forest; Forest; Forest; Swamp)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Counters.Loyalty = 2
+Bot1.Revealed = (absent)
+Bot1.Hand = Island; Island; Island; Island; Mountain
+Stack.Count = 0

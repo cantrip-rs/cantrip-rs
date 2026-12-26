@@ -1,0 +1,7 @@
+{
+  "name": "Nahiri, Heir of the Ancients",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Planeswalker — Nahiri",
+  "loyalty": 4,
+  "oracleText": "+1: Create a 1/1 white Kor Warrior creature token. You may attach an Equipment you control to it.\n−2: Look at the top six cards of your library. You may reveal a Warrior or Equipment card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\n−3: Nahiri deals damage to target creature or planeswalker equal to twice the number of Equipment you control."
+}
