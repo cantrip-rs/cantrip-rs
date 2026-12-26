@@ -1,0 +1,25 @@
+# Rapid Decay's cycling {2} (CR 702.29a): with one Swamp on turn 1 the cycling is refused; on turn 3 two Swamps pay {2} exactly, the card goes to the graveyard, and one card is drawn. No cards are exiled.
+[Bot1 Deck]
+Swamp
+Rapid Decay
+Swamp x20
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Rapid Decay.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rapid Decay.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Rapid Decay
+Bot1.Hand.Count = 6

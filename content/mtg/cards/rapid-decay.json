@@ -1,0 +1,6 @@
+{
+  "name": "Rapid Decay",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Exile up to three target cards from a single graveyard.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
