@@ -1,0 +1,55 @@
+# "−2: Create a 1/1 red Devil creature token ..." Tibalt goes from 5 to 3 to 1 loyalty and is refused at 1 on turn 5; Teyo, Lightshield
+# Expert's counter makes it exactly 2. A Devil that dies deals 1 damage to any target: Bot1 picks Bot2.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Tibalt, Rakish Instigator
+Shock
+Black Lotus
+Teyo, Lightshield Expert
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tibalt, Rakish Instigator.Cast
+Bot1.Battlefield.Tibalt, Rakish Instigator.Activate(Ability: Devil)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devil Token.Power = 1
+? Bot1.Battlefield.Devil Token.Toughness = 1
+? Bot1.Battlefield.Devil Token.Colors = Red
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Devil Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Devil Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tibalt, Rakish Instigator.Activate(Ability: Devil)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tibalt, Rakish Instigator.Counters.Loyalty = 1
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Tibalt, Rakish Instigator.Activate(Ability: Devil; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Tibalt, Rakish Instigator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tibalt, Rakish Instigator.Activate(Ability: Devil)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tibalt, Rakish Instigator = (absent)
+Bot1.Battlefield = Mountain; Devil Token; Teyo, Lightshield Expert; Devil Token

@@ -1,0 +1,7 @@
+{
+  "name": "Tibalt, Rakish Instigator",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Planeswalker — Tibalt",
+  "loyalty": 5,
+  "oracleText": "Your opponents can't gain life.\n−2: Create a 1/1 red Devil creature token with \"When this token dies, it deals 1 damage to any target.\""
+}
