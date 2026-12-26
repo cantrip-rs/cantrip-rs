@@ -1,0 +1,33 @@
+# Anticognition targets a creature or planeswalker spell only (CR 115.1): with Bot2's Lightning Bolt alone on the stack and two
+# blue mana in Bot1's pool, the cast is refused, and the Bolt deals its 3.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Anticognition
+Island x4
+Lightning Bolt
+Ornithopter
+Island x11
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Anticognition.Cast(Stack.Lightning Bolt)
+
+[Expect]
+Turn = 2
+Bot1.Life = 17
+Bot1.Graveyard =

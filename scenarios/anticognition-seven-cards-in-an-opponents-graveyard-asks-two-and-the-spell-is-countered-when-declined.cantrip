@@ -1,0 +1,59 @@
+# Anticognition: Bot2 has seven Black Lotus cards in its graveyard, one short of eight, so Bot1's Grizzly Bears is countered
+# unless its controller pays {2}. Bot1 has no mana spare and declines, so the spell is countered and Bot1 does not scry.
+
+[Bot1 Deck]
+Forest
+Island
+Mox Sapphire
+Mox Emerald
+Grizzly Bears
+Anticognition
+Island
+Plains
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus x7
+Island x33
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Anticognition.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard.Count = 7
+Bot1.Graveyard = Anticognition; Grizzly Bears
+Bot1.Library.Top = Lightning Bolt
