@@ -1,0 +1,29 @@
+# Sol Ring is an artifact and no Equipment, so there is nothing to copy (CR 614.1c) and nothing is asked: Masterwork of
+# Ingenuity is itself, an Equipment with no abilities. The control is
+# masterwork-of-ingenuity-copies-an-equipment-and-enters-unattached.
+
+[Bot1 Deck]
+Gleemox x2
+Sol Ring
+Masterwork of Ingenuity
+Island x3
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Masterwork of Ingenuity.Cast
+Bot1.Pass
+! Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Masterwork of Ingenuity.Types = Artifact
+Bot1.Battlefield.Masterwork of Ingenuity.Subtypes = Equipment
