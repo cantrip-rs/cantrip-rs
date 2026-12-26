@@ -1,0 +1,32 @@
+# Bot1's whole deck is its opening hand, so casting The Fourteenth Doctor reveals no card (CR 609.3). There is no Doctor
+# card to copy, nothing is asked, and it enters as itself.
+
+[Bot1 Deck]
+Gleemox x3
+The Fourteenth Doctor
+Island x3
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.The Fourteenth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.The Fourteenth Doctor.Power = 3
+Bot1.Battlefield.The Fourteenth Doctor.Keywords = (absent)

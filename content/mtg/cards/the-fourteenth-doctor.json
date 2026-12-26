@@ -1,0 +1,8 @@
+{
+  "name": "The Fourteenth Doctor",
+  "manaCost": "{R/G}{W}{U}",
+  "type": "Legendary Creature — Time Lord Doctor",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When you cast this spell, reveal the top fourteen cards of your library. Put all Doctor cards revealed this way into your graveyard and the rest on the bottom of your library in a random order.\nYou may have The Fourteenth Doctor enter as a copy of a Doctor card in your graveyard that was put there from your library this turn. If you do, it gains haste until end of turn."
+}

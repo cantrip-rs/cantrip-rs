@@ -1,0 +1,48 @@
+# With the reveal done, Artificial Evolution changes Doctor to Bear in the text of The Fourteenth Doctor spell (CR 612.1).
+# Entomb puts Bear Cub into the graveyard from the library, and it may be copied; The Ninth Doctor, just revealed, may not,
+# so Bot1 is asked for no choice between them.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+The Fourteenth Doctor
+Artificial Evolution
+Entomb
+Island
+The Ninth Doctor
+Island x16
+Bear Cub
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.The Fourteenth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = The Ninth Doctor
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.The Fourteenth Doctor)
+Bot1.Modes(Doctor)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Bear Cub)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bear Cub.Power = 2
+Bot1.Battlefield.Bear Cub.Keywords = Haste
