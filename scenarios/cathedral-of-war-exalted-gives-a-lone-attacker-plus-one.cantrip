@@ -1,0 +1,30 @@
+# Cathedral of War's exalted (CR 702.83a): on turn 3 one Ornithopter attacks alone and is a 1/3 (Bot2 takes 1), while on turn 5 both
+# attack and neither gets the bonus (Bot2 takes 0). Cathedral of War is a land, so the creatures are its controller's only.
+
+[Bot1 Deck]
+Cathedral of War
+Ornithopter
+Ornithopter
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cathedral of War.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter#1 > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter#1.Power = 1
+? Bot1.Battlefield.Ornithopter#1.Toughness = 3
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Attack(Ornithopter#1 > Bot2; Ornithopter#2 > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter#1.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+
+[Expect]
+Bot2.Life = 19

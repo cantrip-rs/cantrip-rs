@@ -1,0 +1,29 @@
+# Cathedral of War enters tapped (CR 614.1d) and, untapped on turn 3, taps for {C} (CR 106.1b), which does
+# not pay {W} for Savannah Lions but casts Steel Wall for {1}.
+
+[Bot1 Deck]
+Cathedral of War
+Savannah Lions
+Steel Wall
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cathedral of War.Play
+? Bot1.Battlefield.Cathedral of War.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Cathedral of War.Tapped = false
+Bot1.Battlefield.Cathedral of War.Activate
+? Bot1.Mana = {C}
+! Bot1.Hand.Savannah Lions.Cast(Mana: short)
+? Bot1.Battlefield.Cathedral of War.Tapped = true
+Bot1.Hand.Steel Wall.Cast
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Cathedral of War.Types = Land
+Bot1.Battlefield.Cathedral of War.Colors = (absent)
+Bot1.Battlefield.Cathedral of War.Power = (absent)

@@ -1,0 +1,5 @@
+{
+  "name": "Cathedral of War",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\n{T}: Add {C}."
+}
