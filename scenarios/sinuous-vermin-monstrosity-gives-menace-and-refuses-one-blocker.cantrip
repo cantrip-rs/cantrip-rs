@@ -1,0 +1,68 @@
+# Sinuous Vermin ({1}{B}, 2/2): on turn 1 Bot1 casts it with Mox Jet and Mox Ruby; the other two moxes stay untapped. On turn 3 Bot1
+# has four untapped sources, which is one short of {3}{B}{B} and is refused. A Swamp is then played and the ability is paid exactly
+# with five (Mox Jet and the Swamp give the black). The Vermin becomes monstrous: a 5/5 with menace. Bot2's single Memnite can't
+# block it alone, so its 5 damage goes through (20 -> 15).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Sinuous Vermin
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sinuous Vermin.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sinuous Vermin.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sinuous Vermin.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sinuous Vermin.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Sinuous Vermin.Monstrous = true
+? Bot1.Battlefield.Sinuous Vermin.Keywords = Menace
+Bot1.Attack(Sinuous Vermin > Bot2)
+! Bot2.Block(Memnite > Sinuous Vermin)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Sinuous Vermin.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Sinuous Vermin.Power = 5
+Bot1.Battlefield.Sinuous Vermin.Toughness = 5
+Bot1.Battlefield.Sinuous Vermin.Keywords = Menace
+Bot1.Mana =

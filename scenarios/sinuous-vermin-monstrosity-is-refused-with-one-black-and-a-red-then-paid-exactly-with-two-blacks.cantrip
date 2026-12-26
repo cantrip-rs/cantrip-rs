@@ -1,0 +1,82 @@
+# Sinuous Vermin ({1}{B}, 2/2; monstrosity {3}{B}{B}). Turn 3: Swamp and Island cast it exactly. Turn 9: Swamp, Mountain and three Islands are
+# untapped: five mana with one black and one red. {3}{B}{B} is refused for colour (a mutant that asks for {3}{B}{R} would accept the same five).
+# Turn 11: a second Swamp is played, and two Swamps and three Islands pay {3}{B}{B} exactly. The Vermin becomes a 5/5 with three counters.
+[Bot1 Deck]
+Swamp
+Island
+Sinuous Vermin
+Mountain
+Island
+Island
+Island
+Swamp
+Island
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Sinuous Vermin.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Sinuous Vermin.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sinuous Vermin.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sinuous Vermin.Power = 5
+Bot1.Battlefield.Sinuous Vermin.Toughness = 5
+Bot1.Battlefield.Sinuous Vermin.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Sinuous Vermin.Monstrous = true
+Bot1.Mana =

@@ -1,0 +1,53 @@
+# Sinuous Vermin before any monstrosity (2/2, cast on turn 1 with Mox Jet and Mox Ruby): it has no menace (Keywords absent), so
+# Bot2's single Memnite may block it on turn 3. The 2/2 kills the 1/1 Memnite and takes 1 damage; Bot2 stays on 20 life, and the
+# Vermin keeps no counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Sinuous Vermin
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sinuous Vermin.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sinuous Vermin.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sinuous Vermin > Bot2)
+Bot2.Block(Memnite > Sinuous Vermin)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Sinuous Vermin.Power = 2
+Bot1.Battlefield.Sinuous Vermin.Toughness = 2
+Bot1.Battlefield.Sinuous Vermin.Keywords = (absent)
+Bot1.Battlefield.Sinuous Vermin.Counters.PlusOnePlusOne = (absent)

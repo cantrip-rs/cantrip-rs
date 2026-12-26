@@ -1,0 +1,40 @@
+# Sinuous Vermin ({1}{B}, 2/2). Turn 1: Plains and Mox Ruby make two mana with no black, so the cast is refused for colour (Cost: short),
+# not for count. Turn 3: a Swamp comes in and the Vermin is paid exactly with Mox Ruby (generic) and Swamp (black); Plains stays untapped
+# and the pool is empty.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Swamp
+Sinuous Vermin
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Sinuous Vermin.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sinuous Vermin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Sinuous Vermin.Power = 2
+Bot1.Battlefield.Sinuous Vermin.Toughness = 2
+Bot1.Battlefield.Sinuous Vermin.Keywords = (absent)
+Bot1.Mana =
