@@ -1,0 +1,47 @@
+# Turning Willbender face up is a special action (CR 116.2b), possible with Sudden Shock on the stack though no spell
+# nor ability may be used (CR 702.61b): the Shock is sent to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Willbender
+Mox Sapphire
+Mox Jet
+Memnite
+Shock
+Island x20
+
+[Bot2 Deck]
+Mountain
+Sudden Shock
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Willbender.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sudden Shock.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Willbender.Toughness = 2
+Bot2.Life = 18
