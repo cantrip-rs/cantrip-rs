@@ -1,0 +1,44 @@
+# Koth of the Hammer's "+1" on Blood Crypt, a Swamp and Mountain that Genju of the Fens has made a 2/2 black Spirit:
+# "It's still a land" keeps every type it had (CR 205.1b), so it is a 4/4 red Elemental Spirit.
+
+[Bot1 Deck]
+Koth of the Hammer
+Genju of the Fens
+Black Lotus x3
+Blood Crypt
+Island x17
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Blood Crypt.Play
+Bot1.Decline
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Genju of the Fens.Cast(Bot1.Battlefield.Blood Crypt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Genju of the Fens.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blood Crypt.Subtypes = Mountain; Spirit; Swamp
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Koth of the Hammer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Koth of the Hammer.Activate(Bot1.Battlefield.Blood Crypt; Ability: Untap target)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Battlefield.Blood Crypt.Subtypes = Elemental; Mountain; Spirit; Swamp
+? Bot1.Battlefield.Blood Crypt.Power = 4
+? Bot1.Battlefield.Blood Crypt.Colors = Red
+? Bot1.Battlefield.Blood Crypt.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Koth of the Hammer.Counters.Loyalty = 4
+Stack.Count = 0

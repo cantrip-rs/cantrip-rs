@@ -1,0 +1,41 @@
+# Magical Hack changes "Mountain" to "Island" in Koth of the Hammer's text (CR 612.2): his "+1" can target Bot1's Island
+# and not the Mountain.
+
+[Bot1 Deck]
+Koth of the Hammer
+Black Lotus x3
+Magical Hack
+Mountain
+Island x17
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Koth of the Hammer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Koth of the Hammer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Koth of the Hammer.Activate(Bot1.Battlefield.Mountain; Ability: Untap target)
+Bot1.Battlefield.Koth of the Hammer.Activate(Bot1.Battlefield.Island; Ability: Untap target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Koth of the Hammer.Counters.Loyalty = 4
+Bot1.Battlefield.Island.Power = 4
+Bot1.Battlefield.Mountain.Types = Land
+Stack.Count = 0

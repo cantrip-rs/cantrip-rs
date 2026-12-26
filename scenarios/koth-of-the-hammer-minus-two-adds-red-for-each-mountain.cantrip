@@ -1,0 +1,37 @@
+# Koth of the Hammer, "-2: Add {R} for each Mountain you control." Bot1's Mountain, tapped, and Stomping Ground make
+# {R}{R}; its Forest and Bot2's Mountain don't count.
+
+[Bot1 Deck]
+Koth of the Hammer
+Black Lotus
+Mountain
+Forest
+Stomping Ground
+Island x18
+
+[Bot2 Deck]
+Mountain
+Island x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Koth of the Hammer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Stomping Ground.Play
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Koth of the Hammer.Activate(Ability: for each Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+
+[Expect]
+Bot1.Battlefield.Koth of the Hammer.Counters.Loyalty = 1
+Stack.Count = 0
