@@ -1,0 +1,7 @@
+{
+  "name": "Teferi, Timebender",
+  "manaCost": "{4}{W}{U}",
+  "type": "Legendary Planeswalker — Teferi",
+  "loyalty": 5,
+  "oracleText": "+2: Untap up to one target artifact or creature.\n−3: You gain 2 life and draw two cards.\n−9: Take an extra turn after this one."
+}

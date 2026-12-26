@@ -1,0 +1,51 @@
+# Teferi, Timebender's +2: untap up to one target artifact or creature. Turn 1 it is the tapped Mox Sapphire; turn 3, after combat, the Memnite that attacked; turn 5 nothing. A land is no legal target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Teferi, Timebender
+Memnite
+Plains
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Teferi, Timebender.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Teferi, Timebender.Activate(Bot1.Battlefield.Mox Sapphire; Ability: Untap up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+! Bot1.Battlefield.Teferi, Timebender.Activate(Bot1.Battlefield.Plains; Ability: Untap up to one)
+Bot1.Battlefield.Teferi, Timebender.Activate(Bot1.Battlefield.Memnite; Ability: Untap up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Teferi, Timebender.Activate(Ability: Untap up to one)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Teferi, Timebender.Counters.Loyalty = 11
