@@ -269,6 +269,16 @@ fn nonartifact_nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target)
 /// Terror, Nekrataal, Expunge and Feast or Famine print it.
 pub const NONARTIFACT_NONBLACK_CREATURE: TargetSpec = target(nonartifact_nonblack_creature_filter);
 
+fn non_zombie_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t)
+        && matches!(t, Target::Object(id) if !q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Zombie)))
+}
+
+/// "Target non-Zombie creature" (CR 115.1): a creature on the battlefield that does not have the Zombie creature type, the type
+/// read through the words of the asking object's text (CR 612.2). Cruel Revival and Deathmark Prelate print it; checked again as
+/// the ability resolves (CR 608.2b).
+pub const NON_ZOMBIE_CREATURE: TargetSpec = target(non_zombie_creature_filter);
+
 fn nonlegendary_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     nonlegendary_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
 }
