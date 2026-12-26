@@ -1,0 +1,6 @@
+{
+  "name": "Four Knocks",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Vanishing 4 (This enchantment enters with four time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nAt the beginning of your first main phase, draw a card."
+}

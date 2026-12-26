@@ -1,0 +1,40 @@
+# Four Knocks, vanishing 4 (CR 702.63a) and "At the beginning of your first main phase, draw a card." Cast on turn 1 for {2}{W} from
+# Black Lotus (three white). The first-main trigger fires on each of Bot1's turns, on top of the draw step. The library holds 22 cards
+# after the opening hand; on turn 3 the draw step and the trigger take two (20 left), and on turn 5 two more (18 left). Bot1 plays a
+# Plains on turns 3 and 5 so the hand stays at seven or fewer and nothing is discarded.
+
+[Bot1 Deck]
+Black Lotus
+Four Knocks
+Plains x5
+Mox Sapphire
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Four Knocks.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Four Knocks.Counters.Time = 4
+? Bot1.Library.Count = 22
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Four Knocks.Counters.Time = 3
+[T3 Bot1.Main2]
+? Bot1.Library.Count = 20
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Four Knocks.Counters.Time = 2
+[T5 Bot1.Main2]
+? Bot1.Library.Count = 18
+
+[Expect]
+Bot1.Battlefield = Four Knocks; Plains; Plains
+Bot1.Graveyard = Black Lotus

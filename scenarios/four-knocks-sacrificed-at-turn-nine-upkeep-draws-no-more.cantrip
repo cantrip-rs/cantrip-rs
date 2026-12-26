@@ -1,0 +1,48 @@
+# Four Knocks: vanishing 4 removes a counter at each of Bot1's upkeeps, so it is sacrificed at the turn-9 upkeep when its
+# last counter goes (CR 702.63a). Its first-main draw happens on turns 3, 5 and 7 only: on turn 9 the sacrifice comes in the
+# upkeep, before the first main phase, so the library loses only the draw-step card. Library: 22 after the opening hand -> 20
+# (T3) -> 18 (T5) -> 16 (T7) -> 15 (T9).
+
+[Bot1 Deck]
+Black Lotus
+Four Knocks
+Mox Sapphire
+Plains x26
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Four Knocks.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main2]
+? Bot1.Library.Count = 20
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main2]
+? Bot1.Library.Count = 18
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main2]
+? Bot1.Library.Count = 16
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main2]
+? Bot1.Library.Count = 15
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Plains; Plains; Plains; Plains
+Bot1.Graveyard = Four Knocks; Black Lotus
