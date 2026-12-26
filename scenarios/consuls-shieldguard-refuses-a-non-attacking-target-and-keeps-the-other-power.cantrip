@@ -1,0 +1,55 @@
+# Consul's Shieldguard (3/4) is cast on turn 1 with Black Lotus (Green) and Mox Pearl. On turn 3 Bot1's second Memnite (Memnite#2) stays
+# home, so it is a non-attacking creature. The attack trigger has two legal targets (the attacking Memnite#1 and Ornithopter), so it
+# asks; it refuses Memnite#2 and Bot1 targets Memnite#1. Bot1 accepts the payment, and Memnite#1 is indestructible but keeps power 1
+# (CR 603.3d, 702.12, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Consul's Shieldguard
+Memnite
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Consul's Shieldguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Consul's Shieldguard > Bot2; Memnite#1 > Bot2; Ornithopter > Bot2)
+! Bot1.Target(Bot1.Battlefield.Memnite#2)
+Bot1.Target(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Block(Memnite > Memnite#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Energy = 1
+Bot1.Battlefield.Memnite#1.Power = 1
