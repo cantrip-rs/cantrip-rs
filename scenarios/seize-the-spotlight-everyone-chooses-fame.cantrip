@@ -1,0 +1,44 @@
+# Both opponents choose fame: Bot1 takes a creature from Bot3, tapped from its attack and now untapped, and Bot2, who controls none, gives
+# nothing. No card, no Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Seize the Spotlight
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Bot3 Deck]
+Raging Goblin
+Mox Ruby
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Raging Goblin.Cast
+Bot3.Attack(Raging Goblin > Bot2)
+[T4 Bot1.Main1]
+? Bot3.Battlefield.Raging Goblin.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Seize the Spotlight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(Fame)
+Bot3.Modes(Fame)
+Bot1.Choose(Raging Goblin)
+? Bot1.Battlefield = Raging Goblin
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot2.Battlefield = Mox Emerald
+Bot3.Battlefield = Mox Ruby
+Bot2.Life = 19

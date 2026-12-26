@@ -1,0 +1,56 @@
+# Bot2 chooses fame: Bot1 takes the Llanowar Elves of their choice from Bot2's creatures, untapped and with haste, until the turn ends.
+# Bot3, told that, chooses fortune: Bot1 draws a card and creates a Treasure, and Bot3 keeps Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Seize the Spotlight
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Seize the Spotlight.Cast
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(Fame)
+? Bot2.Chose = Fame
+Bot3.Modes(Fortune)
+! Bot1.Choose(Mox Emerald)
+! Bot1.Choose(Ornithopter)
+! Bot1.Choose()
+Bot1.Choose(Llanowar Elves)
+? Bot1.Battlefield = Llanowar Elves; Treasure Token
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+? Bot1.Hand.Count = 7
+Bot1.Attack(Llanowar Elves > Bot3)
+[T5 Bot2.Main1]
+
+[Expect]
+Bot3.Life = 19
+Bot1.Battlefield = Treasure Token
+Bot2.Battlefield = Llanowar Elves; Mox Emerald; Phyrexian Walker
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot3.Battlefield = Ornithopter
