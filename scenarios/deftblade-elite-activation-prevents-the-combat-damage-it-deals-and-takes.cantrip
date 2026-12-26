@@ -1,0 +1,43 @@
+# Deftblade Elite's {1}{W} ability prevents all combat damage that would be dealt to and dealt by it this turn (CR 615.1, 615.7).
+# Bot1's unblocked Deftblade Elite (1/1) attacks on turn 3 and the ability is activated after blockers are declared, paid with
+# Mox Pearl and a Plains. Its 1 damage to Bot2 is prevented, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Deftblade Elite
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deftblade Elite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Deftblade Elite > Bot2)
+Bot1.Battlefield.Deftblade Elite.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Deftblade Elite.Power = 1
