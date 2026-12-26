@@ -1,0 +1,53 @@
+# Birthing Hulk has devoid and its Scions are colorless. Its {1}{C} needs colorless mana: on turn 3 Bot1 sacrifices
+# both Scions and lets that mana go at the end of the phase, and in the second main phase a Forest and three Moxen
+# cannot pay.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Birthing Hulk
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Birthing Hulk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Birthing Hulk.Colors = (absent)
+? Bot1.Battlefield.Eldrazi Scion Token#1.Colors = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Eldrazi Scion Token#1.Activate
+Bot1.Battlefield.Eldrazi Scion Token.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Birthing Hulk.Activate(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Birthing Hulk.Toughness = 4

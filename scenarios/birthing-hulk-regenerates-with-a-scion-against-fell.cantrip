@@ -1,0 +1,69 @@
+# Birthing Hulk ({1}{C}: Regenerate this creature): Black Lotus (green) and four Forests cast the 7-mana Hulk on turn 7, and its enter trigger makes
+# two Eldrazi Scions. On turn 10 Bot2's Fell destroys the Hulk; Bot1 sacrifices a Scion for {C} and pays the {1} with a Forest, so the shield
+# saves the Hulk: tapped, with no damage, and one Scion is gone.
+
+[Bot1 Deck]
+Birthing Hulk
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Birthing Hulk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Birthing Hulk)
+? Stack.Count = 1
+Bot1.Battlefield.Eldrazi Scion Token#1.Activate(Ability: #1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Birthing Hulk.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 10
+Bot1.Battlefield.Birthing Hulk.Tapped = true
+Bot1.Battlefield.Birthing Hulk.Damage = 0
+Bot1.Battlefield.Eldrazi Scion Token#1 = (absent)
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
