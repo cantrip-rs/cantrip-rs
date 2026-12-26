@@ -456,6 +456,11 @@ impl<'a> Ways<'a> {
     /// from where it is, by each permission to cast it from there, and by each way a permanent gives.
     fn card(&self, card: ObjectId, zone: Zone, out: &mut dyn FnMut(Way)) {
         let (cx, player) = (self.cx, self.player);
+        // A card with an Astrotorium card back is never put onto the stack (CR 718.6), so no cast of it can begin (CR 601.2a, 734.1),
+        // whatever lets its owner cast it (airbend, CR 701.65a).
+        if crate::attractions::card_back(cx, card) {
+            return;
+        }
         // A card exiled face down is judged as the spell it would be (CR 406.3a-b).
         let _face_up = layers::judged_face_up(cx.s(), card);
         let def = cx.card(cx.s().obj(card).card);

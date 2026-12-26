@@ -1,0 +1,59 @@
+# An Attraction card can't be cast: exiled by airbend, its owner "may cast it by paying {2}", but the stack is a zone a card with an
+# Astrotorium back is never put into (CR 718.6, 601.2a), so no cast of it can begin and it stays in exile. The Mox Jet airbent beside
+# it is cast from there for {2}.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Deadbeat Attendant
+Airbending Lesson
+Airbending Lesson
+Sol Ring
+Concession Stand
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Airbending Lesson.Cast(Concession Stand)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Airbending Lesson.Cast(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Exile = Concession Stand; Mox Jet
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Exile.Concession Stand.Cast
+Bot1.Exile.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 1
+Exile = Concession Stand
