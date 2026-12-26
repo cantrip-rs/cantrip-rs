@@ -1,0 +1,35 @@
+# -2: two 1/1 colorless Thopter artifact creatures with flying, which have haste this turn and attack Bot2 at once. On turn 2 the haste is
+# gone.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Saheeli, Filigree Master
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Saheeli, Filigree Master.Cast(Ability: Without paying)
+Bot1.Battlefield.Saheeli, Filigree Master.Activate(Ability: Create two 1/1)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Thopter Token#1; Thopter Token#2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Thopter Token#2.Keywords = Flying; Haste
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Saheeli, Filigree Master.Counters.Loyalty = 1
+Bot2.Life = 18
+Bot1.Battlefield.Thopter Token#1.Keywords = Flying
+Bot1.Battlefield.Thopter Token#1.Power = 1
+Bot1.Battlefield.Thopter Token#1.Toughness = 1
+Bot1.Battlefield.Thopter Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Thopter Token#1.Colors = (absent)
+Bot1.Battlefield.Thopter Token#3 = (absent)

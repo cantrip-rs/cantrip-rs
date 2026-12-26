@@ -1,0 +1,47 @@
+# -4 on turn 1 (Doubling Season lets Saheeli enter with 6 loyalty). With the emblem Bot1's Memnite is a 2/2, their Hill Giant and Bot2's
+# Ornithopter are not pumped, and Mind Stone, {2}, costs one mana, no less.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Saheeli, Filigree Master
+Memnite
+Hill Giant
+Mox Jet
+Mind Stone
+Swamp x30
+
+[Bot2 Deck]
+Ornithopter
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Saheeli, Filigree Master.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Battlefield.Saheeli, Filigree Master.Activate(Ability: You get an emblem)
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mind Stone.Cast
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Saheeli, Filigree Master.Counters.Loyalty = 2
+Bot1.Emblems = Saheeli, Filigree Master emblem
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Mind Stone.Tapped = false
