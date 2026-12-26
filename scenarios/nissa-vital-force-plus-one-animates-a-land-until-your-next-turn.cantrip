@@ -1,0 +1,40 @@
+# +1: the tapped Forest untaps and becomes a 5/5 Elemental with haste, so it attacks at once. It is still a creature on Bot2's turn, and
+# only a land on Bot1's next one.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Vital Force
+Forest
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa, Vital Force.Cast(Ability: Without paying)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Nissa, Vital Force.Activate(Bot1.Battlefield.Forest; Ability: Untap target land)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Tapped = false
+? Bot1.Battlefield.Forest.Toughness = 5
+? Bot1.Battlefield.Forest.Keywords = Haste
+? Bot1.Battlefield.Forest.Subtypes = Elemental; Forest
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Forest)
+[T2 Bot2.Main1]
+? Bot2.Life = 15
+? Bot1.Battlefield.Forest.Power = 5
+? Bot1.Battlefield.Forest.Types = Land; Creature
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Nissa, Vital Force.Counters.Loyalty = 6
+Bot1.Battlefield.Forest.Types = Land
