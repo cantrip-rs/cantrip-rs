@@ -1,0 +1,44 @@
+# Skullmulcher devours Llanowar Elves (devour 1, CR 702.82a) and enters as a 4/4 with one counter. Its trigger draws a card for the one
+# creature it devoured: Bot1's hand goes from 2 to 3. Black Lotus (GGG), Forest and Mox Emerald pay {4}{G}.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Skullmulcher
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skullmulcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skullmulcher.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Skullmulcher.Power = 4
+Bot1.Battlefield.Skullmulcher.Toughness = 4
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Hand.Count = 3
