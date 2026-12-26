@@ -2675,3 +2675,19 @@ static EXILE_TOP: pay::PayRule = pay::PayRule {
 pub const fn exile_top_cost(n: u32) -> Cost {
     Cost { parts: pay::PayParts::of(pay::PayPart::new(&EXILE_TOP, n)), ..Cost::NONE }
 }
+
+/// "Reveal the top four cards of your library. You may put a creature card and/or a land card from among them into your hand. Put
+/// the rest into your graveyard." (CR 701.20a, 608.2d, 404.3): up to one of each, both chosen with the four cards in view before
+/// either moves (the ruling: none, a creature, a land, or both). A card that is both (Dryad Arbor) can be the creature or the land
+/// but not both, so the land is chosen from the rest. The cards taken go to the hand revealed; the others go to the graveyard
+/// together. In the Presence of Ages, Relentless Pursuit and Kiora, Master of the Depths print it.
+pub fn reveal_four_and_take_a_creature_and_or_a_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let revealed = top_of_library(g, you, 4);
+    g.reveal(you, &revealed);
+    let taken = crate::choose::a_creature_card_and_or_a_land_card(g, you, item.object, Purpose::PutIntoHand, revealed.clone())?;
+    g.return_to_hand_revealed(&taken);
+    let rest: Vec<ObjectId> = revealed.into_iter().filter(|card| !taken.contains(card)).collect();
+    g.put_into_graveyard(&rest);
+    Ok(())
+}
