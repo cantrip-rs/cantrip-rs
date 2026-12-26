@@ -1,0 +1,38 @@
+# Goblin Welder ({R}, Goblin Artificer, not an artifact, no enters ability) is cast on turn 3 with Mountain's mana. It is not an
+# artifact, so only the Artificer half of "an artifact or Artificer you control enters" fires. Bot1 pays {1} from the turn-1 Island's
+# mana and gets {E}{E}. Energy goes 0 -> 2 (CR 205.3m, 603.3, 107.14).
+
+[Bot1 Deck]
+Era of Innovation
+Mox Pearl
+Goblin Welder
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Era of Innovation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Goblin Welder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Energy = 2
