@@ -1,0 +1,68 @@
+# The flashback Past in Flames gives Lightning Bolt costs {R}, with no generic mana to take {2} from, so it still costs
+# {R}: refused with {G} in the pool, cast with a Mox Ruby beside it. Past in Flames's own
+# flashback {4}{R} costs {2}{R}: two mana are too few, three are enough.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Catalyst Stone
+Lightning Bolt
+Past in Flames
+Lotus Petal
+Lotus Petal
+Mox Ruby
+Mox Pearl
+Lotus Petal
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Catalyst Stone.Cast
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Past in Flames.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+! Bot1.Graveyard.Past in Flames.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Past in Flames.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Exile = Lightning Bolt; Past in Flames

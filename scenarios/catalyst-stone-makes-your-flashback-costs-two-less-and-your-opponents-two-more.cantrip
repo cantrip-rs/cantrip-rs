@@ -1,0 +1,75 @@
+# With Bot1's Catalyst Stone out, the Think Twice in its hand still costs {1}{U}, and the flashback {2}{U} of the one in
+# its graveyard costs {U}. Bot2's Think Twice costs {1}{U} from its hand and {4}{U} from its graveyard: four mana are too
+# few, five are enough.
+
+[Bot1 Deck]
+Catalyst Stone
+Mox Sapphire
+Mox Sapphire
+Think Twice
+Lotus Petal
+Lotus Petal
+Forest x20
+
+[Bot2 Deck]
+Think Twice
+Mox Sapphire
+Black Lotus
+Lotus Petal
+Island
+Lotus Petal
+Lotus Petal
+Island x20
+
+[Actions]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot1.Hand.Catalyst Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Think Twice.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Think Twice.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot2.Hand.Think Twice.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot2.Graveyard.Think Twice.Cast(Mana: short)
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot2.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Think Twice; Think Twice

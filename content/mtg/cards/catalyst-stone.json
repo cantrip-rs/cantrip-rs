@@ -1,0 +1,6 @@
+{
+  "name": "Catalyst Stone",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Flashback costs you pay cost {2} less.\nFlashback costs your opponents pay cost {2} more."
+}
