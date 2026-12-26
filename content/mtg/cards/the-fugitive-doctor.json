@@ -1,0 +1,8 @@
+{
+  "name": "The Fugitive Doctor",
+  "manaCost": "{3}{R}{G}",
+  "type": "Legendary Creature — Time Lord Doctor",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When The Fugitive Doctor enters, investigate.\nWhenever The Fugitive Doctor attacks, you may sacrifice a Clue. When you do, target instant or sorcery card in your graveyard gains flashback {2}{R}{G} until end of turn. (You may cast that card from your graveyard for its flashback cost. Then exile it.)"
+}
