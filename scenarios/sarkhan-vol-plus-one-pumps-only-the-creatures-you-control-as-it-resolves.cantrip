@@ -1,0 +1,49 @@
+# Sarkhan Vol's +1: creatures you control get +1/+1 and gain haste until end of turn (CR 611.2c). The Memnite Bot1 had is a 2/2 with haste
+# and attacks at once; the Ornithopter cast afterwards has neither, nor has Bot2's Memnite. The next turn it is gone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Sarkhan Vol
+Memnite
+Ornithopter
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sarkhan Vol.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Sarkhan Vol.Activate(Ability: Creatures you control)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Memnite.Power = 1
+! Bot1.Attack(Ornithopter > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Sarkhan Vol.Counters.Loyalty = 5
