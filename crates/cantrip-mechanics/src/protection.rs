@@ -37,6 +37,7 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_colorless |= theirs.protection_colorless;
     chars.protection_colored_spells |= theirs.protection_colored_spells;
     chars.protection_snow |= theirs.protection_snow;
+    chars.protection_corrupted |= theirs.protection_corrupted;
     chars.protection_multicolored |= theirs.protection_multicolored;
     chars.protection_everything |= theirs.protection_everything;
     chars.protect_from_mana_values(theirs.protection_mana_values);
@@ -171,6 +172,17 @@ pub fn from_snow_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// The permanent's own "protection from snow" (CR 702.16a): Ronom Hulk prints it.
 pub const fn from_snow(text: &'static str) -> StaticDef {
     static_ability(Layer::Ability, itself, from_snow_apply, text)
+}
+
+/// "Protection from permanents with corruption counters on them" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`:
+/// from every source that is a permanent with one, or was as it last was on the battlefield (`Chars::corrupted`).
+pub fn from_permanents_with_corruption_counters_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.protection_corrupted = true;
+}
+
+/// The permanent's own "protection from permanents with corruption counters on them" (CR 702.16a): Geyadrone Dihada prints it.
+pub const fn from_permanents_with_corruption_counters(text: &'static str) -> StaticDef {
+    static_ability(Layer::Ability, itself, from_permanents_with_corruption_counters_apply, text)
 }
 
 /// "Enchanted creature has protection from [color]. This effect doesn't remove this Aura." (CR 702.16n, layer 6) as a static
