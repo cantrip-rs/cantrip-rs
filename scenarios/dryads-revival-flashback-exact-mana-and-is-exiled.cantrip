@@ -1,0 +1,62 @@
+# Dryad's Revival, flashback {4}{G}: Dryad's Revival is cast from hand on turn 3 (returning Bump in the Night), Bump is cast again on turn 5,
+# and on turn 7 Dryad's Revival is flashed back for exactly five mana (three Forests, Island, Mox Emerald) with Mox Jet left untapped. The
+# flashback returns Bump, and Dryad's Revival is exiled (CR 702.34a).
+
+[Bot1 Deck]
+Dryad's Revival
+Bump in the Night
+Mox Jet
+Forest x3
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bump in the Night.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dryad's Revival.Cast(Bot1.Graveyard.Bump in the Night)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bump in the Night.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Dryad's Revival.Cast(Bot1.Graveyard.Bump in the Night; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dryad's Revival
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,39 @@
+# Dryad's Revival, {2}{G}: on turn 3 Bump in the Night is cast from hand (Bot2 loses 3) and goes to Bot1's graveyard. Dryad's Revival is then cast
+# from hand with Forest, Forest and Mox Emerald, and returns Bump to hand. Only Dryad's Revival is left in Bot1's graveyard (CR 608.2b).
+
+[Bot1 Deck]
+Dryad's Revival
+Bump in the Night
+Mox Jet
+Forest x3
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bump in the Night.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dryad's Revival.Cast(Bot1.Graveyard.Bump in the Night)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Dryad's Revival
+Bot2.Life = 17
