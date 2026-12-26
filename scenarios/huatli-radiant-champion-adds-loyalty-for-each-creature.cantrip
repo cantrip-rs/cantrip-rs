@@ -1,0 +1,40 @@
+# +1: from 3, one for the cost and one for each of Bot1's two creatures, 6; Bot2's creature adds nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Huatli, Radiant Champion
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Craw Wurm)
+Bot1.Hand.Huatli, Radiant Champion.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Huatli, Radiant Champion.Activate(Ability: Put a loyalty counter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Huatli, Radiant Champion.Counters.Loyalty = 6
