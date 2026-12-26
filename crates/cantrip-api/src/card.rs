@@ -147,7 +147,8 @@ pub struct Entering {
     pub attach: Option<ObjectId>,
     /// It enters enchanting this player (CR 303.4f): an Aura with "enchant player" entering from the stack.
     pub attach_player: Option<PlayerId>,
-    /// The X the spell it was cast as announced (CR 107.3m), which "enters with X counters" reads.
+    /// The X the spell it was cast as announced (CR 107.3m), which "enters with X counters" reads, and which the permanent keeps
+    /// for its enters abilities. 0 once a copy effect has applied to it as it enters: a text it copies has no X from its cast (CR 107.3j).
     pub x: u32,
     /// It enters with its back face up (CR 712.11a): its entering replacements and loyalty are the back face's.
     pub transformed: bool,
@@ -160,13 +161,18 @@ pub struct Entering {
     /// on it (CR 702.136a), as that instance applied among its entry replacements (`apply_riot`): an effect from then on for as long as it is that object, which the riot
     /// ability later lost or the permanent that granted it gone does not end (Rhythm of the Wild's ruling).
     pub riot_haste: bool,
+    /// "If you do, it gains haste until end of turn" of a copy effect it enters by (CR 614.1c, 611.2a): it has haste from the moment
+    /// it arrives, an effect on it that is no part of its copiable values, which a copy effect applied after that one does not undo.
+    /// The Fourteenth Doctor sets it.
+    pub haste_this_turn: bool,
     /// It does not enter: it goes to this zone instead (CR 614.12, 614.1a), as Mox Diamond's replacement sends it to the graveyard
     /// when its controller does not discard a land.
     pub instead: Option<Zone>,
     /// What the effect putting it onto the battlefield says it is as it enters (CR 614.12, 613.1): `Game::put_onto_battlefield_as`.
     pub becomes: Option<Becomes>,
     /// Its own "enters tapped / enters with / as it enters" replacements still to apply (`CardDef::enters` of the text it
-    /// enters with: its face's, or that of what it enters as a copy of, CR 707.9a - one text, never both), set by the engine
+    /// enters with: its face's, or that of what it enters as a copy of, CR 707.9a - one text, never both - with those of the texts
+    /// that copy's exceptions add, `Copiable::with_text`: Flesh Duplicate's vanishing 3), set by the engine
     /// as it prepares the entry and applied by it among the other replacement effects that modify how it enters, in the
     /// order its controller chooses (CR 614.12, 616.1). Emptied once it has applied, and while it applies the text whose
     /// replacement is applying (`Query::enters_asker`); a card never reads or sets it.
@@ -214,6 +220,7 @@ impl Entering {
             protector: None,
             read_ahead: None,
             riot_haste: false,
+            haste_this_turn: false,
             instead: None,
             becomes: None,
             own: None,
@@ -278,6 +285,9 @@ impl CopyAlso {
 /// What an entering permanent is asked to be by `CountersIf`: "if it's a creature", "if it's a Spacecraft".
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum EnteringIs {
+    /// Nothing is asked: "it enters with X additional +1/+1 counters on it", as a copy effect's exception (Altered Ego, Undercover
+    /// Operative).
+    Anything,
     Type(CardType),
     Subtype(Subtype),
 }
@@ -286,6 +296,7 @@ impl EnteringIs {
     /// Whether a permanent with these characteristics is it.
     pub fn of(self, chars: &Chars) -> bool {
         match self {
+            EnteringIs::Anything => true,
             EnteringIs::Type(t) => chars.is(t),
             EnteringIs::Subtype(s) => chars.has_subtype(s),
         }
@@ -3911,6 +3922,18 @@ pub type EnterRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// example of CR 608.3e).
 pub type PermanentEnterRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that has other permanents enter as a copy (CR 614.1c, 616.1c, 707.5): the object the permanent about to
+/// enter as `Entering` says enters as a copy of, None where the ability does not apply to it. "Creatures you control enter as a
+/// copy of this creature" (Essence of the Wild) answers its source for a creature entering under its controller's control;
+/// "Nontoken creatures you control enter as a copy of enchanted creature" (Infinite Reflection) what its source enchants. The
+/// permanent is judged as it would exist on the battlefield (CR 614.12): `Query::chars` of `Entering::object` answers so, with the
+/// copy effects already applied to its entry, and `Entering::controller` is who would control it. The engine asks it of every
+/// permanent entering, however it does, face-down ones too, and applies the copy (`ops::prepare_entry`) with the entering
+/// permanent's own copy replacement, in the order its controller chooses, each static ability's at most once (CR 614.5, 616.1).
+/// The permanent's own such ability never applies to its own entry (CR 614.12: a replacement that affects a general subset of
+/// permanents comes from elsewhere).
+pub type EnterAsCopyRule = fn(&dyn Query, &Asker, &Entering) -> Option<ObjectId>;
+
 /// A static ability that says some lands can't be played (CR 101.2, 305.1, 116.2a): whether `player` may play `land`, a card
 /// where it is now, as `face` - the card itself, or the land back face of a modal double-faced card (CR 712.9) - false
 /// forbidding it. It is asked of every land play whatever allows it: from a hand by the rules, from a graveyard, a
@@ -4598,6 +4621,9 @@ pub struct CardDef {
     /// copiable values and copies nothing (CR 707.2: Primal Clay's "it becomes your choice of ...") goes here too: it is no copy
     /// effect, so it sets `Entering::copy` itself, and what an earlier copy effect does besides still happens.
     pub enters_as_copy: Option<Enters>,
+    /// Its static abilities that have other permanents enter as a copy (CR 616.1c, 707.5): "Creatures you control enter as a copy
+    /// of this creature." See `EnterAsCopyRule`. Essence of the Wild, Infinite Reflection.
+    pub enter_as_copy_rules: &'static [EnterAsCopyRule],
     /// Its "as this transforms into [this face]" ability (CR 701.27i), on the face it is printed on: applied as the permanent
     /// turns over to this face. See `AsTransforms`.
     pub as_transforms: Option<AsTransforms>,
@@ -5175,6 +5201,7 @@ impl CardDef {
         additional_choice: &[],
         enters: None,
         enters_as_copy: None,
+        enter_as_copy_rules: &[],
         as_transforms: None,
         as_turned_face_up: None,
         delayed: &[],
@@ -5768,6 +5795,7 @@ rule_lists! {
     asked {
         CauseRules => |d| d.cause_rules.len(),
         Enters => |d| usize::from(d.enters.is_some()),
+        EnterAsCopyRules => |d| d.enter_as_copy_rules.len(),
         CantGainLife => |d| d.cant_gain_life.len(),
         AttacksDespiteDefender => |d| d.attacks_despite_defender.len(),
         AttackRules => |d| d.attack_rules.len(),
@@ -5913,6 +5941,9 @@ pub struct CardTable {
     /// Which cards, as permanents, could change where others go or whether they enter (Containment Priest, Rest in Peace; CR
     /// 614.1, 614.17): what holds back a card that would return, or reach a graveyard, as mana is paid.
     pub changes_moves: Vec<bool>,
+    /// Which cards have a static ability that has other permanents enter as a copy (`CardDef::enter_as_copy_rules`): each entry
+    /// looks for one on the battlefield, and asks only those.
+    pub enter_as_copy_rules: Vec<bool>,
     /// Which cards have a static ability that functions from a graveyard (Anger's, CR 113.6b).
     pub graveyard_sources: Vec<bool>,
     /// Which cards, as permanents, could have what mana can be made hang on the cards in a graveyard (Necrotic Ooze, Lys Alana
@@ -6792,11 +6823,13 @@ impl CardTable {
         let mana_replaces: Vec<bool> =
             cards.iter().map(|c| c.replacements.iter().any(|r| r.kind == ReplacementKind::ManaProduction)).collect();
         let holds_mana_back: Vec<bool> = cards.iter().map(|c| could_hold_mana_back(c)).collect();
+        let enter_as_copy_rules: Vec<bool> = cards.iter().map(|c| !c.enter_as_copy_rules.is_empty()).collect();
         let changes_moves: Vec<bool> = cards
             .iter()
             .map(|c| {
                 !c.enter_rules.is_empty()
                     || !c.permanent_enter_rules.is_empty()
+                    || !c.enter_as_copy_rules.is_empty()
                     || c.replacements.iter().any(|r| r.kind == ReplacementKind::ZoneChange && !r.own_everywhere)
             })
             .collect();
@@ -6998,6 +7031,7 @@ impl CardTable {
             mana_replaces,
             holds_mana_back,
             changes_moves,
+            enter_as_copy_rules,
             graveyard_sources,
             reads_graveyard,
             mana_effect_sacrifices,

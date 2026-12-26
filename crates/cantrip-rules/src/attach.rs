@@ -228,6 +228,17 @@ pub fn choose_aura_hosts(cx: &mut Cx, moves: &mut Vec<ops::Moving>, entering: &[
     Ok(())
 }
 
+/// A permanent spell that is no Aura spell resolving, its entry prepared: if it enters as an Aura all the same, a copy of one, its
+/// controller chooses what it enchants (CR 303.4f, `choose_aura_hosts`). False with nothing it could enchant: the spell is put
+/// into its owner's graveyard instead of entering (CR 303.4g).
+pub(crate) fn resolving_as_aura(cx: &mut Cx, entering: &mut cantrip_api::Entering) -> R<bool> {
+    let mut moves = vec![ops::Moving { entering: Some(*entering), ..ops::Moving::to(entering.object, cantrip_state::Zone::BATTLEFIELD) }];
+    choose_aura_hosts(cx, &mut moves, &[entering.object])?;
+    let Some(entry) = moves.first().and_then(|m| m.entering) else { return Ok(false) };
+    *entering = entry;
+    Ok(true)
+}
+
 /// What `choose_among_hosts` came to: no legal host, one chosen, or a question the player left unanswered.
 pub(crate) enum HostChoice {
     None,

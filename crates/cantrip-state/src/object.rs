@@ -1225,7 +1225,7 @@ pub struct Copiable {
     /// "Except its name is X" (CR 707.9b): its name, whatever the copied card is called.
     pub name: Option<&'static str>,
     /// The exceptions that are a yes or no, one bit each (`Copiable::STATED_*`): read and set through `types_stated`,
-    /// `has_no_cost`, `legendary_stated`, `stated_loyalty`, `pt`, `faces` and their builders. Packed, with `loyalty`,
+    /// `has_no_cost`, `legendary_stated`, `snow_stated`, `stated_loyalty`, `pt`, `faces` and their builders. Packed, with `loyalty`,
     /// `stated_pt` and `front`, into the bytes the values had to spare, so an `Obj` pays nothing for the rare exceptions.
     pub stated: u16,
     /// "Except it has starting loyalty X": the loyalty, when `stated` has `STATED_LOYALTY`, and 0 otherwise.
@@ -1359,6 +1359,8 @@ impl Copiable {
     pub const STATED_SOURCE: u16 = 1 << 13;
     /// "Copy this spell except for its epic ability" (`without_epic`).
     pub const STATED_NO_EPIC: u16 = 1 << 14;
+    /// "Except it's snow" (`snow`): the snow supertype added to whatever the copied card has.
+    pub const STATED_SNOW: u16 = 1 << 15;
     /// The bits that are no exception.
     const STATED_FACES: u16 = Copiable::STATED_BACK_UP | Copiable::STATED_OWN_FACES | Copiable::STATED_FACES_OF | Copiable::STATED_COPY_EFFECT;
 
@@ -1449,6 +1451,12 @@ impl Copiable {
     /// (CR 707.9b).
     pub fn legendary_stated(&self) -> Option<bool> {
         (self.stated & Copiable::STATED_LEGENDARY != 0).then_some(self.stated & Copiable::LEGENDARY != 0)
+    }
+
+    /// "Except it's snow" (CR 707.9b, 205.4): whether it has the snow supertype whatever the copied card has. One the card has
+    /// itself is the card's.
+    pub fn snow_stated(&self) -> bool {
+        self.stated & Copiable::STATED_SNOW != 0
     }
 
     /// "Except it has starting loyalty X" (CR 707.9b, 306.5b): its printed loyalty, which a planeswalker enters with as
@@ -1577,7 +1585,8 @@ impl Copiable {
     /// rule its card lists beside them - a cost change, a static ability, a replacement effect: the whole text of `card`, a
     /// definition that has only what the exception gives, read as the copy's own text (`CardTable::texts`). Firion, Wild Rose
     /// Warrior's token has "This Equipment's equip abilities cost {2} less to activate." Another instance of it is counted as
-    /// `with_ability` counts one (CR 113.2c), and it takes a slot of `extra_abilities` as an ability does.
+    /// `with_ability` counts one (CR 113.2c), and it takes a slot of `extra_abilities` as an ability does. That text's `enters`
+    /// applies as the copy enters (CR 707.5): Flesh Duplicate's vanishing 3.
     pub fn with_text(self, card: CardId) -> Copiable {
         self.with_ability(AbilityRef { card, index: ExtraAbility::TEXT })
     }
@@ -1694,6 +1703,13 @@ impl Copiable {
     /// supertypes kept.
     pub fn nonlegendary(mut self) -> Copiable {
         self.stated = (self.stated | Copiable::STATED_LEGENDARY) & !Copiable::LEGENDARY;
+        self
+    }
+
+    /// "Except it's snow in addition to its other types" (CR 707.9b, 205.4): the supertype added to whatever the copied card has.
+    /// Moritte of the Frost.
+    pub fn snow(mut self) -> Copiable {
+        self.stated |= Copiable::STATED_SNOW;
         self
     }
 
@@ -5789,6 +5805,8 @@ mod copiable_tests {
         let no_epic = plain.without_epic();
         assert!(no_epic.has_exceptions() && no_epic.has_no_epic() && !plain.has_no_epic() && !no_epic.has_no_cost());
         assert!(no_epic.costless().nonlegendary().has_no_epic() && no_epic.from_faces(Some(CardId(7)), true).has_no_epic());
+        assert!(plain.snow().snow_stated() && plain.snow().has_exceptions() && !again.snow_stated());
+        assert_eq!((plain.snow().nonlegendary().snow_stated(), plain.snow().legendary_stated()), (true, None));
         // A stated power and toughness, and the faces of a double-faced object (no exception, CR 707.8a), read back.
         assert_eq!((plain.pt(), plain.sized(4, -1).pt()), (None, Some((4, -1))));
         // The object a text names has their place: a stated power and toughness leaves the ability that reads it behind.

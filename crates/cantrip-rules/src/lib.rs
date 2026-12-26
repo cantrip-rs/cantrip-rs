@@ -313,6 +313,8 @@ mod enter_rules_tests;
 #[cfg(test)]
 mod permanent_enter_rules_tests;
 #[cfg(test)]
+mod enter_as_copy_rules_tests;
+#[cfg(test)]
 mod together_damage_tests;
 #[cfg(test)]
 mod together_destroy_tests;

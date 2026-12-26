@@ -722,7 +722,10 @@ searches only the values those players have. An activated ability's defined X is
   `cantrip_mechanics::copy::enter_as_copy*`), which `ops::prepare_entry` runs first; a plain `CardDef::enters` that makes it a
   copy stops a verifying run (`ops::enters_tier_fault`), so the engine, not a card, decides what is a copy
   replacement. What it becomes a copy of may have one too (a Clone that copied nothing, CR 707.9a): that is applied next, a new
-  effect each time, until one makes no copy (CR 616.1f). What a copy effect does besides giving copiable values is data given with
+  effect each time, until one makes no copy (CR 616.1f). Another permanent's static ability that has creatures enter as a
+  copy (`CardDef::enter_as_copy_rules`: Essence of the Wild, Infinite Reflection) is a replacement of the same tier, applied once each
+  (CR 614.5) where it still applies to the permanent as it then would exist, face down included (CR 708.10); while there are several,
+  the entering permanent's controller chooses the next (`ops::enter_as_copies`). What a copy effect does besides giving copiable values is data given with
   the copy (`CopyAlso`, by `Entering::enter_as_copy_of`): an exception that is an additional effect ("except it enters with an
   additional +1/+1 counter on it if it's a creature") and a linked "When you do". `Entering::copied` holds the last copy effect's
   alone, so an earlier one's never happens (CR 707.9e, 707.9g): `ops::prepare_entry` gives the counters once no copy replacement
@@ -772,6 +775,9 @@ searches only the values those players have. An activated ability's defined X is
   enchant ability and protection), but if as it would exist it can't legally enchant it ("can't be enchanted by other Auras", an
   Aura that would be a creature) it is put into its owner's graveyard instead of entering (303.4i, 608.3c), and a copy of one makes
   no token.
+  A permanent spell that was no Aura spell but enters as a copy of one (Copy Enchantment) targeted nothing: its controller chooses what it
+  enchants as for an Aura put onto the battlefield (`attach::resolving_as_aura`, 303.4f), and with nothing to choose it goes to the
+  graveyard (303.4g).
 
 - **An effect that says what a card is as it enters is that from the start (614.12)**: `Game::put_onto_battlefield_as`
   takes an `EntersAs` ("It's an enchantment", the Enduring cycle; "It's an Aura enchantment with enchant Forest you control

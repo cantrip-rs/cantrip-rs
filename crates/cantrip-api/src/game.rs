@@ -1633,7 +1633,9 @@ pub trait Game: Query {
     /// The characteristics `entering` would have on the battlefield (CR 614.12), for a replacement of its own entry that reads
     /// one (`CardDef::enters`): with the copy effect, the face, the choices and the counters the replacements applied so far
     /// gave it, its own static abilities, and the effects there that would apply to it. `Query::chars` of the same object is
-    /// what it is where it still is: a creature card in a graveyard, a spell. Amplify (CR 702.38a) asks its creature types.
+    /// what it is where it still is: a creature card in a graveyard, a spell. Amplify (CR 702.38a) asks its creature types. An
+    /// exception of a copy effect that changes its characteristics only if it is something (CR 707.9f: Moritte of the Frost's "if
+    /// it's a creature") asks it of the record with the copy effect applied without that exception.
     fn chars_as_enters(&mut self, entering: &Entering) -> Chars;
     /// Several players sacrifice at once (CR 701.21a, 101.4): "each player sacrifices", each pair who sacrifices and what,
     /// each judged as `sacrifice` judges it. What was sacrificed, as `sacrifice` returns it.

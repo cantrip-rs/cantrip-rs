@@ -1015,7 +1015,12 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
                         transformed: cx.s().obj(item.object).transformed,
                         ..Entering::new(item.object, item.controller)
                     };
-                    cx.working_out(|cx| ops::prepare_entry(cx, &mut entering))?;
+                    // One that was no Aura spell but enters as an Aura (Copy Enchantment as a copy of Pacifism) targeted nothing, so
+                    // its controller chooses what it enchants as it enters (CR 303.4f).
+                    let host = cx.working_out(|cx| {
+                        ops::prepare_entry(cx, &mut entering)?;
+                        if def.enchant.is_some() { Ok(true) } else { crate::attach::resolving_as_aura(cx, &mut entering) }
+                    })?;
                     // CR 303.4i, 608.3c: an Aura spell whose target is still legal, but which as it would exist on the
                     // battlefield (CR 614.12) can't legally enchant it, doesn't enter, and is put into its owner's graveyard
                     // instead - what its target check doesn't ask: "can't be enchanted by other Auras" (CR 303.4), an Aura that
@@ -1029,7 +1034,8 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
                     // CR 701.27j: one that would enter with an instant or sorcery face up - turned over as it enters, by its
                     // daybound at night (CR 702.145b) - doesn't enter, and is put into its owner's graveyard instead (CR 304.4,
                     // 307.4).
-                    if cant_enchant || ops::instant_or_sorcery_entering(cx, item.object, entering.transformed) {
+                    // With nothing it could enchant, that Aura goes there too (CR 303.4g).
+                    if cant_enchant || !host || ops::instant_or_sorcery_entering(cx, item.object, entering.transformed) {
                         leave_stack(cx, std::slice::from_ref(&item), ZoneReason::Resolve);
                         return Ok(());
                     }

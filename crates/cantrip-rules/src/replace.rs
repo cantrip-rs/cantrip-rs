@@ -173,11 +173,12 @@ fn intrinsic_hint(def: &CardDef) -> &'static str {
     }
 }
 
-/// What a permanent's own entering replacement (`CardDef::enters`) says it does, for the player who orders it with others
+/// What a permanent's own entering replacement (`CardDef::enters`, `CardDef::enters_as_copy`), or a static ability that has others
+/// enter as a copy (`CardDef::enter_as_copy_rules`), says it does, for the player who orders it with others
 /// (CR 616.1): the line of its card's rules text that says how it enters ("This land enters tapped.", "As this creature
 /// enters, choose a color.") - not reminder text ("(As this Saga enters ...)"), nor a triggered ability's line ("When this
 /// creature enters, ...", "Landfall — Whenever a land you control enters, ...").
-fn enters_hint(def: &CardDef) -> &'static str {
+pub(crate) fn enters_hint(def: &CardDef) -> &'static str {
     let text: &'static str = def.text;
     text.lines().map(str::trim).find(|line| says_how_it_enters(line)).unwrap_or(ENTERS_HINT)
 }

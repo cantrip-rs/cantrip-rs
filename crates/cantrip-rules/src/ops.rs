@@ -1748,8 +1748,15 @@ pub fn prepare_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
 fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // CR 111.8: a token that has left the battlefield can't come back onto it, so nothing of an entering is asked or applied
     // (the move that would follow keeps it where it is, `move_together`).
-    // CR 708.3: a face-down permanent has no abilities, so none of its card's "enters" replacements apply.
-    if cx.s().obj(entering.object).left_battlefield_token() || turned_face_down(cx, cx.s().obj(entering.object)).is_some() {
+    if cx.s().obj(entering.object).left_battlefield_token() {
+        return Ok(());
+    }
+    // CR 708.3: a face-down permanent has no abilities, so none of its card's "enters" replacements apply. What has other
+    // permanents enter as a copy still does: it is a creature entering, and a copy face down (CR 708.10).
+    if turned_face_down(cx, cx.s().obj(entering.object)).is_some() {
+        if !entry_forbidden(cx, entering) {
+            enter_as_copies(cx, entering, false)?;
+        }
         return Ok(());
     }
     // CR 614.17c-d: a permanent a static ability keeps from entering, as it would exist so far, can't: no replacement effect
@@ -1768,33 +1775,9 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // So do the effects a resolved spell or ability had on it as a permanent spell, which the permanent it becomes keeps
     // (CR 400.7a): one that took its abilities, or set its land subtypes (CR 305.7) - looked for only where it has a
     // replacement of its own to lose.
-    let lost = |cx: &mut Cx, entering: &Entering| {
-        (may_lose || spell_changed(cx, entering, |k| matches!(k, EffectKind::LoseAllAbilities | EffectKind::SetLandType(_))))
-            && as_it_would_exist(cx, entering).lost
-    };
-    // CR 616.1c, 616.1f: the replacements that have it enter as a copy apply first, one after another: that of the text it would
-    // have - its face's own (Clone's, `CardDef::enters_as_copy`), the face that would be up as nothing has turned it over yet,
-    // or its copy's, where it is made as one (a token copy of a Clone) - and then that of what it has become a copy of (CR
-    // 707.9a), judged on it as that copy (CR 614.12: "taking into account replacement effects that have already modified how it
-    // enters"). Each copy effect brings it a replacement effect of its own, so another Clone's is a new one, even of a Clone
-    // already copied: what has had its one opportunity (CR 614.5) is gone with the text it was part of. It ends with the one that
-    // makes no copy - declined, with nothing to copy, or not a copy effect at all (Primal Clay's).
-    let face = cx.cards().face(cx.s().obj(entering.object).card, entering.transformed);
-    while let Some(enters_as_copy) = cx.cards().get(entering_card(cx, entering)).enters_as_copy
-        && !lost(cx, entering)
-    {
-        let before = entering.copy.filter(|_| copy_over(cx, entering));
-        if !apply_entering_as_copy(cx, entering, enters_as_copy)? {
-            break;
-        }
-        if let Some(before) = before {
-            entering_keeps_colors(cx, entering, before, face);
-        }
-        // Judged again on what it has become a copy of (CR 614.17d: a Clone entering as a copy of Dryad Arbor under Worms of
-        // the Earth), which may have a copy replacement of its own still to come.
-        if entry_forbidden(cx, entering) {
-            return Ok(());
-        }
+    let lost = |cx: &mut Cx, entering: &Entering| lost_as_it_enters(cx, entering, may_lose);
+    if !enter_as_copies(cx, entering, may_lose)? {
+        return Ok(());
     }
     copy_effects_counters(cx, entering);
     // CR 616.1d, 702.145b: then, at night, daybound has a permanent represented by a double-faced card enter transformed -
@@ -1814,12 +1797,148 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // (CR 702.33d). A double-faced token's own copy values are its faces, whose own replacements are the face's (CR 707.8a). Applied with
     // the other replacements that modify how it enters, in the order its controller chooses (CR 616.1, `entry_replacements`).
     let card = entering_card(cx, entering);
-    if cx.cards().get(card).enters.is_some() && !lost(cx, entering) {
+    // An exception of that copy may add a text with one ("except it has vanishing 3", CR 707.9a, 702.63a), applied with it.
+    let has_own = cx.cards().get(card).enters.is_some() || added_enters(cx, entering).next().is_some();
+    if has_own && !lost(cx, entering) {
         own_to_apply(entering, card);
     }
     // Read ahead's choice is judged on what it now enters as: its face, or the copy it enters as. Riot's is not made here:
     // its replacement is ordered with the others that modify how it enters (`entry_replacements`, `apply_riot`).
     choose_read_ahead(cx, entering, may_lose)
+}
+
+/// Whether the permanent `entering` describes would have lost its abilities on the battlefield (`as_it_would_exist`), its own
+/// "enters" replacements among them. `may_lose`: a static ability could take them there (`prepare_own_entry`); what a resolved
+/// spell or ability did to it as a permanent spell (CR 400.7a) is looked for here.
+fn lost_as_it_enters(cx: &mut Cx, entering: &Entering, may_lose: bool) -> bool {
+    (may_lose || spell_changed(cx, entering, |k| matches!(k, EffectKind::LoseAllAbilities | EffectKind::SetLandType(_))))
+        && as_it_would_exist(cx, entering).lost
+}
+
+/// A replacement effect that has a permanent enter as a copy (CR 616.1c).
+#[derive(Clone, Copy)]
+enum CopyEntry {
+    /// That of the text it would have (`CardDef::enters_as_copy`).
+    Own(Enters),
+    /// Another permanent's static ability (`CardDef::enter_as_copy_rules`), and what it has it enter as a copy of.
+    Rule(crate::static_rules::CopyEntryRule, ObjectId),
+}
+
+/// CR 616.1c, 616.1f: the replacements that have it enter as a copy apply first, one after another, until none is left: that of
+/// the text it would have, and those of other permanents' static abilities ("Creatures you control enter as a copy of this
+/// creature": Essence of the Wild), its controller choosing which is next while there are several (CR 616.1, `next_copy_entry`).
+///
+/// The text's own is its face's (Clone's, `CardDef::enters_as_copy`), the face that would be up as nothing has turned it over
+/// yet, or its copy's, where it is made as one (a token copy of a Clone) - and then that of what it has become a copy of (CR
+/// 707.9a), judged on it as that copy (CR 614.12: "taking into account replacement effects that have already modified how it
+/// enters"). Each copy effect brings it a replacement effect of its own, so another Clone's is a new one, even of a Clone
+/// already copied: what has had its one opportunity (CR 614.5) is gone with the text it was part of. One that makes no copy -
+/// declined, with nothing to copy, or not a copy effect at all (Primal Clay's) - has had it, and its text is still there.
+///
+/// A static ability's applies once (CR 614.5), and only where it does to the permanent as it then would exist: a Clever
+/// Impersonator that already enters as a copy of an artifact is no creature entering.
+///
+/// False once a static ability keeps it from entering as what it has become (`entry_forbidden`): nothing more modifies its entry
+/// (CR 614.17c). `may_lose` as `lost_as_it_enters` has it.
+fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<bool> {
+    let face = cx.cards().face(cx.s().obj(entering.object).card, entering.transformed);
+    let rules = crate::static_rules::copy_entry_possible(cx);
+    let mut applied: Vec<crate::static_rules::CopyEntryRule> = Vec::new();
+    let mut own_had_its_turn = false;
+    loop {
+        let own = cx.cards().get(entering_card(cx, entering)).enters_as_copy.filter(|_| !own_had_its_turn);
+        let own = own.filter(|_| !lost_as_it_enters(cx, entering, may_lose)).map(CopyEntry::Own);
+        let mut found: Vec<CopyEntry> = own.into_iter().collect();
+        if rules {
+            let would = as_it_would_exist(cx, entering);
+            let outer = cx.entering.replace(would);
+            let theirs = crate::static_rules::copy_entry_rules(cx, entering);
+            cx.entering = outer;
+            found.extend(theirs.into_iter().filter(|(rule, _)| !applied.contains(rule)).map(|(rule, original)| CopyEntry::Rule(rule, original)));
+        }
+        let Some(next) = next_copy_entry(cx, entering, &found)? else { return Ok(true) };
+        match next {
+            CopyEntry::Own(enters_as_copy) => {
+                let before = entering.copy.filter(|_| copy_over(cx, entering));
+                own_had_its_turn = !apply_entering_as_copy(cx, entering, enters_as_copy)?;
+                if own_had_its_turn {
+                    continue;
+                }
+                if let Some(before) = before {
+                    entering_keeps_colors(cx, entering, before, face);
+                }
+            }
+            CopyEntry::Rule(rule, original) => {
+                applied.push(rule);
+                own_had_its_turn = false;
+                entering.enter_as_copy_of(original, cantrip_api::Query::copiable_values(&*cx, original), CopyAlso::NONE);
+            }
+        }
+        // The abilities it gained by the copy effect have the X they define, or 0 (CR 107.3j, an exception to 107.3i): not the X its
+        // spell was cast with. Its copy effect's own X has been read by now (Altered Ego's counters, `CopyAlso::counters`).
+        entering.x = 0;
+        // Judged again on what it has become a copy of (CR 614.17d: a Clone entering as a copy of Dryad Arbor under Worms of
+        // the Earth), which may have a copy replacement of its own still to come.
+        if entry_forbidden(cx, entering) {
+            return Ok(false);
+        }
+    }
+}
+
+/// The one of `found` applied next: its controller chooses where there are several (CR 616.1, 616.1c). Those of static abilities
+/// that give the same copiable values are one choice, as each does the same whichever of them comes first.
+fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<Option<CopyEntry>> {
+    let values = |entry: &CopyEntry| match *entry {
+        CopyEntry::Own(_) => None,
+        CopyEntry::Rule(_, original) => Some(cantrip_api::Query::copiable_values(&*cx, original)),
+    };
+    let mut offered: Vec<CopyEntry> = Vec::with_capacity(found.len());
+    for entry in found {
+        if !offered.iter().any(|o| values(o) == values(entry)) {
+            offered.push(*entry);
+        }
+    }
+    if offered.len() < 2 {
+        return Ok(offered.first().copied());
+    }
+    // Each by the object whose ability it is and the text that has it.
+    let of = |entry: &CopyEntry| match *entry {
+        CopyEntry::Own(_) => (entering.object, entering_card(cx, entering)),
+        CopyEntry::Rule(rule, _) => (rule.source, rule.card),
+    };
+    let texts: Vec<(ObjectId, CardId, &'static str)> =
+        offered.iter().map(of).map(|(id, card)| (id, card, replace::enters_hint(cx.cards().get(card)))).collect();
+    let words: Vec<Words> = texts.iter().map(|&(id, _, _)| cantrip_api::Query::words(&*cx, id)).collect();
+    let hint_words: Vec<Option<(CardId, Words)>> = if words.iter().any(|w| !w.is_printed()) {
+        texts.iter().zip(&words).map(|(&(_, card, _), &w)| (!w.is_printed()).then_some((card, w))).collect()
+    } else {
+        Vec::new()
+    };
+    let ask = RequestKind::ChooseReplacement {
+        subject: Some(entering.object),
+        life: None,
+        sources: texts.iter().map(|&(id, _, _)| id).collect(),
+        hints: texts.iter().map(|&(_, _, hint)| hint.into()).collect(),
+        hint_words,
+        damage: None,
+        turn: false,
+        counters: Vec::new(),
+        draw: false,
+        mana: false,
+    };
+    let player = entering.controller;
+    let publishes = cx.publishes_choices_of(player).then(|| crate::Publishes {
+        source: entering.object,
+        to: ChosenTo::ApplyFirst,
+        shape: crate::Shape::Effects(
+            texts.iter().zip(&words).map(|(&(of, card, hint), w)| Some((ChoiceMade::Effect { of, hint, card, words: w.key() }, None))).collect(),
+        ),
+    });
+    let chosen = match cx.ask_publishing(player, ask, publishes)? {
+        Answer::Index(i) => offered.get(i as usize).copied(),
+        _ => None,
+    };
+    Ok(chosen.or(offered.first().copied()))
 }
 
 /// Applies a copy replacement to the entry (CR 616.1c, `CardDef::enters_as_copy`), noting the counters it gives it
@@ -1992,7 +2111,7 @@ pub(crate) fn apply_enters_with(entering: &mut Entering, counter: CounterKind, c
 /// (CR 616.1, `replace::entry`): one that makes it get riot (Roaming Throne naming Spider under Spider-Punk) has riot apply
 /// after it, and riot may apply before one that would take it away (Rhythm of the Wild's ruling, of Rescuer Sphinx). A
 /// counter chosen is one more it enters with (`Entering::counters`); one that can't be put on it (Solemnity) is haste
-/// instead (the riot cards' ruling), and haste chosen it gains as it enters (`Entering::riot_haste`, `riot_haste`). A
+/// instead (the riot cards' ruling), and haste chosen it gains as it enters (`Entering::riot_haste`, `haste_as_it_arrives`). A
 /// question with no answer yet leaves the entry as if the counter were chosen; the run is replayed with the answer
 /// (`Cx::ask_core`).
 pub(crate) fn apply_riot(cx: &mut Cx, entering: &mut Entering) {
@@ -2027,7 +2146,9 @@ pub(crate) fn apply_riot(cx: &mut Cx, entering: &mut Entering) {
 /// it is that object (CR 611.2a, 400.7) - an effect of the riot that applied, which riot granted by a permanent that has left
 /// since (Rhythm of the Wild's ruling) or riot lost later does not end. Its timestamp is its arrival's, so "loses all
 /// abilities" later takes it (CR 613.7).
-fn riot_haste(cx: &mut Cx, id: ObjectId) {
+///
+/// For `Entering::haste_this_turn` ("it gains haste until end of turn") the same with that `duration`.
+fn haste_as_it_arrives(cx: &mut Cx, id: ObjectId, duration: Duration) {
     let timestamp = cx.st().timestamp();
     let controller = cx.s().obj(id).controller;
     cx.st().effect_push(cantrip_state::ContinuousEffect {
@@ -2036,7 +2157,7 @@ fn riot_haste(cx: &mut Cx, id: ObjectId) {
         timestamp,
         affected: id,
         kind: EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste])),
-        duration: Duration::Indefinite,
+        duration,
         words: Words::NONE,
     });
 }
@@ -2048,26 +2169,38 @@ fn own_to_apply(entering: &mut Entering, card: CardId) {
     entering.own = Some(card);
 }
 
+/// The texts with a `CardDef::enters` that the exceptions of the copy it enters as add (`Copiable::with_text`, CR 707.9a), every
+/// instance (CR 113.2c); none of one entering face down, whose copy being face down hides (CR 708.2, 708.10).
+fn added_enters<'a>(cx: &'a Cx, entering: &'a Entering) -> impl Iterator<Item = CardId> + 'a {
+    let copy = entering.copy.as_ref().filter(|_| turned_face_down(cx, cx.s().obj(entering.object)).is_none());
+    copy.into_iter().flat_map(Copiable::extra_texts).filter(|&text| cx.cards().get(text).enters.is_some())
+}
+
 /// Applies the entering permanent's own replacement (`Entering::own`, CR 614.1c-d): its card's `CardDef::enters`, to the
 /// entry as the replacements applied so far have left it - under `controller`, tapped or not. Applied once: it is
-/// emptied once it has applied, and names the text applying while it does (`Query::enters_asker`). One that asks a question with no answer yet leaves the entry as far as it got; the run goes on and is
+/// emptied once it has applied, and names the text applying while it does (`Query::enters_asker`). The texts the exceptions of the
+/// copy it enters as add (`Copiable::with_text`) apply theirs with it, after it, each instance once (CR 707.9a, 113.2c): Flesh
+/// Duplicate's "has vanishing 3". They are one replacement here, so no other is ordered between them, and what an exception's text
+/// chose is not kept as a choice of the permanent's (`keep_chosen` reads the one text it enters with): none has one. One that asks a question with no answer yet leaves the entry as far as it got; the run goes on and is
 /// replayed with the answer (`Cx::ask_core`), as for every question a zone change asks.
 pub(crate) fn apply_own_entering(cx: &mut Cx, entering: &mut Entering, controller: PlayerId, tapped: bool) {
     let Some(card) = entering.own else { return };
-    let Some(enters) = cx.cards().get(card).enters else {
-        entering.own = None;
-        return;
-    };
     entering.controller = controller;
     entering.tapped = tapped;
-    let before = *entering;
-    let _ = cx.own_text(false, |cx| enters(cx, entering));
-    entering.own = None;
-    if layers::verifying()
-        && let Some(fault) = enters_tier_fault(&before, entering)
-    {
-        panic!("{}'s `CardDef::enters` {fault}", cx.cards().get(card).name);
+    let printed = Some(card).filter(|&card| cx.cards().get(card).enters.is_some());
+    let texts: Vec<CardId> = printed.into_iter().chain(added_enters(cx, entering)).collect();
+    for text in texts {
+        let Some(enters) = cx.cards().get(text).enters else { continue };
+        entering.own = Some(text);
+        let before = *entering;
+        let _ = cx.own_text(false, |cx| enters(cx, entering));
+        if layers::verifying()
+            && let Some(fault) = enters_tier_fault(&before, entering)
+        {
+            panic!("{}'s `CardDef::enters` {fault}", cx.cards().get(text).name);
+        }
     }
+    entering.own = None;
 }
 
 /// What `entering` chose as it entered (CR 614.12a), as the permanent keeps it: with the text that made the choices
@@ -2353,6 +2486,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         transformed,
         protector,
         riot_haste: haste,
+        haste_this_turn,
         becomes,
         melded,
         // `keep_chosen`'s.
@@ -2371,8 +2505,8 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         emblem: _,
         becomes_day: _,
         copied: _,
-        // What "enters with X counters" read: the X the permanent keeps is its spell's (`HandedOn::x`).
-        x: _,
+        // What "enters with X counters" read, and the X a spell's permanent keeps.
+        x,
         // Parts of its entry that have had their effect by now, on `counters` or on where it goes, or are still to have it.
         copy_counters: _,
         read_ahead: _,
@@ -2401,7 +2535,8 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     new.marks.protector = protector;
     new.marks.choices = keep_chosen(cx, entering);
     if spell {
-        HandedOn::of(cx.cards(), &was).give(&mut new);
+        // Its spell's X for its own "enters" abilities (CR 107.3m), 0 for those of what it entered as a copy of (`Entering::x`).
+        HandedOn { x, ..HandedOn::of(cx.cards(), &was) }.give(&mut new);
     }
     // CR 708.3: it has the face-down values in layer 1b (CR 613.2b), over the copy effects it is turned face up with (CR 708.8).
     if let Some(values) = turned_face_down(cx, &was) {
@@ -2441,7 +2576,10 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         enter_as(cx, id, b);
     }
     if haste {
-        riot_haste(cx, id);
+        haste_as_it_arrives(cx, id, Duration::Indefinite);
+    }
+    if haste_this_turn {
+        haste_as_it_arrives(cx, id, Duration::EndOfTurn);
     }
     // The counters it enters with are put on it by its controller, or by the player the effect giving them names (CR 122.6a,
     // 614.1c), announced after its move.
@@ -4388,10 +4526,11 @@ fn token_entries(
             } else if (chars.has_subtype(Subtype::Equipment) || chars.has_subtype(Subtype::Fortification)) && allowed {
                 entering.attach = Some(host);
             }
-        } else if spell.is_none() {
+        } else if aura.is_none() {
             // An Aura token created attached to nothing in particular chooses what it enchants as it enters, as an Aura card put onto
             // the battlefield does (CR 303.4f), and with nothing it could enchant is not created (CR 303.4g, 111.7): a token copy of an Aura
-            // (Yenna, Redtooth Regent). A copy of an Aura spell has the spell's target (above).
+            // (Yenna, Redtooth Regent), or that of a spell which enters as a copy of one (Copy Enchantment's). A copy of an Aura spell
+            // has the spell's target (above).
             let prospective = as_it_would_exist(cx, &entering);
             if prospective.chars.has_subtype(Subtype::Aura) {
                 let hosts = crate::attach::aura_hosts(cx, id, &prospective.chars, entering.controller, prospective.mana_value, &[id]);

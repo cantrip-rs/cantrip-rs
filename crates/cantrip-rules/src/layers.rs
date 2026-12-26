@@ -1768,6 +1768,8 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
     };
     // "Except it's legendary" or "except it isn't legendary" (CR 707.9b).
     let legendary = copy.and_then(|c| c.legendary_stated()).unwrap_or(def.supertypes.legendary);
+    // "Except it's ... snow in addition to its other types" (CR 707.9b).
+    let snow = def.supertypes.snow || copy.is_some_and(Copiable::snow_stated);
     // "Except it's red in addition to its other colors" (CR 707.9d, `Copiable::with_color`): a card's other colors are its mana
     // cost's, its color indicator and color-defining abilities left behind; a token's are what the text that made it gave it
     // (CR 111.4, 707.2), no indicator.
@@ -1810,7 +1812,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         // A token's name is its definition's, or the one the changed text that made it gave it (`CardDef::token_name_under`).
         name: copy_name.unwrap_or(def.name),
         types,
-        supertypes: Supertypes { legendary, ..def.supertypes },
+        supertypes: Supertypes { legendary, snow, ..def.supertypes },
         // CR 612.4: a token's subtypes are what the text that made it named.
         subtypes,
         // CR 707.9b: a copy that says what it is gets that, not what the card it copies is (707.9d). A token's color
