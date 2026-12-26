@@ -1,0 +1,8 @@
+{
+  "name": "Nissa's Chosen",
+  "manaCost": "{G}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "If this creature would die, put it on the bottom of its owner's library instead."
+}
