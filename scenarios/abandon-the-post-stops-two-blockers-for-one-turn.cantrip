@@ -1,0 +1,71 @@
+# Abandon the Post at two of Bot2's three Memnites on turn 3: neither can block Bot1's Memnite, and the third does (both die). On turn 5 the
+# flashback is cast with no target at all ("up to two") and is exiled, and one of the two Memnites blocks again, the first effect being over
+# (CR 509.1b).
+
+[Bot1 Deck]
+Abandon the Post
+Mountain
+Mox Ruby
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Hand.Memnite#1.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Abandon the Post.Cast
+Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2)
+! Bot2.Block(Memnite#1 > Memnite)
+! Bot2.Block(Memnite#2 > Memnite)
+Bot2.Block(Memnite#3 > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Abandon the Post.Cast(Ability: Flashback)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Exile = Abandon the Post
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite#1 > Memnite)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Memnite
+Bot1.Graveyard = Memnite; Memnite
