@@ -1,0 +1,32 @@
+# Sidar Kondo of Jamuraa: "Creatures your opponents control without flying or reach can't block creatures with power 2 or less." Bot1's own creatures are
+# free to: Kondo, with neither flying nor reach, blocks Bot2's attacking Memnite (1/1) on turn 4 and kills it.
+
+[Bot1 Deck]
+Sidar Kondo of Jamuraa
+Black Lotus
+Mox Pearl
+Plains x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sidar Kondo of Jamuraa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Sidar Kondo of Jamuraa > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Memnite
+Bot1.Life = 20

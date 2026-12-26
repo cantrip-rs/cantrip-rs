@@ -1,0 +1,50 @@
+# Sidar Kondo of Jamuraa (2/5, flanking) attacks on turn 3. Bot2's Faerie Guidemother (1/1 flying) blocks: flying satisfies Kondo's block
+# restriction, so the block is legal. Flanking gives the Guidemother -1/-1, so it dies before combat damage and Kondo takes none. Without
+# flanking the Guidemother would deal 1 and Kondo's Damage would be 1.
+
+[Bot1 Deck]
+Sidar Kondo of Jamuraa
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Plains
+Faerie Guidemother
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sidar Kondo of Jamuraa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Faerie Guidemother.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sidar Kondo of Jamuraa > Bot2)
+Bot2.Block(Faerie Guidemother > Sidar Kondo of Jamuraa)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Faerie Guidemother = (absent)
+Bot1.Battlefield.Sidar Kondo of Jamuraa.Damage = 0
+Bot2.Life = 20
