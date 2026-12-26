@@ -1,0 +1,31 @@
+# Elven Farsight on turn 1: Bot1 keeps Mountain on top and reveals it. It is no creature card, so nothing is drawn and Mountain
+# stays on top of the library (CR 701.20a).
+
+[Bot1 Deck]
+Forest
+Elven Farsight
+Island x5
+Mountain
+Grizzly Bears
+Swamp
+Plains
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elven Farsight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Grizzly Bears; Swamp)
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Library.Top = Mountain
+Bot1.Revealed = Mountain
