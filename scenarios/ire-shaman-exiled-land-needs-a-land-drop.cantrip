@@ -1,0 +1,38 @@
+# A land exiled by Ire Shaman may be played this turn only while Bot1 has its land play left (CR 305.2; the ruling):
+# having played a Swamp this turn, Bot1 can't play the Forest.
+
+[Bot1 Deck]
+Black Lotus
+Ire Shaman
+Mox Ruby
+Mountain
+Mox Jet
+Island
+Island
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ire Shaman.Cast(Ability: Megamorph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Ire Shaman.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ire Shaman.Power = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Forest.Play
+
+[Expect]
+Turn = 3
+Exile = Forest
