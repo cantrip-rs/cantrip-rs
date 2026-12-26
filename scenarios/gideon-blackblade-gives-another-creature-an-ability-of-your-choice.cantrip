@@ -1,0 +1,47 @@
+# +1: Bot1's Bears, not Gideon himself nor Bot2's creature, gain the ability Bot1 chooses, lifelink, until end of turn. Loyalty 4 -> 5.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon Blackblade
+Grizzly Bears
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Gideon Blackblade.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gideon Blackblade.Activate(Bot1.Battlefield.Gideon Blackblade; Ability: Up to one other)
+! Bot1.Battlefield.Gideon Blackblade.Activate(Bot2.Battlefield.Hill Giant; Ability: Up to one other)
+Bot1.Battlefield.Gideon Blackblade.Activate(Grizzly Bears; Ability: Up to one other)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Lifelink)
+? Bot1.Battlefield.Grizzly Bears.Keywords = Lifelink
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Gideon Blackblade.Counters.Loyalty = 5

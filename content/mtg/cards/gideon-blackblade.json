@@ -1,0 +1,7 @@
+{
+  "name": "Gideon Blackblade",
+  "manaCost": "{1}{W}{W}",
+  "type": "Legendary Planeswalker — Gideon",
+  "loyalty": 4,
+  "oracleText": "During your turn, Gideon Blackblade is a 4/4 Human Soldier creature with indestructible that's still a planeswalker.\nPrevent all damage that would be dealt to Gideon Blackblade during your turn.\n+1: Up to one other target creature you control gains your choice of vigilance, lifelink, or indestructible until end of turn.\n−6: Exile target nonland permanent."
+}

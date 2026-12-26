@@ -1,0 +1,55 @@
+# During Bot1's turn Gideon is a 4/4 Human Soldier with indestructible, still a planeswalker, and all damage to him is prevented: Hill Giant blocks
+# and dies. On Bot2's turn he is no creature, and Craw Wurm's attack takes his loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon Blackblade
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Hill Giant
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Gideon Blackblade.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon Blackblade.Power = 4
+? Bot1.Battlefield.Gideon Blackblade.Toughness = 4
+? Bot1.Battlefield.Gideon Blackblade.Types = Planeswalker; Creature
+? Bot1.Battlefield.Gideon Blackblade.Subtypes = Gideon; Human; Soldier
+? Bot1.Battlefield.Gideon Blackblade.Keywords = Indestructible
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Gideon Blackblade.Types = Planeswalker
+? Bot1.Battlefield.Gideon Blackblade.Keywords = (absent)
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gideon Blackblade > Bot2)
+Bot2.Block(Hill Giant > Gideon Blackblade)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Hill Giant
+? Bot1.Battlefield.Gideon Blackblade.Counters.Loyalty = 4
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Craw Wurm > Bot1.Battlefield.Gideon Blackblade)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Gideon Blackblade = (absent)
