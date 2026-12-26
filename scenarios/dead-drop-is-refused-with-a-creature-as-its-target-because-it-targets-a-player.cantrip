@@ -1,0 +1,59 @@
+# Dead Drop's one target is "target player" (CR 115.1): Llanowar Elves, a creature on Bot2's side, is refused as the target, so
+# the cast is never made (CR 601.2c), before any cost is paid. Nothing is exiled or sacrificed: Bot2 keeps its Memnite,
+# Ornithopter and Llanowar Elves, and Bot1's graveyard still holds the ten cards from three Thought Scours and the Black Lotus.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Island
+Thought Scour
+Thought Scour
+Thought Scour
+Dead Drop
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Llanowar Elves
+Forest x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Dead Drop.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Forest; Memnite; Ornithopter; Llanowar Elves
+Bot1.Graveyard.Count = 10

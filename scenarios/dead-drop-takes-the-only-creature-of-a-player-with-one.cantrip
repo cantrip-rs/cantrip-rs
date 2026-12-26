@@ -1,0 +1,39 @@
+# A player told to sacrifice two creatures who controls one sacrifices that one (CR 609.3). Bot2 controls only Memnite and a Mox, which is no
+# creature. Bot1's Ornithopter stays. Three Black Lotuses and Mox Jet pay the whole {9}{B}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Dead Drop
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Plains x27
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dead Drop.Cast(Bot2)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Bot2.Battlefield = Mox Pearl
+Bot1.Battlefield = Ornithopter; Mox Jet
+Stack.Count = 0
