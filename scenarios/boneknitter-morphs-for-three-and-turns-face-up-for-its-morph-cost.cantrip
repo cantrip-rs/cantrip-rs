@@ -1,0 +1,44 @@
+# Boneknitter's morph (CR 702.37a, 702.37c): cast face down for {3} on turn 5 as a nameless 2/2. On turn 7 Bot1 turns it face up for its
+# morph cost {2}{B}, and the Boneknitter is its printed 1/1 with no face-down status.
+
+[Bot1 Deck]
+Boneknitter
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Boneknitter.Cast(Ability: Morph)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Boneknitter.FaceDown = (absent)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Boneknitter.Power = 1
+Bot1.Battlefield.Boneknitter.Toughness = 1
+Bot1.Battlefield.Boneknitter.Keywords = Morph

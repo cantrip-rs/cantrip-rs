@@ -1,0 +1,47 @@
+# Boneknitter ({1}{B}: Regenerate target Zombie; Boneknitter is a Zombie Cleric): cast face up for {1}{B} on turn 3, then Bot2's Fell
+# destroys it on turn 6. Bot1 pays {1}{B} from its untapped Swamps in response, so the shield saves it: tapped, with no damage.
+
+[Bot1 Deck]
+Boneknitter
+Swamp x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Boneknitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Boneknitter)
+? Stack.Count = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Boneknitter.Activate(Bot1.Battlefield.Boneknitter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Boneknitter.Tapped = true
+Bot1.Battlefield.Boneknitter.Damage = 0
