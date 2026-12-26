@@ -1,0 +1,83 @@
+# Kalemne's Captain ({3}{W}{W}) is cast on turn 1 for five sources: Plains, Mox Pearl (white), Mox Ruby, Mox Jet and Mox Sapphire.
+# Its Monstrosity 3 ({5}{W}{W}) costs seven mana. On turn 3 the Island makes six sources and it is refused, one short. Bot2
+# casts a free Ornithopter (an artifact creature) on turn 2. On turn 5 a second Island is played and the ability is paid exactly
+# with seven sources, which taps all four Moxen. The Captain becomes monstrous (8/8, vigilance kept) and its trigger exiles all
+# artifacts and enchantments: the four Moxen, Bot2's Ornithopter and Bot1's Authority of the Consuls (drawn on turn 3, cast for W
+# with the Plains on turn 3 after the refusal, so it is on the battlefield for the trigger to exile). The Captain, the Plains and
+# the Islands stay, and the pool is empty.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Kalemne's Captain
+Plains
+Island
+Authority of the Consuls
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kalemne's Captain.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Kalemne's Captain.Power = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Kalemne's Captain.Activate(Mana: short)
+Bot1.Hand.Authority of the Consuls.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Kalemne's Captain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kalemne's Captain.Monstrous = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Kalemne's Captain.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Kalemne's Captain.Monstrous = true
+Bot1.Battlefield.Kalemne's Captain.Power = 8
+Bot1.Battlefield.Kalemne's Captain.Toughness = 8
+Bot1.Battlefield.Kalemne's Captain.Keywords = Vigilance
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield.Count = 0
+Bot1.Mana =
