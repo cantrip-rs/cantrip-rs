@@ -456,6 +456,17 @@ fn creature_put_into_your_graveyard_from_the_battlefield(q: &dyn Query, me: &Ask
     }
 }
 
+/// "Whenever a nontoken creature is put into your graveyard from the battlefield" (CR 603.10a, 404.1): a creature that was not a token,
+/// as it left the battlefield, going to the graveyard of the ability's controller, who is its owner whoever controlled it. The
+/// subject is that creature. Field of Souls and Purgatory print it.
+pub const NONTOKEN_CREATURE_PUT_INTO_YOUR_GRAVEYARD_FROM_THE_BATTLEFIELD: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, nontoken_creature_put_into_your_graveyard_from_the_battlefield);
+
+fn nontoken_creature_put_into_your_graveyard_from_the_battlefield(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let creature = dying_into_your_graveyard(q, me, event, |q, old| !q.obj(old).token && q.chars(old).is(CardType::Creature))?;
+    Fired::about(Target::Object(creature))
+}
+
 /// "Whenever [one or more] [type] cards are put into your graveyard from anywhere" (CR 603.2c): each object that
 /// arrives in the ability's controller's graveyard, from any zone, that is a card of that type there - a card, so not a
 /// token (CR 111.1), even one that was a land or a creature a moment before. "From anywhere" is never a
