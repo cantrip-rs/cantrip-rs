@@ -1,0 +1,55 @@
+# Three players. +1: Bot2 and Bot3 each lose 2 life and Bot1 gains 2, not 4; Bot2's Hill Giant gets a corruption counter. Dihada is no legal target
+# herself. Protection from permanents with corruption counters: the Giant's damage to her is prevented, Bot3's Grizzly Bears' is not. Loyalty 4 -> 5.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Geyadrone Dihada
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot3.Choose(Grizzly Bears)
+Bot1.Hand.Geyadrone Dihada.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Geyadrone Dihada.Activate(Bot1.Battlefield.Geyadrone Dihada; Ability: Each opponent loses)
+Bot1.Battlefield.Geyadrone Dihada.Activate(Hill Giant; Ability: Each opponent loses)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 22
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot2.Battlefield.Hill Giant.Counters.Corruption = 1
+? Bot1.Battlefield.Geyadrone Dihada.Counters.Loyalty = 5
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1.Battlefield.Geyadrone Dihada)
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Geyadrone Dihada.Counters.Loyalty = 5
+[T3 Bot3.DeclareAttackers]
+Bot3.Attack(Grizzly Bears > Bot1.Battlefield.Geyadrone Dihada)
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield.Geyadrone Dihada.Counters.Loyalty = 3

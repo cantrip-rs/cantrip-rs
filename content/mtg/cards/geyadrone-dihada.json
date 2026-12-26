@@ -1,0 +1,7 @@
+{
+  "name": "Geyadrone Dihada",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Planeswalker — Dihada",
+  "loyalty": 4,
+  "oracleText": "Protection from permanents with corruption counters on them\n+1: Each opponent loses 2 life and you gain 2 life. Put a corruption counter on up to one other target creature or planeswalker.\n−3: Gain control of target creature or planeswalker until end of turn. Untap it and put a corruption counter on it. It gains haste until end of turn.\n−7: Gain control of each permanent with a corruption counter on it."
+}

@@ -1,0 +1,46 @@
+# -3: Bot1 gains control of Bot2's Hill Giant, untapped, with a corruption counter and haste; it attacks at once and goes back at end of turn, the
+# counter still on it. Loyalty 4 -> 1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Geyadrone Dihada
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Hill Giant.Tapped = true
+Bot1.Hand.Geyadrone Dihada.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Geyadrone Dihada.Activate(Bot2.Battlefield.Hill Giant; Ability: Gain control of target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Tapped = false
+? Bot1.Battlefield.Hill Giant.Counters.Corruption = 1
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Hill Giant.Counters.Corruption = 1
+Bot2.Battlefield.Hill Giant.Keywords = (absent)
+Bot1.Battlefield.Geyadrone Dihada.Counters.Loyalty = 1
