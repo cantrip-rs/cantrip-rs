@@ -1,0 +1,50 @@
+# Duplicant exiles Bot2's Cubwarden (3/5 Cat) mutated onto Ornithopter (0/2 Thopter): Bot1, whose ability exiled it, chooses the
+# relative timestamps of the two cards (CR 731.3b, Duplicant's 2020-08-07 ruling). With Ornithopter exiled first, Cubwarden is the last
+# creature card exiled with Duplicant.
+
+[Variant]
+Bot2: hand 6; maximum 30
+
+[Bot1 Deck]
+Duplicant
+Black Lotus
+Black Lotus
+Island x24
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Black Lotus
+Cubwarden
+Island x24
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Cubwarden.Cast(Ornithopter; Ability: Mutate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Duplicant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Cubwarden)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Exile = Cubwarden; Ornithopter
+Bot1.Battlefield.Duplicant.Power = 3
+Bot1.Battlefield.Duplicant.Toughness = 5
+Bot1.Battlefield.Duplicant.Subtypes = Cat; Shapeshifter

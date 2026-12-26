@@ -6,7 +6,8 @@
 //! Every such set comes through `chosen`: turn order is the core's, whatever order the objects are listed in, and the
 //! player's own order is asked only where it could ever be told from another. Nothing of the rules reads the order of two
 //! timestamps but the layers (CR 613.7), the newest maximum hand size (CR 613.11) and the newest of a player's Roles on one
-//! permanent (CR 704.5z). The timestamps of one set are handed out with none between them, so every other effect is older
+//! permanent (CR 704.5z) - and Duplicant, of the cards of one merged permanent it exiled, which asks for that order itself
+//! (`of_exiled`). The timestamps of one set are handed out with none between them, so every other effect is older
 //! than the whole set or newer than the whole set, and two objects of it can be told apart only where:
 //!
 //! - **their own effects meet and don't commute** (`Footprint::against`): the same layer, on one object, one of them not a mere
@@ -46,6 +47,10 @@ const ARRIVE: Words = Words {
 const ATTACH: Words = Words {
     first: "permanent to attach first (where their effects conflict, the last one wins)",
     next: "permanent to attach next (where their effects conflict, the last one wins)",
+};
+const EXILE: Words = Words {
+    first: "card to be exiled first (the last one has the latest timestamp)",
+    next: "card to be exiled next (the last one has the latest timestamp)",
 };
 const TURN: Words = Words {
     first: "permanent to turn over first (where their effects conflict, the last one wins)",
@@ -317,6 +322,28 @@ fn ask(cx: &mut Cx, player: PlayerId, offered: Vec<ObjectId>, words: &'static st
         Some(Answer::Cards(cards)) => cards.first().copied(),
         _ => None,
     })
+}
+
+/// The cards a merged permanent became in exile, given their timestamps in the order `player`, who exiled it, chooses (CR 731.3b):
+/// `Game::order_exiled`. They keep the timestamps they were given together, shared out in that order. A token or a copy of a card ceases
+/// to exist there (CR 111.7), and is in no order anyone can ask.
+pub(crate) fn of_exiled(cx: &mut Cx, player: PlayerId, exiled: &[ObjectId]) -> R<()> {
+    let mut left: Vec<ObjectId> =
+        exiled.iter().copied().filter(|&id| cx.s().obj(id).zone.is(ZoneKind::Exile) && cx.s().obj(id).is_card()).collect();
+    let mut stamps: Vec<u32> = left.iter().map(|&id| cx.s().obj(id).timestamp).collect();
+    stamps.sort_unstable();
+    let mut order = Vec::with_capacity(left.len());
+    while left.len() > 1 {
+        let words = if order.is_empty() { EXILE.first } else { EXILE.next };
+        let Some(next) = ask(cx, player, left.clone(), words)? else { break };
+        left.retain(|&id| id != next);
+        order.push(next);
+    }
+    order.extend(left);
+    for (id, stamp) in order.into_iter().zip(stamps) {
+        cx.st().update_obj(id, |o| o.timestamp = stamp);
+    }
+    Ok(())
 }
 
 /// `chosen` for permanents on the battlefield about to receive a new timestamp together (CR 613.7e-g): `objects` in the order

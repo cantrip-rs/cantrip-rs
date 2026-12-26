@@ -2415,6 +2415,11 @@ pub trait Game: Query {
     /// order, each player's in the order they choose, asked only where it could ever matter
     /// (`cantrip_rules::timestamp_order`). The caller then does it to each in that order.
     fn timestamp_order(&mut self, objects: &[ObjectId], gaining: NewTimestamp) -> Result<Vec<ObjectId>, Suspend>;
+    /// "If a player exiles a merged permanent, that player determines the relative timestamp order of the cards at that time" (CR
+    /// 731.3b, a melded permanent's too): `player` puts the cards of `exiled`, what one such permanent just became, in that order,
+    /// which nothing but an ability that reads it can tell. So an ability that does calls this on what it exiled (Duplicant's "the
+    /// last creature card exiled with it"), and nobody else is asked. Nothing is asked of a single card.
+    fn order_exiled(&mut self, player: PlayerId, exiled: &[ObjectId]) -> Result<(), Suspend>;
     /// Unattaches an Aura or Equipment (CR 701.3d); it stays on the battlefield.
     fn unattach(&mut self, attachment: ObjectId);
     /// Pairs `creature` with `other` (CR 702.95b), as a soulbond ability `player` controls resolves

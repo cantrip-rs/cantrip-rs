@@ -4944,6 +4944,10 @@ impl cantrip_api::Game for Cx<'_> {
         timestamp_order::on_the_battlefield(self, objects, gaining).map_err(|_| Suspend)
     }
 
+    fn order_exiled(&mut self, player: PlayerId, exiled: &[ObjectId]) -> Result<(), Suspend> {
+        timestamp_order::of_exiled(self, player, exiled).map_err(|_| Suspend)
+    }
+
     fn unattach(&mut self, attachment: ObjectId) {
         ops::unattach(self, attachment);
     }
