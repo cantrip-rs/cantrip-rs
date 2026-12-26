@@ -1,0 +1,60 @@
+# "{B}, {T}, Exile X cards from your graveyard: Target creature gets -X/-X until end of turn." Bot1 has three cards in
+# the graveyard in turn 3. X = 2 exiles two cards of the graveyard, none of the hand, and makes Bot2's Hill Giant 1/1
+# for this turn. In turn 4 it is 3/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Taigam, Sidisi's Hand
+Swamp x3
+Memnite
+Ornithopter
+Island
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Taigam, Sidisi's Hand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | Memnite; Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Taigam, Sidisi's Hand.Activate(X: 2; Hill Giant)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Memnite; Island)
+? Exile = Island; Memnite
+? Bot1.Battlefield.Taigam, Sidisi's Hand.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 1
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Graveyard = Black Lotus
