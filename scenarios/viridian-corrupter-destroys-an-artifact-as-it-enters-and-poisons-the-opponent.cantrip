@@ -1,0 +1,61 @@
+# Viridian Corrupter (2/2 infect) is cast on turn 5. Its enters-the-battlefield trigger destroys Bot2's Mox Pearl, one of two artifacts
+# Bot2 has (Mox Jet is the other), so the trigger asks for a target and Bot1 picks the Mox Pearl.
+# On turn 7 the Corrupter attacks unblocked: its 2 infect damage gives Bot2 two poison counters and Bot2's life stays 20.
+
+[Bot1 Deck]
+Forest
+Forest
+Viridian Corrupter
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Viridian Corrupter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Viridian Corrupter > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot2.Poison = 2
+Bot2.Life = 20

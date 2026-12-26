@@ -1,0 +1,22 @@
+# Viridian Corrupter: "destroy target artifact" isn't a choice and names no player. Bot1's Mox Emerald is the only artifact,
+# so it is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Viridian Corrupter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Viridian Corrupter.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mox Emerald; Black Lotus
+Bot1.Battlefield = Viridian Corrupter

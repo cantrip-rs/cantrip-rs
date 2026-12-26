@@ -1,0 +1,11 @@
+{
+  "name": "Viridian Corrupter",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Phyrexian Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhen this creature enters, destroy target artifact.",
+  "keywords": [
+    "Infect"
+  ]
+}
