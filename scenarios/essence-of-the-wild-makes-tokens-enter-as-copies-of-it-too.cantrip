@@ -1,0 +1,43 @@
+# Essence of the Wild says "creatures", tokens included: Dragon Fodder's two Goblins enter as copies of it (CR 614.1c,
+# 707.2), still tokens.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Essence of the Wild
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Essence of the Wild.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Essence of the Wild#3.ManaValue = 6
+Bot1.Battlefield.Essence of the Wild#4 = (absent)
+Bot1.Battlefield.Essence of the Wild#2.Token = true
+Bot1.Battlefield.Essence of the Wild#3.Token = true
+Bot1.Battlefield.Essence of the Wild#3.Power = 6

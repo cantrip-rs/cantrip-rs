@@ -1,0 +1,54 @@
+# A face-down Abzan Guide enters as a copy of Essence of the Wild and stays face down, a nameless 2/2 (CR 708.2, 708.10):
+# with Essence of the Wild's abilities under it, it has no morph, and can't be turned face up for {2}{W}{B}{G}.
+
+[Variant]
+Bot1: hand 16; maximum 30
+
+[Bot1 Deck]
+Gleemox x14
+Essence of the Wild
+Abzan Guide
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Essence of the Wild.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Abzan Guide.Cast(Ability: Morph)
+[Bot1.Main2]
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Green)
+! Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Essence of the Wild.Power = 6

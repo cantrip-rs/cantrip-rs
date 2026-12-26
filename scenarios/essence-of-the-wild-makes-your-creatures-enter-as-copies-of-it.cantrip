@@ -1,0 +1,83 @@
+# Not a choice (CR 614.1c, 707.2): each creature entering under Bot1's control is an Essence of the Wild, and its own
+# "enters" abilities are not there to apply (the rulings). Elvish Visionary draws nothing, Diregraf Ghoul is untapped, and
+# Triskelion has no counters. Sol Ring is no creature, and Bot2's Memnite isn't Bot1's.
+
+[Variant]
+Bot1: hand 21; maximum 30
+
+[Bot1 Deck]
+Gleemox x16
+Essence of the Wild
+Elvish Visionary
+Diregraf Ghoul
+Triskelion
+Sol Ring
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Essence of the Wild.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Essence of the Wild#2.Power = 6
+? Bot1.Battlefield.Essence of the Wild#2.Colors = Green
+? Bot1.Battlefield.Essence of the Wild#2.Subtypes = Avatar
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Essence of the Wild#3.Tapped = false
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#15.Activate(Color: Blue)
+Bot1.Hand.Triskelion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Essence of the Wild#4.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Essence of the Wild#4.Types = Creature
+Bot1.Battlefield.Gleemox#16.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Essence of the Wild#4.ManaValue = 6
+Bot1.Battlefield.Essence of the Wild#5 = (absent)
+Bot1.Battlefield.Sol Ring.Types = Artifact
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Count = 0
