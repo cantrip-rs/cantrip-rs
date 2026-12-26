@@ -1,0 +1,6 @@
+{
+  "name": "Fatal Blow",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature that was dealt damage this turn. It can't be regenerated."
+}
