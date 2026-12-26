@@ -1,0 +1,73 @@
+# Ichormoon Gauntlet: "Planeswalkers you control have '[0]: Proliferate' and '[-12]: Take an extra turn after this
+# one.'" Ugin has 7 loyalty counters and -12 is refused. Each Mox cast puts one more on Ugin and each proliferate
+# another: 9 after turn 1, 11 after turn 3, 12 with the Mox of turn 5, all removed for the extra turn, and turn 6 is
+# Bot1's.
+
+[Bot1 Deck]
+Black Lotus x4
+Ichormoon Gauntlet
+Ugin, the Spirit Dragon
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ugin, the Spirit Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ichormoon Gauntlet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ugin, the Spirit Dragon.Activate(Ability: extra turn; Cost: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Target(Ugin, the Spirit Dragon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ugin, the Spirit Dragon.Counters.Loyalty = 8
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ugin, the Spirit Dragon.Activate(Ability: Proliferate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ugin, the Spirit Dragon)
+? Bot1.Battlefield.Ugin, the Spirit Dragon.Counters.Loyalty = 9
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Target(Ugin, the Spirit Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ugin, the Spirit Dragon.Activate(Ability: Proliferate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ugin, the Spirit Dragon)
+? Bot1.Battlefield.Ugin, the Spirit Dragon.Counters.Loyalty = 11
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Target(Ugin, the Spirit Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ugin, the Spirit Dragon.Activate(Ability: extra turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ugin, the Spirit Dragon = (absent)
+[T6 Bot1.Main1]
+[T7 Bot2.Main1]
+
+[Expect]
+Turn = 7
