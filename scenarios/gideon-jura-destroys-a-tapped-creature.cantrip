@@ -1,0 +1,47 @@
+# -2: Bot2's Hill Giant, tapped from attacking, is destroyed; the untapped Bears are refused. Loyalty 6 -> 4.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon Jura
+Grizzly Bears
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Gideon Jura.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+! Bot1.Battlefield.Gideon Jura.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Destroy target)
+Bot1.Battlefield.Gideon Jura.Activate(Bot2.Battlefield.Hill Giant; Ability: Destroy target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gideon Jura.Counters.Loyalty = 4
+Bot2.Graveyard = Hill Giant
+Bot1.Battlefield.Llanowar Elves.Tapped = true

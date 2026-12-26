@@ -1,0 +1,46 @@
+# 0: a 6/6 Human Soldier, still a planeswalker and without indestructible, until end of turn. Craw Wurm's 6 damage to him is prevented, so he
+# neither dies nor loses loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon Jura
+Island x20
+
+[Bot2 Deck]
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Craw Wurm)
+Bot1.Hand.Gideon Jura.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gideon Jura.Activate(Ability: becomes a 6/6)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon Jura.Power = 6
+? Bot1.Battlefield.Gideon Jura.Toughness = 6
+? Bot1.Battlefield.Gideon Jura.Types = Planeswalker; Creature
+? Bot1.Battlefield.Gideon Jura.Subtypes = Gideon; Human; Soldier
+? Bot1.Battlefield.Gideon Jura.Keywords = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gideon Jura > Bot2)
+Bot2.Block(Craw Wurm > Gideon Jura)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Craw Wurm
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Gideon Jura.Types = Planeswalker
+Bot1.Battlefield.Gideon Jura.Counters.Loyalty = 6
