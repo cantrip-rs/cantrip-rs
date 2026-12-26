@@ -1,0 +1,57 @@
+# Myth Realized: "{W}: Until end of turn, this enchantment becomes a Monk Avatar creature ... 'This creature's power and toughness are each
+# equal to the number of lore counters on it.'" (CR 205.1b, 613.1d, 613.1f, 611.2a, 613.4a.) Myth has two lore counters from two
+# noncreature casts on turn 1. On turn 3 its {W} ability makes it a 2/2 creature, and it has been under Bot1's control since turn 1, so it
+# attacks for 2 (Bot2 at 18).
+
+[Bot1 Deck]
+Myth Realized
+Plains
+Mox Ruby
+Mox Emerald
+Forest x12
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Myth Realized.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myth Realized.Counters.Lore = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Myth Realized.Activate(Ability: Until end of turn)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myth Realized.Power = 2
+? Bot1.Battlefield.Myth Realized.Toughness = 2
+Bot1.Attack(Myth Realized > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Myth Realized.Counters.Lore = 2
+Bot1.Battlefield.Myth Realized.Power = 2
+Bot1.Battlefield.Myth Realized.Toughness = 2
