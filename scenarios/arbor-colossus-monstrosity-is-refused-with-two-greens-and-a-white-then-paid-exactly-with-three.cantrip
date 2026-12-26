@@ -1,0 +1,91 @@
+# Arbor Colossus ({2}{G}{G}{G}, 6/6 reach; monstrosity {3}{G}{G}{G}). Turn 5 the cast is paid exactly with three Forests, Mox Jet and Mox Ruby
+# (pool empty); Mox Pearl is cast then. On turn 7 Sol Ring (drawn turn 3) is cast with one Forest's green, and the Sol Ring then taps for two
+# colourless. Two more Forests and Jet, Ruby and Pearl add eight mana with only two greens and one white. Monstrosity {3}{G}{G}{G} is refused for
+# colour. A mutant asking for {3}{G}{G}{W} would accept that pool, so this scenario kills it. Turn 9: three Forests, Jet, Ruby and Pearl pay
+# exactly six; the pool is empty and the Colossus becomes a 9/9 with three counters and reach.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Arbor Colossus
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Arbor Colossus.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arbor Colossus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Arbor Colossus.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Arbor Colossus.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arbor Colossus.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Arbor Colossus.Power = 9
+Bot1.Battlefield.Arbor Colossus.Toughness = 9
+Bot1.Battlefield.Arbor Colossus.Monstrous = true
+Bot1.Battlefield.Arbor Colossus.Keywords = Reach
+Bot1.Mana =

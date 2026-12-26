@@ -1,0 +1,86 @@
+# Arbor Colossus ({2}{G}{G}{G}, 6/6 reach): on turn 5 Bot1 has two Forests, Mox Jet and Mox Ruby in the pool (four mana, one short of five) and
+# no third Forest yet: the cast is refused. Forest three is then played and the cast is paid exactly with five. On turn 7 monstrosity
+# ({3}{G}{G}{G}) is refused with the five sources on the battlefield (one short). Mox Pearl is cast and the ability is paid exactly with six.
+# It becomes monstrous (9/9) and its trigger destroys Bot2's Aerial Doombot, the only creature with flying an opponent controls.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Arbor Colossus
+Island x10
+
+[Bot2 Deck]
+Island
+Aerial Doombot
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Aerial Doombot.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Arbor Colossus.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arbor Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Arbor Colossus.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Arbor Colossus.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Arbor Colossus.Monstrous = true
+
+[Expect]
+Bot1.Battlefield.Arbor Colossus.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Arbor Colossus.Power = 9
+Bot1.Battlefield.Arbor Colossus.Toughness = 9
+Bot1.Battlefield.Arbor Colossus.Keywords = Reach
+Bot2.Graveyard = Aerial Doombot; Island
+Bot2.Battlefield = Island
+Bot1.Mana =
