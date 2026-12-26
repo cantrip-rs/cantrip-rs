@@ -3056,6 +3056,23 @@ impl<'a> Cx<'a> {
         start
     }
 
+    /// The natural result of `dice` dice `player` rolls, all but the highest ignored, with the dice an effect has them roll besides
+    /// (CR 706.6, `static_rules::extra_dice`). An ignored roll never happened, so only this one is ever recorded.
+    fn highest_rolled(&mut self, player: PlayerId, sides: u32, dice: u32) -> u32 {
+        let extra = static_rules::extra_dice(self, self.cards(), player);
+        (0..dice + extra).map(|_| self.roll_face(sides)).max().expect("one die at least is rolled")
+    }
+
+    /// What the die `player` rolled, which shows `natural`, shows once they have had it rolled again (`rerolls`). The die rolled
+    /// again was not rolled before (CR 706.2b, 706.6), so nothing sees the first result; rolling it again is a roll of one die, which
+    /// an effect that has them roll more dice applies to as well (CR 614.1a).
+    fn rerolled(&mut self, player: PlayerId, sides: u32, mut natural: u32) -> u32 {
+        while self.rerolls(player, natural) {
+            natural = self.highest_rolled(player, sides, 1);
+        }
+        natural
+    }
+
     /// Whether `player` has the die they just rolled, which shows `natural`, rolled again (`CardDef::rerolls`): "once each turn, you
     /// may pay [cost] to reroll one or more dice you rolled". Each such ability not yet used this turn asks once, in timestamp
     /// order, before any modifier and before the roll is recorded, so what triggers on a roll sees only the last one. With a
@@ -4710,13 +4727,8 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn roll_and_keep_highest(&mut self, player: PlayerId, sides: u32, dice: u32, modifier: i32) -> Roll {
         debug_assert!(dice > 0, "an effect that rolls no dice rolls nothing");
-        // An ignored roll never happened (CR 706.6): only the die that counts is recorded, and only it can trigger anything.
-        let extra = static_rules::extra_dice(self, self.cards(), player);
-        let mut natural = (0..dice + extra).map(|_| self.roll_face(sides)).max().expect("one die at least is rolled");
-        // A die rolled again was not rolled before (CR 706.2b, 706.6): nothing sees the first result.
-        while self.rerolls(player, natural) {
-            natural = self.roll_face(sides);
-        }
+        let natural = self.highest_rolled(player, sides, dice);
+        let natural = self.rerolled(player, sides, natural);
         let result = self.modified_result(player, natural as i32 + modifier);
         self.emit(Event::DieRolled { player, sides: sides as u8, natural: natural as u8, result });
         self.end_effects_until_rolled(result);

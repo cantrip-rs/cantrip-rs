@@ -1,0 +1,58 @@
+# Monitor Monitor rerolls with Barbarian Class: "If you would roll one or more dice, instead roll that many dice plus one and ignore
+# the lowest roll" is of the reroll too (CR 614.1a, 706.6). The Pouch's d20 is a 2 and a 3; Bot1 pays {1} to reroll the 3, the only die
+# rolled, and rolls a 5 and a 15, of which the 15 counts.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Dice]
+2; 3; 5; 15
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Barbarian Class
+Monitor Monitor
+Component Pouch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barbarian Class.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monitor Monitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = d20: 15
+
+[Expect]
+Bot1.Battlefield.Component Pouch.Counters.Component = 2
