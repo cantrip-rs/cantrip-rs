@@ -3119,6 +3119,13 @@ pub fn scry_then_draw<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Res
     draw(g, item, 1)
 }
 
+/// "Scry N, then draw two cards" (CR 701.22, 121.1): `scry_then_draw` with two cards drawn. Foresee (four), Arwen's Gift and Behold the
+/// Multiverse (two) print it.
+pub fn scry_then_draw_two<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    scry(g, item, N)?;
+    draw(g, item, 2)
+}
+
 /// "Look at the top three cards of your library, then put them back in any order. You may shuffle. Draw a card." (CR 701.24,
 /// 121.1): the cards looked at are put back by the player in any order (`DistributeCards` with the whole library top as the
 /// destination), and the player may shuffle instead; the draw comes last. Ponder and Pondering Mage print it.
@@ -3195,6 +3202,12 @@ pub fn scry_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// Starfish ("{T}: Scry 1"), Geist of the Archives (at your upkeep) and Reaper of the Wilds (another creature dies) print it.
 pub fn scry_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     scry(g, item, 1)
+}
+
+/// "If it's your turn, scry 2" (CR 701.22, 608.2c): asked as the spell resolves, of the player who controls it, so it is no scry on
+/// another player's turn. Fated Conflagration, Fated Infatuation, Fated Intervention, Fated Retribution and Fated Return end with it.
+pub fn scry_two_if_its_your_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if g.state().turn.active == item.controller { scry_two(g, item) } else { Ok(()) }
 }
 
 /// "Flip a coin until you lose a flip" (CR 705.1, 705.2) for the ability's controller: the controller flips one coin after another
@@ -3408,6 +3421,14 @@ pub fn each_opponent_discards_a_card_and_those_who_cant(g: &mut dyn Game, item: 
 pub fn damage_first_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::damage_target(g, item, 0, N);
     Ok(())
+}
+
+/// "[Source] deals D damage to target [thing]. Scry N" (CR 120.3, 701.22, 608.2c): the damage, then the scry, which follows whatever
+/// became of the damage (prevented, or none of it lethal). A spell or ability whose only target is illegal on resolution does neither
+/// (CR 608.2b). Bolt of Keranos and Fateful End (three, scry one) and Iron Fist Pulverizer (two, scry one) print it.
+pub fn damage_first_target_then_scry<const D: u32, const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    damage_first_target::<D>(g, item)?;
+    scry(g, item, N)
 }
 
 /// "Whenever [some number of things happen], [source] deals that much damage to [target]" (CR 120.3, 603.2c): the number the trigger
@@ -3881,6 +3902,14 @@ pub fn destroy_first_target_no_regen(g: &mut dyn Game, item: &StackItem) -> Resu
 pub fn destroy_first_target_and_gain_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     destroy_first_target(g, item)?;
     gain_life(g, item, N)
+}
+
+/// "Destroy target [thing]. Scry N" (CR 701.8, 701.22, 608.2c): the scry follows whether or not the target was destroyed (indestructible,
+/// regenerated); with its only target illegal the spell does neither (CR 608.2b). Get the Point and Expose to Daylight (one), Guiding
+/// Bolt and Artisan's Sorrow (two) print it.
+pub fn destroy_first_target_then_scry<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    destroy_first_target(g, item)?;
+    scry(g, item, N)
 }
 
 const MAY_DESTROY_TARGET: Question = Question::new("Destroy", "destroy the targeted permanent?", "", "Destroy it", "Don't destroy");

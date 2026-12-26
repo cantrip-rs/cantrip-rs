@@ -774,6 +774,9 @@ pub static GREEN_CENTAUR: CardDef = CardDef {
     ..token!(Centaur)
 };
 
+/// The 3/3 green Centaur enchantment creature token (CR 111.1, 111.4). Fated Intervention and Pheres-Band Raiders make it.
+pub static CENTAUR_ENCHANTMENT: CardDef = CardDef { types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]), ..GREEN_CENTAUR };
+
 /// The 3/2 colorless Vehicle artifact token with crew 1 (CR 111, 301.7, 702.122). Chandra, Spark Hunter and Mu Yanling, Wind Rider
 /// make it.
 pub static VEHICLE_CREW_1: CardDef = CardDef {
