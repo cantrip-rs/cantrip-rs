@@ -701,6 +701,25 @@ pub fn damage_the_player_or_planeswalker_attacked(g: &mut dyn Game, source: Obje
     }
 }
 
+/// "[This permanent] deals 1 damage to the player or planeswalker [that creature is] attacking" for a trigger about the creature that
+/// attacked (`StackItem::subject`): the ability's source deals the damage, to what that creature is attacking as the ability resolves,
+/// or was attacking last if it has left combat (`attacked_target`, CR 508.5, 608.2h). Cavalcade of Calamity, Raid Bombardment and
+/// Hellrider print it.
+pub fn creature_deals_to_what_it_attacks(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(attacker) = item.subject {
+        let attacked = attacked_target(g, attacker);
+        damage_the_player_or_planeswalker_attacked(g, item.object, attacked, 1);
+    }
+    Ok(())
+}
+
+/// "Whenever one or more creatures attack, ... those creatures" (CR 508.1m, 603.2): the creatures declared as attackers, fixed as the
+/// ability triggers (`TriggeredDef::members_of`, read back with `Game::event_objects`), so one put onto the battlefield attacking
+/// afterwards is not among them (CR 508.4) and one removed from combat still is. Champions from Beyond and Lightmine Field print it.
+pub fn declared_attackers(q: &dyn Query, _: Target) -> Vec<ObjectId> {
+    q.state().attackers.iter().map(|a| a.id).collect()
+}
+
 /// "Choose target [compel target]. That creature attacks this turn if able. Destroy it at the beginning of the next end step if
 /// it didn't attack this turn." as an ability's effect, over `COMPEL_TARGET`. Nettling Imp and Norritt print it.
 pub fn compel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
