@@ -1,0 +1,43 @@
+# Fated Conflagration on Bot2's turn 2: Fortress Crab (1/6) is dealt exactly 5 damage and lives. It is not Bot1's turn, so Bot1
+# does not scry (CR 608.2c).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Fated Conflagration
+Island x4
+Forest
+Plains
+Island x11
+
+[Bot2 Deck]
+Island
+Black Lotus
+Fortress Crab
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Fortress Crab.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fated Conflagration.Cast(Fortress Crab)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Battlefield.Fortress Crab.Damage = 5
+Bot1.Library.Top = Forest

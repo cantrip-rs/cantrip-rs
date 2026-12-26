@@ -1,0 +1,41 @@
+# Fated Conflagration may target a planeswalker: 5 damage removes the five loyalty counters of Bot2's Narset, Parter of Veils (CR
+# 120.3c), and she is put into the graveyard (CR 704.5i). On Bot2's turn 2 nothing is scried.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Fated Conflagration
+Island x4
+Forest
+Plains
+Island x11
+
+[Bot2 Deck]
+Island
+Black Lotus
+Narset, Parter of Veils
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fated Conflagration.Cast(Narset, Parter of Veils)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Graveyard = Narset, Parter of Veils; Black Lotus
+Bot1.Library.Top = Forest
