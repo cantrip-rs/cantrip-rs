@@ -1,0 +1,31 @@
+# Baloth Gorger {2}{G}{G} kicked for {4}, all eight mana: it enters with three +1/+1 counters (CR 702.33d, 614.1c), a 7/7.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald x2
+Baloth Gorger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Baloth Gorger.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Baloth Gorger.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Baloth Gorger.Power = 7
+Bot1.Battlefield.Baloth Gorger.Toughness = 7
+Bot1.Battlefield.Baloth Gorger.Keywords = (absent)
