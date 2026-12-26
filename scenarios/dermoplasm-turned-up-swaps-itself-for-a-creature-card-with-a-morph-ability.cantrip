@@ -1,0 +1,40 @@
+# Dermoplasm turned face up for {2}{U}{U}: of Abzan Guide (morph), Ire Shaman (megamorph is a morph ability, CR 702.37b)
+# and Grizzly Bears, only the first two may be put onto the battlefield. Bot1 puts the Ire Shaman there face up - a 2/1,
+# and not turned face up, so its trigger is not for this - and the Dermoplasm returns to hand.
+
+[Bot1 Deck]
+Black Lotus
+Dermoplasm
+Mox Sapphire
+Black Lotus
+Abzan Guide
+Ire Shaman
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Dermoplasm.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Abzan Guide; Ire Shaman)
+Bot1.Choose(Ire Shaman)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Ire Shaman; Mox Sapphire
+Bot1.Battlefield.Ire Shaman.Power = 2
+Bot1.Battlefield.Ire Shaman.FaceDown = (absent)
+Bot1.Hand = Abzan Guide; Dermoplasm; Grizzly Bears; Island

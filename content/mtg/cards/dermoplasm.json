@@ -1,0 +1,11 @@
+{
+  "name": "Dermoplasm",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nMorph {2}{U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you may put a creature card with a morph ability from your hand onto the battlefield face up. If you do, return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
