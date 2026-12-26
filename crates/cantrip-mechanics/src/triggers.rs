@@ -6008,3 +6008,19 @@ pub fn is_final_chapter_ability_of_a_saga_you_control(q: &dyn Query, me: &Asker,
 
 pub const FINAL_CHAPTER_ABILITY_OF_YOUR_SAGA_RESOLVES: Trigger =
     when_asked(EventMask::RESOLVED, final_chapter_ability_of_a_saga_you_control_resolves);
+
+/// "Whenever a permanent you control becomes the target of a spell or ability an opponent controls" (CR 115.1, 603.2): any permanent
+/// on the battlefield, not only a creature (the creature-only trigger is `YOUR_CREATURE_TARGETED_BY_AN_OPPONENT`), which is the
+/// trigger's subject. Battle Mammoth and Mila, Crafty Companion print it.
+pub fn permanent_you_control_targeted_by_an_opponent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameTarget { target: Target::Object(t), controller, .. }
+            if q.state().opponents(me.controller).any(|p| p == *controller)
+                && q.is_on_battlefield(*t)
+                && q.controller(*t) == me.controller =>
+        {
+            Fired::about(Target::Object(*t))
+        }
+        _ => None,
+    }
+}
