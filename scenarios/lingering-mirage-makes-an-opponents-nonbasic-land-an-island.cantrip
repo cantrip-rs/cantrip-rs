@@ -1,0 +1,36 @@
+# Lingering Mirage on Bot2's Darksteel Citadel: the land loses the abilities of its rules text (CR 305.7), so it taps for {U}
+# and not for {C}, and it is still an artifact. Bot2's Memnite, not a land, is refused as a target.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Lingering Mirage
+Island x20
+
+[Bot2 Deck]
+Darksteel Citadel
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Lingering Mirage.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Lingering Mirage.Cast(Bot2.Battlefield.Darksteel Citadel)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Darksteel Citadel.Activate(Ability: Add {C})
+Bot2.Battlefield.Darksteel Citadel.Activate
+? Bot2.Mana = {U}
+
+[Expect]
+Bot2.Battlefield.Darksteel Citadel.Subtypes = Island
+Bot1.Battlefield.Lingering Mirage.AttachedTo = Darksteel Citadel
