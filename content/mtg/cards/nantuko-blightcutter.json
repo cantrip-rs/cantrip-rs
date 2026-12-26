@@ -1,0 +1,8 @@
+{
+  "name": "Nantuko Blightcutter",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Insect Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from black\nThreshold — This creature gets +1/+1 for each black permanent your opponents control as long as there are seven or more cards in your graveyard."
+}

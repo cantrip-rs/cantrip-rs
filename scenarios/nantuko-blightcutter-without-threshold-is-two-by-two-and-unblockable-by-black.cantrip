@@ -1,0 +1,95 @@
+# Nantuko Blightcutter: without threshold it is 2/2 (the opposing-black bonus needs seven cards in the graveyard, CR 207.2c). Opt
+# stays in hand, so the graveyard is six. Protection from black (CR 702.16a, 702.16b) is printed, so the Cabal Initiate's block is
+# refused on turn 7 at any graveyard size and the Blightcutter's 2 damage reaches Bot2 (20 -> 18).
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Opt
+Nantuko Blightcutter
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Island
+Forest
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Cabal Initiate
+Swamp
+Island
+Island
+Island
+Island
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Cabal Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nantuko Blightcutter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nantuko Blightcutter.Power = 2
+? Bot1.Battlefield.Nantuko Blightcutter.Toughness = 2
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Nantuko Blightcutter > Bot2)
+! Bot2.Block(Cabal Initiate > Nantuko Blightcutter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
