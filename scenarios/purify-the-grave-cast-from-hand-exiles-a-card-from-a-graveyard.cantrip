@@ -1,0 +1,42 @@
+# Purify the Grave, {W} instant: Dream Twist mills three Islands from Bot2's library on turn 3. On turn 5 Mox Pearl pays {W} and Purify the
+# Grave exiles one of them (CR 701.13 exile). Dream Twist and Purify the Grave go to Bot1's graveyard.
+
+[Bot1 Deck]
+Purify the Grave
+Dream Twist
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dream Twist.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Purify the Grave.Cast(Bot2.Graveyard.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Island; Island
+? Exile = Island
+? Bot1.Graveyard = Purify the Grave; Dream Twist
+
+[Expect]
+Bot2.Graveyard = Island; Island
+Exile = Island
+Bot1.Graveyard = Purify the Grave; Dream Twist

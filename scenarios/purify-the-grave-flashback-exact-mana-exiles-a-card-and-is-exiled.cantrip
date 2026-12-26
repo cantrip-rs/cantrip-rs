@@ -1,0 +1,47 @@
+# Purify the Grave, cast from hand on turn 3 (exiling one of the three Islands Dream Twist milled), is flashed back on turn 5 for exactly {W}:
+# Mox Pearl is the only source tapped. A second Island is exiled and Purify the Grave is then exiled too, leaving one Island in Bot2's graveyard.
+
+[Bot1 Deck]
+Purify the Grave
+Dream Twist
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dream Twist.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Purify the Grave.Cast(Bot2.Graveyard.Island)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Purify the Grave.Cast(Bot2.Graveyard.Island; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 1
+? Exile.Count = 3
+? Bot1.Graveyard.Count = 1
+
+[Expect]
+Bot2.Graveyard = Island
+Exile = Island; Island; Purify the Grave
+Bot1.Graveyard = Dream Twist
