@@ -1,0 +1,45 @@
+# Casting it reveals the top fourteen cards: The Ninth Doctor, The Tenth Doctor and another Fourteenth go to the graveyard,
+# the rest to the bottom (CR 701.20a), so the Hill Giant that was fifteenth, next to last there, is drawn on turn 3. It
+# enters as a copy of The Tenth Doctor with haste until end of turn, a haste that is no part of the copy: on turn 3 it is
+# gone.
+
+[Bot1 Deck]
+Gleemox x3
+The Fourteenth Doctor
+Memnite
+Island x2
+The Ninth Doctor
+Bear Cub
+The Tenth Doctor
+The Fourteenth Doctor
+Island x10
+Hill Giant
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.The Fourteenth Doctor.Cast
+Bot1.Accept
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(The Tenth Doctor)
+[Bot1.Main2]
+? Bot1.Revealed = The Ninth Doctor; Bear Cub; The Tenth Doctor; The Fourteenth Doctor; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+? Bot1.Graveyard = The Fourteenth Doctor; The Tenth Doctor; The Ninth Doctor
+? Bot1.Battlefield.The Tenth Doctor.Power = 3
+? Bot1.Battlefield.The Tenth Doctor.Toughness = 5
+? Bot1.Battlefield.The Tenth Doctor.Keywords = Haste
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.The Tenth Doctor.Keywords = (absent)
+Bot1.Hand = Hill Giant; Island; Island

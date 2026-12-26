@@ -1,0 +1,45 @@
+# "Put there from your library this turn", however it was: Entomb put The Ninth Doctor there on turn 1, so on turn 3 it
+# can't be chosen, and The Tenth Doctor, entombed on turn 3, can, as can the Fourteenth just revealed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Entomb x2
+The Fourteenth Doctor
+Island
+The Fourteenth Doctor
+Island x14
+The Ninth Doctor
+The Tenth Doctor
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(The Ninth Doctor)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(The Tenth Doctor)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.The Fourteenth Doctor.Cast
+Bot1.Accept
+! Bot1.Target(The Ninth Doctor)
+Bot1.Target(The Tenth Doctor)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.The Tenth Doctor.Keywords = Haste

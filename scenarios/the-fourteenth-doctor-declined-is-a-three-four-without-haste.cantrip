@@ -1,0 +1,30 @@
+# "You may ... If you do": Bot1 declines to copy The Ninth Doctor, and The Fourteenth Doctor is itself, a 3/4 with no haste.
+
+[Bot1 Deck]
+Gleemox x3
+The Fourteenth Doctor
+Island x3
+Island
+The Ninth Doctor
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.The Fourteenth Doctor.Cast
+Bot1.Decline
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = The Ninth Doctor
+Bot1.Battlefield.The Fourteenth Doctor.Power = 3
+Bot1.Battlefield.The Fourteenth Doctor.Toughness = 4
+Bot1.Battlefield.The Fourteenth Doctor.Keywords = (absent)
