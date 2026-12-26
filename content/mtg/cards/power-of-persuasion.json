@@ -1,0 +1,6 @@
+{
+  "name": "Power of Persuasion",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose target creature an opponent controls, then roll a d20.\n1—9 | Return it to its owner's hand.\n10—19 | Its owner puts it on their choice of the top or bottom of their library.\n20 | Gain control of it until the end of your next turn."
+}
