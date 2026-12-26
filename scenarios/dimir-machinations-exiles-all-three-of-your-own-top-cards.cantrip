@@ -1,0 +1,27 @@
+# Dimir Machinations at its caster: "any number of those cards" is all three, so Counterspell, Opt and Shock are exiled and
+# Mountain, fourth from the top, is next.
+
+[Bot1 Deck]
+Dimir Machinations
+Black Lotus
+Island x5
+Counterspell
+Opt
+Shock
+Mountain
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dimir Machinations.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Counterspell; Opt; Shock)
+
+[Expect]
+Exile = Counterspell; Opt; Shock
+Bot1.Library = Mountain; Island
