@@ -1,0 +1,66 @@
+# Viral Drake (1/4 flying infect) is cast on turn 3. Bot2 casts Ichorclaw Myr (1/1 infect) on turn 4, and on turn 6 the Myr attacks Bot1.
+# The Drake blocks: the Myr is blocked, so it is 3/3, and its 3 infect damage puts three -1/-1 counters on the Drake, which is -2/1.
+# The Drake's 1 infect damage puts one -1/-1 counter on the 3/3 Myr, which survives as a 2/2. Neither player gets poison.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Swamp
+Swamp
+Viral Drake
+Swamp x20
+
+[Bot2 Deck]
+Ichorclaw Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Viral Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Ichorclaw Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Ichorclaw Myr > Bot1)
+Bot1.Block(Viral Drake > Ichorclaw Myr)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Viral Drake.Power = -2
+Bot1.Battlefield.Viral Drake.Toughness = 1
+Bot1.Poison = 0
+Bot2.Poison = 0
+Bot1.Life = 20

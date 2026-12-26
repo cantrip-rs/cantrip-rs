@@ -1,0 +1,57 @@
+# Viral Drake ({3}{U}, 1/4 flying infect) is cast on turn 3 with Mox Sapphire, Mox Pearl, Mox Jet and two Swamps. On turn 5 Bot1 taps
+# Mox Sapphire, its only blue source, for no use, then attacks with the Drake alone: Bot2 has no creature, so 1 infect damage is
+# 1 poison counter. In the second main phase Bot1 has three Swamps, Mox Jet and Mox Pearl untapped: five mana, enough for {3}{B}.
+# The proliferate cost is {3}{U}, so the ability is refused (Mana: short) and Bot2 keeps its one poison counter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Swamp
+Swamp
+Viral Drake
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Viral Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Viral Drake > Bot2)
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Viral Drake.Activate(Mana: short)
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 20
+Bot1.Battlefield.Viral Drake.Power = 1
+Bot1.Battlefield.Viral Drake.Toughness = 4
