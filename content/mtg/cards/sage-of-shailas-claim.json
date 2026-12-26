@@ -1,0 +1,8 @@
+{
+  "name": "Sage of Shaila's Claim",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you get {E}{E}{E} (three energy counters)."
+}
