@@ -1,0 +1,7 @@
+{
+  "name": "Rowan, Fearless Sparkmage",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Planeswalker — Rowan",
+  "loyalty": 5,
+  "oracleText": "+1: Up to one target creature gets +3/+0 and gains first strike until end of turn.\n−2: Rowan deals 1 damage to each of up to two target creatures. Those creatures can't block this turn.\n−9: Gain control of all creatures until end of turn. Untap them. They gain haste until end of turn."
+}
