@@ -1,0 +1,6 @@
+{
+  "name": "Crush of Wurms",
+  "manaCost": "{6}{G}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Create three 6/6 green Wurm creature tokens.\nFlashback {9}{G}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
