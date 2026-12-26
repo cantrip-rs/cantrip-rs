@@ -1,0 +1,40 @@
+# Canopy Claws, {G}: with only Mox Ruby (no green) it is not offered against Bot2's Ornithopter (wrong colour, CR 601.2f-h). Mox Emerald is
+# cast then, and Canopy Claws is still refused against Bot2's Island, which is not a creature (target filter, CR 115.1). Bot1's own
+# Ornithopter is a legal target: it loses flying, and Bot2's keeps it.
+
+[Bot1 Deck]
+Canopy Claws
+Mox Emerald
+Mox Ruby
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Canopy Claws.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Canopy Claws.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Canopy Claws.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Island
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Canopy Claws
+Bot1.Battlefield.Ornithopter.Keywords = (absent)
+Bot2.Battlefield.Ornithopter.Keywords = Flying

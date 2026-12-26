@@ -1,0 +1,6 @@
+{
+  "name": "Canopy Claws",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Target creature loses flying until end of turn.\nFlashback {G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

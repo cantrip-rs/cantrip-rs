@@ -1,0 +1,36 @@
+# Canopy Claws, {G} instant: Bot2's Ornithopter has flying until Canopy Claws resolves on turn 3 (CR 611.2a, until end of turn). Mox Emerald
+# pays {G}. Canopy Claws goes to Bot1's graveyard, and the Ornithopter has flying again on turn 4.
+
+[Bot1 Deck]
+Canopy Claws
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Hand.Canopy Claws.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Keywords = (absent)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Canopy Claws
+Bot2.Battlefield = Ornithopter; Island

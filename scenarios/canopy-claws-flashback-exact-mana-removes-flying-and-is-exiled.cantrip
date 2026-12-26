@@ -1,0 +1,42 @@
+# Canopy Claws, cast from hand on turn 3 (removing flying from Bot2's Ornithopter until end of turn), is flashed back on turn 5 for exactly
+# {G}: Mox Emerald is the only source tapped. The Ornithopter loses flying again, and Canopy Claws is exiled.
+
+[Bot1 Deck]
+Canopy Claws
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Canopy Claws.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Canopy Claws.Cast(Bot2.Battlefield.Ornithopter; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Keywords = (absent)
+
+[Expect]
+Exile = Canopy Claws
+Bot2.Battlefield = Ornithopter; Island; Island
