@@ -1,0 +1,45 @@
+# Catastrophe ({4}{W}{W}) is refused on turn 5 with six mana that has no white: Black Lotus (BBB) and three Mountains (RRR) cannot pay {W}{W}
+# (CR 601.2h). Bot2's Memnite is untouched and Catastrophe stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Catastrophe
+Mountain x3
+Island x8
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Catastrophe.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Count = 3

@@ -1,0 +1,61 @@
+# Catastrophe, all lands: "Creatures destroyed this way can't be regenerated" (CR 701.19c) reaches a land that is also a
+# creature and no other land. Dryad Arbor (a creature) has a regeneration shield from Death Ward and is destroyed; Seat of
+# the Synod (no creature) has one from Welding Jar and regenerates, so it is tapped and stays (CR 701.19a).
+
+[Bot1 Deck]
+Black Lotus
+Catastrophe
+Plains x3
+Island x20
+
+[Bot2 Deck]
+Dryad Arbor
+Seat of the Synod
+Mox Pearl
+Welding Jar
+Death Ward
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Welding Jar.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Seat of the Synod.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Catastrophe.Cast
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Seat of the Synod)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Death Ward.Cast(Bot2.Battlefield.Dryad Arbor)
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Destroy all lands)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Seat of the Synod
+Bot2.Battlefield.Seat of the Synod.Tapped = true
+Bot2.Graveyard = Dryad Arbor; Death Ward; Welding Jar
+Bot1.Battlefield.Count = 0

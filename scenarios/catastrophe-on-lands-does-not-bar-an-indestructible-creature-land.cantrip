@@ -1,0 +1,63 @@
+# Catastrophe, all lands: only creatures destroyed this way can't be regenerated. Darksteel Citadel, a 5/5 creature through
+# Ensoul Artifact, is indestructible, so it isn't destroyed this way (CR 702.12b). Later that turn Shadowspear takes its
+# indestructible away and Bot1 casts Disenchant on it: Welding Jar's shield regenerates it (CR 701.19a).
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Pearl
+Catastrophe
+Shadowspear
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Darksteel Citadel
+Black Lotus
+Ensoul Artifact
+Welding Jar
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shadowspear.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ensoul Artifact.Cast(Bot2.Battlefield.Darksteel Citadel)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Catastrophe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Destroy all lands)
+? Bot2.Battlefield.Darksteel Citadel.Power = 5
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shadowspear.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Darksteel Citadel)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Darksteel Citadel; Ensoul Artifact
+Bot2.Battlefield.Darksteel Citadel.Tapped = true

@@ -1,0 +1,54 @@
+# Catastrophe ({4}{W}{W}), "destroy all lands": on turn 5 Bot1 pays with Lotus (WWW) and three Plains. Every land is destroyed,
+# Bot1's and Bot2's (Forest), while both Memnites survive (CR 701.8a);
+# Bot1 chooses as the spell resolves (CR 608.2d). The other choice is in catastrophe-destroys-all-creatures-and-keeps-lands.cantrip.
+
+[Bot1 Deck]
+Black Lotus
+Catastrophe
+Memnite
+Plains x3
+Island x8
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Catastrophe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Destroy all lands)
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Plains = (absent)
+Bot2.Battlefield.Forest = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1

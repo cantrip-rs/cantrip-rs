@@ -1,0 +1,6 @@
+{
+  "name": "Catastrophe",
+  "manaCost": "{4}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all lands or all creatures. Creatures destroyed this way can't be regenerated."
+}

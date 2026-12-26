@@ -1,0 +1,48 @@
+# Catastrophe: "Creatures destroyed this way can't be regenerated" (CR 701.19c). Bot2 answers with Welding Jar, which gives
+# Memnite a regeneration shield. As the spell resolves Bot1 chooses the creatures (CR 608.2d), and Memnite is destroyed all
+# the same.
+
+[Bot1 Deck]
+Black Lotus
+Catastrophe
+Plains x3
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Memnite
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Catastrophe.Cast
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Destroy all creatures)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite; Welding Jar
+Bot1.Battlefield = Plains; Plains; Plains

@@ -1,0 +1,59 @@
+# Catastrophe, all lands: only "creatures destroyed this way can't be regenerated" (CR 701.19c). Memnite is no land, so it isn't
+# destroyed and keeps the regeneration shield Welding Jar gave it in response. Lightning Bolt the same turn would destroy it, and
+# it regenerates: tapped and still there (CR 701.19a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Catastrophe
+Lightning Bolt
+Plains x3
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Memnite
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Catastrophe.Cast
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Destroy all lands)
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Graveyard = Welding Jar
+Bot1.Battlefield = Mox Ruby
