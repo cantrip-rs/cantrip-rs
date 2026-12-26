@@ -25,7 +25,10 @@ pub fn one_target(g: &mut dyn Game, player: PlayerId, source: ObjectId, candidat
 /// cards to show, even when none of them may be chosen (seeing them is part of the effect: Duress); a caller with nothing
 /// to show asks nothing. The cards chosen come back in the order chosen; none when the choice is a discard or sacrifice the
 /// player can't be made to make (CR 101.2), or of an exact count (`select::exactly`) there is no longer enough for, a player having
-/// left the game as it was asked (CR 800.4a): "you may tap two ... If you do" is then not done (CR 118.3).
+/// left the game as it was asked (CR 800.4a): "you may tap two ... If you do" is then not done (CR 118.3). With nobody gone, an
+/// exact count the cards never had enough for takes as many as it can (CR 101.3, 609.3), so fewer cards may come back than it
+/// names, or none ("return a green creature you control", with none); none of cards every player sees is not asked. An offer
+/// ("you may ... If you do") therefore sees that there are enough before it is made.
 pub fn select(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Purpose, cards: Vec<ObjectId>, rule: Selection) -> Result<Vec<ObjectId>, Suspend> {
     if cards.is_empty() {
         return Ok(Vec::new());

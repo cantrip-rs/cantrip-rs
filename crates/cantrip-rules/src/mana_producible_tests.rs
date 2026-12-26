@@ -926,7 +926,11 @@ fn chosen_order_mana(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<
     let Answer::Cards(chosen) = g.ask(item.controller, RequestKind::ChooseCards {
         source: item.object, purpose: Purpose::ReturnToHand, cards, rule: Box::new(Selection::new(Count::Exactly(2))),
     })? else { unreachable!() };
-    if g.chars(chosen[0]).colors.has(Color::Green) && g.chars(chosen[1]).colors.has(Color::Red) {
+    // With one card in the graveyard, only that one is chosen (CR 609.3).
+    if let [first, second] = chosen[..]
+        && g.chars(first).colors.has(Color::Green)
+        && g.chars(second).colors.has(Color::Red)
+    {
         g.add_mana(item.controller, Mana::W, 1);
     }
     Ok(())

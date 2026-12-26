@@ -38,7 +38,8 @@ use cantrip_api::*;
 
 pub use cantrip_api::select::{Count, Part, Selection};
 
-/// Exactly `n` cards ("discard two cards").
+/// Exactly `n` cards ("discard two cards"). Where an effect that resolves asks it and the rule lets no `n` be chosen, as many as
+/// can be are (CR 101.3, 609.3; `choose::select`); a cost is not paid in part (CR 118.3).
 pub const fn exactly(n: u32) -> Count {
     Count::Exactly(n)
 }

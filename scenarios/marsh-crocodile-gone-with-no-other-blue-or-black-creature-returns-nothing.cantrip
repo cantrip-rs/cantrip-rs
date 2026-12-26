@@ -1,5 +1,5 @@
 # Marsh Crocodile's first ability resolves with the Crocodile itself already back in hand (Unsummon in response) and no other blue or black creature:
-# Bot1 returns nothing (CR 101.3), and its red Raging Goblin stays. Each player still discards.
+# Bot1 returns nothing and is asked nothing (CR 101.3), and its red Raging Goblin stays. Each player still discards.
 
 [Variant]
 Bot1: hand 8
@@ -43,7 +43,6 @@ Bot1.Choose(Swamp)
 Bot2.Choose(Memnite)
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose()
 ? Stack.Count = 0
 
 [Expect]
