@@ -891,6 +891,24 @@ pub fn look_at_top_select(
     reveal: bool,
     rest: Rest,
 ) -> Result<Vec<ObjectId>, Suspend> {
+    look_at_top_select_then(g, player, source, count, rule, reveal, rest, |_, _| Ok(()))
+}
+
+/// `look_at_top_select` with a step between the cards going to the hand and the rest being placed: "You may reveal a creature card
+/// from among them and put it into your hand. If it's legendary, you gain 3 life. Put the rest on the bottom of your library in a
+/// random order" (CR 608.2c). `then` is handed the cards taken, as they are in the hand, and runs whether or not any were; one of the
+/// others it moves out of the library is not placed. Ellywick Tumblestrum prints it.
+#[allow(clippy::too_many_arguments)]
+pub fn look_at_top_select_then(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    count: usize,
+    rule: Selection,
+    reveal: bool,
+    rest: Rest,
+    then: impl FnOnce(&mut dyn Game, &[ObjectId]) -> Result<(), Suspend>,
+) -> Result<Vec<ObjectId>, Suspend> {
     let looked = top_of_library(g, player, count);
     if looked.is_empty() {
         return Ok(Vec::new());
@@ -906,6 +924,7 @@ pub fn look_at_top_select(
     } else {
         g.return_to_hand(&chosen)
     };
+    then(g, &taken)?;
     match rest {
         Rest::BottomRandom => rest_to_bottom_in_random_order(g, player, &looked),
         Rest::BottomChosen => {
