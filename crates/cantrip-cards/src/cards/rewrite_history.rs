@@ -2,18 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever one or more creatures you control become tapped" (CR 701.26a, 603.2c): a creature under this enchantment's
-/// controller's control, tapped by any means; the creatures tapped together (attackers declared, a cost) trigger it once
-/// (`once_per_batch`).
-fn creature_you_control_becomes_tapped(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Tapped { permanent, .. } if q.controller(*permanent) == me.controller && q.chars(*permanent).is(CardType::Creature) => {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
-}
-
 /// "Draw a card, then discard a card and put a plan counter on this enchantment." (CR 701.9, 122.6) The counter goes only on
 /// the enchantment that triggered, if it is still there (CR 400.7).
 fn loot_and_plan(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -31,7 +19,7 @@ fn instant_or_sorcery_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Ta
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::TAPPED, creature_you_control_becomes_tapped),
+            when_asked(EventMask::TAPPED, triggers::creature_you_control_becomes_tapped),
             loot_and_plan,
             "Whenever one or more creatures you control become tapped, draw a card, then discard a card and put a plan counter on this enchantment.",
         )
