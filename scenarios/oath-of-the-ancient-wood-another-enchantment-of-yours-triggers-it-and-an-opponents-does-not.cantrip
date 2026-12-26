@@ -1,0 +1,63 @@
+# Oath of the Ancient Wood: "this enchantment or another enchantment you control". Bot2's Exploration entering on turn 4 triggers nothing.
+# Bot1's Exploration on turn 5 does, and Bot1 puts the counter on Grizzly Bears; Bot1's Mox Pearl, no enchantment, triggers nothing.
+
+[Bot1 Deck]
+Oath of the Ancient Wood
+Grizzly Bears
+Mox Emerald
+Mox Ruby
+Exploration
+Mox Pearl
+Forest
+Forest x13
+
+[Bot2 Deck]
+Exploration
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Oath of the Ancient Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Exploration.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Exploration.Types = Enchantment
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Types = Artifact
+? Stack.Count = 0
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
