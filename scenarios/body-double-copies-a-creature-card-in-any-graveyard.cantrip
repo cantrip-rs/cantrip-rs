@@ -1,0 +1,66 @@
+# Body Double may enter as a copy of any creature card in a graveyard (CR 614.1c, 707.2), an opponent's included; the
+# Lightning Bolt in Bot1's is none, nor is the Hill Giant on the battlefield. It enters as a copy of Bot2's Elvish
+# Visionary, whose enters ability draws Bot1 a card (the ruling).
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Lightning Bolt x2
+Memnite
+Body Double
+Hill Giant
+Island x25
+
+[Bot2 Deck]
+Gleemox x2
+Elvish Visionary
+Island x4
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Elvish Visionary.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Elvish Visionary)
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Body Double.Cast
+Bot1.Accept
+! Bot1.Target(Lightning Bolt)
+! Bot1.Target(Hill Giant)
+Bot1.Target(Elvish Visionary)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Elvish Visionary.Power = 1
+Bot1.Battlefield.Elvish Visionary.Subtypes = Elf; Shaman
+Bot1.Hand.Count = 2
+Bot2.Graveyard = Elvish Visionary
