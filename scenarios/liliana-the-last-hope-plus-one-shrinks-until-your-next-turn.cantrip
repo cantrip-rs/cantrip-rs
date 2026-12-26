@@ -1,0 +1,45 @@
+# Liliana, the Last Hope, "+1: Up to one target creature gets -2/-1 until your next turn." Used without a target on turn
+# 1; on turn 3 Craw Wurm becomes 4/3, still is on Bot2's turn, and is 6/4 again as Bot1's next turn begins.
+
+[Bot1 Deck]
+Liliana, the Last Hope
+Black Lotus
+Island x21
+
+[Bot2 Deck]
+Craw Wurm
+Black Lotus x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, the Last Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, the Last Hope.Activate(Ability: Up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana, the Last Hope.Counters.Loyalty = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, the Last Hope.Activate(Craw Wurm; Ability: Up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Power = 4
+? Bot2.Battlefield.Craw Wurm.Toughness = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Craw Wurm.Power = 4
+[T5 Bot1.Upkeep]
+? Bot2.Battlefield.Craw Wurm.Power = 6
+
+[Expect]
+Bot1.Battlefield.Liliana, the Last Hope.Counters.Loyalty = 5
+Bot2.Battlefield.Craw Wurm.Power = 6
+Bot2.Battlefield.Craw Wurm.Toughness = 4
+Stack.Count = 0

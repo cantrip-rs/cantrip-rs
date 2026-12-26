@@ -1,0 +1,30 @@
+# Liliana, the Last Hope, "-2: ... then you may return a creature card from your graveyard to your hand": Bot1 leaves
+# the milled Grizzly Bears and Llanowar Elves in the graveyard; it can't take both.
+
+[Bot1 Deck]
+Liliana, the Last Hope
+Black Lotus
+Island x5
+Grizzly Bears
+Llanowar Elves
+Island x14
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, the Last Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, the Last Hope.Activate(Ability: Mill two)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears; Llanowar Elves)
+Bot1.Choose()
+
+[Expect]
+Bot1.Graveyard = Llanowar Elves; Grizzly Bears; Black Lotus
+Bot1.Hand.Count = 5
+Stack.Count = 0

@@ -1,0 +1,59 @@
+# Liliana, the Last Hope, "-7: You get an emblem with 'At the beginning of your end step, create X 2/2 black Zombie
+# creature tokens, where X is two plus the number of Zombies you control.'" Bot1's two Gravecrawlers make X 4, which
+# Doubling Season doubles to 8; Bot2's Gravecrawler doesn't count. Nothing happens in Bot2's end step.
+
+[Bot1 Deck]
+Liliana, the Last Hope
+Doubling Season
+Black Lotus x3
+Gravecrawler
+Swamp
+Gravecrawler
+Island x15
+
+[Bot2 Deck]
+Gravecrawler
+Swamp
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, the Last Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, the Last Hope.Activate(Ability: Up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana, the Last Hope.Counters.Loyalty = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Gravecrawler.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, the Last Hope.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Count = 12
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield = Doubling Season; Gravecrawler; Gravecrawler; Swamp; Zombie Token; Zombie Token; Zombie Token; Zombie Token; Zombie Token; Zombie Token; Zombie Token; Zombie Token
+Bot2.Battlefield = Gravecrawler; Swamp
+Stack.Count = 0
