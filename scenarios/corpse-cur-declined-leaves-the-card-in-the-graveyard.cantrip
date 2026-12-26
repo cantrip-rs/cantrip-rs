@@ -1,0 +1,42 @@
+# Corpse Cur: "you may return". Bot1 declines as the ability resolves, and the targeted Ichor Rats stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus x3
+Buried Alive
+Corpse Cur
+Island x4
+Ichor Rats
+Glistener Elf
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island x7
+Glistener Elf
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Glistener Elf)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Ichor Rats; Glistener Elf; Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Corpse Cur.Cast
+Bot1.Target(Bot1.Graveyard.Ichor Rats)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Black Lotus; Buried Alive; Grizzly Bears; Glistener Elf; Ichor Rats; Black Lotus
+Bot1.Battlefield.Corpse Cur.Power = 2

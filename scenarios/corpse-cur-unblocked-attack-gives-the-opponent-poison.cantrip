@@ -1,0 +1,42 @@
+# Corpse Cur (4 mana, 2/2 artifact creature with infect) is cast on turn 1 with four moxes and attacks on turn 3. Bot2 has no
+# creatures, so the Cur's 2 infect damage becomes 2 poison counters and Bot2's life total does not change. The Cur's enters
+# trigger has no graveyard card to return, so it does nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Corpse Cur
+Swamp x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Corpse Cur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Corpse Cur)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 2
+Bot2.Life = 20
+Bot1.Battlefield.Corpse Cur.Power = 2
+Bot1.Battlefield.Corpse Cur.Toughness = 2

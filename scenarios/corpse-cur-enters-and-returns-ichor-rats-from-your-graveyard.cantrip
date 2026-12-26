@@ -1,0 +1,68 @@
+# Ichor Rats (2/1 infect) is cast on turn 3 and attacks on turn 5; Bot2's Memnite (1/1, costs nothing) blocks. The Memnite's 1 damage
+# kills the Rats, and the Rats' 2 infect damage puts two -1/-1 counters on the Memnite, so both die. On turn 7 Bot1 casts Corpse Cur
+# with four Swamps and Mox Jet, and its enters trigger returns the Rats, a creature card with infect, from Bot1's graveyard to hand.
+# The Rats' own enters trigger gave each player one poison counter on turn 3, so Bot2 is at poison 1 at the end (the block adds none).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Ichor Rats
+Corpse Cur
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ichor Rats)
+Bot2.Block(Memnite > Ichor Rats)
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Corpse Cur.Cast
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Corpse Cur.Power = 2
+Bot1.Battlefield.Corpse Cur.Toughness = 2
+Bot1.Hand.Ichor Rats.Power = 2
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Poison = 1
+Bot2.Life = 20

@@ -1,0 +1,11 @@
+{
+  "name": "Corpse Cur",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Phyrexian Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhen this creature enters, you may return target creature card with infect from your graveyard to your hand.",
+  "keywords": [
+    "Infect"
+  ]
+}
