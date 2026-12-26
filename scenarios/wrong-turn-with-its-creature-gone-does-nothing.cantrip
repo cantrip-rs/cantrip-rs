@@ -1,0 +1,35 @@
+# Bot2 returns Memnite to hand in response: the opponent is still a legal target, the creature is not, and nobody gains control of anything
+# (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Wrong Turn
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wrong Turn.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack = Wrong Turn
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire
+Bot1.Graveyard = Wrong Turn; Black Lotus

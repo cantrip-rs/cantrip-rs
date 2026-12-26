@@ -1,0 +1,33 @@
+# Bot1 may name their own creature, but not Mox Sapphire: Bot2 has Memnite for good.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Mox Sapphire
+Wrong Turn
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wrong Turn.Cast
+Bot1.Target(Bot2)
+! Bot1.Target(Mox Sapphire)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite; Ornithopter
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Memnite; Ornithopter
+Bot1.Battlefield = Mox Sapphire
