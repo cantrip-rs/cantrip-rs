@@ -1485,7 +1485,7 @@ fn outcomes(cx: &mut Cx, (z, e): &Entry, c: Candidate) -> Option<Vec<Entry>> {
         Origin::Riot => {
             let mut counter = entry;
             counter.counters[CounterKind::PlusOne as usize] += 1;
-            entry.riot_haste = true;
+            entry.keywords = entry.keywords.with(Keyword::Haste);
             return Some(vec![(*z, counter), (*z, entry)]);
         }
         Origin::PlayedTapped => return Some(vec![(ZoneChange { tapped: true, ..*z }, entry)]),

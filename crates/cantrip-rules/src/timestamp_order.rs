@@ -91,9 +91,9 @@ impl Receiving {
         row.bestowed &= cantrip_api::enters_as_spell(cx.s(), entering.object);
         let mut one = Receiving::of(cx, entering.object, entering.controller, &row, entering.attach, face_down);
         one.entering = Some(Entering { object: ObjectId::NONE, ..*entering });
-        // The keyword counters it enters with have its timestamp (CR 613.7c), and hone counters act on what it is attached to
+        // The keywords and the keyword counters it enters with have its timestamp (CR 613.7c), and hone counters act on what it is attached to
         // (CR 122.1j).
-        if CounterKind::KEYWORDS.iter().any(|&kind| entering.counters[kind as usize] > 0) {
+        if entering.keywords.0 != 0 || CounterKind::KEYWORDS.iter().any(|&kind| entering.counters[kind as usize] > 0) {
             one.does.own = one.does.own.with(Acts::GIVE);
         }
         if entering.counters[CounterKind::Hone as usize] > 0 {

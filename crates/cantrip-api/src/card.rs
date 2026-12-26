@@ -162,10 +162,12 @@ pub struct Entering {
     /// The number a Saga with read ahead chose as it enters (CR 702.155b, 715.3b), by `prepare_entry`: it enters with that
     /// many lore counters, in place of the one a Saga without read ahead enters with (CR 715.3a).
     pub read_ahead: Option<u8>,
-    /// It gains haste as it enters, by an instance of riot whose controller chose haste or whose +1/+1 counter can't be put
-    /// on it (CR 702.136a), as that instance applied among its entry replacements (`apply_riot`): an effect from then on for as long as it is that object, which the riot
-    /// ability later lost or the permanent that granted it gone does not end (Rhythm of the Wild's ruling).
-    pub riot_haste: bool,
+    /// The keyword abilities a replacement effect has it enter with (CR 614.1c): "it enters with three +1/+1 counters on it and with
+    /// trample" (Kavu Titan), or haste by an instance of riot whose controller chose haste or whose +1/+1 counter can't be put on it
+    /// (CR 702.136a, `apply_riot`). An effect from its arrival on for as long as it is that object, no copiable value: becoming a copy of
+    /// something else, or the riot ability lost or the permanent that granted it gone, does not end it (Kavu Titan's and Rhythm of
+    /// the Wild's rulings).
+    pub keywords: Keywords,
     /// "If you do, it gains haste until end of turn" of a copy effect it enters by (CR 614.1c, 611.2a): it has haste from the moment
     /// it arrives, an effect on it that is no part of its copiable values, which a copy effect applied after that one does not undo.
     /// The Fourteenth Doctor sets it.
@@ -226,7 +228,7 @@ impl Entering {
             flipped: false,
             protector: None,
             read_ahead: None,
-            riot_haste: false,
+            keywords: Keywords::of(&[]),
             haste_this_turn: false,
             instead: None,
             becomes: None,

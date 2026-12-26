@@ -27,14 +27,18 @@ pub fn enters_with_plus_one_counters_if_kicked<const N: i32>(g: &mut dyn Game, e
     Ok(())
 }
 
-/// "If this creature was kicked, it enters with ... and with [keyword]" (CR 702.33d, 613.1f), as the creature's static ability: `KEYWORDS`
-/// (`Keywords::of(..).0`) are its own while it has been kicked, which is for as long as it stays on the battlefield (a card that returns
-/// is a new object, kicked only if cast again). Duskwalker (fear), Faerie Squadron (flying), Benalish Lancer (first strike) and Kavu Titan
-/// (trample) print it.
-pub fn keywords_if_kicked<const KEYWORDS: u128>(q: &dyn LayerQuery, this: ObjectId, chars: &mut Chars) {
-    if q.state().obj(this).kicked > 0 {
-        chars.keywords = Keywords(chars.keywords.0 | KEYWORDS);
+/// "If this creature was kicked, it enters with `N` +1/+1 counters on it and with [keyword]" (CR 702.33d, 614.1c): `KEYWORDS`
+/// (`Keywords::of(..).0`) are what it enters with (`Entering::keywords`), its own for as long as it stays on the battlefield, whatever it
+/// becomes a copy of (Kavu Titan's 2004-10-04 ruling), and never those of another kicked permanent that becomes a copy of it. Duskwalker
+/// (fear), Faerie Squadron (flying), Benalish Lancer (first strike) and Kavu Titan (trample) print it.
+pub fn enters_with_plus_one_counters_and_keywords_if_kicked<const N: i32, const KEYWORDS: u128>(
+    g: &mut dyn Game,
+    entering: &mut Entering,
+) -> Result<(), Suspend> {
+    if g.obj(entering.object).kicked > 0 {
+        entering.keywords = Keywords(entering.keywords.0 | KEYWORDS);
     }
+    enters_with_plus_one_counters_if_kicked::<N>(g, entering)
 }
 
 /// A kicker whose cost is not mana (CR 702.33a: "Kicker - Sacrifice an artifact or creature"), a card's `optional_cost`.

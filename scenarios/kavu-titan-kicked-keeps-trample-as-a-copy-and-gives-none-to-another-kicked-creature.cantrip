@@ -1,0 +1,69 @@
+# "It enters with three +1/+1 counters on it and with trample" (CR 614.1c) is no ability of what a copy of Kavu Titan copies, and is the
+# kicked Titan's for as long as it stays on the battlefield (the 2004-10-04 ruling). Bot1's Kavu Titan and Benalish Lancer are both
+# kicked. Cytoshape makes the Titan a copy of the Lancer: it still tramples, and has no first strike. On turn 3 another makes the
+# Lancer a copy of the Titan: it still has first strike, and does not trample.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus x6
+Mox Emerald
+Mox Pearl
+Kavu Titan
+Benalish Lancer
+Cytoshape
+Cytoshape
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kavu Titan.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benalish Lancer.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kavu Titan.Keywords = Trample
+? Bot1.Battlefield.Benalish Lancer.Keywords = FirstStrike
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cytoshape.Cast(Bot1.Battlefield.Kavu Titan)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Benalish Lancer)
+? Bot1.Battlefield.Benalish Lancer#1.Keywords = Trample
+? Bot1.Battlefield.Benalish Lancer#1.Power = 5
+? Bot1.Battlefield.Benalish Lancer#2.Keywords = FirstStrike
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cytoshape.Cast(Bot1.Battlefield.Benalish Lancer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kavu Titan)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Kavu Titan#1.Keywords = Trample
+Bot1.Battlefield.Kavu Titan#1.Power = 5
+Bot1.Battlefield.Kavu Titan#2.Keywords = FirstStrike
+Bot1.Battlefield.Kavu Titan#2.Power = 4

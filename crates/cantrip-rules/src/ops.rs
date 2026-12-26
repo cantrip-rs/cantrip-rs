@@ -2246,7 +2246,7 @@ pub(crate) fn apply_enters_with(entering: &mut Entering, counter: CounterKind, c
 /// (CR 616.1, `replace::entry`): one that makes it get riot (Roaming Throne naming Spider under Spider-Punk) has riot apply
 /// after it, and riot may apply before one that would take it away (Rhythm of the Wild's ruling, of Rescuer Sphinx). A
 /// counter chosen is one more it enters with (`Entering::counters`); one that can't be put on it (Solemnity) is haste
-/// instead (the riot cards' ruling), and haste chosen it gains as it enters (`Entering::riot_haste`, `haste_as_it_arrives`). A
+/// instead (the riot cards' ruling), and haste chosen it gains as it enters (`Entering::keywords`). A
 /// question with no answer yet leaves the entry as if the counter were chosen; the run is replayed with the answer
 /// (`Cx::ask_core`).
 pub(crate) fn apply_riot(cx: &mut Cx, entering: &mut Entering) {
@@ -2273,17 +2273,18 @@ pub(crate) fn apply_riot(cx: &mut Cx, entering: &mut Entering) {
     {
         entering.counters[CounterKind::PlusOne as usize] += 1;
     } else {
-        entering.riot_haste = true;
+        entering.keywords = entering.keywords.with(Keyword::Haste);
     }
 }
 
-/// "If you don't, it gains haste" (CR 702.136a): the permanent `id`, as it arrives, gains haste from then on, for as long as
-/// it is that object (CR 611.2a, 400.7) - an effect of the riot that applied, which riot granted by a permanent that has left
-/// since (Rhythm of the Wild's ruling) or riot lost later does not end. Its timestamp is its arrival's, so "loses all
-/// abilities" later takes it (CR 613.7).
+/// "It enters with ... and with trample" (CR 614.1c), or riot's "if you don't, it gains haste" (CR 702.136a): the permanent `id`, as
+/// it arrives, has `keywords` from then on, for as long as it is that object (CR 611.2a, 400.7) - an effect of the replacement
+/// that applied, which its text changing by a copy effect (Kavu Titan's ruling), riot granted by a permanent that has left since
+/// (Rhythm of the Wild's ruling) or riot lost later does not end. Its timestamp is its arrival's, so "loses all abilities" later
+/// takes it (CR 613.7).
 ///
 /// For `Entering::haste_this_turn` ("it gains haste until end of turn") the same with that `duration`.
-fn haste_as_it_arrives(cx: &mut Cx, id: ObjectId, duration: Duration) {
+fn enter_with_keywords(cx: &mut Cx, id: ObjectId, keywords: Keywords, duration: Duration) {
     let timestamp = cx.st().timestamp();
     let controller = cx.s().obj(id).controller;
     cx.st().effect_push(cantrip_state::ContinuousEffect {
@@ -2291,7 +2292,7 @@ fn haste_as_it_arrives(cx: &mut Cx, id: ObjectId, duration: Duration) {
         controller,
         timestamp,
         affected: id,
-        kind: EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste])),
+        kind: EffectKind::AddKeywords(keywords),
         duration,
         words: Words::NONE,
     });
@@ -2639,7 +2640,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         transformed,
         flipped,
         protector,
-        riot_haste: haste,
+        keywords,
         haste_this_turn,
         becomes,
         melded,
@@ -2731,11 +2732,11 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     if let Some(b) = becomes {
         enter_as(cx, id, b);
     }
-    if haste {
-        haste_as_it_arrives(cx, id, Duration::Indefinite);
+    if keywords.0 != 0 {
+        enter_with_keywords(cx, id, keywords, Duration::Indefinite);
     }
     if haste_this_turn {
-        haste_as_it_arrives(cx, id, Duration::EndOfTurn);
+        enter_with_keywords(cx, id, Keywords::of(&[Keyword::Haste]), Duration::EndOfTurn);
     }
     if let Some(made) = entering.copied.filter(|made| made.also.until_end_of_turn) {
         entered_as_copy_this_turn(cx, id, made.beneath);
