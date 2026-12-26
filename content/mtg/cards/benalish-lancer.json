@@ -1,0 +1,8 @@
+{
+  "name": "Benalish Lancer",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Kicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)\nIf this creature was kicked, it enters with two +1/+1 counters on it and with first strike."
+}
