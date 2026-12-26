@@ -1,0 +1,48 @@
+# Fortitude's cost is "Sacrifice a Forest": with two Forests and a Swamp in play the Swamp is refused and a Forest is
+# accepted, and Fortitude stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Black Lotus
+Fortitude
+Swamp
+Forest
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fortitude.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Fortitude.Activate
+! Bot1.Choose(Bot1.Battlefield.Swamp)
+Bot1.Choose(Bot1.Battlefield.Forest#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Forest; Black Lotus
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Fortitude.Types = Enchantment

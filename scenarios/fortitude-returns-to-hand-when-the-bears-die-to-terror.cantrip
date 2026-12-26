@@ -1,0 +1,49 @@
+# Fortitude: with no activation, Terror destroys the enchanted Grizzly Bears on turn 6. Fortitude goes to the graveyard with them, and
+# its trigger returns it to Bot1's hand (the Aura is not left in the graveyard); Bot1's hand goes to five cards.
+
+[Bot1 Deck]
+Grizzly Bears
+Fortitude
+Forest x20
+
+[Bot2 Deck]
+Terror
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fortitude.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Graveyard = Grizzly Bears
+Bot1.Hand.Count = 5
+Bot2.Graveyard = Terror
