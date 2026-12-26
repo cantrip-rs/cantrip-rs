@@ -1,6 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::you_cast_an_instant_or_sorcery_from_your_hand;
 use cantrip_mechanics::effects;
+use cantrip_mechanics::vanishing::had_no_time_counters;
 use cantrip_oracle as oracle;
 
 /// "Whenever you cast an instant spell from your hand" (CR 601.2a, 603.2, 109.5): a spell cast, not copied (CR 707.10), by this
@@ -41,17 +42,12 @@ fn add_blue_and_remove_a_time_counter(g: &mut dyn Game, asker: &Asker, _: Option
     Ok(())
 }
 
-/// "Activate only if it has no time counters on it" (CR 602.5b): checked as the ability is activated, before its cost is paid.
-fn no_time_counters(q: &dyn Query, asker: &Asker) -> bool {
-    q.obj(asker.source).counters(CounterKind::Time) == 0
-}
-
 pub static BACK: CardDef = CardDef {
     abilities: &[
         mana_ability(TAP, add(Mana::U).by(add_blue_and_remove_a_time_counter), "{T}: Add {U}. Remove a time counter from this land."),
         ability(cost("{2}{U}, {T}"), effects::transform_self, "{2}{U}, {T}: Transform this land. Activate only if it has no time counters on it and only as a sorcery.")
             .sorcery_speed()
-            .condition(no_time_counters),
+            .condition(had_no_time_counters),
     ],
     ..oracle::TEMPLE_OF_CYCLICAL_TIME
 };

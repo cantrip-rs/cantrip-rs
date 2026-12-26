@@ -27,6 +27,13 @@ fn has_a_time_counter(q: &dyn Query, asker: &Asker) -> bool {
     is_live(q, asker.source) && q.obj(asker.source).counters(CounterKind::Time) > 0
 }
 
+/// "If it had no time counters on it" (CR 603.4, 603.10a) of a creature that died, as it last was on the battlefield, so one
+/// sacrificed as its last time counter came off had none: Chronozoa, Deadly Grub and Lost Auramancers print it. "Activate only
+/// if it has no time counters on it" (CR 602.5b) of a permanent as it is now: Temple of Cyclical Time prints it.
+pub fn had_no_time_counters(q: &dyn Query, asker: &Asker) -> bool {
+    q.obj(asker.source).counters(CounterKind::Time) == 0
+}
+
 /// "Remove a time counter from it."
 fn remove_a_time_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.remove_counters(item.object, CounterKind::Time, 1);
