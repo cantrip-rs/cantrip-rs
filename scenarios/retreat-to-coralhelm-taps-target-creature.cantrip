@@ -1,0 +1,31 @@
+# Retreat to Coralhelm: first mode on the Ornithopter (the only creature, so its target is chosen on its own). Bot1 chooses Tap
+# when the trigger resolves, so the Ornithopter is tapped.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Ornithopter
+Retreat to Coralhelm
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Retreat to Coralhelm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Modes(1)
+Bot1.Modes(Tap)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = true

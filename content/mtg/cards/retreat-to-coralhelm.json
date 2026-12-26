@@ -1,0 +1,6 @@
+{
+  "name": "Retreat to Coralhelm",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Landfall — Whenever a land you control enters, choose one —\n• You may tap or untap target creature.\n• Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}

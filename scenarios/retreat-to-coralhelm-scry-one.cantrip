@@ -1,0 +1,37 @@
+# Retreat to Coralhelm, second mode: Bot1 scries 1 and puts the Forest on top of its library on the bottom (CR 701.22a); the
+# next card, a Swamp, is on top. The Ornithopter it could have tapped stays untapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Ornithopter
+Retreat to Coralhelm
+Island
+Island
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Retreat to Coralhelm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+? Bot1.Library.Top = Swamp
+? Bot1.Library.Count = 22
+? Bot1.Battlefield.Ornithopter.Tapped = false
