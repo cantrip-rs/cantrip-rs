@@ -1,0 +1,65 @@
+# "Spells with flashback from a graveyard": Gravecrawler, cast from the graveyard by its own permission, has no flashback,
+# and the Altar's {B}{B} can't pay for it, though it has the color; a Swamp does. The same mana, one color chosen twice,
+# then helps pay the {3}{R}{R} flashback of a Calibrated Blast.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Altar of the Lost
+Gravecrawler
+Gravecrawler
+One with Nothing
+Swamp
+Mountain
+Calibrated Blast
+Black Lotus
+Swamp
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Altar of the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gravecrawler#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Altar of the Lost.Activate(Colors: B,B)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Gravecrawler.Cast(Spend: B)
+? Bot1.Mana = {B}{B} (FlashbackSpellsFromGraveyards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Calibrated Blast.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Calibrated Blast
+Bot1.Battlefield = Altar of the Lost; Swamp; Gravecrawler; Gravecrawler

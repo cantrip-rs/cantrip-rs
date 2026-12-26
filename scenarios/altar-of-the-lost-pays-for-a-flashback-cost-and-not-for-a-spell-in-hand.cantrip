@@ -1,0 +1,50 @@
+# Altar of the Lost, cast for {3} from one Black Lotus, enters tapped. On turn 3 it adds {U}{R}, two different colors
+# chosen together. That mana can't help pay for the Think Twice in hand, a card with flashback that is not in a graveyard,
+# with one Island beside it; the Think Twice in the graveyard is cast for its flashback cost {2}{U} with both of them and
+# the Island.
+
+[Bot1 Deck]
+Black Lotus
+Altar of the Lost
+Think Twice
+Think Twice
+Lotus Petal
+Lotus Petal
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Altar of the Lost.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Altar of the Lost.Tapped = true
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot1.Hand.Think Twice.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Altar of the Lost.Activate
+Bot1.Colors(Blue; Red)
+? Bot1.Mana = {U} (FlashbackSpellsFromGraveyards) {R} (FlashbackSpellsFromGraveyards)
+! Bot1.Hand.Think Twice.Cast(Mana: short)
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Think Twice
+Bot1.Battlefield.Altar of the Lost.Tapped = true

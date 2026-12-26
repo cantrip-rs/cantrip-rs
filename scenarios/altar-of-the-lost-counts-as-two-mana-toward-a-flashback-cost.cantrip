@@ -1,0 +1,49 @@
+# Altar of the Lost adds exactly two mana (CR 106.1b): on turn 3 the untapped Altar and one Island are the three mana Think
+# Twice's flashback {2}{U} costs, so it can be cast and both are tapped for it on the way (CR 601.2g). On turn 5 the Altar
+# and two lands make four, one too few for Calibrated Blast's flashback {3}{R}{R}.
+
+[Variant]
+Bot1: hand 6
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Altar of the Lost
+One with Nothing
+Think Twice
+Calibrated Blast
+Island
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Altar of the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Battlefield.Altar of the Lost.Activate(Colors: B,R)
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Calibrated Blast.Cast(Ability: Flashback; Mana: short)
+
+[Expect]
+Exile = Think Twice
+Turn = 5
