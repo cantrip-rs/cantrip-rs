@@ -1,0 +1,46 @@
+# Bold Defense {2}{W} with six mana but one white, and its kicker is {3}{W}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, Bot1's Phyrexian Walker 0/3 becomes 1/4 without first strike. A Memnite cast afterwards stays 1/1, and
+# on turn 2 the Walker is 0/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Mox Pearl
+Bold Defense
+Phyrexian Walker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bold Defense.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Bold Defense.Cast
+Bot1.Pass
+? Bot1.Mana = {U}{U}{U}
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = 1
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 4
+? Bot1.Battlefield.Phyrexian Walker.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
