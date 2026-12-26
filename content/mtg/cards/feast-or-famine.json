@@ -1,0 +1,6 @@
+{
+  "name": "Feast or Famine",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Create a 2/2 black Zombie creature token.\n• Destroy target nonartifact, nonblack creature. It can't be regenerated."
+}

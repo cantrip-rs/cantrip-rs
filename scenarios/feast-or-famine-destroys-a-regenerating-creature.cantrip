@@ -1,0 +1,48 @@
+# Feast or Famine's second mode: "It can't be regenerated" (CR 701.19c). Bot2 answers with Death Ward, which gives Llanowar
+# Elves a regeneration shield; the Elves are destroyed all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Feast or Famine
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Pearl
+Death Ward
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Feast or Famine.Cast
+Bot1.Modes(Destroy target nonartifact)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Death Ward.Cast(Bot2.Battlefield.Llanowar Elves)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves; Death Ward
+Bot1.Battlefield = Mox Jet

@@ -1,0 +1,49 @@
+# Feast or Famine ({3}{B}, mode two): Memnite is refused as the target, as it is an artifact; Bot2's green Llanowar Elves is destroyed,
+# with no regeneration (CR 115.1, 701.19c). Mode choice is made when the spell is cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Feast or Famine
+Island x5
+
+[Bot2 Deck]
+Memnite
+Llanowar Elves
+Forest
+Island x5
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Feast or Famine.Cast
+Bot1.Modes(Destroy target nonartifact)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Memnite.Toughness = 1
