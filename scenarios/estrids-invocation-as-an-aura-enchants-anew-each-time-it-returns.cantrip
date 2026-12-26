@@ -1,0 +1,51 @@
+# As a copy of Pacifism, Estrid's Invocation enters attached to a creature Bot1 chooses, Slippery Bogle, which is no
+# target (CR 303.4f; the ruling). It still has its upkeep ability, and on turn 5 it is exiled, returns as a copy of
+# Pacifism and enchants Memnite instead.
+
+[Bot1 Deck]
+Gleemox x5
+Pacifism
+Estrid's Invocation
+Island x25
+
+[Bot2 Deck]
+Slippery Bogle
+Memnite
+Gleemox
+Island x4
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Slippery Bogle.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Estrid's Invocation.Cast
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Slippery Bogle)
+[Bot1.Main2]
+? Bot1.Battlefield.Pacifism#1.AttachedTo = Memnite
+? Bot1.Battlefield.Pacifism#2.AttachedTo = Slippery Bogle
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Memnite)
+[Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Pacifism#1.AttachedTo = Memnite
+Bot1.Battlefield.Pacifism#2.AttachedTo = Memnite

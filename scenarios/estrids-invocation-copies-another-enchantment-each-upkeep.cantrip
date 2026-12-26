@@ -1,0 +1,74 @@
+# Estrid's Invocation enters as a copy of Bot1's Glorious Anthem with its own upkeep ability (CR 707.9a). On turn 3 Bot1
+# exiles and returns it, a new object (CR 400.7) that enters as a copy of Spirited Companion, whose enters ability draws a
+# card. Bot2's Kismet can't be chosen: "an enchantment you control".
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Glorious Anthem
+Spirited Companion
+Estrid's Invocation
+Island x25
+
+[Bot2 Deck]
+Gleemox x4
+Kismet
+Island x2
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Spirited Companion.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Estrid's Invocation.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Glorious Anthem)
+? Bot1.Battlefield.Spirited Companion.Power = 3
+? Bot1.Hand.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+Bot2.Hand.Kismet.Cast
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Accept
+! Bot1.Target(Bot2.Battlefield.Kismet)
+Bot1.Target(Bot1.Battlefield.Spirited Companion)
+[Bot1.Main2]
+? Bot1.Battlefield.Glorious Anthem.ManaValue = 3
+? Bot1.Battlefield.Spirited Companion#2.Power = 2
+? Bot1.Hand.Count = 3
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Glorious Anthem)
+[Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Glorious Anthem#2.ManaValue = 3
+Bot1.Battlefield.Glorious Anthem#3 = (absent)
+Bot1.Battlefield.Spirited Companion.Power = 3
