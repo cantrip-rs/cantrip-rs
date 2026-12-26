@@ -1,0 +1,40 @@
+# Contact Other Plane at roll 19 (the top of the 10—19 row): scry 2 keeps Grizzly Bears on top and puts Forest on the bottom, then two cards are drawn:
+# Grizzly Bears and Lightning Bolt. The hand holds four, and the library top is an Island (CR 701.22a, 608.2c).
+
+[Bot1 Deck]
+Contact Other Plane
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Island
+Grizzly Bears
+Forest
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Contact Other Plane.Cast
+Bot1.Pass
+Bot1.Arrange(Grizzly Bears | Forest)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Top = Island
+Bot1.DiceRolled = d20: 19
+Stack.Count = 0

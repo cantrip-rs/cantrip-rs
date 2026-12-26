@@ -1,0 +1,6 @@
+{
+  "name": "Contact Other Plane",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Roll a d20.\n1—9 | Draw two cards.\n10—19 | Scry 2, then draw two cards.\n20 | Scry 3, then draw three cards."
+}

@@ -1,0 +1,39 @@
+# Contact Other Plane at roll 9 (the top of the 1—9 row): draws two cards and no scry, so the hand holds four and the library top is Lightning Bolt.
+# Bot1 casts it with four Moxen on turn 1; the hand is left with two Islands before the draw.
+
+[Bot1 Deck]
+Contact Other Plane
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Island
+Grizzly Bears
+Forest
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Contact Other Plane.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Top = Lightning Bolt
+Bot1.DiceRolled = d20: 9
+Stack.Count = 0
