@@ -1,0 +1,71 @@
+# Legion Loyalist gives its first strike, trample and "can't be blocked by creature tokens" to the creatures Bot1 controls as the ability
+# resolves (CR 611.2c). On turn 9 it attacks with Paladin Elizabeth Taggerdy and Thraben Inspector. Its ability resolves first; then the
+# Paladin's puts Boros Elite in attacking, which has none of it: a Thopter token may not block the Inspector but blocks the Elite.
+# Damage 1 + 1 + 3 = 5, Bot2 20 -> 15.
+
+[Bot1 Deck]
+Plains
+Legion Loyalist
+Thraben Inspector
+Plains
+Mountain
+Paladin Elizabeth Taggerdy
+Boros Elite
+Plains x10
+
+[Bot2 Deck]
+Island x7
+Whirler Rogue
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Paladin Elizabeth Taggerdy.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Hand.Whirler Rogue.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Legion Loyalist.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Paladin Elizabeth Taggerdy > Bot2; Thraben Inspector > Bot2; Legion Loyalist > Bot2)
+Bot1.Triggers(Paladin Elizabeth Taggerdy; Legion Loyalist)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Paladin Elizabeth Taggerdy.Keywords = FirstStrike; Trample
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Boros Elite)
+? Stack.Count = 0
+? Bot1.Battlefield.Boros Elite.Keywords = (absent)
+! Bot2.Block(Thopter Token#1 > Thraben Inspector)
+Bot2.Block(Thopter Token#1 > Boros Elite)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

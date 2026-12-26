@@ -1,0 +1,8 @@
+{
+  "name": "Daring Skyjek",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Battalion — Whenever this creature and at least two other creatures attack, this creature gains flying until end of turn."
+}

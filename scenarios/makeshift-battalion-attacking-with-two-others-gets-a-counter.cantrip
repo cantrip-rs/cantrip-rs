@@ -1,0 +1,55 @@
+# Makeshift Battalion (2W, 3/2): battalion puts a +1/+1 counter on this creature.
+# Turn 1 Plains and Thraben Inspector; turn 3 Plains and Akrasan Squire; turn 5 Mountain and Makeshift Battalion.
+# Turn 7 Inspector, Makeshift and Squire attack: counter makes it 4/3, damage 1 + 1 + 4 = 6, Bot2 20 -> 14. The counter stays.
+
+[Bot1 Deck]
+Plains
+Makeshift Battalion
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Makeshift Battalion.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Makeshift Battalion > Bot2; Akrasan Squire > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Makeshift Battalion.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Makeshift Battalion.Power = 4
+[T7 Bot1.Main2]
+Bot1.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20
+Bot1.Battlefield.Makeshift Battalion.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Makeshift Battalion.Power = 4
+Bot1.Battlefield.Count = 7

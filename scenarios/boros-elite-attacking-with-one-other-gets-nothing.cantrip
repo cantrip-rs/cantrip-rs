@@ -1,0 +1,47 @@
+# Boros Elite ({W}, 1/1): battalion needs this creature and two others. Turn 7 only Thraben Inspector and Boros Elite attack:
+# two attackers, so no +2/+2. Damage 1 + 1 = 2, Bot2 20 -> 18. Akrasan Squire stays home.
+
+[Bot1 Deck]
+Plains
+Boros Elite
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boros Elite.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Boros Elite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Boros Elite.Power = 1
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Boros Elite.Power = 1
+Bot1.Battlefield.Count = 7

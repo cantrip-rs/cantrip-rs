@@ -1,0 +1,66 @@
+# Sentinel Sarah Lyons (3RW, 4/4 haste): on attack with two others, she deals damage equal to the artifacts you control to target player.
+# Turn 9 Inspector, Squire and Sarah attack. The Clue and the Memnite that stays home are Bot1's two artifacts, Bot2's own Memnite is not
+# counted, and a creature is no player to target: 2 damage to Bot2, then combat 1 + 1 + 4 = 6. Bot2 20 -> 12.
+
+[Bot1 Deck]
+Plains
+Sentinel Sarah Lyons
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Memnite
+Plains x9
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sentinel Sarah Lyons.Cast
+Bot1.Attack(Thraben Inspector > Bot2; Akrasan Squire > Bot2; Sentinel Sarah Lyons > Bot2)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+[T10 Bot2.End]
+[T11 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 20
+Bot1.Battlefield.Count = 10

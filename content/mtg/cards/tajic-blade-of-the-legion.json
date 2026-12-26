@@ -1,0 +1,11 @@
+{
+  "name": "Tajic, Blade of the Legion",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Indestructible\nBattalion — Whenever Tajic and at least two other creatures attack, Tajic gets +5/+5 until end of turn.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

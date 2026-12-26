@@ -1,0 +1,8 @@
+{
+  "name": "Frontline Medic",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Battalion — Whenever this creature and at least two other creatures attack, creatures you control gain indestructible until end of turn.\nSacrifice this creature: Counter target spell with {X} in its mana cost unless its controller pays {3}."
+}

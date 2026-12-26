@@ -1,0 +1,30 @@
+# Boros Strike-Captain needs two other attackers: with one Memnite nothing triggers and no card is exiled. Damage 3 + 1 = 4.
+
+[Bot1 Deck]
+Boros Strike-Captain
+Black Lotus
+Memnite x3
+Plains x3
+Island
+Plains x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boros Strike-Captain.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Boros Strike-Captain > Bot2; Memnite#1 > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot2.Life = 16

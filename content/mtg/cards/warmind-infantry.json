@@ -1,0 +1,8 @@
+{
+  "name": "Warmind Infantry",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Battalion — Whenever this creature and at least two other creatures attack, this creature gets +2/+0 until end of turn."
+}

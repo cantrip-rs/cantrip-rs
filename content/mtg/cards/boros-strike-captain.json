@@ -1,0 +1,8 @@
+{
+  "name": "Boros Strike-Captain",
+  "manaCost": "{1}{R/W}{R/W}",
+  "type": "Creature — Minotaur Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Battalion — Whenever this creature and at least two other creatures attack, exile the top card of your library. During any turn you attacked with three or more creatures, you may play that card."
+}

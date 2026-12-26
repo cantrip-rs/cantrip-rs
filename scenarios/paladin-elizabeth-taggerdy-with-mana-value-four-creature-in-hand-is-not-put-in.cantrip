@@ -1,0 +1,55 @@
+# Paladin Elizabeth Taggerdy (1RW, 3/2): Tajic (mana value 4) is more than the Paladin's power 3, so no "may" is asked and Tajic stays in hand.
+# Damage 1 + 1 + 3 = 5, Bot2 20 -> 15.
+
+[Bot1 Deck]
+Plains
+Paladin Elizabeth Taggerdy
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Tajic, Blade of the Legion
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Paladin Elizabeth Taggerdy.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Akrasan Squire > Bot2; Paladin Elizabeth Taggerdy > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Tajic, Blade of the Legion)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+Bot1.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Battlefield.Tajic, Blade of the Legion = (absent)

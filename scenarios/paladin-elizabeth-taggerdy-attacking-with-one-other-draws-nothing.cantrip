@@ -1,0 +1,47 @@
+# Paladin Elizabeth Taggerdy (1RW, 3/2): with one other attacker there is no trigger, so no card is drawn and Boros Elite stays in hand.
+# Turn 7 Thraben Inspector and the Paladin attack while Akrasan Squire stays home: damage 1 + 3 = 4, Bot2 20 -> 16.
+
+[Bot1 Deck]
+Plains
+Paladin Elizabeth Taggerdy
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Boros Elite
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Paladin Elizabeth Taggerdy.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Thraben Inspector > Bot2; Paladin Elizabeth Taggerdy > Bot2)
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Boros Elite = (absent)

@@ -1,0 +1,11 @@
+{
+  "name": "General Thunderbolt Ross",
+  "manaCost": "{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "First strike\nBattalion — Whenever General Thunderbolt Ross and at least two other creatures attack, attacking creatures get +1/+0 until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

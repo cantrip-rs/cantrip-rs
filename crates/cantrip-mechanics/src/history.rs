@@ -1115,13 +1115,7 @@ pub fn controlled_a_as_cast<const SUBTYPE: u16>(q: &dyn Query, me: &Asker) -> u3
 /// need not still be on the battlefield or under anyone's control. Windbrisk Heights, Wedding Announcement and Chart a
 /// Course (whether it is any) ask it.
 pub fn creatures_attacked_with(q: &dyn Query, player: PlayerId) -> usize {
-    let mut seen: Vec<ObjectId> = Vec::new();
-    for a in q.history().attacked_with(player) {
-        if !seen.contains(&a.attacker) {
-            seen.push(a.attacker);
-        }
-    }
-    seen.len()
+    q.history().creatures_attacked_with(player)
 }
 
 /// "If you didn't attack with a creature this turn" (CR 508.1, 603.4) as an intervening "if" (`AbilityDef::condition`): no

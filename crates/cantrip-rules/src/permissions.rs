@@ -74,6 +74,7 @@ fn play_condition_holds(cx: &Cx, player: PlayerId, when: PlayCondition) -> bool 
             .select(EventQuery::kind(EventMask::COUNTERS).object(object).this_turn())
             .any(|r| matches!(r.event, Event::CountersPut { object: o, kind: k, by, .. } if o == object && k == kind && by == player)),
         PlayCondition::AttackedWithThis(object) => cx.history().attacked_with(player).any(|a| a.attacker == object),
+        PlayCondition::AttackedWithAtLeastThisTurn(count) => cx.history().creatures_attacked_with(player) >= usize::from(count),
         // "During your turn" (CR 500.1): the player is the turn's active player, asked as the card would be cast.
         PlayCondition::DuringYourTurn => cx.s().turn.active == player,
         // Asked before the card itself is cast (CR 601.2i), so a spell cast is another spell.
@@ -1168,6 +1169,37 @@ mod tests {
             }
             let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithThis(this));
             assert_eq!(held, holds, "declared by {declared:?}, with this creature: {own}");
+        }
+    }
+
+    /// CR 508.1a, 611.2: "during any turn you attacked with three or more creatures" counts the different creatures the
+    /// permitted player declared this turn: a creature declared in two combats is one, one that has left still counts, and
+    /// another player's declarations or an earlier turn's are not this player's this turn.
+    #[test]
+    fn a_permission_for_a_turn_you_attacked_with_enough_creatures_counts_each_creature_once() {
+        let them = PlayerId(1);
+        // Which of three creatures each declaration is of, who declared them, whether on this turn, and whether it is enough.
+        for (declared, active, now, holds) in [
+            (&[][..], YOU, true, false),
+            (&[0, 1], YOU, true, false),
+            (&[0, 1, 0], YOU, true, false),
+            (&[0, 1, 2], YOU, true, true),
+            (&[0, 1, 0, 2], YOU, true, true),
+            (&[0, 1, 2], them, true, false),
+            (&[0, 1, 2], YOU, false, false),
+        ] {
+            let mut game = game_with(&[]);
+            let creatures = [0; 3].map(|_| put(&mut game, &BEAR));
+            for &n in declared {
+                let (serial, turn) = (game.log.len() as u32, game.state.turn.number);
+                let event = Event::Attacks { attacker: creatures[n], defender: Target::Player(them), known: 0, defending: them };
+                game.log.push(history::Record { serial, turn, step: Step::DeclareAttackers, active, cause: Cause::Turn, event });
+            }
+            if !now {
+                game.state.turn.number += 1;
+            }
+            let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithAtLeastThisTurn(3));
+            assert_eq!(held, holds, "{declared:?} declared by {active:?}, this turn: {now}");
         }
     }
 }

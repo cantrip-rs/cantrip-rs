@@ -1,0 +1,48 @@
+# Frontline Medic is sacrificed in response to Bot2's Disintegrate with X = 2. Bot2 could pay {3} with its three Moxes but declines, so the
+# spell is countered and Bot1 stays at 20.
+
+[Bot1 Deck]
+Frontline Medic
+Black Lotus
+Memnite x3
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Disintegrate
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Frontline Medic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Disintegrate.Cast(Bot1; X: 2)
+Bot2.Pass
+Bot1.Battlefield.Frontline Medic.Activate(Stack.Disintegrate)
+? Bot1.Graveyard = Frontline Medic; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Frontline Medic; Black Lotus
+Bot2.Graveyard = Disintegrate; Black Lotus
+Bot2.Battlefield.Mox Ruby.Tapped = false

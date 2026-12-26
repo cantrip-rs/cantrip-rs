@@ -1,0 +1,8 @@
+{
+  "name": "Bomber Corps",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Battalion — Whenever this creature and at least two other creatures attack, this creature deals 1 damage to any target."
+}

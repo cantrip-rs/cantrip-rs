@@ -1,0 +1,63 @@
+# Nav Squad Commandos (4W, 3/5): battalion gives it +1/+1 until end of turn, then untaps it.
+# Turn 11 Inspector, Squire and Commandos attack: Commandos is 4/6 and untapped in the declare-attackers step, damage 1 + 1 + 4 = 6, Bot2 20 -> 14.
+# On turn 13 it is a plain 3/5 again.
+
+[Bot1 Deck]
+Plains
+Nav Squad Commandos
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Nav Squad Commandos.Cast
+Bot1.Pass
+[T10 Bot2.End]
+[T11 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Akrasan Squire > Bot2; Nav Squad Commandos > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Nav Squad Commandos.Power = 4
+? Bot1.Battlefield.Nav Squad Commandos.Tapped = false
+? Bot1.Battlefield.Nav Squad Commandos.Toughness = 6
+[T12 Bot2.End]
+[T13 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20
+Bot1.Battlefield.Nav Squad Commandos.Power = 3
+Bot1.Battlefield.Count = 9
