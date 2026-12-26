@@ -112,3 +112,19 @@ fn optional_untaps_are_decided_before_quotas_and_no_permanent_untaps_between_que
         }
     }
 }
+
+/// CR 114.4, 113.6: an emblem's limit works from the command zone, and a card's there (a commander's) does not.
+#[test]
+fn an_emblems_limit_counts_and_a_card_in_the_command_zone_has_none() {
+    static EMBLEM:CardDef=CardDef {name:"Limit emblem",types:TypeSet::NONE,..SMOKE};
+    for (def,limited) in [(&EMBLEM,true),(&SMOKE,false)] {
+        let mut g=board();
+        g.cards=Box::leak(Box::new(CardTable::new([&LAND,&BEAR,&ANIMATED,&ARTIFACT,&ORB,&SMOKE,&FIELD,&ZERO,&FROZEN,&CANT,&SKIN,&OPTIONAL,&EMBLEM])));
+        let id=g.state.push_obj(Obj::new(g.cards.id_of(def),THEM,Zone::COMMAND));g.state.zone_push(Zone::COMMAND,id);g.state.see_statics();
+        let a=put(&mut g,&BEAR,YOU,true);let b=put(&mut g,&BEAR,YOU,true);
+        if limited {
+            let r=start(&mut g);assert!(g.answer(r.id,r.player,Answer::Cards(vec![a,b])).is_err());
+            choose(&mut g,&r,vec![b]);assert!(g.state.obj(a).tapped&&!g.state.obj(b).tapped);
+        } else {direct(&mut g);assert!(!g.state.obj(a).tapped&&!g.state.obj(b).tapped);}
+    }
+}

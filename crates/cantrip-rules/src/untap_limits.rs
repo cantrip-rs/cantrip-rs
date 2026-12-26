@@ -26,7 +26,7 @@ fn rules<'a>(q: &'a dyn Query, player: PlayerId) -> impl Iterator<Item = (Asker,
                 (!q.lost_all_abilities(source) && (r.applies)(q, &asker, player)).then_some((asker, r))
             })
         })
-    })
+    }).chain(emblem_rules(q, player))
 }
 
 /// All limits judge one set. Sequential per-type choices would incorrectly lose
@@ -69,4 +69,17 @@ pub(crate) fn restrict(cx: &mut Cx, player: PlayerId, untapping: &mut Vec<Object
     let chosen = match cx.ask_rule(player, request)? { Some(Answer::Cards(ids)) => ids, _ => Vec::new() };
     untapping.retain(|id| !candidates.contains(id) || chosen.contains(id));
     Ok(())
+}
+
+/// The limits of the emblems (CR 114.4): of the command zone the emblems alone, as a commander's abilities function on the
+/// battlefield (CR 113.6). An emblem is no copy and loses no abilities, so its one text is read as it is.
+fn emblem_rules<'a>(q: &'a dyn Query, player: PlayerId) -> impl Iterator<Item = (Asker, &'static UntapLimit)> + 'a {
+    let cards = q.card_table();
+    q.state().zone(Zone::COMMAND).iter().filter(move |&&id| cards.is_emblem(q.state().obj(id))).flat_map(move |&emblem| {
+        let obj = q.state().obj(emblem);
+        q.card(obj.card).untap_limits.iter().enumerate().filter_map(move |(k, r)| {
+            let asker = Asker::rule(cards, q.state(), emblem, obj.controller, None, obj.card, RuleList::UntapLimits, k);
+            (r.applies)(q, &asker, player).then_some((asker, r))
+        })
+    })
 }
