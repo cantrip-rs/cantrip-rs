@@ -1,0 +1,40 @@
+# Shorecrasher Elemental exiled and returned by its own {U} in response to its {1} is a new object (CR 400.7): the {1}
+# resolves with no choice asked and the face-down creature stays a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Shorecrasher Elemental
+Mox Sapphire
+Island
+Sol Ring
+Mox Ruby
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shorecrasher Elemental.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shorecrasher Elemental.Activate(Ability: gets)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Shorecrasher Elemental.Activate(Ability: Exile)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield..FaceDownName = Shorecrasher Elemental
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Toughness = 2
