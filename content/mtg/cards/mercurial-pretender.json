@@ -1,0 +1,8 @@
+{
+  "name": "Mercurial Pretender",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "You may have this creature enter as a copy of a creature you control, except it has \"{2}{U}{U}: Return this creature to its owner's hand.\""
+}
