@@ -588,6 +588,43 @@ pub static KNIGHT: CardDef = CardDef {
     ..token!(Knight)
 };
 
+/// The 3/1 red Elemental creature token with trample and haste (CR 111.1, 111.4). Akoum Stonewaker makes it.
+pub static ELEMENTAL_3_1_RED_TRAMPLE_HASTE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Trample, Keyword::Haste]),
+    text: "Trample, haste",
+    ..token!(Elemental)
+};
+
+/// "Create a 1/1 white Human Warrior creature token." (CR 111.1): the ability's controller creates it. Beskir Shieldmate, Maja,
+/// Bretagard Protector and Usher of the Fallen make it so.
+pub fn create_a_human_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &HUMAN_WARRIOR_1_1_WHITE, 1)?;
+    Ok(())
+}
+
+/// The 1/1 white Human Warrior creature token (CR 111.1, 111.4). Beskir Shieldmate, Maja, Bretagard Protector
+/// and Usher of the Fallen make it.
+pub static HUMAN_WARRIOR_1_1_WHITE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Human Warrior)
+};
+
+/// The 6/6 colorless Beast artifact creature token (CR 111.1, 111.4). Architect of the Untamed makes it.
+pub static BEAST_6_6_COLORLESS_ARTIFACT: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(6),
+    toughness: Some(6),
+    ..token!(Beast)
+};
+
 /// A 2/2 white and blue Knight creature token with vigilance (CR 111.4). Invasion of Belenon and Invasion of New Phyrexia make
 /// it. It shares its name with the white [`KNIGHT`].
 pub static KNIGHT_WHITE_BLUE: CardDef = CardDef {
@@ -1534,7 +1571,8 @@ pub static ASSASSIN_1_1_BLACK_MENACE: CardDef = CardDef {
     ..token!(Assassin)
 };
 
-/// The 1/1 white Kor Ally creature token (CR 111.1, 111.4). Oath of Gideon makes two.
+/// The 1/1 white Kor Ally creature token (CR 111.1, 111.4). Oath of Gideon makes two,
+/// Retreat to Emeria one.
 pub static KOR_ALLY_1_1_WHITE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
     types: TypeSet::of(&[CardType::Creature]),
