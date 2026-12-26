@@ -1,0 +1,6 @@
+{
+  "name": "Civic Saber",
+  "manaCost": "{1}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+0 for each of its colors.\nEquip {1}"
+}
