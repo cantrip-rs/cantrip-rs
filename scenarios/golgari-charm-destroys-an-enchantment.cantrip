@@ -1,0 +1,64 @@
+# Golgari Charm, second mode (destroy target enchantment): Bot2 casts Asceticism on turn 10 with five Forests. On turn 11 Bot1 casts the Charm
+# (paying {B}{G}) and destroys the enchantment, so Asceticism is in Bot2's graveyard. A creature target would be refused by this mode.
+
+[Bot1 Deck]
+Golgari Charm
+Swamp
+Forest x25
+
+[Bot2 Deck]
+Asceticism
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Asceticism.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Golgari Charm.Cast
+Bot1.Modes(2)
+Bot1.Target(Asceticism)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot2.Graveyard = Asceticism
+Bot1.Graveyard = Golgari Charm

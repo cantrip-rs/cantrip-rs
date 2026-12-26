@@ -1,0 +1,53 @@
+# Golgari Charm, third mode (regenerate each creature you control): on turn 6 Bot2's Stone Rain destroys Bot1's only Forest. Bot1 answers with the
+# Charm (paying {B}{G} from its Swamp and Forest) choosing the regenerate mode. Only creatures get the shield, so the Forest is destroyed and
+# is in the graveyard with the Charm; a mode that shields every permanent would save the Forest.
+
+[Bot1 Deck]
+Golgari Charm
+Forest
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Stone Rain
+Mountain
+Mountain
+Mountain
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Forest)
+? Stack.Count = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Golgari Charm.Cast
+Bot1.Modes(3)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Forest = (absent)
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Stone Rain

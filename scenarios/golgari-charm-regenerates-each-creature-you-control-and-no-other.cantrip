@@ -1,0 +1,69 @@
+# Golgari Charm's third mode against Bot2's Day of Judgment: both of Bot1's creatures, Grizzly Bears and Memnite, get
+# a shield and stay, tapped; Bot2's Memnite gets none and dies.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Memnite
+Mox Jet
+Black Lotus
+Golgari Charm
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Black Lotus
+Day of Judgment
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Day of Judgment.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Golgari Charm.Cast
+Bot1.Modes(3)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Day of Judgment; Memnite; Black Lotus
