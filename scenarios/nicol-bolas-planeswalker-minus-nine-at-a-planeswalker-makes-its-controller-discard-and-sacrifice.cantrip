@@ -1,0 +1,36 @@
+# -9 at Elspeth, whom Bot2 cast on turn 2: her controller, Bot2, is dealt nothing but discards the six cards they have, then sacrifices what
+# they control: Omniscience and Elspeth, who is still there though the damage took her last loyalty, for state-based actions wait (CR
+# 704.3).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Nicol Bolas, Planeswalker
+Swamp x30
+
+[Bot2 Deck]
+Omniscience
+Elspeth, Sun's Champion
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Nicol Bolas, Planeswalker.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Elspeth, Sun's Champion.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nicol Bolas, Planeswalker.Activate(Bot2.Battlefield.Elspeth, Sun's Champion; Ability: deals 7 damage)
+
+[Expect]
+Bot1.Battlefield.Nicol Bolas, Planeswalker.Counters.Loyalty = 1
+Bot2.Life = 20
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 8
+Bot2.Battlefield =
