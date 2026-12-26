@@ -1,0 +1,56 @@
+# "Return to the battlefield tapped all artifact, creature, enchantment, and land cards in your graveyard that were
+# put there from the battlefield this turn." The Lotus of turn 1 stays, and so does Time Warp; the three Lotuses and
+# the Island of turn 3 return tapped. The Pendant was exiled for the cost, so the extra turn is not skipped: turn 4 is
+# Bot1's.
+
+[Bot1 Deck]
+Black Lotus x4
+Gerrard's Hourglass Pendant
+Zuran Orb
+Island
+Time Warp
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gerrard's Hourglass Pendant.Cast
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Time Warp.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gerrard's Hourglass Pendant.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}{U}
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+? Stack.Count = 1
+? Bot1.Mana = {U}{U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{U}{U}{U}
+Bot1.Battlefield.Gerrard's Hourglass Pendant.Activate
+? Exile = Gerrard's Hourglass Pendant
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Black Lotus; Black Lotus; Island; Zuran Orb
+? Bot1.Battlefield.Black Lotus#1.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Battlefield.Zuran Orb.Tapped = false
+? Bot1.Graveyard = Time Warp; Black Lotus
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot1

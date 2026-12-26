@@ -1,0 +1,60 @@
+# In turn 3 Bot1 discards Ornithopter and an Island to Faithless Looting, then sacrifices Memnite to Carrion Feeder, a
+# Swamp to Zuran Orb and Black Lotus for mana. The Pendant returns Memnite, the Swamp and the Lotus, all tapped. The
+# discarded cards were not put there from the battlefield and stay, as the 2022-09-09 ruling says.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Carrion Feeder
+Memnite
+Zuran Orb
+Gerrard's Hourglass Pendant
+Faithless Looting
+Black Lotus
+Ornithopter
+Island
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gerrard's Hourglass Pendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Island)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gerrard's Hourglass Pendant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Carrion Feeder; Memnite; Mox Ruby; Swamp; Zuran Orb
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Swamp.Tapped = true
+? Bot1.Battlefield.Black Lotus.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Faithless Looting; Island; Ornithopter

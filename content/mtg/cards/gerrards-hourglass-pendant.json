@@ -1,0 +1,9 @@
+{
+  "name": "Gerrard's Hourglass Pendant",
+  "manaCost": "{1}",
+  "type": "Legendary Artifact",
+  "oracleText": "Flash\nIf a player would begin an extra turn, that player skips that turn instead.\n{4}, {T}, Exile Gerrard's Hourglass Pendant: Return to the battlefield tapped all artifact, creature, enchantment, and land cards in your graveyard that were put there from the battlefield this turn.",
+  "keywords": [
+    "Flash"
+  ]
+}

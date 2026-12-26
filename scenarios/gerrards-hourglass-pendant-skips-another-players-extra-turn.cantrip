@@ -1,0 +1,40 @@
+# Gerrard's Hourglass Pendant: "If a player would begin an extra turn, that player skips that turn instead." With
+# three players Bot1's Time Warp gives Bot3 a turn; it is skipped, and turns 2 and 3 are Bot2's and Bot3's own.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Gerrard's Hourglass Pendant
+Time Warp
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gerrard's Hourglass Pendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Time Warp.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
