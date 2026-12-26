@@ -1,0 +1,42 @@
+# Condescend with X 1 against Lightning Bolt on turn 2: Bot2 has a red mana from Mox Ruby and may still decline to pay {1}, so the
+# Bolt is countered and deals no damage. The spell costs {X}{U}: one of Black Lotus's three blue mana is left.
+
+[Bot1 Deck]
+Black Lotus
+Condescend
+Island x5
+Mountain
+Swamp
+Forest
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Condescend.Cast(X: 1; Stack.Lightning Bolt)
+Bot1.Pass
+? Bot1.Mana = {U}
+Bot2.Pass
+Bot2.Decline
+Bot1.Arrange(Mountain; Swamp | )
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Mana = {R}
+Bot2.Graveyard = Lightning Bolt
+Bot1.Library.Top = Mountain
