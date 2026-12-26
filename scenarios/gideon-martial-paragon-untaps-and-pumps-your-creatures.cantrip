@@ -1,0 +1,49 @@
+# +2 after combat: Bot1's Bears, tapped from attacking, untap and get +1/+1 until end of turn; Bot2's tapped creature stays tapped and small.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon, Martial Paragon
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Gideon, Martial Paragon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Gideon, Martial Paragon.Activate(Ability: Untap all)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon, Martial Paragon.Counters.Loyalty = 7
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot2.Battlefield.Hill Giant.Tapped = true
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
