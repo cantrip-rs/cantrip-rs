@@ -1,0 +1,39 @@
+# Break Asunder {2}{G}{G}: "Destroy target artifact or enchantment." Forest, Forest, Mox Emerald and Mox Sapphire make exactly four mana on turn three; a Forest is refused as the target; Ornithopter is destroyed.
+
+[Bot1 Deck]
+Forest x2
+Mox Emerald
+Mox Sapphire
+Ornithopter
+Break Asunder
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Break Asunder.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Break Asunder.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Break Asunder; Ornithopter
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Mox Sapphire
+Bot1.Hand.Count = 2

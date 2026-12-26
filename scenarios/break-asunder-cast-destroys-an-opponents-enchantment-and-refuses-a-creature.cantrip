@@ -1,0 +1,56 @@
+# Break Asunder {2}{G}{G}: "Destroy target artifact or enchantment." On turn two Bot2 has a Forest, two Moxen, Ornithopter, Fastbond and Grizzly Bears. The Bears, neither an artifact nor an enchantment, are refused; Fastbond is destroyed.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Break Asunder
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ornithopter
+Fastbond
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Break Asunder.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Break Asunder.Cast(Bot2.Battlefield.Fastbond)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Break Asunder
+Bot2.Graveyard = Fastbond
+Bot2.Battlefield = Forest; Mox Emerald; Mox Pearl; Ornithopter; Grizzly Bears
