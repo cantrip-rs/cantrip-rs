@@ -1,0 +1,49 @@
+# Bottled Cloister returned to its owner's hand while Bot1's hand is exiled, then cast again, is a new object (CR 400.7,
+# 607.2a). It exiles the hand Bot1 has on turn 4 and returns that on turn 5; Memnite and the other cards exiled with the first
+# stay in exile.
+
+[Bot1 Deck]
+Bottled Cloister
+Black Lotus
+Mox Jet
+Memnite
+Island x3
+Black Lotus
+Black Lotus
+Swamp
+Forest
+Mountain
+Plains x8
+
+[Bot2 Deck]
+Boomerang
+Black Lotus
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bottled Cloister.Cast
+[T2 Bot2.Main1]
+? Exile.Count = 4
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Bottled Cloister)
+[T3 Bot1.Main1]
+? Bot1.Hand = Black Lotus; Bottled Cloister
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bottled Cloister.Cast
+[T5 Bot1.Upkeep]
+? Exile.Count = 4
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand = Black Lotus
+Exile.FaceDown = Island; Island; Island; Memnite
