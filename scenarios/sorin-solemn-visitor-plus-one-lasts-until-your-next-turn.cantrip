@@ -1,0 +1,58 @@
+# Sorin, Solemn Visitor's +1: until Bot1's next turn the creatures it controls get +1/+0 and gain lifelink. Grizzly Bears is a 3/2 and Memnite attacks for 2 on turn 3 and gains Bot1 2
+# life; an Ornithopter cast afterwards gets nothing (CR 611.2c), nor has Bot2's Memnite. It still holds on turn 4 and is gone on turn 5.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Sorin, Solemn Visitor
+Memnite
+Grizzly Bears
+Ornithopter
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin, Solemn Visitor.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Solemn Visitor.Activate(Ability: Until your next turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+? Bot2.Life = 18
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Lifelink
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Sorin, Solemn Visitor.Counters.Loyalty = 5
