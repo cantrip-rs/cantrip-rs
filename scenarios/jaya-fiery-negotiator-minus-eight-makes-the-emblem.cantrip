@@ -1,0 +1,30 @@
+# Jaya, Fiery Negotiator's -8, paid with all eight counters she entered with beside Doubling Season: she is gone and Bot1 has one emblem.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Jaya, Fiery Negotiator
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jaya, Fiery Negotiator.Cast
+Bot1.Battlefield.Jaya, Fiery Negotiator.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Doubling Season
+Bot1.Emblems.Count = 1

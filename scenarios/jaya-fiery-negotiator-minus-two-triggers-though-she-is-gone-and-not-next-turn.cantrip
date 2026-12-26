@@ -1,0 +1,47 @@
+# The ruling for Jaya, Fiery Negotiator's -2: it triggers though Jaya has left. At 4 - 2 = 2 loyalty Bot1's own Shock kills her; one attacking
+# Memnite then deals the Phyrexian Walker 1 damage by her. On turn 5 an attack triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Jaya, Fiery Negotiator
+Memnite
+Shock
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jaya, Fiery Negotiator.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jaya, Fiery Negotiator.Activate(Phyrexian Walker; Ability: Choose target creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Jaya, Fiery Negotiator)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Memnite
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 0
+Bot2.Life = 18

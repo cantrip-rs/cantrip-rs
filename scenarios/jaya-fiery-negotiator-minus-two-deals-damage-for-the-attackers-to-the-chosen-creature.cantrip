@@ -1,0 +1,51 @@
+# Jaya, Fiery Negotiator's -2 on turn 3 chooses Bot2's Hill Giant; Bot1's own creature is no target. Three Memnites attack, so Jaya deals it 3
+# damage as the trigger resolves, before blocks. Bot2's Ornithopter, not chosen, is dealt none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Jaya, Fiery Negotiator
+Memnite x3
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jaya, Fiery Negotiator.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Jaya, Fiery Negotiator.Activate(Bot1.Battlefield.Memnite; Ability: Choose target creature)
+Bot1.Battlefield.Jaya, Fiery Negotiator.Activate(Hill Giant; Ability: Choose target creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jaya, Fiery Negotiator.Counters.Loyalty = 2
+? Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2)
+? Stack = Jaya, Fiery Negotiator
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mox Ruby; Ornithopter
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot2.Battlefield.Ornithopter.Damage = 0
