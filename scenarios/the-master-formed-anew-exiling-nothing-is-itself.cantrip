@@ -1,0 +1,32 @@
+# "You may exile a creature you control": Bot1 declines, and no card in exile has a takeover counter, so nothing more is
+# asked. The Master is itself, a legendary 0/1, and Memnite stays.
+
+[Bot1 Deck]
+Gleemox x2
+Memnite
+The Master, Formed Anew
+Island x3
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.The Master, Formed Anew.Cast
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.The Master, Formed Anew.Toughness = 1
+Bot1.Battlefield.Memnite.Power = 1
+Exile.Count = 0

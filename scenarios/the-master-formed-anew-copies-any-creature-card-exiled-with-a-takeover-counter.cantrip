@@ -1,0 +1,63 @@
+# "A creature card in exile with a takeover counter on it": a second Master may be a copy of the Hill Giant that Bot1 exiled
+# for the first, or of the Bear Cub exiled now, and not of the Memnite that Swords to Plowshares exiled, which has no
+# counter.
+
+[Variant]
+Bot1: hand 17; maximum 30
+
+[Bot1 Deck]
+Gleemox x11
+Hill Giant
+Memnite
+Bear Cub
+Swords to Plowshares
+The Master, Formed Anew x2
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.The Master, Formed Anew.Cast
+Bot1.Accept
+Bot1.Accept
+[Bot1.Main2]
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Black)
+Bot1.Hand.The Master, Formed Anew.Cast
+Bot1.Accept
+Bot1.Choose(Bot1.Battlefield.Bear Cub)
+Bot1.Accept
+! Bot1.Target(Memnite)
+Bot1.Target(Bot1.Exile.Hill Giant)
+[Bot1.End]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Hill Giant#2.ManaValue = 4
+Bot1.Battlefield.Hill Giant#3 = (absent)
+Exile = Bear Cub; Hill Giant; Memnite
