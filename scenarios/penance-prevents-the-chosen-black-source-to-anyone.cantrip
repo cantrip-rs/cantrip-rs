@@ -1,0 +1,63 @@
+# Penance: the chosen source may be black as well as red. Pestilence is a black enchantment that deals 1 damage to each creature
+# and each player for {B}. Penance's shield covers the first activation's damage to Bot1, to Bot2 and to Memnite alike, so no life
+# is lost and Memnite survives. The shield is used up by that one damage event (the next time), so the second activation on the
+# same turn, paid with Mox Jet, goes through: both players lose 1. Memnite keeps Pestilence on the battlefield at the end of turn 3
+# (CR 603.4). Pestilence is the only black or red source on the battlefield, so it is chosen automatically.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Penance
+Memnite
+Pestilence
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Penance.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pestilence.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Penance.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Pestilence.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot2.Life = 20
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Pestilence.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield.Pestilence.Types = Enchantment
