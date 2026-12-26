@@ -1,0 +1,53 @@
+# Lightmine Field, cast on turn 1 with Black Lotus (WWW) and Plains: when Bot2 attacks Bot1 with only Hill Giant (3/3) on turn 4, Bot2's
+# Memnite stays home and is not attacking, so it is not dealt damage by the attack trigger and is still undamaged at the end (CR 508.1, 603.2, 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Lightmine Field
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Hill Giant
+Black Lotus
+Mountain
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lightmine Field.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Damage = 1
+? Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield.Memnite.Damage = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Lightmine Field",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever one or more creatures attack, this enchantment deals damage to each of those creatures equal to the number of attacking creatures."
+}

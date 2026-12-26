@@ -1,0 +1,49 @@
+# Lightmine Field ({2}{W}{W}), cast on turn 1 with Black Lotus (WWW) and Plains: when Bot2's Hill Giant (3/3) attacks Bot1 alone on
+# turn 4, the attack trigger counts one attacking creature and deals 1 damage to it. The Giant survives with 1 damage and hits Bot1 for 3 (CR 508.1, 603.2, 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Lightmine Field
+Plains x20
+
+[Bot2 Deck]
+Plains
+Hill Giant
+Black Lotus
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lightmine Field.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Damage = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
