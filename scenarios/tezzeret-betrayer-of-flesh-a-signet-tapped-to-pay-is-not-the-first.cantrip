@@ -1,0 +1,42 @@
+# Walking Ballista's {4} ability is the first ability of an artifact Bot1 activates on turn 5 and costs {2}. Izzet Signet's ability,
+# activated while paying for it, is the second, so it costs its full {1}: one Island is tapped, and {U}{R} pays the {2}.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Betrayer of Flesh
+Walking Ballista
+Izzet Signet
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Betrayer of Flesh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Izzet Signet.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Walking Ballista.Activate(Ability: Put a +1/+1 counter)
+Bot1.Battlefield.Izzet Signet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Izzet Signet.Tapped = true
+Bot1.Battlefield.Island#1.Tapped = true
+Bot1.Mana =

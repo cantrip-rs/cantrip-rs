@@ -1,0 +1,33 @@
+# "+1: Draw two cards. Then discard two cards unless you discard an artifact card." Bot1 draws Ornithopter and Island, and discards the
+# drawn Ornithopter alone. An Island is not an artifact card and is refused.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Betrayer of Flesh
+Island x2
+Sol Ring
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Betrayer of Flesh.Cast
+Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Activate(Ability: Draw two)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard an artifact card)
+! Bot1.Choose(Island)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Black Lotus; Black Lotus
+Bot1.Hand = Swamp; Island; Island; Sol Ring; Island
+Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Counters.Loyalty = 5

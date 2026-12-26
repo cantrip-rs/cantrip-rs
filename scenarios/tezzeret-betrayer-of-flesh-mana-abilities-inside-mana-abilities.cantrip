@@ -1,0 +1,52 @@
+# On turn 5 Ferrous Lake's "{1}, {T}" is no ability of an artifact and costs its full {1}. Izzet Signet's, activated to pay for it, is the first
+# of an artifact and costs nothing. On turn 7 Coal Golem's {3} ability is the first and costs {1}; Izzet Signet's, activated to pay for that, is
+# the second and costs its full {1}, for which an Island is tapped.
+
+[Bot1 Deck]
+Ferrous Lake
+Black Lotus
+Black Lotus
+Black Lotus
+Tezzeret, Betrayer of Flesh
+Izzet Signet
+Coal Golem
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ferrous Lake.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Betrayer of Flesh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Izzet Signet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Izzet Signet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Coal Golem.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ferrous Lake.Activate
+Bot1.Battlefield.Izzet Signet.Activate
+? Bot1.Mana = {U}{R}
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Island#1.Tapped = false
+? Bot1.Mana = {U}{R}{R}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Coal Golem.Activate
+Bot1.Battlefield.Izzet Signet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Island#1.Tapped = true
+? Bot1.Battlefield.Izzet Signet.Tapped = true
+? Bot1.Mana = {R}{R}{R}{R}
+
+[Expect]
+Bot1.Battlefield.Coal Golem = (absent)

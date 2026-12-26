@@ -1,0 +1,59 @@
+# "−6: You get an emblem with "Whenever an artifact you control becomes tapped, draw a card."" Refused at 5 loyalty on turn 3, used at
+# exactly 6 on turn 5. Tapping Sol Ring draws a card; tapping an Island, or Bot2 tapping its own Mox Jet on turn 6, draws none.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Betrayer of Flesh
+Sol Ring
+Forest x15
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Betrayer of Flesh.Cast
+Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Activate(Ability: Draw two)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard two cards)
+Bot1.Choose(Forest; Forest)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Activate(Ability: emblem; Cost: short)
+Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Activate(Ability: Draw two)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard two cards)
+Bot1.Choose(Forest; Forest)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Counters.Loyalty = 6
+Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tezzeret, Betrayer of Flesh = (absent)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+? Stack.Count = 0
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 7
+Bot1.Battlefield.Sol Ring.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 6
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+? Stack.Count = 0
+
+[Expect]
+Bot1.Emblems.Count = 1
+Bot1.Library.Count = 6

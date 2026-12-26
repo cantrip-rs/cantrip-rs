@@ -1,0 +1,56 @@
+# "The first activated ability of an artifact you activate each turn costs {2} less to activate." On turn 5 Walking Ballista's {4} ability is
+# paid with two Islands, one of them tapped before; the second activation is refused with one Island and a Mox Ruby left, which would have
+# paid {2}. On turn 7 Bot1 taps Mox Ruby for mana first: that was the first activated ability of an artifact, though it cost no mana (the
+# 2022 ruling), so the Ballista's ability costs the full {4}: the Mox's mana and three Islands.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Betrayer of Flesh
+Walking Ballista
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Betrayer of Flesh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Walking Ballista.Activate(Ability: Put a +1/+1 counter)
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Walking Ballista.Activate(Ability: Put a +1/+1 counter; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Walking Ballista.Activate(Ability: Put a +1/+1 counter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Island#4.Tapped = false
+Bot1.Mana =

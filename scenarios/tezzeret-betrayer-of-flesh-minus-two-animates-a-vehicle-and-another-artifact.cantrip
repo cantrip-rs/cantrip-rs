@@ -1,0 +1,55 @@
+# "−2: Target artifact becomes an artifact creature. If it isn't a Vehicle, it has base power and toughness 4/4." Smuggler's Copter keeps its
+# printed 3/3 (the 2022 ruling) and attacks on turn 3 without being crewed; Bot2's Sol Ring becomes a 4/4. Bot2's Grizzly Bears is no legal
+# target. Neither effect ends with the turn or with Tezzeret, who has 0 loyalty after the second.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Betrayer of Flesh
+Smuggler's Copter
+Island x15
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Sol Ring
+Forest x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Betrayer of Flesh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Activate(Bot1.Battlefield.Smuggler's Copter; Ability: Target artifact becomes)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Target artifact becomes)
+Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Activate(Bot2.Battlefield.Sol Ring; Ability: Target artifact becomes)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Smuggler's Copter)
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+Bot1.Battlefield.Smuggler's Copter.Power = 3
+Bot2.Battlefield.Sol Ring.Types = Artifact; Creature
+Bot2.Battlefield.Sol Ring.Power = 4
+Bot2.Battlefield.Sol Ring.Toughness = 4
+Bot1.Battlefield.Tezzeret, Betrayer of Flesh = (absent)

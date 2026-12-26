@@ -1,0 +1,7 @@
+{
+  "name": "Tezzeret, Betrayer of Flesh",
+  "manaCost": "{2}{U}{U}",
+  "type": "Legendary Planeswalker — Tezzeret",
+  "loyalty": 4,
+  "oracleText": "The first activated ability of an artifact you activate each turn costs {2} less to activate.\n+1: Draw two cards. Then discard two cards unless you discard an artifact card.\n−2: Target artifact becomes an artifact creature. If it isn't a Vehicle, it has base power and toughness 4/4.\n−6: You get an emblem with \"Whenever an artifact you control becomes tapped, draw a card.\""
+}

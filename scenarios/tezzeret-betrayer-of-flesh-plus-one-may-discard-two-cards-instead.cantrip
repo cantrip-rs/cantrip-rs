@@ -1,0 +1,31 @@
+# The same +1 with artifact cards in hand: Bot1 may still discard two cards, here Swamp and the drawn Island.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Tezzeret, Betrayer of Flesh
+Forest x2
+Sol Ring
+Ornithopter
+Island
+Forest x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Betrayer of Flesh.Cast
+Bot1.Battlefield.Tezzeret, Betrayer of Flesh.Activate(Ability: Draw two)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard two cards)
+Bot1.Choose(Swamp; Island)
+
+[Expect]
+Bot1.Hand = Forest; Forest; Sol Ring; Ornithopter
+Bot1.Graveyard.Count = 4
