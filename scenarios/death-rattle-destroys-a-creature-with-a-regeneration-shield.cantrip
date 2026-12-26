@@ -1,0 +1,48 @@
+# "It can't be regenerated" (CR 701.19c): Bot2 answers Death Rattle by activating Drudge Skeletons' "{B}: Regenerate this creature", and the
+# Skeletons are destroyed all the same.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Thought Scour
+Thought Scour
+Death Rattle
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Jet
+Drudge Skeletons
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Hand.Drudge Skeletons.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Rattle.Cast(Drudge Skeletons; Delve: 5)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Drudge Skeletons
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Mox Jet; Mox Jet

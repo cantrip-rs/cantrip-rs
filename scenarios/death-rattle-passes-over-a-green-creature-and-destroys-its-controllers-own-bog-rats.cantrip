@@ -1,0 +1,56 @@
+# Death Rattle: "Destroy target nongreen creature." (CR 115.1, 701.8a). Bot2's Llanowar Elves is green, so it cannot be the target
+# (refused on turn 3); Bot1's own Bog Rats is black and is destroyed. The Swamp pays the {B} and five delved cards the {5}.
+
+[Bot1 Deck]
+Swamp
+Bog Rats
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Death Rattle
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Death Rattle.Cast(Llanowar Elves; Delve: 5)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death Rattle.Cast(Bog Rats; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+
+[Expect]
+Bot1.Battlefield = Swamp
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot1.Graveyard.Count = 7
