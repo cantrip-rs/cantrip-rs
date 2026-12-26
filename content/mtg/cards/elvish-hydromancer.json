@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Hydromancer",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Kicker {3}{U} (You may pay an additional {3}{U} as you cast this spell.)\nWhen this creature enters, if it was kicked, create a token that's a copy of target creature you control."
+}
