@@ -1,0 +1,42 @@
+# Teyo, Geometric Tactician: as he enters, a 0/4 white Wall creature token with defender and flying. His +1: Bot1 and target opponent, Bot3, each draw a card; Bot2 draws none, and Bot1 can't be the target.
+
+[Bot1 Deck]
+Black Lotus
+Teyo, Geometric Tactician
+Plains x5
+Plains x41
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Bot3 Deck]
+Swamp x7
+Swamp x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Geometric Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Wall Token.Power = 0
+? Bot1.Battlefield.Wall Token.Toughness = 4
+? Bot1.Battlefield.Wall Token.Colors = White
+? Bot1.Battlefield.Wall Token.Subtypes = Wall
+? Bot1.Battlefield.Wall Token.Keywords = Defender; Flying
+! Bot1.Battlefield.Teyo, Geometric Tactician.Activate(Bot1; Ability: each draw a card)
+Bot1.Battlefield.Teyo, Geometric Tactician.Activate(Bot3; Ability: each draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Library.Count = 39
+Bot2.Library.Count = 40
+Bot3.Library.Count = 39
+Bot1.Battlefield.Teyo, Geometric Tactician.Counters.Loyalty = 4
