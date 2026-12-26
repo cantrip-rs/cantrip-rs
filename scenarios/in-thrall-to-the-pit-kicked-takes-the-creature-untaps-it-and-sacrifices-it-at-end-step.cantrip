@@ -1,0 +1,55 @@
+# In Thrall to the Pit cast with its kicker {2}{B}, seven mana in all, on Bot2's Memnite, which Bot2's kicked Bubble Snare
+# has tapped. Bot1 controls the Memnite untapped and with haste, and it attacks Bot2 for 1. At the beginning of turn 3's end
+# step Bot1 sacrifices it, and it goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+In Thrall to the Pit
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Bubble Snare
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Bubble Snare.Cast(Kicked: 1; Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Hand.In Thrall to the Pit.Cast(Kicked: 1; Bot2.Battlefield.Memnite)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Mox Sapphire
+Bot2.Graveyard = Bubble Snare; Memnite; Black Lotus

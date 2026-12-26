@@ -1,0 +1,44 @@
+# In Thrall to the Pit {3}{R} with seven mana but no black for its kicker {2}{B}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, Bot1 controls Bot2's Memnite, which has haste and attacks Bot2 for 1. Nothing sacrifices it:
+# on turn 4 Bot2 controls it again, without haste.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x3
+Mox Ruby
+In Thrall to the Pit
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.In Thrall to the Pit.Cast(Kicked: 1; Bot2.Battlefield.Memnite)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.In Thrall to the Pit.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+? Bot1.Mana = {U}{U}{U}
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Mox Sapphire; Mox Sapphire
+Bot2.Battlefield = Memnite
+Bot2.Battlefield.Memnite.Keywords = (absent)
