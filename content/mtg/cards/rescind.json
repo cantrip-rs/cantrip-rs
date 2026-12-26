@@ -1,0 +1,6 @@
+{
+  "name": "Rescind",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Return target permanent to its owner's hand.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
