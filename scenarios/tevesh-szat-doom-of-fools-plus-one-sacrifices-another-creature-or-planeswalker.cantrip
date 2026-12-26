@@ -1,0 +1,60 @@
+# Tevesh Szat's +1: you may sacrifice another creature or planeswalker; if you do, draw two cards. Turn 1 Bot1 sacrifices nothing and draws nothing; he himself and a Mox are refused. Turn 3 it sacrifices Memnite, turn
+# 5 Sarkhan Vol.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Mox Ruby
+Tevesh Szat, Doom of Fools
+Memnite
+Sarkhan Vol
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tevesh Szat, Doom of Fools.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sarkhan Vol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: You may sacrifice)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Tevesh Szat, Doom of Fools)
+! Bot1.Choose(Mox Jet)
+! Bot1.Choose(Memnite; Sarkhan Vol)
+Bot1.Choose()
+? Bot1.Library.Count = 40
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: You may sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Library.Count = 37
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: You may sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sarkhan Vol)
+
+[Expect]
+Bot1.Library.Count = 34
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Sarkhan Vol = (absent)
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Counters.Loyalty = 7

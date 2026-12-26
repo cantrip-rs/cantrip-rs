@@ -1,0 +1,38 @@
+# Tevesh Szat's +1 with a commander: Bot1 sacrifices Rograkh, its commander, and draws two cards and then another. Rograkh goes back to the command zone.
+
+[Format]
+Commander
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Black Lotus x2
+Tevesh Szat, Doom of Fools
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tevesh Szat, Doom of Fools.Cast
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: You may sacrifice)
+? Bot1.Library.Count = 40
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Rograkh, Son of Rohgahh)
+? Bot1.Library.Count = 37
+Bot1.Accept
+
+[Expect]
+Bot1.Library.Count = 37
+Bot1.Command = Rograkh, Son of Rohgahh
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Counters.Loyalty = 5

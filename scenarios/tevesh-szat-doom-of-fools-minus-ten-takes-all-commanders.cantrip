@@ -1,0 +1,65 @@
+# Tevesh Szat's -10 on turn 3, from the 8 loyalty Doubling Season gave him and one +2 (which made four Thrulls). Bot1 gains control of Bot2's commander on the battlefield, Edgar Markov; then
+# Bot1's own commander, never cast, comes from the command zone. Bot2's Memnite is no commander and stays. Bot1
+# still has both on turn 4.
+
+[Format]
+Commander
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+[Bot2 Commander]
+Edgar Markov
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Tevesh Szat, Doom of Fools
+Plains x1
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Sol Ring
+Mox Pearl
+Mox Jet
+Island x2
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tevesh Szat, Doom of Fools.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: Create two)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Command.Edgar Markov.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: Gain control of all commanders)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Edgar Markov.Power = 4
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Power = 0
+Bot2.Battlefield.Edgar Markov = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Command.Count = 0
+Bot1.Battlefield.Tevesh Szat, Doom of Fools = (absent)
