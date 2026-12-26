@@ -1,0 +1,6 @@
+{
+  "name": "Close Quarters",
+  "manaCost": "{2}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control becomes blocked, this enchantment deals 1 damage to any target."
+}

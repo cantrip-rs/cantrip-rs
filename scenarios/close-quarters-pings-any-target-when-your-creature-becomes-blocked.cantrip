@@ -1,0 +1,44 @@
+# Close Quarters (CR 509.1h, 120.3): "Whenever a creature you control becomes blocked, this enchantment deals 1 damage to any target."
+# Bot1 casts it on turn 1 for {2}{R}{R}, paid exactly by Black Lotus (red x3) and Mox Ruby: four mana, no more. Memnite attacks on turn 3
+# and Bot2's Ornithopter blocks it, so Memnite becomes blocked: the trigger targets Bot2, which goes 20 to 19. The block deals no player damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Close Quarters
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Close Quarters.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20

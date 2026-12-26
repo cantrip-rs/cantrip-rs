@@ -1,0 +1,43 @@
+# Close Quarters triggers once for each creature that becomes blocked: Memnite is blocked by two creatures and Ornithopter by one,
+# so there are two triggers. One is aimed at Bot2, the other at Bot2's Ornithopter (0/2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Close Quarters
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker x2
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Close Quarters.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+Bot2.Block(Phyrexian Walker#1 > Memnite; Phyrexian Walker#2 > Memnite; Bot2.Battlefield.Ornithopter > Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Damage = 1
+
+[Expect]
+Bot2.Life = 19
