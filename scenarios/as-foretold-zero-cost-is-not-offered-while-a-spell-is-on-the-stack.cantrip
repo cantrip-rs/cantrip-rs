@@ -1,0 +1,63 @@
+# As Foretold's {0} alternative is a sorcery-speed cast (CR 118.9, 601.2b): on turn 5 Bot1 casts Llanowar Elves normally, paying {G}
+# with Mox Emerald, so Elves sits on the stack. The once-each-turn {0} is still unused (the normal cast did not use it), but with a
+# spell on the stack a sorcery-speed spell cannot be cast, so the second Elves cannot be cast for {0} then. Once the first Elves
+# resolves, the {0} cast is offered again and the second Elves costs nothing.
+
+[Bot1 Deck]
+As Foretold
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Island
+Forest
+Llanowar Elves
+Llanowar Elves
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.As Foretold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Llanowar Elves.Cast(Ability: Once each turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Once each turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Llanowar Elves#1.Power = 1
+Bot1.Battlefield.Llanowar Elves#2.Power = 1
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = false

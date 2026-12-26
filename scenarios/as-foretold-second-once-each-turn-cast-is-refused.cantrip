@@ -1,0 +1,60 @@
+# As Foretold: its {0} alternative is "Once each turn" (CR 118.9, 400.7). After the first Llanowar Elves is cast for {0} on turn 5 and
+# has resolved, a second cast with the alternative is refused: this As Foretold has given its one cast this turn, and the
+# second Elves is paid for with Mox Emerald instead.
+
+[Bot1 Deck]
+As Foretold
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Island
+Forest
+Llanowar Elves
+Llanowar Elves
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.As Foretold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Llanowar Elves.Cast(Ability: Once each turn)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Llanowar Elves.Cast(Ability: Once each turn)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Llanowar Elves#1.Power = 1
+Bot1.Battlefield.Llanowar Elves#2.Power = 1
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = false
