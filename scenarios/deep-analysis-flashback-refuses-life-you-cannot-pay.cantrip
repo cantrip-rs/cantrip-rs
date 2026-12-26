@@ -1,0 +1,24 @@
+# Deep Analysis, flashback {1}{U}, pay 3 life: with three blue mana but only 2 life, Bot1 can't pay 3 life (CR 118.3b, 119.4), so the
+# flashback is refused, and the card stays in the graveyard.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Deep Analysis
+Lion's Eye Diamond
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Blue)
+! Bot1.Graveyard.Deep Analysis.Cast(Bot1; Ability: Flashback; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 2
+Bot1.Graveyard.Count = 7
