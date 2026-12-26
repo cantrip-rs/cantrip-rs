@@ -1,0 +1,7 @@
+{
+  "name": "Gideon, Champion of Justice",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Planeswalker — Gideon",
+  "loyalty": 4,
+  "oracleText": "+1: Put a loyalty counter on Gideon for each creature target opponent controls.\n0: Until end of turn, Gideon becomes a Human Soldier creature with power and toughness each equal to the number of loyalty counters on him and gains indestructible. He's still a planeswalker. Prevent all damage that would be dealt to him this turn.\n−15: Exile all other permanents."
+}
