@@ -1,0 +1,39 @@
+# Liliana Vess, "+1: Target player discards a card." Bot2 chooses which card; on turn 3 Bot1 targets themself.
+
+[Bot1 Deck]
+Liliana Vess
+Black Lotus x2
+Runeclaw Bear
+Island x19
+
+[Bot2 Deck]
+Grizzly Bears
+Hill Giant
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana Vess.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana Vess.Activate(Bot2; Ability: discards)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Hill Giant)
+? Bot2.Graveyard = Hill Giant
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana Vess.Activate(Bot1; Ability: discards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Runeclaw Bear)
+
+[Expect]
+Bot1.Battlefield.Liliana Vess.Counters.Loyalty = 7
+Bot1.Graveyard = Runeclaw Bear; Black Lotus; Black Lotus
+Bot2.Graveyard = Hill Giant
+Stack.Count = 0
