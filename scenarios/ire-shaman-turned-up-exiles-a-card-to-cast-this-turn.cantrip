@@ -1,0 +1,43 @@
+# Ire Shaman turned face up for its megamorph cost {R} has a +1/+1 counter, 3/2 with menace, and exiles the top card of
+# Bot1's library face up: Shock, which Bot1 casts from exile this turn, paying for it.
+
+[Bot1 Deck]
+Black Lotus
+Ire Shaman
+Mox Ruby
+Mountain
+Mox Jet
+Island
+Island
+Swamp
+Shock
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ire Shaman.Cast(Ability: Megamorph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Ire Shaman.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ire Shaman.Power = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Exile.Count = 0
+Bot1.Battlefield.Ire Shaman.Keywords = Menace; Morph
