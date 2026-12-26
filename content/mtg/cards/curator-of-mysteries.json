@@ -1,0 +1,11 @@
+{
+  "name": "Curator of Mysteries",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cycle or discard another card, scry 1.\nCycling {U} ({U}, Discard this card: Draw a card.)",
+  "keywords": [
+    "Flying"
+  ]
+}
