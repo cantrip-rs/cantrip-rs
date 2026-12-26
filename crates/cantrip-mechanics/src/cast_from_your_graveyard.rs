@@ -74,7 +74,8 @@ pub fn instant_or_sorcery_card(q: &dyn Query, asker: &Asker, card: ObjectId, pla
 }
 
 /// "Until end of turn, you may cast [spells] from your graveyard ..." (CR 611.2a, 601.3): gives the ability's controller the first of
-/// its card's `lasting_ways` for the turn, whether or not the source stays. Osteomancer Adept and Bösium Strip print it.
+/// its card's `lasting_ways` for the turn, whether or not the source stays. Osteomancer Adept, Bösium Strip and
+/// Liliana, Untouched by Death print it.
 pub fn until_end_of_turn_by_the_first_lasting_way(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.give_a_way_this_turn(item, item.controller, 0, false);
     Ok(())
