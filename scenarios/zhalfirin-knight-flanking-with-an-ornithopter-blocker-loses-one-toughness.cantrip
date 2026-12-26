@@ -1,0 +1,45 @@
+# Zhalfirin Knight (2/2, flanking) attacks on turn 3 and Bot2's Ornithopter (0/2) blocks. Flanking gives it -1/-1 once, so it has toughness 1
+# mid-combat (checked with `?`). The Knight's 2 damage then kills it, and the Knight takes 0. A doubled flanking trigger would make it 0/0
+# before damage, which the mid-combat check catches.
+
+[Bot1 Deck]
+Black Lotus
+Zhalfirin Knight
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Zhalfirin Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zhalfirin Knight > Bot2)
+Bot2.Block(Ornithopter > Zhalfirin Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Zhalfirin Knight.Damage = 0
+Bot2.Life = 20
