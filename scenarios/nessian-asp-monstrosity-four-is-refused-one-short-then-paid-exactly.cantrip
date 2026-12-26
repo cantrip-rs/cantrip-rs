@@ -1,0 +1,65 @@
+# Nessian Asp ({4}{G}) is cast on turn 1 for five sources: the Forest and four Moxen. Its Monstrosity 4 ({6}{G}) costs seven
+# mana. On turn 3 the Island makes six sources and it is refused, one short. On turn 5 a second Island is played, and the
+# ability is paid exactly with seven sources. It puts four +1/+1 counters on the Asp, which becomes monstrous (8/9, Reach kept),
+# and the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Nessian Asp
+Forest
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nessian Asp.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Nessian Asp.Power = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Nessian Asp.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Nessian Asp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Nessian Asp.Monstrous = true
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Nessian Asp.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Nessian Asp.Monstrous = true
+Bot1.Battlefield.Nessian Asp.Power = 8
+Bot1.Battlefield.Nessian Asp.Toughness = 9
+Bot1.Battlefield.Nessian Asp.Keywords = Reach
+Bot1.Mana =

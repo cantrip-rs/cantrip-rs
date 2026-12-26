@@ -1,0 +1,11 @@
+{
+  "name": "Nessian Asp",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Snake",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Reach\n{6}{G}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)",
+  "keywords": [
+    "Reach"
+  ]
+}
