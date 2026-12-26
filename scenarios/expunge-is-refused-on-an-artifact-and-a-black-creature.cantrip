@@ -1,0 +1,39 @@
+# Expunge needs a nonartifact, nonblack creature (CR 115.1): Bot2's Ornithopter is an artifact and Dark Confidant is black, so both
+# casts are refused with exact mana and both creatures survive.
+
+[Bot1 Deck]
+Black Lotus
+Expunge
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Dark Confidant
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Expunge.Cast(Bot2.Battlefield.Ornithopter)
+! Bot1.Hand.Expunge.Cast(Bot2.Battlefield.Dark Confidant)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Dark Confidant.Toughness = 1
