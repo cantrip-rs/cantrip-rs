@@ -1,0 +1,60 @@
+# Carnage Gladiator's block trigger on the other side: on turn 9 Bot1's Gladiator attacks and Bot2's Grizzly Bears blocks, so the blocking creature's
+# controller, Bot2, loses 1 (to 19), and not Bot1.
+
+[Bot1 Deck]
+Carnage Gladiator
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Carnage Gladiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Carnage Gladiator > Bot2)
+Bot2.Block(Grizzly Bears > Carnage Gladiator)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot2.Life = 19
+Bot1.Life = 20

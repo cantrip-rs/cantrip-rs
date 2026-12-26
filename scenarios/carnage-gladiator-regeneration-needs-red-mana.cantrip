@@ -1,0 +1,42 @@
+# Carnage Gladiator's {1}{B}{R} on turn 3: Bot1 lets the Mox Ruby's mana go in its first main phase, and in the second
+# one two Swamps, a Mox Jet and a Mox Sapphire cannot pay the {R}.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Carnage Gladiator
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Carnage Gladiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Carnage Gladiator.Activate(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Carnage Gladiator.Power = 4
+Bot1.Battlefield.Mox Sapphire.Tapped = false

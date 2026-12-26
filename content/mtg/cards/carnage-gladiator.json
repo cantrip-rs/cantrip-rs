@@ -1,0 +1,8 @@
+{
+  "name": "Carnage Gladiator",
+  "manaCost": "{2}{B}{R}",
+  "type": "Creature — Skeleton Warrior",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Whenever a creature blocks, that creature's controller loses 1 life.\n{1}{B}{R}: Regenerate this creature."
+}

@@ -1,0 +1,60 @@
+# Carnage Gladiator's "Whenever a creature blocks, that creature's controller loses 1 life": on turn 8 Bot2's Grizzly Bears attacks and Bot1's Gladiator
+# blocks, so the blocking creature's controller, Bot1, loses 1 (to 19); the 4/2 Gladiator and the 2/2 Bears both die.
+
+[Bot1 Deck]
+Carnage Gladiator
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Carnage Gladiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Carnage Gladiator > Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Carnage Gladiator
