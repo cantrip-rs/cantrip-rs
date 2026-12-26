@@ -1,0 +1,33 @@
+# Consecrate Land enchants Bot1's Island, the only land there, which "can't be enchanted by other Auras". As a copy of it
+# Copy Enchantment would be an Aura with no legal object to enchant, so it is put into the graveyard instead of entering (CR
+# 303.4g).
+
+[Bot1 Deck]
+Gleemox x4
+Consecrate Land
+Copy Enchantment
+Island
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Consecrate Land.Cast(Bot1.Battlefield.Island)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Copy Enchantment.Cast
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Copy Enchantment
+Bot1.Battlefield.Consecrate Land.AttachedTo = Island

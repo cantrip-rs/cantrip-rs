@@ -1,0 +1,6 @@
+{
+  "name": "Copy Enchantment",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "You may have this enchantment enter as a copy of any enchantment on the battlefield."
+}

@@ -1,0 +1,49 @@
+# Spirited Companion is an enchantment, and Copy Enchantment enters as a copy of it, a 1/1 Dog that is a creature too (CR
+# 707.2). Its enters ability triggers (the ruling): each of the two draws Bot1 a card. Memnite, no enchantment, can't be
+# chosen.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Memnite
+Spirited Companion
+Copy Enchantment
+Glorious Anthem
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Spirited Companion.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Copy Enchantment.Cast
+Bot1.Accept
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Spirited Companion)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Spirited Companion#2.Types = Enchantment; Creature
+Bot1.Battlefield.Spirited Companion#2.Power = 2
+Bot1.Hand.Count = 2
