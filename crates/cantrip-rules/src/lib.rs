@@ -5632,6 +5632,11 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn allow_play(&mut self, card: ObjectId, player: PlayerId, grant: PlayGrant) {
+        let foretold = self.g.state.obj(card);
+        if grant.foretell != Foretell::No && foretold.face_down && foretold.zone.is(ZoneKind::Exile) {
+            // "That card's owner may look at that card as long as it remains in exile" (CR 702.143a, 702.143d).
+            self.g.state.update_obj(card, |o| o.seen_by |= 1 << o.owner.0);
+        }
         self.permit(Playable::Card(card), card, player, grant);
     }
 

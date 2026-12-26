@@ -10,11 +10,16 @@
 use cantrip_api::*;
 
 /// The card, now face down in exile, becomes foretold (CR 702.143d): its owner may cast it for its foretell cost on any later turn,
-/// whoever exiled it. A card with no foretell cost (a permanent that had copied The Foretold Soldier) can't be cast this way, and one
-/// that did not reach exile is not foretold. Foretell's own special action and The Foretold Soldier's "it becomes foretold" use it.
+/// whoever exiled it. A card with no foretell cost (a permanent that had copied The Foretold Soldier) can't be cast this way, though
+/// its owner may look at it too, and one that did not reach exile is not foretold. Foretell's own special action and The Foretold
+/// Soldier's "it becomes foretold" use it.
 pub fn become_foretold(g: &mut dyn Game, exiled: ObjectId) {
-    if let Some(cost) = g.card(g.obj(exiled).card).foretell {
+    let card = g.obj(exiled);
+    if let Some(cost) = g.card(card.card).foretell {
         allow_foretold(g, exiled, Some(cost), Foretell::Printed);
+    } else if card.zone.is(ZoneKind::Exile) {
+        let owner = card.owner;
+        g.look_at(owner, &[exiled]);
     }
 }
 
@@ -23,7 +28,9 @@ pub fn become_foretold(g: &mut dyn Game, exiled: ObjectId) {
 /// ruling).
 pub fn become_foretold_for_mana_cost_less(g: &mut dyn Game, exiled: ObjectId, less: u8) {
     allow_foretold(g, exiled, None, Foretell::ManaCostLess(less));
-    become_foretold(g, exiled);
+    if g.card(g.obj(exiled).card).foretell.is_some() {
+        become_foretold(g, exiled);
+    }
 }
 
 fn allow_foretold(g: &mut dyn Game, exiled: ObjectId, instead: Option<ManaCost>, foretell: Foretell) {

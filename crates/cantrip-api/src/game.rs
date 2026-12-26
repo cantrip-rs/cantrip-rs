@@ -2562,8 +2562,8 @@ pub trait Game: Query {
     /// Exiles a spell card encoded on a creature (CR 702.99a): linked to it as `exile_with` links, and marked encoded
     /// (`ExileLink::encoded`), which only cipher's encoding is. The card in exile, if it got there.
     fn encode(&mut self, card: ObjectId, creature: ObjectId) -> Option<ObjectId>;
-    /// Exiles cards together face down (CR 406.3), linked to `by` if an ability exiled them (CR 607.2a). Each is hidden
-    /// from every player who could not see where it came from; `look_at` shows it to one more. The new objects.
+    /// Exiles cards together face down (CR 406.3), linked to `by` if an ability exiled them (CR 607.2a). No player may
+    /// look at one, wherever it came from, until an instruction allows it: `look_at` shows it to a player. The new objects.
     fn exile_face_down(&mut self, cards: &[ObjectId], by: Option<Linked>) -> Vec<ObjectId>;
     /// `player` looks at face-down cards in exile (CR 406.3), and may from now on.
     fn look_at(&mut self, player: PlayerId, cards: &[ObjectId]);
@@ -3154,7 +3154,8 @@ pub trait Game: Query {
     /// [cards]" reads: Boiling Rock Rioter, and Serpent's Soul-Jar and Idol of Endurance print the same permission.
     fn chars_as_cast(&mut self, card: ObjectId, way: u8, player: PlayerId) -> Chars;
     /// `player` may play or cast `card` from where it is (CR 601.3, 305.1) under `grant`: a card in exile or a
-    /// graveyard, a new object after a move (CR 400.7), so the permission is for this object only.
+    /// graveyard, a new object after a move (CR 400.7), so the permission is for this object only. A card this lets be cast for a
+    /// foretell cost is a foretold card, which its owner may look at while it is in exile (CR 702.143a, 702.143d).
     fn allow_play(&mut self, card: ObjectId, player: PlayerId, grant: PlayGrant);
     /// `card`, in exile, becomes a plotted card (CR 702.170a): its owner may cast it without paying its mana cost, as a sorcery, on a
     /// later turn (CR 702.170d), and `Event::Plotted` says so (a trigger "when this card becomes plotted" watches it). Nothing happens
