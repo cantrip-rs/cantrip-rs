@@ -1,0 +1,32 @@
+# The +1's permission lasts until the end of your next turn (CR 611.2a), not longer. Show and Tell puts Omniscience onto the battlefield, so
+# spells from hand are free. On turn 5 Lightning Bolt, exiled on turn 1, can't be cast.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Hope's Beacon
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Hope's Beacon.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra, Hope's Beacon.Activate(Ability: Exile the top five)
+[T5 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast
+
+[Expect]
+Turn = 5
+Exile.Count = 5
+Bot1.Battlefield.Chandra, Hope's Beacon.Counters.Loyalty = 6

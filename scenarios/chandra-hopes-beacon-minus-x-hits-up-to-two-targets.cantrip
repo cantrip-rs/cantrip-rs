@@ -1,0 +1,35 @@
+# -X: X damage to each of up to two targets. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. X is 2, at
+# Bot2 and at Grizzly Bears; a third target is refused. On turn 3 X is 1, with no target at all (CR 115.6).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Hope's Beacon
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Chandra, Hope's Beacon.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra, Hope's Beacon.Activate(Ability: X damage; X: 2)
+! Bot1.Target(Bot2; Grizzly Bears; Bot1)
+Bot1.Target(Bot2; Grizzly Bears)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Chandra, Hope's Beacon.Counters.Loyalty = 3
+Bot1.Battlefield.Chandra, Hope's Beacon.Activate(Ability: X damage; X: 1)
+Bot1.Target()
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Chandra, Hope's Beacon.Counters.Loyalty = 2

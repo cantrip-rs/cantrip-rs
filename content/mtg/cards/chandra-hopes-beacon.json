@@ -1,0 +1,7 @@
+{
+  "name": "Chandra, Hope's Beacon",
+  "manaCost": "{4}{R}{R}",
+  "type": "Legendary Planeswalker — Chandra",
+  "loyalty": 5,
+  "oracleText": "Whenever you cast an instant or sorcery spell, copy it. You may choose new targets for the copy. This ability triggers only once each turn.\n+2: Add two mana in any combination of colors.\n+1: Exile the top five cards of your library. Until the end of your next turn, you may cast an instant or sorcery spell from among those exiled cards.\n−X: Chandra deals X damage to each of up to two targets."
+}

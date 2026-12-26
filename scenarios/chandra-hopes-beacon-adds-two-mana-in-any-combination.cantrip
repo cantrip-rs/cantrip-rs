@@ -1,0 +1,25 @@
+# +2: two mana in any combination of colors (CR 106.1b). Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Hope's Beacon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Hope's Beacon.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra, Hope's Beacon.Activate(Ability: Add two mana)
+Bot1.Colors(Red; Green)
+? Bot1.Mana = {R}{G}
+
+[Expect]
+Bot1.Battlefield.Chandra, Hope's Beacon.Counters.Loyalty = 7

@@ -1,0 +1,46 @@
+# Whenever you cast an instant or sorcery spell, copy it, with new targets if you like; only once each turn (CR 603.2h, 707.10). Show and
+# Tell puts Omniscience onto the battlefield, so spells from hand are free. Lightning Bolt at Bot2 is copied, the copy aimed at Grizzly
+# Bears; Shock after it isn't. On turn 3 the next Shock is copied again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Hope's Beacon
+Lightning Bolt
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Chandra, Hope's Beacon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot2.Graveyard = Grizzly Bears
+Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying)
+[T3 Bot1.Main1]
+? Bot2.Life = 15
+Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+
+[Expect]
+Turn = 3
+Bot2.Life = 11
+Bot1.Battlefield.Chandra, Hope's Beacon.Counters.Loyalty = 5
