@@ -1,0 +1,6 @@
+{
+  "name": "Elephant Ambush",
+  "manaCost": "{2}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Create a 3/3 green Elephant creature token.\nFlashback {6}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

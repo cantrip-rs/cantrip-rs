@@ -1,0 +1,33 @@
+# Elephant Ambush, {2}{G}{G}: with Mountain, Mox Ruby, Mox Sapphire and Mox Pearl on the battlefield there are four mana but no green, so it is not
+# offered (CR 601.2f-h). The Forest stays in hand, so no green source is on the battlefield. Elephant Ambush stays in hand.
+
+[Bot1 Deck]
+Elephant Ambush
+Forest
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Elephant Ambush.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Sapphire; Mox Pearl
