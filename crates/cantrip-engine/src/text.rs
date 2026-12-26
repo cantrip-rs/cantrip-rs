@@ -445,6 +445,7 @@ mod tests {
             "Tifa's Limit Break | {0} | rules text",
             "Tifa's Limit Break | {2} | rules text",
             "Tifa's Limit Break | {6}{G} | rules text",
+            "Treasure Chest | {4}, Sacrifice this artifact: Roll a d20. 1 | Trapped! | rules text",
             "Undercity Dire Rat | Rat Tail | label",
             "Unstoppable Ash | Champion a Treefolk or Warrior | rules text",
             "Venat, Heart of Hydaelyn | Hero's Sundering | label",
