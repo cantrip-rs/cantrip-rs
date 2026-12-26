@@ -1,0 +1,41 @@
+# Duplicant has the power and toughness of the exiled Memnite in layer 7b, and Glorious Anthem adds to them in layer 7c, though the
+# Anthem was on the battlefield first (CR 613.1, 613.4b, 613.4c): 1/1 and +1/+1 is 2/2.
+
+[Bot1 Deck]
+Duplicant
+Glorious Anthem
+Black Lotus
+Black Lotus
+Black Lotus
+Island x24
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Duplicant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Duplicant.Power = 3
+? Bot1.Battlefield.Duplicant.Toughness = 5
+Bot1.Accept
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Duplicant.Power = 2
+Bot1.Battlefield.Duplicant.Toughness = 2

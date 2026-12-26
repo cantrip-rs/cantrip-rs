@@ -1,0 +1,63 @@
+# Duplicant can't target a token: Bot2's Goblin is refused. It exiles Bot2's Wind Drake (2/2 flying) and has its power, toughness
+# and creature type, and is still a Shapeshifter, but has no flying (CR 613.1d, 613.4b). Giant Growth applies on top of that (CR
+# 613.4c): 5/5.
+
+[Bot1 Deck]
+Duplicant
+Black Lotus
+Black Lotus
+Mox Emerald
+Giant Growth
+Island x24
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Dragon Fodder
+Wind Drake
+Island x24
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Duplicant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Goblin Token)
+Bot1.Target(Bot2.Battlefield.Wind Drake)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Wind Drake
+? Bot1.Battlefield.Duplicant.Power = 2
+? Bot1.Battlefield.Duplicant.Toughness = 2
+? Bot1.Battlefield.Duplicant.Subtypes = Drake; Shapeshifter
+? Bot1.Battlefield.Duplicant.Keywords = (absent)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Duplicant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Duplicant.Power = 5
+Bot1.Battlefield.Duplicant.Toughness = 5
+Bot1.Battlefield.Duplicant.Subtypes = Drake; Shapeshifter
