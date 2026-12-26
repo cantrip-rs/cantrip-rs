@@ -1,0 +1,35 @@
+# Pursue Glory gives +2/+0 to every attacking creature, the opponent's included (CR 611.2c), so Bot2's Ornithopter (0/2) hits for 2.
+# Its bonus ends at cleanup (CR 514.2): the Ornithopter has power 0 again on Bot1's next turn.
+
+[Bot1 Deck]
+Black Lotus
+Pursue Glory
+Mountain
+Mountain x17
+
+[Bot2 Deck]
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pursue Glory.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Ornithopter.Power = 0
