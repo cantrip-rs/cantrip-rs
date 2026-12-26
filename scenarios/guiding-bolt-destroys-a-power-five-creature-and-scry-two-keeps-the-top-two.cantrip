@@ -1,0 +1,47 @@
+# Guiding Bolt: Bot2 casts Galvanic Juggernaut (power 5) with Black Lotus and a Forest. On turn 3 Bot1 draws Lightning Bolt, pays
+# {2}{W} with Black Lotus white and destroys the Juggernaut; scry 2 looks at Mountain and Forest and keeps both on top.
+
+[Bot1 Deck]
+Black Lotus
+Guiding Bolt
+Plains
+Island x4
+Lightning Bolt
+Mountain
+Forest
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Galvanic Juggernaut
+Forest
+Island x4
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Galvanic Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Guiding Bolt.Cast(Galvanic Juggernaut)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Forest | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Galvanic Juggernaut; Black Lotus
+Bot1.Graveyard = Guiding Bolt; Black Lotus
+Bot1.Library.Top = Mountain
