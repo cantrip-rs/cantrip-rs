@@ -1,0 +1,12 @@
+{
+  "name": "Malleable Impostor",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Faerie Shapeshifter",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flash\nFlying\nYou may have this creature enter as a copy of a creature an opponent controls, except it's a Faerie Shapeshifter in addition to its other types and it has flying.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

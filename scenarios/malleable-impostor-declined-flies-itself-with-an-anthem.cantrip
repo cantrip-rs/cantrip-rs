@@ -1,0 +1,45 @@
+# "You may": Bot1 declines to copy Bot2's Memnite, and Malleable Impostor enters as itself: Glorious Anthem makes the 0/0 a
+# 1/1, and it has flying.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Glorious Anthem
+Malleable Impostor
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Malleable Impostor.Cast
+Bot1.Decline
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Malleable Impostor.Power = 1
+Bot1.Battlefield.Malleable Impostor.Subtypes = Faerie; Shapeshifter
+Bot1.Battlefield.Malleable Impostor.Keywords = Flash; Flying
