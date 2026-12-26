@@ -1,0 +1,79 @@
+# Stoneshock Giant (5/4, cast turn 3) has monstrosity {6}{R}{R}. On turn 7 with seven mana sources it is refused for one mana short; the eighth
+# source (a second Island) is played and the eight mana is paid exactly. Monstrosity resolves, and the trigger "creatures without flying your opponents
+# control can't block this turn" resolves too (no opponent creature here, so nothing is affected). Stoneshock ends 8/7 with three counters.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Jet
+Mox Emerald
+Mox Pearl
+Stoneshock Giant
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Stoneshock Giant.Cast(Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Stoneshock Giant.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Stoneshock Giant.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Stoneshock Giant.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Stoneshock Giant.Power = 8
+Bot1.Battlefield.Stoneshock Giant.Toughness = 7
+Bot1.Battlefield.Stoneshock Giant.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Stoneshock Giant.Monstrous = true
+Bot1.Mana =

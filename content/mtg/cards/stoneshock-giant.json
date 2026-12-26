@@ -1,0 +1,8 @@
+{
+  "name": "Stoneshock Giant",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Giant",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "{6}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, creatures without flying your opponents control can't block this turn."
+}

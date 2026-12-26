@@ -1,0 +1,53 @@
+# Stoneshock Giant costs {3}{R}{R}. With Mountain as the only red source (Mox Ruby kept in hand) the cast is refused for colour on turn 3;
+# Mox Ruby is then cast and the five mana is paid exactly: Mountain and Mox Ruby for the two reds, Forest, Mox Jet and Mox Emerald for the rest.
+# Mox Pearl stays untapped. The pool is empty afterwards.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Jet
+Mox Emerald
+Mox Pearl
+Stoneshock Giant
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Stoneshock Giant.Cast(Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Stoneshock Giant.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Stoneshock Giant.Power = 5
+Bot1.Battlefield.Stoneshock Giant.Toughness = 4
+Bot1.Battlefield.Stoneshock Giant.Monstrous = (absent)
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Mana =

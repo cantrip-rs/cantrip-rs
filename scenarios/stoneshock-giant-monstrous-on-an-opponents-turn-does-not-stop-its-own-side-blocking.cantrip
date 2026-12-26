@@ -1,0 +1,74 @@
+# Stoneshock Giant becomes monstrous on Bot2's turn. "Creatures without flying your opponents control can't block": Bot1's
+# own Memnite, without flying, still blocks Bot2's Raging Goblin that turn, and they trade.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Stoneshock Giant
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Memnite
+Island x20
+
+[Bot2 Deck]
+Raging Goblin
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stoneshock Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Stoneshock Giant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Stoneshock Giant.Monstrous = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Attack(Raging Goblin > Bot1)
+Bot1.Block(Memnite > Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus; Black Lotus
+Bot2.Graveyard = Raging Goblin
