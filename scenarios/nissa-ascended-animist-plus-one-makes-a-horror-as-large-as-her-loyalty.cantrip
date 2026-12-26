@@ -1,0 +1,26 @@
+# +1: Nissa's loyalty is 8 as the ability resolves, so the Horror is an 8/8.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Ascended Animist
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa, Ascended Animist.Cast(Ability: Without paying)
+Bot1.Battlefield.Nissa, Ascended Animist.Activate(Ability: Create an X/X)
+
+[Expect]
+Bot1.Battlefield.Nissa, Ascended Animist.Counters.Loyalty = 8
+Bot1.Battlefield.Phyrexian Horror Token.Power = 8
+Bot1.Battlefield.Phyrexian Horror Token.Toughness = 8
+Bot1.Battlefield.Phyrexian Horror Token.Colors = Green
+Bot1.Battlefield.Phyrexian Horror Token.Subtypes = Horror; Phyrexian

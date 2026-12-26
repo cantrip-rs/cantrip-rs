@@ -1,0 +1,7 @@
+{
+  "name": "Nissa, Ascended Animist",
+  "manaCost": "{3}{G}{G}{G/P}{G/P}",
+  "type": "Legendary Planeswalker — Nissa",
+  "loyalty": 7,
+  "oracleText": "Compleated ({G/P} can be paid with {G} or 2 life. For each {G/P} paid with life, this planeswalker enters with two fewer loyalty counters.)\n+1: Create an X/X green Phyrexian Horror creature token, where X is Nissa's loyalty.\n−1: Destroy target artifact or enchantment.\n−7: Until end of turn, creatures you control get +1/+1 for each Forest you control and gain trample."
+}
