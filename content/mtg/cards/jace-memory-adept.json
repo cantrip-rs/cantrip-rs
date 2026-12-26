@@ -1,0 +1,7 @@
+{
+  "name": "Jace, Memory Adept",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Planeswalker — Jace",
+  "loyalty": 4,
+  "oracleText": "+1: Draw a card. Target player mills a card.\n0: Target player mills ten cards.\n−7: Any number of target players each draw twenty cards."
+}

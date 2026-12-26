@@ -1,0 +1,40 @@
+# Jace, Memory Adept's -7 (he entered with 8 beside Doubling Season) with two of three players as targets: Bot1 and Bot2 draw twenty cards,
+# Bot3 none.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Jace, Memory Adept
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Memory Adept.Cast
+Bot1.Battlefield.Jace, Memory Adept.Activate(Ability: each draw twenty)
+Bot1.Target(Bot1; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand.Count = 22
+Bot2.Hand.Count = 27
+Bot3.Hand.Count = 7
+Bot1.Battlefield.Jace, Memory Adept.Counters.Loyalty = 1
