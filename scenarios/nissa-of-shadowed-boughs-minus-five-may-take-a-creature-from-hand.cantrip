@@ -1,0 +1,32 @@
+# The -5 puts Memnite, mana value 0, from Bot1's hand onto the battlefield with two +1/+1 counters. It can't take Ornithopter too.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa of Shadowed Boughs
+Forest
+Memnite
+Ornithopter
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa of Shadowed Boughs.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Nissa of Shadowed Boughs.Activate(Ability: You may put a creature card)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Tapped = false

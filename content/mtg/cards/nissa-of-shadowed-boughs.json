@@ -1,0 +1,7 @@
+{
+  "name": "Nissa of Shadowed Boughs",
+  "manaCost": "{2}{B}{G}",
+  "type": "Legendary Planeswalker — Nissa",
+  "loyalty": 4,
+  "oracleText": "Landfall — Whenever a land you control enters, put a loyalty counter on Nissa.\n+1: Untap target land you control. You may have it become a 3/3 Elemental creature with haste and menace until end of turn. It's still a land.\n−5: You may put a creature card with mana value less than or equal to the number of lands you control onto the battlefield from your hand or graveyard with two +1/+1 counters on it."
+}
