@@ -1,0 +1,38 @@
+# Kiora, Master of the Depths, "-2: Reveal the top four cards of your library. You may put a creature card and/or a land
+# card from among them into your hand. Put the rest into your graveyard." One creature card and one land card are taken,
+# the other creature card and the Black Lotus go to the graveyard.
+
+[Bot1 Deck]
+Kiora, Master of the Depths
+Black Lotus x2
+Island x4
+Runeclaw Bear
+Grizzly Bears
+Black Lotus
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kiora, Master of the Depths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kiora, Master of the Depths.Activate(Ability: Reveal the top four)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Kiora, Master of the Depths.Counters.Loyalty = 2
+Bot1.Hand = Forest; Grizzly Bears; Island; Island; Island; Island
+Bot1.Graveyard = Black Lotus; Runeclaw Bear; Black Lotus; Black Lotus
+Bot1.Library.Count = 12
+Stack.Count = 0
