@@ -1,0 +1,51 @@
+# Improvised Armor (CR 303.4a, 613.4c): on turn 7 it is refused while Bot1 has three Plains (cost {3}{W}), and refused on
+# Bot2's Forest, which is not a creature. Four Plains pay it exactly, and it enchants Bot2's Alpine Grizzly (4/2), making it
+# 6/7.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Improvised Armor
+Plains x20
+
+[Bot2 Deck]
+Forest
+Alpine Grizzly
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Hand.Improvised Armor.Cast(Bot2.Battlefield.Alpine Grizzly; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Improvised Armor.Cast(Bot2.Battlefield.Forest#1)
+Bot1.Hand.Improvised Armor.Cast(Bot2.Battlefield.Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Alpine Grizzly.Power = 6
+Bot2.Battlefield.Alpine Grizzly.Toughness = 7
+Bot1.Battlefield.Improvised Armor.AttachedTo = Alpine Grizzly
