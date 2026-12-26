@@ -1,0 +1,25 @@
+# Floodwaters' cycling {2} (CR 702.29a): with one Island on turn 1 the cycling is refused; on turn 3 two Islands pay {2} exactly, the card goes to the graveyard, and one card is drawn. No creature is returned.
+[Bot1 Deck]
+Island
+Floodwaters
+Island x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Floodwaters.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Floodwaters.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Floodwaters
+Bot1.Hand.Count = 6
