@@ -1,0 +1,38 @@
+# Beacon of Tomorrows: "Target player takes an extra turn after this one. Shuffle Beacon of Tomorrows into its owner's
+# library." With three players Bot1 aims it at Bot3: turn 2 is Bot3's, then the order goes on from Bot1 (CR 500.7):
+# Bot2, Bot3, Bot1. The library has one card more and only the Lotuses are in the graveyard.
+
+[Bot1 Deck]
+Black Lotus x3
+Beacon of Tomorrows
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Library.Count = 16
+Bot1.Hand.Beacon of Tomorrows.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Library.Count = 17
+? Bot1.Graveyard = Black Lotus; Black Lotus; Black Lotus
+[T2 Bot3.Main1]
+? Bot3.Hand.Count = 8
+[T3 Bot2.Main1]
+[T4 Bot3.Main1]
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot1
