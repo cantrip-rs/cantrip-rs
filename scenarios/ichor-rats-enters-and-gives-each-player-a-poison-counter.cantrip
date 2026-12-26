@@ -1,0 +1,42 @@
+# Ichor Rats {1}{B}{B} (2/1 infect). Bot1 casts it on turn 3 with Mox Jet (cast on turn 1, so it costs nothing) and two
+# Swamps: BBB pays for it. Its enters trigger gives EACH player a poison counter, so Bot1 and Bot2 both end with one.
+# Bot2's life total is unchanged.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Ichor Rats
+Swamp x20
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Poison = 1
+Bot2.Poison = 1
+Bot2.Life = 20
+Bot1.Battlefield.Ichor Rats.Power = 2
+Bot1.Battlefield.Ichor Rats.Toughness = 1

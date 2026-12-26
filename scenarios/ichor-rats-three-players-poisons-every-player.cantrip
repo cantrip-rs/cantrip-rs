@@ -1,0 +1,23 @@
+# Ichor Rats with three players: "each player" is Bot1, who controls it, and both opponents.
+
+[Bot1 Deck]
+Black Lotus
+Ichor Rats
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ichor Rats.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Poison = 1
+Bot2.Poison = 1
+Bot3.Poison = 1

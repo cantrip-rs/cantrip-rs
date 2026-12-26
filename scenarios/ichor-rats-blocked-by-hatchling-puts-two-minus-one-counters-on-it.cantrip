@@ -1,0 +1,51 @@
+# Ichor Rats (2/1 infect) attacks on turn 5 and Bot2's Kraken Hatchling (0/4) blocks it. The Rats' 2 infect damage becomes two
+# -1/-1 counters on the Hatchling, so it is -2/2 with the counters. The Hatchling has no power, so the Rats take nothing and
+# survive. The Rats' enters trigger already gave each player a poison counter on turn 3.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Ichor Rats
+Swamp x20
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ichor Rats)
+Bot2.Block(Kraken Hatchling > Ichor Rats)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 2
+Bot2.Battlefield.Kraken Hatchling.Power = -2
+Bot2.Battlefield.Kraken Hatchling.Toughness = 2
+Bot1.Battlefield.Ichor Rats.Power = 2
+Bot1.Battlefield.Ichor Rats.Damage = 0
+Bot2.Poison = 1
+Bot2.Life = 20
