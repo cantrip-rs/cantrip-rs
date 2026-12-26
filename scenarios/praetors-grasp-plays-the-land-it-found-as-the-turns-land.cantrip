@@ -1,0 +1,30 @@
+# Praetor's Grasp: "You may play that card" covers a land (CR 305.1). Bot1 plays the exiled Forest, which is its one land for
+# the turn (CR 305.2): the Swamp in its hand can't follow. Bot2 owns the Forest and Bot1 controls it.
+
+[Bot1 Deck]
+Praetor's Grasp
+Black Lotus
+Swamp x18
+
+[Bot2 Deck]
+Plains x10
+Forest
+Plains x9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Praetor's Grasp.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 1
+Exile.Count = 0
+Bot1.LandsPlayed = 1
+Bot1.Battlefield = Forest

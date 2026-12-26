@@ -1,0 +1,65 @@
+# Praetor's Grasp: "Search target opponent's library for a card and exile it face down. Then that player shuffles. You may play
+# that card for as long as it remains exiled." Bot1 takes Hill Giant from Bot3. Bot1 may look at it, and neither Bot2 nor its
+# owner may (the ruling). It is cast for its cost and at sorcery speed (CR 601.3, the ruling): not for three mana, not on
+# Bot2's turn, and on turn 10 for {3}{R}. It then belongs to Bot1's side of the battlefield. Grasp can't target Bot1
+# ("opponent").
+
+[Bot1 Deck]
+Praetor's Grasp
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain x16
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Swamp x10
+Hill Giant
+Swamp x9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Praetor's Grasp.Cast(Bot1)
+Bot1.Hand.Praetor's Grasp.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Hill Giant)
+? Exile = (face down)
+? Exile.FaceDown = Hill Giant
+? Bot3.Shuffles = 1
+? Bot1.Sees.Bot3.FaceDownExile = Hill Giant
+? Bot2.Sees.Bot3.FaceDownExile =
+? Bot3.Sees.Bot3.FaceDownExile =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Exile.Hill Giant.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+! Bot1.Exile.Hill Giant.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T10 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 10
+Exile.Count = 0
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot3.Library.Count = 9
