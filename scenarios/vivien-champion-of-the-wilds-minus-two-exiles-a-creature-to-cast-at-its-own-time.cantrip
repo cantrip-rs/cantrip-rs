@@ -1,0 +1,64 @@
+# "−2: Look at the top three cards of your library. Exile one face down ..." Lightning Bolt leaves Vivien at 1 loyalty, where it is refused;
+# Teyo, Lightshield Expert's counter makes it exactly 2 and Vivien leaves. The exiled Grizzly Bears still may be cast, but without
+# flash: not on Bot2's turn 4, only on turn 5. The other two cards go to the bottom in the chosen order.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Vivien, Champion of the Wilds
+Black Lotus
+Teyo, Lightshield Expert
+Mox Emerald
+Island
+Island
+Shock
+Grizzly Bears
+Memnite
+Island x9
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien, Champion of the Wilds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vivien, Champion of the Wilds)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vivien, Champion of the Wilds.Activate(Ability: Look at the top three; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vivien, Champion of the Wilds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vivien, Champion of the Wilds.Activate(Ability: Look at the top three)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Arrange(Memnite; Shock)
+? Bot1.Battlefield.Vivien, Champion of the Wilds = (absent)
+? Exile.Count = 1
+? Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Memnite; Shock
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Exile.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Exile.Count = 0
