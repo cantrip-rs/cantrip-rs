@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Possession",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant opponent\nSkip your draw step.\nWhenever enchanted opponent draws a card, you may draw a card."
+}
