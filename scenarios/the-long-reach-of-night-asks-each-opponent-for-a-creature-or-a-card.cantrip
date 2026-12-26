@@ -1,0 +1,67 @@
+# The Long Reach of Night with three players: each opponent, in turn order, sacrifices a creature of their choice
+# unless they discard a card (CR 118.12a). On turn 4 Bot2 gives up a creature and Bot3 a card; the controller loses
+# nothing. On turn 7 Bot3, with no creature, isn't made to discard (CR 609.3), and Bot2, with a creature, discards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+The Long Reach of Night
+Memnite
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot3 Deck]
+Memnite
+Duress
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Long Reach of Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(Sacrifice a creature)
+Bot2.Choose(Ornithopter)
+? Bot2.Battlefield = Memnite; Ornithopter
+Bot3.Modes(Discard a card)
+Bot3.Choose(Duress)
+? Bot2.Battlefield = Memnite
+? Bot2.Graveyard = Ornithopter
+? Bot3.Graveyard = Duress
+? Bot3.Battlefield = Memnite
+[T5 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Jet; The Long Reach of Night
+Bot1.Hand.Count = 5
