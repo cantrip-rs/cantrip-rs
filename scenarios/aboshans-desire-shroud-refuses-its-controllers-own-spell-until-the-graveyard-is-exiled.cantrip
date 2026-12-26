@@ -1,0 +1,89 @@
+# Aboshan's Desire at seven cards: shroud (CR 702.18a) stops Bot1's own Giant Growth from targeting the Bears, though it may still
+# target Memnite. Bot2 exiles Bot1's graveyard with Tormod's Crypt: the shroud is gone at once (CR 611.3a), and the Growth can
+# target the Bears. Flying never depended on the graveyard: Bot2's Glory Seeker can't block the Bears, so 5 damage gets through
+# (15). The Aura itself enchants only a creature (CR 303.4a): Mox Sapphire is refused.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Forest
+Grizzly Bears
+Memnite
+Aboshan's Desire
+Island x6
+Giant Growth
+Island x30
+
+[Bot2 Deck]
+Plains
+Tormod's Crypt
+Glory Seeker
+Plains
+Island x3
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Aboshan's Desire.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Hand.Aboshan's Desire.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Glory Seeker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Glory Seeker > Grizzly Bears)
+[T5 Bot1.Main2]
+? Turn = 5
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Grizzly Bears.Keywords = Flying
