@@ -1,0 +1,62 @@
+# Nimble Mongoose has shroud (CR 702.18a) at any graveyard: neither Bot2's Shock nor its own controller's Giant Growth can target
+# it. Bot2 exiles the graveyard: the +2/+2 ends, the shroud doesn't.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Emerald
+Nimble Mongoose
+Giant Growth
+Island
+Island x30
+
+[Bot2 Deck]
+Shock
+Tormod's Crypt
+Island x5
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nimble Mongoose.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nimble Mongoose.Power = 3
+! Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Nimble Mongoose)
+[T2 Bot2.Main1]
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Nimble Mongoose)
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Nimble Mongoose)
+[T3 Bot1.Main1]
+! Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Nimble Mongoose)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Nimble Mongoose.Power = 1
+Bot1.Battlefield.Nimble Mongoose.Toughness = 1
