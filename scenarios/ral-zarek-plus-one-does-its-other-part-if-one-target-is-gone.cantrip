@@ -1,0 +1,45 @@
+# In response to the +1, Lightning Bolt destroys one of its two targets. On turn 1 that is the permanent to tap: the Swamp is still
+# untapped. On turn 3 it is the permanent to untap: the Swamp is still tapped.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ral Zarek
+Lightning Bolt x2
+Swamp x30
+
+[Bot2 Deck]
+Hill Giant
+Memnite
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Ral Zarek.Cast(Ability: Without paying)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Ral Zarek.Activate(Ability: Tap target permanent)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Swamp)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+[T1 Bot1.Main2]
+? Bot2.Graveyard = Hill Giant
+? Bot1.Battlefield.Swamp.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ral Zarek.Activate(Ability: Tap target permanent)
+Bot1.Target(Bot1.Battlefield.Swamp)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ral Zarek.Counters.Loyalty = 6
+Bot2.Graveyard = Memnite; Hill Giant
+Bot1.Battlefield.Swamp.Tapped = true
