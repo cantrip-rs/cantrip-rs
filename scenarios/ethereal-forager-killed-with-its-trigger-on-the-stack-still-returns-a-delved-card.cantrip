@@ -1,0 +1,41 @@
+# "If Ethereal Forager leaves the battlefield while its triggered ability is on the stack, that ability can still find the cards exiled with
+# Ethereal Forager's delve ability" (the ruling; CR 113.7a, 607.2). Bot2 answers the attack trigger with Lightning Bolt, the 3/3 dies, and
+# Bot1 still returns Thought Scour.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Ethereal Forager
+Swamp x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Forager.Cast(Delve: 4)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Ethereal Forager > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ethereal Forager)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ethereal Forager
+? Stack.Count = 1
+Bot1.Choose(Thought Scour)
+[T3 Bot1.Main2]
+? Bot1.Hand.Thought Scour.Colors = Blue
+
+[Expect]
+Exile = Swamp; Swamp; Black Lotus
+Bot2.Life = 20

@@ -1,0 +1,54 @@
+# Ethereal Forager {4}{U}{U}, delve: "Whenever this creature attacks, you may return an instant or sorcery card exiled with this creature
+# to its owner's hand" (CR 607.2, 702.66a). It delved Divination, Grizzly Bears, Thought Scour and Black Lotus. On turn 3 the Bears and the
+# Lotus are refused and Divination is returned; on turn 5 Divination, gone from exile, is no longer offered and Bot1 returns none; on
+# turn 7 it returns Thought Scour. "An instant or sorcery card" is one: both at once are refused. It flies, so Memnite can't block it, and
+# three attacks deal 3 each.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Ethereal Forager
+Swamp x3
+Divination
+Grizzly Bears
+Swamp x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Forager.Cast(Delve: 4)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Exile = Divination; Grizzly Bears; Thought Scour; Black Lotus
+Bot1.Attack(Ethereal Forager > Bot2)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Black Lotus)
+! Bot1.Choose(Divination; Thought Scour)
+Bot1.Choose(Divination)
+! Bot2.Block(Memnite > Ethereal Forager)
+[T3 Bot1.Main2]
+? Bot1.Hand.Divination.Colors = Blue
+? Exile = Grizzly Bears; Thought Scour; Black Lotus
+[T5 Bot1.Main1]
+Bot1.Attack(Ethereal Forager > Bot2)
+! Bot1.Choose(Divination)
+Bot1.Choose()
+[T5 Bot1.Main2]
+? Exile = Grizzly Bears; Thought Scour; Black Lotus
+[T7 Bot1.Main1]
+Bot1.Attack(Ethereal Forager > Bot2)
+Bot1.Choose(Thought Scour)
+[T7 Bot1.Main2]
+
+[Expect]
+Exile = Grizzly Bears; Black Lotus
+Bot2.Life = 11
