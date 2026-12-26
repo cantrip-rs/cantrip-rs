@@ -1,0 +1,34 @@
+# Thromok devours X, where X is the number of creatures devoured this way (CR 702.82a). Three creatures are sacrificed as it enters, so it
+# gets three counters for each of the three: nine counters, a 9/9.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Memnite
+Shield Sphere
+Thromok the Insatiable
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Thromok the Insatiable.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Memnite; Shield Sphere)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Thromok the Insatiable.Counters.PlusOnePlusOne = 9
+Bot1.Battlefield.Thromok the Insatiable.Power = 9
+Bot1.Battlefield.Thromok the Insatiable.Toughness = 9
+Bot1.Graveyard.Count = 5

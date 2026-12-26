@@ -1,0 +1,32 @@
+# Thromok devours X, where X is the number of creatures devoured this way (CR 702.82a): it gets X counters for each of the X creatures.
+# Ornithopter and Memnite are two, so two counters twice: four counters, a 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Memnite
+Thromok the Insatiable
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Thromok the Insatiable.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Memnite)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Thromok the Insatiable.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Thromok the Insatiable.Power = 4
+Bot1.Battlefield.Thromok the Insatiable.Toughness = 4
+Bot1.Graveyard.Count = 4

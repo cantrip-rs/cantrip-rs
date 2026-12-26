@@ -1,0 +1,41 @@
+# Thromok devours X, where X is the number of creatures devoured (CR 702.82a): with none devoured it has no counters, is
+# a 0/0 and dies as a state-based action (CR 704.5f). Llanowar Elves is not sacrificed and stays.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Thromok the Insatiable
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Thromok the Insatiable.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thromok the Insatiable = (absent)
+Bot1.Graveyard = Thromok the Insatiable
+Bot1.Battlefield.Llanowar Elves.Power = 1
