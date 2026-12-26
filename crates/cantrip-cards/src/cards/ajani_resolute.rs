@@ -3,32 +3,6 @@ use cantrip_mechanics::{effects, tokens};
 use cantrip_mechanics::triggers::YOU_GAIN_LIFE;
 use cantrip_oracle as oracle;
 
-// --- The token ----------------------------------------------------------------------------------------------------
-
-/// The 2/2 white Cat Soldier creature token named Ajani's Pridemate (CR 111.4).
-pub static PRIDEMATE: CardDef = CardDef {
-    name: "Ajani's Pridemate",
-    has_cost: false,
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    subtypes: SubtypeSet::of(&[Subtype::Cat, Subtype::Soldier]),
-    power: Some(2),
-    toughness: Some(2),
-    abilities: &[triggered(
-        YOU_GAIN_LIFE,
-        cantrip_mechanics::effects::plus_one_counter_on_this,
-        "Whenever you gain life, put a +1/+1 counter on this token.",
-    )],
-    text: "Whenever you gain life, put a +1/+1 counter on this token.",
-    ..CardDef::BLANK
-};
-
-/// \u{2212}4: "Create a 2/2 white Cat Soldier creature token named Ajani's Pridemate with ..."
-fn make_pridemate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &PRIDEMATE, 1)?;
-    Ok(())
-}
-
 // --- The emblem ---------------------------------------------------------------------------------------------------
 
 /// "Creatures you control get +2/+2" (layer 7c), from the command zone (CR 114.4).
@@ -62,7 +36,7 @@ pub static CARD: CardDef = CardDef {
         ability(loyalty(0), effects::gain_life_amount::<1>, "0: You gain 1 life."),
         ability(
             loyalty(-4),
-            make_pridemate,
+            tokens::create_an_ajanis_pridemate,
             "\u{2212}4: Create a 2/2 white Cat Soldier creature token named Ajani's Pridemate with \"Whenever you gain life, put a +1/+1 counter on this token.\"",
         ),
         ability(loyalty(-10), emblem, "\u{2212}10: You get an emblem with \"Creatures you control get +2/+2.\""),
@@ -70,4 +44,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::AJANI_RESOLUTE
 };
 
-pub static EXTRA: &[&CardDef] = &[&PRIDEMATE, &EMBLEM];
+pub static EXTRA: &[&CardDef] = &[&tokens::AJANIS_PRIDEMATE, &EMBLEM];

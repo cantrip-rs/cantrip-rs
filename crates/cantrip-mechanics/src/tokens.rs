@@ -1983,6 +1983,32 @@ pub static CAT_LIFELINK: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// The 2/2 white Cat Soldier creature token named Ajani's Pridemate (CR 111.4). Ajani, Strength of the Pride and Ajani Resolute
+/// create it.
+pub static AJANIS_PRIDEMATE: CardDef = CardDef {
+    name: "Ajani's Pridemate",
+    has_cost: false,
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Cat, Subtype::Soldier]),
+    power: Some(2),
+    toughness: Some(2),
+    abilities: &[triggered(
+        crate::triggers::YOU_GAIN_LIFE,
+        crate::effects::plus_one_counter_on_this,
+        "Whenever you gain life, put a +1/+1 counter on this token.",
+    )],
+    text: "Whenever you gain life, put a +1/+1 counter on this token.",
+    ..CardDef::BLANK
+};
+
+/// "Create a 2/2 white Cat Soldier creature token named Ajani's Pridemate with ..." (CR 111.1, 111.2) as an effect: one
+/// `AJANIS_PRIDEMATE` under the controller of the resolving ability. Ajani, Strength of the Pride and Ajani Resolute print it.
+pub fn create_an_ajanis_pridemate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &AJANIS_PRIDEMATE, 1)?;
+    Ok(())
+}
+
 /// A 3/3 green Raccoon creature token (CR 111). Gourmand's Talent's level 2 ability creates this exact token.
 pub static RACCOON: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),

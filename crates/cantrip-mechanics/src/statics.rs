@@ -1834,3 +1834,12 @@ pub fn creature_you_control_attacks_despite_defender(q: &dyn Query, asker: &Aske
 pub fn itself_attacks_despite_defender_after_an_artifact_entered(q: &dyn Query, asker: &Asker, creature: ObjectId, _: Target) -> bool {
     creature == asker.source && crate::history::artifact_entered_under_control_this_turn(q.history(), asker.controller)
 }
+
+/// "[This]'s power and toughness are each equal to your life total" (CR 613.4a, layer 7a, 604.3) as a characteristic-defining
+/// ability's apply: the life total of the object's controller, read again each time the layers are asked, in every zone. A life
+/// total below 0 is the power and toughness as it is (CR 107.1b). Serra Avatar and Ajani Goldmane's Avatar token print it.
+pub fn power_and_toughness_are_your_life_total(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let life = q.state().player(q.controller(source)).life;
+    chars.power = Some(life);
+    chars.toughness = Some(life);
+}

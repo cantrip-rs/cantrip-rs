@@ -1134,6 +1134,25 @@ pub fn put_loyalty_counter_on_each_planeswalker_you_control(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "Put `N` +1/+1 counters on each creature you control and `N` loyalty counters on each other planeswalker you control" (CR 122.1,
+/// 306.5b, 608.2c): what `item`'s controller controls as it resolves, every counter put at once. "Other" is other than the source
+/// (CR 109.5). A planeswalker that is also a creature gets both kinds (the rulings). Ajani Steadfast and Ajani, the Greathearted
+/// print it with one of each, Ajani Unyielding with five.
+pub fn counters_on_your_creatures_and_other_planeswalkers<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let mut puts: Vec<(ObjectId, CounterKind, i32)> = Vec::new();
+    for id in g.permanents_of(item.controller) {
+        let types = g.chars(id);
+        if types.is(CardType::Creature) {
+            puts.push((id, CounterKind::PlusOne, N));
+        }
+        if types.is(CardType::Planeswalker) && id != item.object {
+            puts.push((id, CounterKind::Loyalty, N));
+        }
+    }
+    g.add_counters_together(&puts);
+    Ok(())
+}
+
 /// The creatures `player` controls with a +1/+1 counter on them, as the ability resolves (CR 122.1, 608.2h). Armorcraft Judge and
 /// Dai Li Agents count them, Chronicler of Heroes asks for one, Inspiring Call counts them and gives those same ones
 /// indestructible, Sunbringer's Touch gives them trample.
@@ -1291,6 +1310,18 @@ pub fn two_plus_one_counters_on_target(g: &mut dyn Game, item: &StackItem) -> Re
 pub fn plus_one_counters_on_target<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(object) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.add_counters(object, CounterKind::PlusOne, N);
+    Ok(())
+}
+
+/// "Put X +1/+1 counters on target creature, where X is your life total" (CR 122.1, 608.2h): the life total as it is when the
+/// ability resolves; none for a life total of 0 or less (CR 107.1b), and nothing if the first target is no longer legal (CR
+/// 608.2b). Ajani, Valiant Protector and Ajani, Wise Counselor print it.
+pub fn your_life_total_in_plus_one_counters_on_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let life = g.state().player(item.controller).life;
+    if life > 0 {
+        g.add_counters(creature, CounterKind::PlusOne, life);
+    }
     Ok(())
 }
 

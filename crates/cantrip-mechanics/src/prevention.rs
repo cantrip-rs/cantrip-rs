@@ -573,3 +573,11 @@ pub const ALL_DAMAGE_TO_THIS: PreventionDef = PreventionDef {
 pub fn attacking_creature_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
     q.is_attacking(id) && q.controller(id) == asker.controller
 }
+
+/// "... prevent all but 1 of that damage" (CR 615.1) as a `PreventionAmount::Relative`: of each source's damage to one recipient,
+/// as the effects applied before it have left it (CR 616.1f), all of it but 1 - so several sources dealing damage at once each
+/// still deal 1, and a second such effect prevents none of the 1 the first left (the rulings). Of 1 or less it prevents none.
+/// Temple Altisaur and Ajani Steadfast's emblem print it.
+pub fn all_but_one(_: &dyn Query, _: &Asker, d: &DamageEvent) -> u32 {
+    d.amount - d.amount.min(1)
+}
