@@ -1,0 +1,38 @@
+# Kavu Primarch cast with its kicker {4}, eight mana in all: six from the pool, and convoke taps Memnite and Ornithopter for
+# the other two. It enters with four +1/+1 counters, a 7/7.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire x2
+Kavu Primarch
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Kavu Primarch.Cast(Kicked: 1; Convoke: Memnite, Ornithopter)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Kavu Primarch.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Kavu Primarch.Power = 7
+Bot1.Battlefield.Kavu Primarch.Toughness = 7

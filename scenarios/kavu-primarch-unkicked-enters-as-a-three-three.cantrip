@@ -1,0 +1,37 @@
+# Kavu Primarch {3}{G} with seven mana and no creature to convoke with, one short of its kicker {4}, so the kicked cast can't
+# be paid. Cast unkicked from the same pool, it enters as a 3/3 without counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x3
+Mox Emerald
+Kavu Primarch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kavu Primarch.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Kavu Primarch.Cast
+Bot1.Pass
+? Bot1.Mana = {U}{U}{U}
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Kavu Primarch.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Kavu Primarch.Power = 3
+Bot1.Battlefield.Kavu Primarch.Toughness = 3
