@@ -1,0 +1,40 @@
+# Kaya, Ghost Assassin with two opponents: her -2 has each discard a card of their choice and Bot1 draw one; on turn 4 her -1 takes 2 life from
+# each and gives Bot1 2.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya, Ghost Assassin
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Ghost Assassin.Cast
+Bot1.Battlefield.Kaya, Ghost Assassin.Activate(Ability: Each opponent discards)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+Bot3.Choose(Island)
+? Bot2.Graveyard = Memnite
+? Bot3.Graveyard = Island
+? Bot1.Hand.Count = 6
+[T4 Bot1.Main1]
+Bot1.Battlefield.Kaya, Ghost Assassin.Activate(Ability: Each opponent loses 2 life)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Kaya, Ghost Assassin.Counters.Loyalty = 2
