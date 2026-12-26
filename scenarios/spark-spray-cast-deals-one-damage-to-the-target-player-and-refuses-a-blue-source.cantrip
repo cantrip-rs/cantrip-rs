@@ -1,0 +1,32 @@
+# Spark Spray {R}: "Spark Spray deals 1 damage to any target." Mox Sapphire (blue) cannot pay {R} on turn one (Mana: short); on turn three Mountain pays exactly {R} and Bot2 takes one damage.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Spark Spray
+Ornithopter
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+! Bot1.Hand.Spark Spray.Cast(Bot2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spark Spray.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Graveyard = Spark Spray
+Bot1.Hand.Count = 5
