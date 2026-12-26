@@ -1,0 +1,52 @@
+# Necropede (1/1 infect) attacks on turn 5 and Bot2's Grizzly Bears (2/2) blocks. The Necropede's infect damage puts one -1/-1
+# counter on the Bears, and the Bears' 2 damage kills the Necropede. Its "when this creature dies" trigger then puts a second
+# -1/-1 counter on the Bears, which is 0/0 and dies. Bot2 casts the Bears on turn 2 with a Mox and a Forest.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Necropede
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Necropede.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Necropede)
+Bot2.Block(Grizzly Bears > Necropede)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Necropede
+Bot2.Life = 20

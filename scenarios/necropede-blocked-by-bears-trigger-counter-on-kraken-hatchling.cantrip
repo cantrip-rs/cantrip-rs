@@ -1,0 +1,62 @@
+# Necropede (1/1 infect) attacks on turn 5 and Bot2's Grizzly Bears (2/2) blocks. The Necropede's infect damage puts one -1/-1 counter on
+# the Bears, which are then 1/1 and survive. The Bears' 2 damage kills the Necropede. Its "when this creature dies" trigger targets
+# Bot2's Kraken Hatchling (0/4) and puts one -1/-1 counter on it: the Hatchling is -1/3 with one counter.
+# Bot2 casts the Bears on turn 2 with a Mox and a Forest, and the Hatchling on turn 4 with an Island.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Necropede
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Kraken Hatchling
+Island
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Necropede.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Necropede)
+Bot2.Block(Grizzly Bears > Necropede)
+Bot1.Target(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Toughness = 3
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Graveyard = Necropede
+Bot2.Life = 20

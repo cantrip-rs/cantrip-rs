@@ -1,0 +1,35 @@
+# Necropede: "you may put a -1/-1 counter". Sacrificed to Ashnod's Altar, it targets one of two Ornithopters; Bot1 declines as
+# the ability resolves, so nothing is put on it.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Necropede
+Ashnod's Altar
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necropede.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Necropede)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Ornithopter.Toughness = 2
