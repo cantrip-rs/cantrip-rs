@@ -1,0 +1,58 @@
+# Phyrexian Vatmother (4/5 infect) attacks on turn 5, after its upkeep trigger has given Bot1 its first poison counter, and Bot2's
+# Memnite (1/1, costs nothing) blocks. The Vatmother's 4 infect damage puts four -1/-1 counters on the Memnite, which kills it. The
+# Memnite's 1 damage to the Vatmother is not infect, so the Vatmother stays 4/5 with no counters and Bot2 gets no poison.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Swamp
+Swamp
+Phyrexian Vatmother
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Phyrexian Vatmother.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Vatmother)
+Bot2.Block(Memnite > Phyrexian Vatmother)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Poison = 1
+Bot2.Poison = 0
+Bot2.Life = 20
+Bot1.Battlefield.Phyrexian Vatmother.Power = 4
+Bot1.Battlefield.Phyrexian Vatmother.Toughness = 5
