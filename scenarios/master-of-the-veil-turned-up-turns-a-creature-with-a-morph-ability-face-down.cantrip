@@ -1,0 +1,69 @@
+# Master of the Veil turned face up targets a creature with a morph ability: Ire Shaman, whose megamorph is one (CR
+# 702.37b), or itself (the ruling), not Grizzly Bears nor the face-down Zombie Cutthroat, which has no abilities. The
+# Ire Shaman is turned face down, a 2/2 Bot2 may look at, and Bot2 turns it up again for {R}.
+
+[Bot1 Deck]
+Black Lotus
+Master of the Veil
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Zombie Cutthroat
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Grizzly Bears
+Ire Shaman
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Master of the Veil.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Ire Shaman.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+! Bot1.Target(Grizzly Bears)
+! Bot1.Target(#1)
+Bot1.Target(Ire Shaman)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield..FaceDown = true
+? Bot2.Battlefield..FaceDownName = Ire Shaman
+? Bot2.Battlefield..Power = 2
+? Bot2.Battlefield..Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Ire Shaman.FaceDown = (absent)
+Bot2.Battlefield.Ire Shaman.Power = 3
+Exile.Count = 1
