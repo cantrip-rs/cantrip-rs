@@ -1,0 +1,40 @@
+# Spell Snip counters Lightning Bolt when its controller cannot pay {1} (CR 118.12a, 701.6a): Bot2's only Mountain is tapped
+# for the Bolt, so nothing is left to pay with. Bot1 holds three Islands by its turn 5, so Spell Snip's {2}{U} is paid exactly
+# and the pool ends empty. Bot2 plays no land on turns 2 and 4, so at cleanup it discards two Mountains to hand size seven (CR
+# 514.1); the Bolt is in its graveyard too.
+
+[Bot1 Deck]
+Island
+Spell Snip
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spell Snip.Cast(Lightning Bolt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Decline
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Spell Snip
+Bot2.Graveyard = Lightning Bolt; Mountain; Mountain

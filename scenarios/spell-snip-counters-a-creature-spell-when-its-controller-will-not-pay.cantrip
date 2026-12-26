@@ -1,0 +1,37 @@
+# Spell Snip counters any spell, here the creature spell Memnite, and paying is a choice (CR 118.12a): Bot2 has an untapped
+# Gleemox but declines to pay {1}, so Memnite is countered (CR 701.6a) and the Gleemox stays untapped.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Spell Snip
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Spell Snip.Cast(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Gleemox
+Bot2.Battlefield.Gleemox.Tapped = false
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Spell Snip
