@@ -2,9 +2,10 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose_color_among, fight, statics, targets};
 use cantrip_oracle as oracle;
 
-/// "Creature spells you cast this turn" (CR 611.2c): a rule about spells, so one cast after the ability resolved is covered too.
+/// "Creature spells you cast this turn" (CR 611.2c): a rule about spells, so one cast after the ability resolved is covered too. A copy of a
+/// creature spell was not cast (CR 707.10) and is not; a spell you cast stays covered whoever controls it now.
 fn creature_spells_you_cast(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
-    q.obj(id).controller == asker.controller && q.chars(id).is(CardType::Creature)
+    q.history().cast_of(id).is_some_and(|cast| cast.player == asker.controller) && q.chars(id).is(CardType::Creature)
 }
 
 /// "+1: Add {R} or {G}. Creature spells you cast this turn can't be countered."
