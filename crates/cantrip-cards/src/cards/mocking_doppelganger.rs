@@ -19,15 +19,7 @@ pub static EXCEPTION: CardDef = CardDef {
 /// "You may have this creature enter as a copy of a creature an opponent controls, except it has [the exception's text]" (CR 614.1c,
 /// 707.2): a choice, not a target. Declined, or with no such creature, it enters as itself, a 0/0.
 fn enter_as_copy(g: &mut dyn Game, entry: &mut Entering) -> Result<(), Suspend> {
-    let you = entry.controller;
-    let candidates: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && g.state().opponents(you).any(|p| p == g.controller(id)))
-        .collect();
-    copy::enter_as_copy_of_one_of(g, entry, &candidates, |q, values| values.with_text(q.card_id(&EXCEPTION)), &copy::COPY_AS_ENTERS)
+    copy::enter_as_copy_of_creature_an_opponent_controls(g, entry, |q, values| values.with_text(q.card_id(&EXCEPTION)))
 }
 
 pub static CARD: CardDef = CardDef { enters_as_copy: Some(enter_as_copy), ..oracle::MOCKING_DOPPELGANGER };

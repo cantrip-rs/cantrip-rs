@@ -4410,11 +4410,18 @@ pub fn untap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
 /// rulings); if it has already left or changed hands as this resolves, the target is still tapped but untaps normally. With no
 /// target chosen ("up to one") it does nothing. Ty Lee, Chi Blocker, Tidebinder Mage and Dungeon Geists print it.
 pub fn tap_target_while_you_control_source(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        tap_while_you_control_source(g, item, creature);
+    }
+    Ok(())
+}
+
+/// "Tap [`creature`]. It doesn't untap during its controller's untap step for as long as you control [this creature]" (CR 502.3,
+/// 611.2b), as `tap_target_while_you_control_source` does it to its target. Wall of Stolen Identity does it to the creature it copied.
+pub fn tap_while_you_control_source(g: &mut dyn Game, item: &StackItem, creature: ObjectId) {
     g.tap(creature);
     g.end_sentence();
     g.add_effect(item.object, creature, EffectKind::DoesntUntap, Duration::WhileSourceControlled);
-    Ok(())
 }
 
 /// "You may tap target creature" (CR 608.2d, 608.2b): the target is read as the ability resolves, and only if it is still legal

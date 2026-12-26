@@ -32,15 +32,30 @@ pub fn enter_as_copy_asking(
     exception: impl FnOnce(&dyn Query, Copiable) -> Copiable,
     question: &'static Question,
 ) -> Result<(), Suspend> {
-    let entering = entry.object;
-    let candidates: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| id != entering && eligible(&g.chars(id)))
-        .collect();
+    let candidates = others_on_the_battlefield(g, entry, eligible);
     enter_as_copy_of_one_of(g, entry, &candidates, exception, question)
+}
+
+/// The permanents "any [permanent that passes `eligible`] on the battlefield" offers the one entering (CR 614.12, 707.2): whoever
+/// controls them, by the characteristics they have now, and never the one entering. The candidates of `enter_as_copy_asking`; Altered
+/// Ego, Flesh Duplicate, Jwari Shapeshifter, Masterwork of Ingenuity, Undercover Operative and Wall of Stolen Identity take them for
+/// `enter_as_copy_and` and `enter_as_copy_judging`.
+pub fn others_on_the_battlefield(g: &dyn Game, entry: &Entering, eligible: impl Fn(&Chars) -> bool) -> Vec<ObjectId> {
+    g.state().battlefield().iter().copied().filter(|&id| id != entry.object && eligible(&g.chars(id))).collect()
+}
+
+/// "You may have this [permanent] enter as a copy of a creature an opponent controls, except [`exception`]" (CR 614.1c, 707.2,
+/// 707.9): a choice, not a target (CR 608.2d). The opponents are those of the player it enters under (CR 110.2, 614.12, 102.3). With no
+/// such creature nothing is asked. Imposter Mech, Malleable Impostor and Mocking Doppelganger print it.
+pub fn enter_as_copy_of_creature_an_opponent_controls(
+    g: &mut dyn Game,
+    entry: &mut Entering,
+    exception: impl FnOnce(&dyn Query, Copiable) -> Copiable,
+) -> Result<(), Suspend> {
+    let you = entry.controller;
+    let mut candidates = others_on_the_battlefield(g, entry, |c| c.is(CardType::Creature));
+    candidates.retain(|&id| g.state().opponents(you).any(|p| p == g.controller(id)));
+    enter_as_copy_of_one_of(g, entry, &candidates, exception, &COPY_AS_ENTERS)
 }
 
 /// `enter_as_copy_asking` over the permanents the caller has already chosen: for a card whose "any creature on the
@@ -73,13 +88,39 @@ pub fn enter_as_copy_and(
     also: CopyAlso,
     question: &'static Question,
 ) -> Result<Option<ObjectId>, Suspend> {
+    enter_as_copy_judging(g, entry, candidates, |g, _, _, values| (exception(g, values), also), question)
+}
+
+/// `enter_as_copy_and` for an exception that turns on what is copied or on what the copy would be: `judge` is given the entry before
+/// this copy effect, the object chosen and its copiable values, and answers the values with the exceptions and what the copy effect does
+/// besides. Flesh Duplicate ("vanishing 3 if that creature doesn't have vanishing"), Undercover Operative ("a shield counter on it if
+/// you control that creature") and Moritte of the Frost ("if it's a creature, it ... has changeling", CR 707.9f,
+/// `Game::chars_as_enters`) print one.
+pub fn enter_as_copy_judging(
+    g: &mut dyn Game,
+    entry: &mut Entering,
+    candidates: &[ObjectId],
+    judge: impl FnOnce(&mut dyn Game, &Entering, ObjectId, Copiable) -> (Copiable, CopyAlso),
+    question: &'static Question,
+) -> Result<Option<ObjectId>, Suspend> {
     let Some(chosen) = choose_copy_of_one_of(g, entry, candidates, question)? else { return Ok(None) };
     // The copied object's copiable values, its own copy effect's exceptions included (CR 707.2, 707.9b), and this copy's
     // exception on top.
     let values = g.copiable_values(chosen);
-    let values = exception(g, values);
+    let (values, also) = judge(g, entry, chosen, values);
     entry.enter_as_copy_of(chosen, values, also);
     Ok(Some(chosen))
+}
+
+/// "Except it's an artifact" of a copy that is nothing else ("it loses all other card types", "it's not a creature"; CR 205.1a,
+/// 707.9b): its one card type is artifact, with `also` among its subtypes. It keeps the copied object's supertypes and artifact
+/// subtypes (a Vehicle stays one) and loses the subtypes of the card types it lost (the rulings). Imposter Mech (a Vehicle) and
+/// Machine God's Effigy print it.
+pub fn an_artifact_and_nothing_else(q: &dyn Query, values: Copiable, also: SubtypeSet) -> Copiable {
+    let artifact = TypeSet::of(&[CardType::Artifact]);
+    let subtypes = copiable_subtypes(q.card(values.card), Some(&values));
+    let kept = subtypes.iter().filter(|s| s.card_types().0 & artifact.0 != 0).fold(also, SubtypeSet::with);
+    values.typed(artifact, kept)
 }
 
 /// "You may have this [permanent] enter as a copy of a [permanent that passes `eligible`] you control, except [`exception`]"
