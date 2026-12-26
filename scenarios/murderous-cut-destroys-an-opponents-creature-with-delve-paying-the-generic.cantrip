@@ -1,0 +1,59 @@
+# Murderous Cut: "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)" and "Destroy target
+# creature." (CR 702.66a, 701.8a). Turn 1 Bot1 has a Swamp: Bog Rats (B) is on its battlefield, and Black Lotus with three Thought
+# Scours leaves ten cards in the graveyard. Turn 3 Bot1 casts Murderous Cut with Delve: 4: four cards pay the {4}, the Swamp pays
+# the {B}. Bot2's Llanowar Elves is destroyed; Bog Rats, the other legal target, stays.
+
+[Bot1 Deck]
+Swamp
+Bog Rats
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Murderous Cut
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murderous Cut.Cast(Llanowar Elves; Delve: 4)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Llanowar Elves
+? Exile.Count = 4
+
+[Expect]
+Bot1.Battlefield = Swamp; Bog Rats
+Bot2.Battlefield = Forest
+Bot2.Graveyard = Llanowar Elves
+Exile.Count = 4
