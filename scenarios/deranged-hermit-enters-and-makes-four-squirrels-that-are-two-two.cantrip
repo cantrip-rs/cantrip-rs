@@ -1,0 +1,40 @@
+# Deranged Hermit: "Echo {3}{G}{G}. When this creature enters, create four 1/1 green Squirrel creature tokens. Squirrel creatures get +1/+1."
+# Cast on turn 1 for {3}{G}{G} (Black Lotus green plus Mox Emerald and Mox Pearl). The four Squirrels are 2/2s; the Hermit stays a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Deranged Hermit
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deranged Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Deranged Hermit.Power = 1
+Bot1.Battlefield.Deranged Hermit.Toughness = 1
+Bot1.Battlefield.Squirrel Token#1.Power = 2
+Bot1.Battlefield.Squirrel Token#1.Toughness = 2
+Bot1.Battlefield.Squirrel Token#4.Power = 2
+Bot1.Battlefield.Squirrel Token#4.Toughness = 2
+Bot1.Battlefield.Squirrel Token#5 = (absent)
