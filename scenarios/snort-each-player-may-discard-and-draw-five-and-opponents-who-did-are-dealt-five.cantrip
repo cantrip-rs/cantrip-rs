@@ -1,0 +1,66 @@
+# Three players. Snort ({3}{R}): Bot1 discards its hand and draws five, Bot2 does too and is dealt 5, and Bot3 declines,
+# keeps its seven cards and is dealt nothing; nor is Bot1, which is no opponent of its own. The flashback {5}{R} then
+# finds Bot3 willing and the others not.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Snort
+Memnite
+Memnite
+Memnite
+Forest x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Snort.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot2.Accept
+Bot3.Decline
+? Bot1.Hand = Forest; Forest; Forest; Forest; Forest
+? Bot2.Hand.Count = 5
+? Bot2.Graveyard.Count = 7
+? Bot3.Hand.Count = 7
+? Bot1.Life = 20
+? Bot2.Life = 15
+? Bot3.Life = 20
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Snort.Cast(Ability: Flashback)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+Bot2.Decline
+Bot3.Accept
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot3.Life = 15
+Bot3.Hand.Count = 5
+Exile = Snort
