@@ -1,0 +1,56 @@
+# Ixidron's ruling: what a creature turned face down is - a 2/2 with no name, text, subtypes or mana cost - are its copiable
+# values (CR 707.2, 708.2a). Bot2's Clone copying the face-down Hill Giant is a nameless colorless 2/2, but it is not itself
+# face down (CR 707.2), so Ixidron, counting face-down creatures, stays 1/1.
+
+[Bot1 Deck]
+Ixidron
+Black Lotus
+Black Lotus
+Island x17
+
+[Bot2 Deck]
+Hill Giant
+Clone
+Black Lotus
+Black Lotus
+Black Lotus
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ixidron.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ixidron.Power = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot2.Battlefield.#1)
+? Bot2.Battlefield.#1.FaceDownName = Hill Giant
+? Bot2.Battlefield.#2.FaceDown = (absent)
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Clone = (absent)
+Bot2.Battlefield.#2.Power = 2
+Bot2.Battlefield.#2.Toughness = 2
+Bot2.Battlefield.#2.Colors = (absent)
+Bot2.Battlefield.#2.Subtypes = (absent)
+Bot1.Battlefield.Ixidron.Power = 1

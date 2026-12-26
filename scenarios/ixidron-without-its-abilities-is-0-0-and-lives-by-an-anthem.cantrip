@@ -1,0 +1,58 @@
+# Ixidron with no abilities has no power and toughness set for it: each * is 0 (CR 208.2a). Bot2's two Memnites are face down and
+# Glorious Anthem gives its creatures +1/+1, so Ixidron is 3/3. Bot1's Merfolk Trickster takes its abilities away and it is 0/0
+# with +1/+1, a 1/1; the Memnites stay face down. As the turn ends Ixidron is 3/3 again.
+
+[Bot1 Deck]
+Merfolk Trickster
+Island x19
+
+[Bot2 Deck]
+Ixidron
+Glorious Anthem
+Memnite
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ixidron.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ixidron.Power = 3
+? Bot2.Battlefield.Ixidron.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Trickster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ixidron)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot2.Battlefield.Ixidron.Power = 1
+? Bot2.Battlefield.Ixidron.Toughness = 1
+? Bot2.Battlefield.#1.FaceDown = true
+? Bot2.Battlefield.#2.FaceDown = true
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Ixidron.Power = 3
+Bot2.Battlefield.Ixidron.Toughness = 3

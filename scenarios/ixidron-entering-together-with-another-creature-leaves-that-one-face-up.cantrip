@@ -1,0 +1,33 @@
+# Ixidron's ruling: a creature entering the battlefield at the same time as Ixidron enters face up. Show and Tell puts Bot1's
+# Ixidron and Bot2's Hill Giant onto the battlefield together; Bot1's Memnite, already there, is turned face down and makes
+# Ixidron 1/1.
+
+[Bot1 Deck]
+Show and Tell
+Ixidron
+Memnite
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Hill Giant
+Swamp x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ixidron)
+Bot2.Choose(Hill Giant)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant.FaceDown = (absent)
+Bot1.Battlefield..FaceDownName = Memnite
+Bot1.Battlefield.Ixidron.Power = 1
+Bot1.Battlefield.Ixidron.Toughness = 1

@@ -1,0 +1,56 @@
+# Ixidron: a double-faced permanent can't be turned face down (CR 712.13), so Delver of Secrets stays face up. Zombie
+# Cutthroat, cast face down, is face down already and simply stays so (the ruling; CR 708.2b), and Monastery Flock is turned
+# down. Ixidron is 2/2. Then Bot1 turns the Flock up for its morph cost {U} (CR 702.37e) and Ixidron is 1/1.
+
+[Bot1 Deck]
+Ixidron
+Delver of Secrets
+Zombie Cutthroat
+Monastery Flock
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Island x11
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Monastery Flock.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Delver of Secrets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ixidron.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Delver of Secrets.FaceDown = (absent)
+? Bot1.Battlefield.Monastery Flock = (absent)
+? Bot1.Battlefield.Ixidron.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#2.Activate(Ability: morph cost)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Monastery Flock.Toughness = 5
+Bot1.Battlefield..FaceDownName = Zombie Cutthroat
+Bot1.Battlefield.Ixidron.Power = 1
+Bot1.Battlefield.Ixidron.Toughness = 1
