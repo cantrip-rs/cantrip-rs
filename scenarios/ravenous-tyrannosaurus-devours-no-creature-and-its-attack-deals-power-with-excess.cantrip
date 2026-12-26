@@ -1,0 +1,75 @@
+# Ravenous Tyrannosaurus (devour 3, CR 702.82a) with Bot1 sacrificing no creature: it stays 6/6. Its attack trigger deals 6 damage
+# (its power, read as the trigger resolves) to Grizzly Bears (2/2): the Bears die and the 4 excess goes to Bot2 (CR 120.4a, excess
+# to the creature's controller). Bot2 blocks nothing, so the 6 combat damage also hits Bot2: 20 - 4 - 6 = 10. Bot1 takes nothing.
+# Refused: the Tyrannosaurus itself as its "other" target (the trigger's target is not the source).
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Ravenous Tyrannosaurus
+Swamp x12
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ravenous Tyrannosaurus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ravenous Tyrannosaurus > Bot2)
+! Bot1.Target(Bot1.Battlefield.Ravenous Tyrannosaurus)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 20
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Ravenous Tyrannosaurus.Power = 6
+Bot1.Battlefield.Ravenous Tyrannosaurus.Damage = 0

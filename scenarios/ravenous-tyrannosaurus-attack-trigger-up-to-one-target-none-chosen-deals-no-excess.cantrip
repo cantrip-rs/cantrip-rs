@@ -1,0 +1,72 @@
+# Ravenous Tyrannosaurus (6/6, devour none) attacks with its trigger, "up to one other target creature": Bot1 chooses no target, so
+# the trigger deals no damage and no excess reaches Bot2. Bot2 blocks nothing: only the 6 combat damage hits, 20 - 6 = 14.
+# The Grizzly Bears (2/2) and Ornithopter stay undamaged, so the Bears keep their power and no damage is marked on them.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Ravenous Tyrannosaurus
+Swamp x12
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ravenous Tyrannosaurus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ravenous Tyrannosaurus > Bot2)
+Bot1.Target()
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Ravenous Tyrannosaurus.Power = 6
+Bot1.Battlefield.Llanowar Elves.Power = 1

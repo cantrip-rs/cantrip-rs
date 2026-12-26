@@ -1,0 +1,75 @@
+# Ravenous Tyrannosaurus with Bot1 sacrificing Llanowar Elves as it enters: three +1/+1 counters, so it is a 9/9 (CR 702.82a).
+# Its attack trigger deals 9 damage (its power) to Grizzly Bears: the Bears die and 7 excess goes to Bot2. The unblocked 9 combat
+# damage then hits Bot2: 20 - 7 - 9 = 4. The Elves are in the graveyard.
+# Refused: two targets for an "up to one other target" trigger (the Bears and the Ornithopter are both legal).
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Ravenous Tyrannosaurus
+Swamp x12
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ravenous Tyrannosaurus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ravenous Tyrannosaurus > Bot2)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 4
+Bot1.Life = 20
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Graveyard = Llanowar Elves
+Bot1.Battlefield.Ravenous Tyrannosaurus.Power = 9
+Bot1.Battlefield.Ravenous Tyrannosaurus.Toughness = 9

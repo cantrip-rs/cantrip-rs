@@ -1,0 +1,47 @@
+# Ravenous Tyrannosaurus (6/6, nothing devoured) attacks and deals 6 to Shield Sphere (0/6), which already has 3 damage from Lightning Bolt:
+# 3 more is lethal, so 3 is dealt to it and the excess 3 to Bot2 instead (its ruling, 2023-11-10). Bot2 goes from 20 to 17, and 6 in combat
+# makes it 11.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Ravenous Tyrannosaurus
+Island x12
+
+[Bot2 Deck]
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ravenous Tyrannosaurus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ravenous Tyrannosaurus > Bot2)
+! Bot1.Target(Bot1.Battlefield.Ravenous Tyrannosaurus)
+Bot1.Target(Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Shield Sphere = (absent)
+Bot2.Life = 11
