@@ -1,0 +1,44 @@
+# Cleaving Skyrider {2}{W} kicked for {2}{R} and cast with flash while three of Bot1's four Memnites attack: its trigger
+# deals 3 damage to Bot2's Wall of Stone (0/8). Neither the fourth Memnite nor the Skyrider is attacking.
+
+[Bot1 Deck]
+Black Lotus x2
+Cleaving Skyrider
+Memnite x4
+Island x20
+
+[Bot2 Deck]
+Mox Ruby x2
+Black Lotus
+Wall of Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cleaving Skyrider.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 3
+Bot2.Life = 20
+Stack.Count = 0

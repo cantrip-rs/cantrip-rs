@@ -1,0 +1,12 @@
+{
+  "name": "Cleaving Skyrider",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nKicker {2}{R} (You may pay an additional {2}{R} as you cast this spell.)\nFlying\nWhen this creature enters, if it was kicked, it deals X damage to any target, where X is the number of attacking creatures.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
