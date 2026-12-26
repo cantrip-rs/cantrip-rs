@@ -1,0 +1,40 @@
+# "20+" and "9 or less" (CR 706.3a): Bot1's Xenosquirrels makes the 20 a 21, and both lands enter tapped.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Forest
+Xenosquirrels
+Druid of the Emerald Grove
+Island
+Plains
+Swamp
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Druid of the Emerald Grove.Cast
+Bot1.Search(Plains; Swamp)
+Bot1.Modes(to make it 21)
+
+[Expect]
+Bot1.DiceRolled = d20: 21 (natural 20)
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = true

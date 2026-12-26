@@ -1,0 +1,41 @@
+# The natural result decides (CR 706.2). The d4 shows 3 and Xenosquirrels makes the result 4: scry 4 and no card. On turn 5 it
+# shows 4 and is made 3: scry 3, and a card is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Xenosquirrels
+Netherese Puzzle-Ward
+Island
+Component Pouch
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3; 4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Netherese Puzzle-Ward.Cast
+Bot1.Modes(to make it 4)
+Bot1.Arrange(Island; Island; Island; Island | )
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d4: 4 (natural 3)
+? Bot1.Hand.Count = 3
+Bot1.Modes(to make it 3)
+Bot1.Arrange(Island; Island; Island | )
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.DiceRolled = d4: 3 (natural 4); d4: 4 (natural 3)
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Xenosquirrels = (absent)

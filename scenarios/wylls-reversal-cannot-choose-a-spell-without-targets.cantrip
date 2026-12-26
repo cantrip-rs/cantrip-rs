@@ -1,0 +1,39 @@
+# Bot2 casts Divination, which has no target: Wyll's Reversal has nothing to choose and can't be cast.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Wyll's Reversal
+Memnite
+Grizzly Bears
+Island x9
+
+[Bot2 Deck]
+Black Lotus
+Divination
+Island x12
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Wyll's Reversal.Cast
+[Bot2.Main2]
+
+[Expect]
+Bot1.DiceRolled = (absent)
+Bot2.Hand.Count = 8

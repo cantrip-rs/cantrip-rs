@@ -1257,6 +1257,26 @@ pub fn attach(cx: &mut Cx, attachment: ObjectId, host: ObjectId) -> bool {
     true
 }
 
+/// Attaches an Aura to a player (CR 701.3a), as `attach` does to a permanent: not one they already are enchanted by, and not
+/// where they are no legal player for it to enchant (CR 701.3b, `player_allows`).
+pub fn attach_to_player(cx: &mut Cx, aura: ObjectId, player: PlayerId) -> bool {
+    let here = live(cx.s(), aura) && cx.s().obj(aura).zone.is(ZoneKind::Battlefield) && cx.s().obj(aura).attached_player != Some(player);
+    if !here || !cx.chars(aura).has_subtype(Subtype::Aura) || !crate::attach::player_allows(cx, aura, player) {
+        return false;
+    }
+    // Moving it off a permanent unattaches it from that first (CR 701.3d). Nothing asks about one that leaves a player.
+    if let Some(old) = cx.s().obj(aura).attached_to
+        && live(cx.s(), old)
+        && cx.s().obj(old).zone.is(ZoneKind::Battlefield)
+    {
+        cx.emit(Event::Unattached { attachment: aura, from: old, equipped_left: false });
+    }
+    cx.st().update_obj(aura, |o| (o.attached_to, o.attached_player) = (None, Some(player)));
+    cx.st().give_new_timestamp(aura);
+    cx.emit(Event::Attached { attachment: aura, to: Target::Player(player) });
+    true
+}
+
 /// What a permanent that has just entered the battlefield entered attached to (CR 303.4f, 301.5e): its `Event::Attached`,
 /// recorded after its `ZoneChange`.
 fn entered_attached(cx: &Cx, id: ObjectId) -> Option<Event> {

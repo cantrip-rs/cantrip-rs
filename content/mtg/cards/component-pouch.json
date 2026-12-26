@@ -1,0 +1,6 @@
+{
+  "name": "Component Pouch",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}, Remove a component counter from this artifact: Add two mana of different colors.\n{T}: Roll a d20.\n1—9 | Put a component counter on this artifact.\n10—20 | Put two component counters on this artifact."
+}

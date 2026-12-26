@@ -1,0 +1,38 @@
+# No player has a creature: nothing is sacrificed, the 14 has nothing added, and no card is there to return, though it says to
+# return one. Memnite, in the graveyard since turn 1, stays there.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Danse Macabre
+Memnite
+Shock
+Swamp
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Danse Macabre.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 14
+Bot1.Battlefield = Mox Jet; Swamp
+Bot1.Graveyard = Danse Macabre; Black Lotus; Memnite; Shock; Black Lotus

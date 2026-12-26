@@ -1,0 +1,62 @@
+# Bot1 takes its own Memnite from the graveyard; when that dies Bot1, its owner, loses.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+The Deck of Many Things
+Memnite
+Shock
+Lightning Bolt
+Island
+Shock
+Island x9
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x12
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Deck of Many Things.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.The Deck of Many Things.Activate
+! Bot1.Choose(Black Lotus)
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.DiceRolled = d20: 20
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Status = Lost
+Bot2.Status = (absent)

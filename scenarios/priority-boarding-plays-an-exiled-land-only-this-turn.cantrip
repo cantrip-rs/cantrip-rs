@@ -1,0 +1,56 @@
+# A land has mana value 0: Forest is exiled and may be played, being the turn's land. Bot1 doesn't; on its next turn it no
+# longer may. Only once a turn: the second die that turn asks nothing, and on turn 3 the ability triggers again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Priority Boarding
+Component Pouch
+Component Pouch
+Forest
+Mountain
+Plains
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20; 20; 20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Priority Boarding.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Priority Boarding.Cast
+? Bot1.Mana = {U}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Accept
+Bot1.Accept
+? Exile = Forest
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch#2.Activate(Ability: Roll a d20)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Accept
+[T3 Bot1.Main1]
+! Bot1.Exile.Forest.Play
+Bot1.Battlefield.Component Pouch#1.Activate(Ability: Roll a d20)
+Bot1.Accept
+Bot1.Accept
+Bot1.Exile.Plains.Play
+[Bot1.Main2]
+
+[Expect]
+Exile = Forest
+Bot1.Battlefield.Plains.Tapped = false

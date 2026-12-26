@@ -1,0 +1,43 @@
+# Three players: the Mastiff attacks Bot2 and Memnite Bot3, so two dice are rolled. The 3 is ignored, as if never rolled (CR
+# 706.6), and 10 is the result: 4 damage to the defending player, Bot2, none to Bot3 or Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Iron Mastiff
+Memnite
+Mountain
+Island
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+10; 3
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Iron Mastiff.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Iron Mastiff.Cast
+? Bot1.Mana =
+[T4 Bot1.Main1]
+Bot1.Attack(Iron Mastiff > Bot2; Memnite > Bot3)
+[Bot1.DeclareBlockers]
+? Bot1.Life = 20
+? Bot2.Life = 16
+? Bot3.Life = 20
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 10
+Bot2.Life = 12
+Bot3.Life = 19

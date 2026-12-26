@@ -335,9 +335,20 @@ pub fn exile_first_target_and_may_cast_a_copy_without_paying(g: &mut dyn Game, i
 /// when it could not be cast, was declined or the player gave the cast up (CR 734.1). Founding the Third Path's chapter III, Q,
 /// Stacking the Deck and Kaervek, the Punisher print it.
 pub fn may_cast_a_copy_paying_costs(g: &mut dyn Game, player: PlayerId, of: ObjectId) -> Result<bool, Suspend> {
+    may_cast_a_copy_with(g, player, of, None)
+}
+
+/// "Copy it. You may cast the copy by paying `cost` rather than paying its mana cost" (CR 707.12, 118.9, 608.2g):
+/// `may_cast_a_copy_paying_costs` with `cost` for its mana cost, so no other alternative cost may be paid (CR 118.9a) and an {X} in
+/// the mana cost is 0 (CR 107.3b); additional costs are still paid. Wizard's Spellbook ({1}) and Blue Mage's Cane ({3}) print it.
+pub fn may_cast_a_copy_for(g: &mut dyn Game, player: PlayerId, of: ObjectId, cost: ManaCost) -> Result<bool, Suspend> {
+    may_cast_a_copy_with(g, player, of, Some(cost))
+}
+
+fn may_cast_a_copy_with(g: &mut dyn Game, player: PlayerId, of: ObjectId, instead: Option<ManaCost>) -> Result<bool, Suspend> {
     let Some(copy) = g.create_copy_in_exile(of, player) else { return Ok(false) };
     // Its costs paid, X announced: a ban some X lifts lets it be begun (CR 601.3a).
-    let terms = CastTerms { instead: None, caster: Some(player), ..CastTerms::default() };
+    let terms = CastTerms { instead, caster: Some(player), ..CastTerms::default() };
     if !g.cast_ways_during_resolution_as(copy, terms).is_empty() && g.ask(player, RequestKind::May { source: copy, purpose: Purpose::Cast })? == Answer::Yes {
         let ways = g.cast_ways_during_resolution_as(copy, terms);
         let way = crate::choose::cast_way(g, player, copy, ways)?.map(|w| w.way);

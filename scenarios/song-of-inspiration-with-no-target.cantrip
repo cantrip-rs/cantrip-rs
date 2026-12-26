@@ -1,0 +1,48 @@
+# "Up to two" may be none: the 20 stays 20, nothing returns and no life is gained. Hill Giant and Mind Stone stay in the
+# graveyard.
+
+[Bot1 Deck]
+Bazaar of Baghdad
+Black Lotus
+Mox Emerald
+Song of Inspiration
+Hill Giant
+Mind Stone
+Shock
+Black Lotus
+Memnite
+Forest
+Island x9
+
+[Bot2 Deck]
+Black Lotus
+Island x12
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Bazaar of Baghdad.Play
+Bot1.Battlefield.Bazaar of Baghdad.Activate
+Bot1.Choose(Hill Giant; Mind Stone; Shock)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Song of Inspiration.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Song of Inspiration.Cast
+Bot1.Target()
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot1.Hand = Memnite
+Bot1.Life = 20
+Bot1.Graveyard.Count = 6

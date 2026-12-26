@@ -1,0 +1,37 @@
+# Giant Growth in response makes it 7/7, and on 1 it deals 7 to its controller.
+
+[Bot1 Deck]
+Black Lotus
+Iron Mastiff
+Giant Growth
+Mountain
+Mox Emerald
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Iron Mastiff.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Iron Mastiff.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Attack(Iron Mastiff > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Iron Mastiff)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 1
+Bot1.Life = 13
+Bot2.Life = 13

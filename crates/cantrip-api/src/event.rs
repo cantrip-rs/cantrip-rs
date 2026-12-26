@@ -579,7 +579,7 @@ pub enum Event {
     /// heads or tails, which no player wins or loses (CR 705.2). A flip is a two-sided die, but no die roll.
     CoinFlipped { player: PlayerId, result: CoinFlip },
     /// A player rolled a die with `sides` sides (CR 706.2): the `natural` result, and the `result` once whatever modifies
-    /// the roll has been applied (CR 706.4). Both are what the rolled number is, each for the questions that ask for it.
+    /// the roll has been applied (CR 706.2). Both are what the rolled number is, each for the questions that ask for it.
     DieRolled { player: PlayerId, sides: u8, natural: u8, result: i32 },
     /// One of `count` things was chosen at random: the one at `index`. A scenario fixes it like a die of `count`
     /// sides (face `index + 1`).

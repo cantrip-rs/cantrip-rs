@@ -1,0 +1,6 @@
+{
+  "name": "Wyll's Reversal",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.\n1—14 | You may choose new targets for that spell or ability.\n15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy."
+}

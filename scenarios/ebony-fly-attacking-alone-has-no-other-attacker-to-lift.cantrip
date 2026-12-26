@@ -1,0 +1,42 @@
+# A 6/6 Fly attacks alone: "another target attacking creature" is not itself nor Memnite, which stayed home. Bot2 takes 6.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Ebony Fly
+Memnite
+Mountain
+Mox Pearl
+Mox Sapphire
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+6
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ebony Fly.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Ebony Fly.Activate(Ability: Roll a d6)
+Bot1.Accept
+Bot1.Attack(Ebony Fly > Bot2)
+? Stack.Count = 0
+[Bot1.CombatDamage]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14

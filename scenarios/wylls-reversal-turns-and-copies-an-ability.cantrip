@@ -1,0 +1,47 @@
+# Prodigal Sorcerer's ability targets Bot1: an ability with a target. 20 and nothing added: its new target is Bot2, and so is
+# the copy's, 2 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Wyll's Reversal
+Memnite
+Grizzly Bears
+Island x9
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Prodigal Sorcerer
+Island x12
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wyll's Reversal.Cast(Stack.Prodigal Sorcerer)
+Bot1.Target(Bot2)
+Bot1.Target()
+[Bot2.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot1.Life = 20
+Bot2.Life = 18

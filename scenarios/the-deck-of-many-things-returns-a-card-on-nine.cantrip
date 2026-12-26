@@ -1,0 +1,39 @@
+# 12 less three cards is 9, the last of the first row.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+The Deck of Many Things
+Island
+Swamp
+Plains
+Shock
+Shock
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+12; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Hand.The Deck of Many Things.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Deck of Many Things.Cast
+? Bot1.Mana = {R}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.The Deck of Many Things.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.The Deck of Many Things.Tapped = true
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 9 (natural 12)
+Bot1.Hand = Black Lotus; Island; Plains; Swamp

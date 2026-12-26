@@ -1,0 +1,42 @@
+# 19: Bot1 may cast the copy for {1} and doesn't. The copy is gone, the card stays exiled, and the red mana is not spent.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Island
+Shock
+Wizard's Spellbook
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Wizard's Spellbook.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wizard's Spellbook.Cast
+? Bot1.Mana = {R}
+Bot1.Battlefield.Wizard's Spellbook.Activate(Bot1.Graveyard.Shock)
+Bot1.Decline
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.DiceRolled = d20: 19
+Bot2.Life = 18
+Exile = Shock
+Stack.Count = 0

@@ -1,0 +1,36 @@
+# Xenosquirrels asks as the mana ability resolves: 20 becomes 21, and 21 charge counters go on the Puzzlebox. The mana is there
+# all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Xenosquirrels
+Vexing Puzzlebox
+Island
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vexing Puzzlebox.Cast
+Bot1.Battlefield.Vexing Puzzlebox.Activate(Color: Blue)
+Bot1.Modes(to make it 21)
+? Bot1.Mana = {U}{R}{R}
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 21
+Bot1.Battlefield.Xenosquirrels.Counters.PlusOnePlusOne = 1

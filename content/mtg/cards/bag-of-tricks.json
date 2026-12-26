@@ -1,0 +1,6 @@
+{
+  "name": "Bag of Tricks",
+  "manaCost": "{1}{G}",
+  "type": "Artifact",
+  "oracleText": "{4}{G}, {T}: Roll a d8. Reveal cards from the top of your library until you reveal a creature card with mana value equal to the result. Put that card onto the battlefield and the rest on the bottom of your library in a random order."
+}

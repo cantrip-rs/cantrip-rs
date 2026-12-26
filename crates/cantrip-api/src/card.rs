@@ -3883,6 +3883,22 @@ pub type ColorlessDamageSourceRule = fn(&dyn Query, &Asker, ColorSet, ZoneKind) 
 /// many dice plus one and ignore the lowest roll".
 pub type DiceRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 
+/// "After you roll a die, you may [cost]. If you do, increase or decrease the result by 1" (CR 706.2a): a static ability that
+/// lets the player who rolled modify the result, once the natural result and any modifier of the effect that rolled are known.
+/// The roller chooses which of several to apply, one at a time, each at most once to a roll (CR 706.2b, `Game::roll_die`).
+/// Night Shift of the Living Dead, Xenosquirrels.
+#[derive(Clone, Copy, Debug)]
+pub struct RollModifier {
+    /// Whether it lets that player modify the die they rolled, and they can pay its cost now (CR 118.3).
+    pub applies: fn(&dyn Game, &Asker, PlayerId) -> bool,
+    /// Pays its cost: whether it was paid.
+    pub pay: fn(&mut dyn Game, &Asker) -> Result<bool, Suspend>,
+    /// Its cost, as the choice shows it: "Pay 1 life".
+    pub cost: &'static str,
+    /// "Do this only once each turn" (CR 603.2h): used up as its cost is paid.
+    pub once_each_turn: bool,
+}
+
 /// A static ability that says a permanent can't have counters of a kind put on it (CR 122.6, 101.2): true for `object` as
 /// it would have them - `controller` its controller then, which for a permanent entering with counters is the player it
 /// enters under - and `kind`. Melira, Sylvok Outcast; Solemnity.
@@ -4954,6 +4970,8 @@ pub struct CardDef {
     pub colorless_damage_sources: &'static [ColorlessDamageSourceRule],
     /// Its static abilities that have a player roll one more die and ignore the lowest roll (CR 706.6). See `DiceRule`.
     pub dice_rules: &'static [DiceRule],
+    /// Its static abilities that let a player change the result of a die they rolled (CR 706.2a). See `RollModifier`.
+    pub roll_modifiers: &'static [RollModifier],
     /// Its static abilities that keep counters from being put on permanents (CR 122.6, 101.2), while it is on the battlefield
     /// with its abilities: Melira, Sylvok Outcast's "creatures you control can't have -1/-1 counters put on them", Solemnity's
     /// "artifacts, creatures, enchantments, and lands can't have counters put on them". It entering with counters is
@@ -5285,6 +5303,7 @@ impl CardDef {
         infect_damage_to: &[],
         colorless_damage_sources: &[],
         dice_rules: &[],
+        roll_modifiers: &[],
         counter_bans: &[],
         counter_ceilings: &[],
         enter_rules: &[],
@@ -5749,6 +5768,7 @@ rule_lists! {
         InfectDamageTo => |d| d.infect_damage_to.len(),
         ColorlessDamageSources => |d| d.colorless_damage_sources.len(),
         DiceRules => |d| d.dice_rules.len(),
+        RollModifiers => |d| d.roll_modifiers.len(),
         CounterBans => |d| d.counter_bans.len(),
         PlayerCounterBans => |d| d.player_counter_bans.len(),
         CostBans => |d| d.cost_bans.len(),
@@ -5798,18 +5818,18 @@ rule_lists! {
     }
 }
 
-// A set of the kinds the layers' sources keep is a `u64`, a bit each; every kind's place is a `u8`.
-const _: () = assert!(RuleList::SOURCED.len() <= 64 && RuleList::ALL.len() <= 256);
+// A set of the kinds the layers' sources keep is a `u128`, a bit each; every kind's place is a `u8`.
+const _: () = assert!(RuleList::SOURCED.len() <= 128 && RuleList::ALL.len() <= 256);
 
 impl RuleList {
     /// Its bit in a set of kinds (`RuleList::set`, `CardTable::rule_lists`): one of `SOURCED`.
-    pub const fn bit(self) -> u64 {
+    pub const fn bit(self) -> u128 {
         assert!((self as usize) < RuleList::SOURCED.len(), "only a kind the layers' sources keep has a bit");
         1 << self as u8
     }
 
     /// The set of these kinds, a bit each.
-    pub fn set(kinds: &[RuleList]) -> u64 {
+    pub fn set(kinds: &[RuleList]) -> u128 {
         kinds.iter().fold(0, |set, k| set | k.bit())
     }
 
@@ -5820,7 +5840,7 @@ impl RuleList {
     }
 
     /// The kinds the layers' sources keep (`SOURCED`) that `d` lists rules of, a bit each.
-    pub fn of(d: &CardDef) -> u64 {
+    pub fn of(d: &CardDef) -> u128 {
         RuleList::SOURCED.iter().filter(|k| k.present(d)).fold(0, |set, k| set | k.bit())
     }
 }
@@ -5942,7 +5962,7 @@ pub struct CardTable {
     /// Per card: the kinds of rules it lists beside its abilities (`RuleList::of`), a bit each. Read to find the few
     /// battlefield and emblem sources of each kind as the layers' sources for a position are found (`StaticSources::rules`),
     /// never to ask the table.
-    pub rule_lists: Vec<u64>,
+    pub rule_lists: Vec<u128>,
     /// Per card: where its rules' places start in `rule_places` (`CardTable::rule`), or `u32::MAX` for a card that lists
     /// none counted in `AbilityRef::RULE`'s band.
     rule_base: Vec<u32>,
@@ -6854,7 +6874,7 @@ impl CardTable {
         let attack_rules: Vec<bool> = cards.iter().map(|c| !c.attack_rules.is_empty()).collect();
         let goads: Vec<bool> = cards.iter().map(|c| !c.goads.is_empty()).collect();
         let targeting_rules: Vec<bool> = cards.iter().map(|c| !c.targeting_rules.is_empty()).collect();
-        let rule_lists: Vec<u64> = cards.iter().map(|c| RuleList::of(c)).collect();
+        let rule_lists: Vec<u128> = cards.iter().map(|c| RuleList::of(c)).collect();
         // Each card's rules beside its abilities, numbered through the kinds in order (`CardTable::rule`); the kinds with a
         // band of their own are named there.
         let (mut rule_base, mut rule_places) = (Vec::with_capacity(cards.len()), Vec::new());

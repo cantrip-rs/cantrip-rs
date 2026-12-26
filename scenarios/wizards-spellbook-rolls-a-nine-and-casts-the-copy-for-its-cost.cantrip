@@ -1,0 +1,44 @@
+# One blue among seven mana can't pay {5}{U}{U}. Shock is exiled from the graveyard and the 9 lets Bot1 cast a copy, paying {R}:
+# the pool's last mana is spent. The card stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Island
+Shock
+Wizard's Spellbook
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Wizard's Spellbook.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wizard's Spellbook.Cast
+? Bot1.Mana = {R}
+Bot1.Battlefield.Wizard's Spellbook.Activate(Bot1.Graveyard.Shock)
+Bot1.Accept
+Bot1.Target(Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 9
+Bot2.Life = 16
+Exile = Shock
+Bot1.Graveyard = Black Lotus; Black Lotus

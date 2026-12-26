@@ -1,0 +1,43 @@
+# Three red mana can't cast {3}{B}. The Pouch's d20 shows 5: Bot1 may keep it or pay 1 life for 6 or 4. Made a 6, it is a roll
+# of a 6: a 2/2 black Zombie Employee. The natural 5 is still what was rolled; the table of the Pouch reads 6, its first row.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Night Shift of the Living Dead
+Component Pouch
+Component Pouch
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Night Shift of the Living Dead.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Night Shift of the Living Dead.Cast
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Modes(Pay 1 life to make it 6)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.DiceRolled = d20: 6 (natural 5)
+Bot1.Battlefield.Zombie Employee Token.Power = 2
+Bot1.Battlefield.Zombie Employee Token.Toughness = 2
+Bot1.Battlefield.Zombie Employee Token.Colors = Black
+Bot1.Battlefield.Zombie Employee Token.Subtypes = Employee; Zombie
+Bot1.Battlefield.Zombie Employee Token#2 = (absent)
+Bot1.Battlefield.Component Pouch.Counters.Component = 1

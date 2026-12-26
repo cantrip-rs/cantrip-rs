@@ -1,0 +1,39 @@
+# Enchanting Bot1 itself: Bot1's Mox Jet costs Bot1 5, and both opponents are "another one of your opponents": chosen at random,
+# the second in turn order, Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Maddening Hex
+Mox Jet
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+5; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Maddening Hex.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Maddening Hex.Cast(Bot1)
+? Bot1.Mana = {U}{U}
+Bot1.Hand.Mox Jet.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 20
+Bot1.Battlefield.Maddening Hex.AttachedTo = Bot3

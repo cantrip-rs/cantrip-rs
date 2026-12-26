@@ -1,0 +1,50 @@
+# The 13 and the mana value of 2 make 15: Bot1 casts Grizzly Bears on its own turn with no mana at all.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island
+Gale's Redirection
+Memnite
+Island x9
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x12
+
+[Dice]
+13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gale's Redirection.Cast(Stack.Grizzly Bears)
+[Bot2.Main2]
+? Bot1.DiceRolled = d20: 15 (natural 13)
+[T3 Bot1.Main1]
+? Bot1.Mana =
+! Bot1.Exile.Grizzly Bears.Play
+Bot1.Exile.Grizzly Bears.Cast
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Graveyard = Gale's Redirection

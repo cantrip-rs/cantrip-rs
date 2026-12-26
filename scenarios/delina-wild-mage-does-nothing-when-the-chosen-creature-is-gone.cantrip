@@ -1,0 +1,43 @@
+# Bot2 kills the chosen Memnite with Shock in response: the ability has no legal target and no die is rolled (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Delina, Wild Mage
+Memnite
+Mountain
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x12
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Delina, Wild Mage.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Delina, Wild Mage.Cast
+? Bot1.Mana = {U}
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Delina, Wild Mage > Bot2)
+Bot1.Target(Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = (absent)
+Bot2.Life = 17

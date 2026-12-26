@@ -1,0 +1,42 @@
+# 10 is made 9 on turn 1, 21 out of 20 on turn 3: more than once, and with the last counter gone it is 0/0 and dies. On turn 5
+# there is nothing to ask.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Xenosquirrels
+Component Pouch
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+10; 20; 10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Xenosquirrels.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Modes(to make it 9)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Component Pouch.Counters.Component = 1
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Modes(to make it 21)
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Xenosquirrels; Black Lotus
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 10; d20: 21 (natural 20); d20: 9 (natural 10)
+Bot1.Battlefield.Component Pouch.Counters.Component = 3
