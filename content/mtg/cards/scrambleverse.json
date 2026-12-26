@@ -1,0 +1,6 @@
+{
+  "name": "Scrambleverse",
+  "manaCost": "{6}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "For each nonland permanent, choose a player at random. Then each player gains control of each permanent for which they were chosen. Untap those permanents."
+}

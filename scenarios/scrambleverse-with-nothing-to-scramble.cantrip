@@ -1,0 +1,29 @@
+# With no nonland permanent on the battlefield no player is chosen, and Scrambleverse resolves to no effect.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Scrambleverse
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scrambleverse.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Graveyard = Scrambleverse; Black Lotus; Black Lotus; Black Lotus
