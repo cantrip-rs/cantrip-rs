@@ -1,0 +1,6 @@
+{
+  "name": "Revealing Wind",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Prevent all combat damage that would be dealt this turn. You may look at each face-down creature that's attacking or blocking."
+}
