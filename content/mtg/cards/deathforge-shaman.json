@@ -1,0 +1,8 @@
+{
+  "name": "Deathforge Shaman",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Ogre Shaman",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Multikicker {R} (You may pay an additional {R} any number of times as you cast this spell.)\nWhen this creature enters, it deals damage to target player or planeswalker equal to twice the number of times it was kicked."
+}
