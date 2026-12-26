@@ -1,0 +1,48 @@
+# Herbal Poultice refuses {3} with only two untapped Forests: Bot1 casts the Poultice on turn 1, the Bears on turn 3, and on turn 5 taps one
+# Forest for mana it does not spend, so on turn 6 only two Forests are untapped. Bot2's Fell destroys the Bears, the Poultice's
+# activation is refused, and the Bears go to the graveyard while the Poultice stays on the battlefield.
+
+[Bot1 Deck]
+Grizzly Bears
+Herbal Poultice
+Forest x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Herbal Poultice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+! Bot1.Battlefield.Herbal Poultice.Activate(Bot1.Battlefield.Grizzly Bears; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Graveyard = Grizzly Bears
+Bot2.Graveyard = Fell

@@ -1,0 +1,6 @@
+{
+  "name": "Herbal Poultice",
+  "manaCost": "{0}",
+  "type": "Artifact",
+  "oracleText": "{3}, Sacrifice this artifact: Regenerate target creature."
+}
