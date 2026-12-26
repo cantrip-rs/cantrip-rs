@@ -1,0 +1,32 @@
+# Bloodhusk Ritualist {2}{B} with four mana but one black, and each kick costs {B}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, its trigger still targets Bot2, who discards a card for each of zero kicks: none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Bloodhusk Ritualist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodhusk Ritualist.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Bloodhusk Ritualist.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
