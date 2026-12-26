@@ -31,10 +31,6 @@ fn has_a_mana_cost(q: &dyn Query, _: &Asker, card: ObjectId, _: PlayerId) -> boo
     q.card(q.chars(card).card).has_cost
 }
 
-/// "A card with flashback" (CR 702.34a): the card has the keyword itself, read from what it is now, so a card exiled face down,
-/// which has no characteristics (CR 406.3a), has none; or, in a graveyard, an effect gives it (Snapcaster Mage, Lier, Disciple of
-/// the Drowned: `Query::has_given_flashback`), until the card leaves it (CR 400.7). Tombfire asks it of a card in a graveyard;
-/// Sorceress's Schemes, Runic Repetition and Rootcoil Creeper of an exiled card.
-pub fn has_flashback(q: &dyn Query, card: ObjectId) -> bool {
-    q.card(q.chars(card).card).ways.iter().any(|way| way.kind == WayKind::Flashback) || q.has_given_flashback(card)
-}
+/// "A card with flashback" (CR 702.34a). Tombfire asks it of a card in a graveyard; Sorceress's Schemes, Runic Repetition and
+/// Rootcoil Creeper of an exiled card.
+pub use cantrip_api::has_flashback;

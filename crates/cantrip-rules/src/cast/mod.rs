@@ -38,6 +38,7 @@ use crate::pay::offer::{
 };
 use crate::cast::announce::{announce_less, Lessened};
 use crate::pay::bans::payable_life_for;
+use crate::cast::cost::casts_for_flashback;
 use crate::cast::cost::settled_generic;
 use crate::pay::offer::spell_measured_most;
 use crate::pay::window::{activate_mana, mana_activation_window, mana_options_while_paying};
@@ -237,6 +238,7 @@ pub(crate) fn cast(
     // Flashback a permission gives is an alternative cost though it is the mana cost (CR 702.34a), and so is harmonize (CR
     // 702.180a): a spell cast by either pays no mana cost.
     let alternative_by_permission = flashback || harmonize || bent;
+    let for_flashback = casts_for_flashback(whole, way, &terms, &by);
     let flashback = flashback || harmonize || def.aftermath || granted.is_some_and(|w| w.what.flashback);
     let mut cost = way_cost;
     // The share of the total that is the face's mana cost (CR 601.2f), for a rule that reaches only it ("you may spend mana
@@ -275,6 +277,8 @@ pub(crate) fn cast(
     let prepared_from = cx.s().obj(card).prepared_from;
     let from = cx.s().obj(card).zone.kind();
     let cast_from = from;
+    // Read before what gives it is used up (Snapcaster Mage's, `use_up_permission`) or stops giving it (CR 400.7).
+    let had_flashback = from == ZoneKind::Graveyard && has_flashback(&*cx, card);
     // "If you cast it any time a sorcery couldn't have been cast" (`CardDef::untimely_cleanup_rider`): whether a sorcery could
     // have been cast now (CR 307.1), read before the spell goes on the stack, and whether the card's own "you may cast this
     // spell as though it had flash" is what lets it be cast (Necromancy's 2022-12-08 ruling). A spell an effect casts as it
@@ -306,6 +310,7 @@ pub(crate) fn cast(
     });
     cx.g.casting = Some(crate::Casting { player, spell });
     cx.g.offered.set(None);
+    cx.g.flashback_cast.set(Some(crate::FlashbackCast { spell, for_its_cost: for_flashback, had: had_flashback }));
     // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8): the other permissions are
     // judged on the spell it is on the stack.
     let flash_owed = flash_needed && other_flash_permissions(cx, player, spell, whole, way, by.flash_alternative).is_empty();

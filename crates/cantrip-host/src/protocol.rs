@@ -447,6 +447,12 @@ pub enum ManaSpendFilterView {
     /// "Cast a face-down creature spell, pay a mana cost to turn a manifested creature face up, or pay a morph cost" (CR 106.6,
     /// 116.2b, 701.40b, 702.37e): never a disguise cost nor a cloaked permanent's mana cost (`ManaRestriction::AnyOf`; Qarsi Deceiver).
     FaceDownSpellsOrMorphCosts,
+    /// Only to cast spells from the payer's own graveyard: "spend this mana only to cast spells from your graveyard" (Rootcoil
+    /// Creeper).
+    SpellsFromYourGraveyard,
+    /// Only to cast a spell from a graveyard, any player's, whose card had flashback there: "spend this mana only to cast spells with
+    /// flashback from a graveyard" (Altar of the Lost).
+    FlashbackSpellsFromGraveyards,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

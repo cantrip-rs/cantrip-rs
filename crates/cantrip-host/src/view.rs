@@ -218,6 +218,8 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::ARTIFACT_OR_CREATURE_SPELLS => ManaSpendFilterView::ArtifactOrCreatureSpells,
         r if r == ManaRestriction::CREATURE_ABILITIES => ManaSpendFilterView::CreatureAbilities,
         r if r == ManaRestriction::SPELLS_FROM_EXILE => ManaSpendFilterView::SpellsFromExile,
+        r if r == ManaRestriction::SPELLS_FROM_YOUR_GRAVEYARD => ManaSpendFilterView::SpellsFromYourGraveyard,
+        ManaRestriction::FlashbackSpellsFromGraveyards => ManaSpendFilterView::FlashbackSpellsFromGraveyards,
         r if r == ManaRestriction::NOT_SPELLS_FROM_HAND => ManaSpendFilterView::NotSpellsFromHand,
         r if r == ManaRestriction::SPELLS_NOT_FROM_HAND => ManaSpendFilterView::SpellsNotFromHand,
         r if r == ManaRestriction::ABILITIES_OF_ARTIFACTS => ManaSpendFilterView::AbilitiesOfArtifacts,

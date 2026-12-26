@@ -495,6 +495,10 @@ impl Query for Given<'_> {
         self.q.has_given_flashback(card)
     }
 
+    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
+        self.q.casting_for_flashback(spell)
+    }
+
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
         crate::mana::search::mana_could_pay(mana, at_most, cost)
     }
@@ -686,6 +690,12 @@ impl Query for Reader<'_> {
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         crate::permissions::has_given_flashback(self, self.cards, card)
+    }
+
+    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
+        // Asked with no game at hand, so of no spell being cast.
+        let _ = spell;
+        false
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {

@@ -1803,6 +1803,17 @@ pub const fn way(cost: Cost, from: ZoneKind, text: &'static str) -> WayDef {
     WayDef { text, cost, from, only_from: false, exile_after: false, condition: None, instant_speed: false, enters_attacking: false, kind: WayKind::Other, turn_up: Cost::NONE, turn_up_change: None, cost_change: None }
 }
 
+/// "A card with flashback" (CR 702.34a): the card has the keyword itself, read from what it is now, so a card exiled face down,
+/// which has no characteristics (CR 406.3a), has none, and one that has flashback only while its own text says so (Viral
+/// Spawning's "as long as ... this card is in your graveyard, it has flashback", its way's `condition`) has it while that holds;
+/// or, in a graveyard, an effect gives it (Snapcaster Mage, Lier, Disciple of the Drowned: `Query::has_given_flashback`), until
+/// the card leaves it (CR 400.7).
+pub fn has_flashback(q: &dyn crate::Query, card: ObjectId) -> bool {
+    let asker = Asker::spell(card, q.obj(card).owner);
+    let own = q.card(q.chars(card).card).ways.iter().any(|way| way.kind == WayKind::Flashback && way.condition.is_none_or(|holds| holds(q, &asker)));
+    own || q.has_given_flashback(card)
+}
+
 /// What casting a card face down costs by morph, megamorph or disguise: {3} rather than its mana cost (CR 702.37a, 702.168a).
 pub const FACE_DOWN_CAST_COST: ManaCost = generic(3);
 

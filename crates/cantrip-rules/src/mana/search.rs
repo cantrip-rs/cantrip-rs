@@ -1138,6 +1138,7 @@ mod tests {
         from: ZoneKind::Hand, own_card: true,
         commander: false,
         card: ObjectId::NONE,
+        flashback: false,
         face_down: false,
         x_cost: false,
     };

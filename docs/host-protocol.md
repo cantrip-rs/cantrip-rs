@@ -446,6 +446,11 @@ creature face up, or pay a morph cost" (CR 106.6, 116.2b, 701.40b, 702.37e: Qars
 the mana cost of a cloaked permanent. The pool chip reads "face-down spells, morph costs & manifested creatures", its tooltip is
 the card's sentence. Version 272.
 
+**Mana for spells from a graveyard.** `SpellsFromYourGraveyard` (52) is mana only for casting spells from the payer's own graveyard,
+by whatever lets them be cast from there (CR 106.6, 109.5: Rootcoil Creeper), and `FlashbackSpellsFromGraveyards` (53) mana only for
+casting from a graveyard, any player's, a card that has flashback there, whichever cost it is cast for (CR 702.34a: Altar of the
+Lost). The pool chips read "your graveyard" and "flashback spells". Version 273.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -741,6 +746,9 @@ is spent on gains riot." Prior effect values are unchanged.
 
 Protocol 272 adds the mana spend filter `FaceDownSpellsOrMorphCosts` (51; CR 106.6), for Qarsi Deceiver. Prior filter values are
 unchanged.
+
+Protocol 273 adds the mana spend filters `SpellsFromYourGraveyard` (52) and `FlashbackSpellsFromGraveyards` (53; CR 106.6), for
+Rootcoil Creeper and Altar of the Lost. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

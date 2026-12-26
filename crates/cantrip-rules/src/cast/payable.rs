@@ -115,6 +115,10 @@ impl Query for Announcing<'_> {
         self.q.has_given_flashback(card)
     }
 
+    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
+        self.q.casting_for_flashback(spell)
+    }
+
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
         crate::mana::search::mana_could_pay(mana, at_most, cost)
     }
@@ -308,6 +312,10 @@ impl Query for Watch<'_> {
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.q.has_given_flashback(card)
+    }
+
+    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
+        self.q.casting_for_flashback(spell)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -916,8 +924,9 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     let from = cx.s().obj(card).zone.kind();
     let own_card = cx.s().obj(card).owner == player;
     let commander = cx.s().obj(card).commander && own_card;
+    let flashback = from == ZoneKind::Graveyard && has_flashback(cx, card);
     if !a.reads_subtypes_or_colors() {
-        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, face_down, x_cost };
+        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, x_cost };
     }
     let mut subtypes = def.subtypes;
     // Those of the spell it would be on the stack, where they could be other than the card's where it is (`SpellsAsCast`):
@@ -950,7 +959,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     if def.keywords.has(Keyword::Changeling) && (def.types.has(CardType::Creature) || def.types.has(CardType::Kindred)) {
         subtypes = Subtype::CREATURE_TYPES.into_iter().fold(subtypes, SubtypeSet::with);
     }
-    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, face_down, x_cost }
+    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, x_cost }
 }
 
 /// The mana value the spell `def` (the card `card`) has with X announced as `x`, or as the least it may be (CR 202.3e): the

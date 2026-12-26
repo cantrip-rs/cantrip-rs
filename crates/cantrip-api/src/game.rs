@@ -1489,6 +1489,12 @@ pub trait Query {
     /// with no mana cost has it (the 2025-06-06 rulings). What "a card with flashback" asks besides the card's own
     /// (`flashback::has_flashback`).
     fn has_given_flashback(&self, card: ObjectId) -> bool;
+
+    /// Whether `spell` is being cast for its flashback cost (CR 702.34a: "by paying [cost] rather than its mana cost"), its own or
+    /// one an effect gives it, or is a card judged as cast so: what a change of that cost asks as the total cost is determined (CR
+    /// 601.2f; "this spell costs {X} less to cast this way", "flashback costs you pay cost {2} less"). False once it has become
+    /// cast, which `History::cast_of` tells of, and where flashback isn't what it is cast by, though it has it (CR 118.9a).
+    fn casting_for_flashback(&self, spell: ObjectId) -> bool;
 }
 
 /// Changing the game.
