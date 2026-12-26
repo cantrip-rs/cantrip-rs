@@ -1,0 +1,29 @@
+# "You may": declined, Undercover Operative enters as itself, a 0/0 with no shield counter, and dies (CR 704.5f).
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Undercover Operative
+Island x1
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Undercover Operative.Cast
+Bot1.Decline
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Undercover Operative
