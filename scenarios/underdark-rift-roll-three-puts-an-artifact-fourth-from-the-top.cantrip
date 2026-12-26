@@ -1,0 +1,49 @@
+# Underdark Rift rolls 3: the target, here an artifact, goes just beneath the top three cards of its owner's library. The land is exiled as a
+# cost, so it is gone before the ability resolves (CR 602.2b).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Black Lotus
+Underdark Rift
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x6
+Plains
+Swamp
+Mountain
+Forest
+Wastes
+Plains
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Underdark Rift.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Underdark Rift.Activate(Ability: #2; Bot2.Battlefield.Mox Emerald)
+? Exile = Underdark Rift
+? Bot2.Battlefield = Mox Emerald
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d10: 3
+Exile = Underdark Rift
+Bot2.Battlefield.Count = 0
+Bot2.Library = Swamp; Mountain; Forest; Mox Emerald; Wastes; Plains
+Stack.Count = 0

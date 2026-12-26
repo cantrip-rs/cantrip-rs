@@ -1,0 +1,45 @@
+# Underdark Rift rolls 10 while the library has only two cards: the target goes to the bottom (ruling of 2021-07-23).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Black Lotus
+Underdark Rift
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Plains
+Swamp
+Mountain
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Underdark Rift.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Underdark Rift.Activate(Ability: #2; Bot2.Battlefield.Memnite)
+? Exile = Underdark Rift
+? Bot2.Battlefield = Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d10: 10
+Exile = Underdark Rift
+Bot2.Battlefield.Count = 0
+Bot2.Library = Swamp; Mountain; Memnite
+Stack.Count = 0
