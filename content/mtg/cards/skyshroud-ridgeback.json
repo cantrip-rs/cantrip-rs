@@ -1,0 +1,8 @@
+{
+  "name": "Skyshroud Ridgeback",
+  "manaCost": "{G}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Fading 2 (This creature enters with two fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)"
+}

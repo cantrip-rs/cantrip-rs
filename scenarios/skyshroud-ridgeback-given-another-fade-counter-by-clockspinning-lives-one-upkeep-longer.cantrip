@@ -1,0 +1,38 @@
+# Clockspinning puts a third fade counter on Skyshroud Ridgeback (fading 2) on turn 1. The upkeeps of turns 3, 5 and 7 remove
+# the three, and the one of turn 9, not of turn 7, cannot and sacrifices it (CR 702.32a).
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Skyshroud Ridgeback
+Clockspinning
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Skyshroud Ridgeback.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyshroud Ridgeback.Counters.Fade = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clockspinning.Cast(Bot1.Battlefield.Skyshroud Ridgeback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put another of those counters on it)
+? Bot1.Battlefield.Skyshroud Ridgeback.Counters.Fade = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Skyshroud Ridgeback.Counters.Fade = (absent)
+? Bot1.Battlefield.Skyshroud Ridgeback.Power = 2
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Skyshroud Ridgeback = (absent)
+Bot1.Graveyard = Skyshroud Ridgeback; Clockspinning
