@@ -1,0 +1,47 @@
+# 0: Gideon is a 5/5 Human Soldier with indestructible, still a planeswalker; he attacks, kills the blocking Craw Wurm and loses no loyalty (CR
+# 306.8: the damage is prevented). The next turn he is no creature.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon, Martial Paragon
+Island x20
+
+[Bot2 Deck]
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Craw Wurm)
+Bot1.Hand.Gideon, Martial Paragon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gideon, Martial Paragon.Activate(Ability: becomes a 5/5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon, Martial Paragon.Power = 5
+? Bot1.Battlefield.Gideon, Martial Paragon.Toughness = 5
+? Bot1.Battlefield.Gideon, Martial Paragon.Types = Planeswalker; Creature
+? Bot1.Battlefield.Gideon, Martial Paragon.Subtypes = Gideon; Human; Soldier
+? Bot1.Battlefield.Gideon, Martial Paragon.Keywords = Indestructible
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gideon, Martial Paragon > Bot2)
+Bot2.Block(Craw Wurm > Gideon, Martial Paragon)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Craw Wurm
+? Bot1.Battlefield.Gideon, Martial Paragon.Damage = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Gideon, Martial Paragon.Types = Planeswalker
+Bot1.Battlefield.Gideon, Martial Paragon.Counters.Loyalty = 5
