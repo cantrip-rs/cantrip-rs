@@ -1,0 +1,71 @@
+# Lolth, Spider Queen, "-8: You get an emblem with 'Whenever an opponent is dealt combat damage by one or more creatures
+# you control, if that player lost less than 8 life this turn, they lose life equal to the difference.'" Doubling Season
+# makes her enter with 8 loyalty. Bot3's Raging Goblin deals combat damage to Bot2, and Bot1's Prodigal Sorcerer deals 1
+# outside combat: neither is a trigger.
+
+[Bot1 Deck]
+Lolth, Spider Queen
+Doubling Season
+Black Lotus x4
+Prodigal Sorcerer
+Island x16
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Raging Goblin
+Mountain
+Island x21
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lolth, Spider Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Lolth, Spider Queen.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Raging Goblin.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Attack(Raging Goblin > Bot2)
+[T3 Bot3.Main2]
+? Bot2.Life = 19
+[T4 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Emblems.Count = 1
+Bot2.Life = 18
+Bot3.Life = 20
+Stack.Count = 0

@@ -1,0 +1,61 @@
+# Lolth, Spider Queen, "0: You draw a card and you lose 1 life." and "Whenever a creature you control dies, put a
+# loyalty counter on Lolth." Bot1's Gravecrawler dies, one counter; Bot2's Llanowar Elves die, none.
+
+[Bot1 Deck]
+Lolth, Spider Queen
+Black Lotus x2
+Gravecrawler
+Lightning Bolt
+Mountain
+Island
+Swamp
+Island x15
+
+[Bot2 Deck]
+Llanowar Elves
+Lightning Bolt
+Black Lotus
+Mountain
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lolth, Spider Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lolth, Spider Queen.Activate(Ability: You draw a card)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lolth, Spider Queen.Counters.Loyalty = 4
+? Bot1.Life = 19
+? Bot1.Hand = Island; Lightning Bolt; Mountain; Swamp
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lolth, Spider Queen.Counters.Loyalty = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Lolth, Spider Queen.Counters.Loyalty = 5
+Bot2.Battlefield = Mountain
+Stack.Count = 0
