@@ -1,0 +1,34 @@
+# Huatli, Warrior Poet's 0 creates one 3/3 green Dinosaur creature token with trample and leaves her loyalty at 3; one loyalty ability a
+# turn (CR 606.3).
+
+[Bot1 Deck]
+Black Lotus x2
+Huatli, Warrior Poet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Huatli, Warrior Poet.Cast
+Bot1.Battlefield.Huatli, Warrior Poet.Activate(Ability: Dinosaur)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Huatli, Warrior Poet.Activate(Ability: Dinosaur)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Huatli, Warrior Poet; Dinosaur Token
+Bot1.Battlefield.Huatli, Warrior Poet.Counters.Loyalty = 3
+Bot1.Battlefield.Dinosaur Token.Token = true
+Bot1.Battlefield.Dinosaur Token.Types = Creature
+Bot1.Battlefield.Dinosaur Token.Subtypes = Dinosaur
+Bot1.Battlefield.Dinosaur Token.Colors = Green
+Bot1.Battlefield.Dinosaur Token.Power = 3
+Bot1.Battlefield.Dinosaur Token.Toughness = 3
+Bot1.Battlefield.Dinosaur Token.Keywords = Trample
