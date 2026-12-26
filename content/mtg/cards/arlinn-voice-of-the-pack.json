@@ -1,0 +1,7 @@
+{
+  "name": "Arlinn, Voice of the Pack",
+  "manaCost": "{4}{G}{G}",
+  "type": "Legendary Planeswalker — Arlinn",
+  "loyalty": 7,
+  "oracleText": "Each creature you control that's a Wolf or a Werewolf enters with an additional +1/+1 counter on it.\n−2: Create a 2/2 green Wolf creature token."
+}

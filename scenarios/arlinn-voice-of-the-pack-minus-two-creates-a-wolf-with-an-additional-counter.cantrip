@@ -1,0 +1,37 @@
+# -2 creates one 2/2 green Wolf, which enters with an additional +1/+1 counter. After three of them Arlinn has 1 loyalty
+# counter, and a fourth is refused (CR 122.6a, 606.6, 614.1d).
+
+[Bot1 Deck]
+Black Lotus x2
+Arlinn, Voice of the Pack
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Arlinn, Voice of the Pack.Cast
+Bot1.Battlefield.Arlinn, Voice of the Pack.Activate(Ability: Create)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Arlinn, Voice of the Pack.Counters.Loyalty = 5
+? Bot1.Battlefield.Wolf Token#2 = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arlinn, Voice of the Pack.Activate(Ability: Create)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Arlinn, Voice of the Pack.Activate(Ability: Create)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Arlinn, Voice of the Pack.Activate(Ability: Create; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Arlinn, Voice of the Pack.Counters.Loyalty = 1
+Bot1.Battlefield.Wolf Token#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Wolf Token#1.Power = 3
+Bot1.Battlefield.Wolf Token#1.Toughness = 3
+Bot1.Battlefield.Wolf Token#1.Colors = Green
+Bot1.Battlefield.Wolf Token#1.Subtypes = Wolf
+Bot1.Battlefield.Wolf Token#3.Power = 3
+Bot1.Battlefield.Wolf Token#4 = (absent)
