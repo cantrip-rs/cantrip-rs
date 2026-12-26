@@ -1,0 +1,36 @@
+# Ordruun Mentor costs {2}{R/W} (CR 107.4e): three blue mana do not pay it on turn 1, and one blue, one green and one red do on turn 3.
+# (The other scenarios pay it with three white or three red.)
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ordruun Mentor
+Steel Wall
+Mox Emerald
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Ordruun Mentor.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ordruun Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ordruun Mentor.Power = 3
+
+[Expect]
+Turn = 3

@@ -1,0 +1,41 @@
+# Ordruun Mentor: "attack a player" is not attacking a planeswalker that player controls (CR 508.1b). On turn 3 Memnite attacks Bot2's
+# Liliana of the Veil and nothing triggers. On turn 5 Memnite attacks Bot2 and Ornithopter attacks Liliana: one trigger, whose only target
+# is Memnite, the creature attacking the player.
+
+[Bot1 Deck]
+Black Lotus
+Ordruun Mentor
+Memnite
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ordruun Mentor.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Liliana of the Veil)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Liliana of the Veil)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2

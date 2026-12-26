@@ -1,0 +1,37 @@
+# Ordruun Mentor (3/2) attacks alone on turn 3: mentor has no target, and the other ability's only target is the Mentor itself. With first
+# strike (CR 702.7b) it deals 3 to the Hill Giant (3/3) that blocks it, which dies before it could deal its own 3 damage back.
+
+[Bot1 Deck]
+Black Lotus
+Ordruun Mentor
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ordruun Mentor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ordruun Mentor > Bot2)
+Bot1.Triggers(lesser power; attack a player)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Hill Giant > Ordruun Mentor)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ordruun Mentor.Damage = 0
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Ordruun Mentor.Power = 3
