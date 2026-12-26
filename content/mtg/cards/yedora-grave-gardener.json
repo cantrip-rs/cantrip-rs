@@ -1,0 +1,8 @@
+{
+  "name": "Yedora, Grave Gardener",
+  "manaCost": "{4}{G}",
+  "type": "Legendary Creature — Treefolk Druid",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Whenever another nontoken creature you control dies, you may return it to the battlefield face down under its owner's control. It's a Forest land. (It has no other types or abilities.)"
+}

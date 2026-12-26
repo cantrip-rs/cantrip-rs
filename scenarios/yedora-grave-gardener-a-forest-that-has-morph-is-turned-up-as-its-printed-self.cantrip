@@ -1,0 +1,49 @@
+# Yedora, Grave Gardener's rulings: a face-down card with morph may be turned face up for its morph cost, and then the effect
+# making it a Forest land is over (CR 708.8). Zombie Cutthroat, face down, dies to Shock and returns as a Forest; Bot1 pays 5
+# life and has a black 3/4 Zombie that is no land.
+
+[Bot1 Deck]
+Yedora, Grave Gardener
+Black Lotus
+Black Lotus
+Black Lotus
+Zombie Cutthroat
+Mox Ruby
+Shock
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yedora, Grave Gardener.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield..Types = Land
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Turn = 1
+Bot1.Life = 15
+Bot1.Battlefield.Zombie Cutthroat.Types = Creature
+Bot1.Battlefield.Zombie Cutthroat.Subtypes = Zombie
+Bot1.Battlefield.Zombie Cutthroat.Colors = Black
+Bot1.Battlefield.Zombie Cutthroat.Toughness = 4
