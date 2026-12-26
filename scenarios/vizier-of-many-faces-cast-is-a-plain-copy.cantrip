@@ -1,0 +1,39 @@
+# Cast, Vizier of Many Faces wasn't embalmed, so it is Bear Cub and nothing else: green, a Bear, with its mana cost (CR
+# 614.1c, 707.2).
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Bear Cub
+Vizier of Many Faces
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Vizier of Many Faces.Cast
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bear Cub#2.Colors = Green
+Bot1.Battlefield.Bear Cub#2.Subtypes = Bear
+Bot1.Battlefield.Bear Cub#2.ManaValue = 2
+Bot1.Battlefield.Bear Cub#2.Token = (absent)

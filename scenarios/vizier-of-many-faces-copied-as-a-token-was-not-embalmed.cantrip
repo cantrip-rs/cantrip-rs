@@ -1,0 +1,64 @@
+# "If this creature was embalmed": with Glorious Anthem out, a Vizier that copied nothing is a 1/1, and Kiki-Jiki, Mirror
+# Breaker creates a token that's a copy of it on turn 3. That token may enter as a copy of Bear Cub (CR 707.5); an activated
+# ability made it, but not embalm, so it is green, no Zombie, and has its mana cost.
+
+[Variant]
+Bot1: hand 18; maximum 30
+
+[Bot1 Deck]
+Gleemox x14
+Bear Cub
+Glorious Anthem
+Vizier of Many Faces
+Kiki-Jiki, Mirror Breaker
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Vizier of Many Faces.Cast
+Bot1.Decline
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Red)
+Bot1.Hand.Kiki-Jiki, Mirror Breaker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kiki-Jiki, Mirror Breaker.Activate(Vizier of Many Faces)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Bear Cub)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Bear Cub#2.Token = true
+Bot1.Battlefield.Bear Cub#2.Colors = Green
+Bot1.Battlefield.Bear Cub#2.Subtypes = Bear
+Bot1.Battlefield.Bear Cub#2.ManaValue = 2
