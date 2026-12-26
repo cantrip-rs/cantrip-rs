@@ -1,0 +1,6 @@
+{
+  "name": "Time Stretch",
+  "manaCost": "{8}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player takes two extra turns after this one."
+}

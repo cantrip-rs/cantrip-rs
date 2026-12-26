@@ -1,0 +1,37 @@
+# Time Stretch: "Target player takes two extra turns after this one." With three players Bot1 names Bot3: turns 2 and
+# 3 are Bot3's, then the order goes on from Bot1: Bot2, Bot3, Bot1.
+
+[Bot1 Deck]
+Black Lotus x4
+Time Stretch
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Time Stretch.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 5
+[T2 Bot3.Main1]
+[T3 Bot3.Main1]
+[T4 Bot2.Main1]
+[T5 Bot3.Main1]
+[T6 Bot1.Main1]
+
+[Expect]
+Turn = 6
+ActivePlayer = Bot1
