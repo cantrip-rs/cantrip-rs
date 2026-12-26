@@ -1,0 +1,33 @@
+# Highspire Infusion ({1}{G}) may target any creature, including the opponent's: Bot2's Memnite (1/1) becomes 4/4 until end of turn
+# and Bot1 gets {E}{E} as it resolves (CR 611.2a, 107.14, 115.1).
+
+[Bot1 Deck]
+Forest
+Forest
+Highspire Infusion
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Highspire Infusion.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 2
+Bot2.Battlefield.Memnite.Power = 4
+Bot2.Battlefield.Memnite.Toughness = 4
