@@ -1,0 +1,6 @@
+{
+  "name": "Pillage",
+  "manaCost": "{1}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact or land. It can't be regenerated."
+}
