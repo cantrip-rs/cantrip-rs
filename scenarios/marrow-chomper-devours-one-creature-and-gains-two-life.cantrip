@@ -1,0 +1,49 @@
+# Marrow Chomper devour 2 (CR 702.82a): Bot1 sacrifices only Llanowar Elves, so it enters with two +1/+1 counters (5/5) and its ETB
+# trigger gains 2 life for the one creature it devoured: Bot1 goes 20 to 22. Grizzly Bears stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Marrow Chomper
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Marrow Chomper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Marrow Chomper.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Marrow Chomper.Power = 5
+Bot1.Battlefield.Marrow Chomper.Toughness = 5
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Life = 22
+Bot1.Graveyard.Count = 2
