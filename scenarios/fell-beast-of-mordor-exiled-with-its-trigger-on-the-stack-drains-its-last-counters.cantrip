@@ -1,0 +1,43 @@
+# Fell Beast of Mordor devours Ornithopter and Memnite and enters as a 5/5 with two counters. Bot1 exiles it with Swords to Plowshares (5
+# life) with its enters trigger on the stack: X is the number of counters it last had (its ruling, 2023-11-03), so Bot2 loses 2 (20 to 18)
+# and Bot1 gains 2 (25 to 27).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Ornithopter
+Memnite
+Mox Pearl
+Swords to Plowshares
+Fell Beast of Mordor
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fell Beast of Mordor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Fell Beast of Mordor)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fell Beast of Mordor = (absent)
+? Bot1.Life = 25
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 27
+Bot2.Life = 18
