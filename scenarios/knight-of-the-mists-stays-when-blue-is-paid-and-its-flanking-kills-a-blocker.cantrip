@@ -1,0 +1,50 @@
+# Knight of the Mists (2/2, flanking) targets itself as it enters. Mox Emerald's green can't pay {U}; the Island's blue does, and nothing is destroyed. On
+# turn 3 it attacks and Bot2's Memnite blocks: flanking makes the Memnite 0/0 (CR 702.25a), so it dies before damage and the Knight takes none.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Knight of the Mists
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight of the Mists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+? Turn = 1
+? Bot1.Battlefield.Knight of the Mists.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Knight of the Mists > Bot2)
+Bot2.Block(Memnite > Knight of the Mists)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Knight of the Mists.Damage = 0
+Bot2.Life = 20
