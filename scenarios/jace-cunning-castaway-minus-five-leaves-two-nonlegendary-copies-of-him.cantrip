@@ -1,0 +1,39 @@
+# Jace, Cunning Castaway's -5 paid with his last five loyalty counters: he is gone as it resolves, and the two tokens copy him as he last was
+# (CR 608.2h), each with its own three loyalty counters and not legendary, so both stay (CR 704.5j). Each may use a loyalty ability this turn.
+
+[Bot1 Deck]
+Black Lotus
+Jace, Cunning Castaway
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Cunning Castaway.Cast
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Whenever one or more)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Whenever one or more)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Create two tokens)
+? Bot1.Graveyard = Jace, Cunning Castaway; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Jace, Cunning Castaway; Jace, Cunning Castaway
+? Bot1.Battlefield.Jace, Cunning Castaway#1.Token = true
+? Bot1.Battlefield.Jace, Cunning Castaway#1.Supertypes = (absent)
+? Bot1.Battlefield.Jace, Cunning Castaway#1.Counters.Loyalty = 3
+? Bot1.Battlefield.Jace, Cunning Castaway#2.Counters.Loyalty = 3
+Bot1.Battlefield.Jace, Cunning Castaway#1.Activate(Ability: Illusion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jace, Cunning Castaway#2.Activate(Ability: Illusion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Jace, Cunning Castaway; Jace, Cunning Castaway; Illusion Token; Illusion Token

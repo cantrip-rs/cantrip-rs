@@ -1,0 +1,33 @@
+# The ruling for Jace, Cunning Castaway: with six loyalty counters he pays five and stays, legendary, beside the two tokens that aren't.
+
+[Bot1 Deck]
+Black Lotus
+Jace, Cunning Castaway
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Cunning Castaway.Cast
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Whenever one or more)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Whenever one or more)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Whenever one or more)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Create two tokens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Jace, Cunning Castaway; Jace, Cunning Castaway; Jace, Cunning Castaway
+Bot1.Battlefield.Jace, Cunning Castaway#1.Supertypes = Legendary
+Bot1.Battlefield.Jace, Cunning Castaway#1.Counters.Loyalty = 1
+Bot1.Battlefield.Jace, Cunning Castaway#2.Supertypes = (absent)
+Bot1.Battlefield.Jace, Cunning Castaway#2.Counters.Loyalty = 3
+Bot1.Battlefield.Jace, Cunning Castaway#3.Supertypes = (absent)
