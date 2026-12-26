@@ -1,0 +1,43 @@
+# Kaya, Intangible Slayer's -3 on Bot2's Trygon Predator (2/3 green and blue Beast with flying): exiled, and Bot1 has a token copy of it that is
+# a 1/1 white Spirit as well as a Beast. Bot2's Mox is refused as a target.
+
+[Bot1 Deck]
+Black Lotus x3
+Kaya, Intangible Slayer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Trygon Predator
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Intangible Slayer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Trygon Predator.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Kaya, Intangible Slayer.Activate(Mox Sapphire; Ability: Exile target creature or enchantment)
+Bot1.Battlefield.Kaya, Intangible Slayer.Activate(Trygon Predator; Ability: Exile target creature or enchantment)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Trygon Predator
+Bot1.Battlefield.Kaya, Intangible Slayer.Counters.Loyalty = 3
+Bot1.Battlefield.Trygon Predator.Token = True
+Bot1.Battlefield.Trygon Predator.Power = 1
+Bot1.Battlefield.Trygon Predator.Toughness = 1
+Bot1.Battlefield.Trygon Predator.Colors = White
+Bot1.Battlefield.Trygon Predator.Subtypes = Beast; Spirit
+Bot1.Battlefield.Trygon Predator.Types = Creature
+Bot1.Battlefield.Trygon Predator.Keywords = Flying

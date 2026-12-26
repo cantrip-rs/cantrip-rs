@@ -1,0 +1,51 @@
+# Kaya, Intangible Slayer's 0: Bot1 draws two. Bot2 and Bot3 each choose whether to scry; Bot2 puts the Memnite on the bottom and Bot3 declines.
+# Bot1 is not asked, as turn 4 shows.
+
+[Bot1 Deck]
+Black Lotus x3
+Kaya, Intangible Slayer
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x7
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Intangible Slayer.Cast
+Bot1.Battlefield.Kaya, Intangible Slayer.Activate(Ability: You draw two cards)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 6
+Bot2.Accept
+Bot3.Decline
+Bot2.Arrange( | Memnite)
+[T2 Bot2.Main1]
+? Bot2.Hand = Island; Island; Island; Island; Island; Island; Island; Ornithopter
+[T3 Bot3.Main1]
+? Bot3.Hand = Island; Island; Island; Island; Island; Island; Island; Memnite
+[T4 Bot1.Main1]
+Bot1.Battlefield.Kaya, Intangible Slayer.Activate(Ability: You draw two cards)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Accept
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 9
+Bot1.Battlefield.Kaya, Intangible Slayer.Counters.Loyalty = 6
