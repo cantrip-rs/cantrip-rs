@@ -1,0 +1,29 @@
+# Ancient Grudge, flashback {G}, cast from the graveyard on turn 1 and countered by Bot2's Force of Will: it is exiled instead of going to
+# the graveyard, as it would be anywhere it left the stack for (CR 702.34a). Bot1's Mox Emerald, its target, is not destroyed.
+
+[Bot1 Deck]
+Ancient Grudge
+Lion's Eye Diamond
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Force of Will
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Green)
+Bot1.Graveyard.Ancient Grudge.Cast(Bot1.Battlefield.Mox Emerald; Ability: Flashback)
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Ancient Grudge; Ability: exile a blue card)
+Bot2.Choose(Counterspell)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Ancient Grudge; Counterspell
+Bot2.Graveyard = Force of Will
+Bot1.Battlefield = Mox Emerald

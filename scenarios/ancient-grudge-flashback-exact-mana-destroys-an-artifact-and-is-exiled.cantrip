@@ -1,0 +1,44 @@
+# Ancient Grudge, cast on turn 3 (destroying Bot2's first Ornithopter), is flashed back on turn 5 for exactly {G}: Mox Emerald is the
+# only source tapped. The second Ornithopter (cast on turn 4) is destroyed and Ancient Grudge is exiled.
+
+[Bot1 Deck]
+Ancient Grudge
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancient Grudge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Ancient Grudge.Cast(Bot2.Battlefield.Ornithopter; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter; Ornithopter
+Exile = Ancient Grudge

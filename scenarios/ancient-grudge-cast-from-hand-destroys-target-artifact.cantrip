@@ -1,0 +1,32 @@
+# Ancient Grudge, {1}{R} instant: destroy target artifact (CR 701.8a). Mox Ruby (red) and Mox Sapphire pay {1}{R} on turn 3 and
+# destroy Bot2's Ornithopter, which goes to its graveyard. Ancient Grudge goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Ancient Grudge
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancient Grudge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Ancient Grudge
