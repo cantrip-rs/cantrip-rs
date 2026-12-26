@@ -1,0 +1,44 @@
+# Unexplained Absence's "up to one target nonland permanent that player controls" may be none for Bot1 itself too,
+# though it controls Memnite: only Bot2's Grizzly Bears is exiled and only Bot2 cloaks a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Unexplained Absence
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Mox Sapphire
+Unsummon
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unexplained Absence.Cast
+Bot1.Target()
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Grizzly Bears
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Count = 2
+Bot2.Battlefield..FaceDownName = Mountain
