@@ -1,6 +1,6 @@
 //! "The next N damage that would be dealt to ... this turn is dealt to ... instead" (CR 614.9, `GrantedReplacementDef::counted`):
 //! the effect redirects N damage in all, however many events that takes, and what is more than it has left is dealt as it would
-//! have been.
+//! have been. And of the redirections of all the damage that come with several recipients or sources (`redirection_first`, CR 616.1).
 
 use crate::ops::{damage, damage_together};
 use crate::{Cx, Game, Setup};
@@ -44,12 +44,24 @@ fn yours(q: &dyn Query, asker: &Asker, chosen: ObjectId, proposal: &Proposal) ->
     matches!(proposal, Proposal::Damage(d) if yours_from_chosen(q, asker, chosen, d))
 }
 
+fn all_yours(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
+    let Proposal::Damage(d) = proposal else { return false };
+    d.target != q.redirected_to()
+        && match d.target {
+            Target::Player(player) => player == asker.controller,
+            Target::Object(id) => q.controller(id) == asker.controller,
+            Target::None | Target::Ability(_) => false,
+        }
+}
+
 static SHIFT: CardDef = CardDef {
     name: "Counted Redirect Test Shift",
     types: TypeSet::of(&[CardType::Instant]),
     granted_replacements: &[
         granted_replacement(ReplacementKind::Damage, to_whom_it_names, elsewhere, "redirect it").counted(),
         granted_replacement(ReplacementKind::Damage, yours, elsewhere, "redirect it").counted(),
+        granted_replacement(ReplacementKind::Damage, to_whom_it_names, elsewhere, "redirect all of it"),
+        granted_replacement(ReplacementKind::Damage, all_yours, elsewhere, "redirect all of it"),
     ],
     granted_preventions: &[prevention::ANY_DAMAGE],
     ..CardDef::BLANK
@@ -57,6 +69,9 @@ static SHIFT: CardDef = CardDef {
 
 const NAMED: u8 = 0;
 const YOURS: u8 = 1;
+/// Of all the damage, uncounted: to the recipient it names, and to you and your permanents but the one it is dealt to instead.
+const ALL_NAMED: u8 = 2;
+const ALL_YOURS: u8 = 3;
 
 struct Table {
     game: Game,
@@ -275,4 +290,58 @@ fn damage_that_cant_be_prevented_is_redirected() {
     assert_eq!(cx.cursor, 0);
     assert_eq!((lost(&cx), marked(&cx, mine)), (1, 2));
     assert!(left(&cx).is_empty());
+}
+
+/// Two redirections of all the damage dealt a player: they choose one for all that is dealt at once, whatever its sources
+/// ("you can't divide ... combat damage dealt by multiple creatures simultaneously", Pariah, 2024-04-12), and choose anew the
+/// next time.
+#[test]
+fn one_of_two_redirections_takes_all_the_damage_dealt_at_once() {
+    let Table { mut game, source, other, mine, second, .. } = table();
+    let mut cx = cx(&mut game, &[Answer::Index(1), Answer::Index(0)]);
+    redirect(&mut cx, ALL_NAMED, mine, ME, Target::Object(mine), 0);
+    redirect(&mut cx, ALL_NAMED, second, ME, Target::Object(second), 0);
+    damage_together(&mut cx, &[(source, ME, 3), (other, ME, 1)]);
+    assert_eq!(cx.cursor, 1, "asked once");
+    let on = [marked(&cx, mine), marked(&cx, second)];
+    assert!(on == [4, 0] || on == [0, 4], "{on:?}");
+    damage_together(&mut cx, &[(source, ME, 3), (other, ME, 1)]);
+    assert_eq!((cx.cursor, lost(&cx), marked(&cx, mine), marked(&cx, second)), (2, 0, 4, 4));
+}
+
+/// Two that are about each other's recipients (Gideon's Sacrifice, 2019-05-03: "you can't split the damage between them"): what
+/// is dealt a chosen permanent itself goes with the rest, the player dealt some of it or not, whichever comes first.
+#[test]
+fn two_redirections_about_each_others_recipients_send_it_all_to_one() {
+    for with_you in [false, true] {
+        let mut ends = Vec::new();
+        for first in 0..2 {
+            let Table { mut game, source, other, mine, second, .. } = table();
+            let mut cx = cx(&mut game, &[Answer::Index(first)]);
+            redirect(&mut cx, ALL_YOURS, mine, Target::None, Target::Object(mine), 0);
+            redirect(&mut cx, ALL_YOURS, second, Target::None, Target::Object(second), 0);
+            let mut hits = vec![(source, Target::Object(mine), 2), (other, Target::Object(second), 3)];
+            if with_you {
+                hits.push((source, ME, 1));
+            }
+            let all = if with_you { 6 } else { 5 };
+            damage_together(&mut cx, &hits);
+            assert_eq!((cx.cursor, lost(&cx)), (1, 0));
+            let on = [marked(&cx, mine), marked(&cx, second)];
+            assert!(on == [all, 0] || on == [0, all], "{on:?}");
+            ends.push(on);
+        }
+        assert_ne!(ends[0], ends[1], "the choice decides which");
+    }
+}
+
+/// Redirections that have nothing to do with each other are asked about no more than before.
+#[test]
+fn unrelated_redirections_are_not_asked_about() {
+    let Table { mut game, source, other, mine, second, .. } = table();
+    let mut cx = cx(&mut game, &[]);
+    redirect(&mut cx, ALL_NAMED, mine, ME, Target::Object(mine), 0);
+    redirect(&mut cx, ALL_NAMED, second, Target::Object(second), Target::Object(other), 0);
+    damage_together(&mut cx, &[(source, ME, 3), (other, Target::Object(second), 1)]);
+    assert_eq!((cx.cursor, lost(&cx), marked(&cx, mine), marked(&cx, second), marked(&cx, other)), (0, 0, 3, 0, 1));
 }
