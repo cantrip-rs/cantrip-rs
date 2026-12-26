@@ -1,0 +1,79 @@
+# Memnite, not a Human, triggers nothing. Casting Elite Vanguard, a Human, triggers Katilda and Lier: the Lightning Bolt
+# in Bot1's graveyard, the only card that can be the target beside one in Bot2's, gains flashback {R}. The Bolt isn't cast
+# this turn and no longer can be on turn 5, where Elite Vanguard number two gives it flashback again and it is cast for
+# {R} and exiled.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Lotus Petal
+Lotus Petal
+Katilda and Lier
+Elite Vanguard
+Elite Vanguard
+Memnite
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot1.Hand.Katilda and Lier.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Katilda and Lier.Power = 3
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Exile = Lightning Bolt
