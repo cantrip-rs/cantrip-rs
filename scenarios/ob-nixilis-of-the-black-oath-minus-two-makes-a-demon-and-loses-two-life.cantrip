@@ -1,0 +1,28 @@
+# -2: a 5/5 black Demon with flying for Bot1, who loses 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ob Nixilis of the Black Oath
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Ob Nixilis of the Black Oath.Cast(Ability: Without paying)
+Bot1.Battlefield.Ob Nixilis of the Black Oath.Activate(Ability: Create a 5/5)
+
+[Expect]
+Bot1.Battlefield.Ob Nixilis of the Black Oath.Counters.Loyalty = 1
+Bot1.Life = 18
+Bot1.Battlefield.Demon Token.Power = 5
+Bot1.Battlefield.Demon Token.Toughness = 5
+Bot1.Battlefield.Demon Token.Colors = Black
+Bot1.Battlefield.Demon Token.Subtypes = Demon
+Bot1.Battlefield.Demon Token.Keywords = Flying
