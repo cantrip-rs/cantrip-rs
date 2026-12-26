@@ -1,0 +1,66 @@
+# Bot2 takes Clone Shell, with Serra Angel face down under it, with Dack Fayden and kills it with Murder: "if Clone Shell dies, you
+# turn that card face up and, if it's a creature card, you put it onto the battlefield under your control" (the 2020-08-07 ruling),
+# so the Angel is Bot2's.
+
+[Bot1 Deck]
+Clone Shell
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Murder
+Island
+Serra Angel
+Plains
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Dack Fayden
+Black Lotus
+Murder
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clone Shell.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Serra Angel)
+Bot1.Arrange(Plains; Swamp; Mountain)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dack Fayden.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Dack Fayden.Activate(Bot1.Battlefield.Clone Shell; Ability: Gain control)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot2.Battlefield.Clone Shell)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Mox Sapphire; Mox Ruby; Mox Jet; Dack Fayden; Serra Angel
