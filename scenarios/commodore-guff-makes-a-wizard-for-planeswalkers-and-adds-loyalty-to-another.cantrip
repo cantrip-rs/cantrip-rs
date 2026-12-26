@@ -1,0 +1,42 @@
+# +1 makes a 1/1 red Wizard with "{T}: Add {R}. Spend this mana only to cast a planeswalker spell." (CR 106.6), and at the beginning of your
+# end step another planeswalker you control gets a loyalty counter: never Guff himself. Show and Tell puts Omniscience onto the battlefield,
+# so spells from hand are free. Chandra goes from five to six on turn 1. On turn 3 the Wizard's {R} can't pay for Shock.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Commodore Guff
+Chandra, Novice Pyromancer
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Commodore Guff.Cast(Ability: Without paying)
+Bot1.Hand.Chandra, Novice Pyromancer.Cast(Ability: Without paying)
+Bot1.Battlefield.Commodore Guff.Activate(Ability: +1)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Chandra, Novice Pyromancer.Counters.Loyalty = 6
+? Bot1.Battlefield.Commodore Guff.Counters.Loyalty = 6
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wizard Token.Activate
+? Bot1.Mana = {R} (PlaneswalkerSpells)
+Bot1.Hand.Shock.Cast(Bot2; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Wizard Token.Power = 1
+Bot1.Battlefield.Wizard Token.Toughness = 1
+Bot1.Battlefield.Wizard Token.Types = Creature
+Bot1.Battlefield.Wizard Token.Colors = Red

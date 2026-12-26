@@ -1,0 +1,35 @@
+# Commodore Guff can be your commander (CR 903.3a): cast from the command zone, with loyalty 5 on the battlefield.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Commodore Guff
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Command = Commodore Guff
+Bot1.Command.Commodore Guff.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Command.Count = 0
+Bot1.Battlefield.Commodore Guff.Counters.Loyalty = 5
