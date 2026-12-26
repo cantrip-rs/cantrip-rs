@@ -265,6 +265,22 @@ fn sacrifices_or_discards_if(g: &mut dyn Game, item: &StackItem, card: CardId, p
     Ok(true)
 }
 
+/// "Each other player may draw up to `N` cards" (CR 101.4, 121.2c): each player but the ability's controller, in turn order, chooses
+/// how many, knowing what those before them chose, and then they draw in that order. Shah of Naar Isle says "each opponent" of the
+/// same players. Indentured Djinn and Shah of Naar Isle print it, with three.
+pub fn each_other_player_may_draw_up_to<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let others: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
+    let mut draws = Vec::new();
+    each_in_turn(g, &others, |g, player| {
+        draws.push((player, crate::effects::how_many_to_draw_up_to(g, player, item.object, N)?));
+        Ok(())
+    })?;
+    for (player, n) in draws {
+        g.draw(player, n);
+    }
+    Ok(())
+}
+
 /// "A player has more [of something] than each other player" (CR 102.1, 800.4a): the one player still in the game with the
 /// highest `count`, or `None` when two or more are tied for it. Ghazbán Ogre (life) and Sokenzan Renegade (cards in hand) ask
 /// it as their intervening "if" and again for who gains control (CR 603.4).
