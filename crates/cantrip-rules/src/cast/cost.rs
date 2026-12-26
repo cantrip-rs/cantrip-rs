@@ -16,7 +16,7 @@ use crate::layers;
 use crate::mana::available::Available;
 use crate::pay::offer::{can_pay_other, life_by_payment, spell_takes};
 use crate::pay::bans::payable_life_for;
-use crate::permissions::{Given, usable_cost};
+use crate::permissions::Given;
 use crate::special::turn_up_changes;
 
 /// A cost with the static abilities that change it applied (CR 601.2f, 118.7): increases first, then reductions, a
@@ -225,7 +225,7 @@ pub(crate) fn cast_changes(advice: &Advice, card: ObjectId, def: &CardDef) -> bo
 pub(super) fn granted_way_cost(cx: &Cx, way: &Given<GrantedWay>, card: ObjectId, face: CardId, index: u8, player: PlayerId) -> Option<Cost> {
     let view = AsFace { cx, spell: card, face };
     let q: &dyn Query = if index == 0 { cx } else { &view };
-    usable_cost(way.what, q, &way.asker(), card, player)
+    way.usable_cost(q, card, player)
 }
 
 /// What a cast is made for by its way and what it is made by (`cast_way_costs`).

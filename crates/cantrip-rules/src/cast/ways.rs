@@ -20,7 +20,7 @@ use crate::layers::{self, live};
 use crate::permissions::{
     Allows, alternatives_for, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, Given, grant_acquired,
     granted_ways_of, graveyard_play, hand_play, judging_cast, named_alternative, named_exile_cast, named_way, own_zone_casts,
-    pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of, usable_cost,
+    pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of,
 };
 use crate::pay::offer::spell_measured_most;
 use crate::targets::{modes_possible, slots_satisfiable};
@@ -100,7 +100,7 @@ impl Route {
     /// A way a permanent gives that is a permission to cast cards from a graveyard (Lurrus of the Dream-Den) or from outside
     /// the game (The Holodeck, CR 400.11b), for the face's mana cost and what the way adds (CR 118.8).
     fn granted(way: &Given<GrantedWay>) -> Route {
-        Route { by: Some(way.grant), additional: &way.what.additional, allows: Allows::Way(way.asker(), way.what), ..Route::RULES }
+        Route { by: Some(way.grant), additional: &way.what.additional, allows: Allows::Way(*way, way.what), ..Route::RULES }
     }
 
     /// A rule that lets `player` cast spells from the top of their library (CR 601.3), named by `g`: for life rather than its mana
@@ -702,7 +702,7 @@ impl<'a> Ways<'a> {
                     if !self.at_speed(instant) {
                         return;
                     }
-                    let Some(cost) = usable_cost(way.what, q, &way.asker(), card, player) else { return };
+                    let Some(cost) = way.usable_cost(q, card, player) else { return };
                     if !self.keeps_x(face, cost.mana.x) {
                         return;
                     }

@@ -7,7 +7,7 @@ use crate::cast::as_cast::QueryAsFace;
 use crate::cast::ways::outside_reached;
 use crate::layers::{self, live};
 use crate::permissions::{
-    exile_casts_of, Given, granted_ways_of, hand_play, land_rules, LandRules, own_zone_casts, permission_stands, usable_cost,
+    exile_casts_of, Given, granted_ways_of, hand_play, land_rules, LandRules, own_zone_casts, permission_stands,
 };
 
 /// The land plays `player` may make now (CR 305.1, 305.2), each by what lets the land be played from where it is: the rules
@@ -126,11 +126,11 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
             if !way.what.lands || way.what.from != from {
                 continue;
             }
-            if front && usable_cost(way.what, cx, &way.asker(), id, player).is_some() {
+            if front && way.usable_cost(cx, id, player).is_some() {
                 options.push(ActionOption { granted_by: Some(way.grant), ..ActionOption::on(ActionKind::PlayLand, id, 0) });
             }
             if let Some(face) = back
-                && usable_cost(way.what, &QueryAsFace { q: cx, cards: cx.cards(), spell: id, face }, &way.asker(), id, player).is_some()
+                && way.usable_cost(&QueryAsFace { q: cx, cards: cx.cards(), spell: id, face }, id, player).is_some()
             {
                 options.push(ActionOption { granted_by: Some(way.grant), ..ActionOption::on(ActionKind::PlayLand, id, WAY_BACK_FACE) });
             }
