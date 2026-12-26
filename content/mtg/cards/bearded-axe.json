@@ -1,0 +1,6 @@
+{
+  "name": "Bearded Axe",
+  "manaCost": "{2}{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+1 for each Dwarf, Equipment, and/or Vehicle you control.\nEquip {2}"
+}

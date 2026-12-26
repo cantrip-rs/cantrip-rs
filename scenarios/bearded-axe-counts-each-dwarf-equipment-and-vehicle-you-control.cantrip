@@ -1,0 +1,67 @@
+# Bearded Axe ({2}{R}, Equip {2}) gives +1/+1 for each Dwarf, Equipment, and/or Vehicle its controller controls. Turn 1: the Axe
+# itself and Smuggler's Copter, a Vehicle, make Memnite 3/3; Kite Shield, an Equipment, makes it 4/4. Turn 2: Bot2's Kite Shield
+# does not count. Turn 3: Diviner of Victory, a Dwarf, makes it 5/5, and it hits for 5 (20 to 15).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Island
+Bearded Axe
+Smuggler's Copter
+Kite Shield
+Memnite
+Diviner of Victory
+Plains x20
+
+[Bot2 Deck]
+Kite Shield
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bearded Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bearded Axe.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Hand.Kite Shield.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Kite Shield.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Diviner of Victory.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
