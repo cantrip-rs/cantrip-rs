@@ -1,0 +1,51 @@
+# Oath of Kaya (ruling of 2019-05-03): its last ability triggers once for each planeswalker attacked. One Memnite attacks Liliana of
+# the Veil and another Karn, Scion of Urza: two triggers, 2 damage to Bot2 and 2 life for Bot1 each, after the 3 and 3 of Oath
+# entering.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Pearl
+Liliana of the Veil
+Oath of Kaya
+Karn, Scion of Urza
+Swamp x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oath of Kaya.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Karn, Scion of Urza.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Liliana of the Veil; Memnite#2 > Karn, Scion of Urza)
+Bot1.Triggers(Oath of Kaya; Oath of Kaya)
+? Stack.Count = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Life = 27

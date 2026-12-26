@@ -1,0 +1,46 @@
+# Oath of Kaya: "attacks a planeswalker you control with one or more creatures" is one trigger for two Memnites attacking Liliana of
+# the Veil, though Ornithopter attacks Bot1 in the same declaration. Bot2 is dealt 3 as Oath enters and 2 by the trigger; Bot1
+# gains 3 and 2. The Memnites take Liliana from 3 loyalty to 1.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Liliana of the Veil
+Oath of Kaya
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oath of Kaya.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+? Bot2.Life = 17
+Bot2.Attack(Ornithopter > Bot1; Memnite#1 > Liliana of the Veil; Memnite#2 > Liliana of the Veil)
+? Stack.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 25
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 1
