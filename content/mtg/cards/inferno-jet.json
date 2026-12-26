@@ -1,0 +1,6 @@
+{
+  "name": "Inferno Jet",
+  "manaCost": "{5}{R}",
+  "type": "Sorcery",
+  "oracleText": "Inferno Jet deals 6 damage to target opponent or planeswalker.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
