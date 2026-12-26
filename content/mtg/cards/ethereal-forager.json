@@ -1,0 +1,12 @@
+{
+  "name": "Ethereal Forager",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Elemental Whale",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nFlying\nWhenever this creature attacks, you may return an instant or sorcery card exiled with this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ],
+  "delve": true
+}

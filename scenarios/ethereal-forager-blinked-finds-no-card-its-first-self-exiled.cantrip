@@ -1,0 +1,36 @@
+# Ephemerate returns Ethereal Forager as a new object (CR 400.7), with which no card was exiled (CR 607.2): when it attacks on turn 3 the
+# trigger resolves with nothing to return, and nobody is asked. Thought Scour stays in exile.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Ethereal Forager
+Mox Pearl
+Ephemerate
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Forager.Cast(Delve: 4)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Ethereal Forager)
+[T3 Bot1.Main1]
+Bot1.Attack(Ethereal Forager > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Swamp; Swamp; Thought Scour; Black Lotus; Ephemerate
+Bot2.Life = 17
