@@ -1,0 +1,54 @@
+# Nahiri, the Harbinger's "-8" puts Sol Ring onto the battlefield on turn 3 and Bot2's Disenchant destroys it that turn: in
+# the graveyard it is another object (CR 400.7, 603.7c), so the end step returns nothing to Bot1's hand.
+
+[Bot1 Deck]
+Nahiri, the Harbinger
+Doubling Season
+Black Lotus x4
+Island
+Island
+Sol Ring
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nahiri, the Harbinger.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Sol Ring)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Sol Ring)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Doubling Season
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Doubling Season
+Bot1.Graveyard = Sol Ring; Nahiri, the Harbinger; Black Lotus; Black Lotus; Black Lotus; Black Lotus
+Bot1.Hand = Island; Island
+Stack.Count = 0

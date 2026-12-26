@@ -1,0 +1,45 @@
+# Nahiri, the Harbinger, "-8: Search your library for an artifact or creature card, put it onto the battlefield, then
+# shuffle. It gains haste. Return it to your hand at the beginning of the next end step." Doubling Season makes her
+# enter with 8 loyalty. Craw Wurm attacks for 6 and is back in hand when the turn is over; Forest can't be found.
+
+[Bot1 Deck]
+Nahiri, the Harbinger
+Doubling Season
+Black Lotus x4
+Island
+Forest
+Craw Wurm
+Island x14
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, the Harbinger.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+Bot1.Search(Craw Wurm)
+? Bot1.Battlefield.Craw Wurm.Keywords = Haste
+Bot1.Attack(Craw Wurm > Bot2)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Doubling Season
+Bot1.Hand = Craw Wurm; Island
+Bot2.Life = 14
+Stack.Count = 0

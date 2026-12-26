@@ -1,0 +1,40 @@
+# Nahiri, the Harbinger's "-2" exiles Bot2's tapped Sol Ring; its untapped Mox Pearl and its Swamp, tapped but a land,
+# are no targets.
+
+[Bot1 Deck]
+Nahiri, the Harbinger
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Pearl
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Harbinger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Nahiri, the Harbinger.Activate(Mox Pearl; Ability: Exile target)
+! Bot1.Battlefield.Nahiri, the Harbinger.Activate(Swamp; Ability: Exile target)
+Bot1.Battlefield.Nahiri, the Harbinger.Activate(Sol Ring; Ability: Exile target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nahiri, the Harbinger.Counters.Loyalty = 2
+Bot2.Battlefield = Mox Pearl; Swamp
+Exile = Sol Ring
+Stack.Count = 0

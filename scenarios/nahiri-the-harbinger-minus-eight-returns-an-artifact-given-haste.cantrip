@@ -1,0 +1,40 @@
+# Nahiri, the Harbinger's "-8" can find Sol Ring, which gains haste though it is no creature (the ruling) and returns to
+# Bot1's hand at the beginning of the end step.
+
+[Bot1 Deck]
+Nahiri, the Harbinger
+Doubling Season
+Black Lotus x4
+Island
+Sol Ring
+Island x15
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, the Harbinger.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Sol Ring)
+? Bot1.Battlefield.Sol Ring.Keywords = Haste
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Doubling Season
+Bot1.Hand = Island; Sol Ring
+Stack.Count = 0
