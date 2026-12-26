@@ -1,0 +1,42 @@
+# Sphere of Grace (black source: prevent 2) against Bot2's Sengir Vampire, a black 4-power flier, unblocked on Bot2's
+# turn 6: 4 combat damage, 2 prevented, Bot1 goes from 20 to 18. Life 18 pins the amount exactly.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sphere of Grace
+Plains x30
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Sengir Vampire
+Swamp
+Swamp x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sphere of Grace.Cast
+Bot1.Battlefield.Plains.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Sengir Vampire.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Sengir Vampire)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Plains; Sphere of Grace

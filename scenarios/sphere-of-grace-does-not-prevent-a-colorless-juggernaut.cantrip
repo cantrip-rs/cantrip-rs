@@ -1,0 +1,36 @@
+# Sphere of Grace prevents only black sources, so Bot2's colourless Juggernaut deals its full 5 to Bot1 (20 to 15).
+# Wrong-colour control for the Sphere of Grace scenario beside it.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sphere of Grace
+Plains x30
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Juggernaut
+Mountain
+Mountain x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sphere of Grace.Cast
+Bot1.Battlefield.Plains.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Juggernaut)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15

@@ -1,0 +1,6 @@
+{
+  "name": "Sphere of Grace",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "If a black source would deal damage to you, prevent 2 of that damage."
+}
