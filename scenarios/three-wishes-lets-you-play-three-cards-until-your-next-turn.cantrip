@@ -1,0 +1,52 @@
+# Three Wishes: "Exile the top three cards of your library face down. You may look at those cards for as long as they remain
+# exiled. Until your next turn, you may play those cards. At the beginning of your next upkeep, put any of those cards you
+# didn't play into your graveyard." Bot1 plays the Forest and, on Bot2's turn, casts Shock for {R}; both keep their costs and
+# timing. Memnite isn't played, and once turn 3 begins it can't be (the ruling), though it may be looked at until it goes to
+# the graveyard.
+
+[Bot1 Deck]
+Three Wishes
+Black Lotus
+Mox Ruby
+Island x4
+Forest
+Shock
+Memnite
+Lightning Bolt
+Island x9
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Three Wishes.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile.FaceDown = Forest; Memnite; Shock
+? Bot1.Sees.Bot1.FaceDownExile = Forest; Memnite; Shock
+? Bot2.Sees.Bot1.FaceDownExile =
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.Sees.Bot1.FaceDownExile = Memnite
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite; Shock; Three Wishes; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Lightning Bolt
