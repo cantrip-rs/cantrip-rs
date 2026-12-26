@@ -1,0 +1,44 @@
+# Liliana, Death Mage, "+1: Return up to one target creature card from your graveyard to your hand." The Runeclaw Bear
+# Entomb put there comes back; a Black Lotus is no legal target, and with no target on turn 3 the ability still adds
+# loyalty.
+
+[Bot1 Deck]
+Liliana, Death Mage
+Entomb
+Black Lotus x3
+Island x2
+Runeclaw Bear
+Island x15
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Runeclaw Bear)
+Bot1.Hand.Liliana, Death Mage.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Liliana, Death Mage.Activate(Bot1.Graveyard.Black Lotus; Ability: Return up to one)
+Bot1.Battlefield.Liliana, Death Mage.Activate(Bot1.Graveyard.Runeclaw Bear; Ability: Return up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana, Death Mage.Counters.Loyalty = 5
+? Bot1.Hand = Island; Island; Runeclaw Bear
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Death Mage.Activate(Ability: Return up to one)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, Death Mage.Counters.Loyalty = 6
+Bot1.Graveyard = Entomb; Black Lotus; Black Lotus; Black Lotus
+Stack.Count = 0
