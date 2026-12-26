@@ -1,0 +1,48 @@
+# Shah of Naar Isle (6/6) has trample (CR 702.19b). Its echo cost of {0} is paid at Bot1's turn 3 upkeep: Bot1 is not asked to draw, and Bot2 draws none.
+# The Shah attacks, Bot2's Memnite (1/1) blocks, and the other 5 damage goes to Bot2: 20 to 15.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Shah of Naar Isle
+Mountain x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shah of Naar Isle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shah of Naar Isle > Bot2)
+Bot2.Block(Memnite > Shah of Naar Isle)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot2.Graveyard = Memnite
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Shah of Naar Isle.Damage = 1

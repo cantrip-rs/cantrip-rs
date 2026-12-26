@@ -1,0 +1,11 @@
+{
+  "name": "Shah of Naar Isle",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Efreet",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nEcho {0} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature's echo cost is paid, each opponent may draw up to three cards.",
+  "keywords": [
+    "Trample"
+  ]
+}
