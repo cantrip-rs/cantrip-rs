@@ -1,0 +1,78 @@
+# The Fall of Lord Konda. I exiles a creature an opponent controls with mana value 4 or greater: not a smaller one, nor
+# one of its controller's own, so Bot2's Hill Giant is the only target there is. III returns it as Fragment of Konda, a
+# 1/3 with defender, whose controller draws a card when it dies.
+
+[Bot1 Deck]
+Black Lotus
+The Fall of Lord Konda
+Black Lotus
+Mox Ruby
+Hill Giant
+Lightning Bolt
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ornithopter
+Memnite
+Gray Ogre
+Hill Giant
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gray Ogre.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Fall of Lord Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Hill Giant
+? Bot1.Battlefield.Hill Giant.Tapped = false
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fragment of Konda.Power = 1
+? Bot1.Battlefield.Fragment of Konda.Toughness = 3
+? Bot1.Battlefield.Fragment of Konda.Keywords = Defender
+? Bot1.Battlefield.Fragment of Konda.Transformed = true
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Fragment of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+? Bot1.Hand.Count = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Hill Giant; Mox Ruby

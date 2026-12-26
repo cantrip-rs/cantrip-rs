@@ -1,0 +1,65 @@
+# The Fall of Lord Konda II: each player gains control of all permanents they own (CR 108.3), whichever player held
+# them: Bot1's Memnite, taken by Bot2's Control Magic, and Bot2's Ornithopter, taken by Bot1's. The Auras stay
+# attached and stay with their own controllers, but the newer effect decides (CR 613.7), and it doesn't end with the
+# turn (CR 611.2a).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Black Lotus
+Mox Sapphire
+The Fall of Lord Konda
+Control Magic
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Ornithopter
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Fall of Lord Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Control Magic; Memnite; Mox Sapphire; The Fall of Lord Konda
+? Bot2.Battlefield = Control Magic; Mox Sapphire; Ornithopter
+? Bot1.Battlefield.Control Magic.AttachedTo = Ornithopter
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Control Magic; Memnite; Mox Sapphire; The Fall of Lord Konda
+Bot2.Battlefield = Control Magic; Mox Sapphire; Ornithopter

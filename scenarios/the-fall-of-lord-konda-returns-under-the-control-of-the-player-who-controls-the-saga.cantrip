@@ -1,0 +1,49 @@
+# Bot2 controls Bot1's The Fall of Lord Konda through Confiscate, cast after chapter II: "under your control" is
+# the controller of the third chapter ability, not the owner (CR 109.5, 110.2a), so Fragment of Konda comes back
+# as Bot2's and stays so without Confiscate.
+
+[Bot1 Deck]
+Black Lotus
+The Fall of Lord Konda
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Confiscate
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Fall of Lord Konda.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.The Fall of Lord Konda)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.The Fall of Lord Konda.Counters.Lore = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Fragment of Konda.Transformed = true
+Bot2.Battlefield.Confiscate = (absent)

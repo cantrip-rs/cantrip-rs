@@ -1,0 +1,19 @@
+{
+  "name": "The Fall of Lord Konda",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI — Exile target creature an opponent controls with mana value 4 or greater.\nII — Each player gains control of all permanents they own.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+  "backFace": {
+    "name": "Fragment of Konda",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment Creature — Human Noble",
+    "power": 1,
+    "toughness": 3,
+    "oracleText": "Defender\nWhen this creature dies, draw a card.",
+    "keywords": [
+      "Defender"
+    ]
+  }
+}
