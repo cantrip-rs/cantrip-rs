@@ -1,0 +1,40 @@
+# Jaya Ballard's second +1: on turn 1 Bot1 discards the Memnite, the Ornithopter and a Mountain and draws three cards; on turn 3 it
+# discards none and draws none (the ruling). Four cards are too many.
+
+[Bot1 Deck]
+Black Lotus x2
+Jaya Ballard
+Memnite
+Ornithopter
+Mountain
+Mountain
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jaya Ballard.Cast
+Bot1.Battlefield.Jaya Ballard.Activate(Ability: Discard up to three)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite; Ornithopter; Mountain; Mountain)
+Bot1.Choose(Memnite; Ornithopter; Mountain)
+? Bot1.Hand = Mountain; Swamp; Swamp; Island
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jaya Ballard.Activate(Ability: Discard up to three)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Mountain; Swamp; Swamp; Island; Island
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Jaya Ballard.Counters.Loyalty = 7

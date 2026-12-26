@@ -1,0 +1,56 @@
+# Jaya Ballard's emblem: Lightning Bolt cast from hand goes to the graveyard as usual; cast again from there for its {R}, it is exiled. A
+# creature card there can't be cast, nor may Bot2 cast from its own graveyard.
+
+[Variant]
+Bot1: emblem Jaya Ballard emblem
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Raging Goblin
+Faithless Looting
+Island x20
+Jaya Ballard
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Lightning Bolt
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: You may cast instant)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Raging Goblin; Island)
+? Bot1.Mana = {R}
+! Bot1.Graveyard.Raging Goblin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Graveyard.Lightning Bolt.Cast(Bot1; Ability: You may cast instant)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 17
+Exile = Lightning Bolt
+Bot2.Graveyard = Lightning Bolt
