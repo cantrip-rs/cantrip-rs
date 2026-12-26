@@ -1,0 +1,42 @@
+# Lukka, Bound to Ruin, "+1: Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of
+# creatures." It pays for Grizzly Bears and not for Lightning Bolt. Bot1 pays the Phyrexian symbol with mana, so Lukka
+# enters with 5 loyalty.
+
+[Bot1 Deck]
+Lukka, Bound to Ruin
+Black Lotus x2
+Lightning Bolt
+Grizzly Bears
+Island x18
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lukka, Bound to Ruin.Cast
+Bot1.Modes()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Lukka, Bound to Ruin.Counters.Loyalty = 5
+Bot1.Battlefield.Lukka, Bound to Ruin.Activate(Ability: Add {R}{G})
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lukka, Bound to Ruin.Activate(Ability: Add {R}{G})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R} (CreatureSpellsOrAbilitiesOfCreatures) {G} (CreatureSpellsOrAbilitiesOfCreatures)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lukka, Bound to Ruin.Counters.Loyalty = 7
+Bot1.Battlefield = Grizzly Bears; Lukka, Bound to Ruin
+Stack.Count = 0

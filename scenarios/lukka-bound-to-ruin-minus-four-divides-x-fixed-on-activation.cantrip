@@ -1,0 +1,70 @@
+# Lukka, Bound to Ruin, "-4: Lukka deals X damage divided as you choose among any number of target creatures and/or
+# planeswalkers, where X is the greatest power among creatures you control as you activate this ability." With Grizzly
+# Bears X is 2: three targets are too many. Bot2 kills the Bears in response, and X stays 2 (the ruling): Llanowar Elves
+# die and Craw Wurm has 1 damage.
+
+[Bot1 Deck]
+Lukka, Bound to Ruin
+Black Lotus x3
+Grizzly Bears
+Island x18
+
+[Bot2 Deck]
+Llanowar Elves
+Trained Armodon
+Craw Wurm
+Black Lotus x4
+Lightning Bolt
+Mountain
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lukka, Bound to Ruin.Cast
+Bot1.Modes()
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Craw Wurm.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Lukka, Bound to Ruin.Activate(Ability: divided)
+! Bot1.Divide(Llanowar Elves: 1; Trained Armodon: 1; Craw Wurm: 0)
+! Bot1.Divide(Llanowar Elves: 1; Trained Armodon: 1; Craw Wurm: 1)
+Bot1.Divide(Llanowar Elves: 1; Craw Wurm: 1)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lukka, Bound to Ruin.Counters.Loyalty = 1
+Bot1.Battlefield = Lukka, Bound to Ruin
+Bot2.Battlefield = Craw Wurm; Mountain; Trained Armodon
+Bot2.Battlefield.Craw Wurm.Damage = 1
+Bot2.Battlefield.Trained Armodon.Damage = 0
+Stack.Count = 0
