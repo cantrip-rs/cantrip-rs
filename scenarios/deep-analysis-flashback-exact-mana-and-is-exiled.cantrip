@@ -1,0 +1,56 @@
+# Deep Analysis, flashback {1}{U} and pay 3 life: after the cast from hand on turn 7 (four Islands, at Bot2), on turn 9 exactly two Islands
+# pay the mana of the flashback cost and the pool is empty. Bot1 goes from 20 to 17 life, aims it at itself and draws two (hand 6 to 8), and
+# the spell is exiled (CR 702.34a).
+
+[Bot1 Deck]
+Deep Analysis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deep Analysis.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Deep Analysis.Cast(Bot1; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot1.Hand.Count = 8
+
+[Expect]
+Exile = Deep Analysis
+Bot1.Life = 17

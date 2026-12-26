@@ -1,0 +1,46 @@
+# Deep Analysis, {3}{U}: cast from hand on turn 7 with four Islands, targeting Bot2, Bot2 draws two cards (Bot2 hand 7 to 9, library 10 to 8),
+# and Bot1's hand is only the spell's cost away (6 to 5), so the draw went to the target, not to Bot1.
+
+[Bot1 Deck]
+Deep Analysis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deep Analysis.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 9
+? Bot2.Library.Count = 8
+
+[Expect]
+Bot1.Graveyard = Deep Analysis
