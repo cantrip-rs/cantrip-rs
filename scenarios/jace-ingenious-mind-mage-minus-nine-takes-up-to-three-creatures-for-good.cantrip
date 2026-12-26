@@ -1,0 +1,45 @@
+# Jace, Ingenious Mind-Mage's -9 (he entered with 10 beside Doubling Season): up to three target creatures, never four. The control change
+# has no duration (the ruling): on turn 5, with Jace dead to an attack on turn 4, Bot1 still controls all three.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Jace, Ingenious Mind-Mage
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Ingenious Mind-Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace, Ingenious Mind-Mage.Activate(Ability: Gain control)
+! Bot1.Target(Memnite#1; Memnite#2; Ornithopter; Phyrexian Walker)
+Bot1.Target(Memnite#1; Ornithopter; Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace, Ingenious Mind-Mage.Counters.Loyalty = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Jace, Ingenious Mind-Mage)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Doubling Season; Memnite; Ornithopter; Phyrexian Walker
+Bot2.Battlefield = Memnite

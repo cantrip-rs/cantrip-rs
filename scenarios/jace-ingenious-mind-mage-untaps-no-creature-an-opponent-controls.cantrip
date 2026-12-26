@@ -1,0 +1,32 @@
+# Jace, Ingenious Mind-Mage's second +1 is about creatures you control: Bot2's Memnite, tapped by its attack on turn 4, is untapped in Bot2's
+# untap step only, so it is still tapped after Bot1's +1 on turn 5.
+
+[Bot1 Deck]
+Black Lotus x2
+Jace, Ingenious Mind-Mage
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Ingenious Mind-Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Jace, Ingenious Mind-Mage.Activate(Ability: Untap all creatures)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = True
+Bot1.Life = 19
