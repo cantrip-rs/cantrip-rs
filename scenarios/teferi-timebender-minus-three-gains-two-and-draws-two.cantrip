@@ -1,0 +1,30 @@
+# Teferi, Timebender's -3: gain 2 life and draw two cards. Loyalty 5 - 3 = 2.
+
+[Bot1 Deck]
+Black Lotus x2
+Teferi, Timebender
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi, Timebender.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 40
+Bot1.Battlefield.Teferi, Timebender.Activate(Ability: You gain 2 life)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Library.Count = 38
+Bot1.Battlefield.Teferi, Timebender.Counters.Loyalty = 2
