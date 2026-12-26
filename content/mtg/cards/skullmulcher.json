@@ -1,0 +1,8 @@
+{
+  "name": "Skullmulcher",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)\nWhen this creature enters, draw a card for each creature it devoured."
+}
