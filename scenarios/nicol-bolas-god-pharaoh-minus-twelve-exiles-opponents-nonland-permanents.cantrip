@@ -1,0 +1,40 @@
+# -12 (Doubling Season lets Nicol Bolas enter with 14 loyalty): Bot2's enchantment, creature and artifact are exiled, their Swamp stays, and
+# so does everything Bot1 controls.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Nicol Bolas, God-Pharaoh
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Omniscience
+Hill Giant
+Mox Jet
+Swamp
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Nicol Bolas, God-Pharaoh.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nicol Bolas, God-Pharaoh.Activate(Ability: Exile each nonland)
+
+[Expect]
+Bot1.Battlefield.Nicol Bolas, God-Pharaoh.Counters.Loyalty = 2
+Bot2.Battlefield = Swamp
+Exile = Omniscience; Hill Giant; Mox Jet
+Bot1.Battlefield = Omniscience; Doubling Season; Memnite; Nicol Bolas, God-Pharaoh
