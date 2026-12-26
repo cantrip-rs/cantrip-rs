@@ -1,0 +1,44 @@
+# Whirling Strike {1}{R}: refused with one untapped land (CR 601.2h), then cast with two Mountains in the main phase. Bot1's Memnite becomes
+# 3/1 with first strike and trample, and attacks unblocked: 3 damage, Bot2 at 20 goes to 17.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Whirling Strike
+Mountain
+Plains
+Plains
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Whirling Strike.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Whirling Strike.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1

@@ -1,0 +1,40 @@
+# Sadistic Slash: discarded to Faithless Looting this turn, it can be cast from the graveyard for mayhem {1}{B} (CR 702.187b). Paid with Mox
+# Jet and a Swamp it kills Bot2's Memnite, and it then sits on top of Bot1's graveyard.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Faithless Looting
+Sadistic Slash
+Swamp x23
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sadistic Slash; Swamp)
+Bot1.Graveyard.Sadistic Slash.Cast(Bot2.Battlefield.Memnite; Ability: Mayhem)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Sadistic Slash; Faithless Looting; Swamp

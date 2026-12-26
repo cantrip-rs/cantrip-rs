@@ -1,0 +1,24 @@
+# Blacksmith's Skill {W} on Mox Pearl, an artifact that is not a creature: it gains hexproof and indestructible but no +2/+2, as the
+# second sentence is read only for an artifact creature (CR 205.2a). The Mox pays for the Skill with its own {W}.
+
+[Bot1 Deck]
+Mox Pearl
+Blacksmith's Skill
+Plains x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blacksmith's Skill.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Keywords = Hexproof; Indestructible
+
+[Expect]
+Bot1.Graveyard = Blacksmith's Skill
+Bot1.Battlefield.Mox Pearl.Keywords = Hexproof; Indestructible

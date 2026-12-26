@@ -1,0 +1,35 @@
+# Built to Last {W} on Savannah Lions, a creature that is not an artifact: it gets +2/+2 (2/1 to 4/3) and the second sentence does nothing,
+# so it gains no indestructible (CR 205.2a). Next turn it is 2/1.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Built to Last
+Plains x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Built to Last.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1

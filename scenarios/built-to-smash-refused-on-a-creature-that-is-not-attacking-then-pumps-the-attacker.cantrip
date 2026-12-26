@@ -1,0 +1,40 @@
+# Built to Smash targets an attacking creature only (CR 115.1, 508.1): cast on Bot2's Memnite, which is staying home, it is refused. Cast
+# on Bot1's attacking Memnite for {R} it becomes 4/4 and is unblocked, so Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Built to Smash
+Mountain x24
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Built to Smash.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Built to Smash.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Memnite.Power = 1

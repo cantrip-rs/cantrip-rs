@@ -1,0 +1,6 @@
+{
+  "name": "Schismotivate",
+  "manaCost": "{1}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +4/+0 until end of turn. Another target creature gets -4/-0 until end of turn."
+}

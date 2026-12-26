@@ -1,0 +1,6 @@
+{
+  "name": "Blessing of Belzenlok",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+1 until end of turn. If it's legendary, it also gains lifelink until end of turn."
+}

@@ -241,6 +241,21 @@ pub fn target_creature_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: 
     Ok(())
 }
 
+/// "Target creature gets +`power`/+`toughness` and gains each of `keywords` until end of turn" (CR 611.2a, 613.1f): one instruction
+/// of the pump and every keyword, the creature being the ability's first target; nothing if it is no longer a legal target as the
+/// spell resolves (CR 608.2b). Scales of Shale (+2/+0, lifelink and indestructible) and Rush of Vitality (+1/+0, the same two) print it.
+pub fn target_creature_gets_and_gains_all(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keywords: &[Keyword]) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        instruction(g, |g| {
+            crate::pump(g, item.object, creature, power, toughness);
+            for keyword in keywords {
+                gain_until_end_of_turn(g, item.object, creature, *keyword);
+            }
+        });
+    }
+    Ok(())
+}
+
 /// "Target creature gets +X/+0 until end of turn" (`P` 1, `T` 0) or "-X/-X" (both -1) (CR 107.3a, 611.2a): `P` and `T` times the X
 /// announced for the spell or ability, whichever cost was paid; nothing if the target is no longer legal as it resolves (CR 608.2b).
 /// Howl from Beyond, Slice from the Shadows, Blazing Shoal and Sickening Shoal print it, and with the X a cost chose - cards revealed from
@@ -6174,6 +6189,26 @@ pub fn gain_hexproof_and_indestructible_until_end_of_turn(g: &mut dyn Game, sour
 /// Rider, Restoration Magic, Vigorbloom Charm and Plaza of Heroes print it.
 pub fn target_gains_hexproof_and_indestructible_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     first_target_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::Hexproof, Keyword::Indestructible]).0 }>(g, item)
+}
+
+/// "Target creature gets +`power`/+`toughness` until end of turn. If it's [a quality], it also gains `keywords` until end of turn."
+/// (CR 611.2a, 613.1f): two sentences, the creature being the spell's first target; `quality` is asked of it as the second is followed
+/// (CR 608.2c). Nothing if it is no longer a legal target as the spell resolves (CR 608.2b). Gimli's Fury and Blessing of Belzenlok
+/// (legendary), Built to Last and Built to Smash (an artifact creature) and Karametra's Blessing (enchanted or an enchantment) print it.
+pub fn target_creature_gets_then_gains_if(
+    g: &mut dyn Game,
+    item: &StackItem,
+    (power, toughness): (i32, i32),
+    quality: fn(&dyn Query, ObjectId) -> bool,
+    keywords: &[Keyword],
+) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    crate::pump(g, item.object, creature, power, toughness);
+    g.end_sentence();
+    if quality(g, creature) {
+        g.add_effect(item.object, creature, EffectKind::AddKeywords(Keywords::of(keywords)), Duration::EndOfTurn);
+    }
+    Ok(())
 }
 
 /// "A creature or planeswalker with the greatest mana value among creatures and planeswalkers they control": the

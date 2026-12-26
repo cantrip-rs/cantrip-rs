@@ -1,0 +1,45 @@
+# Executioner's Swing {W}{B}: with two Plains untapped (white only) it is refused, as the {B} cannot be paid (CR 601.2h); a Mox Jet cast
+# that turn then pays the {B}, and the -5/-5 goes on Bot1's own Memnite, which dealt 1 to Bot2 that turn, so it dies.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Memnite
+Executioner's Swing
+Plains x24
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Hand.Executioner's Swing.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Executioner's Swing.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite; Executioner's Swing
+Bot2.Life = 19

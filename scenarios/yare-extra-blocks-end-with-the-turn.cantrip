@@ -1,0 +1,46 @@
+# Yare {2}{W} on Bot1's Ornithopter on turn 4: it may block two attackers. On turn 6 it may not (CR 514.2): blocking two is refused and
+# one is allowed.
+
+[Bot1 Deck]
+Ornithopter
+Mox Pearl
+Mox Ruby
+Yare
+Plains
+Plains x24
+
+[Bot2 Deck]
+Kobolds of Kher Keep
+Kobolds of Kher Keep
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Hand.Kobolds of Kher Keep.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Kobolds of Kher Keep > Bot1)
+Bot2.Pass
+Bot1.Hand.Yare.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Count: 0)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Kobolds of Kher Keep > Bot1; Kobolds of Kher Keep#2 > Bot1)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Block(Ornithopter > Kobolds of Kher Keep; Ornithopter > Kobolds of Kher Keep#2)
+Bot1.Block(Ornithopter > Kobolds of Kher Keep)
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
