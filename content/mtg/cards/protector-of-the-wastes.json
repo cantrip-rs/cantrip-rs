@@ -1,0 +1,11 @@
+{
+  "name": "Protector of the Wastes",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters or becomes monstrous, exile up to two target artifacts and/or enchantments controlled by different players.\n{4}{W}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)",
+  "keywords": [
+    "Flying"
+  ]
+}

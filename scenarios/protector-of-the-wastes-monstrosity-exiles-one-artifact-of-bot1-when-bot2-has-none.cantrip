@@ -1,0 +1,68 @@
+# Protector of the Wastes: "When this creature becomes monstrous, exile up to two target artifacts and/or enchantments controlled by
+# different players." Monstrosity 3 costs {4}{W}. The enters trigger exiles Bot1's Ornithopter and Bot2's Memnite on turn 3, so
+# Bot2 has no artifact left. On turn 5 Bot1 pays Monstrosity 3 with four Moxen and a Plains (Mox Ruby is tapped for mana too), and
+# the becomes-monstrous trigger takes one target of its two, Mox Ruby of Bot1, which is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ornithopter
+Protector of the Wastes
+Plains
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Forest x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Protector of the Wastes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Protector of the Wastes.Activate
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Protector of the Wastes.Monstrous = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Sapphire; Mox Jet; Mox Pearl; Protector of the Wastes
+Bot2.Battlefield = Forest
+Bot1.Battlefield.Protector of the Wastes.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Protector of the Wastes.Monstrous = true
+Bot1.Battlefield.Protector of the Wastes.Power = 8
+Bot1.Battlefield.Protector of the Wastes.Toughness = 8
+Bot1.Battlefield.Protector of the Wastes.Keywords = Flying
