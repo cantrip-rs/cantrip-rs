@@ -1,0 +1,67 @@
+# Childhood Horror counts its controller's graveyard. Bot2's holds nine cards and Bot1's one, so the Horror is 2/2 and may block
+# Bot2's Memnite.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Jet
+Swamp
+Childhood Horror
+Island
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 9
+? Bot1.Graveyard.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Childhood Horror.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Childhood Horror.Power = 2
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Childhood Horror > Memnite)
+[T4 Bot2.Main2]
+? Turn = 4
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Childhood Horror.Damage = 1
+Bot1.Battlefield.Childhood Horror.Toughness = 2
