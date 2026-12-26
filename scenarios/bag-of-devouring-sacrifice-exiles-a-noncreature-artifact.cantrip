@@ -1,0 +1,45 @@
+# Bag of Devouring, "Whenever you sacrifice another nontoken artifact or creature, exile it": Mox Pearl is a nontoken artifact that is not
+# a creature. Its mana is spent on the draw first, then Bot1 sacrifices it to the draw, and it is exiled with the Bag.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Bag of Devouring
+Ornithopter
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bag of Devouring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bag of Devouring.Activate(Ability: #2)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Ornithopter; Island; Island; Grizzly Bears
+Exile = Mox Pearl
+Bot1.Battlefield = Mox Jet; Mox Ruby; Bag of Devouring
+Stack.Count = 0

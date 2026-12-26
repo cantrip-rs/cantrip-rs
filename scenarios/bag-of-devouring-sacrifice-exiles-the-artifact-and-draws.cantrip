@@ -1,0 +1,49 @@
+# Bag of Devouring, "Whenever you sacrifice another nontoken artifact or creature, exile it" and "{2}, {T}, Sacrifice another artifact or creature: Draw a card":
+# sacrificing the Ornithopter (an artifact creature) to the second ability exiles it with the Bag and draws the top card (Grizzly Bears).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Bag of Devouring
+Ornithopter
+Island
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bag of Devouring.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Bag of Devouring.Activate(Ability: #2)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears
+Exile = Ornithopter
+Bot1.Battlefield.Bag of Devouring.Tapped = true
+Stack.Count = 0

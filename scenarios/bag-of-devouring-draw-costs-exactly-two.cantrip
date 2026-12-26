@@ -1,0 +1,49 @@
+# Bag of Devouring, "{2}, {T}, Sacrifice another artifact or creature: Draw a card": the draw costs exactly {2}. Mox Jet pays the Bag's {B},
+# and Mox Pearl and Mox Ruby pay the draw, sacrificing the Ornithopter. A mutant with a {3} or {4} draw cost is refused and the
+# Ornithopter stays on the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Bag of Devouring
+Ornithopter
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bag of Devouring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bag of Devouring.Activate(Ability: #2)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Grizzly Bears
+Exile = Ornithopter
+Bot1.Battlefield.Bag of Devouring.Tapped = true
+Stack.Count = 0
