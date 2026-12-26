@@ -1,0 +1,90 @@
+# Divine Sacrament {1}{W}{W}: "White creatures get +1/+1. Threshold — White creatures get an additional +1/+1 as long as there
+# are seven or more cards in your graveyard" (CR 613.4c, 604.1). Bot2's Savannah Lions (white, 2/1) is pumped by Bot1's Divine
+# Sacrament: 3/2 on turn 3, and 4/3 once Bot1 has seven cards in graveyard on turn 5. The threshold counts Bot1's graveyard (the
+# source's controller), not Bot2's, which stays empty: Lions gets the bonus only from Bot1's count.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Thought Scour
+Thought Scour
+Opt
+Divine Sacrament
+Mystic Penitent
+Island
+Island
+Plains
+Island
+Island x20
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x5
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mystic Penitent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 2
+? Bot2.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divine Sacrament.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 3
+? Bot2.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+? Bot2.Battlefield.Savannah Lions.Power = 4
+? Bot2.Battlefield.Savannah Lions.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot2.Battlefield.Savannah Lions.Power = 4
+Bot2.Battlefield.Savannah Lions.Toughness = 3
