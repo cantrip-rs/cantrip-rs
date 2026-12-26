@@ -1,0 +1,41 @@
+# -6 (from Doubling Season's 8): Bot2's Hill Giant is exiled; its Island is refused as a target.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon Blackblade
+Doubling Season
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gideon Blackblade.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Gideon Blackblade.Activate(Bot2.Battlefield.Island; Ability: Exile target)
+Bot1.Battlefield.Gideon Blackblade.Activate(Bot2.Battlefield.Hill Giant; Ability: Exile target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Hill Giant
+Bot1.Battlefield.Gideon Blackblade.Counters.Loyalty = 2
