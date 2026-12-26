@@ -537,6 +537,12 @@ pub(crate) fn activate(
     cx.as_ability(source, words, |cx| activate_worded(cx, player, source, ability, index, targets, granted, paid_by, by, words))
 }
 
+/// The card types of the permanent `source` is, given its characteristics (`Event::AbilityActivated`'s `types`): none for an object in
+/// another zone, which is no permanent (CR 110.1).
+pub(crate) fn permanent_types(cx: &Cx, source: ObjectId, chars: &Chars) -> TypeSet {
+    if cx.s().obj(source).zone.is(ZoneKind::Battlefield) { chars.types } else { TypeSet::NONE }
+}
+
 /// `activate`, the ability's text read in `words` (`ability_words`).
 #[allow(clippy::too_many_arguments)]
 fn activate_worded(
@@ -683,6 +689,7 @@ fn activate_worded(
     // the stack (CR 602.2a, 113.7a), before any cost is paid - a cost that sacrifices or exiles it, or a mana ability
     // activated while paying that does (CR 601.2g-h), leaves it the source it was.
     let chars = cx.chars(source);
+    let types = permanent_types(cx, source, &chars);
     // Whether its activation cost contains {X} (CR 602.2b, 107.3): the {X} of the ability's cost, or of the cost paid rather
     // than it (CR 118.9) or a way of paying it chosen, still on `mana` (`ManaCost::plus_x` keeps it), announced or defined by
     // its text (CR 107.3c), at any X.
@@ -800,7 +807,7 @@ fn activate_worded(
 
     // CR 602.2b, 601.2i: its costs paid, the ability is activated; what happens after is no longer while it is being activated.
     cx.g.activation = None;
-    cx.emit_by(Event::AbilityActivated { source, ability, player, by: Grant::of(granted) }, item.instance);
+    cx.emit_by(Event::AbilityActivated { source, ability, player, by: Grant::of(granted), types }, item.instance);
 
     ops::became_targets(cx, targets.iter().copied(), &with);
     ops::commit_crime(cx, player, source, &targets);

@@ -403,6 +403,7 @@ fn activate_mana_worded(
     // Whether its cost contains {X} (CR 602.2b, 605.3a, 107.3): the ability's own or the way chosen, before X is announced.
     // Nothing has been paid yet: the source is where it was as the activation began.
     let paying = ability_payment(cx, source, &chars, false, mana.x > 0);
+    let types = crate::activate::permanent_types(cx, source, &chars);
     // "Remove any number of storage counters" (`pay::source::REMOVE_X_COUNTERS`): X announced up to the counters there are, less
     // those its removals of a fixed number take first, which leave none to pay where they take more than there are (CR 118.3), and no less than "one or more" (`PayRule::least`).
     let removes = match source_counter_x_cost(cx, source, &def.cost) {
@@ -478,7 +479,7 @@ fn activate_mana_worded(
     // mana ability's activation (its ruling), the trigger waiting for the next time a player would receive priority
     // (CR 603.3); the abilities that mean only the ones that use the stack ask `ActivatedDef::is_mana_ability` of it themselves.
     if held { crate::library_visibility::release(cx); }
-    let activated = Event::AbilityActivated { source, ability, player, by: granted };
+    let activated = Event::AbilityActivated { source, ability, player, by: granted, types };
     if crate::settle::activation_watched(cx) {
         cx.emit_by(activated, instance.acquisition);
     } else {

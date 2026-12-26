@@ -117,6 +117,22 @@ fn granting_activation_permission_does_not_authorize_sacrifice_or_other_players_
     let hidden=put(&mut g,&HAND,YOU,Zone::hand(YOU));
     assert_eq!(options(&mut g,YOU,hidden),[0]);assert!(options(&mut g,THEM,hidden).is_empty());
 }
+/// CR 602.2a, 113.7a: an activation past tells the card types of the permanent whose ability it was, also where its own cost sacrificed
+/// it, and none for a card in a hand, which is no permanent (CR 110.1).
+#[test]
+fn an_activation_tells_the_card_types_of_the_permanent_before_its_costs() {
+    let types_of=|def:&'static CardDef,zone:Zone| {
+        let mut g=board();let source=put(&mut g,def,YOU,zone);
+        let a=AbilityRef {card:g.cards.id_of(def),index:0};
+        activate(&mut cx(&mut g),YOU,source,a,0,&[],None,None,None).unwrap();
+        g.log.iter().find_map(|r|match r.event { Event::AbilityActivated {source:s,types,..} if s==source=>Some(types), _=>None }).unwrap()
+    };
+    assert_eq!(types_of(&SACRIFICE,Zone::BATTLEFIELD),TypeSet::of(&[CardType::Artifact]));
+    assert_eq!(types_of(&HAND,Zone::hand(YOU)),TypeSet::NONE);
+    let mut g=board();let source=put(&mut g,&CREATURE,YOU,Zone::BATTLEFIELD);
+    activate_mana(&mut cx(&mut g),YOU,source,0,None,false,&[]).unwrap();
+    assert!(g.log.iter().any(|r|matches!(r.event,Event::AbilityActivated {source:s,types,..} if s==source && types==TypeSet::of(&[CardType::Creature]))));
+}
 #[test]
 fn shared_sources_are_not_opponents_convoke_or_improvise_payers() {
     let mut g=board();let source=put(&mut g,&SHARED,YOU,Zone::BATTLEFIELD);

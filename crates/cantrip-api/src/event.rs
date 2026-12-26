@@ -292,7 +292,10 @@ pub enum Event {
     /// the creature), with the ability, or is `Grant::NONE` for one of the source's own (`Grant::some` reads it).
     /// Which instance of the ability it was (CR 113.2c) is the record after it where that is not the source's own text
     /// (`ByInstance`, `History::instance_of`): rare, and kept out of every record's size.
-    AbilityActivated { source: ObjectId, ability: AbilityRef, player: PlayerId, by: Grant },
+    /// `types` are the card types of the permanent it is an ability of, as its activation began and before its costs were paid (CR
+    /// 602.2a, 113.7a), and none where the source is not on the battlefield: "an ability of an artifact" asks an activation past of
+    /// them (Tezzeret, Betrayer of Flesh).
+    AbilityActivated { source: ObjectId, ability: AbilityRef, player: PlayerId, by: Grant, types: TypeSet },
     /// Which instance of an ability (CR 113.2c) the record just before this one names, where it is not the source's own text
     /// (`AbilityAcquisition::OWN`): the ability activated (`AbilityActivated`, captured before its costs were paid), the one
     /// that resolved (`Resolved`), whose modes were chosen (`ModesChosen`), that let its controller do something (`Done`),
