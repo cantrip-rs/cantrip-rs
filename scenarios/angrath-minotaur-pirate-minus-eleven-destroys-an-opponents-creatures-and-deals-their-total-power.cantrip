@@ -1,0 +1,69 @@
+# -11 is refused at 9 loyalty. At 11 it destroys Bot2's Memnite (1) and Grizzly Bears (2) but not the indestructible
+# Darksteel Myr with Holy Strength (1), and deals their total power to Bot2, the Myr's included: 4 (CR 608.2h, 702.12b).
+# Bot3's Memnite and Bot1's stay.
+
+[Bot1 Deck]
+Black Lotus x2
+Angrath, Minotaur Pirate
+Memnite
+Plains x43
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Darksteel Myr
+Mox Pearl
+Holy Strength
+Memnite
+Island x40
+
+[Bot3 Deck]
+Memnite
+Island x46
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Angrath, Minotaur Pirate.Cast
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot3; Ability: 1 damage)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Darksteel Myr)
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot3; Ability: 1 damage)
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: Destroy all creatures; Cost: short)
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot3; Ability: 1 damage)
+[T9 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T10 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot1; Ability: Destroy all creatures)
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: Destroy all creatures)
+[T10 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Angrath, Minotaur Pirate = (absent)
+Bot2.Life = 16
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Darksteel Myr.Power = 1
+Bot2.Battlefield.Darksteel Myr.Damage = 0
+Bot3.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot3.Life = 17

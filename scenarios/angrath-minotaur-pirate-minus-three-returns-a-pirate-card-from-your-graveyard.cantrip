@@ -1,0 +1,42 @@
+# -3 returns the Pirate card Talas Scout from Bot1's graveyard to the battlefield. Memnite, no Pirate, and the Talas
+# Scout in Bot2's graveyard are refused (CR 115.1, 205.3m).
+
+[Bot1 Deck]
+Black Lotus x2
+Angrath, Minotaur Pirate
+Mox Jet
+One with Nothing
+Memnite
+Talas Scout
+Plains x40
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Talas Scout
+Island x44
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Angrath, Minotaur Pirate.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot1.Graveyard.Memnite; Ability: Pirate card)
+! Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2.Graveyard.Talas Scout; Ability: Pirate card)
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot1.Graveyard.Talas Scout; Ability: Pirate card)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Angrath, Minotaur Pirate.Counters.Loyalty = 2
+Bot1.Battlefield.Talas Scout.Power = 1
+Bot1.Graveyard.Talas Scout = (absent)
+Bot1.Graveyard.Memnite.Power = 1

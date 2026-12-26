@@ -1,0 +1,7 @@
+{
+  "name": "Angrath, Minotaur Pirate",
+  "manaCost": "{4}{B}{R}",
+  "type": "Legendary Planeswalker — Angrath",
+  "loyalty": 5,
+  "oracleText": "+2: Angrath deals 1 damage to target opponent or planeswalker and each creature that player or that planeswalker's controller controls.\n−3: Return target Pirate card from your graveyard to the battlefield.\n−11: Destroy all creatures target opponent controls. Angrath deals damage to that player equal to their total power."
+}

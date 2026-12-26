@@ -1,0 +1,29 @@
+# Bot2 has lost 3 life to three +2s and controls no creature: the total power is 0, so the -11 deals no damage (CR
+# 120.8).
+
+[Bot1 Deck]
+Black Lotus x2
+Angrath, Minotaur Pirate
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Angrath, Minotaur Pirate.Cast
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: 1 damage)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: 1 damage)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: 1 damage)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: Destroy all creatures)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Angrath, Minotaur Pirate = (absent)
+Bot2.Life = 17

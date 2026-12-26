@@ -1,0 +1,46 @@
+# Bot2's Char-Rumbler has power -1 and its Runeclaw Bear 2: their total power is 1, so the -11 deals 1 damage. Three +2
+# before it dealt 1 each: 20 - 3 - 1 = 16 (CR 107.1b, 608.2h).
+
+[Bot1 Deck]
+Black Lotus x2
+Angrath, Minotaur Pirate
+Plains x44
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Char-Rumbler
+Black Lotus
+Runeclaw Bear
+Island x42
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Angrath, Minotaur Pirate.Cast
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: 1 damage)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: 1 damage)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: 1 damage)
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Char-Rumbler.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Runeclaw Bear.Cast
+[T7 Bot1.Main1]
+? Bot2.Life = 17
+? Bot2.Battlefield.Char-Rumbler.Power = -1
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot2; Ability: Destroy all creatures)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Char-Rumbler = (absent)
+Bot2.Battlefield.Runeclaw Bear = (absent)

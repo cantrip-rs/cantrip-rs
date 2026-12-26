@@ -1,0 +1,44 @@
+# Artificial Evolution changes Pirate to Construct in Angrath's text (CR 612.2): the -3 now returns the Construct card
+# Memnite, and the Pirate card Talas Scout is refused.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus x2
+Angrath, Minotaur Pirate
+Mox Sapphire
+Artificial Evolution
+Mox Jet
+One with Nothing
+Memnite
+Talas Scout
+Plains x40
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Angrath, Minotaur Pirate.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Angrath, Minotaur Pirate)
+Bot1.Modes(Pirate)
+Bot1.Modes(Construct)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot1.Graveyard.Talas Scout; Ability: card from your graveyard)
+Bot1.Battlefield.Angrath, Minotaur Pirate.Activate(Bot1.Graveyard.Memnite; Ability: card from your graveyard)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Angrath, Minotaur Pirate.Counters.Loyalty = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Talas Scout.Power = 1
