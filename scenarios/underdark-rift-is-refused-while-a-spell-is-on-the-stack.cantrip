@@ -1,0 +1,50 @@
+# Underdark Rift's ability is activated only as a sorcery: with the mana ready and Memnite on the stack it is refused, and once Memnite has
+# resolved the same activation is accepted (CR 602.5d).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Black Lotus
+Underdark Rift
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Plains
+Swamp
+Mountain
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Underdark Rift.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Underdark Rift.Activate(Ability: #2; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Underdark Rift.Activate(Ability: #2; Bot2.Battlefield.Ornithopter)
+? Exile = Underdark Rift
+? Bot2.Battlefield = Ornithopter
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d10: 1
+Exile = Underdark Rift
+Bot2.Battlefield.Count = 0
+Bot2.Library = Swamp; Ornithopter; Mountain
+Stack.Count = 0

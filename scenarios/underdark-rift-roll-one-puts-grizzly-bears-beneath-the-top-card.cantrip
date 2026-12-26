@@ -1,0 +1,65 @@
+# Underdark Rift ({5}, {T}, Exile this land: roll a d10; put target artifact, creature, or planeswalker into its owner's library just beneath the
+# top X cards, X the result; sorcery speed). Bot2's Grizzly Bears is the target. A natural 1 puts it beneath the top card: Bot2 draws the
+# Island on top on turn 4, and the Bears are the next card, drawn on turn 6.
+# Bot1 pays {5} on turn 3 with Black Lotus (3), Mox Sapphire and the Mountain; the Rift itself is the land played that turn.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Black Lotus
+Underdark Rift
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Underdark Rift.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Underdark Rift.Activate(Ability: #2; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+? Stack.Count = 0
+
+[Expect]
+Bot1.DiceRolled = d10: 1
+Exile = Underdark Rift
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mountain; Mox Sapphire
+Bot2.Battlefield = Mox Emerald; Mox Sapphire
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Grizzly Bears
+Bot2.Library.Count = 14
+Stack.Count = 0
