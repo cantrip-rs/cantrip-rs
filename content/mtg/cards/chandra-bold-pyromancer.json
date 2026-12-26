@@ -1,0 +1,7 @@
+{
+  "name": "Chandra, Bold Pyromancer",
+  "manaCost": "{4}{R}{R}",
+  "type": "Legendary Planeswalker — Chandra",
+  "loyalty": 5,
+  "oracleText": "+1: Add {R}{R}. Chandra deals 2 damage to target player.\n−3: Chandra deals 3 damage to target creature or planeswalker.\n−7: Chandra deals 10 damage to target player and each creature and planeswalker they control."
+}
