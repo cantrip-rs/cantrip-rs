@@ -1,0 +1,58 @@
+# -7 (from Doubling Season's 8): Bot1 casts Hill Giant and declines the emblem's search. Two turns later a second Garruk's -3 puts nothing though
+# Craw Wurm is in hand. Loyalty 8 -> 5.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Caller of Beasts
+Doubling Season
+Hill Giant
+Garruk, Caller of Beasts
+Craw Wurm
+Island x5
+Serra Angel
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Garruk, Caller of Beasts.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk, Caller of Beasts.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Bot1.Library.Count = 7
+[T3 Bot1.Main1]
+Bot1.Hand.Garruk, Caller of Beasts.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Garruk, Caller of Beasts#2)
+Bot1.Battlefield.Garruk, Caller of Beasts.Activate(Ability: You may put a green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Craw Wurm = (absent)
+Bot1.Battlefield.Serra Angel = (absent)
+Bot1.Battlefield.Garruk, Caller of Beasts.Counters.Loyalty = 5
