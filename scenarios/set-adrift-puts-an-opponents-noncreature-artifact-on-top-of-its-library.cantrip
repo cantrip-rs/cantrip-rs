@@ -1,0 +1,54 @@
+# Set Adrift: "Put target nonland permanent on top of its owner's library" (CR 115.1). Bot2's Mox Jet is a noncreature artifact and a
+# legal target. Turn 1 Bot1 casts Black Lotus and three Thought Scours (ten cards in graveyard); turn 3 an Island pays {U} and five
+# delved cards pay the {5}. Bot2's library is 14 cards after its turn-2 draw and 15 once Mox Jet is put on top of it.
+
+[Bot1 Deck]
+Plains
+Island
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Set Adrift
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Set Adrift.Cast(Bot2.Battlefield.Mox Jet; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 15
+? Exile.Count = 5
+
+[Expect]
+Bot1.Battlefield = Plains; Island
+Bot2.Battlefield = Swamp
+Exile.Count = 5

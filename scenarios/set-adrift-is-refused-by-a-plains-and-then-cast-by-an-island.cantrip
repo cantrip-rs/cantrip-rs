@@ -1,0 +1,57 @@
+# Set Adrift costs {5}{U} (CR 118.3): with ten cards in Bot1's graveyard and only a Plains (white mana) in play, the cast is refused for
+# want of blue, though delve pays the generic mana. Once the Island is played and tapped the same cast is accepted and Bot2's Llanowar
+# Elves goes on top of its library.
+
+[Bot1 Deck]
+Plains
+Island
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Set Adrift
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x9
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Set Adrift.Cast(Bot2.Battlefield.Llanowar Elves; Delve: 5; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Set Adrift.Cast(Bot2.Battlefield.Llanowar Elves; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library = Llanowar Elves; Forest; Forest; Forest
+? Exile.Count = 5
+
+[Expect]
+Bot1.Battlefield = Plains; Island
+Bot2.Battlefield = Forest
+Bot2.Library = Llanowar Elves; Forest; Forest; Forest
+Exile.Count = 5
