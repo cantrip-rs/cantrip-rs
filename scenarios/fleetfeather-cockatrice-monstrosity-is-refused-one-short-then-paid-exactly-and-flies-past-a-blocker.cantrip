@@ -1,0 +1,80 @@
+# Fleetfeather Cockatrice (cast on turn 1 with five moxes): its monstrosity ({5}{G}{U}) on turn 3 is refused with six sources, one short.
+# A Forest is then played and the ability is paid exactly with seven (pool empty), so it becomes a 6/6 flyer. Bot2's Memnite cannot block it,
+# and 6 damage goes through (20 -> 14).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Fleetfeather Cockatrice
+Forest
+Island x10
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fleetfeather Cockatrice.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fleetfeather Cockatrice.Keywords = Deathtouch; Flash; Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Fleetfeather Cockatrice.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Fleetfeather Cockatrice.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fleetfeather Cockatrice.Monstrous = true
+Bot1.Attack(Fleetfeather Cockatrice > Bot2)
+! Bot2.Block(Memnite > Fleetfeather Cockatrice)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Fleetfeather Cockatrice.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Fleetfeather Cockatrice.Power = 6
+Bot1.Battlefield.Fleetfeather Cockatrice.Toughness = 6
+Bot1.Battlefield.Fleetfeather Cockatrice.Keywords = Deathtouch; Flash; Flying
+Bot1.Mana =

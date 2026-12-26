@@ -1,0 +1,13 @@
+{
+  "name": "Fleetfeather Cockatrice",
+  "manaCost": "{3}{G}{U}",
+  "type": "Creature — Cockatrice",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nFlying, deathtouch\n{5}{G}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)",
+  "keywords": [
+    "Flash",
+    "Flying",
+    "Deathtouch"
+  ]
+}

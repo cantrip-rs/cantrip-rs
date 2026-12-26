@@ -1,0 +1,97 @@
+# Fleetfeather Cockatrice ({3}{G}{U}, 3/3 flash flying deathtouch; monstrosity {5}{G}{U}). Turn 1: Forest's green, Mox Sapphire's blue, Mox Jet,
+# Mox Ruby and Mox Pearl cast it; Mox Emerald is not in the deck. Turn 3: the second Forest is played and the first Sol Ring is drawn. Turn 5:
+# Sol Ring #2 is drawn; each Forest's green casts one Sol Ring, and the two Sol Rings tap for four colourless. Sapphire, Jet, Ruby and Pearl add
+# blue, black, red and white: eight mana with no green. Monstrosity {5}{G}{U} is refused for colour. A mutant asking for {5}{W}{U} would accept
+# that pool, so this scenario kills it. Turn 7: Island is drawn and played; both Forests, Sapphire, Jet, Ruby, Pearl and the Island pay exactly
+# seven. The pool is empty and the Cockatrice is a 6/6 with three counters.
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Fleetfeather Cockatrice
+Forest
+Sol Ring
+Sol Ring
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fleetfeather Cockatrice.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Fleetfeather Cockatrice.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Fleetfeather Cockatrice.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fleetfeather Cockatrice.Monstrous = true
+
+[Expect]
+Bot1.Battlefield.Fleetfeather Cockatrice.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Fleetfeather Cockatrice.Power = 6
+Bot1.Battlefield.Fleetfeather Cockatrice.Toughness = 6
+Bot1.Battlefield.Fleetfeather Cockatrice.Keywords = Deathtouch; Flash; Flying
+Bot1.Mana =

@@ -1,0 +1,67 @@
+# Fleetfeather Cockatrice ({3}{G}{U}, 3/3 flash, flying, deathtouch): on turn 1 Bot1 has four moxes but no blue source yet, so the cast is
+# refused for colour (Cost: short). Mox Sapphire is then cast. On turn 2, in Bot2's main phase, Bot1 casts the Cockatrice with flash, paying
+# exactly with the five moxes (pool empty). On turn 3 it attacks: Bot2's Memnite has no flying, so the block is refused and 3 damage goes through (20 -> 17).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Fleetfeather Cockatrice
+Island x10
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Fleetfeather Cockatrice.Cast(Cost: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Hand.Fleetfeather Cockatrice.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Fleetfeather Cockatrice > Bot2)
+! Bot2.Block(Memnite > Fleetfeather Cockatrice)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Fleetfeather Cockatrice.Power = 3
+Bot1.Battlefield.Fleetfeather Cockatrice.Toughness = 3
+Bot1.Battlefield.Fleetfeather Cockatrice.Keywords = Deathtouch; Flash; Flying
+Bot1.Battlefield.Fleetfeather Cockatrice.Counters.PlusOnePlusOne = (absent)
+Bot1.Mana =
