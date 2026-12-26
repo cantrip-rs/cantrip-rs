@@ -1,0 +1,54 @@
+# Gluttonous Slime devoured Ornithopter as it entered; Hellkite Hatchling devoured nothing. Mirrorweave makes the Slime a copy of the
+# Hatchling, which then checks whether the Slime itself devoured a creature (the Hatchling's ruling, 2009-02-01): the former Slime, a 3/3
+# with its counter, has flying and trample, and the Hatchling still has neither.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Ornithopter
+Gluttonous Slime
+Hellkite Hatchling
+Mirrorweave
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gluttonous Slime.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hellkite Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Mirrorweave.Cast(Hellkite Hatchling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Gluttonous Slime = (absent)
+Bot1.Battlefield.Hellkite Hatchling#1.Power = 3
+Bot1.Battlefield.Hellkite Hatchling#1.Keywords = Flying; Trample
+Bot1.Battlefield.Hellkite Hatchling#2.Power = 2
+Bot1.Battlefield.Hellkite Hatchling#2.Keywords = (absent)

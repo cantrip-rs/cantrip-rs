@@ -1,0 +1,58 @@
+# Hellkite Hatchling devour 1 (CR 702.82a): Bot1 sacrifices Llanowar Elves, so it enters with one +1/+1 counter (3/3). Having devoured
+# a creature it has flying and trample. T5 it attacks Bot2: Memnite cannot block a flier (refused); Ornithopter (0/2 flier) blocks,
+# takes lethal 2, and the 1 excess trample damage reaches Bot2 (20 to 19). Paid with {2}{R}{G}: Black Lotus (RRR) and Forest (G).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Hellkite Hatchling
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hellkite Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hellkite Hatchling > Bot2)
+! Bot2.Block(Memnite > Hellkite Hatchling)
+Bot2.Block(Ornithopter > Hellkite Hatchling)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hellkite Hatchling.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hellkite Hatchling.Power = 3
+Bot1.Battlefield.Hellkite Hatchling.Toughness = 3
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 19
