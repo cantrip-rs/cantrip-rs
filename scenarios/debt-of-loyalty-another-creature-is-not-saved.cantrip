@@ -1,0 +1,39 @@
+# The shield is Grizzly Bears' alone: a Murder on Bot2's Memnite destroys it and Bot1 gains control of nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Debt of Loyalty
+Murder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Debt of Loyalty.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Grizzly Bears
+Bot2.Graveyard = Memnite; Black Lotus

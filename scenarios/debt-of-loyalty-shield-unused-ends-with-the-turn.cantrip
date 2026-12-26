@@ -1,0 +1,40 @@
+# Nothing would destroy Grizzly Bears on the turn Debt of Loyalty resolves, so Bot1 never gains control of it, and the shield is gone on
+# the next turn (CR 701.19a: "this turn"), when Lightning Bolt kills it. Mox Ruby is no legal target.
+
+[Bot1 Deck]
+Black Lotus
+Debt of Loyalty
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Debt of Loyalty.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Hand.Debt of Loyalty.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Grizzly Bears; Mox Ruby
+[T4 Bot2.Main1]
+? Bot2.Battlefield = Grizzly Bears; Mox Ruby
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Ruby
+Bot1.Battlefield.Count = 0
+Bot2.Graveyard = Grizzly Bears; Lightning Bolt; Black Lotus

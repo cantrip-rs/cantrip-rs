@@ -1,0 +1,6 @@
+{
+  "name": "Debt of Loyalty",
+  "manaCost": "{1}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Regenerate target creature. You gain control of that creature if it regenerates this way."
+}
