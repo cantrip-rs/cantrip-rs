@@ -1,0 +1,40 @@
+# Qarsi Deceiver's mana is for morph costs, and a disguise cost is none (the ruling): with Mox Ruby's {R} it can't pay
+# Boltbender's {1}{R}. With Sol Ring's mana Boltbender is turned up.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Qarsi Deceiver
+Boltbender
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Qarsi Deceiver.Cast
+Bot1.Hand.Boltbender.Cast(Ability: Disguise)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Qarsi Deceiver.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.#1.Activate(Ability: disguise cost; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.#1.Activate(Ability: disguise cost)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Boltbender.Power = 4

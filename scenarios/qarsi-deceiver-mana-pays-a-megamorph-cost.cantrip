@@ -1,0 +1,33 @@
+# Qarsi Deceiver's mana pays for turning up Kadena's Silencer: a megamorph cost is a morph cost (CR 702.37b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Qarsi Deceiver
+Black Lotus
+Kadena's Silencer
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Qarsi Deceiver.Cast
+Bot1.Hand.Kadena's Silencer.Cast(Ability: Megamorph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Qarsi Deceiver.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Kadena's Silencer.Power = 3
