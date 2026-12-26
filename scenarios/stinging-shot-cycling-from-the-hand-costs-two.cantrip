@@ -1,0 +1,25 @@
+# Stinging Shot's cycling {2} (CR 702.29a): two Forests pay it on turn 3, with one Forest refused on turn 1; the card goes to the graveyard and one card is drawn.
+[Bot1 Deck]
+Forest
+Stinging Shot
+Forest x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Stinging Shot.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stinging Shot.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Stinging Shot
+Bot1.Hand.Count = 6

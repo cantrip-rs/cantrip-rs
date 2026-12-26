@@ -1,0 +1,82 @@
+# Stinging Shot (CR 122.1, 115.1): on turn 7 Bot2's Forest and Grizzly Bears (no flying) are refused, then Pegasus Courser (flying,
+# 1/3) gets three -1/-1 counters and dies. Two counters would leave it alive as a 1/1, so the death shows that exactly three were put on.
+# On turn 11 a second Stinging Shot puts three counters on Serra Angel (flying, 4/4): it survives as a 1/1, so four counters would kill it.
+[Bot1 Deck]
+Forest
+Stinging Shot
+Stinging Shot
+Forest x20
+
+[Bot2 Deck]
+Plains
+Pegasus Courser
+Grizzly Bears
+Forest
+Plains
+Forest
+Plains
+Serra Angel
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Pegasus Courser.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Stinging Shot.Cast(Bot2.Battlefield.Forest#1)
+! Bot1.Hand.Stinging Shot.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Stinging Shot.Cast(Bot2.Battlefield.Pegasus Courser)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stinging Shot.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Pegasus Courser
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Serra Angel.Power = 1
+Bot2.Battlefield.Serra Angel.Toughness = 1
