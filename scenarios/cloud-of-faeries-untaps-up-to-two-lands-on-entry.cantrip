@@ -1,0 +1,39 @@
+# Cloud of Faeries (CR 603.6a, 701.26b): cast on turn 5 with three Islands tapped for mana (two pay the cost). Its enters trigger is refused
+# for three lands, then untaps two chosen Islands; the third stays tapped, so its activation is refused, and the Cloud is a 1/1.
+[Bot1 Deck]
+Island
+Cloud of Faeries
+Island x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Cloud of Faeries.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island#1; Island#2; Island#3)
+Bot1.Choose(Island#1; Island#2)
+! Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cloud of Faeries.Power = 1
+Bot1.Battlefield.Cloud of Faeries.Toughness = 1
