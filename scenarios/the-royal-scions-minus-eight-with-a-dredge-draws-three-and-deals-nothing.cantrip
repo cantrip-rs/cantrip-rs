@@ -1,0 +1,50 @@
+# "Draw four cards. When you do, ..." Bot1 dredges Stinkweed Imp in place of the first of the four draws and so draws three cards: fewer
+# than four, so the second ability doesn't trigger (a 2019 ruling).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Sapphire
+The Royal Scions
+Stinkweed Imp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Royal Scions.Cast
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T5 Bot1.Main1]
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stinkweed Imp)
+[T7 Bot1.Upkeep]
+Bot1.Decline
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.The Royal Scions.Activate(Ability: Draw four)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 11
+Bot1.Hand.Mountain.Play
+
+[Expect]
+Bot1.Hand.Stinkweed Imp.Power = 1
+Bot1.Battlefield.The Royal Scions = (absent)
+Bot2.Life = 20
+Bot1.Life = 20

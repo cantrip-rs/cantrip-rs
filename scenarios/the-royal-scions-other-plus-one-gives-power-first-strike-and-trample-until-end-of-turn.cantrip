@@ -1,0 +1,59 @@
+# "+1: Target creature gets +2/+0 and gains first strike and trample until end of turn." Hill Giant, 5/3, attacks and Grizzly Bears block: first
+# strike kills them before they deal damage and 3 tramples over. On turn 4 the Giant is a 3/3 with no keyword. The other +1 can't be activated
+# in the same turn (CR 606.3).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+The Royal Scions
+Hill Giant
+Mox Ruby
+Mox Sapphire
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Royal Scions.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Royal Scions.Activate(Bot1.Battlefield.Hill Giant; Ability: Target creature gets)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+? Bot1.Battlefield.The Royal Scions.Counters.Loyalty = 6
+? Bot1.Battlefield.Hill Giant.Power = 5
+? Bot1.Battlefield.Hill Giant.Toughness = 3
+? Bot1.Battlefield.Hill Giant.Keywords = FirstStrike; Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Grizzly Bears > Hill Giant)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Hill Giant.Damage = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Hill Giant.Keywords = (absent)

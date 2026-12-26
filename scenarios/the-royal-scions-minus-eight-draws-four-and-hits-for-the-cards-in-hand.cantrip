@@ -1,0 +1,55 @@
+# "−8: Draw four cards. When you do, The Royal Scions deals damage to any target equal to the number of cards in your hand." Refused at 7
+# loyalty on turn 5, used at exactly 8 on turn 7. The target, Bot2, is chosen after the cards are drawn, as the second ability triggers.
+# Bot1 has 10 cards then and casts Lightning Bolt in response: 3 from the Bolt, and 9 for the cards left as the ability resolves.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Sapphire
+The Royal Scions
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Royal Scions.Cast
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.The Royal Scions.Activate(Ability: Draw four; Cost: short)
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.The Royal Scions.Counters.Loyalty = 8
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.The Royal Scions.Activate(Ability: Draw four)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Bot1.Hand.Count = 10
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.The Royal Scions = (absent)

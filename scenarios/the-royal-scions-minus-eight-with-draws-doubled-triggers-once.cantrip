@@ -1,0 +1,58 @@
+# With Thought Reflection "draw four cards" makes Bot1 draw eight: four or more, so the second ability triggers, and only once (the 2019
+# ruling). Bot1 has 11 cards in hand: 11 damage to Bot2.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+The Royal Scions
+Black Lotus
+Black Lotus
+Thought Reflection
+Swamp x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Royal Scions.Cast
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+[T5 Bot1.Main1]
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.The Royal Scions.Activate(Ability: Draw four)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Bot1.Hand.Count = 11
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 9

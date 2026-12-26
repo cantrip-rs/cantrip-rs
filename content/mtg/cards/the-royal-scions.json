@@ -1,0 +1,7 @@
+{
+  "name": "The Royal Scions",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Planeswalker — Will Rowan",
+  "loyalty": 5,
+  "oracleText": "+1: Draw a card, then discard a card.\n+1: Target creature gets +2/+0 and gains first strike and trample until end of turn.\n−8: Draw four cards. When you do, The Royal Scions deals damage to any target equal to the number of cards in your hand."
+}

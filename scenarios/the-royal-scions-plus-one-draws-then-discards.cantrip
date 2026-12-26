@@ -1,0 +1,29 @@
+# "+1: Draw a card, then discard a card." Bot1 discards the Mox Ruby it has just drawn.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Sapphire
+The Royal Scions
+Island x3
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Royal Scions.Cast
+Bot1.Battlefield.The Royal Scions.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Ruby)
+
+[Expect]
+Bot1.Graveyard = Mox Ruby; Black Lotus
+Bot1.Hand = Mountain; Island; Island; Island
+Bot1.Battlefield.The Royal Scions.Counters.Loyalty = 6
