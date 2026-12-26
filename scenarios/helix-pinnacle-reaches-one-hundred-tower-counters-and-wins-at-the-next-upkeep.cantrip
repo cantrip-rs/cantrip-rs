@@ -1,0 +1,197 @@
+# Helix Pinnacle: X tower counters put on it each Bot1 turn with every Forest tapped for X (CR 107.3m, 122.1). Ninety are
+# on it after Turn 25; Turn 27 adds nine (99, no win at the Turn 29 upkeep); Turn 29 adds one, and the Turn 31 upkeep wins.
+
+[Bot1 Deck]
+Helix Pinnacle
+Forest x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Helix Pinnacle.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 3)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 4)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 5)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 6)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 7)
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 8)
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Battlefield.Forest#9.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 9)
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Battlefield.Forest#9.Activate
+Bot1.Battlefield.Forest#10.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 10)
+Bot1.Pass
+Bot2.Pass
+[T21 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Battlefield.Forest#9.Activate
+Bot1.Battlefield.Forest#10.Activate
+Bot1.Battlefield.Forest#11.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 11)
+Bot1.Pass
+Bot2.Pass
+[T23 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Battlefield.Forest#9.Activate
+Bot1.Battlefield.Forest#10.Activate
+Bot1.Battlefield.Forest#11.Activate
+Bot1.Battlefield.Forest#12.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 12)
+Bot1.Pass
+Bot2.Pass
+[T25 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Battlefield.Forest#9.Activate
+Bot1.Battlefield.Forest#10.Activate
+Bot1.Battlefield.Forest#11.Activate
+Bot1.Battlefield.Forest#12.Activate
+Bot1.Battlefield.Forest#13.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 13)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Helix Pinnacle.Counters.Tower = 90
+[T27 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Battlefield.Forest#9.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 9)
+Bot1.Pass
+Bot2.Pass
+[T29 Bot1.Upkeep]
+? Stack.Count = 0
+? Result = InProgress
+? Bot1.Battlefield.Helix Pinnacle.Counters.Tower = 99
+[T29 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Helix Pinnacle.Counters.Tower = 100
+[T31 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Result = Bot1 won
