@@ -1,0 +1,42 @@
+# The 2007-02-01 ruling: "As soon as any player performs the action, the spell is countered, but the remaining players
+# still get the option." Bot2, at 15, pays 8 (half, rounded up); Bot3, at 7, is asked all the same and pays 4. Turn 2
+# is Bot2's.
+
+[Life]
+Bot2: 15
+Bot3: 7
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Temporal Extortion
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Temporal Extortion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+Bot2.Accept
+Bot3.Accept
+? Stack.Count = 0
+? Bot2.Life = 7
+? Bot3.Life = 3
+? Bot1.Graveyard = Temporal Extortion; Black Lotus
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+ActivePlayer = Bot2
+Bot1.Life = 20

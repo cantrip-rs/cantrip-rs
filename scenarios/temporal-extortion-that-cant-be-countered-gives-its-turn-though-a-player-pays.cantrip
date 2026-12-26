@@ -1,0 +1,44 @@
+# Sphinx of the Final Word: "Instant and sorcery spells you control can't be countered." Bot2 still may pay, and pays
+# half of 20 life; Bot1's Temporal Extortion is not countered, and turn 2 is Bot1's.
+
+[Bot1 Deck]
+Black Lotus x3
+Island
+Mox Jet
+Sphinx of the Final Word
+Temporal Extortion
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx of the Final Word.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Temporal Extortion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Accept
+? Bot2.Life = 10
+? Stack = Temporal Extortion
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+
+[Expect]
+Turn = 2
+ActivePlayer = Bot1
+Bot1.Life = 20
+Bot2.Life = 10

@@ -1,0 +1,34 @@
+# Temporal Extortion: "When you cast this spell, any player may pay half their life, rounded up. If a player does,
+# counter Temporal Extortion. Take an extra turn after this one." Bot1 and Bot2 both decline; the spell stays on the
+# stack and resolves, and turn 2 is Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Temporal Extortion
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Temporal Extortion.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+[T3 Bot2.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
