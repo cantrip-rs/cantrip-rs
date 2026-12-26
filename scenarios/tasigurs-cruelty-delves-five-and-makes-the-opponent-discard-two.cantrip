@@ -1,0 +1,45 @@
+# Tasigur's Cruelty {5}{B} (CR 118.3): delving five cards pays the generic, so only {B} is left; two Thought Scours make the six
+# graveyard cards, and Mox Jet pays the {B}. "Each opponent discards two cards":
+# Bot2 holds seven Islands and keeps five; Bot1 discards nothing and keeps its two drawn Islands.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Thought Scour
+Thought Scour
+Tasigur's Cruelty
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tasigur's Cruelty.Cast(Delve: 5)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Exile.Count = 5
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 2
+Bot1.Life = 20
