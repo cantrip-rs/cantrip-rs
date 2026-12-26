@@ -1,0 +1,8 @@
+{
+  "name": "Dreadwurm",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Wurm Horror",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Landfall — Whenever a land you control enters, this creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)"
+}
