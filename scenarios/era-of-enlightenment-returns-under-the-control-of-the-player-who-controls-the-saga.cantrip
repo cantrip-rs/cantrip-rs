@@ -1,0 +1,54 @@
+# "Under your control" is the controller of the chapter ability, whoever owns the Saga (CR 109.5, 110.2a): Bot2,
+# controlling Bot1's Era of Enlightenment through Confiscate, gets Hand of Enlightenment, and keeps it though
+# Confiscate has gone to the graveyard with nothing to enchant.
+
+[Bot1 Deck]
+Black Lotus
+Era of Enlightenment
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Confiscate
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Era of Enlightenment.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Era of Enlightenment)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Era of Enlightenment.Counters.Lore = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 22
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Hand of Enlightenment.Transformed = true
+Bot1.Battlefield.Count = 0
+Bot2.Graveyard = Confiscate; Black Lotus
+Bot1.Life = 20

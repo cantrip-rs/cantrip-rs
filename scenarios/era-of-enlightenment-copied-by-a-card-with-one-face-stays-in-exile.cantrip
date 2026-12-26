@@ -1,0 +1,57 @@
+# A card that isn't double-faced can't enter transformed, so it stays where it was put (CR 712.11a, 701.27): Clever
+# Impersonator copying Era of Enlightenment is exiled by its own chapter III and stays in exile, while the real Era
+# returns as Hand of Enlightenment.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Era of Enlightenment
+Clever Impersonator
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Era of Enlightenment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clever Impersonator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Era of Enlightenment)
+? Bot1.Battlefield.Era of Enlightenment#2.Counters.Lore = 1
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hand of Enlightenment; Mox Sapphire
+Exile = Clever Impersonator

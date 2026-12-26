@@ -1,0 +1,62 @@
+# A token that has left the battlefield can't come back and ceases to exist (CR 111.7-111.8): the token copy of Era
+# of Enlightenment that Extravagant Replication makes is exiled by its own chapter III and never returns, though a
+# token copy of a double-faced card has both faces (CR 707.8a). The real Era does return.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Era of Enlightenment
+Extravagant Replication
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Era of Enlightenment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Extravagant Replication.Cast
+[T3 Bot1.Upkeep]
+Bot1.Target(Era of Enlightenment)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Era of Enlightenment#2.Counters.Lore = 1
+[T5 Bot1.Upkeep]
+Bot1.Target(Mox Jet)
+[T7 Bot1.Upkeep]
+Bot1.Target(Mox Jet)
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Hand of Enlightenment.Transformed = true
+Bot1.Battlefield.Hand of Enlightenment.Token = (absent)
+Bot1.Battlefield.Hand of Enlightenment#2 = (absent)
+Bot1.Battlefield.Era of Enlightenment = (absent)
+Exile.Count = 0
