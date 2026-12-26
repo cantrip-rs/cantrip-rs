@@ -1,0 +1,8 @@
+{
+  "name": "Dirty Wererat",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Rat Minion",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{B}, Discard a card: Regenerate this creature.\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and can't block."
+}

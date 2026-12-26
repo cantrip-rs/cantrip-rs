@@ -1,0 +1,71 @@
+# Dirty Wererat with six cards in Bot1's graveyard (two Faithless Lootings and four discards), one short of threshold:
+# it is a 2/3 and blocks Bot2's Grizzly Bears, which die.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Faithless Looting
+Faithless Looting
+Dirty Wererat
+Mox Jet
+Island
+Island
+Island
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dirty Wererat.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Dirty Wererat.Power = 2
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Dirty Wererat > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Dirty Wererat.Damage = 2
+Bot1.Life = 20

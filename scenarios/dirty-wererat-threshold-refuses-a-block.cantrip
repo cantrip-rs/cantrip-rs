@@ -1,0 +1,73 @@
+# Dirty Wererat with threshold (seven cards in the graveyard, as in the other Wererat scenarios) can't block: on turn 8 Bot2's Grizzly Bears
+# attacks Bot1, and the block by Wererat is refused. The Bears are unblocked and stay tapped from attacking.
+
+[Bot1 Deck]
+Black Lotus
+Faithless Looting
+Faithless Looting
+Dirty Wererat
+Swamp
+Forest
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Forest)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Swamp)
+? Bot1.Graveyard.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dirty Wererat.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dirty Wererat.Power = 4
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Attack(Grizzly Bears > Bot1)
+! Bot1.Block(Dirty Wererat > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Dirty Wererat.Power = 4
+Bot1.Battlefield.Dirty Wererat.Toughness = 5
