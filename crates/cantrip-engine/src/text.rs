@@ -422,6 +422,7 @@ mod tests {
             "Lightning Crafter | Champion a Goblin or Shaman | rules text",
             "Lizard, Connors's Curse | Lizard Formula | label",
             "Mistbind Clique | Champion a Faerie | rules text",
+            "Nothic | Weird Insight | label",
             "Nova Chaser | Champion an Elemental | rules text",
             "Paladin's Arms | Lightbringer and Hero's Shield | label",
             "Quistis Trepe | Blue Magic | label",

@@ -1,0 +1,8 @@
+{
+  "name": "Nothic",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Weird Insight — When this creature dies, roll a d20.\n1—9 | You draw a card and you lose 1 life.\n10—19 | You draw two cards and you lose 2 life.\n20 | You draw seven cards and you lose 7 life."
+}
