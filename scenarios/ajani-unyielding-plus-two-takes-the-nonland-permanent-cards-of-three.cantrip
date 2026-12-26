@@ -1,0 +1,38 @@
+# +2 reveals Memnite, Shock and Pacifism: the two nonland permanent cards go to hand, Shock to the bottom. On turn 3 it
+# reveals Forest, Lightning Bolt and Liliana of the Veil: only Liliana is taken, and Bot1 orders the other two (CR
+# 110.4a, 701.20a, 401.4).
+
+[Bot1 Deck]
+Black Lotus x2
+Ajani Unyielding
+Plains x4
+Memnite
+Shock
+Pacifism
+Plains
+Forest
+Lightning Bolt
+Liliana of the Veil
+Plains x40
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani Unyielding.Cast
+Bot1.Battlefield.Ajani Unyielding.Activate(Ability: Reveal the top three)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Ajani Unyielding.Counters.Loyalty = 6
+? Bot1.Revealed = Memnite; Pacifism; Shock
+? Bot1.Hand = Memnite; Pacifism; Plains; Plains; Plains; Plains
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Unyielding.Activate(Ability: Reveal the top three)
+Bot1.Arrange(Lightning Bolt; Forest)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Liliana of the Veil; Memnite; Pacifism; Plains; Plains; Plains; Plains; Plains

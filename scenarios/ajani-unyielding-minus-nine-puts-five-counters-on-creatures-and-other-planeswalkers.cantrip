@@ -1,0 +1,54 @@
+# -9 is refused at 8 loyalty. On turn 7, at exactly 9, it is paid with the last counter and still resolves: five +1/+1
+# counters on Bot1's Memnite and five loyalty counters on Bot1's Gideon, but none on Bot2's Memnite (CR 122.1, 606.4).
+
+[Bot1 Deck]
+Black Lotus x2
+Ajani Unyielding
+Black Lotus
+Mox Sapphire
+Gideon, Ally of Zendikar
+Memnite
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Prodigal Sorcerer
+Island x44
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani Unyielding.Cast
+Bot1.Battlefield.Ajani Unyielding.Activate(Ability: Reveal the top three)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Unyielding.Activate(Ability: Reveal the top three)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Ajani Unyielding.Activate(Ability: five loyalty counters; Cost: short)
+Bot1.Battlefield.Ajani Unyielding.Activate(Ability: Reveal the top three)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Ajani Unyielding)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Ajani Unyielding.Counters.Loyalty = 9
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gideon, Ally of Zendikar.Cast
+Bot1.Battlefield.Ajani Unyielding.Activate(Ability: five loyalty counters)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ajani Unyielding = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Memnite.Power = 6
+Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.Loyalty = 9
+Bot2.Battlefield.Memnite.Power = 1

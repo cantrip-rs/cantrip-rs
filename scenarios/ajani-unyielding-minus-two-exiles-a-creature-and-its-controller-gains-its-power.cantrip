@@ -1,0 +1,33 @@
+# -2 exiles Bot2's Centaur Courser, and Bot2 gains life equal to its power, 3 (CR 608.2h; the card's ruling). Ajani
+# himself is no creature and is refused.
+
+[Bot1 Deck]
+Black Lotus x2
+Ajani Unyielding
+Plains x44
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Island x45
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani Unyielding.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ajani Unyielding.Activate(Bot1.Battlefield.Ajani Unyielding; Ability: Exile target creature)
+Bot1.Battlefield.Ajani Unyielding.Activate(Bot2.Battlefield.Centaur Courser; Ability: Exile target creature)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 23
+Bot1.Life = 20
+Bot1.Battlefield.Ajani Unyielding.Counters.Loyalty = 2
+Exile = Centaur Courser
