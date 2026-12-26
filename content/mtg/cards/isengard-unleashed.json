@@ -1,0 +1,6 @@
+{
+  "name": "Isengard Unleashed",
+  "manaCost": "{2}{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Damage can't be prevented this turn. If a source you control would deal damage this turn to an opponent or a permanent an opponent controls, it deals triple that damage instead.\nFlashback {4}{R}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
