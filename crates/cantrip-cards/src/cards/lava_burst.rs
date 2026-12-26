@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{damage_target, targets};
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
-
-/// "Lava Burst deals X damage to any target."
-fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    damage_target(g, item, 0, item.x);
-    Ok(())
-}
 
 /// "If Lava Burst would deal damage to a creature, that damage can't be prevented or dealt instead to another permanent or
 /// player": damage Lava Burst itself would deal to a creature, judged at the recipient the damage would be dealt to now
@@ -20,7 +14,7 @@ fn its_damage_to_a_creature(q: &dyn Query, asker: &Asker, source: ObjectId, targ
 }
 
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[targets::ANY], effect),
+    spell: spell(&[targets::ANY], effects::damage_first_target_x),
     unpreventable_damage: &[its_damage_to_a_creature],
     unredirectable_damage: &[its_damage_to_a_creature],
     ..oracle::LAVA_BURST
