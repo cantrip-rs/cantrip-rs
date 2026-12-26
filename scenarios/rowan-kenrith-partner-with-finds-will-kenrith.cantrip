@@ -1,0 +1,31 @@
+# Partner with Will Kenrith (CR 702.124j): as Rowan enters, Bot1 finds Will Kenrith in their library, not Memnite, shows him, puts him into
+# their hand and shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Rowan Kenrith
+Swamp x4
+Memnite
+Will Kenrith
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Rowan Kenrith.Cast(Ability: Without paying)
+Bot1.Target(Bot1)
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Will Kenrith)
+
+[Expect]
+Bot1.Hand = Swamp; Swamp; Swamp; Will Kenrith
+Bot1.Revealed = Will Kenrith
+Bot1.Shuffles = 1

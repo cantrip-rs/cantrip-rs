@@ -1,0 +1,32 @@
+# The +2 with one target on turn 1, and on turn 3 with none though Hill Giant is there to be one.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Will Kenrith
+Hill Giant
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Will Kenrith.Cast(Ability: Without paying)
+Bot1.Decline
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Battlefield.Will Kenrith.Activate(Ability: up to two target creatures)
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Power = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Will Kenrith.Activate(Ability: up to two target creatures)
+Bot1.Target()
+
+[Expect]
+Bot1.Battlefield.Will Kenrith.Counters.Loyalty = 8
+Bot1.Battlefield.Hill Giant.Power = 3
