@@ -1,0 +1,80 @@
+# Excavating Anurid {4}{G}, 4/4: "When this creature enters, you may sacrifice a land. If you do, draw a card." Threshold (CR
+# 207.2c) gives +1/+1 and vigilance (CR 613.4c, 613.1f). Turn 3 Thought Scour and Opt make the graveyard seven; turn 5 the Anurid
+# is cast with five mana (Forest, two Islands, both moxes). The enters trigger sacrifices the Forest (CR 701.21a) and draws the
+# card on top: hand 4, no Forest left, Anurid 5/5.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Opt
+Excavating Anurid
+Forest
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Island
+Forest
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Excavating Anurid.Cast
+Bot1.Pass
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest = (absent)
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Excavating Anurid.Power = 5
+? Bot1.Battlefield.Excavating Anurid.Toughness = 5

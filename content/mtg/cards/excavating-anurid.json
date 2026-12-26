@@ -1,0 +1,8 @@
+{
+  "name": "Excavating Anurid",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Frog Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may sacrifice a land. If you do, draw a card.\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and has vigilance."
+}

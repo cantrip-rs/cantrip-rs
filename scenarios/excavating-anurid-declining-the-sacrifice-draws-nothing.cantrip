@@ -1,0 +1,73 @@
+# Excavating Anurid {4}{G}, 4/4: the enters trigger is a "may" (CR 701.21a, 608.2d). Turn 3 Thought Scour makes the graveyard six,
+# so threshold is off and the Anurid stays 4/4. Declining the sacrifice (choosing none) keeps the Forest tapped on the battlefield
+# and draws nothing: the hand is Opt, Forest, Island after the cast, and the Anurid is 4/4.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Opt
+Excavating Anurid
+Forest
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Island
+Forest
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Excavating Anurid.Cast
+Bot1.Pass
+Bot1.Choose()
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Excavating Anurid.Power = 4
+? Bot1.Battlefield.Excavating Anurid.Toughness = 4
