@@ -1,0 +1,26 @@
+# Makindi Ox: Bot2 has no creature, so the landfall trigger has no legal target and is not put on the stack; Bot1's Ox stays a 4/4 untapped.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Makindi Ox
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Makindi Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Makindi Ox.Power = 4
+? Bot1.Battlefield.Makindi Ox.Tapped = false

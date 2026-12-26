@@ -1,0 +1,45 @@
+# Makindi Ox: "tap target creature an opponent controls". On turn 2 Bot2 plays a Forest (no trigger for Bot1) and has a
+# Llanowar Elves and an Ornithopter. On turn 3 Bot1 plays a land: the Ox itself is no legal target, the Elves is and gets
+# tapped, the Ornithopter stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Makindi Ox
+Forest
+Island x2
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Makindi Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Stack.Count = 0
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Target(Bot1.Battlefield.Makindi Ox)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false

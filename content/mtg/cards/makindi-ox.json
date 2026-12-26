@@ -1,0 +1,8 @@
+{
+  "name": "Makindi Ox",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Ox",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Landfall — Whenever a land you control enters, tap target creature an opponent controls."
+}
