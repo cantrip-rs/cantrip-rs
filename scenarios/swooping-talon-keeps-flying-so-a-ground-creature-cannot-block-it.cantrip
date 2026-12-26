@@ -1,0 +1,56 @@
+# Swooping Talon (2/6 flying) attacks on turn 5 with its flying intact: Bot2's Grizzly Bears cannot block it (CR 702.9b), so
+# Bot2 may not declare the Bears as a blocker and takes its 2 damage (20 to 18). Bot1 declines provoke's target.
+
+[Bot1 Deck]
+Swooping Talon
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Swooping Talon.Cast
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Attack(Swooping Talon > Bot2)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears > Swooping Talon)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Grizzly Bears.Power = 2
