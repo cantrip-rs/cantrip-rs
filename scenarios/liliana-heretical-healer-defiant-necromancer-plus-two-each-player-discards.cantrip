@@ -1,0 +1,55 @@
+# Liliana, Defiant Necromancer, "+2: Each player discards a card." Each of the three players chooses their own.
+
+[Bot1 Deck]
+Liliana, Heretical Healer
+Black Lotus x2
+Llanowar Elves
+Lightning Bolt
+Mountain
+Swamp
+Island x16
+
+[Bot2 Deck]
+Craw Wurm
+Island x22
+
+[Bot3 Deck]
+Forest
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Liliana, Heretical Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Liliana, Defiant Necromancer.Activate(Ability: Each player discards)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Swamp)
+Bot2.Choose(Craw Wurm)
+Bot3.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Liliana, Defiant Necromancer.Counters.Loyalty = 5
+Bot1.Hand = Island
+Bot2.Graveyard = Craw Wurm
+Bot3.Graveyard = Forest
+Stack.Count = 0

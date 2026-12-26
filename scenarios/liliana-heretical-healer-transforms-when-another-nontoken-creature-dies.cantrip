@@ -1,0 +1,41 @@
+# Liliana, Heretical Healer, "Whenever another nontoken creature you control dies, exile Liliana, Heretical Healer, then
+# return her to the battlefield transformed under her owner's control. If you do, create a 2/2 black Zombie creature
+# token." Bot2's Lightning Bolt kills Bot1's Grizzly Bears.
+
+[Bot1 Deck]
+Liliana, Heretical Healer
+Black Lotus x2
+Grizzly Bears
+Island x19
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Liliana, Heretical Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Liliana, Defiant Necromancer; Zombie Token
+Bot1.Battlefield.Liliana, Defiant Necromancer.Counters.Loyalty = 3
+Bot1.Battlefield.Liliana, Defiant Necromancer.Colors = Black
+Bot1.Battlefield.Zombie Token.Power = 2
+Exile.Count = 0
+Stack.Count = 0
