@@ -1,0 +1,62 @@
+# Logic Knot with X = 1 and Delve: 1 (CR 702.66a, 107.3): one delved card pays the {1}, two Islands pay {U}{U}. Bot1 pays the {1} of
+# "unless its controller pays {X}" (CR 118.12) with an Island it still controls, so Mox Jet resolves onto the battlefield.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Logic Knot
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 10
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Logic Knot.Cast(Stack.Mox Jet; X: 1; Delve: 1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+? Exile.Count = 1
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Mox Jet
+Exile.Count = 1
