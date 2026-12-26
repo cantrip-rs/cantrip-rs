@@ -2598,7 +2598,8 @@ pub trait Game: Query {
     /// same time"). For each object, in the order given, the permanent it became, or None if it did not enter face down.
     fn put_all_onto_battlefield_face_down_under(&mut self, objects: &[(ObjectId, PlayerId)], how: FaceDown) -> Result<Vec<Option<ObjectId>>, Suspend>;
     /// `player` turns a face-down permanent face up (CR 701.40b, 708.2, 708.8): the player taking the special action, or
-    /// the controller of the effect that turns it up. Recorded as `Event::TurnedFaceUp`. Nothing if it is not one..
+    /// the controller of the effect that turns it up. Recorded as `Event::TurnedFaceUp`. Nothing if it is not one. An effect's: no
+    /// cost was paid, so the X of the permanent's abilities is 0 (CR 702.37f).
     fn turn_face_up(&mut self, permanent: ObjectId, player: PlayerId);
     /// Turns permanents face down together (CR 708.2a): each stays the object it is, with its counters, what is attached to it and
     /// its controller, and is while face down what `values` (`Query::card_id`) lists, a definition that is `CardDef::face_down`:
@@ -2608,7 +2609,8 @@ pub trait Game: Query {
     fn turn_face_down(&mut self, permanents: &[ObjectId], values: CardId) -> Vec<ObjectId>;
     /// `turn_face_up` by the special action of morph or disguise (CR 702.37e, 702.168d), with a +1/+1 counter put on it as it
     /// is turned face up where `megamorph` (its megamorph cost was paid to turn it up, CR 702.37b, 708.11): the rules' own
-    /// (`intrinsic`), never a card's.
+    /// (`intrinsic`), never a card's. That action, or paying a manifested or cloaked creature card's mana cost (CR 701.40b, 701.58b),
+    /// keeps the X chosen for its cost (CR 702.37f).
     fn turn_face_up_as(&mut self, permanent: ObjectId, player: PlayerId, megamorph: bool);
     /// "[These permanents] phase out" (CR 702.26b), all at once: each one still on the battlefield, and indirectly what is
     /// attached to it (CR 702.26g). They phase in during the untap step of the player who controlled them (CR 502.1).

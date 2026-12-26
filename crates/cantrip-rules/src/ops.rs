@@ -1627,8 +1627,13 @@ fn can_be_turned_face_down(cx: &Cx, id: ObjectId) -> bool {
 
 /// `player` turns a face-down permanent face up (CR 701.40b, 708.2): it is the card it is, the same object (CR 708.8).
 /// Nothing happens where a static ability says it can't be turned face up (CR 101.2, `CardDef::face_up_bans`).
-/// `player` is the one who took the special action, or the controller of the effect that turns it up.
+/// `player` is the controller of the effect that turns it up; a special action, which keeps the X chosen for its cost, is
+/// `turn_face_up_as`. An effect's: no cost was paid to turn it up, so an X its abilities read is 0 (CR 107.3i, 702.37f), whatever was
+/// chosen for it earlier - as it was cast, or as its morph cost was paid before it was turned face down again.
 pub fn turn_face_up(cx: &mut Cx, id: ObjectId, player: PlayerId) {
+    if live(cx.s(), id) && cx.s().obj(id).face_down && cx.s().obj(id).x != 0 {
+        cx.st().update_obj(id, |o| o.x = 0);
+    }
     turn_face_up_as(cx, id, player, false);
 }
 

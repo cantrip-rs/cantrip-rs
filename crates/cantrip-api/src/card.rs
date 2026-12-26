@@ -81,8 +81,10 @@ pub type AsTransforms = fn(&mut dyn Game, &Asker) -> Result<(), Suspend>;
 /// then - so a permanent that would have lost all its abilities has none (CR 613.1f) - and applied by the core as part of turning
 /// it up, whatever rule, spell or ability turns it up (`Game::turn_face_up`, the special actions of morph and disguise), before
 /// the `Event::TurnedFaceUp` it is part of, so "whenever this is turned face up" sees what it did. `asker` is the permanent and its
-/// controller, the ability's "you". It asks nothing. Bubble Smuggler (four +1/+1 counters) and Hooded Hydra (five) print it, as
-/// megamorph (CR 702.37b) does for one.
+/// controller, the ability's "you". It may ask its controller a question (Aquamorph Entity's "your choice of 5/1 or 1/5", Gift of
+/// Doom's "you may attach it"): where the answer is not there yet it returns at once, and the core does the special action or effect
+/// that turns the permanent up over again once it is answered, so nothing is seen half done. Bubble Smuggler (four +1/+1 counters)
+/// and Hooded Hydra (five) print it, as megamorph (CR 702.37b) does for one.
 pub type AsTurnedFaceUp = fn(&mut dyn Game, &Asker);
 
 /// A permanent about to enter the battlefield, and how.
