@@ -1,0 +1,55 @@
+# Gonti's Aether Heart: "Whenever Gonti's Aether Heart or another artifact you control enters, you get {E}{E}. Pay
+# eight {E}, Exile Gonti's Aether Heart: Take an extra turn after this one." The Heart, Memnite and Ornithopter make
+# six, the Island none, and the ability is refused; the Mox makes eight. The Heart is exiled and turn 2 is Bot1's.
+
+[Bot1 Deck]
+Black Lotus x2
+Gonti's Aether Heart
+Memnite
+Ornithopter
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gonti's Aether Heart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+? Bot1.Energy = 6
+! Bot1.Battlefield.Gonti's Aether Heart.Activate(Cost: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 8
+Bot1.Battlefield.Gonti's Aether Heart.Activate
+? Exile = Gonti's Aether Heart
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T2 Bot1.Main1]
+[T3 Bot2.Main1]
+
+[Expect]
+Turn = 3
