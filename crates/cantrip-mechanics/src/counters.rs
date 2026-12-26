@@ -3,6 +3,27 @@
 use crate::{choose, select};
 use cantrip_api::*;
 
+/// "Put a [kind] counter on each of [up to] N target creatures" (CR 122.1, 601.2c, 608.2b), `KIND` being `CounterKind::X as usize`: one on
+/// each target still legal as the ability resolves, put on together, so a "one or more" ability triggers once. Vitality Hunter (a
+/// lifelink counter) and Rot-Curse Rakshasa (a decayed counter) print it; `effects::plus_one_counter_on_each_target` is it for
+/// +1/+1 counters.
+pub fn one_on_each_target<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let puts: Vec<(ObjectId, CounterKind, i32)> =
+        crate::targets::legal_objects(g, item).into_iter().map(|creature| (creature, CounterKind::ALL[KIND], 1)).collect();
+    g.add_counters_together(&puts);
+    Ok(())
+}
+
+/// "Put a number of +1/+1 counters equal to [this creature]'s power on target creature" (CR 122.1, 608.2h): the power of the
+/// ability's source as it resolves, or as it last was on the battlefield if it has left; none for a power of 0 or less, and nothing
+/// without a target that is still legal (CR 608.2b). Maester Seymour and the ability Galuf's Final Act grants print it.
+pub fn its_power_on_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let power = crate::targets::power_or_last_known(g, item.object);
+    g.add_counters(target, CounterKind::PlusOne, power);
+    Ok(())
+}
+
 /// "Where X is the number of [kind] counters on this permanent" (CR 107.3i, 122.1), `KIND` being `CounterKind::X as usize`: read for
 /// `counted_by`, the number of targets an activated ability may have, and for what it divides (CR 601.2c-d), as the ability is
 /// announced, before a cost that sacrifices the permanent is paid. Vile Requiem, Recantation and Serra's Hymn print it, and

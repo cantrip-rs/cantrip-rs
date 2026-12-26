@@ -4439,13 +4439,10 @@ pub fn untap_all_nonland_permanents_you_control(g: &mut dyn Game, item: &StackIt
 }
 
 /// "Put a +1/+1 counter on each of up to N target creatures" (CR 122.1, 601.2c, 608.2b): on every target of the ability that is still
-/// legal as it resolves, put on together (CR 101.4), so a "one or more" ability triggers once. Agent Bishop, Man in Black and White
-/// Widow, Free Agent print it.
+/// legal as it resolves, put on together (CR 101.4), so a "one or more" ability triggers once. Agent Bishop, Man in Black, White
+/// Widow, Free Agent and Predictive Preparations (one or two targets) print it.
 pub fn plus_one_counter_on_each_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let puts: Vec<(ObjectId, CounterKind, i32)> =
-        crate::targets::legal_objects(g, item).into_iter().map(|creature| (creature, CounterKind::PlusOne, 1)).collect();
-    g.add_counters_together(&puts);
-    Ok(())
+    crate::counters::one_on_each_target::<{ CounterKind::PlusOne as usize }>(g, item)
 }
 
 /// "Tap target [permanent]. Put `N` stun counters on it." (CR 701.26a, 122.1d): the counter goes on whether or not the
