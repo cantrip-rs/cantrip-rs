@@ -1,0 +1,65 @@
+# -7 (from Doubling Season's 10): both of Bot1's attackers are blocked. Bot1 has Craw Wurm assign its 6 damage as though it weren't blocked and
+# leaves Hill Giant to fight its blocker.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Savage Herald
+Doubling Season
+Craw Wurm
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Garruk, Savage Herald.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Garruk, Savage Herald.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Garruk, Savage Herald.Counters.Loyalty = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Craw Wurm > Bot2; Hill Giant > Bot2)
+Bot2.Block(Grizzly Bears > Craw Wurm; Llanowar Elves > Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 14
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield.Grizzly Bears.Damage = 0
