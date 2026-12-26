@@ -1,0 +1,50 @@
+# Deathmark Prelate's ability is sorcery speed (CR 602.5d): with Black Lotus on the stack on turn 5, Bot1 cannot activate the Prelate
+# against Bot2's Memnite, and the Memnite survives. Gravecrawler stays on the battlefield, since nothing was sacrificed.
+
+[Bot1 Deck]
+Gravecrawler
+Swamp x3
+Black Lotus x2
+Deathmark Prelate
+Island x8
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Deathmark Prelate.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 1
+! Bot1.Battlefield.Deathmark Prelate.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Gravecrawler.Power = 2
+Stack.Count = 0

@@ -1,0 +1,62 @@
+# Artificial Evolution changes both "Zombie"s in Deathmark Prelate's ability to "Elf" (CR 612.2): Bot1 sacrifices Llanowar
+# Elves for it, and Bot2's Gravecrawler, a Zombie, is a legal "non-Elf creature" and is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Deathmark Prelate
+Swamp x3
+Mox Sapphire
+Artificial Evolution
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Gravecrawler
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gravecrawler.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Deathmark Prelate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Deathmark Prelate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Deathmark Prelate.Activate(Bot2.Battlefield.Gravecrawler)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Gravecrawler
+Bot1.Graveyard = Llanowar Elves; Artificial Evolution; Black Lotus

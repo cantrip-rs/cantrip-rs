@@ -1,0 +1,66 @@
+# Deathmark Prelate ({2}{B}, {T}, sacrifice a Zombie: destroy target non-Zombie creature, can't be regenerated; sorcery speed). On turn 5 Bot1
+# pays {2}{B} with three Swamps, sacrifices its own Gravecrawler (a Zombie), and destroys Bot2's Memnite. Bot2's Gravecrawler (a Zombie) is
+# refused as the target (CR 602.2b, 701.19c).
+
+[Bot1 Deck]
+Gravecrawler
+Swamp x3
+Black Lotus
+Deathmark Prelate
+Island x8
+
+[Bot2 Deck]
+Mox Jet
+Gravecrawler
+Memnite
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Deathmark Prelate.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Deathmark Prelate.Activate(Bot2.Battlefield.Gravecrawler)
+Bot1.Battlefield.Deathmark Prelate.Activate(Bot2.Battlefield.Memnite)
+Bot1.Choose(Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Gravecrawler.Power = 2
+Bot1.Battlefield.Gravecrawler = (absent)
+Bot1.Battlefield.Deathmark Prelate.Tapped = true

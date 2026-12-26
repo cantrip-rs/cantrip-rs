@@ -1,0 +1,8 @@
+{
+  "name": "Deathmark Prelate",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{2}{B}, {T}, Sacrifice a Zombie: Destroy target non-Zombie creature. It can't be regenerated. Activate only as a sorcery."
+}
