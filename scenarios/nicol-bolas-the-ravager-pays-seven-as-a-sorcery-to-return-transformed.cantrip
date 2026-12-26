@@ -1,0 +1,43 @@
+# {4}{U}{B}{R}, only as a sorcery: refused in Bot1's upkeep. In the main phase Bot1 pays with one blue and one black mana: Nicol Bolas is
+# exiled and returns as the Arisen with 7 loyalty (CR 712.11a), and his back face makes nobody discard.
+
+[Bot1 Deck]
+Black Lotus x3
+Show and Tell
+Omniscience
+Nicol Bolas, the Ravager
+Mox Sapphire
+Mox Jet
+Swamp x30
+
+[Bot2 Deck]
+Memnite
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Nicol Bolas, the Ravager.Cast(Ability: Without paying)
+Bot2.Choose(Memnite)
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Nicol Bolas, the Ravager.Activate(Ability: Exile Nicol Bolas)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nicol Bolas, the Ravager.Activate(Ability: Exile Nicol Bolas)
+
+[Expect]
+Bot1.Battlefield.Nicol Bolas, the Arisen.Counters.Loyalty = 7
+Bot1.Battlefield.Nicol Bolas, the Arisen.Types = Planeswalker
+Bot1.Battlefield.Nicol Bolas, the Ravager = (absent)
+Bot2.Graveyard = Memnite
+Exile.Count = 0
