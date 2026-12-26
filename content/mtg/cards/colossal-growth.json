@@ -1,0 +1,6 @@
+{
+  "name": "Colossal Growth",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\nTarget creature gets +3/+3 until end of turn. If this spell was kicked, instead that creature gets +4/+4 and gains trample and haste until end of turn."
+}

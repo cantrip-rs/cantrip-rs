@@ -1,0 +1,46 @@
+# Colossal Growth cast with its kicker {R}, three mana in all, on a Phyrexian Walker 0/3 cast this turn: a 4/7 with trample
+# and haste. It attacks at once, Bot2's Ornithopter 0/2 blocks, and the 2 damage left over go to Bot2. On turn 4 the Walker
+# is 0/3 without keywords again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Colossal Growth
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Colossal Growth.Cast(Kicked: 1; Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = 4
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 7
+? Bot1.Battlefield.Phyrexian Walker.Keywords = Haste; Trample
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot2.Block(Ornithopter > Phyrexian Walker)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Phyrexian Walker.Keywords = (absent)
+Bot2.Graveyard = Ornithopter

@@ -1,0 +1,39 @@
+# Colossal Growth {1}{G} with four mana but no red for its kicker {R}, so the kicked cast can't be paid. Cast unkicked from
+# the same pool on Bot2's Phyrexian Walker 0/3, it makes it a 3/6 without keywords; Bot1's own Walker stays 0/3. On turn 4
+# Bot2's Walker is 0/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Colossal Growth
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Colossal Growth.Cast(Kicked: 1; Bot2.Battlefield.Phyrexian Walker)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Colossal Growth.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana = {U}{U}
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = 3
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 6
+? Bot2.Battlefield.Phyrexian Walker.Keywords = (absent)
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
