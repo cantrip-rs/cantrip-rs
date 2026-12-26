@@ -1,0 +1,48 @@
+# Tamiyo, the Moon Sage's -2 on turn 5: a card for each tapped creature Bot2 controls. Two Memnites are tapped from attacking on turn 4; its untapped
+# Ornithopter and its tapped Mox don't count, nor does Bot1's own tapped Memnite.
+
+[Bot1 Deck]
+Black Lotus x2
+Tamiyo, the Moon Sage
+Memnite
+Plains x3
+Plains x40
+
+[Bot2 Deck]
+Memnite x2
+Ornithopter
+Mox Ruby
+Sol Ring
+Island x2
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tamiyo, the Moon Sage.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot1.Block(Count: 0)
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+? Bot1.Library.Count = 38
+Bot1.Battlefield.Tamiyo, the Moon Sage.Activate(Bot2; Ability: Draw a card for each)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 36
+Bot1.Battlefield.Tamiyo, the Moon Sage.Counters.Loyalty = 2

@@ -1,0 +1,37 @@
+# Tamiyo, the Moon Sage's +1: tap target permanent, Bot2's Sol Ring; it doesn't untap in Bot2's untap step of turn 4, and does on turn 6.
+
+[Bot1 Deck]
+Black Lotus x2
+Tamiyo, the Moon Sage
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Mox Ruby
+Sol Ring
+Island x5
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tamiyo, the Moon Sage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tamiyo, the Moon Sage.Activate(Bot2.Battlefield.Sol Ring; Ability: Tap target permanent)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Sol Ring.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Sol Ring.Tapped = true
+? Bot2.Battlefield.Mox Ruby.Tapped = false
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Tamiyo, the Moon Sage.Counters.Loyalty = 5
