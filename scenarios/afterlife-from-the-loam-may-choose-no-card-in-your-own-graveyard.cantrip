@@ -1,0 +1,49 @@
+# "Up to one target creature card" for each player (CR 115.6): Bot1 chooses none in its own graveyard, where Grizzly Bears lies, and takes
+# Bot2's Hill Giant, which is a Zombie under Bot1's control and Bot2's card when it dies.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Thought Scour
+Black Lotus
+Black Lotus
+Afterlife from the Loam
+Lightning Bolt
+Island
+Swamp
+Grizzly Bears
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Afterlife from the Loam.Cast(Delve: 2)
+Bot1.Target()
+Bot1.Target(Bot2.Graveyard.Hill Giant)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Subtypes = Giant; Zombie
+? Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Hill Giant)
+[T1 Bot1.End]
+
+? Bot2.Graveyard = Hill Giant; Island
+? Bot1.Graveyard = Lightning Bolt; Afterlife from the Loam; Black Lotus; Black Lotus; Thought Scour; Grizzly Bears
+
+[Expect]
+Stack.Count = 0

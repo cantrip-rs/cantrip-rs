@@ -1,0 +1,43 @@
+# "Zombies" is a word of the spell's text (CR 612.2): with Artificial Evolution changing Zombie to Elf on the stack, Bot1's Grizzly Bears
+# enters as a Bear and an Elf.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Thought Scour
+Black Lotus
+Black Lotus
+Afterlife from the Loam
+Artificial Evolution
+Swamp
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Afterlife from the Loam.Cast(Delve: 1)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Choose(Close mana window)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Afterlife from the Loam)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Elf
+
+[Expect]
+Stack.Count = 0
