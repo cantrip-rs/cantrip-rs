@@ -1,0 +1,41 @@
+# Hunted Troll's trigger targets one opponent (CR 115.1): in a game of three Bot1 chooses Bot3, who creates four 1/1
+# blue Faeries with flying, and Bot2 creates none.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Hunted Troll
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hunted Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot3.Battlefield.Faerie Token#4.Power = 1
+Bot3.Battlefield.Faerie Token#4.Toughness = 1
+Bot3.Battlefield.Faerie Token#4.Colors = Blue
+Bot3.Battlefield.Faerie Token#4.Keywords = Flying
+Bot3.Battlefield.Faerie Token#5 = (absent)
+Bot2.Battlefield.Faerie Token = (absent)

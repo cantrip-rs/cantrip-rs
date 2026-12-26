@@ -1,0 +1,8 @@
+{
+  "name": "Hunted Troll",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Troll Warrior",
+  "power": 8,
+  "toughness": 4,
+  "oracleText": "When this creature enters, target opponent creates four 1/1 blue Faerie creature tokens with flying.\n{G}: Regenerate this creature."
+}
