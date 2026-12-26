@@ -1,0 +1,52 @@
+# Infinite Reflection enchants a Walking Ballista. Another one, cast with X 2, enters as a copy of it, and the text it has
+# from the copy effect has an X of 0, whatever was chosen for its own (CR 107.3j): it has no counters and dies (CR
+# 704.5f).
+
+[Variant]
+Bot1: hand 15; maximum 30
+
+[Bot1 Deck]
+Gleemox x12
+Walking Ballista x2
+Infinite Reflection
+Island x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Infinite Reflection.Cast(Bot1.Battlefield.Walking Ballista)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Walking Ballista
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Infinite Reflection.AttachedTo = Walking Ballista

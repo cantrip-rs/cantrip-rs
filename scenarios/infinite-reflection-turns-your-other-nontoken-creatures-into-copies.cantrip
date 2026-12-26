@@ -1,0 +1,85 @@
+# Infinite Reflection enters attached to Elvish Visionary: Memnite becomes a copy of it and enters nothing, so draws
+# nothing; the Goblin tokens don't, nor Bot2's Memnite. Bear Cub cast afterwards enters as a copy (CR 614.1c), and draws a
+# card for that; a Goblin token created then is a Goblin, the Memnite Bot2 casts then is a Memnite, and an Island entering
+# triggers nothing.
+
+[Variant]
+Bot1: hand 20; maximum 30
+
+[Bot1 Deck]
+Gleemox x14
+Elvish Visionary
+Memnite
+Dragon Fodder x2
+Infinite Reflection
+Bear Cub
+Island x25
+
+[Bot2 Deck]
+Memnite x2
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Infinite Reflection.Cast(Bot1.Battlefield.Elvish Visionary)
+[Bot1.Main2]
+? Bot1.Battlefield.Elvish Visionary#2.ManaValue = 2
+? Bot1.Battlefield.Elvish Visionary#3 = (absent)
+? Bot1.Battlefield.Goblin Token#2.ManaValue = 0
+? Bot1.Battlefield.Goblin Token#3 = (absent)
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+[Bot1.End]
+? Bot1.Battlefield.Elvish Visionary#3.ManaValue = 2
+? Bot1.Battlefield.Elvish Visionary#4 = (absent)
+? Bot1.Hand.Count = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+[Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Goblin Token#4.ManaValue = 0
+Bot1.Battlefield.Goblin Token#5 = (absent)
+Bot1.Battlefield.Elvish Visionary#3.ManaValue = 2
+Bot1.Battlefield.Elvish Visionary#4 = (absent)
+Bot2.Battlefield.Memnite#2.ManaValue = 0
+Bot2.Battlefield.Memnite#3 = (absent)
