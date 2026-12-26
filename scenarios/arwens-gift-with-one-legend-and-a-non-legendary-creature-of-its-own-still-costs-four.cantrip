@@ -1,0 +1,38 @@
+# Arwen's Gift: Bot1 controls one legendary creature (Aunt May) and a non-legendary Ornithopter. Only the legendary creature counts, so the
+# spell still costs four. Bot1's second Black Lotus gives three blue, which is not enough, so the cast is not offered.
+
+[Bot1 Deck]
+Ornithopter
+Black Lotus
+Black Lotus
+Aunt May
+Arwen's Gift
+Island x3
+Lightning Bolt
+Forest
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aunt May.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Arwen's Gift.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 4

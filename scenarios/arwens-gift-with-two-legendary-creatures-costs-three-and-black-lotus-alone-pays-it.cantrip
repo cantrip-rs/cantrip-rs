@@ -1,0 +1,45 @@
+# Arwen's Gift: Bot1 controls Aunt May and Basri, Tomorrow's Champion (two legendary creatures), so the spell costs {2}{U}.
+# Black Lotus blue (3) pays it alone, with no land left over. Scry 2 looks at Ornithopter and Forest; Forest goes on top, Ornithopter to the bottom.
+
+[Bot1 Deck]
+Plains
+Aunt May
+Basri, Tomorrow's Champion
+Arwen's Gift
+Black Lotus
+Island x2
+Lightning Bolt
+Ornithopter
+Forest
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aunt May.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Basri, Tomorrow's Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arwen's Gift.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Ornithopter)
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Library.Top = Island
