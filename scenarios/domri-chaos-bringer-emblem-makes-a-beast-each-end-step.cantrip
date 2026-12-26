@@ -1,0 +1,35 @@
+# -8: an emblem that makes a 4/4 red and green Beast with trample at the beginning of each end step, the opponents' too. Show and Tell puts
+# Omniscience onto the battlefield, so spells from hand are free. Vorinclex, Monstrous Raider doubles his starting loyalty: ten. By turn 3
+# there are two.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Domri, Chaos Bringer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Domri, Chaos Bringer.Cast(Ability: Without paying)
+Bot1.Battlefield.Domri, Chaos Bringer.Activate(Ability: emblem)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Emblems = Domri, Chaos Bringer emblem
+Bot1.Battlefield.Beast Token#2.Tapped = false
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Beast Token#1.Power = 4
+Bot1.Battlefield.Beast Token#1.Keywords = Trample
+Bot1.Battlefield.Beast Token#1.Colors = Green; Red
+Bot1.Battlefield.Domri, Chaos Bringer.Counters.Loyalty = 2

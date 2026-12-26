@@ -1,0 +1,38 @@
+# Riot comes with the mana, not with the turn. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. The {R}
+# goes into Shock, which is no creature spell; Grizzly Bears, cast free the same turn, enters with no riot: nothing is asked and it has no
+# counter.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Domri, Chaos Bringer
+Shock
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Domri, Chaos Bringer.Cast(Ability: Without paying)
+Bot1.Battlefield.Domri, Chaos Bringer.Activate(Ability: +1)
+Bot1.Colors(Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Grizzly Bears.Riot = (absent)
+Bot1.Battlefield.Domri, Chaos Bringer.Counters.Loyalty = 6

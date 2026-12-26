@@ -1,0 +1,40 @@
+# -3: of the top four cards, up to two creature cards to your hand, the rest on the bottom (CR 701.20a). Show and Tell puts Omniscience onto
+# the battlefield, so spells from hand are free. Three of the four are creature cards; Llanowar Elves is the fifth. The two taken are
+# revealed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Domri, Chaos Bringer
+Island
+Island
+Island
+Grizzly Bears
+Hill Giant
+Shock
+Serra Angel
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Domri, Chaos Bringer.Cast(Ability: Without paying)
+Bot1.Battlefield.Domri, Chaos Bringer.Activate(Ability: Look at the top four)
+! Bot1.Choose(Llanowar Elves)
+! Bot1.Choose(Shock)
+! Bot1.Choose(Grizzly Bears; Hill Giant; Serra Angel)
+Bot1.Choose(Grizzly Bears; Serra Angel)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Grizzly Bears; Serra Angel
+Bot1.Revealed = Grizzly Bears; Serra Angel
+Bot1.Battlefield.Domri, Chaos Bringer.Counters.Loyalty = 2

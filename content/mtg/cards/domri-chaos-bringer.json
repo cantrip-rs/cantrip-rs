@@ -1,0 +1,7 @@
+{
+  "name": "Domri, Chaos Bringer",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Planeswalker — Domri",
+  "loyalty": 5,
+  "oracleText": "+1: Add {R} or {G}. If that mana is spent on a creature spell, it gains riot. (It enters with your choice of a +1/+1 counter or haste.)\n−3: Look at the top four cards of your library. You may reveal up to two creature cards from among them and put them into your hand. Put the rest on the bottom of your library in a random order.\n−8: You get an emblem with \"At the beginning of each end step, create a 4/4 red and green Beast creature token with trample.\""
+}

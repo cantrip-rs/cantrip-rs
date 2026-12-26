@@ -1,0 +1,47 @@
+# +1: add {R} or {G}; a creature spell that mana is spent on gains riot, and its controller chooses a +1/+1 counter or haste as it enters
+# (CR 702.136a, 106.6). Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. On turn 1 Mons's Goblin Raiders
+# is cast with it and given haste: it attacks. On turn 3 Llanowar Elves, cast with {G}, gets the counter.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Domri, Chaos Bringer
+Mons's Goblin Raiders
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Domri, Chaos Bringer.Cast(Ability: Without paying)
+Bot1.Battlefield.Domri, Chaos Bringer.Activate(Ability: +1)
+Bot1.Colors(Red)
+? Bot1.Mana = {R} (GainsRiot)
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Haste)
+Bot1.Attack(Mons's Goblin Raiders)
+[T3 Bot1.Main1]
+? Bot2.Life = 19
+Bot1.Battlefield.Domri, Chaos Bringer.Activate(Ability: +1)
+! Bot1.Colors(Blue)
+Bot1.Colors(Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(+1/+1 counter)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Domri, Chaos Bringer.Counters.Loyalty = 7
