@@ -19,11 +19,6 @@ fn you_put_counters_on_a_permanent_or_player(_: &dyn Query, me: &Asker, event: &
     }
 }
 
-/// "Target opponent, creature an opponent controls, or planeswalker an opponent controls" (CR 115.1, 109.5).
-fn opponent_or_their_creature_or_planeswalker(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    (targets::OPPONENT.filter)(q, asker, t) || (targets::CREATURE_OR_PLANESWALKER_AN_OPPONENT_CONTROLS.filter)(q, asker, t)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask(EventMask::COUNTERS.0 | EventMask::PLAYER_COUNTERS.0), you_put_counters_on_a_permanent_or_player),
@@ -31,6 +26,6 @@ pub static CARD: CardDef = CardDef {
         "Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.",
     )
     .sums_per_subject()
-    .targets(&[target(opponent_or_their_creature_or_planeswalker)])],
+    .targets(&[targets::OPPONENT_OR_THEIR_CREATURE_OR_PLANESWALKER])],
     ..oracle::ALL_WILL_BE_ONE
 };

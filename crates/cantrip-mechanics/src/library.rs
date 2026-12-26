@@ -2289,6 +2289,17 @@ pub fn instant_or_sorcery_card(q: &dyn Query, card: ObjectId) -> bool {
     chars.is(CardType::Instant) || chars.is(CardType::Sorcery)
 }
 
+/// "The total number of instant and sorcery cards you own in exile and in your graveyard" (CR 108.3, 404.1): `player`'s, as they are
+/// now; an exiled card face down has no type to count (CR 406.3a), and a token or a copy is no card. Beacon Bolt and Ral, Izzet
+/// Viceroy print it.
+pub fn instants_and_sorceries_owned_in_exile_and_graveyard(q: &dyn Query, player: PlayerId) -> usize {
+    [Zone::exile(player), Zone::graveyard(player)]
+        .into_iter()
+        .flat_map(|zone| q.state().zone(zone).iter())
+        .filter(|&&card| q.obj(card).is_card() && instant_or_sorcery_card(q, card))
+        .count()
+}
+
 /// "An instant or sorcery spell" from the top of a library (CR 601.3), for a `PlayRule::LibraryTopSpells`: `instant_or_sorcery_card` of the
 /// card as the spell it would be, each face judged on its own (CR 716.3a), so the Adventure of an Adventurer on top is one and its creature
 /// face is not. Johann, Apprentice Sorcerer and Melek, Izzet Paragon print it.
