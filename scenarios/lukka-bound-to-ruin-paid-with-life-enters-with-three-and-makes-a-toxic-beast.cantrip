@@ -1,0 +1,40 @@
+# Lukka, Bound to Ruin is compleated: with 2 life paid for {R/G/P} he enters with two fewer loyalty counters, 3. "-1:
+# Create a 3/3 green Phyrexian Beast creature token with toxic 1." It deals 3 combat damage and gives Bot2 a poison
+# counter.
+
+[Bot1 Deck]
+Lukka, Bound to Ruin
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lukka, Bound to Ruin.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Battlefield.Lukka, Bound to Ruin.Counters.Loyalty = 3
+Bot1.Battlefield.Lukka, Bound to Ruin.Activate(Ability: Create a 3/3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Beast Token.Power = 3
+? Bot1.Battlefield.Phyrexian Beast Token.Toughness = 3
+? Bot1.Battlefield.Phyrexian Beast Token.Colors = Green
+? Bot1.Battlefield.Phyrexian Beast Token.Subtypes = Beast; Phyrexian
+[T3 Bot1.Main1]
+Bot1.Attack(Phyrexian Beast Token > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Lukka, Bound to Ruin.Counters.Loyalty = 2
+Bot2.Life = 17
+Bot2.Poison = 1
+Stack.Count = 0

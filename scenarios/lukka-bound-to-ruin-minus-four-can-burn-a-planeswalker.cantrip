@@ -1,0 +1,52 @@
+# Lukka, Bound to Ruin's "-4" with Craw Wurm, the greatest of Bot1's creatures: 6 damage, 4 to Bot2's Liliana Vess, who
+# has 5 loyalty, and 2 to Bot2's Trained Armodon.
+
+[Bot1 Deck]
+Lukka, Bound to Ruin
+Black Lotus x4
+Craw Wurm
+Llanowar Elves
+Island x16
+
+[Bot2 Deck]
+Liliana Vess
+Black Lotus x3
+Trained Armodon
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lukka, Bound to Ruin.Cast
+Bot1.Modes()
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Craw Wurm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Liliana Vess.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lukka, Bound to Ruin.Activate(Ability: divided)
+Bot1.Divide(Liliana Vess: 4; Trained Armodon: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lukka, Bound to Ruin.Counters.Loyalty = 1
+Bot2.Battlefield.Liliana Vess.Counters.Loyalty = 1
+Bot2.Battlefield.Trained Armodon.Damage = 2
+Stack.Count = 0

@@ -1,0 +1,34 @@
+# Lukka, Bound to Ruin's "-4" while Bot1 controls no creature: X is 0, so no target can be chosen, and Bot2's Llanowar
+# Elves live.
+
+[Bot1 Deck]
+Lukka, Bound to Ruin
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Black Lotus
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lukka, Bound to Ruin.Cast
+Bot1.Modes()
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lukka, Bound to Ruin.Activate(Ability: divided)
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lukka, Bound to Ruin.Counters.Loyalty = 1
+Bot2.Battlefield = Llanowar Elves
+Stack.Count = 0
