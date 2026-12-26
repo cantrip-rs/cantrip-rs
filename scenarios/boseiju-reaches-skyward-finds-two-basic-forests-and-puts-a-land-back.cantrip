@@ -1,0 +1,77 @@
+# Boseiju Reaches Skyward. I finds up to two basic Forest cards, a Snow-Covered Forest among them (CR 205.3i,
+# 205.4a), reveals them and puts them into the hand: not Dryad Arbor, a Forest that isn't basic, not another basic
+# land and not three. II puts a land card of its controller's graveyard on top of the library: not a card that isn't
+# a land, nor a land in another graveyard. III returns it as Branch of Boseiju, a 0/0 with reach and +1/+1 for each
+# land you control.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Boseiju Reaches Skyward
+Strip Mine
+Strip Mine
+Memnite
+Memnite
+Memnite
+Forest
+Snow-Covered Forest
+Dryad Arbor
+Plains
+Forest
+Island x12
+
+[Bot2 Deck]
+Forest
+Swamp
+Swamp
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Boseiju Reaches Skyward.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Dryad Arbor)
+! Bot1.Search(Plains)
+! Bot1.Search(Forest; Forest; Snow-Covered Forest)
+Bot1.Search(Forest; Snow-Covered Forest)
+? Bot1.Revealed = Forest; Snow-Covered Forest
+? Bot1.Shuffles = 1
+? Bot1.Hand.Count = 6
+Bot1.Hand.Strip Mine.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Target(Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Forest)
+Bot1.Target(Strip Mine)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Strip Mine
+? Bot1.Graveyard = Black Lotus
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Branch of Boseiju.Power = 1
+Bot1.Hand.Snow-Covered Forest.Play
+
+[Expect]
+Bot1.Battlefield.Branch of Boseiju.Power = 2
+Bot1.Battlefield.Branch of Boseiju.Toughness = 2
+Bot1.Battlefield.Branch of Boseiju.Keywords = Reach
+Bot1.Battlefield.Branch of Boseiju.Transformed = true
