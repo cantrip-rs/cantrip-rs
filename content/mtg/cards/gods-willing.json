@@ -1,0 +1,6 @@
+{
+  "name": "Gods Willing",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Target creature you control gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)\nScry 1."
+}

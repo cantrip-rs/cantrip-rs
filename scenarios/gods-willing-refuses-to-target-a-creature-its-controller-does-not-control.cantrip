@@ -1,0 +1,41 @@
+# Gods Willing: its target is a creature its controller controls, so Bot2's Grizzly Bears cannot be chosen. Bot1 pays {W} with
+# Black Lotus white and the cast is refused; Gods Willing stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Gods Willing
+Plains
+Island x4
+Lightning Bolt
+Mountain
+Forest
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Gods Willing.Cast(Grizzly Bears)
+? Bot1.Hand.Count = 6
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Black Lotus
