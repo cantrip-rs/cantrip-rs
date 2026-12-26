@@ -1,0 +1,55 @@
+# Goblin Marshal: "Echo {4}{R}{R}." Cast on turn 1 for six mana, its enters trigger makes two Goblin tokens. At Bot1's turn 3 upkeep the echo is
+# declined, so the Marshal is sacrificed; it dies, and its dies trigger makes two more Goblin tokens. The graveyard holds the spent Black Lotus and the Marshal (two cards).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Goblin Marshal
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Goblin Marshal = (absent)
+Bot1.Battlefield.Goblin Token#3.Power = 1
+Bot1.Battlefield.Goblin Token#4.Power = 1
+Bot1.Battlefield.Goblin Token#5 = (absent)
