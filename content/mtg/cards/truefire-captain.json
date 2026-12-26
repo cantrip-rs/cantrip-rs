@@ -1,0 +1,8 @@
+{
+  "name": "Truefire Captain",
+  "manaCost": "{R}{R}{W}{W}",
+  "type": "Creature — Human Knight",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\nWhenever this creature is dealt damage, it deals that much damage to target player."
+}

@@ -1,0 +1,49 @@
+# Mentor (CR 702.134a) on Truefire Captain (4/3): on turn 5 it attacks with an Ornithopter (power 0), and its mentor trigger puts a +1/+1 counter
+# on the Ornithopter, the attacker of lesser power, so it deals 1. The Captain deals 4 and Bot2 goes from 20 to 15.
+# Turn 3 casts the Captain for RRWW from two Moxen and two basic lands, leaving the pool empty.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Truefire Captain
+Ornithopter
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Truefire Captain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Truefire Captain > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Truefire Captain.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Power = 1
+
+[Expect]
+Bot2.Life = 15
