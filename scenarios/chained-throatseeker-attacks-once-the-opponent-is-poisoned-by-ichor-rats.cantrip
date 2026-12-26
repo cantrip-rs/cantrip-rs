@@ -1,0 +1,62 @@
+# Ichor Rats (turn 3) gives each player a poison counter, so Bot2 is poisoned. Chained Throatseeker (cast on turn 5 for six
+# mana) can then attack on turn 7. Its 5 infect damage into the empty board is five more poison: Bot2 ends at 6 poison, 20 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Ichor Rats
+Swamp
+Chained Throatseeker
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Chained Throatseeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Chained Throatseeker > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 6
+Bot2.Life = 20
+Bot1.Poison = 1

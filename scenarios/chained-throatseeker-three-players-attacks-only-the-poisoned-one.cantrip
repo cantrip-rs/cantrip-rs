@@ -1,0 +1,35 @@
+# Chained Throatseeker with three players: Bot1's Blighted Agent has poisoned Bot2 and not Bot3. The Throatseeker can't attack
+# Bot3, though another opponent is poisoned, and can attack Bot2 (CR 508.1c, 508.5).
+
+[Bot1 Deck]
+Black Lotus x3
+Blighted Agent
+Chained Throatseeker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blighted Agent.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chained Throatseeker.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Blighted Agent > Bot2)
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Chained Throatseeker > Bot3)
+Bot1.Attack(Chained Throatseeker > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 6
+Bot3.Poison = 0
+Bot3.Life = 20

@@ -1,0 +1,62 @@
+# Chained Throatseeker {5}{U} (5/5 infect) can't attack unless the defending player is poisoned. Bot1 casts it on turn 5 with
+# three Swamps and three Moxen (six mana, blue from Mox Sapphire). Bot2 has no poison, so the attack on turn 7 is refused. An
+# Ornithopter (cost 0, 0/2 flying) is the second attacker, so the declare-attackers step is offered at all.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Swamp
+Chained Throatseeker
+Swamp
+Swamp
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Chained Throatseeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Chained Throatseeker > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Poison = 0
+Bot1.Battlefield.Chained Throatseeker.Power = 5
