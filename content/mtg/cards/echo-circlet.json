@@ -1,0 +1,6 @@
+{
+  "name": "Echo Circlet",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature can block an additional creature each combat.\nEquip {1}"
+}

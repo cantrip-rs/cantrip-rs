@@ -1,0 +1,78 @@
+# Boots of Speed ({R}, Equip {1}) gives the equipped creature +1/+0 and haste (CR 613.4c, 613.1f). Turn 3: one Black Lotus makes
+# RRR for the cast and the equip; Memnite (cast turn 1) is 2/1 with haste and attacks for 2 (Bot2 20 to 18). Turn 5: Elvish Mystic is
+# cast the turn it attacks, so only haste lets it attack. The Boots move to it: 2/1 with haste, hitting for 2 (18 to 16); Memnite is
+# back to 1/1 with no keywords.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Boots of Speed
+Memnite
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Boots of Speed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Boots of Speed.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Boots of Speed.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Keywords = Haste
+Bot1.Attack(Elvish Mystic > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Elvish Mystic.Power = 2
+Bot1.Battlefield.Elvish Mystic.Toughness = 1
+Bot1.Battlefield.Elvish Mystic.Keywords = Haste

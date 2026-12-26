@@ -1,0 +1,76 @@
+# Crystal Slipper ({1}{R}, Equip {1}) gives the equipped creature +1/+0 and haste (CR 613.4c, 613.1f). Turn 3: one Black Lotus makes
+# RRR: two pay the {1}{R} cast, one pays the equip; Memnite is 2/1 with haste and attacks for 2 (Bot2 20 to 18). Turn 5: Elvish Mystic
+# is cast that turn and attacks only because the Slipper gives it haste; it is 2/1 and hits for 2 (18 to 16). Memnite is then 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Crystal Slipper
+Memnite
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crystal Slipper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Crystal Slipper.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Crystal Slipper.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Keywords = Haste
+Bot1.Attack(Elvish Mystic > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Elvish Mystic.Power = 2
+Bot1.Battlefield.Elvish Mystic.Toughness = 1
+Bot1.Battlefield.Elvish Mystic.Keywords = Haste

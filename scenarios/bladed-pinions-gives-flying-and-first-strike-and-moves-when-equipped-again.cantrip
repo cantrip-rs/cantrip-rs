@@ -1,0 +1,74 @@
+# Bladed Pinions ({2}, Equip {2}) gives the equipped creature flying and first strike, and no power or toughness. Turn 3:
+# Memnite attacks. Bot2's Memnite may not block it, since it flies (CR 702.9b); Flying Men (1/1, flying) blocks, takes its
+# damage first and dies without striking back (CR 702.7b). Turn 5: the Pinions move to Elvish Mystic, and Memnite has no
+# keywords.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Bladed Pinions
+Memnite
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Flying Men
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flying Men.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bladed Pinions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bladed Pinions.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike; Flying
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+Bot2.Block(Flying Men > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Flying Men
+? Bot1.Battlefield.Memnite.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Bladed Pinions.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Bot1.Battlefield.Elvish Mystic.Toughness = 1
+? Bot1.Battlefield.Elvish Mystic.Keywords = FirstStrike; Flying

@@ -821,6 +821,18 @@ pub fn have_double_strike_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut
     chars.keywords = chars.keywords.with(Keyword::DoubleStrike).with(Keyword::Haste);
 }
 
+/// "... has trample and haste" (CR 702.19, 702.10, layer 6) as a static ability's `StaticDef::apply`: both in the one layer-6
+/// effect. Cori-Steel Cutter, Frostcliff Siege, Hero's Heirloom and Ulvenwald Oddity print it.
+pub fn have_trample_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Trample).with(Keyword::Haste);
+}
+
+/// "... has vigilance, trample, and haste" (CR 702.20, 702.19, 702.10, layer 6) as a static ability's `StaticDef::apply`: all
+/// three in the one layer-6 effect. Haunted Cloak and Mabel, Heir to Cragflame print it.
+pub fn have_vigilance_trample_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Trample).with(Keyword::Haste);
+}
+
 /// "... has flying, menace and haste" (CR 702.9, 702.111, 702.10, layer 6). K'Vort-Class Raider's 4+ striation prints
 /// it.
 pub fn have_flying_menace_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
