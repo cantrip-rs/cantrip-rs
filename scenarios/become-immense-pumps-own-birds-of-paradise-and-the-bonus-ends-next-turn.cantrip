@@ -1,0 +1,60 @@
+# Become Immense: "Target creature gets +6/+6 until end of turn." (CR 611.2a). Bot1's own Birds of Paradise (0/1) is the target:
+# with ten cards in the graveyard and five of them delved, the Forest pays the {G}. The Birds is 6/7 on turn 3 and 0/1 again on
+# turn 4, and Bot2's Llanowar Elves, which is not targeted, is unchanged.
+
+[Bot1 Deck]
+Forest
+Birds of Paradise
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Become Immense
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Become Immense.Cast(Birds of Paradise; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Birds of Paradise.Power = 6
+? Bot1.Battlefield.Birds of Paradise.Toughness = 7
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Birds of Paradise.Power = 0
+? Bot1.Battlefield.Birds of Paradise.Toughness = 1
+
+[Expect]
+Bot1.Battlefield = Forest; Birds of Paradise
+Exile.Count = 5
