@@ -1,0 +1,8 @@
+{
+  "name": "Kadena, Slinking Sorcerer",
+  "manaCost": "{1}{B}{G}{U}",
+  "type": "Legendary Creature — Snake Wizard Sorcerer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "The first face-down creature spell you cast each turn costs {3} less to cast.\nWhenever a face-down creature you control enters, draw a card."
+}

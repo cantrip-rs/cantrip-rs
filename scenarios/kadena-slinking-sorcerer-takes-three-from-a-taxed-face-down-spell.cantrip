@@ -1,0 +1,44 @@
+# Kadena, Slinking Sorcerer: "The first face-down creature spell you cast each turn costs {3} less to cast." With Sphere of
+# Resistance the face-down Zombie Cutthroat costs {3} plus {1}, less {3}: {1} is left to pay (CR 601.2f).
+
+[Bot1 Deck]
+Kadena, Slinking Sorcerer
+Zombie Cutthroat
+Sphere of Resistance
+Mox Jet
+Mox Emerald
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kadena, Slinking Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sphere of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield..FaceDownName = Zombie Cutthroat

@@ -1,0 +1,62 @@
+# Kadena, Slinking Sorcerer: "you cast" and "you control". Bot2 with two mana can't cast Spined Basher face down; with three it
+# does, and Bot1 draws nothing. Then Bot1 puts the top card of its library onto the battlefield face down with Reality Shift
+# (CR 701.40a): a face-down creature Bot1 controls enters, whatever put it there, and Bot1 draws.
+
+[Bot1 Deck]
+Kadena, Slinking Sorcerer
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Memnite
+Reality Shift
+Island x3
+Ornithopter
+Forest
+Island x9
+
+[Bot2 Deck]
+Spined Basher
+Black Lotus
+Mox Jet
+Swamp x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kadena, Slinking Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+! Bot2.Hand.Spined Basher.Cast(Ability: Morph; Mana: short)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Spined Basher.Cast(Ability: Morph)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield..FaceDown = true
+? Bot1.Library.Count = 13
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 12
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reality Shift.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield..FaceDown = true
+Bot1.Library.Count = 10
