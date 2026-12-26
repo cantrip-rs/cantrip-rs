@@ -1,0 +1,108 @@
+# Nantuko Calmer {2}{G}{G}, 2/3: "{G}, {T}, Sacrifice this creature: Destroy target enchantment" (CR 602.2, 701.8a, 701.21a) and
+# threshold +1/+1 (CR 207.2c, 613.4c). Opt is cast on turn 3, so the graveyard is seven and the Calmer is 3/4 on turn 5. Bot2
+# casts Ghostly Prison on turn 6; on turn 7 the Calmer's ability, paid with a Forest, sacrifices the Calmer to destroy it. Both
+# are gone, and the graveyard is eight (the seven plus the Calmer).
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Opt
+Nantuko Calmer
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Island
+Forest
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Plains
+Island
+Island
+Ghostly Prison
+Island
+Island
+Island
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nantuko Calmer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nantuko Calmer.Power = 3
+? Bot1.Battlefield.Nantuko Calmer.Toughness = 4
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Ghostly Prison.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Nantuko Calmer.Activate(Bot2.Battlefield.Ghostly Prison)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ghostly Prison = (absent)
+? Bot1.Battlefield.Nantuko Calmer = (absent)
+? Bot1.Graveyard.Count = 8
