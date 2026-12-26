@@ -1655,6 +1655,10 @@ pub trait Game: Query {
     /// it (CR 301.5c, 702.16c-d), an Aura what its enchant ability allows (CR 702.5a). Judged without targeting. A choice of
     /// what to attach to offers only these: "it can't try to attach to a creature it can't legally be attached to".
     fn can_attach(&self, attachment: ObjectId, host: ObjectId) -> bool;
+    /// Whether the Aura `aura`, on the battlefield, could enchant `player` as it is now (CR 303.4, 701.3b, 702.5a, 702.16c): judged
+    /// without targeting, so hexproof does not matter. A choice of the player to attach it to offers only these. Curse of Leeches
+    /// asks it as it transforms.
+    fn can_attach_to_player(&self, aura: ObjectId, player: PlayerId) -> bool;
     /// Returns objects to their owners' hands at once (CR 400.3, 101.4): from the battlefield, a graveyard, exile or
     /// anywhere else, whoever controls them. A token that leaves the battlefield ceases to exist (CR 111.7, 704.5d). Something
     /// that is no longer the object it was is not returned (CR 400.7). The new objects, in order, of those that arrived in a
@@ -2327,6 +2331,10 @@ pub trait Game: Query {
     /// (CR 701.3b) or already is. It becomes a new object with respect to what it is attached to (CR 701.3c, 613.7e).
     /// Returns whether it became attached (`Event::Attached`): "when one or more Equipment become attached this way".
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool;
+    /// Attaches an Aura on the battlefield to a player (CR 701.3a): "attach this Aura to another one of your opponents". Nothing
+    /// happens if it could not enchant them (CR 701.3b) or already does. Returns whether it became attached
+    /// (`Event::Attached`).
+    fn attach_to_player(&mut self, aura: ObjectId, player: PlayerId) -> bool;
     /// `objects` in the order in which they receive the new timestamp they are about to be given together (CR 613.7m), as one
     /// instruction attaches or turns over several permanents: the active player's first, then each other player's in turn
     /// order, each player's in the order they choose, asked only where it could ever matter

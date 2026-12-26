@@ -1,0 +1,48 @@
+# "Then transform any number of Human Werewolves you control." (CR 701.27a): Bot1 transforms both of its Kessig
+# Forgemasters in the upkeep of turn 3. Bot2 casts a Mox on turn 2, so it was day until then (CR 732.2a).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Mountain
+Tovolar, Dire Overlord
+Kessig Forgemaster x2
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tovolar, Dire Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kessig Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kessig Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Upkeep]
+? DayNight = Day
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kessig Forgemaster; Kessig Forgemaster)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Flameheart Werewolf#2.Power = 3
+Bot1.Battlefield.Flameheart Werewolf#3 = (absent)
+Bot1.Battlefield.Kessig Forgemaster = (absent)

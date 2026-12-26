@@ -1,0 +1,76 @@
+# Untamed Pup: "Other Wolves and Werewolves you control have trample." (CR 702.19b, 612.2). Bot2 casts nothing on turn
+# 2, so turn 3 is night and Bot1's Lord of the Ulvenwald, a 3/3 Werewolf, has trample; Bot1's Elvish Mystic does not.
+# Bot2 casts Memnite on turn 4, and on turn 5 it blocks the Lord: 2 damage tramples over. Bot2's Artificial Evolution on
+# turn 6 turns "Wolves" into "Elves" in the Pup's text: the Mystic has trample, Fearless Pup no longer, and the Lord, a
+# Werewolf, still.
+
+[Bot1 Deck]
+Black Lotus
+Hound Tamer
+Mountain
+Mox Emerald
+Kessig Naturalist
+Mox Ruby
+Fearless Pup
+Plains
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island
+Artificial Evolution
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hound Tamer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kessig Naturalist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fearless Pup.Cast
+[T3 Bot1.Main1]
+? DayNight = Night
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of the Ulvenwald.Keywords = Nightbound; Trample
+? Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike; Trample
+? Bot1.Battlefield.Elvish Mystic.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Lord of the Ulvenwald > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Lord of the Ulvenwald)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T6 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Untamed Pup)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Wolf)
+Bot2.Modes(Elf)
+
+[Expect]
+Turn = 6
+DayNight = Night
+Bot1.Battlefield.Elvish Mystic.Keywords = Trample
+Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike
+Bot1.Battlefield.Lord of the Ulvenwald.Keywords = Nightbound; Trample

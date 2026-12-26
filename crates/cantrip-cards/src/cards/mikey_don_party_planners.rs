@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::next_creature_counter;
 use cantrip_mechanics::triggers::ward;
 use cantrip_oracle as oracle;
 
@@ -19,12 +20,6 @@ fn creature_spell_enters(q: &dyn Query, _: &Asker, spell: ObjectId, proposal: &P
         if z.object == spell && z.from.is(ZoneKind::Stack) && z.to.is(ZoneKind::Battlefield) && q.chars(spell).is(CardType::Creature))
 }
 
-fn add_a_counter(_: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
-    if let Proposal::ZoneChange(z) = proposal {
-        z.counters[CounterKind::PlusOne as usize] += 1;
-    }
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[ward::<2>("Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)")],
     // "You may look at the top card of your library any time" (CR 401.2), and "you may play lands and cast Mutant, Ninja, or Turtle
@@ -33,7 +28,7 @@ pub static CARD: CardDef = CardDef {
     granted_replacements: &[granted_replacement(
         ReplacementKind::ZoneChange,
         creature_spell_enters,
-        add_a_counter,
+        next_creature_counter::add_a_counter,
         "enters with an additional +1/+1 counter on it",
     )
     .text("If you cast a creature spell this way, that creature enters with an additional +1/+1 counter on it.")],

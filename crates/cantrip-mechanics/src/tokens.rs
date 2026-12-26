@@ -2132,6 +2132,13 @@ pub fn create_a_wolf(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     Ok(())
 }
 
+/// "Create two 2/2 green Wolf creature tokens" (CR 111.1, 701.7a): both at once, as one event. Tovolar's Huntmaster and Arlinn,
+/// the Pack's Hope print it.
+pub fn create_two_wolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WOLF, 2)?;
+    Ok(())
+}
+
 /// The 1/1 green Squirrel creature token (CR 111.4). Comet, Stellar Pup and The Unbeatable Squirrel Girl make it.
 pub static SQUIRREL: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),

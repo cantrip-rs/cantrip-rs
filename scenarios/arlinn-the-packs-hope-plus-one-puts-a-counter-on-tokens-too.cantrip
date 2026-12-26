@@ -1,0 +1,47 @@
+# "Each creature you control enters with an additional +1/+1 counter on it" is any creature, not only one that was cast
+# (CR 614.1c, 614.12). Dragon Fodder's two Goblin tokens are 2/2. Memnite, on the battlefield before, has no counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Arlinn, the Pack's Hope
+Memnite
+Mountain
+Mox Emerald
+Dragon Fodder
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arlinn, the Pack's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Arlinn, the Pack's Hope.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Goblin Token#2.Power = 2
+Bot1.Battlefield.Goblin Token#3 = (absent)
+Bot1.Battlefield.Goblin Token#1.Power = 2
+Bot1.Battlefield.Goblin Token#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goblin Token#2.Toughness = 2
+Bot1.Battlefield.Goblin Token#2.Counters.PlusOnePlusOne = 1

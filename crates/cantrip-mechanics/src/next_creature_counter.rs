@@ -37,7 +37,9 @@ pub fn spell_enters(_: &dyn Query, _: &Asker, affected: ObjectId, proposal: &Pro
     matches!(proposal, Proposal::ZoneChange(z) if z.object == affected && z.from.is(ZoneKind::Stack) && z.to.is(ZoneKind::Battlefield))
 }
 
-fn add_a_counter(_: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
+/// "Enters with an additional +1/+1 counter on it" (CR 614.1c, 122.6), what the replacement changes: one more +1/+1 counter among
+/// those the permanent enters with. Mikey & Don, Party Planners and Arlinn, the Pack's Hope give it under conditions of their own.
+pub fn add_a_counter(_: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
     if let Proposal::ZoneChange(z) = proposal {
         z.counters[CounterKind::PlusOne as usize] += 1;
     }

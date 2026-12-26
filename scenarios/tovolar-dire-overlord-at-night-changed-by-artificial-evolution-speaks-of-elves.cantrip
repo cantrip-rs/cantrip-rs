@@ -1,0 +1,64 @@
+# Artificial Evolution (CR 612.2) turns "Wolf" into "Elf" in the text of Tovolar, the Midnight Scourge. Bot2 casts
+# nothing on turn 2, so turn 3 is night, and changes Tovolar then. Fearless Pup, a Wolf, can't be the target of the
+# boost now, and Elvish Mystic can: with X = 0 it only gains trample. Both hit Bot2, and Bot1 draws one card, for the
+# Mystic.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mountain
+Tovolar, Dire Overlord
+Elvish Mystic
+Fearless Pup
+Plains x20
+
+[Bot2 Deck]
+Island
+Artificial Evolution
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tovolar, Dire Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Tovolar, the Midnight Scourge)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Wolf)
+Bot2.Modes(Elf)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Tovolar, the Midnight Scourge.Activate(Bot1.Battlefield.Fearless Pup; X: 0)
+Bot1.Battlefield.Tovolar, the Midnight Scourge.Activate(Bot1.Battlefield.Elvish Mystic; X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Keywords = Trample
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Bot1.Hand.Count = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Mystic > Bot2; Fearless Pup > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Hand.Count = 2

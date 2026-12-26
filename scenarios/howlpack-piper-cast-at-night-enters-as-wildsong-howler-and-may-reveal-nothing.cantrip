@@ -1,0 +1,53 @@
+# Wildsong Howler: "Whenever this creature enters or transforms into Wildsong Howler, look at the top six cards of your
+# library. You may reveal a creature card". Into the Night brings day and night into the game on turn 1 and turn 3 is
+# night, so Howlpack Piper cast then enters as the Howler (CR 702.145b) and that triggers. Mox Jet, no creature card,
+# can't be taken, and Bot1 leaves Grizzly Bears too: all six go to the bottom.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Into the Night
+Howlpack Piper
+Forest
+Plains
+Swamp x2
+Grizzly Bears
+Mox Jet
+Island x4
+Mountain
+Plains x9
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Into the Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Howlpack Piper.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Mox Jet | Grizzly Bears; Island; Island; Island; Island)
+Bot1.Arrange(| Grizzly Bears; Mox Jet; Island; Island; Island; Island)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Wildsong Howler.Transformed = true
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 16
+Bot1.Library.Top = Mountain

@@ -1,0 +1,63 @@
+# Untamed Pup at night (CR 613.1f, 702.19, 603.2): Bot1 casts Hound Tamer on turn 1 with Black Lotus. Bot2 casts no spell on turn 2,
+# so turn 3 is night and Hound Tamer transforms into Untamed Pup, 4/4 with Nightbound and Trample. "Other Wolves and Werewolves you
+# control have trample" (CR 613.1f, layer 6): Bot1's Fearless Pup, cast on turn 3 with no trample of its own, has FirstStrike; Trample.
+# Bot2's Fearless Pup, cast on turn 4, is not Bot1's, so it has FirstStrike alone. Untamed Pup attacks on turn 3 for 4 (trample with no
+# blocker), so Bot2 goes to 16. Each spell Bot1 casts is its only spell of its turn, so the night holds (CR 732.2b).
+
+[Bot1 Deck]
+Black Lotus
+Hound Tamer
+Fearless Pup
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Fearless Pup
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hound Tamer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Untamed Pup.Power = 4
+? Bot1.Battlefield.Untamed Pup.Toughness = 4
+? Bot1.Battlefield.Untamed Pup.Keywords = Nightbound; Trample
+? Bot1.Battlefield.Untamed Pup.Transformed = true
+? Bot1.Battlefield.Hound Tamer = (absent)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike; Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Untamed Pup > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Fearless Pup.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+DayNight = Night
+Bot1.Battlefield.Untamed Pup.Power = 4
+Bot1.Battlefield.Untamed Pup.Toughness = 4
+Bot1.Battlefield.Untamed Pup.Keywords = Nightbound; Trample
+Bot1.Battlefield.Untamed Pup.Transformed = true
+Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike; Trample
+Bot2.Battlefield.Fearless Pup.Keywords = FirstStrike
+Bot2.Life = 16

@@ -656,6 +656,27 @@ pub fn other_creatures_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn LayerQ
     so_far.is(CardType::Creature) && other_of_subtype_you_control::<SUBTYPE>(q, source, affected, so_far)
 }
 
+/// "Wolf or Werewolf" (CR 205.3m, 612.2): whether `chars`, as the earlier layers made them, has the creature type Wolf or the
+/// creature type Werewolf, each read through the words of the source's text. The statics below read it as the layers are worked out;
+/// `targets::is_wolf_or_werewolf` asks the same of a permanent as the finished layers made it.
+pub fn wolf_or_werewolf(q: &dyn LayerQuery, source: ObjectId, chars: &Chars) -> bool {
+    let words = q.words(source);
+    chars.has_subtype(words.subtype(Subtype::Wolf)) || chars.has_subtype(words.subtype(Subtype::Werewolf))
+}
+
+/// "Wolves and Werewolves you control" (CR 613.1f, layer 6/7, 205.3m): every permanent under the source's controller's control
+/// that is a Wolf or a Werewolf as the earlier layers made it (`wolf_or_werewolf`), the source among them; a Kindred permanent that
+/// is no creature has a creature type too. Village Watch's Village Reavers gives them haste.
+pub fn your_wolves_and_werewolves(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    wolf_or_werewolf(q, source, so_far) && q.state().obj(affected).controller == q.state().obj(source).controller
+}
+
+/// "Other Wolves and Werewolves you control" (CR 613.1f, layer 6/7): `your_wolves_and_werewolves` without the source itself.
+/// Kessig Naturalist's Lord of the Ulvenwald (+1/+1) and Hound Tamer's Untamed Pup (trample) print it.
+pub fn other_wolves_and_werewolves_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    affected != source && your_wolves_and_werewolves(q, source, affected, so_far)
+}
+
 /// "As long as you control another [subtype], this creature has ..." (CR 604.1, 613.1f) as `StaticDef::affects`, `SUBTYPE` a
 /// `Subtype` as `u16` (`lands::sub`): only the source itself, and only while its controller controls another permanent with
 /// that creature type, as the earlier layers made it, the type read through the words of the source's text (CR 612.2). Its own

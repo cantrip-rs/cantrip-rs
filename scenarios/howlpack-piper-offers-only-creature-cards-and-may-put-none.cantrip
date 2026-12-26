@@ -1,0 +1,45 @@
+# "{1}{G}, {T}: You may put a creature card from your hand onto the battlefield." (CR 608.2d). Mox Jet, no creature
+# card, is not offered; Bot1 puts nothing, keeps Fearless Pup in hand, and the Piper stays tapped. Bot2 casts a Mox on
+# turn 2, so it stays day.
+
+[Bot1 Deck]
+Black Lotus
+Howlpack Piper
+Forest
+Fearless Pup
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Howlpack Piper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Howlpack Piper.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Jet)
+Bot1.Choose()
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Howlpack Piper.Tapped = true
+Bot1.Battlefield.Fearless Pup = (absent)
+Bot1.Hand.Fearless Pup.Power = 1
+Bot1.Hand.Fearless Pup#2 = (absent)

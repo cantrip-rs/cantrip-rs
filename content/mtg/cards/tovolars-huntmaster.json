@@ -1,0 +1,24 @@
+{
+  "name": "Tovolar's Huntmaster",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Human Werewolf",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When this creature enters, create two 2/2 green Wolf creature tokens.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Tovolar's Packleader",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 7,
+    "toughness": 7,
+    "oracleText": "Whenever this creature enters or attacks, create two 2/2 green Wolf creature tokens.\n{2}{G}{G}: Another target Wolf or Werewolf you control fights target creature you don't control.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Nightbound"
+    ]
+  }
+}

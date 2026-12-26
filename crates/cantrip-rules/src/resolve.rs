@@ -1021,8 +1021,13 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
                     // instead - what its target check doesn't ask: "can't be enchanted by other Auras" (CR 303.4), an Aura that
                     // would be a creature (CR 303.4d). Protection from the Aura made its target illegal, so it didn't resolve
                     // (CR 702.16b, 608.3b).
-                    let cant_enchant = (entering.attach.is_some() || entering.attach_player.is_some())
-                        && ops::attached_entry(cx, &entering, &[item.object]) == ops::AttachedEntry::Stays;
+                    let entry = ops::attached_entry(cx, &entering, &[item.object]);
+                    let cant_enchant = entry == ops::AttachedEntry::Stays;
+                    // One that would be no Aura there - a daybound Aura spell whose permanent enters with its night face up
+                    // (CR 702.145b) - enters attached to nothing (Curse of Leeches' ruling).
+                    if entry == ops::AttachedEntry::Unattached {
+                        (entering.attach, entering.attach_player) = (None, None);
+                    }
                     if let Some(at) = on_stack(cx) {
                         cx.st().stack_remove(at);
                     }

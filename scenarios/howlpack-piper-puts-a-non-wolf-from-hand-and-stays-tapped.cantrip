@@ -1,0 +1,43 @@
+# Howlpack Piper: "If it's a Wolf or Werewolf, untap this creature." (CR 608.2c). Bot1 puts Grizzly Bears, a Bear, from
+# hand onto the battlefield, and the Piper stays tapped for its cost. Bot2 casts a Black Lotus on turn 2, so turn 3 is
+# day.
+
+[Bot1 Deck]
+Black Lotus
+Howlpack Piper
+Grizzly Bears
+Forest
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Black Lotus x3
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howlpack Piper.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Howlpack Piper.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Howlpack Piper.Tapped = true

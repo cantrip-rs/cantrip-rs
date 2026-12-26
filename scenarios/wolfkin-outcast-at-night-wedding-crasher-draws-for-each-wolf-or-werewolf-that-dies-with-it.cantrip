@@ -1,0 +1,60 @@
+# Wedding Crasher: "Whenever this creature or another Wolf or Werewolf you control dies, draw a card." (CR 603.10a).
+# Bot1 casts Wolfkin Outcast and Memnite on turn 1; Bot2 casts nothing on turn 2, so turn 3 is night, and Bot1 casts
+# Fearless Pup. On turn 4 Bot2 casts a Fearless Pup of its own and Day of Judgment. The Crasher and three other
+# creatures die together: it triggers for itself and for Bot1's Pup, not for Memnite and not for Bot2's Pup.
+
+[Bot1 Deck]
+Black Lotus x2
+Wolfkin Outcast
+Memnite
+Mountain
+Fearless Pup
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Fearless Pup
+Day of Judgment
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wolfkin Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fearless Pup.Cast
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 2
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fearless Pup.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Day of Judgment.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Wedding Crasher = (absent)
+Bot2.Battlefield.Fearless Pup = (absent)
+Bot1.Hand.Count = 4

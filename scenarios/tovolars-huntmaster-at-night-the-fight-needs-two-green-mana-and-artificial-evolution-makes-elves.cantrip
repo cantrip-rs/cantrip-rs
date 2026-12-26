@@ -1,0 +1,57 @@
+# Tovolar's Packleader on turn 5: it is night since Bot2 cast nothing on turn 2 and nobody has cast two spells in their
+# own turn after that. Bot2 has a Memnite to fight. {R}{R}{R}{G} is four mana with one green and does not pay {2}{G}{G}.
+# Bot2's Artificial Evolution (CR 612.2) turns "Wolf" into "Elf" in its text: attacking, it creates two 2/2 green Elf
+# tokens beside the two Wolves it entered with.
+
+[Bot1 Deck]
+Black Lotus x2
+Tovolar's Huntmaster
+Forest
+Black Lotus
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island
+Artificial Evolution
+Mox Jet
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tovolar's Huntmaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Tovolar's Packleader.Activate(Mana: short)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Tovolar's Packleader)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Wolf)
+Bot2.Modes(Elf)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Tovolar's Packleader > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Wolf Token#2.Power = 2
+Bot1.Battlefield.Wolf Token#3 = (absent)
+Bot1.Battlefield.Elf Token#2.Power = 2
+Bot1.Battlefield.Elf Token#3 = (absent)
+Bot1.Battlefield.Elf Token#1.Subtypes = Elf
+Bot1.Battlefield.Elf Token#1.Colors = Green
+Bot1.Battlefield.Elf Token#1.Power = 2

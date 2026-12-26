@@ -66,6 +66,38 @@ static DAY_FRONT: CardDef = CardDef {
 static ASKING_BACK: CardDef = CardDef { name: "Transform Test Asker", types: TypeSet::of(&[CardType::Creature]), as_transforms: Some(asks), ..CardDef::BLANK };
 static ASKING_FRONT: CardDef = CardDef { name: "Transform Test Asking Front", types: TypeSet::of(&[CardType::Creature]), back: Some(&ASKING_BACK), ..CardDef::BLANK };
 
+fn a_player(_: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Player(_))
+}
+
+/// "As this permanent transforms into [the day face], attach it to a player": here to the first it could enchant.
+fn attach_to_the_first_player(g: &mut dyn cantrip_api::Game, asker: &Asker) -> Result<(), Suspend> {
+    if let Some(player) = g.state().apnap().find(|&p| g.can_attach_to_player(asker.source, p)) {
+        g.attach_to_player(asker.source, player);
+    }
+    Ok(())
+}
+
+/// A daybound Aura with "enchant player" whose night face is a creature: Curse of Leeches.
+static CURSE: CardDef = CardDef {
+    name: "Transform Test Curse",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    subtypes: SubtypeSet::of(&[Subtype::Aura]),
+    keywords: Keywords::of(&[Keyword::Daybound]),
+    enchant: Some(target(a_player)),
+    as_transforms: Some(attach_to_the_first_player),
+    back: Some(&LURKER),
+    ..CardDef::BLANK
+};
+static LURKER: CardDef = CardDef {
+    name: "Transform Test Lurker",
+    types: TypeSet::of(&[CardType::Creature]),
+    keywords: Keywords::of(&[Keyword::Nightbound]),
+    power: Some(4),
+    toughness: Some(4),
+    ..CardDef::BLANK
+};
+
 fn creature(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, c: &Chars) -> bool {
     c.is(CardType::Creature)
 }
@@ -82,7 +114,7 @@ const YOU: PlayerId = PlayerId(0);
 const THEM: PlayerId = PlayerId(1);
 
 fn table() -> &'static CardTable {
-    Box::leak(Box::new(CardTable::new([&FRONT, &BACK, &DAY_FRONT, &NIGHT_BACK, &ASKING_FRONT, &ASKING_BACK, &HUMBLER, &BACK_EMBLEM, &FRONT_EMBLEM])))
+    Box::leak(Box::new(CardTable::new([&FRONT, &BACK, &DAY_FRONT, &NIGHT_BACK, &ASKING_FRONT, &ASKING_BACK, &HUMBLER, &BACK_EMBLEM, &FRONT_EMBLEM, &CURSE, &LURKER])))
 }
 
 fn game() -> Game {
@@ -180,6 +212,46 @@ fn a_permanent_without_its_abilities_transforms_with_none_applied() {
     assert!(cx.s().obj(soldier).transformed);
     assert!(emblems(&cx).is_empty());
     assert_eq!(transformed_events(&cx, soldier), 1);
+}
+
+/// The state-based actions performed in a settling frame of the game's own, as the rules perform them.
+fn state_based_actions(g: &mut Game) {
+    g.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::Settle));
+    let frame = g.state.agenda.len() - 1;
+    let mut cx = Cx { frame, ..cx(g) };
+    crate::settle::state_based_actions_alone(&mut cx).expect("nothing is asked");
+}
+
+/// An Aura on a player that turns over to a face that is no Aura becomes unattached as a state-based action and stays on the
+/// battlefield (CR 704.5p, Curse of Leeches' ruling); turned over to the Aura, it is attached as it transforms, so the state-based
+/// actions leave it there (CR 701.27i, 704.5m).
+#[test]
+fn an_aura_on_a_player_leaves_them_at_night_and_is_attached_again_by_day() {
+    let mut game = game();
+    // The opening hands were drawn from empty libraries, which is no loss here (CR 704.5b).
+    for player in [YOU, THEM] {
+        game.state.update_player(player, |p| p.drew_from_empty = false);
+    }
+    let curse = put(&mut game, &CURSE, Zone::BATTLEFIELD);
+    game.state.update_obj(curse, |o| o.attached_player = Some(THEM));
+    game.state.update_turn(|t| t.day_night = DayNight::Day);
+    state_based_actions(&mut game);
+    assert_eq!(game.state.obj(curse).attached_player, Some(THEM), "an Aura on a player it can enchant");
+
+    day_night::become_designation(&mut cx(&mut game), DayNight::Night).unwrap();
+    assert!(game.state.obj(curse).transformed);
+    state_based_actions(&mut game);
+    assert!(game.state.obj(curse).zone.is(ZoneKind::Battlefield));
+    assert_eq!(game.state.obj(curse).attached_player, None);
+
+    // The player whose turn it is can't be enchanted by it: they have lost the game (CR 303.4, 800.4a).
+    game.state.update_player(YOU, |p| p.lost = true);
+    day_night::become_designation(&mut cx(&mut game), DayNight::Day).unwrap();
+    assert!(!game.state.obj(curse).transformed);
+    assert_eq!(game.state.obj(curse).attached_player, Some(THEM));
+    state_based_actions(&mut game);
+    assert!(game.state.obj(curse).zone.is(ZoneKind::Battlefield));
+    assert_eq!(game.state.obj(curse).attached_player, Some(THEM));
 }
 
 /// Day and night turn a daybound permanent over (CR 702.145c): that is a transformation too, and its face's ability

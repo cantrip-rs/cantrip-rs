@@ -1,0 +1,72 @@
+# "At the beginning of enchanted player's upkeep, they lose 1 life and you gain 1 life." and "As this permanent
+# transforms into Curse of Leeches, attach it to a player." (CR 303.4b, 701.27i). Bot1 enchants Bot2 on turn 1, and
+# Bot2's upkeep on turn 2 drains it. Bot2 then casts Leyline of Sanctity and has hexproof: a second Curse can't target
+# it on turn 3. Bot1 casts nothing on turn 3, so turn 4 is night: the Curse is Leeching Lurker, a 4/4 with lifelink
+# attached to nobody (CR 704.5p), and Bot2's upkeep does nothing. Bot2 casts two spells on turn 4, so turn 5 is day
+# again: the Curse turns over and Bot1 attaches it to Bot2, since that targets no one. Bot1 casts a Mox, so it stays
+# day, and Bot2's upkeep on turn 6 drains it again.
+
+[Bot1 Deck]
+Black Lotus
+Curse of Leeches
+Curse of Leeches
+Swamp x2
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Leyline of Sanctity
+Plains
+Mox Jet
+Mox Ruby
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Curse of Leeches.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Curse of Leeches.AttachedTo = Bot2
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Leyline of Sanctity.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+! Bot1.Hand.Curse of Leeches.Cast(Bot2)
+[T4 Bot2.Upkeep]
+? DayNight = Night
+? Stack.Count = 0
+? Bot1.Battlefield.Curse of Leeches = (absent)
+? Bot1.Battlefield.Leeching Lurker.AttachedTo = (absent)
+? Bot1.Battlefield.Leeching Lurker.Power = 4
+? Bot1.Battlefield.Leeching Lurker.Toughness = 4
+? Bot1.Battlefield.Leeching Lurker.Keywords = Lifelink; Nightbound
+[T4 Bot2.Main1]
+? Bot2.Life = 19
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Untap]
+Bot1.ChoosePlayer(Bot2)
+[T5 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Curse of Leeches.AttachedTo = Bot2
+Bot1.Hand.Mox Pearl.Cast
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Curse of Leeches.Transformed = (absent)
+Bot2.Life = 18
+Bot1.Life = 22

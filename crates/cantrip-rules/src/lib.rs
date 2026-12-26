@@ -3870,6 +3870,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::attachable(self, attachment, host)
     }
 
+    fn can_attach_to_player(&self, aura: ObjectId, player: PlayerId) -> bool {
+        self.chars(aura).has_subtype(Subtype::Aura) && crate::attach::player_allows(self, aura, player)
+    }
+
     fn stage(&self) -> u16 {
         self.g.state.agenda[self.frame].stage
     }
@@ -4753,6 +4757,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool {
         ops::attach(self, attachment, host)
+    }
+
+    fn attach_to_player(&mut self, aura: ObjectId, player: PlayerId) -> bool {
+        ops::attach_to_player(self, aura, player)
     }
 
     fn timestamp_order(&mut self, objects: &[ObjectId], gaining: NewTimestamp) -> Result<Vec<ObjectId>, Suspend> {
