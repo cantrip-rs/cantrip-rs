@@ -1,0 +1,6 @@
+{
+  "name": "Gaea's Embrace",
+  "manaCost": "{2}{G}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +3/+3 and has trample.\n{G}: Regenerate enchanted creature."
+}

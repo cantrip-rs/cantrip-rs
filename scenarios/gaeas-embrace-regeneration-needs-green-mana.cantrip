@@ -1,0 +1,58 @@
+# Gaea's Embrace regenerates for {G}: on turn 4 only Bot1's Mox Ruby is untapped, so the ability is refused in
+# response to Bot2's Fell and the Bears go to the graveyard with the Aura.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Black Lotus
+Mox Ruby
+Gaea's Embrace
+Swamp x20
+
+[Bot2 Deck]
+Fell
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gaea's Embrace.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Battlefield.Gaea's Embrace.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Mox Ruby.Tapped = false
