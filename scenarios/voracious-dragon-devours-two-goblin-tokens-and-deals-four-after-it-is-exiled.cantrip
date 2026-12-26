@@ -1,0 +1,50 @@
+# Voracious Dragon devours the two Goblin tokens of Dragon Fodder: tokens it sacrificed are creatures it devoured (CR 702.82b), though they
+# no longer exist. It enters as a 6/6, and its trigger deals twice the number of Goblins, 4. Bot1 exiles it with Swords to Plowshares (6
+# life) in response, and the 4 damage is still dealt (CR 608.2h): Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mountain
+Mox Pearl
+Swords to Plowshares
+Dragon Fodder
+Voracious Dragon
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Voracious Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1; Goblin Token#2)
+Bot1.Target(Bot2)
+? Bot1.Battlefield.Voracious Dragon.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Voracious Dragon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Voracious Dragon = (absent)
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 26
+Bot1.Battlefield.Goblin Token = (absent)
+Bot2.Life = 16

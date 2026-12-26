@@ -1,0 +1,57 @@
+# Voracious Dragon devour 1 (CR 702.82a): Bot1 sacrifices Goblin Piker (a Goblin) and Llanowar Elves, so it enters with two +1/+1
+# counters (6/6). Its enters trigger deals twice the Goblins it devoured, one, so 2 damage to Bot2 (20 to 18).
+# Paid with {3}{R}{R} from the pool: Black Lotus (RRR), Forest and Mox Emerald.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Goblin Piker
+Voracious Dragon
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Voracious Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Goblin Piker; Llanowar Elves)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voracious Dragon.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Voracious Dragon.Power = 6
+Bot1.Battlefield.Voracious Dragon.Toughness = 6
+Bot1.Battlefield.Goblin Piker = (absent)
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot2.Life = 18
