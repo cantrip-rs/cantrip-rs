@@ -1,0 +1,26 @@
+# Desert of the Glorified's cycling {1}{B} (CR 702.29a): with one Swamp the cycling is not offered; two Swamps pay {1}{B}
+# exactly, the pool ends empty, the card goes to the graveyard, and one card is drawn.
+
+[Bot1 Deck]
+Swamp
+Desert of the Glorified
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Desert of the Glorified.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Desert of the Glorified.Activate
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Desert of the Glorified
+Bot1.Hand.Count = 6
