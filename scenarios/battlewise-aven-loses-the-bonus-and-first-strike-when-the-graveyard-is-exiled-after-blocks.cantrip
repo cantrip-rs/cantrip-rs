@@ -1,0 +1,93 @@
+# Battlewise Aven blocks a Hill Giant as a 3/3 with first strike. Bot2 then exiles Bot1's graveyard with Tormod's Crypt: both
+# parts of the one threshold ability end (CR 611.3a), so the 2/2 Aven deals damage at the same time as the Giant and dies, and the
+# Giant survives.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Pearl
+Sol Ring
+Plains
+Battlewise Aven
+Island x6
+Island
+Island x30
+
+[Bot2 Deck]
+Mountain
+Hill Giant
+Sol Ring
+Tormod's Crypt
+Mountain
+Mountain
+Island
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlewise Aven.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Battlewise Aven > Hill Giant)
+[T6 Bot2.Blockers]
+? Bot1.Battlefield.Battlewise Aven.Power = 3
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+? Bot1.Battlefield.Battlewise Aven.Power = 2
+? Bot1.Battlefield.Battlewise Aven.Keywords = Flying
+[T6 Bot2.Main2]
+? Turn = 6
+
+[Expect]
+Bot1.Battlefield.Battlewise Aven = (absent)
+Bot2.Battlefield.Hill Giant.Damage = 2
+Bot1.Graveyard = Battlewise Aven
