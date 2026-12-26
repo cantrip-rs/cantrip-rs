@@ -572,6 +572,16 @@ pub fn creature_you_own_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool 
 /// "Target creature you own": see `creature_you_own_filter`.
 pub const CREATURE_YOU_OWN: TargetSpec = target(creature_you_own_filter);
 
+/// "Target permanent you own" (CR 108.3, 115.1): a permanent on the battlefield whose owner is the player asking, whoever controls it; a
+/// token's owner is the player who created it (CR 111.2). Reality Scramble, Leave // Chance, Staff of Compleation and Venser, the Sojourner
+/// print it.
+pub fn permanent_you_own_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    permanent_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).owner == asker.controller)
+}
+
+/// "Target permanent you own": see `permanent_you_own_filter`.
+pub const PERMANENT_YOU_OWN: TargetSpec = target(permanent_you_own_filter);
+
 /// "A creature is attacking alone if it's attacking but no other creatures are" (CR 506.5): attacking now, whether declared as an
 /// attacker or put onto the battlefield attacking, and the only attacking creature.
 pub fn attacking_alone(q: &dyn Query, id: ObjectId) -> bool {

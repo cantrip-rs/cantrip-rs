@@ -172,6 +172,16 @@ pub fn find_to_battlefield(g: &mut dyn Game, player: PlayerId, source: ObjectId,
     onto_battlefield(g, player, found, tapped)
 }
 
+/// "Search your library for a permanent card, put it onto the battlefield, then shuffle" (CR 701.23, 701.24). A permanent card
+/// is an artifact, battle, creature, enchantment, land or planeswalker card (CR 110.4a), so "permanent card" is a stated quality
+/// and the search may find none (CR 701.23b). The card enters untapped and is not revealed (CR 701.23e). Planar Bridge and
+/// Tezzeret, Artifice Master's emblem print it.
+pub fn search_for_a_permanent_card_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let rule = crate::select::cards(crate::select::up_to(1)).with(crate::select::PERMANENT_CARD).called("permanent card");
+    find_to_battlefield(g, item.controller, item.object, rule, false)?;
+    Ok(())
+}
+
 /// "Search your library for a creature card with mana value equal to the number of [kind] counters on this, put it onto the
 /// battlefield, then shuffle" (CR 701.23, 202.3): the counters are counted as this is carried out, those of a source that has left as
 /// it last existed (CR 608.2h). `KIND` is the counter's place in `CounterKind::ALL`. Yisan, the Wanderer Bard (verse) and

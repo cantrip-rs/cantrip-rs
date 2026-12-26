@@ -1488,7 +1488,7 @@ pub fn x_plus_one_counters_on_this(g: &mut dyn Game, item: &StackItem) -> Result
 
 /// "Put a +1/+1 counter on it", "it" the permanent the trigger is about (its subject, not a target): nothing if it is no longer
 /// on the battlefield by now, a new object (CR 400.7, 608.2b). Curse of Predation, Securitron Squadron, Miriam, Herd Whisperer,
-/// Growing Dread and Rite of Passage print it.
+/// Growing Dread, Rite of Passage and Vraska, Swarm's Eminence print it.
 pub fn plus_one_counter_on_that_permanent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(permanent) = item.subject.object().filter(|&p| crate::targets::permanent(g, p)) {
         g.add_counters(permanent, CounterKind::PlusOne, 1);
@@ -7285,6 +7285,18 @@ pub fn first_target_becomes_artifact_creature_with_base_pt(g: &mut dyn Game, ite
         g.add_effect(item.object, permanent, EffectKind::SetPt(power, toughness), Duration::EndOfTurn);
     });
     true
+}
+
+/// "Target artifact [you control] becomes an artifact creature with base power and toughness P/T" with no duration (CR 611.2a,
+/// 205.1b, 613.4b): the first target, if still legal, keeps what it is and is an artifact creature with that base power and
+/// toughness until it leaves the battlefield. Tezzeret, Agent of Bolas and Tezzeret the Schemer's emblem print it.
+pub fn first_target_becomes_artifact_creature_for_good<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    instruction(g, |g| {
+        g.add_effect(item.object, permanent, EffectKind::AddTypes(TypeSet::of(&[CardType::Artifact, CardType::Creature])), Duration::Indefinite);
+        g.add_effect(item.object, permanent, EffectKind::SetPt(P, T), Duration::Indefinite);
+    });
+    Ok(())
 }
 
 /// "[This spell] deals damage to target player equal to the number of cards in that player's hand" (CR 608.2h, 120.3): the hand

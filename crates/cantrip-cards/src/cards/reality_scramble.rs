@@ -2,11 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{library, select, targets};
 use cantrip_oracle as oracle;
 
-/// "Target permanent you own" (CR 108.3, 115.1): whoever controls it.
-fn permanent_you_own(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::permanent(q, id) && q.obj(id).owner == asker.controller)
-}
-
 /// "Put target permanent you own on the bottom of your library. Reveal cards from the top of your library until you reveal a card
 /// that shares a card type with that permanent. Put that card onto the battlefield and the rest on the bottom of your library in a
 /// random order." (CR 701.20, 205.2a, 401.4) The permanent's types are those it last had on the battlefield (CR 608.2h, the ruling).
@@ -27,6 +22,6 @@ fn scramble(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::Retrace]),
-    spell: spell(&[target(permanent_you_own)], scramble),
+    spell: spell(&[targets::PERMANENT_YOU_OWN], scramble),
     ..oracle::REALITY_SCRAMBLE
 };

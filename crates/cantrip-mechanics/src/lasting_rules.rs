@@ -2,6 +2,13 @@
 
 use cantrip_api::*;
 
+/// "Creatures" with no other word (CR 611.2c), asked as the rule is read: every creature, whoever controls it, and one that enters
+/// after the rule began too (Veiling Oddity's ruling). Veiling Oddity and Venser, the Sojourner ("creatures can't be blocked this
+/// turn") print it.
+pub fn every_creature(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature)
+}
+
 /// "Creatures without flying" (CR 611.2c), asked as the rule is read: a creature that loses flying or enters after the rule began
 /// is one too (Seismic Elemental's ruling, 2015-06-22), and one that gains flying is one no more. Falter, Magmatic Chasm, Seismic
 /// Stomp and Seismic Elemental print it.
