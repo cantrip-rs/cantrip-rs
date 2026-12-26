@@ -1,0 +1,31 @@
+# Gnarlid Pack {1}{G} kicked once for {1}{G}, all four mana: it enters with one +1/+1 counter (CR 702.33d, 614.1c).
+
+[Bot1 Deck]
+Mox Sapphire x2
+Mox Emerald x2
+Gnarlid Pack
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Gnarlid Pack.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gnarlid Pack.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gnarlid Pack.Power = 3
+Bot1.Battlefield.Gnarlid Pack.Toughness = 3
+Bot1.Battlefield.Gnarlid Pack.Keywords = (absent)
