@@ -1,0 +1,45 @@
+# +1 with no target only adds loyalty (4 to 5). On turn 3 it targets one creature of each player and puts exactly one
+# +1/+1 counter on each; a third creature gets none, and Ajani, not a creature, and a third target are refused (CR
+# 115.1, 115.6, 122.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Adversary of Tyrants
+Memnite
+Shield Sphere
+Plains x42
+
+[Bot2 Deck]
+Ornithopter
+Island x46
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Adversary of Tyrants.Cast
+Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Ability: up to two target creatures)
+Bot1.Target()
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Ajani, Adversary of Tyrants.Counters.Loyalty = 5
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Ability: up to two target creatures)
+! Bot1.Target(Bot1.Battlefield.Ajani, Adversary of Tyrants)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Shield Sphere; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ajani, Adversary of Tyrants.Counters.Loyalty = 6
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Shield Sphere.Toughness = 6

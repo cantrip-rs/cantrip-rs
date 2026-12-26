@@ -1,0 +1,46 @@
+# -7 is refused at 6 loyalty and leaves an emblem on turn 7. At the beginning of Bot1's end step it makes three 1/1
+# white Cats with lifelink, not in Bot2's end step, and three more in Bot1's next one (CR 114.2, 114.4, 603.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Adversary of Tyrants
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Adversary of Tyrants.Cast
+Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Ability: up to two target creatures)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Ability: up to two target creatures)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ajani, Adversary of Tyrants.Counters.Loyalty = 6
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Ability: emblem; Cost: short)
+Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Ability: up to two target creatures)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Ability: emblem)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Ajani, Adversary of Tyrants = (absent)
+? Bot1.Emblems.Count = 1
+? Bot1.Battlefield.Count = 1
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Count = 4
+? Bot1.Battlefield.Cat Token#1.Power = 1
+? Bot1.Battlefield.Cat Token#1.Toughness = 1
+? Bot1.Battlefield.Cat Token#1.Colors = White
+? Bot1.Battlefield.Cat Token#1.Subtypes = Cat
+? Bot1.Battlefield.Cat Token#1.Keywords = Lifelink
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Count = 4
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield.Count = 0

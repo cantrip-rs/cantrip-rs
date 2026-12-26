@@ -1,0 +1,46 @@
+# -2 returns Grizzly Bears (mana value 2) from Bot1's graveyard. Centaur Courser (mana value 3), Black Lotus (no
+# creature card) and the Memnite in Bot2's graveyard are refused (CR 115.1, 202.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Adversary of Tyrants
+Mox Jet
+One with Nothing
+Grizzly Bears
+Centaur Courser
+Plains x40
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Memnite
+Island x44
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Adversary of Tyrants.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T3 Bot1.Main1]
+? Bot2.Graveyard.Memnite.Power = 1
+! Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Bot1.Graveyard.Centaur Courser; Ability: mana value 2 or less)
+! Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Bot1.Graveyard.Black Lotus; Ability: mana value 2 or less)
+! Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Bot2.Graveyard.Memnite; Ability: mana value 2 or less)
+Bot1.Battlefield.Ajani, Adversary of Tyrants.Activate(Bot1.Graveyard.Grizzly Bears; Ability: mana value 2 or less)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ajani, Adversary of Tyrants.Counters.Loyalty = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard.Grizzly Bears = (absent)
+Bot1.Graveyard.Centaur Courser.Power = 3
+Bot1.Battlefield.Centaur Courser = (absent)
