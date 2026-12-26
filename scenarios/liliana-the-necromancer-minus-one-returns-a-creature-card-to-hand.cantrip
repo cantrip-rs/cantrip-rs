@@ -1,0 +1,49 @@
+# Liliana, the Necromancer, "-1: Return target creature card from your graveyard to your hand." Entomb is no creature
+# card, and Llanowar Elves is in the opponent's graveyard.
+
+[Bot1 Deck]
+Liliana, the Necromancer
+Black Lotus x2
+Entomb
+Island x4
+Craw Wurm
+Island x14
+
+[Bot2 Deck]
+Entomb
+Swamp
+Island x6
+Llanowar Elves
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, the Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Llanowar Elves)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Liliana, the Necromancer.Activate(Bot1.Graveyard.Entomb; Ability: Return target)
+! Bot1.Battlefield.Liliana, the Necromancer.Activate(Bot2.Graveyard.Llanowar Elves; Ability: Return target)
+Bot1.Battlefield.Liliana, the Necromancer.Activate(Bot1.Graveyard.Craw Wurm; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, the Necromancer.Counters.Loyalty = 3
+Bot1.Graveyard = Entomb; Black Lotus; Black Lotus
+Bot1.Hand = Craw Wurm; Island; Island; Island; Island
+Stack.Count = 0

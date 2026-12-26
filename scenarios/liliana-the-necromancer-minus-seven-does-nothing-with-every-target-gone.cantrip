@@ -1,0 +1,58 @@
+# Bot2 kills its own Grizzly Bears, the only target of Liliana, the Necromancer's "-7", in response: the ability has no
+# legal target left and doesn't resolve (CR 608.2b), so no creature card is put onto the battlefield either.
+
+[Bot1 Deck]
+Liliana, the Necromancer
+Doubling Season
+Black Lotus x4
+Entomb
+Craw Wurm
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Grizzly Bears
+Black Lotus
+Mountain
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, the Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, the Necromancer.Activate(Ability: Destroy up to two)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, the Necromancer.Counters.Loyalty = 1
+Bot1.Battlefield = Doubling Season; Liliana, the Necromancer
+Bot2.Graveyard = Grizzly Bears; Lightning Bolt; Black Lotus
+Stack.Count = 0
