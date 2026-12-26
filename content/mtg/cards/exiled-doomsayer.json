@@ -1,0 +1,8 @@
+{
+  "name": "Exiled Doomsayer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "All morph costs cost {2} more. (This doesn't affect the cost to cast creature spells face down.)"
+}
