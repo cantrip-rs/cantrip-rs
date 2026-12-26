@@ -1,0 +1,41 @@
+# Ignorant Bliss: "Exile all cards from your hand face down. At the beginning of the next end step, return those cards to
+# your hand, then draw a card." Cast in Bot1's main phase it exiles Memnite, Ornithopter and two Islands face down, and no
+# player may look at them (CR 406.3). They come back in the end step of the same turn, and Bot1 draws the Swamp.
+
+[Bot1 Deck]
+Ignorant Bliss
+Mox Ruby
+Mox Jet
+Memnite
+Ornithopter
+Island
+Island
+Swamp
+Forest x12
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ignorant Bliss.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+? Exile.Count = 4
+? Exile.FaceDown = Island; Island; Memnite; Ornithopter
+? Bot1.Sees.Bot1.FaceDownExile =
+? Bot2.Sees.Bot1.FaceDownExile =
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile.Count = 0
+Bot1.Hand = Island; Island; Memnite; Ornithopter; Swamp
+Bot2.Hand.Count = 7

@@ -1,0 +1,6 @@
+{
+  "name": "Ignorant Bliss",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Exile all cards from your hand face down. At the beginning of the next end step, return those cards to your hand, then draw a card."
+}
