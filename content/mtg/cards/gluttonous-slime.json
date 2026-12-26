@@ -1,0 +1,11 @@
+{
+  "name": "Gluttonous Slime",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Ooze",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nDevour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)",
+  "keywords": [
+    "Flash"
+  ]
+}
