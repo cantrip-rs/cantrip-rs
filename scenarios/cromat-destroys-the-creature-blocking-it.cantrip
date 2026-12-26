@@ -1,0 +1,85 @@
+# Cromat's "{W}{B}: Destroy target creature blocking or blocked by Cromat.": Bot2's Grizzly Bears attacks on turn 14 and Cromat blocks it. Bot1 pays {W}{B}
+# from the Plains and Swamp it did not tap to cast Cromat, and the Bears are destroyed before damage; Cromat stays at 5/5.
+
+[Bot1 Deck]
+Cromat
+Plains
+Island
+Swamp
+Mountain
+Forest
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cromat.Cast
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Cromat > Grizzly Bears)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Cromat.Activate(Bot1.Battlefield.Cromat; Ability: #1)
+Bot1.Battlefield.Cromat.Activate(Bot2.Battlefield.Grizzly Bears; Ability: #1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 14
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Cromat.Power = 5
