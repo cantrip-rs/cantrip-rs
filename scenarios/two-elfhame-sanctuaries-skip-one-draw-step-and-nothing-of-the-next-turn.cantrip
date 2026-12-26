@@ -1,0 +1,52 @@
+# The 2004-10-04 ruling: "you get to use them all and you don't skip multiple draw steps." Both searches in turn 3
+# find a Forest and the one draw step is skipped. Both skips end with the turn: in turn 5 Bot1 declines both and
+# draws.
+
+[Bot1 Deck]
+Forest
+Mox Emerald x3
+Elfhame Sanctuary x2
+Island
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Elfhame Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elfhame Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 4

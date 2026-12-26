@@ -1,0 +1,72 @@
+# The draw step is skipped for the whole turn. In turn 3 Bot1 searches with Elfhame Sanctuary and doesn't draw, then casts
+# Sphinx of the Second Sun, which gives the turn another beginning phase. Bot1 declines in its upkeep, and its draw step
+# is skipped all the same. In turn 5 Bot1 declines twice and draws in both draw steps.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Elfhame Sanctuary
+Black Lotus x3
+Sphinx of the Second Sun
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elfhame Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx of the Second Sun.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.End]
+? Bot1.Hand.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.End]
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3

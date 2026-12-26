@@ -1,0 +1,47 @@
+# Elfhame Sanctuary: "you may search your library for a basic land card, reveal that card, put it into your hand, then
+# shuffle. If you do, you skip your draw step this turn." Bot2's upkeep is not "your upkeep". In turn 3 Bot1 takes a
+# Forest (Taiga is not basic) and does not draw: four cards become five. In turn 5 Bot1 declines and draws, for six.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Elfhame Sanctuary
+Island x4
+Taiga
+Forest
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elfhame Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Taiga)
+Bot1.Search(Forest)
+? Bot1.Hand.Count = 5
+? Bot1.Revealed = Forest
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 6
