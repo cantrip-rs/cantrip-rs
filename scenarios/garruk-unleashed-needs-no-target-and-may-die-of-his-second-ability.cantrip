@@ -1,0 +1,85 @@
+# +1 may have no target, and Omniscience is no legal one: 4 -> 5 loyalty. Then -2 on three turns, a Beast each time: 5 -> 3, as Bot2 controls no more
+# creatures than Bot1; 3 -> 1 -> 2, as Bot2 now controls more; 2 -> 0: Garruk is gone before the ability resolves, and it still makes a Beast.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Unleashed
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Craw Wurm
+Craw Wurm
+Craw Wurm
+Craw Wurm
+Craw Wurm
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Garruk, Unleashed.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Garruk, Unleashed.Activate(Bot1.Battlefield.Omniscience; Ability: Up to one target)
+Bot1.Battlefield.Garruk, Unleashed.Activate(Ability: Up to one target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Garruk, Unleashed.Counters.Loyalty = 5
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Garruk, Unleashed.Activate(Ability: Create a 3/3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Garruk, Unleashed.Counters.Loyalty = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Garruk, Unleashed.Activate(Ability: Create a 3/3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Garruk, Unleashed.Counters.Loyalty = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Garruk, Unleashed.Activate(Ability: Create a 3/3)
+? Bot1.Battlefield.Garruk, Unleashed = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Beast Token; Beast Token; Beast Token; Grizzly Bears; Hill Giant; Omniscience
