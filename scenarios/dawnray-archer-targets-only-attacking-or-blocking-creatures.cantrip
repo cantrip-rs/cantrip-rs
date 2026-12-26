@@ -1,0 +1,53 @@
+# Dawnray Archer: "{W}, {T}: This creature deals 1 damage to target attacking or blocking creature" (CR 508.1k, 509.1g). On turn 3 Bot1's
+# Phyrexian Walker and Ornithopter attack and Bot2's Memnite blocks the Walker; one red mana does not pay for the ability. On turn 5 the
+# same attack and block happen with Mox Pearl out: Bot2's Ornithopter, which stayed out of combat, and the Archer itself are refused, and
+# the blocking Memnite dies.
+
+[Bot1 Deck]
+Black Lotus
+Dawnray Archer
+Phyrexian Walker
+Mox Ruby
+Ornithopter
+Forest
+Forest
+Mox Pearl
+Forest x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dawnray Archer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2; Ornithopter > Bot2)
+Bot2.Block(Memnite > Phyrexian Walker)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Dawnray Archer.Activate(Bot2.Battlefield.Memnite; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2; Ornithopter > Bot2)
+Bot2.Block(Memnite > Phyrexian Walker)
+! Bot1.Battlefield.Dawnray Archer.Activate(Bot2.Battlefield.Ornithopter)
+! Bot1.Battlefield.Dawnray Archer.Activate(Bot1.Battlefield.Dawnray Archer)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Dawnray Archer.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Dawnray Archer.Tapped = true
+Bot2.Life = 20
