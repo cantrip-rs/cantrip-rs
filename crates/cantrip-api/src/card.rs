@@ -1884,6 +1884,7 @@ pub fn fused_half_unbuilt(half: &CardDef) -> Option<&'static str> {
         (half.overload.is_some(), "overload"),
         (half.cast_only_if.is_some(), "a condition on casting it"),
         (!half.own_cost_changes.is_empty(), "its own cost changes"),
+        (!half.uncounterable_if.is_empty(), "a condition on countering it"),
         (half.pay_with.any(), "convoke, delve or improvise"),
         (half.cast_as_though_flash, "a cast as though it had flash"),
         (half.flash_if.is_some(), "a conditional cast as though it had flash"),
@@ -4911,6 +4912,11 @@ pub struct CardDef {
     /// Its static abilities that keep activated and triggered abilities on the stack from being countered (CR 101.2,
     /// 701.6a), while it is on the battlefield with its abilities.
     pub uncounterable_abilities: &'static [UncounterableAbilityRule],
+    /// Its own "this spell can't be countered" under a condition (CR 101.2, 701.6a), while it is a spell on the stack with its
+    /// abilities (CR 113.6): it can't be countered while one of these is true, asked as an effect would counter it, not as it was
+    /// cast. Demonfire's "If you have no cards in hand, this spell can't be countered". One with no condition is
+    /// `Keyword::CantBeCountered`.
+    pub uncounterable_if: &'static [Condition],
     /// Its static abilities that keep unspent mana in players' pools as steps and phases end (CR 500.5), while it is on the
     /// battlefield with its abilities.
     pub mana_kept: &'static [ManaKeptRule],
@@ -5271,6 +5277,7 @@ impl CardDef {
         unpreventable_damage: &[],
         unredirectable_damage: &[],
         uncounterable_abilities: &[],
+        uncounterable_if: &[],
         mana_kept: &[],
         mana_lost_becomes: &[],
         cant_gain_life: &[],
@@ -5791,6 +5798,7 @@ rule_lists! {
         TurnBegin => |d| d.turn_begin.len(),
         LandwalkExceptions => |d| d.landwalk_exceptions.len(),
         UntapLimits => |d| d.untap_limits.len(),
+        UncounterableIf => |d| d.uncounterable_if.len(),
         BlockersInstead => |d| d.blockers_instead.len(),
         ManaCostSpendRules => |d| d.mana_cost_spend_rules.len(),
         Companion => |d| usize::from(d.companion.is_some()),

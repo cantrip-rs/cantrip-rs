@@ -1,0 +1,8 @@
+{
+  "name": "Ragamuffyn",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Hellbent — {T}, Sacrifice a creature or land: Draw a card. Activate only if you have no cards in hand."
+}

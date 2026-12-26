@@ -1,0 +1,62 @@
+# Headless Specter: "if you have no cards in hand" is asked again as the trigger resolves (CR 603.4). Bot1's hand is empty as
+# it deals combat damage to Bot2 (20 to 18), so it triggers; in response Bot2 makes Bot1 draw three cards with Ancestral
+# Recall, and Bot2 discards no card: it keeps six.
+
+[Bot1 Deck]
+Headless Specter
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Island
+Ancestral Recall
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Headless Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Headless Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Hand.Count = 6

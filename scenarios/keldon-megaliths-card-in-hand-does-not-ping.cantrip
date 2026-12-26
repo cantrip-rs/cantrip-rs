@@ -1,0 +1,38 @@
+# Keldon Megaliths without hellbent: Forest, drawn on T3, is still in Bot1's hand after Mountain is played, so the ability is refused and
+# Bot2 stays at 20.
+
+[Bot1 Deck]
+Keldon Megaliths
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mountain
+Mox Sapphire
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Keldon Megaliths.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Keldon Megaliths.Activate(Bot2; Ability: {1}{R})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 1
+Bot2.Life = 20

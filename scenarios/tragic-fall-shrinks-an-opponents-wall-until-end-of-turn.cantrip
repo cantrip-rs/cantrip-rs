@@ -1,0 +1,50 @@
+# Tragic Fall with a Forest in hand at Bot2's Wall of Stone (0/8): "Target creature gets -3/-3 until end of turn." It is -3/5
+# on turn 3 and 0/8 again on turn 4.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Tragic Fall
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Wall of Stone
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tragic Fall.Cast(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Power = -3
+? Bot2.Battlefield.Wall of Stone.Toughness = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Wall of Stone.Power = 0
+Bot2.Battlefield.Wall of Stone.Toughness = 8

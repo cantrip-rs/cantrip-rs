@@ -1,0 +1,8 @@
+{
+  "name": "Slaughterhouse Bouncer",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Hellbent — When this creature dies, if you have no cards in hand, target creature gets -3/-3 until end of turn."
+}

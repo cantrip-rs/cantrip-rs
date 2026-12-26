@@ -1,0 +1,51 @@
+# Jagged Poppet: "Whenever this creature is dealt damage, discard that many cards." Turn 1 Bot1 casts the Poppet with Mountain, Mox Jet
+# and Mox Ruby, keeping Mox Pearl and two Forests in hand (three cards). Turn 2 Bot2 bolts the Poppet for 3; the trigger makes Bot1
+# discard three cards, which Bot1 chooses. The Poppet survives with 4 toughness and Bot1's hand is empty.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Jagged Poppet
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jagged Poppet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jagged Poppet)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Mox Pearl; Forest; Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Jagged Poppet.Toughness = 4

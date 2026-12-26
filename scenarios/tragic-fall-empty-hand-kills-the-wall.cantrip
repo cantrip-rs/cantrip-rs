@@ -1,0 +1,42 @@
+# Tragic Fall: "Hellbent — That creature gets -13/-13 until end of turn instead if you have no cards in hand." Bot1's Wall of Stone
+# (0/8) is the target. T1 the Wall comes down with Mox Ruby, Mountain and Mox Pearl. T3 Bot1 draws Mox Sapphire, plays Swamp,
+# casts the Sapphire, and Tragic Fall leaves an empty hand: the Wall is -13/-13 and goes to the graveyard.
+
+[Bot1 Deck]
+Wall of Stone
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Tragic Fall
+Swamp
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wall of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tragic Fall.Cast(Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Wall of Stone; Tragic Fall
