@@ -1,0 +1,45 @@
+# Perplex (CR 118.12a, 701.9a) on a Lightning Bolt whose controller has no cards left in hand: "A player with no cards in hand may
+# choose to discard their hand" (the 2005-10-01 ruling), so Bot2 is asked all the same. Bot2 discards the empty hand and the Bolt
+# resolves: Bot1 is at 17.
+
+[Bot1 Deck]
+Perplex
+Mox Sapphire
+Mox Jet
+Island x24
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+? Bot2.Hand.Count = 0
+Bot1.Hand.Perplex.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Graveyard = Perplex
+Bot2.Graveyard = Lightning Bolt
