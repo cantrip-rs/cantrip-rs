@@ -1,0 +1,85 @@
+# Rootcoil Creeper's second ability adds {U}{U} only for spells cast from Bot1's graveyard: not for the Fugitive Wizard in
+# hand, but for the flashback {2}{U} of Think Twice, with a Forest. Later its third ability, for {G}{U}, tapped and
+# exiled, returns the exiled Think Twice; an exiled Memnite and Bot2's Think Twice can't be the target.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Rootcoil Creeper
+Think Twice
+Fugitive Wizard
+Forest
+Swords to Plowshares
+Memnite
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Think Twice
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rootcoil Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rootcoil Creeper.Power = 2
+? Bot1.Battlefield.Rootcoil Creeper.Toughness = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Think Twice.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Graveyard.Think Twice.Cast(Ability: Flashback)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Rootcoil Creeper.Activate(Ability: Add two mana; Color: Blue)
+? Bot1.Mana = {U}{U} (SpellsFromYourGraveyard)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Rootcoil Creeper.Activate(Bot1.Exile.Memnite; Ability: Return target card)
+! Bot1.Battlefield.Rootcoil Creeper.Activate(Bot2.Exile.Think Twice; Ability: Return target card)
+Bot1.Battlefield.Rootcoil Creeper.Activate(Bot1.Exile.Think Twice; Ability: Return target card)
+? Bot1.Mana =
+? Bot1.Battlefield.Rootcoil Creeper = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Think Twice.Colors = Blue
+
+[Expect]
+Exile = Memnite; Rootcoil Creeper; Think Twice
