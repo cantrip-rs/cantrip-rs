@@ -1,0 +1,30 @@
+# Three Wishes with two cards in the library exiles both (CR 609.3), and Bot1 may play either. It casts Memnite; the Shock stays
+# exiled. An empty library loses nobody the game before a draw (CR 104.3c).
+
+[Bot1 Deck]
+Three Wishes
+Black Lotus
+Island x5
+Memnite
+Shock
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Three Wishes.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+? Exile.FaceDown = Memnite; Shock
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile.FaceDown = Shock
+Bot1.Battlefield = Memnite
+Result = InProgress

@@ -1,0 +1,39 @@
+# Three Wishes's ruling: "Until your next turn" ends before your upkeep, so between its beginning and the delayed ability's
+# resolution Bot1 can't cast the exiled Shock, though it may cast the one in its hand. All three cards then go to the graveyard
+# together.
+
+[Bot1 Deck]
+Three Wishes
+Black Lotus
+Mox Ruby
+Shock
+Island x3
+Shock
+Memnite
+Forest
+Island x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Three Wishes.Cast
+[T3 Bot1.Upkeep]
+? Exile.Count = 3
+? Stack.Count = 1
+! Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Exile.Count = 0
+Bot1.Graveyard.Count = 6
