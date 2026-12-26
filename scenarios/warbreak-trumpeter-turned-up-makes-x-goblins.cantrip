@@ -1,0 +1,36 @@
+# Warbreak Trumpeter's morph cost {X}{X}{R} is paid with X = 2, five mana, and its trigger makes two 1/1 red Goblins.
+
+[Bot1 Deck]
+Black Lotus
+Warbreak Trumpeter
+Black Lotus
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Warbreak Trumpeter.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Goblin Token; Goblin Token; Mox Jet; Mox Ruby; Warbreak Trumpeter
+Bot1.Battlefield.Goblin Token#2.Colors = Red
+Bot1.Battlefield.Goblin Token#2.Power = 1
