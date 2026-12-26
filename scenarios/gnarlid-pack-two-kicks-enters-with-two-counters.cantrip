@@ -1,0 +1,26 @@
+# Gnarlid Pack {1}{G} kicked twice, {1}{G} each (CR 702.33c), all six mana: it enters with a +1/+1 counter for each kick.
+
+[Bot1 Deck]
+Black Lotus x2
+Gnarlid Pack
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gnarlid Pack.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gnarlid Pack.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Gnarlid Pack.Power = 4
+Bot1.Battlefield.Gnarlid Pack.Toughness = 4
+Bot1.Battlefield.Gnarlid Pack.Keywords = (absent)

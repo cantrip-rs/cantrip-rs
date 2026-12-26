@@ -1,0 +1,43 @@
+# Duskwalker {B} kicked for {3}{B}, all five mana: it enters with two +1/+1 counters and with fear (CR 702.33d, 614.1c), so
+# Bot2's Grizzly Bears can't block it and Bot2 goes to 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet x2
+Duskwalker
+Island x20
+
+[Bot2 Deck]
+Mox Emerald x2
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Duskwalker.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Duskwalker > Bot2)
+! Bot2.Block(Grizzly Bears > Duskwalker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Duskwalker.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Duskwalker.Power = 3
+Bot1.Battlefield.Duskwalker.Toughness = 3
+Bot1.Battlefield.Duskwalker.Keywords = Fear
+Bot2.Life = 17

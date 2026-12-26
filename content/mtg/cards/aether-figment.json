@@ -1,0 +1,11 @@
+{
+  "name": "Aether Figment",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Illusion",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Kicker {3} (You may pay an additional {3} as you cast this spell.)\nIf this creature was kicked, it enters with two +1/+1 counters on it.\nThis creature can't be blocked.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}

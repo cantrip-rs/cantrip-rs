@@ -1,0 +1,39 @@
+# Kavu Titan {1}{G} kicked for {2}{G}, all five mana: it enters with three +1/+1 counters and with trample (CR 702.33d,
+# 614.1c). Bot2's Memnite blocks it and 4 of its 5 damage goes through.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald x2
+Kavu Titan
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Kavu Titan.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Kavu Titan > Bot2)
+Bot2.Block(Memnite > Kavu Titan)
+Bot1.AssignDamage(Kavu Titan > Memnite: 1; Kavu Titan > Bot2: 4)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kavu Titan.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Kavu Titan.Power = 5
+Bot1.Battlefield.Kavu Titan.Toughness = 5
+Bot1.Battlefield.Kavu Titan.Keywords = Trample
+Bot2.Life = 16

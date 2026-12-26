@@ -3450,7 +3450,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
 }
 
 /// The raw state a static ability's effect may check before it does anything, varied: the source attached to the object or
-/// not, a counter of every kind on both, the source at its highest class level and with choices made (a creature type, a
+/// not, a counter of every kind on both, the source kicked, at its highest class level and with choices made (a creature type, a
 /// color, a player, and two ordered basic land types), the object under the other player's control, and life totals high; a crowded game (another of the
 /// source's card, another of the object's - for a creature, one that shares its creature types - an artifact, a black and a
 /// white permanent, a Goblin, two Forests, a snow land, a Mountain/Forest, an Equipment attached to the source, creature cards
@@ -3469,6 +3469,7 @@ fn contract_scene(cards: &'static CardTable, card: CardId, target: CardId, scene
     object.timestamp = 2;
     if scene == 4 {
         source.class_level = 3;
+        source.kicked = 1;
         // Made by the source's own text, as an entering permanent's own `enters` makes them.
         let made = cantrip_state::Entered { subtype: Some(Subtype::Goblin), subtype_pair: Some([Subtype::Forest, Subtype::Island]), color: Some(Color::Black), player: Some(PlayerId(1)), ..Default::default() };
         source.marks.choices = <cantrip_state::Choices as cantrip_state::ChoiceRecord>::entered(cards.linked_card(card), made);

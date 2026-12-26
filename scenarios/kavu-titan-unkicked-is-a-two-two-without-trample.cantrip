@@ -1,0 +1,35 @@
+# Kavu Titan {1}{G} with five mana but one green, and its kicker is {2}{G}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, it enters with no counters, a 2/2 without trample.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Kavu Titan
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kavu Titan.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Kavu Titan.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Kavu Titan.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Kavu Titan.Power = 2
+Bot1.Battlefield.Kavu Titan.Toughness = 2
+Bot1.Battlefield.Kavu Titan.Keywords = (absent)

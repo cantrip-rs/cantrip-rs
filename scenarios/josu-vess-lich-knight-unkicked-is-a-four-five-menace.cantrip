@@ -1,0 +1,41 @@
+# Josu Vess, Lich Knight {2}{B}{B} with ten mana but two black, and its kicker is {5}{B}, so the kicked cast can't be paid.
+# Cast unkicked from the same pool, nothing triggers and no token is made.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire x2
+Mox Jet x2
+Josu Vess, Lich Knight
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Josu Vess, Lich Knight.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Josu Vess, Lich Knight.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}{U}{U}{U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Zombie Knight Token = (absent)
+Bot1.Battlefield.Josu Vess, Lich Knight.Power = 4
+Bot1.Battlefield.Josu Vess, Lich Knight.Toughness = 5
+Bot1.Battlefield.Josu Vess, Lich Knight.Keywords = Menace

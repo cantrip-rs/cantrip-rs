@@ -1,0 +1,8 @@
+{
+  "name": "Benalish Emissary",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Kicker {1}{G} (You may pay an additional {1}{G} as you cast this spell.)\nWhen this creature enters, if it was kicked, destroy target land."
+}

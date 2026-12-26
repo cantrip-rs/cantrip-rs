@@ -1,0 +1,30 @@
+# Deathforge Shaman {4}{R} kicked twice, {R} each (CR 702.33c): twice two kicks is 4 damage to Bot2.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Deathforge Shaman
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deathforge Shaman.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Stack.Count = 0

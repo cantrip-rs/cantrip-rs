@@ -1,0 +1,11 @@
+{
+  "name": "Kitesail Cleric",
+  "manaCost": "{W}",
+  "type": "Creature — Kor Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Kicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)\nFlying\nWhen this creature enters, if it was kicked, tap up to two target creatures.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,47 @@
+# Caligo Skin-Witch {1}{B} kicked for {3}{B} with three players: each opponent discards two cards of their choice (CR
+# 701.9b), and its controller none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet x2
+Caligo Skin-Witch
+Shock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Hill Giant
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Caligo Skin-Witch.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite; Ornithopter)
+Bot3.Choose(Hill Giant; Craw Wurm)
+
+[Expect]
+Bot1.Hand = Island; Island; Shock
+Bot2.Graveyard = Ornithopter; Memnite
+Bot3.Graveyard = Craw Wurm; Hill Giant
+Stack.Count = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Kor Sanctifiers",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Kor Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Kicker {W} (You may pay an additional {W} as you cast this spell.)\nWhen this creature enters, if it was kicked, destroy target artifact or enchantment."
+}

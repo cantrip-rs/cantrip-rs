@@ -1,0 +1,44 @@
+# Josu Vess, Lich Knight {2}{B}{B} kicked for {5}{B}, all ten mana: its trigger creates eight 2/2 black Zombie Knight
+# creature tokens with menace (CR 111.4).
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Josu Vess, Lich Knight
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Josu Vess, Lich Knight.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Zombie Knight Token#1.Colors = Black
+Bot1.Battlefield.Zombie Knight Token#1.Types = Creature
+Bot1.Battlefield.Zombie Knight Token#1.Subtypes = Knight; Zombie
+Bot1.Battlefield.Zombie Knight Token#1.Power = 2
+Bot1.Battlefield.Zombie Knight Token#1.Toughness = 2
+Bot1.Battlefield.Zombie Knight Token#1.Keywords = Menace
+Bot1.Battlefield.Zombie Knight Token#8.Colors = Black
+Bot1.Battlefield.Zombie Knight Token#8.Types = Creature
+Bot1.Battlefield.Zombie Knight Token#8.Subtypes = Knight; Zombie
+Bot1.Battlefield.Zombie Knight Token#8.Power = 2
+Bot1.Battlefield.Zombie Knight Token#8.Toughness = 2
+Bot1.Battlefield.Zombie Knight Token#8.Keywords = Menace
+Stack.Count = 0

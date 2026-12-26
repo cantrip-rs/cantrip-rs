@@ -1,0 +1,8 @@
+{
+  "name": "Benalish Sleeper",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Phyrexian Human Soldier",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Kicker {B} (You may pay an additional {B} as you cast this spell.)\nWhen this creature enters, if it was kicked, each player sacrifices a creature of their choice."
+}

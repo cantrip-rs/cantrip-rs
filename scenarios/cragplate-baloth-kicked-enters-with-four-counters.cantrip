@@ -1,0 +1,53 @@
+# Cragplate Baloth {5}{G}{G} kicked for {2}{G}, all ten mana. Bot2's Counterspell can't counter it, so it enters with four
+# +1/+1 counters (CR 702.33d, 614.1c), attacks at once with haste, and Bot2 goes to 10. With hexproof it is no target for
+# Bot2's Unsummon.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Cragplate Baloth
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire x3
+Counterspell
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cragplate Baloth.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Cragplate Baloth)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Counterspell
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire#3.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Cragplate Baloth)
+Bot1.Attack(Cragplate Baloth > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cragplate Baloth.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Cragplate Baloth.Power = 10
+Bot1.Battlefield.Cragplate Baloth.Toughness = 10
+Bot1.Battlefield.Cragplate Baloth.Keywords = CantBeCountered; Haste; Hexproof
+Bot2.Life = 10
