@@ -1,0 +1,36 @@
+# The -6 is up to three targets, so it may be used with none: Doubling Season gave him six loyalty, he is gone and Bot2's Hill Giant stays.
+# Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Omniscience
+Black Lotus
+Show and Tell
+Doubling Season
+Sorin, Lord of Innistrad
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Hill Giant
+Island x6
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Sorin, Lord of Innistrad.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sorin, Lord of Innistrad.Counters.Loyalty = 6
+Bot1.Battlefield.Sorin, Lord of Innistrad.Activate(Ability: Destroy up to three)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Sorin, Lord of Innistrad = (absent)

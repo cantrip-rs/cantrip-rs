@@ -1,0 +1,32 @@
+# Sorin, Lord of Innistrad's +1: a 1/1 black Vampire creature token with lifelink. Loyalty 3 + 1 = 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sorin, Lord of Innistrad
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin, Lord of Innistrad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Lord of Innistrad.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vampire Token.Power = 1
+Bot1.Battlefield.Vampire Token.Toughness = 1
+Bot1.Battlefield.Vampire Token.Colors = Black
+Bot1.Battlefield.Vampire Token.Subtypes = Vampire
+Bot1.Battlefield.Vampire Token.Keywords = Lifelink
+Bot1.Battlefield.Sorin, Lord of Innistrad.Counters.Loyalty = 4

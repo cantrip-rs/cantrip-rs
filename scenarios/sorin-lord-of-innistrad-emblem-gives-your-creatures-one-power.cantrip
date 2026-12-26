@@ -1,0 +1,42 @@
+# Sorin, Lord of Innistrad's -2: an emblem with "Creatures you control get +1/+0." Bot1's Memnite is a 2/1, and so is one cast later (CR 611.3a); Bot2's stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sorin, Lord of Innistrad
+Memnite x2
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin, Lord of Innistrad.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Lord of Innistrad.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+? Bot1.Battlefield.Memnite.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 2
+Bot1.Battlefield.Memnite#2.Power = 2
+Bot1.Battlefield.Memnite#2.Toughness = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Sorin, Lord of Innistrad.Counters.Loyalty = 1

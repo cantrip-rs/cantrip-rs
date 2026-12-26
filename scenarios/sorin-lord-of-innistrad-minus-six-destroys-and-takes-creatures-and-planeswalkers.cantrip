@@ -1,0 +1,60 @@
+# Sorin, Lord of Innistrad's -6 on turn 3, from the 6 loyalty Doubling Season gave him and one +1, which made two Vampires. It destroys Bot2's Hill Giant and
+# Chandra and one Vampire token: the two cards return under Bot1's control, Chandra with twice her 4 loyalty; the token is no card. Sorin himself, a Mox and
+# four targets are refused.
+
+[Bot1 Deck]
+Black Lotus x3
+Doubling Season
+Mox Jet
+Sorin, Lord of Innistrad
+Plains x1
+Plains x40
+
+[Bot2 Deck]
+Black Lotus x3
+Mox Ruby
+Hill Giant
+Chandra, Torch of Defiance
+Island x1
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin, Lord of Innistrad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Lord of Innistrad.Activate(Ability: Create a 1/1)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sorin, Lord of Innistrad.Activate(Ability: Destroy up to three)
+! Bot1.Target(Bot1.Battlefield.Sorin, Lord of Innistrad)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+! Bot1.Target(Bot2.Battlefield.Hill Giant; Bot2.Battlefield.Chandra, Torch of Defiance; Bot1.Battlefield.Vampire Token#1; Bot1.Battlefield.Vampire Token#2)
+Bot1.Target(Bot2.Battlefield.Hill Giant; Bot2.Battlefield.Chandra, Torch of Defiance; Bot1.Battlefield.Vampire Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 8
+Bot1.Battlefield.Vampire Token#2 = (absent)
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Sorin, Lord of Innistrad.Counters.Loyalty = 1
