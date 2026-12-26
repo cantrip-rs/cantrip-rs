@@ -1,0 +1,8 @@
+{
+  "name": "Rootcoil Creeper",
+  "manaCost": "{G}{U}",
+  "type": "Creature — Plant Horror",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Add one mana of any color.\n{T}: Add two mana of any one color. Spend this mana only to cast spells from your graveyard.\n{G}{U}, {T}, Exile this creature: Return target card with flashback you own from exile to your hand."
+}

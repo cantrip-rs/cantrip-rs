@@ -1,0 +1,35 @@
+# The first ability's one mana of any color casts the Raging Goblin in hand; the second ability's two red can't, and
+# Bot2's graveyard is not Bot1's.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Rootcoil Creeper
+Raging Goblin
+Raging Goblin
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rootcoil Creeper.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rootcoil Creeper.Activate(Ability: Add one mana; Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Rootcoil Creeper.Activate(Ability: Add two mana; Color: Red)
+! Bot1.Hand.Raging Goblin.Cast(Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Hand.Raging Goblin.Colors = Red
