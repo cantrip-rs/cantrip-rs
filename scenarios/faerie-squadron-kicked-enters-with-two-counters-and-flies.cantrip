@@ -1,0 +1,38 @@
+# Faerie Squadron {U} kicked for {3}{U}, all five mana: it enters with two +1/+1 counters and with flying (CR 702.33d,
+# 614.1c), so Bot2's Memnite can't block it and Bot2 goes to 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Faerie Squadron
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Faerie Squadron.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Faerie Squadron > Bot2)
+! Bot2.Block(Memnite > Faerie Squadron)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Faerie Squadron.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Faerie Squadron.Power = 3
+Bot1.Battlefield.Faerie Squadron.Toughness = 3
+Bot1.Battlefield.Faerie Squadron.Keywords = Flying
+Bot2.Life = 17
