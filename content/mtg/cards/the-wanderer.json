@@ -1,0 +1,7 @@
+{
+  "name": "The Wanderer",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Planeswalker",
+  "loyalty": 5,
+  "oracleText": "Prevent all noncombat damage that would be dealt to you and other permanents you control.\n−2: Exile target creature with power 4 or greater."
+}

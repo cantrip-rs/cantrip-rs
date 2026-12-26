@@ -1,0 +1,73 @@
+# "−2: Exile target creature with power 4 or greater." The Wanderer goes from 5 to 3 to 1 loyalty and is refused at 1 on turn 7; Teyo,
+# Lightshield Expert's counter makes it exactly 2. Steel Leaf Champion, 5/4, is exiled each time; Hill Giant, power 3, is no legal target.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+The Wanderer
+Teyo, Lightshield Expert
+Black Lotus
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Steel Leaf Champion
+Steel Leaf Champion
+Steel Leaf Champion
+Black Lotus
+Hill Giant
+Mountain x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Wanderer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Steel Leaf Champion.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Steel Leaf Champion.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Steel Leaf Champion.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Wanderer.Activate(Bot2.Battlefield.Steel Leaf Champion; Ability: Exile target)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T5 Bot1.Main1]
+! Bot1.Battlefield.The Wanderer.Activate(Bot2.Battlefield.Hill Giant; Ability: Exile target)
+Bot1.Battlefield.The Wanderer.Activate(Bot2.Battlefield.Steel Leaf Champion; Ability: Exile target)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.The Wanderer.Activate(Bot2.Battlefield.Steel Leaf Champion; Ability: Exile target; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(The Wanderer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.The Wanderer.Activate(Bot2.Battlefield.Steel Leaf Champion; Ability: Exile target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mountain; Hill Giant
+Bot2.Exile.Steel Leaf Champion#3.Power = 5
+Bot1.Battlefield.The Wanderer = (absent)

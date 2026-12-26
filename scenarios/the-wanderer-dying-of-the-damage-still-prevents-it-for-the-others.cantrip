@@ -1,0 +1,54 @@
+# The 2019 ruling: if noncombat damage would be dealt to The Wanderer and to other permanents you control at the same time, the rest is
+# prevented even if she dies of it. At 3 loyalty, Brotherhood's End deals 3 damage to each creature and each planeswalker: she is put into the
+# graveyard, Grizzly Bears have no damage, and Bot2's own Ornithopter is destroyed.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+The Wanderer
+Grizzly Bears
+Plains x15
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Steel Leaf Champion
+Brotherhood's End
+Ornithopter
+Mountain x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Steel Leaf Champion.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Wanderer.Activate(Bot2.Battlefield.Steel Leaf Champion; Ability: Exile target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Wanderer.Counters.Loyalty = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Brotherhood's End.Cast
+Bot2.Modes(each creature and each planeswalker)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.The Wanderer = (absent)
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Ornithopter = (absent)
