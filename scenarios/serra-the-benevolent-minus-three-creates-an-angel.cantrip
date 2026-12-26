@@ -1,0 +1,32 @@
+# Serra the Benevolent's -3: a 4/4 white Angel creature token with flying and vigilance. Loyalty 4 - 3 = 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Serra the Benevolent
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serra the Benevolent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Serra the Benevolent.Activate(Ability: Create a 4/4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Angel Token.Power = 4
+Bot1.Battlefield.Angel Token.Toughness = 4
+Bot1.Battlefield.Angel Token.Colors = White
+Bot1.Battlefield.Angel Token.Subtypes = Angel
+Bot1.Battlefield.Angel Token.Keywords = Flying; Vigilance
+Bot1.Battlefield.Serra the Benevolent.Counters.Loyalty = 1
