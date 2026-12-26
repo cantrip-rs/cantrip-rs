@@ -1,0 +1,6 @@
+{
+  "name": "Visions of Glory",
+  "manaCost": "{4}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create a 1/1 white Human creature token for each creature you control.\nFlashback {8}{W}{W}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
