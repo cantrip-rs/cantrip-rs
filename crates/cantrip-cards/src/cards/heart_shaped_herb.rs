@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, select};
+use cantrip_mechanics::{effects, prevention, select};
 use cantrip_oracle as oracle;
-
-/// "If a source an opponent controls would deal damage to you" (CR 615.1, 109.5): each such source's damage on its own.
-fn an_opponents_source_would_damage_you(q: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
-    let source = q.controller(d.source);
-    d.target == Target::Player(asker.controller) && q.state().opponents(asker.controller).any(|o| o == source)
-}
 
 /// "You may sacrifice a creature. If you do, return that card to the battlefield under its owner's control with three +1/+1
 /// counters on it and you become the monarch." (CR 608.2c, 400.7, 122.6): the cards of a merged permanent return
@@ -32,8 +26,8 @@ pub static CARD: CardDef = CardDef {
     )],
     preventions: &[PreventionDef {
         hint: "prevents 1 of the damage",
-        applies: an_opponents_source_would_damage_you,
-        amount: PreventionAmount::Specific(|_, _, _| 1),
+        applies: prevention::a_source_an_opponent_controls_would_damage_you,
+        amount: PreventionAmount::Specific(prevention::prevent_this_many::<1>),
         then: None,
     }],
     ..oracle::HEART_SHAPED_HERB
