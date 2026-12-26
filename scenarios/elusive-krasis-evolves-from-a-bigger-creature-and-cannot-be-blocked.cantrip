@@ -1,0 +1,65 @@
+# "Evolve" (CR 702.100a) and "can't be blocked" (CR 509.1b): Grizzly Bears (2/2) entering on turn 5 evolves Elusive Krasis (0/4) into a 1/5.
+# The Ornithopter Bot2 cast on turn 2 has flying and could block it, but the block is refused: the Krasis can't be blocked, so Bot2
+# takes 1 and goes from 20 to 19. Mox Emerald and two Islands pay {1}{G}{U} for the Krasis on turn 3.
+
+[Bot1 Deck]
+Mox Emerald
+Elusive Krasis
+Grizzly Bears
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Elusive Krasis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elusive Krasis.Power = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elusive Krasis.Power = 1
+? Bot1.Battlefield.Elusive Krasis.Toughness = 5
+? Bot1.Battlefield.Elusive Krasis.Keywords = CantBeBlocked
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Elusive Krasis > Bot2)
+! Bot2.Block(Ornithopter > Elusive Krasis)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

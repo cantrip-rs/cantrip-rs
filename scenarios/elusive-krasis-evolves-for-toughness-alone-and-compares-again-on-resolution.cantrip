@@ -1,0 +1,66 @@
+# Evolve (CR 702.100a, 603.4): "if that creature has greater power or toughness than this creature." Wall of Stone (0/8) enters beside
+# Elusive Krasis (0/4) with a greater toughness and no greater power: it triggers and becomes a 1/5. Then a Steel Wall (0/4) enters, no
+# greater in either: nothing triggers. A second Wall of Stone triggers evolve, and in response Giant Growth makes the Krasis a 4/8, whose
+# toughness is no longer the lesser: the comparison is made again on resolution and there is no second counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Elusive Krasis
+Mox Emerald
+Wall of Stone
+Wall of Stone
+Mox Sapphire
+Steel Wall
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Elusive Krasis.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wall of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elusive Krasis.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Elusive Krasis.Power = 1
+? Bot1.Battlefield.Elusive Krasis.Toughness = 5
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wall of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Elusive Krasis)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elusive Krasis.Toughness = 8
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Elusive Krasis.Counters.PlusOnePlusOne = 1

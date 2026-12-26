@@ -1,0 +1,11 @@
+{
+  "name": "Elusive Krasis",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Fish Mutant",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "This creature can't be blocked.\nEvolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
