@@ -1,0 +1,49 @@
+# Kiora, Master of the Depths, "+1: Untap up to one target creature and up to one target land." With no targets on turn
+# 1; on turn 3 the tapped Llanowar Elves and Forest untap, and the tapped Island stays tapped.
+
+[Bot1 Deck]
+Kiora, Master of the Depths
+Llanowar Elves
+Forest
+Island
+Black Lotus x2
+Island x17
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Kiora, Master of the Depths.Cast
+Bot1.Battlefield.Kiora, Master of the Depths.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kiora, Master of the Depths.Counters.Loyalty = 5
+? Bot1.Battlefield.Forest.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Kiora, Master of the Depths.Activate(Ability: Untap)
+! Bot1.Target(Bot1.Battlefield.Forest)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot1.Battlefield.Forest; Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kiora, Master of the Depths.Counters.Loyalty = 6
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Island.Tapped = true
+Stack.Count = 0

@@ -1,0 +1,80 @@
+# Kiora, Master of the Depths, "-8: You get an emblem with 'Whenever a creature you control enters, you may have it
+# fight target creature.' Then create three 8/8 blue Octopus creature tokens." The emblem is there first, so it triggers
+# for each Octopus: one fights Hill Giant and one Grizzly Bears, and the fight with Bot1's own Runeclaw Bear is
+# declined. The Trained Armodon Bot2 casts on turn 10 does not trigger it.
+
+[Bot1 Deck]
+Kiora, Master of the Depths
+Runeclaw Bear
+Black Lotus x3
+Island x18
+
+[Bot2 Deck]
+Grizzly Bears
+Hill Giant
+Black Lotus x3
+Trained Armodon
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Hand.Kiora, Master of the Depths.Cast
+Bot1.Battlefield.Kiora, Master of the Depths.Activate(Ability: Untap)
+Bot1.Target()
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kiora, Master of the Depths.Activate(Ability: Untap)
+Bot1.Target()
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kiora, Master of the Depths.Activate(Ability: Untap)
+Bot1.Target()
+[T7 Bot1.Main1]
+Bot1.Battlefield.Kiora, Master of the Depths.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kiora, Master of the Depths.Counters.Loyalty = 8
+[T9 Bot1.Main1]
+Bot1.Battlefield.Kiora, Master of the Depths.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Runeclaw Bear)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Emblems.Count = 1
+[T10 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Runeclaw Bear; Octopus Token; Octopus Token; Octopus Token
+Bot1.Battlefield.Octopus Token#1.Power = 8
+Bot1.Battlefield.Octopus Token#1.Toughness = 8
+Bot1.Battlefield.Octopus Token#1.Colors = Blue
+Bot1.Graveyard = Kiora, Master of the Depths; Black Lotus; Black Lotus; Black Lotus
+Bot2.Battlefield = Trained Armodon
+Stack.Count = 0
