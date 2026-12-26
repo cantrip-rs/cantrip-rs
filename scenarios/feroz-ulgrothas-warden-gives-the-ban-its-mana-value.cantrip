@@ -1,0 +1,39 @@
+# Feroz's Ban is a copy of the card's characteristics, mana cost {6} included: Divine Offering destroys the token and gains 6 life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Feroz, Ulgrotha's Warden
+Divine Offering
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Feroz, Ulgrotha's Warden.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Feroz, Ulgrotha's Warden.Activate(Ability: Create two)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Feroz, Ulgrotha's Warden.Activate(Ability: Create a Feroz's Ban)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Divine Offering.Cast(Bot1.Battlefield.Feroz's Ban; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Feroz's Ban = (absent)

@@ -1,0 +1,55 @@
+# -7 with the +2 before it: Feroz's Ban is a token artifact that enters untapped, and creature spells cost {2} more for both players: Bot2's Llanowar Elves is
+# refused with one Forest and cast with three.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Feroz, Ulgrotha's Warden
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Forest)
+Bot1.Hand.Feroz, Ulgrotha's Warden.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Feroz, Ulgrotha's Warden.Activate(Ability: Create two)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Feroz, Ulgrotha's Warden.Activate(Ability: Create a Feroz's Ban)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Feroz's Ban.Types = Artifact
+? Bot1.Battlefield.Feroz's Ban.Tapped = false
+[T4 Bot2.Main1]
+! Bot2.Hand.Llanowar Elves.Cast(Mana: short)
+Bot2.Hand.Forest.Play
+! Bot2.Hand.Llanowar Elves.Cast(Mana: short)
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Forest; Forest; Forest; Llanowar Elves
+Bot1.Battlefield.Feroz, Ulgrotha's Warden = (absent)
