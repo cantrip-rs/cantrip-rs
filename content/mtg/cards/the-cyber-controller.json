@@ -1,0 +1,8 @@
+{
+  "name": "The Cyber-Controller",
+  "manaCost": "{X}{U}{U}{B}",
+  "type": "Legendary Artifact Creature — Cyberman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When The Cyber-Controller enters, each opponent mills X cards. Put all creature cards milled this way onto the battlefield face down under your control. They're 2/2 Cyberman artifact creatures.\nOther artifact creatures you control get +1/+1."
+}

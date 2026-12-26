@@ -1,0 +1,42 @@
+# The Cyber-Controller with Rest in Peace on the battlefield: cards milled are exiled instead of going to a graveyard, and an
+# effect that refers to the milled cards finds them in that public zone (CR 701.17d). Memnite becomes a Cyberman from exile;
+# the Island stays there.
+
+[Bot1 Deck]
+The Cyber-Controller
+Rest in Peace
+Black Lotus
+Black Lotus
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Swamp x7
+Memnite
+Island
+Swamp x11
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rest in Peace.Cast
+[T1 Bot1.Main2]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Cyber-Controller.Cast(X: 2)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Graveyard.Count = 0
+Exile = Black Lotus; Black Lotus; Island
+Bot1.Battlefield..FaceDownName = Memnite
+Bot1.Battlefield..Power = 3
