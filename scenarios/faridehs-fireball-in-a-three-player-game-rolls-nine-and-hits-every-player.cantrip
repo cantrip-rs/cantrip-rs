@@ -1,0 +1,45 @@
+# Farideh's Fireball with two opponents rolls 9: 2 damage to each player, the caster too.
+
+[Bot1 Deck]
+Farideh's Fireball
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Farideh's Fireball.Cast(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot3.Life = 18
+Bot3.Graveyard = Memnite
+Bot1.DiceRolled = d20: 9
+Stack.Count = 0
