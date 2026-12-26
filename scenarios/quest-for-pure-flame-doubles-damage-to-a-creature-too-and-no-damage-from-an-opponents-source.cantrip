@@ -1,0 +1,89 @@
+# Quest for Pure Flame, "if any source you control would deal damage to a permanent or player this turn": Bot1's four Memnites deal
+# combat damage to Bot2 at once, four triggers and four counters (CR 603.2c). Once the ability has resolved, Bot2's Lightning Bolt
+# deals Bot1 only 3, its source being Bot2's, and Bot1's Lightning Bolt deals 6 to Wall of Omens, whose toughness is 4 (CR 614.1a).
+
+[Bot1 Deck]
+Mountain
+Quest for Pure Flame
+Memnite
+Memnite
+Memnite
+Memnite
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Mox Ruby
+Wall of Omens
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Quest for Pure Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2; Memnite#4 > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Quest for Pure Flame.Counters.Quest = 4
+[T3 Bot1.Main2]
+Bot1.Battlefield.Quest for Pure Flame.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot2.Life = 16
+Bot2.Graveyard = Wall of Omens; Lightning Bolt; Black Lotus
