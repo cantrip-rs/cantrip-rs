@@ -542,3 +542,110 @@ Bot1.Hand.Mox Emerald.Cast
     }
     panic!("the payment gets no further: {:?}", game.pending());
 }
+
+/// Casts `spell` as `cast_and_pay`, announcing `x` and answering each question that picks cards or permanents for its cost with
+/// the first ones that may be chosen: whether the spell got onto the stack and was paid for.
+fn cast_choosing(game: &mut Game, spell: &str, x: Option<u32>) -> bool {
+    act(game, ActionKind::CastSpell, spell, None);
+    for _ in 0..30 {
+        let request = game.pending().cloned().expect("a request");
+        let answer = match &request.kind {
+            RequestKind::PayCosts { .. } => {
+                let answer = pay::pay(game, &request, x).expect("pay answers the payment");
+                assert!(!matches!(&answer, Answer::Act(a) if a.kind == ActionKind::CancelCasting), "the payment was cancelled");
+                answer
+            }
+            RequestKind::Priority { .. } => return game.state.stack.iter().any(|item| game.name(item.object) == spell),
+            _ => {
+                let from = first_choices(game, &request);
+                (0..=from.len())
+                    .map(|n| Answer::Cards(from[..n].to_vec()))
+                    .find(|answer| check_answer(game, &request, answer).is_ok())
+                    .unwrap_or_else(|| panic!("no answer to {request:?}"))
+            }
+        };
+        game.answer(request.id, request.player, answer).expect("the answer is taken");
+    }
+    false
+}
+
+/// Firecat Blitz's flashback is "{R}{R}, Sacrifice X Mountains" (CR 107.3a, 702.34a). With two Mountains, all its red mana, the
+/// player is offered the cast, taps both for {R}{R} and sacrifices the same two for X of 2.
+#[test]
+fn a_flashback_that_sacrifices_what_made_its_mana_is_offered_and_paid() {
+    let mut game = played(
+        "\
+[Bot1 Deck]
+Black Lotus
+Firecat Blitz
+Mountain
+Mountain
+Memnite
+Memnite
+Memnite
+Forest x10
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firecat Blitz.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+",
+        "pay-firecat-blitz-flashback",
+    );
+    assert!(cast_choosing(&mut game, "Firecat Blitz", Some(2)), "Firecat Blitz was not paid for");
+    assert_eq!(game.state.stack.last().map(|item| item.x), Some(2), "X is the number announced");
+    assert_eq!(on_battlefield(&game, "Mountain"), 0, "the Mountains that made the mana were sacrificed");
+}
+
+/// Battle Screech's flashback is "Tap three untapped white creatures you control" and no mana: with its own two Birds and Savannah
+/// Lions, every land tapped or gone, the player is offered the cast and the three creatures pay for it.
+#[test]
+fn a_flashback_that_taps_creatures_is_offered_and_paid() {
+    let mut game = played(
+        "\
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Battle Screech
+Savannah Lions
+Plains
+Memnite
+Memnite
+Forest x10
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Battle Screech.Cast
+Bot1.Pass
+Bot2.Pass
+",
+        "pay-battle-screech-flashback",
+    );
+    assert_eq!(on_battlefield(&game, "Bird Token"), 2, "the first Battle Screech resolved");
+    assert!(cast_choosing(&mut game, "Battle Screech", None), "Battle Screech was not paid for");
+    assert!(tapped(&game, "Savannah Lions") && tapped(&game, "Bird Token"), "the white creatures were tapped for it");
+}
