@@ -1,0 +1,65 @@
+# Sarkhan the Mad's -4: each Dragon creature Bot1 controls deals damage equal to its power to target player: Shivan Dragon 5 and Dragon Whelp 2.
+# Another Dragon Whelp has 0 power with Weakness (-2/-1) and deals none, and Bot1's Hill Giant is no Dragon. Bot2 goes from 20 to 13.
+
+[Variant]
+Bot1: hand 17
+
+[Bot1 Deck]
+Black Lotus x9
+Shivan Dragon
+Mox Ruby
+Dragon Whelp x2
+Mox Jet
+Weakness
+Hill Giant
+Sarkhan the Mad
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shivan Dragon.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Dragon Whelp#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Whelp#2.Power = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarkhan the Mad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan the Mad.Activate(Bot2; Ability: Each Dragon)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13
+Bot1.Battlefield.Sarkhan the Mad.Counters.Loyalty = 3

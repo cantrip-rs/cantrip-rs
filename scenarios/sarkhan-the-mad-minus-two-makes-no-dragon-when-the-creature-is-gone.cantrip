@@ -1,0 +1,38 @@
+# Bot1 kills Sarkhan the Mad's target, Bot2's Memnite, in response to his -2. The ability has no legal target left and does not resolve
+# (CR 608.2b): Bot2 creates no Dragon, and the 2 loyalty stays paid.
+
+[Bot1 Deck]
+Black Lotus x2
+Sarkhan the Mad
+Mox Ruby
+Lightning Bolt
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarkhan the Mad.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Sarkhan the Mad.Activate(Bot2.Battlefield.Memnite; Ability: sacrifices)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Sarkhan the Mad.Counters.Loyalty = 5
