@@ -1,0 +1,52 @@
+# Tezzeret's Gambit proliferates on turn 3 and Bot1 chooses Calciderm, which shroud does not stop, as proliferate targets
+# nothing (CR 701.34a, 702.18a): it goes from three time counters to four. It is still there with one on turn 9, where
+# vanishing 4 alone would have sacrificed it, and the upkeep of turn 11 removes the last and it is sacrificed at once (CR
+# 702.63a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Calciderm
+Mox Sapphire
+Mox Jet
+Tezzeret's Gambit
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Calciderm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Calciderm.Counters.Time = 3
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tezzeret's Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Calciderm)
+? Bot1.Battlefield.Calciderm.Counters.Time = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Calciderm.Counters.Time = 1
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Calciderm = (absent)
+Bot1.Graveyard = Calciderm; Tezzeret's Gambit; Black Lotus

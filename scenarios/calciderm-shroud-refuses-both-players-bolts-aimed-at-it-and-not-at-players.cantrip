@@ -1,0 +1,57 @@
+# Calciderm has shroud (CR 702.18a): no player can target it, including its own controller. Bot1 casts it on turn 1 from
+# Black Lotus and Mox Pearl. On turn 2 Bot2 tries Lightning Bolt at it and that is refused, then Bolt at Bot1 goes through
+# (Bot1 at 17). On turn 3 Bot1 tries its own Lightning Bolt at Calciderm, refused, then Bolt at Bot2 goes through (Bot2 at 17).
+# Calciderm is still a 5/5 at the end.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Calciderm
+Lightning Bolt
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Calciderm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Calciderm)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Bot1.Battlefield.Calciderm.Power = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Calciderm)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Battlefield.Calciderm.Power = 5
+Bot1.Battlefield.Calciderm.Toughness = 5
+Bot1.Battlefield.Calciderm.Counters.Time = 3
