@@ -1,0 +1,42 @@
+# Castle Vantress's ability costs {2}{U}{U} and {T} (CR 602.2, 118.3). On turn 3 Black Lotus's three blue mana alone are refused; with an Island's fourth Bot1 pays, taps the Castle, and scries 2: Mountain stays on top and Swamp goes to the bottom (CR 701.22a).
+
+[Bot1 Deck]
+Castle Vantress
+Black Lotus
+Island
+Island
+Plains
+Plains
+Plains
+Plains
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Castle Vantress.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Castle Vantress.Activate(Ability: Scry; Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Castle Vantress.Activate(Ability: Scry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Swamp)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Castle Vantress.Tapped = true
+Bot1.Library.Top = Mountain

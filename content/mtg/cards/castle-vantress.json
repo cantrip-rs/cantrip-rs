@@ -1,0 +1,5 @@
+{
+  "name": "Castle Vantress",
+  "type": "Land",
+  "oracleText": "This land enters tapped unless you control an Island.\n{T}: Add {U}.\n{2}{U}{U}, {T}: Scry 2."
+}

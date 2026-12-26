@@ -1,0 +1,38 @@
+# Castle Vantress taps for {U} to pay the {U} cycling cost of Curator of Mysteries in hand (CR 605.1a, 605.3b, 702.29a): Castle enters untapped because Bot1 controls an Island, and is tapped for its mana.
+
+[Bot1 Deck]
+Island
+Castle Vantress
+Curator of Mysteries
+Island
+Mountain
+Plains
+Swamp
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Castle Vantress.Play
+Bot1.Battlefield.Castle Vantress.Activate
+Bot1.Hand.Curator of Mysteries.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Castle Vantress.Tapped = true
+Bot1.Graveyard = Curator of Mysteries
+Bot1.Library.Top = Island

@@ -1,0 +1,21 @@
+# Castle Vantress enters tapped unless its controller controls an Island (CR 614.1c): on turn 3 Bot2's Island does not count, so
+# the Castle enters tapped.
+
+[Bot1 Deck]
+Castle Vantress
+Forest x6
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Castle Vantress.Play
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Castle Vantress.Tapped = true
