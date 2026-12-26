@@ -1,0 +1,52 @@
+# Shah of Naar Isle with three players: once the echo cost of {0} is paid at Bot1's turn 4 upkeep, each opponent chooses how many cards to draw in turn
+# order (CR 101.4): Bot2 first, two, then Bot3, one, and only then do they draw. Each had seven (7 + 1 - the land played).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Shah of Naar Isle
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shah of Naar Isle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Number(2)
+? Bot2.Hand.Count = 7
+Bot3.Number(1)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Hand.Count = 9
+Bot3.Hand.Count = 8
