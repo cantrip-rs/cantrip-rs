@@ -1,0 +1,53 @@
+# Bot1 starts at 0 for Bot2's Ornithopter. Bot2 bids 2; Bot3 passes; Bot1 tops with 3; Bot2 passes; Bot3, who passed before, tops with
+# 5 - a bid must top the high one, so 3 is no bid; Bot1 and Bot2 let it stand. Bot3 alone loses life, 5, and has Ornithopter for good.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Illicit Auction
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Illicit Auction.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+! Bot2.Number(0)
+Bot2.Number(2)
+Bot3.Decline
+Bot1.Accept
+Bot1.Number(3)
+Bot2.Decline
+Bot3.Accept
+! Bot3.Number(3)
+Bot3.Number(5)
+Bot1.Decline
+Bot2.Decline
+? Bot3.Battlefield = Ornithopter
+? Bot3.Life = 15
+[T5 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 15
+Bot3.Battlefield = Ornithopter
+Bot2.Battlefield = Phyrexian Walker

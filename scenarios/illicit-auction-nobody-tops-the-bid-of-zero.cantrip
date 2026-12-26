@@ -1,0 +1,32 @@
+# The opening bid of 0 stands, so Bot1 loses no life and gains control of Memnite. The high bidder is not asked to top their own bid.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Illicit Auction
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Illicit Auction.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+! Bot1.Accept
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Memnite

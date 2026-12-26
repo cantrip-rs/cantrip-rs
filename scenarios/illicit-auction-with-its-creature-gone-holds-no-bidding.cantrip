@@ -1,0 +1,40 @@
+# Bot2 returns the target to its owner's hand in response, so there is no auction (CR 608.2b). Mox Sapphire is no legal target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Illicit Auction
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Memnite
+Unsummon
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Illicit Auction.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Hand.Illicit Auction.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack = Illicit Auction
+Bot1.Pass
+Bot2.Pass
+! Bot2.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Mox Sapphire
