@@ -478,6 +478,14 @@ pub fn attacking_or_blocking_creature_filter(q: &dyn Query, _: &Asker, t: Target
 }
 pub const ATTACKING_OR_BLOCKING_CREATURE: TargetSpec = target(attacking_or_blocking_creature_filter);
 
+fn attacking_or_blocking_creature_an_opponent_controls_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    attacking_or_blocking_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
+}
+
+/// "Target attacking or blocking creature an opponent controls" (CR 115.1, 508.1, 509.1, 102.3): a creature that is attacking or
+/// blocking now and is another player's. Saavik, Stoic Student and Spirit Flare print it.
+pub const ATTACKING_OR_BLOCKING_CREATURE_AN_OPPONENT_CONTROLS: TargetSpec = target(attacking_or_blocking_creature_an_opponent_controls_filter);
+
 fn attacking_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     attacking_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
 }
@@ -905,6 +913,13 @@ fn instant_or_sorcery_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: 
 /// "Target instant or sorcery card in your graveyard" (CR 115.1). Snapcaster Mage and Flashback print it.
 pub const INSTANT_OR_SORCERY_IN_YOUR_GRAVEYARD: TargetSpec =
     target(instant_or_sorcery_in_your_graveyard_filter);
+
+fn sorcery_card_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[CardType::Sorcery])
+}
+
+/// "Target sorcery card in your graveyard", or "from" it (CR 115.1, 404.1). Anarchist and Recoup print it.
+pub const SORCERY_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(sorcery_card_in_your_graveyard_filter);
 
 fn exiled_card_with_flashback_you_own_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if {

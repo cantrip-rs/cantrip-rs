@@ -43,6 +43,15 @@ pub fn you_control_a_commander(q: &dyn Query, asker: &Asker) -> bool {
     q.permanents_of(asker.controller).into_iter().any(|id| q.obj(id).commander)
 }
 
+/// "This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in
+/// the command zone" (CR 601.2f, 118.7, 903.3), as the change of one way of casting a card (`WayDef::cost_change`): whoever controls
+/// it there; 0 without one, and a commander anywhere else counts for nothing. Visions of Dread, Visions of Duplicity and Visions of
+/// Glory print it of their flashback.
+pub fn less_by_your_greatest_commander(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    let there = |&id: &ObjectId| matches!(q.obj(id).zone.kind(), ZoneKind::Battlefield | ZoneKind::Command);
+    CostDelta::less(owned_by(q.state(), player).filter(there).map(|id| q.mana_value(id)).max().unwrap_or(0))
+}
+
 /// "Put your commander into your hand from the command zone." (CR 903.3, 408.3): only a commander card in the command zone that
 /// this player owns. With two of them there the player chooses one as it happens (CR 608.2d), and with none it does nothing. A
 /// commander cast from hand afterwards costs no commander tax (CR 903.8). Command Beacon's ability and Road of Return's second mode

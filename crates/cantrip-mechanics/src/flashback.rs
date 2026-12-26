@@ -5,6 +5,7 @@
 //!
 //! A card with flashback lists `way(cost, text)` among its `ways`, marked `WayKind::Flashback`.
 
+use crate::select;
 use cantrip_api::*;
 
 /// The alternative cost of flashback: cast from the graveyard for `cost` (CR 118.9), exiled as it leaves the stack.
@@ -34,3 +35,15 @@ fn has_a_mana_cost(q: &dyn Query, _: &Asker, card: ObjectId, _: PlayerId) -> boo
 /// "A card with flashback" (CR 702.34a). Tombfire asks it of a card in a graveyard; Sorceress's Schemes, Runic Repetition and
 /// Rootcoil Creeper of an exiled card.
 pub use cantrip_api::has_flashback;
+
+fn card_with_flashback(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    Verdict::each(choice, |card| has_flashback(q, card))
+}
+
+const CARD_WITH_FLASHBACK: select::Part = select::part(&(card_with_flashback as SelectFn), 0, "");
+
+/// "A card with flashback" as what a search may find (CR 701.23, 702.34a), at most `count`: Quiet Speculation's "up to three cards
+/// with flashback". Each may be left unfound (CR 701.23b).
+pub const fn cards_with_flashback(count: select::Count) -> select::Selection {
+    select::Selection::of(count, &[CARD_WITH_FLASHBACK]).called("card with flashback")
+}

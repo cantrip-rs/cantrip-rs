@@ -777,6 +777,16 @@ pub fn double_that_damage(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     }
 }
 
+/// "Damage can't be prevented this turn. If a source you control would deal damage this turn ..., it deals [more] instead" (CR 615.12,
+/// 614.1a): no damage can be prevented this turn, and the card's first granted replacement is made for this turn by the spell, in that
+/// order (CR 608.2c); both last until the turn ends (CR 611.2a), whatever becomes a source its controller controls before then. Insult
+/// and Isengard Unleashed print it.
+pub fn damage_cant_be_prevented_and_is_replaced_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.damage_cant_be_prevented();
+    g.end_sentence();
+    make_replacement_this_turn(g, item)
+}
+
 /// "If ... would deal damage ..., [do something] instead" (CR 614.1a, 614.6): the damage is not dealt, so there is no lifelink and no
 /// damage trigger. It is replaced, not prevented, so damage that can't be prevented is replaced all the same (CR 615.12). What is
 /// done instead is the replacement's `then`. Soul-Scar Mage and Force Bubble (counters instead) print it.

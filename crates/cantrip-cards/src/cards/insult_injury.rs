@@ -2,17 +2,8 @@ use cantrip_api::*;
 use cantrip_mechanics::{damage_each_target, replacements, targets};
 use cantrip_oracle as oracle;
 
-/// "Damage can't be prevented this turn. If a source you control would deal damage this turn, it deals double that damage
-/// instead." (CR 615.12, 614.1): no damage can be prevented this turn, and the doubling is a replacement made for this turn
-/// by the spell, in that order (CR 608.2c); it lasts until the turn ends (CR 611.2a).
-fn insult(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.damage_cant_be_prevented();
-    g.end_sentence();
-    replacements::make_replacement_this_turn(g, item)
-}
-
 pub static INSULT: CardDef = CardDef {
-    spell: spell(&[], insult),
+    spell: spell(&[], replacements::damage_cant_be_prevented_and_is_replaced_this_turn),
     granted_replacements: &[granted_replacement(
         ReplacementKind::Damage,
         replacements::damage_from_a_source_you_control,
