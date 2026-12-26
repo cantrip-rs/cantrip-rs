@@ -1,0 +1,44 @@
+# Fated Intervention on turn 3, paid by Black Lotus's green and two Forests, makes two 3/3 Centaur tokens; then scry 2 on Bot1's own turn keeps Mountain on top and sends Swamp to the bottom (CR 111.1, 608.2c, 701.22a).
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Fated Intervention
+Island
+Island
+Island
+Plains
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Fated Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Swamp)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Centaur Token#1.Power = 3
+Bot1.Battlefield.Centaur Token#2.Power = 3
+Bot1.Battlefield.Count = 4
+Bot1.Library.Top = Mountain

@@ -1,0 +1,35 @@
+# Fated Intervention costs {2}{G}{G}{G} (five mana). With Black Lotus's three green and one Forest (four mana) it is refused, so no tokens are made and nothing is scried (CR 601.2f, 601.2h).
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Fated Intervention
+Island
+Island
+Island
+Plains
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Fated Intervention.Cast(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Library.Top = Mountain
