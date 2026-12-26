@@ -1,0 +1,6 @@
+{
+  "name": "Medicine Bag",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}, Discard a card: Regenerate target creature."
+}

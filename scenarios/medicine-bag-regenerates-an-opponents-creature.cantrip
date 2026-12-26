@@ -1,0 +1,56 @@
+# Medicine Bag targets any creature: in response to its own Lightning Bolt, Bot1 pays {1}, taps the Bag and discards a
+# Swamp to give Bot2's Grizzly Bears a shield.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Medicine Bag
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Medicine Bag.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Medicine Bag.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Discard)
+? Bot1.Battlefield.Medicine Bag.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Graveyard = Lightning Bolt; Swamp
