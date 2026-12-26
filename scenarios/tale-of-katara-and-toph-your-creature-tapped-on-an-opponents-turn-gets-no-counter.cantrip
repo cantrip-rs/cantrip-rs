@@ -1,0 +1,44 @@
+# Tale of Katara and Toph: "during each of your turns". Bot1's Llanowar Elves taps for mana on Bot2's turn 6 and gets nothing; on
+# Bot1's turn 7 it taps for the first time and gets its counter, and on turn 9 another one.
+
+[Bot1 Deck]
+Llanowar Elves
+Tale of Katara and Toph
+Forest x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Tale of Katara and Toph.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 2
