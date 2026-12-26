@@ -1,0 +1,41 @@
+# Magosi, the Waterveil enters tapped. In turn 3 {U}, {T} puts an eon counter on it and Bot1 skips a turn: Bot2 has
+# turns 4 and 5. In turn 6 the counter is removed and Magosi goes back to its owner's hand as the cost, and turn 7 is
+# Bot1's too. With no counter the ability is refused. Played again, Magosi has no counter and taps for {U} in turn 9.
+
+[Bot1 Deck]
+Mox Sapphire
+Magosi, the Waterveil
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Magosi, the Waterveil.Play
+? Bot1.Battlefield.Magosi, the Waterveil.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Magosi, the Waterveil.Activate(Ability: extra turn; Cost: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Magosi, the Waterveil.Activate(Ability: eon counter on)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Magosi, the Waterveil.Counters.Eon = 1
+? Bot1.TurnsToSkip = 1
+[T4 Bot2.Main1]
+[T5 Bot2.Main1]
+[T6 Bot1.Main1]
+Bot1.Battlefield.Magosi, the Waterveil.Activate(Ability: extra turn)
+? Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Magosi, the Waterveil.Play
+? Bot1.Battlefield.Magosi, the Waterveil.Counters.Eon = (absent)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Magosi, the Waterveil.Activate(Ability: Add)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 9

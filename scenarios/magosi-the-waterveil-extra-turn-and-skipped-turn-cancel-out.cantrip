@@ -1,0 +1,37 @@
+# The 2009-10-01 ruling: with both abilities in one turn "the effects will cancel each other out. The turn you skip is
+# the next one you would take, which is the turn created by Magosi's fourth ability." Bot1 puts the counter in turn 3,
+# untaps Magosi with Twiddle and removes it. Turn 4 is Bot2's and turn 5 Bot1's, as if neither had been used.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Magosi, the Waterveil
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Magosi, the Waterveil.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Magosi, the Waterveil.Activate(Ability: eon counter on)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Twiddle.Cast(Magosi, the Waterveil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Battlefield.Magosi, the Waterveil.Activate(Ability: extra turn)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.TurnsToSkip = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot1

@@ -1,0 +1,5 @@
+{
+  "name": "Magosi, the Waterveil",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {U}.\n{U}, {T}: Put an eon counter on this land. Skip your next turn.\n{T}, Remove an eon counter from this land and return it to its owner's hand: Take an extra turn after this one."
+}

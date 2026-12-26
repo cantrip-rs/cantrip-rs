@@ -1,0 +1,33 @@
+# The 2009-10-01 ruling: "you'll skip your next turn even if you don't put an eon counter on Magosi (because it's left
+# the battlefield by then, perhaps)." Bot2's Strip Mine destroys it in response, and Bot2 takes turns 4 and 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Magosi, the Waterveil
+Island x20
+
+[Bot2 Deck]
+Strip Mine
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Magosi, the Waterveil.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Magosi, the Waterveil.Activate(Ability: eon counter on)
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Magosi, the Waterveil)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Magosi, the Waterveil
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot2.Main1]
+[T6 Bot1.Main1]
+
+[Expect]
+Turn = 6
