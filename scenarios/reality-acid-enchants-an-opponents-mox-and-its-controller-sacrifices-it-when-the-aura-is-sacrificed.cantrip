@@ -1,0 +1,52 @@
+# Reality Acid, {2}{U} Aura, enchant permanent, vanishing 3 (CR 702.63a). Turn 3: cast on Bot2's Mox Jet for Black Lotus (blue) and an Island.
+# The Aura enters with three time counters: one comes off at each of Bot1's upkeeps (two on turn 5, one on turn 7). When the last comes
+# off on turn 9 the Aura is sacrificed and leaves the battlefield, and its enchanted permanent's controller (Bot2) sacrifices the Mox Jet.
+
+[Bot1 Deck]
+Black Lotus
+Reality Acid
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reality Acid.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reality Acid.Counters.Time = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Reality Acid.Counters.Time = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Reality Acid.Counters.Time = 1
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard = Mox Jet

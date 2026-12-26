@@ -1,0 +1,48 @@
+# Reality Acid cast on Bot1's own Mox Pearl on turn 1, paying {2}{U} from Black Lotus (blue) and an Island. Its time counters come off at
+# each of Bot1's upkeeps: 3, then 2 on turn 3, 1 on turn 5, none on turn 7. The last comes off at turn 7's upkeep: the Aura is sacrificed,
+# and its enchanted permanent's controller, Bot1 itself, sacrifices the Mox Pearl. The Aura and the Lotus were in the graveyard first.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Reality Acid
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reality Acid.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reality Acid.Counters.Time = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Reality Acid.Counters.Time = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Reality Acid.Counters.Time = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Mox Pearl; Reality Acid; Black Lotus

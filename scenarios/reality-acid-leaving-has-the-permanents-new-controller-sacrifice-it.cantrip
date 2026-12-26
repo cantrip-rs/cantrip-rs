@@ -1,0 +1,60 @@
+# "Enchanted permanent's controller sacrifices it": Reality Acid is on Bot2's Mox Jet, and Bot1 takes the Mox with Steal
+# Artifact. As Boomerang returns the Acid, still with time counters, to hand, Bot1 is the Mox's controller and sacrifices it
+# (Bot2 could not, CR 701.21a); it goes to its owner's graveyard, Bot2's.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Reality Acid
+Steal Artifact
+Boomerang
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Reality Acid.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Steal Artifact.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Island; Mox Ruby
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+? Bot1.Battlefield.Reality Acid.Counters.Time = 1
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Reality Acid)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox
+Bot1.Graveyard = Steal Artifact; Boomerang
+Bot2.Graveyard = Mox Jet
+Bot2.Battlefield = Island; Mox Ruby

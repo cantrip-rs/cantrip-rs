@@ -1,0 +1,48 @@
+# Reality Acid goes to the graveyard when the Mox Jet it enchants returns to hand (CR 704.5m). Its trigger resolves, but the
+# permanent it enchanted is gone (CR 400.7), so nobody sacrifices anything: Bot2 keeps its Mox Ruby and the Jet in hand.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Reality Acid
+Boomerang
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Reality Acid.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Boomerang.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reality Acid = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Mox Ruby
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Island
