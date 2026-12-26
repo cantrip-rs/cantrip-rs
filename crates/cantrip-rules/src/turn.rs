@@ -1960,8 +1960,11 @@ fn attack_rules(cx: &Cx, eligible: &[ObjectId], targets: &[Target], barred: Vec<
     }
     // CR 508.1h-j: the permanents attacks cost, which a declaration must be able to pay.
     let sacrifices = if costs.is_empty() { Vec::new() } else { crate::static_rules::attack_sacrifices(cx, eligible, targets) };
+    // The life they cost, and the most the player could pay (CR 119.4).
+    let life = if costs.is_empty() { Vec::new() } else { crate::static_rules::attack_life(cx, eligible, targets) };
+    let payable_life = if life.is_empty() { 0 } else { crate::pay::bans::payable_life_for(cx, cx.s().turn.active, None).max(0).unsigned_abs() };
     let demanded = crate::static_rules::attack_demands(cx, cx.s().turn.active, targets);
-    let mut rules = AttackRules { required, demanded, barred, groups: crate::static_rules::combat_groups(cx, CombatRole::Attacker, eligible), limits: crate::static_rules::attack_limits(cx, targets), most: 0, suggested: Vec::new(), sacrifices, taken_back: false };
+    let mut rules = AttackRules { required, demanded, barred, groups: crate::static_rules::combat_groups(cx, CombatRole::Attacker, eligible), limits: crate::static_rules::attack_limits(cx, targets), most: 0, suggested: Vec::new(), sacrifices, life, payable_life, taken_back: false };
     if !rules.required.is_empty() || !rules.demanded.is_empty() {
         (rules.most, rules.suggested) = rules.solve(eligible, targets, costs);
     }

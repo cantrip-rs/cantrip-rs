@@ -3204,6 +3204,18 @@ pub enum LastingRuleKind {
     /// creatures". Forbidding Spirit's "... you or planeswalkers you control ..." would be its planeswalker sibling, as
     /// `CantAttackYouOrPlaneswalkers` is `CantAttackYou`'s; War Tax's {X}, fixed as its ability resolves, is no printed cost.
     AttackingYouCosts(ManaCost),
+    /// "Can't attack you or planeswalkers you control unless their controller pays [this much] life for each of those creatures"
+    /// (CR 508.1d, 508.1h, 611.2c): `AttackingYouCosts` with life for the mana, on an attack at the player named or at a
+    /// planeswalker they control as attackers are declared, never at a battle. Each such effect adds its own. A declaration whose
+    /// life the attacking player can't pay can't be made (CR 508.1j, 119.4; `AttackRules::life`). Sivitri, Dragon Master.
+    AttackingYouOrPlaneswalkersCostsLife(u32),
+    /// "Each player may attack only the nearest opponent in [this direction] and planeswalkers controlled by that opponent" (CR
+    /// 508.1c, 611.2c): each creature the set takes in may attack its controller's nearest opponent still in the game that way -
+    /// to the left the next in turn order (CR 103.1), to the right the last - and the planeswalkers that opponent controls, and
+    /// nothing else, no battle either. Of the rules of this kind one object made, the latest alone holds ("the last chosen
+    /// direction"); those of different objects all do, so two that disagree leave a third player no one to attack (Teyo's
+    /// ruling). Teyo, Geometric Tactician.
+    AttackOnlyNearestOpponent { left: bool },
     /// "[That player] can't play [that card]" (CR 101.2, 601.3, 305.1, 701.18b): the player the rule's words named (its `about`,
     /// `Target::Player`) may not cast a card the set takes in as a spell or play it as a land, from wherever it is and by
     /// whatever lets them - a restriction takes precedence over every permission (CR 101.2). Another player an effect lets play
@@ -5109,6 +5121,10 @@ pub struct CardDef {
     /// "all permanents you control": Seedborn Muse; of a kind: Prophet of Kruphix, Unwinding Clock, Drumbellower. An emblem's
     /// functions in the command zone (CR 114.4: Teferi, Who Slows the Sunset's).
     pub untap_in_others_untap_steps: &'static [OthersUntapRule],
+    /// "You draw [this many] cards during each opponent's draw step": as that player's draw of the step has been made, before
+    /// anyone has priority (Teferi, Who Slows the Sunset's ruling), and not a triggered ability. A permanent's or an emblem's
+    /// (CR 114.4). Zero on nearly every card.
+    pub draws_in_opponents_draw_steps: u32,
     /// Its static abilities that allow sorcery-speed abilities at instant speed (CR 606.3).
     pub instant_activation: &'static [InstantActivationRule],
     /// Its static abilities that let spells be cast as though they had flash (CR 307.5): "You may cast Aura and Equipment spells
@@ -5121,10 +5137,6 @@ pub struct CardDef {
     /// Its static abilities that make triggered abilities trigger an additional time (CR 603.2d), while it is on the
     /// battlefield: Elesh Norn, Mother of Machines, Panharmonicon, Teysa Karlov.
     pub additional_triggers: &'static [AdditionalTrigger],
-    /// "You draw [this many] cards during each opponent's draw step": as that player's draw of the step has been made, before
-    /// anyone has priority (Teferi, Who Slows the Sunset's ruling), and not a triggered ability. A permanent's or an emblem's
-    /// (CR 114.4). Zero on nearly every card.
-    pub draws_in_opponents_draw_steps: u32,
     /// Gift (CR 702.174): an optional additional cost of promising an opponent a gift, given as it resolves, before its
     /// other effects (an instant or sorcery), or when it enters (a permanent).
     pub gift: Option<GiftDef>,
@@ -5329,6 +5341,7 @@ impl CardDef {
         lasting: &[],
         may_not_untap: false,
         untap_in_others_untap_steps: &[],
+        draws_in_opponents_draw_steps: 0,
         instant_activation: &[],
         flash_rules: &[],
         activation_rules: &[],
@@ -5341,7 +5354,6 @@ impl CardDef {
         self.colors.unwrap_or_else(|| self.cost.colors())
     }
 
-        draws_in_opponents_draw_steps: 0,
     /// The spells printed in an inset frame that it may be cast as instead of itself (CR 716.2, 721.2): its Adventure, cast
     /// with `WAY_ADVENTURE`, and its Omen, cast with `WAY_OMEN`.
     pub fn inset_faces(&self) -> impl Iterator<Item = (u8, &'static CardDef)> {
@@ -5783,6 +5795,7 @@ rule_lists! {
         GrantedMiracles => |d| d.granted_miracles.len(),
         LastingRules => |d| d.lasting_rules.len(),
         UntapInOthersUntapSteps => |d| d.untap_in_others_untap_steps.len(),
+        DrawsInOpponentsDrawSteps => |d| usize::from(d.draws_in_opponents_draw_steps > 0),
         TriggerRules => |d| d.trigger_rules.len(),
         AdditionalTriggers => |d| d.additional_triggers.len(),
         CostAdditions => |d| d.cost_additions.len(),
@@ -5795,7 +5808,6 @@ rule_lists! {
         OpeningHand => |d| usize::from(d.opening_hand.is_some()),
         StepBegin => |d| d.step_begin.len(),
         TurnBegin => |d| d.turn_begin.len(),
-        DrawsInOpponentsDrawSteps => |d| usize::from(d.draws_in_opponents_draw_steps > 0),
         LandwalkExceptions => |d| d.landwalk_exceptions.len(),
         UntapLimits => |d| d.untap_limits.len(),
         BlockersInstead => |d| d.blockers_instead.len(),

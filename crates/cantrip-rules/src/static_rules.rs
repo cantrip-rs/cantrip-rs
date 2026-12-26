@@ -715,9 +715,9 @@ pub(crate) fn attack_haste_sources(cx: &Cx) -> Vec<RuleText> {
     sources(cx, &[RuleList::AttacksAsThoughHaste]).collect()
 }
 
-/// A rule a resolved spell or ability made that attacking a player costs mana (CR 508.1d, 508.1h, 611.2c;
-/// `LastingRuleKind::AttackingYouCosts`): the effect, the player it protects (named as it resolved), its cost for each
-/// creature, and the set of creatures it takes in.
+/// A rule a resolved spell or ability made that attacking a player costs mana or life (CR 508.1d, 508.1h, 611.2c;
+/// `LastingRuleKind::AttackingYouCosts`, `AttackingYouOrPlaneswalkersCostsLife`): the effect, the player it protects (named as
+/// it resolved), its cost for each creature, and the set of creatures it takes in.
 struct LastingAttackCost<'a> {
     effect: &'a ContinuousEffect,
     /// The card whose `lasting_rules` hold the rule, and which of them it is.
@@ -725,14 +725,22 @@ struct LastingAttackCost<'a> {
     index: u8,
     player: PlayerId,
     cost: ManaCost,
+    life: u32,
+    /// It protects the planeswalkers the player controls too.
+    planeswalkers: bool,
     applies: OpenSet,
 }
 
 impl LastingAttackCost<'_> {
-    /// Whether `attacker` attacking `target` pays this rule's cost: an attack on the protected player itself (never one on
-    /// their planeswalkers or battles), by a creature the rule's set takes in as attackers are declared (CR 611.2c).
+    /// Whether `attacker` attacking `target` pays this rule's cost: an attack on the protected player itself, or, where the
+    /// rule says so, on a planeswalker they control now (never one on a battle), by a creature the rule's set takes in as
+    /// attackers are declared (CR 611.2c).
     fn taxes(&self, q: &dyn Query, attacker: ObjectId, target: Target) -> bool {
-        target == Target::Player(self.player) && {
+        let protected = match target {
+            Target::Object(id) => self.planeswalkers && q.controller(id) == self.player && q.chars(id).is(CardType::Planeswalker),
+            _ => target == Target::Player(self.player),
+        };
+        protected && {
             let reads = WithWords::effect(q, self.effect);
             (self.applies)(&reads, &self.asker(q), Target::Player(self.player), attacker)
         }
@@ -744,7 +752,7 @@ impl LastingAttackCost<'_> {
     }
 }
 
-/// The rules resolved spells and abilities made that attacking a player costs mana, in force now: one for each such effect,
+/// The rules resolved spells and abilities made that attacking a player costs mana or life, in force now: one for each such effect,
 /// so two of them add up. A scan of the game's continuous effects, empty (and unallocated) in nearly every game.
 fn lasting_attack_costs<'a>(q: &'a dyn Query, cards: &'static CardTable) -> Vec<LastingAttackCost<'a>> {
     q.state()
@@ -753,7 +761,10 @@ fn lasting_attack_costs<'a>(q: &'a dyn Query, cards: &'static CardTable) -> Vec<
         .filter_map(|effect| match effect.kind {
             EffectKind::LastingRule { card, index, about: Target::Player(player), .. } => match cards.get(card).lasting_rules.get(index as usize) {
                 Some(&LastingRule { rule: LastingRuleKind::AttackingYouCosts(cost), applies, .. }) => {
-                    Some(LastingAttackCost { effect, card, index, player, cost, applies })
+                    Some(LastingAttackCost { effect, card, index, player, cost, life: 0, planeswalkers: false, applies })
+                }
+                Some(&LastingRule { rule: LastingRuleKind::AttackingYouOrPlaneswalkersCostsLife(life), applies, .. }) => {
+                    Some(LastingAttackCost { effect, card, index, player, cost: ManaCost::ZERO, life, planeswalkers: true, applies })
                 }
                 _ => None,
             },
@@ -928,13 +939,30 @@ pub(crate) fn lock_attack_costs(cx: &Cx, attacks: &[(ObjectId, Target)]) -> Lock
     for rule in lasting_attack_costs(cx, cx.cards()) {
         for &(attacker, target) in attacks {
             if rule.taxes(cx, attacker, target) {
+                let (source, asks) = (rule.effect.source, rule.asker(cx).asks());
                 total.mana = total.mana.plus(&rule.cost);
-                total.source.get_or_insert((rule.effect.source, rule.asker(cx).asks()));
+                if rule.life > 0 {
+                    total.fixed.push(LockedAttackPayment { source, asks, attacker, chosen: None, by: None, cost: cantrip_api::life(rule.life),
+                        grouped_attackers: Vec::new(), group_rule: None });
+                }
+                total.source.get_or_insert((source, asks));
                 if !total.attackers.contains(&attacker) { total.attackers.push(attacker); }
             }
         }
     }
     total
+}
+
+/// The life each attack of `eligible` on `targets` would cost the active player (CR 508.1h), one entry for each rule that asks
+/// some (`LastingRuleKind::AttackingYouOrPlaneswalkersCostsLife`): what `AttackRules::unpaid` adds up.
+pub(crate) fn attack_life(cx: &Cx, eligible: &[ObjectId], targets: &[Target]) -> Vec<(ObjectId, Target, u32)> {
+    let mut out = Vec::new();
+    for rule in lasting_attack_costs(cx, cx.cards()).iter().filter(|rule| rule.life > 0) {
+        for &attacker in eligible {
+            out.extend(targets.iter().filter(|&&target| rule.taxes(cx, attacker, target)).map(|&target| (attacker, target, rule.life)));
+        }
+    }
+    out
 }
 
 /// The permanents each attack of `eligible` on `targets` would cost the active player (CR 508.1h), one entry for each rule
@@ -1461,7 +1489,44 @@ pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures
             }
         }
     }
+    bar_all_but_the_nearest_opponent(q, cards, creatures, targets, &mut barred);
     barred
+}
+
+/// "Each player may attack only the nearest opponent in the last chosen direction and planeswalkers controlled by that opponent"
+/// (CR 508.1c, 611.2c, 103.1; `LastingRuleKind::AttackOnlyNearestOpponent`): adds to `barred` every other attack of `creatures`, a
+/// battle's included. The nearest opponent is the next player still in the game to the left, or to the right; two effects that
+/// disagree each bar what the other leaves open (Teyo, Geometric Tactician's ruling).
+fn bar_all_but_the_nearest_opponent(q: &dyn Query, cards: &CardTable, creatures: &[ObjectId], targets: &[Target], barred: &mut Vec<(ObjectId, Target)>) {
+    for (i, e) in q.state().effects.iter().enumerate() {
+        let Some((left, applies, about)) = only_nearest_opponent(cards, e) else { continue };
+        // "The last chosen direction": a later one of the same object takes this one's place.
+        if q.state().effects.iter().skip(i + 1).any(|later| later.source == e.source && only_nearest_opponent(cards, later).is_some()) { continue }
+        let EffectKind::LastingRule { card, index, .. } = e.kind else { continue };
+        for &creature in creatures {
+            if !applies(&WithWords::effect(q, e), &lasting_asker(q, e, RuleList::LastingRules, card, usize::from(index)), about, creature) { continue }
+            let mut others = q.state().turn_order_from(q.controller(creature)).skip(1);
+            let nearest = if left { others.next() } else { others.last() };
+            for &at in targets {
+                let open = match at {
+                    Target::Player(p) => Some(p) == nearest,
+                    Target::Object(id) => Some(q.controller(id)) == nearest && q.chars(id).is(CardType::Planeswalker),
+                    _ => true,
+                };
+                if !open && !barred.contains(&(creature, at)) { barred.push((creature, at)); }
+            }
+        }
+    }
+}
+
+/// The direction, set and words of a resolved "each player may attack only the nearest opponent in [that] direction"
+/// (`LastingRuleKind::AttackOnlyNearestOpponent`); none for any other effect.
+fn only_nearest_opponent(cards: &CardTable, e: &ContinuousEffect) -> Option<(bool, OpenSet, Target)> {
+    let EffectKind::LastingRule { card, index, about, .. } = e.kind else { return None };
+    match cards.get(card).lasting_rules.get(index as usize) {
+        Some(&LastingRule { rule: LastingRuleKind::AttackOnlyNearestOpponent { left }, applies, .. }) => Some((left, applies, about)),
+        _ => None,
+    }
 }
 
 /// Whether the static abilities of the permanents on the battlefield, its own "can't attack its owner" included, let `creature`

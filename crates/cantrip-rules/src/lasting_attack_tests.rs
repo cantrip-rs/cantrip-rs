@@ -53,6 +53,18 @@ static TOLL: CardDef = CardDef {
         text: "Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.",
         rule: LastingRuleKind::AttackingYouCosts(mana("{2}")),
         applies: every_creature,
+    }, LastingRule {
+        text: "Until your next turn, creatures can't attack you or planeswalkers you control unless their controller pays 2 life for each of those creatures.",
+        rule: LastingRuleKind::AttackingYouOrPlaneswalkersCostsLife(2),
+        applies: every_creature,
+    }, LastingRule {
+        text: "Each player may attack only the nearest opponent to their left and planeswalkers controlled by that opponent.",
+        rule: LastingRuleKind::AttackOnlyNearestOpponent { left: true },
+        applies: every_creature,
+    }, LastingRule {
+        text: "Each player may attack only the nearest opponent to their right and planeswalkers controlled by that opponent.",
+        rule: LastingRuleKind::AttackOnlyNearestOpponent { left: false },
+        applies: every_creature,
     }],
     ..CardDef::BLANK
 };
@@ -296,6 +308,82 @@ fn a_resolved_toll_costs_each_creature_attacking_the_player_alone_and_outlives_i
     assert_eq!(costs(&mut g, &[first, second], &targets), vec![(first, targets[0], mana("{2}"), source), (second, targets[0], mana("{2}"), source)]);
     // A cost, never a restriction (CR 508.1c-d): nothing is barred.
     assert!(barred(&g, &[first, second], &targets).is_empty());
+}
+
+/// The places of the later rules of `TOLL`: Sivitri's cost in life, and Teyo's two directions.
+const LIFE: u8 = 1;
+const LEFT: u8 = 2;
+const RIGHT: u8 = 3;
+
+/// A resolved rule `index` of `TOLL` about `about`, until `you`'s next turn.
+fn rule(g: &mut Game, index: u8, source: ObjectId, you: PlayerId, about: Target) {
+    let timestamp = g.state.timestamp();
+    let card = g.cards.id_of(&TOLL);
+    g.state.effect_push(ContinuousEffect {
+        source,
+        controller: you,
+        timestamp,
+        affected: source,
+        kind: EffectKind::LastingRule { card, index, about, value: 0 },
+        duration: Duration::UntilNextTurnOf(you),
+        words: Words::NONE,
+    });
+}
+
+#[test]
+fn a_resolved_life_toll_costs_life_for_each_creature_attacking_the_player_or_their_planeswalkers() {
+    let mut g = game();
+    let source = put(&mut g, &TOLL, P0);
+    let a = put(&mut g, &BEAR, P1);
+    let b = put(&mut g, &BEAR, P1);
+    let mine = put(&mut g, &WALKER, P0);
+    let theirs = put(&mut g, &WALKER, P2);
+    let battle = put(&mut g, &BATTLE, P0);
+    let targets = [Target::Player(P0), Target::Player(P2), Target::Object(mine), Target::Object(theirs), Target::Object(battle)];
+    assert!(crate::static_rules::attack_life(&cx(&mut g), &[a], &targets).is_empty(), "no rule, no cost");
+    rule(&mut g, LIFE, source, P0, Target::Player(P0));
+    assert_eq!(crate::static_rules::attack_life(&cx(&mut g), &[a], &targets), vec![(a, targets[0], 2), (a, targets[2], 2)]);
+    assert!(barred(&g, &[a], &targets).is_empty(), "a cost, never a restriction");
+    // CR 508.1h: one payment of 2 life for each creature attacking the player or a planeswalker of theirs, and no mana.
+    let locked = crate::static_rules::lock_attack_costs(&cx(&mut g), &[(a, targets[0]), (b, targets[2])]);
+    assert!(locked.mana.is_zero());
+    assert_eq!(locked.attackers, vec![a, b]);
+    assert_eq!(locked.fixed.iter().map(|p| p.attacker).collect::<Vec<_>>(), vec![a, b]);
+    assert!(crate::static_rules::lock_attack_costs(&cx(&mut g), &[(a, targets[1]), (b, targets[3])]).fixed.is_empty());
+    // A second such effect adds its own.
+    rule(&mut g, LIFE, source, P0, Target::Player(P0));
+    assert_eq!(crate::static_rules::lock_attack_costs(&cx(&mut g), &[(a, targets[0])]).fixed.len(), 2);
+}
+
+#[test]
+fn each_player_attacks_only_their_nearest_opponent_in_the_last_direction_one_object_chose() {
+    let mut g = game();
+    let source = put(&mut g, &TOLL, P0);
+    let one = put(&mut g, &BEAR, P1);
+    let two = put(&mut g, &BEAR, P2);
+    let walkers = [P0, P1, P2].map(|p| Target::Object(put(&mut g, &WALKER, p)));
+    let battle = Target::Object(put(&mut g, &BATTLE, P2));
+    let targets = [Target::Player(P0), Target::Player(P1), Target::Player(P2), walkers[0], walkers[1], walkers[2], battle];
+    let open = |g: &Game, bear: ObjectId| {
+        let closed = barred(g, &[bear], &targets);
+        targets.iter().copied().filter(|&t| !closed.contains(&(bear, t))).collect::<Vec<_>>()
+    };
+    rule(&mut g, LEFT, source, P0, Target::None);
+    // CR 103.1: turn order goes to the left.
+    assert_eq!(open(&g, one), vec![Target::Player(P2), walkers[2]], "no battle, even one that opponent controls");
+    assert_eq!(open(&g, two), vec![Target::Player(P0), walkers[0]]);
+    // The last chosen direction of the same object replaces the first.
+    rule(&mut g, RIGHT, source, P0, Target::None);
+    assert_eq!(open(&g, one), vec![Target::Player(P0), walkers[0]]);
+    assert_eq!(open(&g, two), vec![Target::Player(P1), walkers[1]]);
+    // Another object's disagreeing one leaves no one to attack.
+    let other = put(&mut g, &TOLL, P1);
+    rule(&mut g, LEFT, other, P1, Target::None);
+    assert!(open(&g, one).is_empty());
+    assert!(!crate::static_rules::attack_rules_allow_any(&g, g.cards, one, || targets.to_vec()));
+    // CR 800.4a: a player who has left is no one's nearest opponent, and the one opponent then left is the nearest in both directions.
+    g.state.update_player(P2, |p| p.lost = true);
+    assert_eq!(open(&g, one), vec![Target::Player(P0), walkers[0]]);
 }
 
 #[test]

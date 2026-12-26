@@ -61,6 +61,11 @@ pub struct AttackRules {
     /// The permanents attacks cost (CR 508.1h), one entry for each attack, rule and permanent cost that asks them: what a
     /// declaration must be able to pay, besides mana, for it to be made at all (CR 508.1j). Empty on nearly every board.
     pub sacrifices: Vec<AttackSacrifice>,
+    /// The life attacks cost (CR 508.1h), one entry for each attack and rule that asks some (attacker, what it attacks, how
+    /// much), and the most life the attacking player can pay (CR 119.4): a declaration that costs more can't be made (CR
+    /// 508.1j). Empty, and 0, on nearly every board.
+    pub life: Vec<(ObjectId, Target, u32)>,
+    pub payable_life: u32,
     /// The declaration made before this one in the same step was taken back, its costs not all paid (CR 508.1j, 734.1):
     /// given up, or left unpayable by what the player did while paying (a land sacrificed for mana, a creature to enlist
     /// tapped for mana). Said so the player knows why they are asked again, and so a seat that answers alike each time
@@ -165,6 +170,24 @@ impl AttackRules {
             }
     }
 
+    /// The life `attacks` cost (CR 508.1h).
+    fn life_of(&self, attacks: &[(ObjectId, Target)]) -> u32 {
+        self.life.iter().filter(|l| attacks.contains(&(l.0, l.1))).map(|l| l.2).sum()
+    }
+
+    /// Whether attacks cost anything besides mana.
+    fn costs_nonmana(&self) -> bool {
+        !self.sacrifices.is_empty() || !self.life.is_empty()
+    }
+
+    /// The first attacker of `attacks` whose life, with that of those before it, is more than the player can pay (CR 119.4).
+    fn life_unpaid(&self, attacks: &[(ObjectId, Target)]) -> Option<ObjectId> {
+        if self.life.is_empty() {
+            return None;
+        }
+        (0..attacks.len()).find(|&i| self.life_of(&attacks[..=i]) > self.payable_life).map(|i| attacks[i].0)
+    }
+
     /// The permanent parts of `attacks`' costs, each `count` times: one slot for each permanent to be sacrificed.
     fn sacrifice_slots<'a>(&'a self, attacks: &'a [(ObjectId, Target)]) -> impl Iterator<Item = &'a AttackSacrifice> + 'a {
         self.sacrifices
@@ -175,8 +198,11 @@ impl AttackRules {
 
     /// Whether every permanent `attacks`' costs ask for can be a different one of its candidates (CR 118.3, 508.1j): a
     /// matching of every slot (`sacrifice_slots`) to a permanent of its own, found by augmenting paths. `None` when they
-    /// can; else the attacker of a slot left without one.
+    /// can; else the attacker of a slot left without one. The life they cost must be payable too (`life_unpaid`).
     pub fn unpaid(&self, attacks: &[(ObjectId, Target)]) -> Option<ObjectId> {
+        if let Some(attacker) = self.life_unpaid(attacks) {
+            return Some(attacker);
+        }
         if self.sacrifices.is_empty() {
             return None;
         }
@@ -208,7 +234,7 @@ impl AttackRules {
     }
 
     /// What `attacks` cost besides mana, in words: "sacrifice a land", "sacrifice 3 lands", each kind of permanent once and
-    /// added up, joined by "and"; empty when nothing.
+    /// added up, then "pay 4 life", joined by "and"; empty when nothing.
     pub fn nonmana_words(&self, attacks: &[(ObjectId, Target)]) -> String {
         self.nonmana_words_in(attacks, &AttackSacrifice::as_printed)
     }
@@ -226,6 +252,7 @@ impl AttackRules {
         kinds
             .iter()
             .map(|(one, many, to_hand, n)| AttackSacrifice::does_in_words(*to_hand, *n, one, many))
+            .chain(Some(self.life_of(attacks)).filter(|&n| n > 0).map(|n| format!("pay {n} life")))
             .collect::<Vec<_>>()
             .join(" and ")
     }
@@ -635,8 +662,12 @@ impl AttackRules {
         if found.is_none()
             && let Some(creature) = self.unpaid(attacks)
         {
-            let cost = self.sacrifice_slots(attacks).find(|s| s.attacker == creature)
-                .map_or("sacrifice a permanent".into(), |s| AttackSacrifice::does_in_words(s.to_hand, 1, &read(s, s.one), ""));
+            let cost = if self.life_unpaid(attacks).is_some() {
+                "pay life".into()
+            } else {
+                self.sacrifice_slots(attacks).find(|s| s.attacker == creature)
+                    .map_or("sacrifice a permanent".into(), |s| AttackSacrifice::does_in_words(s.to_hand, 1, &read(s, s.one), ""))
+            };
             found = issue(creature, &format!("can't attack: the cost to {cost} for it can't be paid"), None, "508.1j");
             mendable = false;
         }
@@ -731,7 +762,7 @@ impl AttackRules {
         // CR 508.1j: an attack whose permanents to sacrifice the declaration with it can't spare is no step towards a legal
         // one, as nothing added pays for it.
         let mut addable = addable;
-        if !self.sacrifices.is_empty() {
+        if self.costs_nonmana() {
             let mut with = attacks.to_vec();
             addable.retain(|&attack| {
                 with.push(attack);
@@ -740,8 +771,8 @@ impl AttackRules {
                 payable
             });
         }
-        // Permanents to sacrifice are room the attacks share, as a cap is: two attacks addable alone may not be payable together.
-        let free = self.most == 0 && !self.capped(targets) && self.sacrifices.is_empty();
+        // Permanents to sacrifice, and life, are room the attacks share, as a cap is: two attacks addable alone may not be payable together.
+        let free = self.most == 0 && !self.capped(targets) && !self.costs_nonmana();
         AttackVerdict { complete, addable, issue: found, cost: AttackCost::total(costs, attacks), nonmana: self.nonmana_words_in(attacks, read), free }
     }
 
@@ -757,11 +788,12 @@ impl AttackRules {
     pub fn free_attackers(&self, eligible: &[ObjectId], targets: &[Target], costs: &[AttackCost]) -> Vec<ObjectId> {
         // Every attack that costs something forbidden, and nothing then costs anything: a declaration legal under these
         // rules is one legal under the real ones that pays nothing. `most` is unchanged, being of free attacks already.
-        let addable = if costs.is_empty() && self.sacrifices.is_empty() {
+        let addable = if costs.is_empty() && !self.costs_nonmana() {
             self.judge(eligible, targets, &[], &[], true).addable
         } else {
             let mut free = self.clone();
             free.sacrifices.clear();
+            free.life.clear();
             for c in costs {
                 if !free.barred.contains(&(c.attacker, c.target)) {
                     free.barred.push((c.attacker, c.target));
@@ -1112,6 +1144,30 @@ mod tests {
         let verdict = many.judge(&[V], &[at], &[], &[(V, at)], false);
         assert_eq!(verdict.nonmana, "return 2 lands to their owners' hands");
         assert_eq!(verdict.issue.map(|i| i.words).as_deref(), Some("can't attack: the cost to return a land to its owner's hand for it can't be paid"));
+    }
+
+    /// CR 508.1h, 508.1j, 119.4: the life attacks cost adds up over the declaration, and must be payable whole; an attack that costs
+    /// life is not free, so nothing requires it (CR 508.1d).
+    #[test]
+    fn life_attacks_cost_adds_up_and_must_be_payable_whole() {
+        let (at, other) = (Target::Player(P2), Target::Player(P3));
+        let r = AttackRules { life: vec![(U, at, 2), (V, at, 2), (V, at, 2)], payable_life: 5, ..Default::default() };
+        assert_eq!(r.nonmana_words(&[(U, at)]), "pay 2 life");
+        assert_eq!(r.nonmana_words(&[(U, at), (V, at)]), "pay 6 life");
+        assert_eq!(r.nonmana_words(&[(U, other)]), "");
+        assert_eq!(r.unpaid(&[(V, at)]), None);
+        assert_eq!(r.unpaid(&[(U, at), (V, other)]), None);
+        assert!(r.unpaid(&[(U, at), (V, at)]).is_some(), "6 life of 5");
+        let verdict = r.judge(&[U, V], &[at, other], &[], &[(U, at), (V, at)], false);
+        assert_eq!(verdict.issue.map(|i| i.words).as_deref(), Some("can't attack: the cost to pay life for it can't be paid"));
+        assert!(r.judge(&[U, V], &[at, other], &[], &[(U, at), (V, other)], false).issue.is_none());
+        // With only the attack that costs life to make, a creature that attacks if able may stay home.
+        let costs = [AttackCost { attacker: U, target: at, cost: ManaCost::ZERO, source: V, contains_x: false }];
+        let mut must = AttackRules { required: vec![RequiredAttack { attacker: U, aim: AttackAim::Anything }], life: vec![(U, at, 2)], payable_life: 20, ..Default::default() };
+        (must.most, must.suggested) = must.solve(&[U], &[at], &costs);
+        assert!(must.judge(&[U], &[at], &costs, &[], false).issue.is_none());
+        (must.most, must.suggested) = must.solve(&[U], &[at, other], &costs);
+        assert!(must.judge(&[U], &[at, other], &costs, &[], false).issue.is_some(), "the free attack is required");
     }
 
     fn capped(at: Target) -> AttackRules {
