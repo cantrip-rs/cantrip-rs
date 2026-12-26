@@ -1,0 +1,48 @@
+# Artificial Evolution changes Human to Construct in Avacyn's Collar's text (CR 612.2). Turn 3: equipped Memnite, a Construct,
+# attacks, Bot2's Memnite blocks, both die, and Bot1 gets the Spirit.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Avacyn's Collar
+Memnite
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avacyn's Collar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Avacyn's Collar.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Avacyn's Collar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Construct)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Avacyn's Collar; Spirit Token
