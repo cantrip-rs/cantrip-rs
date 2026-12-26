@@ -1,0 +1,57 @@
+# Earth-Cult Elemental with two opponents rolls 20: each of them sacrifices two. Bot2 has only two permanents; Bot3 chooses two of three.
+
+[Bot1 Deck]
+Earth-Cult Elemental
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Mox Emerald
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Mox Emerald.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Earth-Cult Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Memnite; Mox Emerald)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield = Ornithopter
+Bot1.DiceRolled = d20: 20
+Stack.Count = 0
