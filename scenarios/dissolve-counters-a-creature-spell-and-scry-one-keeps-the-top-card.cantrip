@@ -1,0 +1,38 @@
+# Dissolve on turn 2 counters Bot2's Grizzly Bears, whatever mana Bot2 has left. Bot1 scries 1 on Bot2's turn and keeps Mountain
+# on top (CR 701.6a, 701.22a).
+
+[Bot1 Deck]
+Black Lotus
+Dissolve
+Island x5
+Mountain
+Swamp
+Island x11
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dissolve.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Graveyard = Dissolve; Black Lotus
+Bot1.Library.Top = Mountain

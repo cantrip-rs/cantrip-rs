@@ -1,0 +1,36 @@
+# Dissolve targets any spell: Bot2's Lightning Bolt is countered and Bot1 stays at 20. Scry 1 sends Mountain to the bottom, so
+# Swamp is on top (CR 701.6a, 701.22a).
+
+[Bot1 Deck]
+Black Lotus
+Dissolve
+Island x5
+Mountain
+Swamp
+Island x11
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dissolve.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Library.Top = Swamp
