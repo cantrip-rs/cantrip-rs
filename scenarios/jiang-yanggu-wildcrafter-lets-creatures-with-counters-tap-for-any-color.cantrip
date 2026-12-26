@@ -1,0 +1,44 @@
+# Jiang Yanggu, Wildcrafter: the Memnite given a +1/+1 counter by the -1 taps on turn 3 for the red mana of Shock (on turn 1 it is summoning
+# sick); the Ornithopter without a counter cannot. Bot2's own Memnite with a counter cannot either: "you control".
+
+[Bot1 Deck]
+Black Lotus
+Jiang Yanggu, Wildcrafter
+Memnite
+Ornithopter
+Shock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jiang Yanggu, Wildcrafter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Jiang Yanggu, Wildcrafter.Activate(Memnite; Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Jiang Yanggu, Wildcrafter.Counters.Loyalty = 2
+! Bot1.Battlefield.Memnite.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ornithopter.Activate(Color: Red)
+Bot1.Battlefield.Memnite.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jiang Yanggu, Wildcrafter.Activate(Bot2.Battlefield.Memnite; Ability: Put a +1/+1 counter)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+! Bot2.Battlefield.Memnite.Activate(Color: Red)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
