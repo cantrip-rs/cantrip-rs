@@ -1,0 +1,54 @@
+# Necropolis Fiend's X is paid in mana as well as in cards (CR 602.2b, 118.3). On turn 3 Bot1 has three cards in its graveyard and two mana:
+# X = 3 can't be paid and X = 2 is. Its target may be any creature, here the Fiend itself, a 4/5 flyer that is 2/3 until end of turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Black Lotus
+Necropolis Fiend
+Swamp
+Swamp x2
+Mox Ruby
+Swamp x2
+Thought Scour
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necropolis Fiend.Cast(Delve: 7)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Necropolis Fiend.Activate(X: 3; Bot1.Battlefield.Necropolis Fiend)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Battlefield.Necropolis Fiend.Activate(X: 2; Bot1.Battlefield.Necropolis Fiend)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Necropolis Fiend.Power = 2
+? Bot1.Battlefield.Necropolis Fiend.Toughness = 3
+? Bot1.Graveyard.Count = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Necropolis Fiend.Power = 4
+Bot1.Battlefield.Necropolis Fiend.Toughness = 5
+Bot1.Battlefield.Necropolis Fiend.Keywords = Flying
