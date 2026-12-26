@@ -9,7 +9,7 @@ fn destroy_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 fn becomes_monstrous(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::Monstrous { permanent } if *permanent == source => Fired::PLAIN,
+        Event::Monstrous { permanent, .. } if *permanent == source => Fired::PLAIN,
         _ => None,
     }
 }

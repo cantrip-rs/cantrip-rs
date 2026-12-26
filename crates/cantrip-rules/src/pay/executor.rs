@@ -720,6 +720,14 @@ impl Later {
                 let shows = part.rule.does.act == pay::Act::Nothing && part.rule.does.from.meets(pay::Zones::HAND);
                 let shown: Vec<ObjectId> = if shows { cards.iter().copied().filter(|&id| cx.s().obj(id).zone.is(ZoneKind::Hand)).collect() } else { Vec::new() };
                 let now = (part.rule.pay)(cx, &paying, &cards)?.ok_or(Stop::Cancel)?;
+                if part.rule.rolls {
+                    let rolled = cantrip_api::Game::roll_die(cx, player, part.n).result.max(0) as u32;
+                    if let Some(at) = scope.item(cx, spell) {
+                        let mut item = cx.s().stack[at];
+                        item.x = rolled;
+                        cx.st().stack_set(at, item);
+                    }
+                }
                 for event in (part.rule.reports)(&paying, &now) { cx.emit(event); }
                 if shows {
                     if let Some(at) = scope.item(cx, spell) { add_revealed_to_item(cx, at, &shown); }

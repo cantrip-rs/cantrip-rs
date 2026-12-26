@@ -429,8 +429,9 @@ pub enum Event {
     CombatFirstStrike { creature: ObjectId },
     /// An attacking creature was not blocked (CR 509.1h): decided as the declare blockers step's blocks are made.
     Unblocked { attacker: ObjectId, defender: Target },
-    /// A permanent became monstrous (CR 701.37a).
-    Monstrous { permanent: ObjectId },
+    /// A permanent became monstrous (CR 701.37a). `x` is the number of the monstrosity that made it so, which is the value of X in
+    /// its other abilities that refer to one (CR 701.37c).
+    Monstrous { permanent: ObjectId, x: u32 },
     /// A Case became solved (CR 720.3a-b): it was not solved before.
     Solved { permanent: ObjectId },
     /// A permanent became renowned (CR 702.112a): it was not renowned before (CR 702.112c).
@@ -1063,7 +1064,7 @@ impl Event {
             | Event::Untapped { permanent }
             | Event::Exerted { permanent, .. }
             | Event::TappedForMana { permanent, .. }
-            | Event::Monstrous { permanent }
+            | Event::Monstrous { permanent, .. }
             | Event::Solved { permanent }
             | Event::Renowned { permanent }
             | Event::Suspected { permanent }

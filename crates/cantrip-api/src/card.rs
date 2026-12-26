@@ -2063,6 +2063,7 @@ pub struct TriggeredDef {
     pub members_of: Option<TriggerMembers>,
     /// "Choose up to that many target ...", that many being the amount the trigger event carried (`Fired::data[0]`: the life gained):
     /// a `TargetSpec::COUNTED` bound reads it as the ability is put on the stack (CR 603.3d, 601.2c).
+    /// A `COUNTED` total divided among targets (`divide`) reads it too (CR 601.2d).
     pub counted_by_amount: bool,
     /// "Up to X target ..." where X is read from the game as the ability is put on the stack - Prismabasher's number of colors
     /// among permanents its controller controls (the ruling: it is fixed when the ability triggers, then read again as it

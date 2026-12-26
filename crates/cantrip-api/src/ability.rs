@@ -1201,6 +1201,7 @@ impl AbilityDef {
 
     /// "Up to that many target ..." where that many is the amount of the event that triggered it, as the life gained or the damage
     /// dealt: a `TargetSpec::COUNTED` bound reads it as the ability is put on the stack (CR 603.3d, 601.2c).
+    /// A total divided among targets that is `TargetSpec::COUNTED` (`divide`) reads it the same way (CR 601.2d).
     pub const fn counted_by_amount(self) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { counted_by_amount: true, ..triggered_def(self, "only a triggered ability is counted by an event's amount") })
     }

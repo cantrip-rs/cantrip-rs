@@ -913,7 +913,8 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         && let Some(spec) = def.targets.first()
     {
         // CR 601.2d, 603.3d: a divided slot's targets and shares are chosen as the ability goes on the stack.
-        let x = trigger.count.unwrap_or(cx.s().obj(trigger.source).x);
+        // "X damage divided", X being the amount of the event that triggered it, as `trigger_counted` reads a count of targets.
+        let x = if def.counted_by_amount { trigger.data[0] } else { trigger.count.unwrap_or(cx.s().obj(trigger.source).x) };
         let total = divide.total_for(&*cx, &Asker { asks: Asking::Ability(trigger.asked()), source: trigger.source, controller: trigger.controller, by }, x);
         if left_the_game(cx, trigger.controller) {
             return Ok(None);

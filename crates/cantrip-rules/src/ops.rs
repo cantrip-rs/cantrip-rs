@@ -7648,14 +7648,14 @@ pub fn exert(cx: &mut Cx, id: ObjectId, player: PlayerId) {
 }
 
 /// Monstrosity N (CR 701.37a): a permanent that is not monstrous gets N +1/+1 counters and becomes monstrous, and what
-/// watches for it triggers (CR 701.37c). `by` puts the counters: the controller of the ability that does it.
+/// watches for it triggers, told the N (CR 701.37c). `by` puts the counters: the controller of the ability that does it.
 pub fn monstrosity(cx: &mut Cx, id: ObjectId, n: i32, by: PlayerId) {
     if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) || cx.s().obj(id).marks.monstrous {
         return;
     }
     cx.st().update_obj(id, |o| o.marks.monstrous = true);
     counters::put(cx, id, CounterKind::PlusOne, n, by, counters::How::Effect);
-    cx.emit(Event::Monstrous { permanent: id });
+    cx.emit(Event::Monstrous { permanent: id, x: n.max(0) as u32 });
 }
 
 /// A permanent becomes saddled until end of turn (CR 702.171b), and what watches for it triggers: each resolution of a saddle

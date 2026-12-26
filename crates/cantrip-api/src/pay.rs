@@ -429,6 +429,10 @@ pub struct PayRule {
     /// 2026-11-21). `None` where it can't be paid now. Such a part takes no object and records none; the core pays it before the
     /// other parts where their order can't matter, as it does what is done to the source.
     pub reveals: Option<fn(&dyn Query, &Payment) -> Option<Revealed>>,
+    /// "Roll a d8" (CR 706.2): its payer rolls a die with as many sides as the part's number, and the result is the X of the ability
+    /// it is a cost of ("Monstrosity X, where X is the result"), kept with it on the stack (`StackItem::x`), so a copy has it too
+    /// (CR 707.10). Such a part has a random element (`Does::last`, CR 601.2h), and its ability announces no other X.
+    pub rolls: bool,
 }
 
 impl PayRule {
@@ -450,6 +454,7 @@ impl PayRule {
         less_mana: None,
         for_mana: None,
         reveals: None,
+        rolls: false,
     };
 
     /// `most` for a rule that takes as many objects as its number (`Does::counts`): as many as there are to take.
