@@ -1,0 +1,53 @@
+# Radiant's Judgment (CR 701.8a, 115.1): on turn 7 it is refused on Bot2's Forest (not a creature) and on Grizzly Bears (power 2), then paid
+# with three Plains and destroys Bot2's Alpine Grizzly (4/2), which has power 4. The Judgment goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Radiant's Judgment
+Plains x20
+
+[Bot2 Deck]
+Forest
+Alpine Grizzly
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Radiant's Judgment.Cast(Bot2.Battlefield.Forest#1)
+! Bot1.Hand.Radiant's Judgment.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Radiant's Judgment.Cast(Bot2.Battlefield.Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Alpine Grizzly
+Bot1.Graveyard = Radiant's Judgment

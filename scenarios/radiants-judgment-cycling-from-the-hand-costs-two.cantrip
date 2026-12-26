@@ -1,0 +1,27 @@
+# Radiant's Judgment's cycling {2} (CR 702.29a): with one Plains on turn 1 the cycling is refused; on turn 3 two Plains pay {2} exactly,
+# the card goes to the graveyard, and one card is drawn. No creature is destroyed.
+
+[Bot1 Deck]
+Plains
+Radiant's Judgment
+Plains x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Radiant's Judgment.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Radiant's Judgment.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Radiant's Judgment
+Bot1.Hand.Count = 6
