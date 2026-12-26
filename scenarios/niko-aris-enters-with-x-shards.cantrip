@@ -1,0 +1,22 @@
+# Cast with X = 3 (CR 107.3m): three Shard tokens, which are enchantments.
+
+[Bot1 Deck]
+Black Lotus x2
+Niko Aris
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Niko Aris.Cast(X: 3)
+
+[Expect]
+Bot1.Battlefield.Niko Aris.Counters.Loyalty = 3
+Bot1.Battlefield.Shard Token#3.Types = Enchantment
+Bot1.Battlefield.Shard Token#3.Tapped = false
+Bot1.Battlefield.Shard Token#4 = (absent)

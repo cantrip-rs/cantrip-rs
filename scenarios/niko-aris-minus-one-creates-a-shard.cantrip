@@ -1,0 +1,27 @@
+# Cast without paying its mana cost, X is 0 (CR 107.3b) and Niko enters with no Shard. The other -1 creates one.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Niko Aris
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Niko Aris.Cast(Ability: Without paying)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Shard Token = (absent)
+Bot1.Battlefield.Niko Aris.Activate(Ability: Create a Shard)
+
+[Expect]
+Bot1.Battlefield.Niko Aris.Counters.Loyalty = 2
+Bot1.Battlefield.Shard Token.Types = Enchantment
+Bot1.Battlefield.Shard Token.Tapped = false
+Bot1.Battlefield.Shard Token#2 = (absent)
