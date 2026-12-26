@@ -3440,6 +3440,12 @@ pub enum TargetingRuleKind {
     /// The creatures it names "can be the targets of spells and abilities as though they didn't have hexproof" (CR 702.11b,
     /// 609.4): hexproof, granted before or after, does not stop targeting them. Shroud and protection still do.
     IgnoreHexproof,
+    /// "[Those permanents your opponents control] can be the targets of spells and abilities you control as though they didn't have
+    /// hexproof" (CR 702.11b, 702.11e, 609.4): `IgnoreHexproof` for the spells and abilities the controller of this rule's
+    /// source controls, and nobody else's. With `players`, the words begin "Your opponents and", and those players' own hexproof
+    /// (CR 702.11c, hexproof from a quality included) does not stop these spells and abilities either: every opponent of the
+    /// source's controller, whatever `applies` says of permanents. Shroud and protection still do. Kaya, Bane of the Dead.
+    IgnoreHexproofForYou { players: bool },
     /// "Ward abilities of those creatures don't trigger" (CR 702.21a): a ward ability of the object it names does not trigger
     /// when it becomes a target.
     SuppressWard,

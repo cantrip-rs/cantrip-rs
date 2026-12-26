@@ -4372,13 +4372,21 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
             }
             let opponent = p != asker.controller;
             let mut hexproof_from = HexproofFrom::NONE;
+            let mut hexproof = false;
             for e in state.effects.iter().filter(|e| e.controller == p) {
                 match e.kind {
                     EffectKind::PlayerProtectionFromEverything => return false,
                     EffectKind::PlayerProtectionFromPlayer(from) if from == asker.controller => return false,
-                    EffectKind::PlayerHexproof if opponent => return false,
+                    EffectKind::PlayerHexproof if opponent => hexproof = true,
                     EffectKind::PlayerHexproofFrom(qualities) if opponent => hexproof_from = hexproof_from.and(qualities),
                     _ => {}
+                }
+            }
+            if hexproof || hexproof_from != HexproofFrom::NONE {
+                if hexproof_ignored(cards, state, log, asker, target) {
+                    hexproof_from = HexproofFrom::NONE;
+                } else if hexproof {
+                    return false;
                 }
             }
             // A spell not yet cast is judged as the spell it would be on the stack (`Object` below, `targeting_readers`): here,
@@ -4413,7 +4421,7 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
                 if target_chars.has(Keyword::Shroud) {
                     return false;
                 }
-                if target_chars.has(Keyword::Hexproof) && opponent && !targeting_rule(cards, state, log, TargetingRuleKind::IgnoreHexproof, id) {
+                if target_chars.has(Keyword::Hexproof) && opponent && !hexproof_ignored(cards, state, log, asker, target) {
                     return false;
                 }
             }
@@ -4432,7 +4440,7 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
                 // battlefield or as it last was). A hexproof ability, so what ignores hexproof ignores it (CR 702.11e).
                 if opponent
                     && target_chars.hexproof_from.covers(source_chars.colors, source_chars.types)
-                    && !targeting_rule(cards, state, log, TargetingRuleKind::IgnoreHexproof, id)
+                    && !hexproof_ignored(cards, state, log, asker, target)
                 {
                     return false;
                 }
@@ -4567,7 +4575,7 @@ pub fn enchanting_forbidden(cards: &CardTable, state: &GameState, log: &[Record]
             let forbids = match r.kind {
                 TargetingRuleKind::NoOtherAuras => source != aura,
                 TargetingRuleKind::NoNewAuras => attaching,
-                TargetingRuleKind::IgnoreHexproof | TargetingRuleKind::SuppressWard | TargetingRuleKind::Forbid(_) => false,
+                TargetingRuleKind::IgnoreHexproof | TargetingRuleKind::IgnoreHexproofForYou { .. } | TargetingRuleKind::SuppressWard | TargetingRuleKind::Forbid(_) => false,
             };
             forbids && (r.applies)(&view, source, host)
         })
@@ -4644,6 +4652,27 @@ pub fn targeting_rule(cards: &CardTable, state: &GameState, log: &[Record], kind
     })
 }
 
+/// Whether hexproof, and hexproof from a quality with it (CR 702.11e), does not stop `asker` from targeting `subject`: a
+/// targeting rule says so of the object to everyone (`TargetingRuleKind::IgnoreHexproof`), or of the object or player to the
+/// spells and abilities of the player who controls the rule's source (`TargetingRuleKind::IgnoreHexproofForYou`). Asked only of
+/// a target whose hexproof would stop `asker`.
+fn hexproof_ignored(cards: &CardTable, state: &GameState, log: &[Record], asker: &Asker, subject: Target) -> bool {
+    if matches!(subject, Target::Object(id) if targeting_rule(cards, state, log, TargetingRuleKind::IgnoreHexproof, id)) {
+        return true;
+    }
+    let sources: Vec<ObjectId> = static_sources(cards, state).targeting.clone();
+    let view = View::new(cards, state, log, Layer::Ability);
+    sources.into_iter().filter(|&source| state.obj(source).controller == asker.controller).any(|source| {
+        let ignores = |r: &TargetingRule| match (r.kind, subject) {
+            (TargetingRuleKind::IgnoreHexproofForYou { .. }, Target::Object(id)) => (r.applies)(&view, source, id),
+            (TargetingRuleKind::IgnoreHexproofForYou { players }, Target::Player(p)) => players && p != asker.controller,
+            _ => false,
+        };
+        // A permanent that has lost all its abilities has no static abilities (CR 613.1f).
+        cards.texts(state, state.obj(source)).flat_map(|c| cards.get(c).targeting_rules).any(ignores) && !lost_all_abilities(cards, state, log, source)
+    })
+}
+
 /// Whether a static ability of a permanent on the battlefield with its abilities gives `player` the keyword ability `keyword`
 /// (`CardDef::player_keywords`: True Believer's "You have shroud", CR 702.18a). A board with no such permanent costs a
 /// table lookup per permanent.
@@ -4673,7 +4702,11 @@ fn player_statics_forbid_targeting(cards: &CardTable, state: &GameState, log: &[
                     .get(card)
                     .player_keywords
                     .iter()
-                    .any(|r| (r.keyword == Keyword::Shroud || (opponent && r.keyword == Keyword::Hexproof)) && (r.applies)(&view, source, player))
+                    .any(|r| {
+                        (r.keyword == Keyword::Shroud || (opponent && r.keyword == Keyword::Hexproof))
+                            && (r.applies)(&view, source, player)
+                            && (r.keyword == Keyword::Shroud || !hexproof_ignored(cards, state, log, asker, Target::Player(player)))
+                    })
             }) || gives_player_protection_from(&view, source, player, asker.controller, &source_read))
             && !lost_all_abilities(cards, state, log, source)
     })

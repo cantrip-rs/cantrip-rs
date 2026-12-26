@@ -251,6 +251,8 @@ mod no_other_auras_tests;
 #[cfg(test)]
 mod no_new_auras_tests;
 #[cfg(test)]
+mod hexproof_ignored_for_you_tests;
+#[cfg(test)]
 mod targeter_tests;
 #[cfg(test)]
 mod mode_counts_tests;
