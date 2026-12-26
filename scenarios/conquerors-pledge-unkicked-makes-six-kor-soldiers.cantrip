@@ -1,0 +1,36 @@
+# Conqueror's Pledge {2}{W}{W}{W} with ten mana, one short of its kicker {6}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, it makes six 1/1 white Kor Soldier creature tokens.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Conqueror's Pledge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Conqueror's Pledge.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Conqueror's Pledge.Cast
+Bot1.Pass
+? Bot1.Mana = {U}{U}{U}{U}{U}
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Kor Soldier Token#6.Power = 1
+Bot1.Battlefield.Kor Soldier Token#6.Toughness = 1
+Bot1.Battlefield.Kor Soldier Token#6.Colors = White
+Bot1.Battlefield.Kor Soldier Token#6.Subtypes = Kor; Soldier
