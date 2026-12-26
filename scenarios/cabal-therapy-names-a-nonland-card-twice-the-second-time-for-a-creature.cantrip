@@ -1,0 +1,47 @@
+# Cabal Therapy costs {B}. As it resolves Bot1 names a card: Mountain, a land, is refused, and Lightning Bolt has Bot2
+# discard both of its Bolts and keep the rest. Its flashback costs no mana but a creature, Bot1's own Memnite, and names
+# Giant Growth; the card is exiled. An Ornithopter is not sacrificed.
+
+[Bot1 Deck]
+Mox Jet
+Cabal Therapy
+Memnite
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Giant Growth
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Therapy.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Name(Mountain)
+Bot1.Name(Lightning Bolt)
+? Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+? Bot2.Hand = Giant Growth; Mountain; Mountain; Mountain; Mountain
+! Bot1.Graveyard.Cabal Therapy.Cast(Bot2; Ability: Flashback; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Cabal Therapy.Cast(Bot2; Ability: Flashback)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Giant Growth)
+
+[Expect]
+Bot2.Graveyard = Giant Growth; Lightning Bolt; Lightning Bolt
+Bot2.Hand.Count = 4
+Bot1.Battlefield = Mox Jet; Ornithopter
+Bot1.Graveyard = Memnite
+Exile = Cabal Therapy
