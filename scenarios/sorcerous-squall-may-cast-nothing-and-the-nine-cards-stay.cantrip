@@ -1,0 +1,34 @@
+# "You may cast": Bot1 declines, and the nine cards Bot2 milled, Lightning Bolt among them, stay in its graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Black Lotus
+Sorcerous Squall
+Swamp x24
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sorcerous Squall.Cast(Bot2; Delve: 6)
+Bot1.Choose()
+[T1 Bot1.Main2]
+? Bot2.Graveyard = Island; Island; Island; Island; Island; Island; Island; Island; Lightning Bolt
+
+[Expect]
+Bot2.Graveyard.Count = 9
+Bot2.Library.Count = 12
+Exile.Count = 6
