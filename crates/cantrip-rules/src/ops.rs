@@ -4951,7 +4951,7 @@ pub fn things_it_could_target(q: &crate::resolve::Reader, of: Target) -> Vec<Tar
 pub fn double_x(cx: &mut Cx, spell: ObjectId) {
     let Some(at) = named_on_stack(cx.s(), Target::Object(spell)) else { return };
     let mut item = cx.s().stack[at];
-    item.x = item.x.saturating_mul(2);
+    item.x *= 2;
     cx.st().stack_set(at, item);
     cx.st().update_obj(spell, |o| o.x = item.x);
 }
