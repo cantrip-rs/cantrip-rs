@@ -1,0 +1,6 @@
+{
+  "name": "Recruitment Drive",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Roll a d20.\n1—9 | Create two 1/1 white Soldier creature tokens.\n10—19 | Create two 2/2 white Knight creature tokens.\n20 | Create three 2/2 white Knight creature tokens."
+}
