@@ -1,0 +1,53 @@
+# Riddle Gate Gargoyle enters with three energy and Glint-Sleeve Siphoner's enter trigger gives one more, so Bot1 has four.
+# Turn 3 the Gargoyle attacks alone and Bot1 accepts the {E}{E} payment (4 -> 2), giving Siphoner lifelink. Turn 5 the Gargoyle attacks
+# again with exactly two energy: the attack trigger is still asked, Bot1 accepts and spends both (2 -> 0). A rule that asks only with
+# three or more energy would refuse here, so Bot2 loses 2 on turn 5 with energy at zero (CR 603.12, 118.12, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Riddle Gate Gargoyle
+Glint-Sleeve Siphoner
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Riddle Gate Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Glint-Sleeve Siphoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+[T3 Bot1.Main1]
+Bot1.Attack(Riddle Gate Gargoyle)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Glint-Sleeve Siphoner)
+? Bot1.Energy = 2
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Riddle Gate Gargoyle)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Glint-Sleeve Siphoner)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Energy = 0

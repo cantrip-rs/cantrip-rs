@@ -1,0 +1,49 @@
+# Riddle Gate Gargoyle (2/2 flying) enters with three energy. On turn 3 Bot1 accepts the {E}{E} payment (energy 3 -> 1), and Memnite gets
+# lifelink (Bot1 to 21). On turn 5 Bot1 has one energy, which is less than two, so the attack trigger asks nothing and the Gargoyle deals
+# its 2 flying damage (Bot2 to 15) with energy still at one (CR 603.2, 118.12, 603.12).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Riddle Gate Gargoyle
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Riddle Gate Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T3 Bot1.Main1]
+Bot1.Attack(Riddle Gate Gargoyle; Memnite)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Riddle Gate Gargoyle)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 21
+Bot1.Energy = 1
