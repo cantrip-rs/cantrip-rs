@@ -1,0 +1,54 @@
+# Cast from the hand ({3}{R}), Ignite the Future exiles three cards. The Lightning Bolt must be paid for: refused without
+# mana, cast for {R} in Bot2's turn. In Bot1's next turn the Forest is played as its land. The Grizzly Bears left over
+# can't be cast on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Ignite the Future
+Mox Emerald
+Memnite
+Memnite
+Lightning Bolt
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ignite the Future.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt; Forest; Grizzly Bears
+! Bot1.Exile.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+Bot1.Exile.Forest.Play
+? Bot1.Battlefield.Forest.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Grizzly Bears.Cast
+
+[Expect]
+Exile = Grizzly Bears
+Turn = 5

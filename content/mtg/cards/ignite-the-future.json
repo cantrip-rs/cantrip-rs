@@ -1,0 +1,6 @@
+{
+  "name": "Ignite the Future",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top three cards of your library. Until the end of your next turn, you may play those cards. If this spell was cast from a graveyard, you may play cards this way without paying their mana costs.\nFlashback {7}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
