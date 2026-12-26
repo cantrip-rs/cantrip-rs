@@ -1,0 +1,66 @@
+# Moonring Mirror: "all other cards you own". Memnite is exiled for Bot1 on turn 3; Bot2 takes the Mirror with Steal Artifact
+# and its draw on turn 6 exiles its own Ornithopter. With an empty hand on turn 8 Bot2 still chooses to exile it, all of no
+# cards (CR 118.12), and gets Ornithopter alone; Memnite, which Bot1 owns, stays exiled. Bot1 draws on turn 5 and exiles
+# nothing ("you").
+
+[Bot1 Deck]
+Moonring Mirror
+Black Lotus
+Black Lotus
+Island x4
+Swamp
+Memnite
+Island x11
+
+[Bot2 Deck]
+Steal Artifact
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Jet
+Mox Ruby
+Ornithopter
+Plains x9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Moonring Mirror.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T4 Bot2.Main1]
+? Exile.FaceDown = Memnite
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Moonring Mirror)
+[T5 Bot1.Main1]
+? Exile.Count = 1
+[T6 Bot2.Upkeep]
+? Bot2.Hand.Count = 0
+Bot2.Decline
+[T6 Bot2.Main1]
+? Exile.FaceDown = Memnite; Ornithopter
+Bot2.Hand.Mox Ruby.Cast
+[T8 Bot2.Upkeep]
+? Bot2.Hand.Count = 0
+Bot2.Accept
+
+[Expect]
+Turn = 8
+Bot2.Hand = Ornithopter
+Exile.FaceDown = Memnite
