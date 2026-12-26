@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, tokens};
+use cantrip_mechanics::{effects, tokens, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever you're dealt combat damage" (CR 120.2, 510.2, 603.2c): combat damage dealt to the ability's controller (a source of
-/// power 0 deals none, CR 120.8); what several creatures deal at once is one trigger (`when_dealt_damage`).
-fn combat_damage_to_you(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
-    dealt.combat && dealt.target == Target::Player(me.controller)
-}
 
 /// "The attacking player gains control of this artifact and untaps it" (CR 613.1b, 701.26b): the active player, who is the
 /// attacking player during the combat phase (CR 506.2), where combat damage is dealt and this resolves. The control change has
@@ -38,7 +32,7 @@ fn draw_and_count_a_point(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_dealt_damage(combat_damage_to_you),
+            triggers::YOU_ARE_DEALT_COMBAT_DAMAGE,
             the_attacking_player_takes_it_and_untaps_it,
             "Whenever you're dealt combat damage, the attacking player gains control of this artifact and untaps it.",
         ),

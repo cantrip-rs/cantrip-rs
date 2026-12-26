@@ -1038,6 +1038,15 @@ fn to_you(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
     dealt.target == Target::Player(me.controller)
 }
 
+/// "Whenever you're dealt combat damage" (CR 120.2, 510.2, 603.2c): combat damage dealt to the ability's controller, the player the
+/// subject; what several creatures deal at once is one trigger (`when_dealt_damage`). Noncombat damage does not count. Swarmborn
+/// Giant and Contested Game Ball print it.
+pub const YOU_ARE_DEALT_COMBAT_DAMAGE: Trigger = when_dealt_damage(to_you_in_combat);
+
+fn to_you_in_combat(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    dealt.combat && dealt.target == Target::Player(me.controller)
+}
+
 /// "Whenever a creature is dealt damage" (CR 120.2, 603.2c): any creature, whoever controls it, and the damage it is dealt at once,
 /// even if it is lethal; the creature is the subject, `.damage_amount()` for "that many" (`when_dealt_damage`). Expedited Inheritance
 /// and Death Pits of Rath print it.
