@@ -1,0 +1,44 @@
+# Mogg War Marshal: "Echo {1}{R}." Cast on turn 1 (Mox Ruby and Mox Jet), its enters trigger makes one Goblin token. At Bot1's turn 3 upkeep
+# the echo is declined, so the Marshal is sacrificed; it dies, and its dies trigger makes a second Goblin token.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mogg War Marshal
+Mountain x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mogg War Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mogg War Marshal
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#2.Power = 1
+Bot1.Battlefield.Goblin Token#3 = (absent)
