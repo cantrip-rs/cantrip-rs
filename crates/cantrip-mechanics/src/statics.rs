@@ -1550,7 +1550,16 @@ pub fn grant_nonmana_activated_abilities_of_permanents(view: &dyn LayerQuery, ch
     grant_abilities_of_permanents(view, chars, from, donates, |ability| !ability.special_action && !ability.is_mana_ability());
 }
 
-/// The activated abilities `lends` accepts of each battlefield permanent `from` and `donates` accept: the two grants above.
+/// "Has all loyalty abilities of [these battlefield permanents]" (CR 613.1f, layer 6, 606.1): `grant_activated_abilities_of_permanents`
+/// for the abilities whose cost is a loyalty symbol, those permanents' other activated abilities left to them. Each is the
+/// source's own, paid with its loyalty counters, and CR 606.3 still allows it one loyalty ability a turn. Nicol Bolas, Dragon-God
+/// prints it of all other planeswalkers.
+pub fn grant_loyalty_abilities_of_permanents(view: &dyn LayerQuery, chars: &mut Chars, from: impl Fn(ObjectId) -> bool, donates: impl Fn(&Chars) -> bool) {
+    grant_abilities_of_permanents(view, chars, from, donates, ActivatedDef::is_loyalty_ability);
+}
+
+/// The activated abilities `lends` accepts of each battlefield permanent `from` and `donates` accept: what the grants of activated
+/// and of loyalty abilities share.
 fn grant_abilities_of_permanents(view: &dyn LayerQuery, chars: &mut Chars, from: impl Fn(ObjectId) -> bool, donates: impl Fn(&Chars) -> bool, lends: impl Fn(&ActivatedDef) -> bool) {
     for &id in view.state().battlefield() {
         if !from(id) {

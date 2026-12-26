@@ -1651,6 +1651,14 @@ fn creature_or_planeswalker_an_opponent_controls_filter(q: &dyn Query, asker: &A
 /// "Target creature or planeswalker an opponent controls" (CR 115.1), worded "you don't control" by Hard-Hitting Question. A
 /// creature or a planeswalker under any other player's control. Compel Brutality and Hard-Hitting Question print it.
 pub const CREATURE_OR_PLANESWALKER_AN_OPPONENT_CONTROLS: TargetSpec = target(creature_or_planeswalker_an_opponent_controls_filter);
+
+/// "Target opponent, creature an opponent controls, or planeswalker an opponent controls" (CR 115.1, 109.5): an opponent of the
+/// ability's controller, or a creature or planeswalker any opponent controls. All Will Be One and Nicol Bolas, God-Pharaoh print it.
+pub const OPPONENT_OR_THEIR_CREATURE_OR_PLANESWALKER: TargetSpec = target(opponent_or_their_creature_or_planeswalker_filter);
+fn opponent_or_their_creature_or_planeswalker_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    opponent_filter(q, asker, t) || creature_or_planeswalker_an_opponent_controls_filter(q, asker, t)
+}
+
 /// "Target creature an opponent controls". Palace Jailer and Mawloc print it.
 pub const CREATURE_AN_OPPONENT_CONTROLS: TargetSpec = target(creature_an_opponent_controls_filter);
 
