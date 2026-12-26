@@ -1,0 +1,53 @@
+# A spell with {X} cast without paying its mana cost has X = 0 (CR 107.3b; the ruling): the Hooded Hydra Bot2 cast with
+# X = 1, countered and cast by Bot1, enters with no counters, a 0/0, and goes to its owner Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Kheru Spellsnatcher
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Sol Ring
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hooded Hydra
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Kheru Spellsnatcher.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Hooded Hydra.Cast(X: 1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Exile.Hooded Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Hooded Hydra; Black Lotus; Mountain
+Bot1.Battlefield.Snake Token = (absent)

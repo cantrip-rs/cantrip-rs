@@ -1,0 +1,54 @@
+# Supreme Verdict can't be countered: Kheru Spellsnatcher's trigger does nothing to it, it resolves and destroys the
+# Spellsnatcher, and goes to Bot2's graveyard, not to exile.
+
+[Bot1 Deck]
+Black Lotus
+Kheru Spellsnatcher
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Sol Ring
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Supreme Verdict
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Kheru Spellsnatcher.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Supreme Verdict.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot2.Graveyard = Supreme Verdict; Black Lotus; Mountain
+Bot1.Graveyard = Kheru Spellsnatcher; Black Lotus
