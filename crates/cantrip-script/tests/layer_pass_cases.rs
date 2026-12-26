@@ -528,6 +528,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the basic Islands its controller controls, and the synthetic boards hold none; its scenario shows +1/+0 for each basic Island, and none for an opponent's Island or a nonbasic one",
     ),
     (
+        "Ellywick Tumblestrum emblem",
+        "its +2/+2 counts the differently named dungeons its controller has completed, and the synthetic boards have no history of any; its scenarios show +0/+0 with none, +2/+2 with one, and +4/+4 with one completed twice and another once",
+    ),
+    (
         "Skill Borrower",
         "its effect copies the activated abilities of the artifact or creature card on top of its controller's library, and the synthetic libraries hold no such card with an activated ability; its scenarios show the mana ability of a creature and of an artifact on top, the ability of the top card of its controller's library when its owner is another player, and none for a land on top",
     ),
