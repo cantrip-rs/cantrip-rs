@@ -1,0 +1,43 @@
+# Gorger Wurm devour 1 (CR 702.82a): as it enters Bot1 sacrifices Llanowar Elves, so it enters with one +1/+1 counter and is a 6/6.
+# The mana for the Wurm comes from every source tapped first (Forest, Island, both Moxen, Elves); Elves can still be sacrificed.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Gorger Wurm
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Gorger Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gorger Wurm.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gorger Wurm.Power = 6
+Bot1.Battlefield.Gorger Wurm.Toughness = 6
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Graveyard = Llanowar Elves

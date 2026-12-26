@@ -1,0 +1,40 @@
+# Tooth and Nail puts Gluttonous Slime and Gorger Wurm onto the battlefield together, and Bot1 controls one other creature, Ornithopter.
+# Each may devour, but not the same creature and not each other (Mycoloth's rulings, 2008-10-01): the Slime takes Ornithopter and is a 3/3,
+# and the Wurm stays a 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ornithopter
+Gluttonous Slime
+Gorger Wurm
+Tooth and Nail
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tooth and Nail.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gluttonous Slime; Gorger Wurm)
+! Bot1.Choose(Gorger Wurm)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Gluttonous Slime.Power = 3
+Bot1.Battlefield.Gorger Wurm.Power = 5
+Bot1.Battlefield.Gorger Wurm.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter = (absent)
