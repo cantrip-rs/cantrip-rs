@@ -1,0 +1,6 @@
+{
+  "name": "Roar of the Wurm",
+  "manaCost": "{6}{G}",
+  "type": "Sorcery",
+  "oracleText": "Create a 6/6 green Wurm creature token.\nFlashback {3}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
