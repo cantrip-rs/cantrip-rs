@@ -774,7 +774,7 @@ fn a_copy_effect_below_a_merge_ending_leaves_the_merge_over_the_permanents_own_v
     assert_eq!(c.name, "Mutate Test Elk", "under the merge, the copy effect's values are the permanent's");
     assert!(c.has(Keyword::Trample) && c.has(Keyword::Flying));
     // The copy effect ends.
-    g.state.effects_retain(|e| !matches!(e.kind, EffectKind::RestoreCopy(_)));
+    g.state.effects_retain(|e| !matches!(e.kind, EffectKind::RestoreCopy { .. }));
     let c = g.chars(bear);
     assert_eq!(c.name, "Mutate Test Bear", "the merge applies over the Bear's own values");
     assert!(c.has(Keyword::Trample) && !c.has(Keyword::Flying));

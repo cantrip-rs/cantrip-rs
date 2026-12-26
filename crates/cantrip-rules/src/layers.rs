@@ -195,7 +195,7 @@ pub fn acquisition_possible(cards: &CardTable, state: &GameState) -> bool {
     // entered as a copy of, covered by another copy effect for a while, it has anew (`GameState::given`).
     !state.merges.is_empty()
         || !state.given.is_empty()
-        || state.effects.iter().any(|e| matches!(e.kind, EffectKind::RestoreCopy(_) | EffectKind::AddAbility(_)))
+        || state.effects.iter().any(|e| matches!(e.kind, EffectKind::RestoreCopy { .. } | EffectKind::AddAbility(_)))
         || ability_granting_present(cards, state)
 }
 

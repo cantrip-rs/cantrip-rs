@@ -2308,7 +2308,7 @@ fn entered_as_copy_this_turn(cx: &mut Cx, id: ObjectId, beneath: Option<Copiable
         controller,
         timestamp,
         affected: id,
-        kind: EffectKind::RestoreCopy(beneath),
+        kind: EffectKind::RestoreCopy { prior: beneath, entered: true },
         duration: Duration::EndOfTurn,
         words: Words::NONE,
     });
@@ -8602,7 +8602,7 @@ fn become_copy_of(cx: &mut Cx, source: ObjectId, id: ObjectId, values: Copiable,
         controller,
         timestamp,
         affected: id,
-        kind: EffectKind::RestoreCopy(prior),
+        kind: EffectKind::RestoreCopy { prior, entered: false },
         duration,
         words: Words::NONE,
     };

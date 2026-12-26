@@ -130,7 +130,7 @@ impl GameState {
         let goes_on: HashMap<_, _> = named(effects, &effect_key).into_iter().collect();
         let mut copies: Vec<(ObjectId, Option<Copiable>)> = Vec::new();
         for (k, e) in ended {
-            if matches!(e.kind, EffectKind::RestoreCopy(_)) && !goes_on.contains_key(&k) && !copies.iter().any(|&(id, _)| id == e.affected) {
+            if matches!(e.kind, EffectKind::RestoreCopy { .. }) && !goes_on.contains_key(&k) && !copies.iter().any(|&(id, _)| id == e.affected) {
                 copies.push((e.affected, self.obj(e.affected).copy));
             }
         }
@@ -290,7 +290,7 @@ impl GameState {
             match after {
                 None => self.effect_remove(at),
                 // What a copy effect was applied over follows from the chain.
-                Some(after) if after != before && !matches!(after.kind, EffectKind::RestoreCopy(_)) => self.effect_set(at, *after),
+                Some(after) if after != before && !matches!(after.kind, EffectKind::RestoreCopy { .. }) => self.effect_set(at, *after),
                 Some(_) => {}
             }
         }
@@ -468,7 +468,7 @@ mod tests {
         here.update_obj(id, |o| o.copy = copy(3));
         for (timestamp, prior) in [(10, None), (11, copy(2))] {
             here.effect_push(ContinuousEffect {
-                source: id, controller: PlayerId(0), timestamp, affected: id, kind: EffectKind::RestoreCopy(prior), duration: Duration::EndOfTurn, words: Words::NONE,
+                source: id, controller: PlayerId(0), timestamp, affected: id, kind: EffectKind::RestoreCopy { prior, entered: false }, duration: Duration::EndOfTurn, words: Words::NONE,
             });
         }
         let without = |s: &GameState, timestamp: u32| {

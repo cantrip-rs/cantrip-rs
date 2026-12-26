@@ -686,7 +686,7 @@ fn a_copy_until_end_of_turn_ends_as_what_the_permanent_is_without_it() {
             .iter()
             .filter(|e| e.affected == entered && e.duration == Duration::EndOfTurn)
             .filter_map(|e| match e.kind {
-                EffectKind::RestoreCopy(beneath) => Some(beneath.map(|copy| copy.card)),
+                EffectKind::RestoreCopy { prior: beneath, .. } => Some(beneath.map(|copy| copy.card)),
                 _ => None,
             })
             .collect();

@@ -1945,7 +1945,7 @@ impl<'a> Projector<'a> {
             // A merged permanent is no copy for its merge (CR 731.2a): only a copy effect later than its latest merge makes it one.
             is_copy: if let Some(merge) = s.merge_of(id) {
                 let latest = merge.parts.iter().map(|p| p.timestamp).max().unwrap_or(0);
-                s.effects.iter().any(|e| e.affected == id && e.timestamp > latest && matches!(e.kind, EffectKind::RestoreCopy(_)))
+                s.effects.iter().any(|e| e.affected == id && e.timestamp > latest && matches!(e.kind, EffectKind::RestoreCopy { .. }))
             } else { obj.copiable().is_some_and(|c| {
                 let name = if !c.words.is_printed() && c.name == game.cards.get(c.card).token_name_under(c.words) { None } else { c.name };
                 // A mutating creature spell has its own card's mutating face as its values (CR 702.140a): no copy either.

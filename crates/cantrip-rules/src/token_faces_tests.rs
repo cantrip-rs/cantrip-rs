@@ -367,7 +367,7 @@ fn a_copy_effect_over_a_token_of_the_same_card_is_over_both_its_faces_until_it_e
     ops::become_copy(cx, original, token, values, Duration::EndOfTurn);
     assert!(!cx.chars(token).has(Keyword::Haste));
     assert_eq!(faces_of_a_token_copy(cx, token), (false, [VILLAGER.power; 2]));
-    cx.st().effects_retain(|e| !matches!(e.kind, EffectKind::RestoreCopy(_)));
+    cx.st().effects_retain(|e| !matches!(e.kind, EffectKind::RestoreCopy { .. }));
     assert!(cx.chars(token).has(Keyword::Haste));
     assert_eq!(faces_of_a_token_copy(cx, token), (false, [VILLAGER.power, BEAST.power]));
     // Taken back, it is the token it was too.

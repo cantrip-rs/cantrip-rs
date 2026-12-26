@@ -341,7 +341,7 @@ fn mana_value_with_x(card: &dyn Fn(CardId) -> &'static CardDef, state: &GameStat
     // even a copy of a melded permanent (CR 707.2, 613.2a).
     if let Some(merge) = state.merge_of(id).filter(|m| m.own_face == c.card)
         && let Some(part) = merge.parts.iter().find(|p| p.melded)
-        && !state.effects.iter().any(|e| e.affected == id && e.timestamp > part.timestamp && matches!(e.kind, EffectKind::RestoreCopy(_)))
+        && !state.effects.iter().any(|e| e.affected == id && e.timestamp > part.timestamp && matches!(e.kind, EffectKind::RestoreCopy { .. }))
     {
         return card(obj.card).cost.mana_value() + card(part.card).cost.mana_value();
     }

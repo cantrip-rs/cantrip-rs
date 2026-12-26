@@ -1255,14 +1255,14 @@ impl GameState {
         let effect = self.effects.remove(at);
         self.log(Undo::EffectRemoved(at as u32, Box::new(effect)));
         self.set_unsettled();
-        let EffectKind::RestoreCopy(prior) = effect.kind else { return };
+        let EffectKind::RestoreCopy { prior, .. } = effect.kind else { return };
         // A merge just above it in timestamp order (CR 731.2a: a copiable effect) is handed the values it applied over, and
         // the merged permanent's values are worked out again from there (`rechain_merged`).
         if let Some(merge) = self.merge_of(effect.affected) {
             let above_copy = self
                 .effects
                 .iter()
-                .filter(|l| l.affected == effect.affected && l.timestamp > effect.timestamp && matches!(l.kind, EffectKind::RestoreCopy(_)))
+                .filter(|l| l.affected == effect.affected && l.timestamp > effect.timestamp && matches!(l.kind, EffectKind::RestoreCopy { .. }))
                 .map(|l| l.timestamp)
                 .min()
                 .unwrap_or(u32::MAX);
@@ -1281,14 +1281,14 @@ impl GameState {
             .iter()
             .enumerate()
             .filter(|(_, l)| {
-                l.affected == effect.affected && l.timestamp > effect.timestamp && matches!(l.kind, EffectKind::RestoreCopy(_))
+                l.affected == effect.affected && l.timestamp > effect.timestamp && matches!(l.kind, EffectKind::RestoreCopy { .. })
             })
             .min_by_key(|(_, l)| l.timestamp)
             .map(|(i, _)| i);
         match above {
             Some(i) => {
                 let later = self.effects[i];
-                self.effect_set(i, ContinuousEffect { kind: EffectKind::RestoreCopy(prior), ..later });
+                self.effect_set(i, ContinuousEffect { kind: EffectKind::RestoreCopy { prior, entered: matches!(later.kind, EffectKind::RestoreCopy { entered: true, .. }) }, ..later });
             }
             None => {
                 // On the battlefield or phased out, the same object either way (CR 702.26d).
@@ -1311,7 +1311,7 @@ impl GameState {
             .iter()
             .filter(|e| e.affected == id && e.timestamp < level)
             .filter_map(|e| match e.kind {
-                EffectKind::RestoreCopy(prior) => Some((prior, e.timestamp)),
+                EffectKind::RestoreCopy { prior, .. } => Some((prior, e.timestamp)),
                 _ => None,
             })
             .max_by_key(|&(_, t)| t)
@@ -1597,7 +1597,7 @@ impl GameState {
             .effects
             .iter()
             .enumerate()
-            .filter(|(_, e)| e.affected == id && matches!(e.kind, EffectKind::RestoreCopy(_)))
+            .filter(|(_, e)| e.affected == id && matches!(e.kind, EffectKind::RestoreCopy { .. }))
             .map(|(i, e)| (i, e.timestamp))
             .collect();
         links.sort_by_key(|&(_, t)| t);
@@ -1652,7 +1652,7 @@ impl GameState {
             let next = parts.get(i + 1).map_or(u32::MAX, |p| p.timestamp);
             if let Some(&(at, _)) = links.iter().find(|&&(_, t)| t > stamp && t < next) {
                 let effect = self.effects[at];
-                self.effect_set(at, ContinuousEffect { kind: EffectKind::RestoreCopy(Some(made)), ..effect });
+                self.effect_set(at, ContinuousEffect { kind: EffectKind::RestoreCopy { prior: Some(made), entered: matches!(effect.kind, EffectKind::RestoreCopy { entered: true, .. }) }, ..effect });
             }
             previous = stamp;
         }

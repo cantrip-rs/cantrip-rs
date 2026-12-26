@@ -71,7 +71,7 @@ impl GameState {
         let there = |id: ObjectId| id == ObjectId::NONE || (self.obj(id).became.is_none() && !self.obj(id).zone.is(ZoneKind::Gone));
         there(by.source)
             && there(by.donor)
-            && (by.stamp == 0 || self.effects.iter().any(|e| e.timestamp == by.stamp && matches!(e.kind, EffectKind::AddAbility(_) | EffectKind::RestoreCopy(_))))
+            && (by.stamp == 0 || self.effects.iter().any(|e| e.timestamp == by.stamp && matches!(e.kind, EffectKind::AddAbility(_) | EffectKind::RestoreCopy { .. })))
     }
 
     pub fn set_given(&mut self, given: Vec<GivenAbility>) {
@@ -93,13 +93,14 @@ impl GameState {
         if by == Acquired::OWN && self.merge_of(id).is_some_and(merged) { by } else { kept.name() }
     }
 
-    /// The copy effect that gives `id` the text it has, by its timestamp, or its own text.
+    /// The copy effect that gives `id` the text it has, by its timestamp, or its own text. The copy it entered as is its own too,
+    /// for the turn (Cursed Mirror) as for good (Clone): what it chose or exiled as it entered is linked to those abilities (CR 607.2d).
     pub fn copied_by(&self, id: ObjectId) -> Acquired {
         self.effects
             .iter()
-            .filter(|e| e.affected == id && matches!(e.kind, EffectKind::RestoreCopy(_)))
-            .map(|e| e.timestamp)
-            .max()
-            .map_or(Acquired::OWN, |stamp| Acquired { by: AcquiredBy::Copy, stamp, ..Acquired::OWN })
+            .filter(|e| e.affected == id && matches!(e.kind, EffectKind::RestoreCopy { .. }))
+            .max_by_key(|e| e.timestamp)
+            .filter(|e| !matches!(e.kind, EffectKind::RestoreCopy { entered: true, .. }))
+            .map_or(Acquired::OWN, |e| Acquired { by: AcquiredBy::Copy, stamp: e.timestamp, ..Acquired::OWN })
     }
 }

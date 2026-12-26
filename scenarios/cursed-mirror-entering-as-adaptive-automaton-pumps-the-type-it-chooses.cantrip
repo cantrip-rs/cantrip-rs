@@ -1,0 +1,44 @@
+# Cursed Mirror enters as a copy of Adaptive Automaton until end of turn: "as this enters, choose a creature type" is asked as it
+# enters, and the type chosen is the one its other abilities read all turn (CR 607.2d, 614.12). The Mirror is a Thopter that pumps
+# Ornithopter, the Automaton itself pumps Memnite, and on turn 2 the Mirror pumps nothing.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Adaptive Automaton
+Cursed Mirror
+Memnite
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Adaptive Automaton.Cast
+Bot1.Pass
+Bot1.Modes(Construct)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cursed Mirror.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Adaptive Automaton)
+Bot1.Modes(Thopter)
+? Bot1.Battlefield.Adaptive Automaton#2.Subtypes = Construct; Thopter
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Memnite.Power = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Cursed Mirror.Types = Artifact

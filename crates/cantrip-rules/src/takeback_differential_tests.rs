@@ -209,7 +209,7 @@ fn board(players: usize) -> Board {
         let prior = g.state.obj(id).copy;
         let copy = Copiable::of(g.cards.id_of(card));
         g.state.update_obj(id, |o| o.copy = Some(copy));
-        lasting(&mut g, source, id, EffectKind::RestoreCopy(prior));
+        lasting(&mut g, source, id, EffectKind::RestoreCopy { prior, entered: false });
     }
     let salve = put(&mut g, &SALVE, Zone::graveyard(YOU));
     let shield = EffectKind::Prevention { card: g.cards.id_of(&SALVE), index: 0, to: Target::Player(YOU), shield: Shield::Next(4) };
@@ -810,7 +810,7 @@ fn a_state_trigger_that_triggers_earlier_without_what_is_reversed_triggers_once(
     let copy = Copiable::of(g.cards.id_of(&OGRE));
     g.state.update_obj(other, |o| o.copy = Some(copy));
     let (timestamp, duration) = (g.state.timestamp(), Duration::WhileSourceOnBattlefield);
-    g.state.effect_push(ContinuousEffect { source: twin, controller: YOU, timestamp, affected: other, kind: EffectKind::RestoreCopy(None), duration, words: Words::NONE });
+    g.state.effect_push(ContinuousEffect { source: twin, controller: YOU, timestamp, affected: other, kind: EffectKind::RestoreCopy { prior: None, entered: false }, duration, words: Words::NONE });
     cast(&mut g, titan);
     sacrifice(&mut g, altar, twin);
     sacrifice(&mut g, altar, colossus);

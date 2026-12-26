@@ -713,7 +713,7 @@ fn a_face_down_token_that_was_a_copy_for_a_turn_turns_up_as_the_card_it_was_cast
     assert_face_down_values(&g, token);
     add(&mut g, Mana::W, 4);
     assert!(turn_up_option(&mut g, token, TurnUp::Morph).is_none(), "the creature it is a copy of has no morph");
-    g.state.effects_retain(|e| !matches!(e.kind, EffectKind::RestoreCopy(_)));
+    g.state.effects_retain(|e| !matches!(e.kind, EffectKind::RestoreCopy { .. }));
     reoffer(&mut g);
     assert_face_down_values(&g, token);
     let up = turn_up_option(&mut g, token, TurnUp::Morph).expect("its morph cost turns it up again");
