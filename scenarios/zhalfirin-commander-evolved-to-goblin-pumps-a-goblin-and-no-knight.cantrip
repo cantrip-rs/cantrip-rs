@@ -1,0 +1,62 @@
+# Zhalfirin Commander's "Knight" is a word of its text (CR 612.2). With Artificial Evolution making it Goblin, the ability can't target Bot2's Silver Knight
+# and gives Bot2's Mons's Goblin Raiders (1/1) +1/+1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Plains
+Zhalfirin Commander
+Artificial Evolution
+Plains x14
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Silver Knight
+Mons's Goblin Raiders
+Plains x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zhalfirin Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Zhalfirin Commander)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Zhalfirin Commander.Subtypes = Goblin; Human
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Silver Knight.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Zhalfirin Commander.Activate(Bot2.Battlefield.Silver Knight)
+Bot1.Battlefield.Zhalfirin Commander.Activate(Bot2.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Mons's Goblin Raiders.Power = 2
+Bot2.Battlefield.Silver Knight.Power = 2
