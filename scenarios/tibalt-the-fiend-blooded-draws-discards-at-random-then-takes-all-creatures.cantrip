@@ -1,0 +1,80 @@
+# "+1: Draw a card, then discard a card at random." three times; the dice pick the card: on turn 3 the Swamp, not the card just drawn.
+# "−6: Gain control of all creatures until end of turn. Untap them. They gain haste ..." Refused at 5 loyalty; Teyo, Lightshield
+# Expert's counter makes it exactly 6. Bot2's Hill Giant and Bot1's own tapped Llanowar Elves and new Teyo all attack for 5; on
+# turn 8 Hill Giant is Bot2's again.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Tibalt, the Fiend-Blooded
+Teyo, Lightshield Expert
+Black Lotus
+Forest
+Llanowar Elves
+Island
+Swamp
+Island x11
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Island x17
+
+[Dice]
+5; 3; 5
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tibalt, the Fiend-Blooded.Cast
+Bot1.Battlefield.Tibalt, the Fiend-Blooded.Activate(Ability: discard a card at random)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tibalt, the Fiend-Blooded.Counters.Loyalty = 3
+? Bot1.Graveyard = Island; Black Lotus
+? Bot1.Hand.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Tibalt, the Fiend-Blooded.Activate(Ability: discard a card at random)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Swamp; Island; Black Lotus
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tibalt, the Fiend-Blooded.Activate(Ability: discard a card at random)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tibalt, the Fiend-Blooded.Counters.Loyalty = 5
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Tibalt, the Fiend-Blooded.Activate(Ability: Gain control; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Tibalt, the Fiend-Blooded)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Tibalt, the Fiend-Blooded.Activate(Ability: Gain control)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tibalt, the Fiend-Blooded = (absent)
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant; Llanowar Elves; Teyo, Lightshield Expert)
+[T7 Bot1.Main2]
+? Bot2.Life = 15
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Keywords = (absent)
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)

@@ -1,0 +1,7 @@
+{
+  "name": "Tibalt, the Fiend-Blooded",
+  "manaCost": "{R}{R}",
+  "type": "Legendary Planeswalker — Tibalt",
+  "loyalty": 2,
+  "oracleText": "+1: Draw a card, then discard a card at random.\n−4: Tibalt deals damage equal to the number of cards in target player's hand to that player.\n−6: Gain control of all creatures until end of turn. Untap them. They gain haste until end of turn."
+}
