@@ -16,18 +16,6 @@ fn you_cast_an_instant_from_your_hand(q: &dyn Query, me: &Asker, event: &Event) 
     you_cast_an_instant_or_sorcery_from_your_hand(q, me, event)
 }
 
-/// "It gains rebound" (CR 702.88a, 613.1f): the spell that was cast has rebound while it is on the stack, so as it resolves it
-/// is exiled instead of put into its owner's graveyard and may be cast again at the beginning of its controller's next upkeep.
-/// It was cast from its controller's hand, as the trigger asked, so rebound's own condition holds. A spell already gone (the
-/// trigger resolves first, so it is gone only if something removed it) gains nothing (CR 400.7); one that has rebound already
-/// has a redundant second instance (CR 702.88c).
-fn gains_rebound(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(spell) = item.subject.object() {
-        g.add_effect(item.object, spell, EffectKind::AddKeywords(Keywords::of(&[Keyword::Rebound])), Duration::Indefinite);
-    }
-    Ok(())
-}
-
 /// "When Ojer Pakpatiq dies, return it to the battlefield tapped and transformed under its owner's control with three time
 /// counters on it" (CR 712.11a, 122.6, 603.10a).
 fn return_with_three_time_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -56,7 +44,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::SPELL_CAST, you_cast_an_instant_from_your_hand),
-            gains_rebound,
+            effects::the_cast_spell_gains_rebound,
             "Whenever you cast an instant spell from your hand, it gains rebound. (Exile it as it resolves. At the beginning of your next upkeep, you may cast it from exile without paying its mana cost.)",
         ),
         triggered(
