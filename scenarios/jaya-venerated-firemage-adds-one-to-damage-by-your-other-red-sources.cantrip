@@ -1,0 +1,41 @@
+# Jaya, Venerated Firemage: Bot1's Shock deals Bot2 3, and its second Shock deals the Phyrexian Walker (0/3) 3. The colorless Memnite's combat
+# damage stays 1.
+
+[Bot1 Deck]
+Black Lotus x2
+Jaya, Venerated Firemage
+Shock
+Shock
+Memnite
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jaya, Venerated Firemage.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Phyrexian Walker
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
