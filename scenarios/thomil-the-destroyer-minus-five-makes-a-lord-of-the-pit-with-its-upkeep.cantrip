@@ -1,0 +1,50 @@
+# "−5: Create a Lord of the Pit token." Refused at 4 loyalty; Teyo, Lightshield Expert's counter makes it exactly 5. The token has the
+# card's name, mana value 7, color, types, keywords and upkeep ability (CR 111.11): turn 3 it takes Teyo, turn 5 there is no other
+# creature and it deals 7 damage to Bot1.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Thomil, the Destroyer
+Black Lotus
+Teyo, Lightshield Expert
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thomil, the Destroyer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Thomil, the Destroyer.Activate(Ability: Lord of the Pit; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Thomil, the Destroyer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Thomil, the Destroyer.Activate(Ability: Lord of the Pit)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thomil, the Destroyer = (absent)
+? Bot1.Battlefield.Lord of the Pit.Power = 7
+? Bot1.Battlefield.Lord of the Pit.Toughness = 7
+? Bot1.Battlefield.Lord of the Pit.Tapped = false
+? Bot1.Battlefield.Lord of the Pit.Colors = Black
+? Bot1.Battlefield.Lord of the Pit.Subtypes = Demon
+? Bot1.Battlefield.Lord of the Pit.ManaValue = 7
+? Bot1.Battlefield.Lord of the Pit.Keywords = Flying; Trample
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+? Bot1.Battlefield.Teyo, Lightshield Expert = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 13
+Bot1.Battlefield.Lord of the Pit.Power = 7

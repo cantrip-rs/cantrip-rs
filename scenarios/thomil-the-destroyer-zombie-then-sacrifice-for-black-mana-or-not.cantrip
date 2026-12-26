@@ -1,0 +1,48 @@
+# "+2: Create a 2/2 black Zombie creature token." and "0: You may sacrifice a creature. If you do, add {B}{B}{B}." On turn 3 Bot1
+# may not sacrifice both creatures, sacrifices the Zombie, and has {B}{B}{B}; on turn 5 Bot1 declines, so Memnite stays and there is no mana.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Thomil, the Destroyer
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thomil, the Destroyer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Thomil, the Destroyer.Activate(Ability: Zombie)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thomil, the Destroyer.Counters.Loyalty = 6
+? Bot1.Battlefield.Zombie Token.Power = 2
+? Bot1.Battlefield.Zombie Token.Toughness = 2
+? Bot1.Battlefield.Zombie Token.Colors = Black
+[T3 Bot1.Main1]
+Bot1.Battlefield.Thomil, the Destroyer.Activate(Ability: sacrifice a creature)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Zombie Token; Memnite)
+Bot1.Choose(Zombie Token)
+? Bot1.Mana = {B}{B}{B}
+? Bot1.Battlefield.Thomil, the Destroyer.Counters.Loyalty = 6
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Zombie Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Thomil, the Destroyer.Activate(Ability: sacrifice a creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Thomil, the Destroyer.Counters.Loyalty = 6
+Bot1.Battlefield.Memnite.Power = 1
