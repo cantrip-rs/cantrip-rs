@@ -48,6 +48,93 @@ static UPKEEPS: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+static TOO_LATE_THIS_TURN: CardDef = CardDef {
+    name: "Skip Next Test Too Late This Turn",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(
+        when(EventMask::STEP_BEGAN, begins::<2, { Step::PostcombatMain as u8 }>),
+        |g, item| {
+            g.skip_next_for(item, P1, SkippedPart::CombatPhase, Duration::EndOfTurn);
+            Ok(())
+        },
+        "Skip your next combat phase this turn.",
+    )],
+    ..CardDef::BLANK
+};
+
+static BOTH_SKIPS: CardDef = CardDef {
+    name: "Skip Next Test Both Skips",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(
+        when(EventMask::STEP_BEGAN, begins::<2, { Step::Upkeep as u8 }>),
+        |g, item| {
+            g.skip_next(item, P1, SkippedPart::CombatPhase);
+            g.end_sentence();
+            g.skip_next_for(item, P1, SkippedPart::CombatPhase, Duration::EndOfTurn);
+            Ok(())
+        },
+        "Skip your next combat phase. Skip your next combat phase this turn.",
+    )],
+    ..CardDef::BLANK
+};
+
+/// Two extra turns, the second of which is taken first (CR 500.7); the untap step of the other is skipped. It taps in every turn,
+/// so that each untap step there is untaps it.
+static TWO_EXTRA_TURNS: CardDef = CardDef {
+    name: "Skip Next Test Two Extra Turns",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        triggered(
+            when(EventMask::STEP_BEGAN, begins::<1, { Step::Upkeep as u8 }>),
+            |g, item| {
+                let turn = g.add_extra_turn(P1).expect("the player is in the game");
+                g.end_sentence();
+                g.skip_every(item, P1, SkippedPart::UntapStep, Duration::EndOfExtraTurn(turn));
+                g.end_sentence();
+                g.add_extra_turns(P1, 1);
+                Ok(())
+            },
+            "Take an extra turn after this one. Skip the untap step of that turn. Take an extra turn after this one.",
+        ),
+        triggered(
+            when(EventMask::STEP_BEGAN, |_, _, event| if matches!(event, Event::StepBegan { step: Step::PrecombatMain }) { Fired::PLAIN } else { None }),
+            |g, item| {
+                g.tap(item.object);
+                Ok(())
+            },
+            "At the beginning of each precombat main phase, tap this.",
+        ),
+    ],
+    ..CardDef::BLANK
+};
+
+/// "Skip your draw step this turn", in a turn that gets another beginning phase, as P1's every turn does.
+static WHOLE_TURN: CardDef = CardDef {
+    name: "Skip Next Test Whole Turn",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        triggered(
+            when(EventMask::STEP_BEGAN, begins::<2, { Step::Upkeep as u8 }>),
+            |g, item| {
+                g.skip_every(item, P1, SkippedPart::DrawStep, Duration::EndOfTurn);
+                Ok(())
+            },
+            "Skip your draw step this turn.",
+        ),
+        triggered(
+            when(EventMask::STEP_BEGAN, |q, _, event| {
+                if q.state().turn.active == P1 && matches!(event, Event::StepBegan { step: Step::PostcombatMain }) { Fired::PLAIN } else { None }
+            }),
+            |g, _| {
+                g.add_phases(PhaseAnchor::Current, &[PhaseSpec::Whole(Phase::Beginning)]);
+                Ok(())
+            },
+            "There is an additional beginning phase after this phase.",
+        ),
+    ],
+    ..CardDef::BLANK
+};
+
 /// Runs the game, passing and declaring nothing, until `stop` is true of the game as a question is asked.
 fn until(g: &mut Game, stop: impl Fn(&Game) -> bool) {
     for _ in 0..600 {
@@ -75,7 +162,7 @@ fn until_step(g: &mut Game, number: u32, step: Step) {
 
 /// A game of two about to begin with P0's turn 1, `held` on the battlefield under P1's control.
 fn game(held: &'static CardDef) -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &LATE_SKIP, &UPKEEPS])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &LATE_SKIP, &UPKEEPS, &TOO_LATE_THIS_TURN, &BOTH_SKIPS, &TWO_EXTRA_TURNS, &WHOLE_TURN])));
     let deck = vec![table.id_of(&FILLER); 40];
     let mut g = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
     g.verify = true;
@@ -161,4 +248,52 @@ fn a_skip_of_the_next_draw_step_skips_one_of_that_player() {
     until_step(&mut g, 4, Step::PrecombatMain);
     assert_eq!(turns_with(&g, Step::Draw), vec![3, 4], "P0's first is skipped by CR 103.8a, P1's turn 2 by the effect");
     assert_eq!(g.state.zone(Zone::library(P1)).len(), library - 1);
+}
+
+/// "Skips their next combat phase this turn" (CR 611.2a): it ends with the turn, so it skips nothing of the next.
+#[test]
+fn a_skip_for_this_turn_ends_with_the_turn() {
+    let (mut g, _) = game(&TOO_LATE_THIS_TURN);
+    until_step(&mut g, 2, Step::End);
+    assert_eq!(g.state.effects.len(), 1, "it was made after the combat phase");
+    until_step(&mut g, 4, Step::PostcombatMain);
+    assert_eq!(turns_with(&g, Step::BeginCombat), vec![1, 2, 3, 4]);
+    assert!(g.state.effects.is_empty(), "it ended unused");
+}
+
+/// A skip that waits and one that ends with the turn (CR 616.1): the player says which one the phase uses up.
+#[test]
+fn the_player_chooses_between_a_skip_that_waits_and_one_that_ends() {
+    for (choice, fought) in [(0, vec![1, 3, 4]), (1, vec![1, 3])] {
+        let (mut g, _) = game(&BOTH_SKIPS);
+        until(&mut g, |g| matches!(g.pending().map(|r| &r.kind), Some(RequestKind::ChooseReplacement { .. })));
+        let request = g.pending().cloned().unwrap();
+        assert_eq!((request.player, g.state.turn.number), (P1, 2));
+        g.answer(request.id, request.player, Answer::Index(choice)).unwrap();
+        until_step(&mut g, 4, Step::PostcombatMain);
+        assert_eq!(turns_with(&g, Step::BeginCombat), fought);
+        assert!(g.state.effects.is_empty());
+    }
+}
+
+/// "Skip your draw step this turn" (CR 500.8, 614.10) is not used up: turn 2 has neither its draw step nor the additional one, and P1's
+/// next turn has both.
+#[test]
+fn a_skip_of_the_whole_turn_skips_an_additional_step_too() {
+    let (mut g, _) = game(&WHOLE_TURN);
+    until_step(&mut g, 4, Step::End);
+    assert_eq!(turns_with(&g, Step::Draw), vec![3, 4, 4]);
+    assert_eq!(turns_with(&g, Step::Upkeep), vec![1, 2, 2, 3, 4, 4], "the additional phases came");
+    assert!(g.state.effects.is_empty(), "it ended with its turn");
+}
+
+/// "Skip the untap step of that turn" waits for that extra turn, and passes over the untap step of a turn of the player's that is
+/// not it: here the extra turn created after it, which is taken before it (CR 500.7).
+#[test]
+fn a_skip_of_an_extra_turn_waits_for_that_turn() {
+    let (mut g, held) = game(&TWO_EXTRA_TURNS);
+    until_step(&mut g, 6, Step::Upkeep);
+    let untapped: Vec<u32> = g.log.iter().filter(|r| matches!(r.event, Event::Untapped { permanent } if permanent == held)).map(|r| r.turn).collect();
+    assert_eq!(untapped, [2, 4, 6], "P1 has turns 2, 3, 4 and 6, and turn 3 is that turn");
+    assert!(g.state.effects.is_empty(), "it ended with its turn");
 }

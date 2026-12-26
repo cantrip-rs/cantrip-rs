@@ -548,7 +548,7 @@ impl StateDump {
             }
             // "Skips all combat phases of their next turn" (CR 500.11, 614.10): which turn, the next one or this one.
             let skips = |waiting: bool| {
-                s.effects.iter().any(|e| e.kind == EffectKind::SkipCombatPhases(p) && matches!(e.duration, Duration::DuringNextTurnOf(_)) == waiting)
+                s.effects.iter().any(|e| e.kind == EffectKind::SkipEvery { player: p, part: SkippedPart::CombatPhase } && matches!(e.duration, Duration::DuringNextTurnOf(_)) == waiting)
             };
             if skips(true) || skips(false) {
                 d.set(format!("{b}.SkipsCombat"), if skips(false) { "this turn" } else { "next turn" });

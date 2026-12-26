@@ -709,14 +709,14 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         if first_draw
             || (turn.step() == Step::Draw && skip_draw_step(cx, active)?)
             || crate::static_rules::skips_step(cx, active, turn.step())
-            || (turn.step() == Step::Draw && skips_next(cx, active, SkippedPart::DrawStep))
+            || (turn.step() == Step::Draw && skips_next(cx, active, SkippedPart::DrawStep)?)
         {
             return Ok(Flow::Done);
         }
         // CR 500.11, 614.10: a combat phase that would begin may be skipped whole. None of its steps begins, as when an effect
         // has ended the phase, and what waits for the player's next combat phase waits on (CR 614.10a); one already begun is
         // not skipped.
-        if turn.step().phase() == Phase::Combat && !turn.combat_began && skips_combat_phases(cx, active) {
+        if turn.step().phase() == Phase::Combat && !turn.combat_began && skips_every(cx, active, SkippedPart::CombatPhase).is_some() {
             cx.st().update_turn(|t| t.combat_ending = true);
             return Ok(Flow::Done);
         }
@@ -724,7 +724,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         // from here, its beginning-of-combat triggers included. A control made once it has begun waits for the next one.
         if turn.step().phase() == Phase::Combat && !turn.combat_began {
             // CR 500.11, 614.10: skipped, the phase never begins, and the game goes on to the phase after it.
-            if skips_next(cx, active, SkippedPart::CombatPhase) {
+            if skips_next(cx, active, SkippedPart::CombatPhase)? {
                 cx.st().update_turn(|t| t.combat_ending = true);
                 return Ok(Flow::Done);
             }
@@ -737,7 +737,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         Step::Untap => {
             if turn.phase_additional {
                 // Another beginning phase has the same skip rules and step deadlines, without beginning another turn.
-                if skips_untap_step(cx, active) { return Ok(Flow::Done); }
+                if skips_untap_step(cx, active)? { return Ok(Flow::Done); }
                 crate::settle::expire_step_deadlines(cx, Step::Untap);
                 crate::phasing::untap_step(cx, active);
                 crate::day_night::check_untap_step(cx)?;
@@ -802,7 +802,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             cx.record(Event::TurnBegan { player: active, extra: turn.extra != 0, untapped_lands });
             // The turn begins even when its first step is skipped (CR 500.11, 614.10a).
             // Turn-bound durations ended above; skipped untap-step deadlines, phasing, day/night, exert and untaps wait.
-            if skips_untap_step(cx, active) {
+            if skips_untap_step(cx, active)? {
                 return Ok(Flow::Done);
             }
             crate::settle::expire_step_deadlines(cx, Step::Untap);
@@ -867,10 +867,16 @@ fn take_controlled_turn(cx: &mut Cx, player: PlayerId) {
     }
 }
 
-/// Whether an effect that applies to this turn has `player` skip each of its combat phases (`EffectKind::SkipCombatPhases`):
-/// one about their next turn only waits (`Duration::DuringNextTurnOf`).
-fn skips_combat_phases(cx: &Cx, player: PlayerId) -> bool {
-    cx.s().effects.iter().any(|e| e.kind == EffectKind::SkipCombatPhases(player) && !matches!(e.duration, Duration::DuringNextTurnOf(_)))
+/// The effect, if there is one, that has `player` skip every `part` of the turn under way (`EffectKind::SkipEvery`): one about their
+/// next turn, or about an extra turn that is not this one, only waits.
+fn skips_every(cx: &Cx, player: PlayerId, part: SkippedPart) -> Option<usize> {
+    let extra = cx.s().turn.extra;
+    let applies = |duration: Duration| match duration {
+        Duration::DuringNextTurnOf(_) => false,
+        Duration::EndOfExtraTurn(turn) => turn == extra,
+        _ => true,
+    };
+    cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipEvery { player, part } && applies(e.duration))
 }
 
 /// The combat phase `player` takes now is their "next combat phase" for every effect waiting to control them during it
@@ -891,18 +897,48 @@ fn take_controlled_combat(cx: &mut Cx, player: PlayerId) {
 
 /// Whether the player skips the untap step about to begin (CR 500.11, 614.10): by a static ability, which leaves an effect
 /// that would skip their next one waiting (CR 614.10a), or by the oldest such effect, used up by it.
-fn skips_untap_step(cx: &mut Cx, player: PlayerId) -> bool {
-    crate::static_rules::skips_step(cx, player, Step::Untap) || skips_next(cx, player, SkippedPart::UntapStep)
+fn skips_untap_step(cx: &mut Cx, player: PlayerId) -> R<bool> {
+    Ok(crate::static_rules::skips_step(cx, player, Step::Untap) || skips_next(cx, player, SkippedPart::UntapStep)?)
 }
 
-/// Whether an effect has the player skip the `part` of a turn about to begin (`EffectKind::SkipNext`, CR 614.10): the oldest
-/// one does, and is used up; the others wait for the next (CR 614.10a).
-fn skips_next(cx: &mut Cx, player: PlayerId, part: SkippedPart) -> bool {
-    let Some(at) = cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipNext { player, part }) else { return false };
-    let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
-    cx.st().effects_keep(&keep);
-    true
+/// Whether an effect has the player skip the `part` of a turn about to begin (CR 614.10). One of the next such part
+/// (`EffectKind::SkipNext`) is used up by it, and the others wait for the one after (CR 614.10a); one of the whole turn
+/// (`EffectKind::SkipEvery`) stays. Of two alike it makes no difference which applies. Of two that aren't - one that waits for
+/// however long it takes, one that ends with the turn, one of the whole turn - the player chooses (CR 616.1).
+fn skips_next(cx: &mut Cx, player: PlayerId, part: SkippedPart) -> R<bool> {
+    let next = |waiting: bool| {
+        cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipNext { player, part } && (e.duration == Duration::Indefinite) == waiting)
+    };
+    let kinds = [(next(true), SKIP_WAITING_HINT), (next(false), SKIP_ENDING_HINT), (skips_every(cx, player, part), SKIP_EVERY_HINT)];
+    let found: Vec<(usize, &str)> = kinds.into_iter().filter_map(|(at, hint)| Some((at?, hint))).collect();
+    let at = match found[..] {
+        [] => return Ok(false),
+        [(at, _)] => at,
+        _ => {
+            // What a player who leaves as this is asked (CR 104.3a) had skip the step is gone (CR 800.4a).
+            if cx.concessions_here() {
+                return skips_next(cx, player, part);
+            }
+            let sources = found.iter().map(|&(at, _)| cx.s().effects[at].source).collect();
+            let hints = found.iter().map(|&(_, hint)| hint.into()).collect();
+            let ask = RequestKind::ChooseReplacement { subject: None, life: None, sources, hints, hint_words: Vec::new(), damage: None, turn: false, counters: Vec::new(), draw: false, mana: false };
+            let chosen = if let Some(Answer::Index(i)) = cx.ask_rule(player, ask)? { i as usize } else { 0 };
+            found[chosen].0
+        }
+    };
+    if matches!(cx.s().effects[at].kind, EffectKind::SkipNext { .. }) {
+        let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
+        cx.st().effects_keep(&keep);
+    }
+    Ok(true)
 }
+
+/// What `skips_next` says of a skip that waits for the next such step or phase, in whatever turn it comes.
+const SKIP_WAITING_HINT: &str = "you skip your next one, in whatever turn it comes";
+/// And of one of the next that ends with the turn.
+const SKIP_ENDING_HINT: &str = "this one ends with the turn, used or not";
+/// And of one of the whole turn.
+const SKIP_EVERY_HINT: &str = "you skip every one of this turn";
 
 /// Uses up every effect waiting to control `player` for a window `of` accepts, each whose controller is still in the game
 /// becoming the control of `player` (`EffectKind::ControlsPlayer`) for `duration`, with the timestamp it was created with

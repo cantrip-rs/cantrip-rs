@@ -44,7 +44,7 @@ fn game(controlled: bool) -> Game {
         let timestamp = g.state.timestamp();
         g.state.effect_push(ContinuousEffect { source, controller: P0, timestamp, affected: source, kind, duration, words: Words::NONE });
     };
-    push(EffectKind::SkipCombatPhases(P1), Duration::DuringNextTurnOf(P1));
+    push(EffectKind::SkipEvery { player: P1, part: SkippedPart::CombatPhase }, Duration::DuringNextTurnOf(P1));
     if controlled {
         push(EffectKind::ControlNext { player: P1, window: ControlWindow::CombatPhase }, Duration::Indefinite);
     }

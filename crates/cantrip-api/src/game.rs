@@ -2191,7 +2191,19 @@ pub trait Game: Query {
     /// spell or ability `item`: the next one that would begin, this turn's if it is still to come; one already begun is not
     /// skipped, and two such effects skip two (CR 614.10a).
     fn skip_next(&mut self, item: &StackItem, player: PlayerId, part: SkippedPart) {
-        self.add_player_effect(item.controller, item.object, EffectKind::SkipNext { player, part }, Duration::Indefinite);
+        self.skip_next_for(item, player, part, Duration::Indefinite);
+    }
+    /// `skip_next` that ends with `duration` if it is unused by then (CR 611.2a, 614.10): "skips their next combat phase this
+    /// turn" (`Duration::EndOfTurn`), Moment of Silence.
+    fn skip_next_for(&mut self, item: &StackItem, player: PlayerId, part: SkippedPart, duration: Duration) {
+        self.add_player_effect(item.controller, item.object, EffectKind::SkipNext { player, part }, duration);
+    }
+    /// "[player] skips [the untap step / the draw step / all combat phases]" of the turn `duration` names (CR 500.11, 614.10), said by
+    /// the resolving spell or ability `item`: for the whole of that turn, so an additional one is skipped too (CR 500.8), and nothing
+    /// of a later turn. "Skip your draw step this turn" (`Duration::EndOfTurn`), Elfhame Sanctuary; "skip the untap step of that turn"
+    /// (`Duration::EndOfExtraTurn`), Savor the Moment.
+    fn skip_every(&mut self, item: &StackItem, player: PlayerId, part: SkippedPart, duration: Duration) {
+        self.add_player_effect(item.controller, item.object, EffectKind::SkipEvery { player, part }, duration);
     }
     /// "[player] skips their next `count` turns" (CR 500.11, 614.10), from `source`: a replacement effect for each turn,
     /// applied as each of that player's turns would begin and used up by it; a turn already begun is not skipped, and
@@ -2211,7 +2223,7 @@ pub trait Game: Query {
     /// `item`: the next turn `player` actually takes (CR 614.10a), never the one now, has no combat phase, not even an
     /// additional one. Two such effects name the same turn. False Peace, Empty City Ruse.
     fn skip_combat_phases_of_next_turn(&mut self, item: &StackItem, player: PlayerId) {
-        self.add_player_effect(item.controller, item.object, EffectKind::SkipCombatPhases(player), Duration::DuringNextTurnOf(player));
+        self.skip_every(item, player, SkippedPart::CombatPhase, Duration::DuringNextTurnOf(player));
     }
     /// "You control target player during that player's next turn" (CR 724.1), made by the resolving spell or ability `item`:
     /// its controller makes every choice and decision `player` would make during the next turn `player` actually takes
