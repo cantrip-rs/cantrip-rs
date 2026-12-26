@@ -1,0 +1,7 @@
+{
+  "name": "Ajani, Inspiring Leader",
+  "manaCost": "{4}{W}{W}",
+  "type": "Legendary Planeswalker — Ajani",
+  "loyalty": 5,
+  "oracleText": "+2: You gain 2 life. Put two +1/+1 counters on up to one target creature.\n−3: Exile target creature. Its controller gains 2 life.\n−10: Creatures you control gain flying and double strike until end of turn."
+}
