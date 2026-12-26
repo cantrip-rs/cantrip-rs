@@ -1,0 +1,43 @@
+# -3 puts two +1/+1 counters on Bot1's Memnite and one on Bot2's Ornithopter, as divided, and both gain vigilance until
+# end of turn; Bot1's untargeted Shield Sphere gets nothing (CR 601.2d, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Sleeper Agent
+Memnite
+Shield Sphere
+Plains x42
+
+[Bot2 Deck]
+Ornithopter
+Island x46
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Sleeper Agent.Cast
+Bot1.Modes()
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: Distribute three)
+Bot1.Divide(Memnite: 2; Bot2.Battlefield.Ornithopter: 1)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ajani, Sleeper Agent.Counters.Loyalty = 1
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+? Bot2.Battlefield.Ornithopter.Toughness = 3
+? Bot2.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Shield Sphere.Keywords = Defender
+? Bot1.Battlefield.Shield Sphere.Toughness = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Ornithopter.Keywords = Flying

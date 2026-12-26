@@ -1,0 +1,32 @@
+# +1 reveals Shock to both players. Bot1 leaves it on top, and once the ability has resolved Bot2 no longer sees it (CR
+# 701.20a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Sleeper Agent
+Plains x4
+Shock
+Plains x39
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Sleeper Agent.Cast
+Bot1.Modes()
+Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: Reveal the top card)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Shock
+Bot1.Decline
+? Stack.Count = 0
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+
+[Expect]
+Bot1.Library.Top = Shock
+Bot1.Battlefield.Ajani, Sleeper Agent.Counters.Loyalty = 5

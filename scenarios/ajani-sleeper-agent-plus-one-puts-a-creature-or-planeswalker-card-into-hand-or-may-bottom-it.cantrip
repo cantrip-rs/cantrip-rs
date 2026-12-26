@@ -1,0 +1,52 @@
+# +1 reveals the top card. Turn 1: Runeclaw Bear, a creature card, goes to hand. Turn 3: Shock, and Bot1 puts it on the
+# bottom. Turn 5: Pacifism, and Bot1 leaves it on top, so it is drawn on turn 7, when Liliana of the Veil, a
+# planeswalker card, goes to hand (CR 701.20a). Paid with mana alone, Ajani entered with 4 loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Sleeper Agent
+Plains x4
+Runeclaw Bear
+Plains
+Shock
+Plains
+Pacifism
+Liliana of the Veil
+Plains x40
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Sleeper Agent.Cast
+Bot1.Modes()
+Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: Reveal the top card)
+[T1 Bot1.Main2]
+? Bot1.Life = 20
+? Bot1.Battlefield.Ajani, Sleeper Agent.Counters.Loyalty = 5
+? Bot1.Revealed = Runeclaw Bear
+? Bot1.Hand.Runeclaw Bear.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: Reveal the top card)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Library.Top = Plains
+? Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Runeclaw Bear
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: Reveal the top card)
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot1.Library.Top = Pacifism
+[T7 Bot1.Main1]
+? Bot1.Hand = Pacifism; Plains; Plains; Plains; Plains; Plains; Plains; Runeclaw Bear
+Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: Reveal the top card)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Liliana of the Veil; Pacifism; Plains; Plains; Plains; Plains; Plains; Plains; Runeclaw Bear
+Bot1.Battlefield.Ajani, Sleeper Agent.Counters.Loyalty = 8

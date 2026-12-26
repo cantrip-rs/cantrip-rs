@@ -1,0 +1,27 @@
+# Bot1 pays the hybrid Phyrexian symbol with 2 life, so Ajani, compleated, enters with 4 - 2 = 2 loyalty counters (CR
+# 107.4f, 702.150a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Ajani, Sleeper Agent
+Plains x43
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ajani, Sleeper Agent.Cast
+Bot1.Modes(1)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Ajani, Sleeper Agent.Counters.Loyalty = 2

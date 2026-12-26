@@ -1,0 +1,54 @@
+# -6 is refused at 5 loyalty. With the emblem, the creature spell Memnite gives Bot3, the chosen opponent, two poison
+# counters, and the planeswalker spell Liliana of the Veil gives Bot2 two. Casting Black Lotus gives none, nor does
+# Bot2's own Ornithopter (CR 114.4, 122.1f, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Sleeper Agent
+Black Lotus
+Liliana of the Veil
+Memnite
+Plains x41
+
+[Bot2 Deck]
+Ornithopter
+Island x46
+
+[Bot3 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Sleeper Agent.Cast
+Bot1.Modes()
+Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: Reveal the top card)
+Bot1.Decline
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: emblem; Cost: short)
+Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: Reveal the top card)
+Bot1.Decline
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ajani, Sleeper Agent.Activate(Ability: emblem)
+[T7 Bot1.Main2]
+? Bot1.Emblems.Count = 1
+Bot1.Hand.Memnite.Cast
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Target(Bot2)
+[T8 Bot2.Main1]
+? Bot2.Poison = 2
+? Bot3.Poison = 2
+Bot2.Hand.Ornithopter.Cast
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Poison = 0
+Bot2.Poison = 2
+Bot3.Poison = 2
