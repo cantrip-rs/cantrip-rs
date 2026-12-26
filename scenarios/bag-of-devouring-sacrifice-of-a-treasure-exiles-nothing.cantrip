@@ -1,0 +1,57 @@
+# Bag of Devouring, "Whenever you sacrifice another nontoken artifact or creature, exile it": a Treasure token sacrificed to the draw ability
+# is an artifact but a token, so nothing is exiled. Bucknard's Everfull Purse makes the Treasure (roll of 1) and then passes to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Bucknard's Everfull Purse
+Bag of Devouring
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bucknard's Everfull Purse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bag of Devouring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bucknard's Everfull Purse.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bag of Devouring.Activate(Ability: #2)
+Bot1.Choose(Treasure Token)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d4: 1
+Bot1.Hand = Grizzly Bears; Island
+Exile.Count = 0
+Bot2.Battlefield = Bucknard's Everfull Purse
+Stack.Count = 0

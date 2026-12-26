@@ -1,0 +1,61 @@
+# Bag of Devouring: Bot1 takes Bot2's Memnite with Act of Treason and sacrifices it to the Bag, which exiles it from Bot2's graveyard.
+# The Black Lotus sacrificed for the mana is exiled too. On turn 5 the last ability rolls 7, more than the two cards exiled; Bot1 takes only
+# Memnite, which returns to its owner's hand, Bot2's. The Forest in the graveyard is Bot2's cleanup discard on turn 4.
+
+[Bot1 Deck]
+Bag of Devouring
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Dice]
+7
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bag of Devouring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bag of Devouring.Activate(Ability: #2)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Black Lotus; Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bag of Devouring.Activate(Ability: #3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.DiceRolled = d10: 7
+Bot2.Graveyard = Forest
+Exile = Black Lotus
+Stack.Count = 0
