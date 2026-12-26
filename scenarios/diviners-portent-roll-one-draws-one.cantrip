@@ -1,0 +1,38 @@
+# Diviner's Portent with X one: a natural 1 plus the four cards in hand is 5, under 15, so it draws one card (the Forest on top).
+# Black Lotus pays three blue and an Island the fourth, which casts the spell with X of 1.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Diviner's Portent
+Forest
+Mountain
+Forest x8
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Diviner's Portent.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d20: 5 (natural 1)
+Bot1.Hand.Count = 5
+Bot1.Hand = Island; Island; Island; Island; Forest
+Bot1.Library.Count = 9
+Bot1.Graveyard = Diviner's Portent; Black Lotus
+Stack.Count = 0

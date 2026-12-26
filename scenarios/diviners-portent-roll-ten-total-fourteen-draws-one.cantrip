@@ -1,0 +1,39 @@
+# Diviner's Portent with X one: a natural 10 plus the four cards in hand is 14, the top of the 1—14 row, so it draws one card (the Forest on top).
+# No scry follows: the refused Arrange (the Forest kept on top) proves no scry prompt is pending, which a 15-or-more total would leave open.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Diviner's Portent
+Forest
+Mountain
+Forest x8
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Diviner's Portent.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot1.DiceRolled = d20: 14 (natural 10)
+Bot1.Hand.Count = 5
+Bot1.Hand = Island; Island; Island; Island; Forest
+Bot1.Library.Count = 9
+Bot1.Graveyard = Diviner's Portent; Black Lotus
+Stack.Count = 0
