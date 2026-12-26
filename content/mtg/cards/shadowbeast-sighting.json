@@ -1,0 +1,6 @@
+{
+  "name": "Shadowbeast Sighting",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Create a 4/4 green Beast creature token.\nFlashback {6}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
