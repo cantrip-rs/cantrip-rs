@@ -1,0 +1,8 @@
+{
+  "name": "Lowland Basilisk",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Basilisk",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals damage to a creature, destroy that creature at end of combat."
+}

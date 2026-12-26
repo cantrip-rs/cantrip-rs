@@ -1,0 +1,47 @@
+# In response to Blind Zealot's trigger Bot2 returns the targeted Llanowar Elves to its hand. With its only target illegal the ability
+# doesn't resolve (CR 608.2b): Bot1 isn't asked and keeps the Zealot.
+
+[Bot1 Deck]
+Black Lotus
+Blind Zealot
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blind Zealot.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blind Zealot > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield = Blind Zealot; Memnite
+Bot2.Hand.Llanowar Elves.Power = 1

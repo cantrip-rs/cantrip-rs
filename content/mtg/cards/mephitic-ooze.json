@@ -1,0 +1,8 @@
+{
+  "name": "Mephitic Ooze",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Ooze",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "This creature gets +1/+0 for each artifact you control.\nWhenever this creature deals combat damage to a creature, destroy that creature. The creature can't be regenerated."
+}

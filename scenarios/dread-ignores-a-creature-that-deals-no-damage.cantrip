@@ -1,0 +1,65 @@
+# Bot2's Phyrexian Walker (power 0, cast turn 2 for {0}) attacks Bot1 on turn 6 while Dread is on Bot1's battlefield. The Walker deals
+# no damage, so Bot1 stays at 20, Dread's trigger does not destroy it, and the Walker stays on Bot2's battlefield.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Zombie Cannibal
+Dread
+Swamp x17
+
+[Bot2 Deck]
+Phyrexian Walker
+Island
+Island
+Island
+Island
+Island
+Island
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Zombie Cannibal.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Dread.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Attack(Phyrexian Walker > Bot1)
+[T6 Bot2.EndCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Dread.Power = 6

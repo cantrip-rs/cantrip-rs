@@ -1,0 +1,58 @@
+# Efreet Flamepainter (power 1, double strike) attacks unblocked on turn 9 with Lightning Bolt in Bot1's graveyard (cast at Bot2
+# on turn 1). Its first-strike damage and its regular damage are two combat damage events, so the trigger is asked twice: Bot1
+# declines both "you may" questions. The Bolt stays in the graveyard, nothing is exiled, and Bot2 goes 20 -> 17 (Bolt) -> 15 (the 2 combat damage).
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Efreet Flamepainter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Efreet Flamepainter.Cast
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Efreet Flamepainter)
+Bot1.Decline
+Bot1.Decline
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Lightning Bolt
+Exile.Count = 0

@@ -1,0 +1,61 @@
+# O-Kagachi hits Bot2 on turn 3; Bot2 didn't attack on turn 2, so nothing triggers. Bot2's Memnite attacks on turn 4. On turn 5 O-Kagachi
+# hits again and the condition holds (CR 603.4): Bot2's Swamp and Bot1's own Mox are refused as targets, and Bot2's Mox Jet is exiled.
+# Memnite can't block a flier.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Black Lotus
+O-Kagachi, Vengeful Kami
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.O-Kagachi, Vengeful Kami.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(O-Kagachi, Vengeful Kami > Bot2)
+! Bot2.Block(Memnite > O-Kagachi, Vengeful Kami)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 14
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(O-Kagachi, Vengeful Kami > Bot2)
+[T5 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Battlefield.Swamp)
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 8
+Exile = Mox Jet
+Bot2.Battlefield = Swamp; Memnite

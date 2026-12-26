@@ -1,0 +1,11 @@
+{
+  "name": "Teysa, Envoy of Ghosts",
+  "manaCost": "{5}{W}{B}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Vigilance, protection from creatures\nWhenever a creature deals combat damage to you, destroy that creature. Create a 1/1 white and black Spirit creature token with flying.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

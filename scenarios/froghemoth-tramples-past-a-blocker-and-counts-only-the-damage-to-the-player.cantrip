@@ -1,0 +1,53 @@
+# Memnite blocks Froghemoth; with trample (CR 702.19b) 3 of its 4 damage are dealt to Bot2. "That many" is the damage to the player, so four
+# target cards are refused and three are exiled: one creature card and two noncreature cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Froghemoth
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Careful Study
+Thought Scour
+Crimson Kobolds
+Island
+Memnite
+Island
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Crimson Kobolds; Island)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Froghemoth.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Froghemoth > Bot2)
+Bot2.Block(Memnite > Froghemoth)
+Bot1.AssignDamage(Froghemoth > Memnite: 1; Froghemoth > Bot2: 3)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Graveyard.Crimson Kobolds; Bot2.Graveyard.Black Lotus; Bot2.Graveyard.Careful Study; Bot2.Graveyard.Thought Scour)
+Bot1.Target(Bot2.Graveyard.Crimson Kobolds; Bot2.Graveyard.Black Lotus; Bot2.Graveyard.Careful Study)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Life = 22
+Bot1.Battlefield.Froghemoth.Counters.PlusOnePlusOne = 1
+Exile = Crimson Kobolds; Black Lotus; Careful Study

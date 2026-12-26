@@ -1,0 +1,41 @@
+# Lowland Basilisk's trigger needs damage dealt to a creature (CR 120.3, 603.2). On turn 3 the Basilisk attacks Bot2 and Bot2 does not
+# block: its 1 damage goes to Bot2, the trigger never fires, and Bot2's Phyrexian Walker stays on the battlefield. Bot2 drops to 19.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Lowland Basilisk
+Island x16
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lowland Basilisk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lowland Basilisk > Bot2)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Phyrexian Walker

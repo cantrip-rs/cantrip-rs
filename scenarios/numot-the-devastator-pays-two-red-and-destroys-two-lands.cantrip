@@ -1,0 +1,76 @@
+# Bot2 discards one Island to hand size on turn 6, so that Island is in its graveyard too: the three cards are that Island plus the Swamp and Island destroyed.
+# Numot, the Devastator (6/6 flying) hits Bot2 on turn 7 with its trigger. Bot1 chooses Bot2's Swamp and Island as the two target lands
+# (chosen as the trigger goes on the stack), then can't pay {2}{R} with {U}{U}{W}, and pays once Mox Ruby adds {R}. Both lands are destroyed.
+# Bot2 takes 6 (20 -> 14).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Plains
+Numot, the Devastator
+Mountain
+Island
+Mountain
+Island
+Island x14
+
+[Bot2 Deck]
+Swamp
+Island
+Island
+Island
+Island
+Island
+Island
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Numot, the Devastator.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Numot, the Devastator > Bot2)
+Bot1.Target(Bot2.Battlefield.Swamp; Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 3

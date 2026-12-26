@@ -1,0 +1,73 @@
+# Bot2 owns two exiled cards with hit counters (Memnite and Crimson Kobolds, by Ravenloft Adventurer) and an exiled Elvish Spirit Guide
+# without one. On turn 5 Etrata exiles a Goblin token: a token is no card (CR 111.1), so there are still only two and Bot2 stays in the
+# game.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Etrata, the Silencer
+Ravenloft Adventurer
+Pyroclasm
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Crimson Kobolds
+Mountain
+Mox Ruby
+Elvish Spirit Guide
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Etrata, the Silencer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ravenloft Adventurer.Cast
+Bot1.Search(Swamp)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Elvish Spirit Guide.Activate
+[T3 Bot1.Upkeep]
+Bot1.Modes(Forge)
+Bot1.Target(Bot1.Battlefield.Ravenloft Adventurer)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Modes(Trap)
+Bot1.Target(Bot2)
+[T5 Bot1.DeclareAttackers]
+? Exile.Count = 3
+? Bot2.Life = 15
+Bot1.Attack(Etrata, the Silencer > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Target(Bot2.Battlefield.Goblin Token)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 12
+Exile.Count = 3
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Etrata, the Silencer = (absent)

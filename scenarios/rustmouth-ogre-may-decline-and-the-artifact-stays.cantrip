@@ -1,0 +1,57 @@
+# Rustmouth Ogre's trigger is optional ("you may", CR 603.5): on turn 5 the Ogre connects, Bot1 targets Bot2's Sol Ring and then
+# declines. Sol Ring stays on the battlefield and Bot2 takes the Ogre's 5 combat damage (20 to 15) regardless.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Rustmouth Ogre
+Mountain x16
+
+[Bot2 Deck]
+Mox Pearl
+Sol Ring
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rustmouth Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rustmouth Ogre > Bot2)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Decline
+? Bot2.Battlefield = Mox Pearl; Sol Ring
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield = Mox Pearl; Sol Ring

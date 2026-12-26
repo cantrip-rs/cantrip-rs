@@ -1,0 +1,57 @@
+# Bot1 casts Hixus with flash after blockers are declared on turn 4. Memnite then deals combat damage to Bot1 and is exiled. On turn 6 Hixus
+# entered on an earlier turn, so Savannah Lions, which hit Bot1 then, aren't exiled. Unsummon returns Hixus to hand, and Memnite comes back
+# under Bot2's control at once (CR 610.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hixus, Prison Warden
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island
+Unsummon
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hixus, Prison Warden.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Exile = Memnite
+? Bot1.Life = 19
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T6 Bot2.CombatDamage]
+? Stack.Count = 0
+[T6 Bot2.Main2]
+? Bot1.Life = 17
+? Exile = Memnite
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Hixus, Prison Warden)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Exile.Count = 0
+Bot2.Battlefield = Island; Mox Pearl; Memnite; Savannah Lions
+Bot1.Hand.Hixus, Prison Warden.Power = 4

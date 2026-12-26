@@ -1,0 +1,52 @@
+# Prodigal Sorcerer attacks and is not blocked, and Bot2 also casts Lightning Bolt at Bot1 while it is attacking. The Bolt's damage is no
+# combat damage, so Vengeful Pharaoh doesn't trigger for it; it does for the Sorcerer's combat damage afterwards.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Vengeful Pharaoh
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Vengeful Pharaoh)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Hand.Mountain.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Prodigal Sorcerer > Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Stack.Count = 0
+? Bot1.Graveyard = Entomb; Vengeful Pharaoh
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 16
+Bot2.Graveyard = Prodigal Sorcerer; Lightning Bolt; Black Lotus
+Bot1.Graveyard = Entomb

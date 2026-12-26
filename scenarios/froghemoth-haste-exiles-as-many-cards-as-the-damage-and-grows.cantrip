@@ -1,0 +1,54 @@
+# Froghemoth attacks the turn it is cast (haste, CR 702.10b) and deals 4 combat damage to Bot2, so up to four target cards of Bot2's
+# graveyard: five are refused, and so is a card of Bot1's graveyard. Two creature cards and two noncreature cards are exiled: two +1/+1
+# counters and 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Froghemoth
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Careful Study
+Thought Scour
+Memnite
+Crimson Kobolds
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Crimson Kobolds)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Froghemoth.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Froghemoth > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Graveyard.Memnite; Bot2.Graveyard.Crimson Kobolds; Bot2.Graveyard.Thought Scour; Bot2.Graveyard.Careful Study; Bot2.Graveyard.Black Lotus)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot2.Graveyard.Memnite; Bot2.Graveyard.Crimson Kobolds; Bot2.Graveyard.Thought Scour; Bot2.Graveyard.Careful Study)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Life = 22
+Bot1.Battlefield.Froghemoth.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Froghemoth.Power = 6
+Exile = Memnite; Crimson Kobolds; Thought Scour; Careful Study
+Bot2.Graveyard.Count = 3

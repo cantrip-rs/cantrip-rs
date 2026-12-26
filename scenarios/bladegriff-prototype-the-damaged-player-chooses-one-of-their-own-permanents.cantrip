@@ -1,0 +1,42 @@
+# Bot2, dealt combat damage by Bladegriff Prototype, chooses the target (CR 603.3d), not Bot1. With Bot2 the only opponent it must be a
+# nonland permanent of its own: its Swamp and Bot1's Ornithopter are refused. It gives up Mox Jet and keeps Memnite, which couldn't block
+# the flying Prototype.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bladegriff Prototype
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bladegriff Prototype.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bladegriff Prototype > Bot2)
+! Bot2.Block(Memnite > Bladegriff Prototype)
+[T3 Bot1.CombatDamage]
+! Bot2.Target(Bot2.Battlefield.Swamp)
+! Bot2.Target(Bot1.Battlefield.Ornithopter)
+Bot2.Target(Bot2.Battlefield.Mox Jet)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot2.Graveyard = Mox Jet
+Bot2.Battlefield = Swamp; Memnite

@@ -1,0 +1,56 @@
+# Rustmouth Ogre's trigger fires only on combat damage dealt to a player (CR 510.1, 603.2). On turn 5 Bot2's Ornithopter (a 0/2
+# flier) blocks the Ogre: the Ogre's damage goes to the Ornithopter, which dies, nothing triggers, there is no target to choose,
+# and Bot2 stays at 20 with its Mox Pearl untouched.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Rustmouth Ogre
+Mountain x16
+
+[Bot2 Deck]
+Mox Pearl
+Ornithopter
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rustmouth Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rustmouth Ogre > Bot2)
+Bot2.Block(Ornithopter > Rustmouth Ogre)
+[T5 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Mox Pearl

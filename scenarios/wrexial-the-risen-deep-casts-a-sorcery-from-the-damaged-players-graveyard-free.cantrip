@@ -1,0 +1,69 @@
+# Wrexial, the Risen Deep (5/8, islandwalk) attacks unblocked on turn 9. Bot2 casts Duress at Bot1 on turn 2; Duress is a sorcery
+# and goes to Bot2's graveyard. The trigger reads instant or sorcery cards, so Bot1 may cast Duress from that graveyard for no mana
+# and it is exiled on resolution. Duress finds no noncreature nonland card in Bot1's hand (only Wrexial and lands), so it takes
+# nothing. Bot2 takes the 5 combat damage (20 -> 15).
+
+[Bot1 Deck]
+Island
+Swamp
+Mox Jet
+Mox Sapphire
+Wrexial, the Risen Deep
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Swamp
+Duress
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wrexial, the Risen Deep.Cast
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Wrexial, the Risen Deep)
+Bot1.Accept
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Exile = Duress
+Bot2.Graveyard.Count = 0

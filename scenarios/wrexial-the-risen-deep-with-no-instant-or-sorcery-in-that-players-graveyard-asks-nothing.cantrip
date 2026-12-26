@@ -1,0 +1,61 @@
+# Wrexial, the Risen Deep (5/8) attacks unblocked on turn 9. Bot1's own graveyard holds a Lightning Bolt (cast at Bot2 on turn 1),
+# but the trigger reads "that player's graveyard", which is Bot2's, and Bot2 has no instant or sorcery there. So nothing is asked
+# and nothing is cast: Bot1's Bolt stays in Bot1's graveyard. Bot2 goes 20 -> 17 (Bolt) -> 12 (5 combat damage).
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mox Jet
+Mox Sapphire
+Wrexial, the Risen Deep
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wrexial, the Risen Deep.Cast
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Wrexial, the Risen Deep)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard.Count = 0
+Exile.Count = 0

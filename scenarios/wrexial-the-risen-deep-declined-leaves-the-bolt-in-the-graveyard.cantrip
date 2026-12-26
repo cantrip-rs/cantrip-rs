@@ -1,0 +1,68 @@
+# Wrexial, the Risen Deep (5/8, islandwalk) is cast on turn 7 and attacks unblocked on turn 9 (Bot2 has an Island in play). Bot2's
+# Lightning Bolt, cast at Bot1 on turn 2, is in Bot2's graveyard. Bot1 declines the "you may": the Bolt stays in Bot2's graveyard,
+# nothing is exiled, and Bot2 takes only the 5 combat damage (20 -> 15). Bot2's own Bolt hit Bot1, not Bot2.
+
+[Bot1 Deck]
+Island
+Swamp
+Mox Jet
+Mox Sapphire
+Wrexial, the Risen Deep
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wrexial, the Risen Deep.Cast
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Wrexial, the Risen Deep)
+Bot1.Decline
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Lightning Bolt
+Exile.Count = 0
