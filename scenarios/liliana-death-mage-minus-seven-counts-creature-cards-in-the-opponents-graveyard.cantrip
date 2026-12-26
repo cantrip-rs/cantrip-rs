@@ -1,0 +1,62 @@
+# Liliana, Death Mage, "-7: Target opponent loses 2 life for each creature card in their graveyard." Doubling Season
+# makes her enter with 8 loyalty. Bot2's graveyard holds two creature cards beside two Entombs and a Black Lotus: 4
+# life. Bot1 is no legal target, and the creature card in Bot1's graveyard doesn't count.
+
+[Bot1 Deck]
+Liliana, Death Mage
+Doubling Season
+Black Lotus x4
+Swamp
+Entomb
+Island
+Runeclaw Bear
+Island x13
+
+[Bot2 Deck]
+Entomb x2
+Black Lotus
+Island x5
+Hill Giant
+Grizzly Bears
+Craw Wurm
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Death Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Hill Giant)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Craw Wurm)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Runeclaw Bear)
+! Bot1.Battlefield.Liliana, Death Mage.Activate(Bot1; Ability: loses 2 life for each)
+Bot1.Battlefield.Liliana, Death Mage.Activate(Bot2; Ability: loses 2 life for each)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, Death Mage.Counters.Loyalty = 1
+Bot1.Life = 20
+Bot2.Life = 16
+Stack.Count = 0

@@ -1,0 +1,39 @@
+# Liliana, Death Mage, "-3: Destroy target creature. Its controller loses 2 life." Bot2's Grizzly Bears is destroyed and
+# Bot2 loses 2 life; Bot1's own Runeclaw Bear, as legal a target, is untouched.
+
+[Bot1 Deck]
+Liliana, Death Mage
+Runeclaw Bear
+Black Lotus x3
+Island x18
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Hand.Liliana, Death Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Death Mage.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, Death Mage.Counters.Loyalty = 1
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield = Liliana, Death Mage; Runeclaw Bear
+Stack.Count = 0
