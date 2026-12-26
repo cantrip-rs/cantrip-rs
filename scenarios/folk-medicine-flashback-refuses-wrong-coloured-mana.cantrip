@@ -1,0 +1,23 @@
+# Folk Medicine, flashback {1}{W}: Lion's Eye Diamond discards it on turn 1, and the pool holds three mana with no white. The flashback cost
+# is refused (CR 118.3a, 601.2f-h), and the card stays in the graveyard.
+
+[Bot1 Deck]
+Folk Medicine
+Lion's Eye Diamond
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}
+! Bot1.Graveyard.Folk Medicine.Cast(Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Exile.Count = 0

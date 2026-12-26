@@ -1,0 +1,30 @@
+# Folk Medicine, {2}{G}: with Mox Sapphire (blue), Mox Pearl (white) and the Mountain (red) tapped there are three mana but no green, so it is
+# not offered (wrong colour, CR 601.2f-h). It stays in hand: Bot1 holds Folk Medicine and three Islands, and stays at 20 life.
+
+[Bot1 Deck]
+Folk Medicine
+Mountain
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Folk Medicine.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Life = 20
