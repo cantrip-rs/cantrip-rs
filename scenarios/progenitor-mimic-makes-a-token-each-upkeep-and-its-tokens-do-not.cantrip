@@ -1,0 +1,53 @@
+# Progenitor Mimic is a copy of Elvish Visionary with its upkeep ability (CR 707.9a). At Bot1's upkeeps on turns 3 and 5 it
+# creates a token that's a copy of it, whose enters ability draws a card. The token has the ability too, but it's a token,
+# so the condition isn't met and it makes none (CR 603.4).
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Elvish Visionary
+Progenitor Mimic
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Progenitor Mimic.Cast
+Bot1.Accept
+[Bot1.Main2]
+? Bot1.Battlefield.Elvish Visionary#2.ManaValue = 2
+? Bot1.Battlefield.Elvish Visionary#3 = (absent)
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Elvish Visionary#3.ManaValue = 2
+? Bot1.Battlefield.Elvish Visionary#4 = (absent)
+? Bot1.Battlefield.Elvish Visionary#3.Token = true
+? Bot1.Hand.Count = 4
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Elvish Visionary#4.ManaValue = 2
+Bot1.Battlefield.Elvish Visionary#5 = (absent)
+Bot1.Battlefield.Elvish Visionary#2.Token = (absent)
+Bot1.Battlefield.Elvish Visionary#4.Token = true
