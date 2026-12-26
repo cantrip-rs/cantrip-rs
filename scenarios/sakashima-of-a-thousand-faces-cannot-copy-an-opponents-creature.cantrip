@@ -1,0 +1,56 @@
+# "Another creature you control" (CR 614.1c): with Bear Cub and Memnite of Bot1's there, Bot2's Hill Giant can't be chosen.
+# Sakashima is a Bear Cub, and as Bear Cub isn't legendary, neither is Sakashima.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Memnite
+Bear Cub
+Sakashima of a Thousand Faces
+Island x25
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Island x2
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Sakashima of a Thousand Faces.Cast
+Bot1.Accept
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Bear Cub)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Bear Cub#2.ManaValue = 2
+Bot1.Battlefield.Bear Cub#3 = (absent)
+Bot1.Battlefield.Bear Cub#2.Supertypes = (absent)
