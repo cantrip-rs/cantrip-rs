@@ -1,0 +1,30 @@
+# Murasa Ranger: the {3}{G} payment declined; no counters, Murasa stays 3/3 even though the moxen could pay.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Murasa Ranger
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Murasa Ranger.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Decline
+? Bot1.Battlefield.Murasa Ranger.Power = 3
+? Bot1.Battlefield.Murasa Ranger.Toughness = 3
+? Bot1.Battlefield.Murasa Ranger.Counters.PlusOnePlusOne = (absent)

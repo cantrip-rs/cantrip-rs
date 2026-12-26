@@ -1,0 +1,35 @@
+# Murasa Ranger: Black Lotus G and Mox Emerald pay {3}{G} exactly. Then Mox Ruby, Mox Sapphire and Mox Pearl are tapped for their mana, and
+# Bot1 plays a Forest; that pool plus the Forest pays {3}{G}: two +1/+1 counters, a 5/5.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Murasa Ranger
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Murasa Ranger.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Murasa Ranger.Power = 5
+? Bot1.Battlefield.Murasa Ranger.Toughness = 5
+? Bot1.Battlefield.Murasa Ranger.Counters.PlusOnePlusOne = 2

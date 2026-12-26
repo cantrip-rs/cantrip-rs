@@ -1,0 +1,8 @@
+{
+  "name": "Murasa Ranger",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Warrior Ranger",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Landfall — Whenever a land you control enters, you may pay {3}{G}. If you do, put two +1/+1 counters on this creature."
+}

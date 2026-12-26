@@ -1,0 +1,46 @@
+# Murasa Ranger: Bot2's Island on turn 2 triggers nothing. On turn 3 Bot1 declines for the Evolving Wilds it plays, then
+# fetches an Island and pays {3}{G} from four Moxen for that one: two +1/+1 counters (CR 118.12).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Murasa Ranger
+Evolving Wilds
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Murasa Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Decline
+? Bot1.Battlefield.Murasa Ranger.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+? Bot1.Mana =
+? Bot1.Battlefield.Murasa Ranger.Power = 5
+? Bot1.Battlefield.Murasa Ranger.Toughness = 5
+? Bot1.Battlefield.Murasa Ranger.Counters.PlusOnePlusOne = 2
