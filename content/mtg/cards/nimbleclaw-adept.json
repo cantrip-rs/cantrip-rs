@@ -1,0 +1,8 @@
+{
+  "name": "Nimbleclaw Adept",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Dragon Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Bigby's Hand — {T}: Untap two other target permanents. Activate only as a sorcery and only once each turn."
+}

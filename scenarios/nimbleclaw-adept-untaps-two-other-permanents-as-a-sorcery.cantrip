@@ -1,0 +1,52 @@
+# Nimbleclaw Adept untaps two other target permanents, Bot2's tapped Forest and Bot1's attacking Ornithopter, as a
+# sorcery on turn 3, is refused in combat, and does it again on turn 5 after its untap step (CR 602.5b, 602.5d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Nimbleclaw Adept
+Ornithopter
+Mox Sapphire
+Plains
+Plains
+Plains x15
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nimbleclaw Adept.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Nimbleclaw Adept.Activate
+Bot1.Attack(Ornithopter)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Nimbleclaw Adept.Activate
+Bot1.Target(Bot2.Battlefield.Forest; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Forest.Tapped = false
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Ornithopter)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Nimbleclaw Adept.Activate
+Bot1.Target(Bot2.Battlefield.Forest; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Nimbleclaw Adept.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot2.Battlefield.Forest.Tapped = false

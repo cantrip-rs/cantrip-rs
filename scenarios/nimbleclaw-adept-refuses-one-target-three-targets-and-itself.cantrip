@@ -1,0 +1,50 @@
+# Nimbleclaw Adept: "{T}: Untap two other target permanents" (CR 115.1). On turn 3 the only permanents are the Adept and Bot2's Forest, and the
+# ability is refused: the Adept can't be one of its own two targets. With Bot1's Ornithopter and Mox Pearl on the battlefield as well, one
+# target and three targets are refused, and the Forest and the Mox, both tapped, are then the two targets and untap.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nimbleclaw Adept
+Ornithopter
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nimbleclaw Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Nimbleclaw Adept
+? Bot2.Battlefield = Forest
+! Bot1.Battlefield.Nimbleclaw Adept.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nimbleclaw Adept.Activate
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot2.Battlefield.Forest; Bot1.Battlefield.Ornithopter; Bot1.Battlefield.Mox Pearl)
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+? Bot2.Battlefield.Forest.Tapped = true
+Bot1.Target(Bot2.Battlefield.Forest; Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Nimbleclaw Adept.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot2.Battlefield.Forest.Tapped = false

@@ -1,0 +1,53 @@
+# Nimbleclaw Adept: "Activate only as a sorcery and only once each turn." On turn 3 it untaps two Moxes, and Twiddle then untaps the Adept. In
+# the same main phase, with nothing on the stack, it is refused a second time (CR 602.5b). On turn 5 it can be activated again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Nimbleclaw Adept
+Mox Sapphire
+Twiddle
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nimbleclaw Adept.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nimbleclaw Adept.Activate
+Bot1.Target(Bot1.Battlefield.Mox Pearl; Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Nimbleclaw Adept)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Nimbleclaw Adept.Tapped = false
+? Stack.Count = 0
+! Bot1.Battlefield.Nimbleclaw Adept.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nimbleclaw Adept.Activate
+Bot1.Target(Bot1.Battlefield.Mox Pearl; Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Nimbleclaw Adept.Tapped = true
