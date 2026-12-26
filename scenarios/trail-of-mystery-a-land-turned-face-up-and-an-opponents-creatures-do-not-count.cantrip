@@ -1,0 +1,62 @@
+# Trail of Mystery: "a permanent you control ... if it's a creature". Bot1 manifests a Forest with Reality Shift (declining the
+# search) and Skirk Alarmist turns it face up: it is a land, so nothing triggers (CR 603.4). Bot2's Zombie Cutthroat entering
+# face down and being turned face up triggers nothing either.
+
+[Bot1 Deck]
+Trail of Mystery
+Reality Shift
+Skirk Alarmist
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Island x12
+
+[Bot2 Deck]
+Zombie Cutthroat
+Black Lotus
+Swamp x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trail of Mystery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reality Shift.Cast(Bot1.Battlefield.Memnite; Spend: G)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Forest
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Library.Count = 12
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skirk Alarmist.Cast(Spend: R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Skirk Alarmist.Activate(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.FaceDown = (absent)
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Zombie Cutthroat.Power = 3
+Bot2.Life = 15
