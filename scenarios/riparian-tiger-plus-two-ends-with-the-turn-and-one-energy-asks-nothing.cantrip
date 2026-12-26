@@ -1,0 +1,61 @@
+# Riparian Tiger (4/4) has two energy, and three once Decoction Module sees Memnite enter on turn 3. It attacks, Bot1 pays
+# {E}{E} (one left), and it is 6/6. On turn 4 it is 4/4 again (CR 514.2). On turn 5 it attacks with one energy, which is too
+# little for {E}{E}: the payment is not offered (CR 118.3, 118.12). Bot2 takes 6 and then 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Riparian Tiger
+Decoction Module
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Riparian Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Decoction Module.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Riparian Tiger)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Riparian Tiger.Power = 6
+? Bot1.Battlefield.Riparian Tiger.Toughness = 6
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Riparian Tiger.Power = 4
+? Bot1.Battlefield.Riparian Tiger.Toughness = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Riparian Tiger)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Energy = 1
+Bot1.Battlefield.Riparian Tiger.Power = 4
