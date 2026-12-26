@@ -1,0 +1,9 @@
+{
+  "name": "Nine Lives",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Hexproof\nIf a source would deal damage to you, prevent that damage and put an incarnation counter on this enchantment.\nWhen there are nine or more incarnation counters on this enchantment, exile it.\nWhen this enchantment leaves the battlefield, you lose the game.",
+  "keywords": [
+    "Hexproof"
+  ]
+}

@@ -1,0 +1,27 @@
+# Nine Lives (ruling of 2020-06-23): if several sources would deal damage to you at the same time, all of it is prevented and that
+# many counters are put on it. Three Memnites attack Bot1 unblocked: three counters, no life lost.
+
+[Bot1 Deck]
+Black Lotus
+Nine Lives
+Island x20
+
+[Bot2 Deck]
+Memnite x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nine Lives.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Nine Lives.Counters.Incarnation = 3

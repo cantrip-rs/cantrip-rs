@@ -1,0 +1,46 @@
+# Nine Lives (ruling of 2020-06-23): sources dealing damage at the same time can take it past nine counters. Five Memnites attack
+# on turn 4 and again on turn 6: five counters, then ten. The state trigger is on the stack once and does not trigger again while
+# it is there (CR 603.8); it exiles Nine Lives, whose last ability then loses Bot1 the game.
+
+[Bot1 Deck]
+Black Lotus
+Nine Lives
+Island x20
+
+[Bot2 Deck]
+Memnite x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nine Lives.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1; Memnite#4 > Bot1; Memnite#5 > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Nine Lives.Counters.Incarnation = 5
+? Stack.Count = 0
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1; Memnite#4 > Bot1; Memnite#5 > Bot1)
+[T6 Bot2.CombatDamage]
+? Bot1.Battlefield.Nine Lives.Counters.Incarnation = 10
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+? Exile = Nine Lives
+? Stack.Count = 1
+? Result = InProgress
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Result = Bot2 won
+Bot1.Life = 20
+Exile = Nine Lives

@@ -1,0 +1,72 @@
+# Nine Lives: "If a source would deal damage to you, prevent that damage and put an incarnation counter on this enchantment."
+# Bot2's Prodigal Sorcerer deals only 1 damage (its ping is a source of 1, not a 2 or 3 bolt). Bot1 casts Nine Lives on turn 5.
+# On turn 8 the ping at Bot1 is prevented: Bot1 stays at 20 life and Nine Lives gets one incarnation counter, one for the one
+# source (CR 615.5), as it would for more damage.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Nine Lives
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Prodigal Sorcerer
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Nine Lives.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nine Lives.Counters.Incarnation = 1
+
+[Expect]
+Turn = 8
+Result = InProgress
+Bot1.Life = 20
+Bot1.Battlefield.Nine Lives.Counters.Incarnation = 1

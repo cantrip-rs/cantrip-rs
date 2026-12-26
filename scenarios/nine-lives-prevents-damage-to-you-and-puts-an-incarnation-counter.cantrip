@@ -1,0 +1,65 @@
+# Nine Lives: "If a source would deal damage to you, prevent that damage and put an incarnation counter on this enchantment."
+# Bot1 casts Nine Lives on turn 5. On turn 6 Bot2 cannot target it with Disenchant (hexproof, CR 702.11; Disenchant can
+# target an enchantment, so the refusal is the hexproof limit) and aims a Lightning Bolt at Bot1 instead: the 3 damage is
+# prevented, Bot1 stays at 20 life and Nine Lives has one incarnation counter (CR 615.5).
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Nine Lives
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Plains
+Mountain
+Disenchant
+Lightning Bolt
+Plains
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Nine Lives.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Nine Lives)
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nine Lives.Counters.Incarnation = 1
+
+[Expect]
+Turn = 6
+Result = InProgress
+Bot1.Life = 20
+Bot1.Battlefield = Plains; Plains; Plains; Nine Lives
+Bot1.Battlefield.Nine Lives.Counters.Incarnation = 1
+Bot2.Graveyard = Lightning Bolt

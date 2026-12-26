@@ -1,0 +1,31 @@
+# Nine Lives: "When this enchantment leaves the battlefield, you lose the game", however it leaves. It has no counter as Bot2's
+# Tranquility, which targets nothing, destroys it: the ability triggers and Bot1 loses.
+
+[Bot1 Deck]
+Black Lotus
+Nine Lives
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Tranquility
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nine Lives.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Nine Lives.Counters.Incarnation = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Tranquility.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Result = InProgress
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Result = Bot2 won
