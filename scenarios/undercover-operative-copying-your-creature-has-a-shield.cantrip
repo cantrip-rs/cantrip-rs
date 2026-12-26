@@ -1,0 +1,56 @@
+# Bot1 controls Bear Cub, so Undercover Operative, a copy of it, enters with a shield counter (CR 122.1c, 707.9e): Lightning
+# Bolt removes the counter instead of dealing damage. The counter isn't copied by a Clone of it.
+
+[Variant]
+Bot1: hand 15; maximum 30
+
+[Bot1 Deck]
+Gleemox x11
+Bear Cub
+Undercover Operative
+Clone
+Lightning Bolt
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Undercover Operative.Cast
+Bot1.Accept
+? Bot1.Battlefield.Bear Cub#2.Counters.Shield = 1
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Bear Cub#2)
+? Bot1.Battlefield.Bear Cub#3.Counters.Shield = (absent)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bear Cub#2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bear Cub#3.ManaValue = 2
+Bot1.Battlefield.Bear Cub#4 = (absent)
+Bot1.Battlefield.Bear Cub#2.Counters.Shield = (absent)
