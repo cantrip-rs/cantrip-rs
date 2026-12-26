@@ -1,0 +1,63 @@
+# Yedora, Grave Gardener: creatures dying together with Yedora are seen (CR 603.10a). Wrath of God kills Yedora, Memnite,
+# Ornithopter and two Goblin tokens: two triggers, one for each other nontoken creature, none for a token or for Yedora
+# ("another"). Bot1 returns both cards; Yedora stays in the graveyard.
+
+[Bot1 Deck]
+Yedora, Grave Gardener
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Wrath of God
+Dragon Fodder
+Black Lotus
+Mountain
+Plains x11
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yedora, Grave Gardener.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wrath of God.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Yedora, Grave Gardener; Yedora, Grave Gardener)
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.#1.FaceDown = true
+Bot1.Battlefield.#1.Types = Land
+Bot1.Battlefield.#2.FaceDown = true
+Bot1.Battlefield.#2.Types = Land
+Bot1.Graveyard.Count = 6
+Bot2.Battlefield =
