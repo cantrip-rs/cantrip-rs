@@ -4442,8 +4442,8 @@ pub fn sacrifice_this_when_you_do(g: &mut dyn Game, item: &StackItem) -> Result<
 
 /// "You may tap [target creature]" (CR 603.5, 701.26a): the "may" is asked of the ability's controller as it resolves, and a yes taps
 /// the targets still legal (CR 608.2b) together. Nothing is asked when none of those is untapped, since only an untapped permanent can
-/// be tapped. Flanking Troops, Niblis of the Urn, Seasoned Marshal and Alaborn Cavalier print it with one target creature, Cho-Arrim
-/// Bruiser with up to two.
+/// be tapped. Flanking Troops, Niblis of the Urn, Seasoned Marshal, Alaborn Cavalier and Gustcloak Cavalier print it with one target
+/// creature, Cho-Arrim Bruiser with up to two.
 pub fn you_may_tap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let untapped: Vec<ObjectId> = crate::targets::legal_objects(g, item).into_iter().filter(|&id| !g.obj(id).tapped).collect();
     if !untapped.is_empty() && ask_may(g, item.controller, item.object, Purpose::Tap)? {
@@ -4739,7 +4739,7 @@ pub fn may_draw(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u32, qu
 /// effect resolves, before any card is drawn (Arcane Denial's ruling). A number they can't draw is not offered ("can't draw
 /// more than one card each turn" leaves a choice of one at most, CR 121.2b), and nothing is asked of a player who can't
 /// draw at all (CR 121.3). Only the choice: the caller draws, so "each player may draw up to two" asks every player before
-/// anyone draws (CR 101.4, 121.2c). Arcane Denial, Truce, Temporary Truce and Indentured Djinn print it.
+/// anyone draws (CR 101.4, 121.2c). Arcane Denial, Truce, Temporary Truce, Indentured Djinn and Shah of Naar Isle print it.
 pub fn how_many_to_draw_up_to(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u32) -> Result<u32, Suspend> {
     let Some(most) = (1..=n).rev().find(|&k| !g.cant_draw(player, k)) else { return Ok(0) };
     crate::choose::number(g, player, source, 0, most, "How many cards to draw")
