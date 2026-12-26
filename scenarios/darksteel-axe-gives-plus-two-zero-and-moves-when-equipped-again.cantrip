@@ -1,0 +1,69 @@
+# Darksteel Axe ({1}, Equip {2}) is indestructible and gives the equipped creature +2/+0. Turn 3: one Lotus pays the cast and
+# the equip exactly. Memnite is 3/1 and hits for 3 (20 to 17). Turn 4: Bot2's Shatter resolves, and the Axe stays (CR 702.12b).
+# Turn 5: Elvish Mystic takes it: 3/1, and Memnite is back to 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Darksteel Axe
+Memnite
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Darksteel Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Darksteel Axe.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Darksteel Axe)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Shatter; Black Lotus
+? Bot1.Battlefield.Darksteel Axe.Keywords = Indestructible
+? Bot1.Battlefield.Darksteel Axe.AttachedTo = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Darksteel Axe.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Elvish Mystic.Power = 3
+? Bot1.Battlefield.Elvish Mystic.Toughness = 1
