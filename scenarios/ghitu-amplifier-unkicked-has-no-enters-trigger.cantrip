@@ -1,0 +1,36 @@
+# Ghitu Amplifier {1}{R} with five mana but no blue for its kicker {2}{U}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, nothing triggers and Bot2's Phyrexian Walker stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Ghitu Amplifier
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ghitu Amplifier.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Ghitu Amplifier.Cast
+Bot1.Pass
+? Bot1.Mana = {B}{B}{B}
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ghitu Amplifier.Power = 1
+Bot1.Battlefield.Ghitu Amplifier.Toughness = 2
+Bot2.Battlefield = Phyrexian Walker
