@@ -1,0 +1,46 @@
+# -3 exiles one of Bot2's two Goblin tokens. A token that has left the battlefield can't come back: after Bot1 sacrifices
+# the Seal of Cleansing Bot2 still has one Goblin (CR 111.7, 111.8, 610.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Seal of Cleansing
+Black Lotus
+Mox Emerald
+Calix, Destiny's Hand
+Plains x41
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Mox Ruby
+Island x44
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Seal of Cleansing.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Calix, Destiny's Hand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: until target enchantment)
+Bot1.Target(Bot2.Battlefield.Goblin Token#1)
+Bot1.Target(Bot1.Battlefield.Seal of Cleansing)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Goblin Token#2 = (absent)
+Bot1.Battlefield.Seal of Cleansing.Activate(Bot2.Battlefield.Mox Ruby)
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Battlefield = Goblin Token
+Exile.Count = 0

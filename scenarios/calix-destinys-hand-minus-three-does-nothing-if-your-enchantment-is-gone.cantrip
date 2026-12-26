@@ -1,0 +1,43 @@
+# In response to the -3 Bot1 sacrifices the targeted Seal of Cleansing: as the ability resolves the enchantment has
+# left, and Bot2's Memnite is not exiled (CR 608.2b, 610.3a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Seal of Cleansing
+Black Lotus
+Mox Emerald
+Calix, Destiny's Hand
+Plains x41
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Island x45
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Seal of Cleansing.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Calix, Destiny's Hand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: until target enchantment)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Seal of Cleansing)
+Bot1.Battlefield.Seal of Cleansing.Activate(Bot2.Battlefield.Mox Ruby)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Calix, Destiny's Hand.Counters.Loyalty = 1
+Exile.Count = 0
+Bot2.Battlefield.Mox Ruby = (absent)
+Bot2.Battlefield.Memnite.Power = 1

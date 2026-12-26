@@ -1,0 +1,46 @@
+# +1 looks at the top four cards. Bot1 can't take the Memnite or both enchantment cards; it takes Pacifism, and the
+# other three go to the bottom, so the fifth card is on top. On turn 3 Bot1 declines the Seal of Cleansing, and it goes
+# to the bottom with the rest (CR 701.20a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Calix, Destiny's Hand
+Plains x4
+Memnite
+Pacifism
+Glorious Anthem
+Shock
+Ornithopter
+Seal of Cleansing
+Plains x3
+Grizzly Bears
+Plains x40
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Calix, Destiny's Hand.Cast
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: Look at the top four)
+! Bot1.Arrange(Memnite | Pacifism; Glorious Anthem; Shock)
+! Bot1.Arrange(Pacifism; Glorious Anthem | Memnite; Shock)
+Bot1.Arrange(Pacifism | Memnite; Glorious Anthem; Shock)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Calix, Destiny's Hand.Counters.Loyalty = 5
+? Bot1.Revealed = Pacifism
+? Bot1.Hand = Pacifism; Plains; Plains; Plains; Plains
+? Bot1.Library.Top = Ornithopter
+[T3 Bot1.Main1]
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: Look at the top four)
+Bot1.Arrange(| Seal of Cleansing; Plains; Plains; Plains)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Calix, Destiny's Hand.Counters.Loyalty = 6
+Bot1.Hand = Ornithopter; Pacifism; Plains; Plains; Plains; Plains
+Bot1.Library.Top = Grizzly Bears

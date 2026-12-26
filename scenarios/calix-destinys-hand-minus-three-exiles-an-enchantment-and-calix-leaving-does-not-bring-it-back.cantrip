@@ -1,0 +1,46 @@
+# -3 exiles Bot2's Glorious Anthem. Bot2's Memnite then kills Calix, at 1 loyalty, and the Anthem stays in exile: only
+# Bot1's Seal of Cleansing matters (CR 610.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Seal of Cleansing
+Black Lotus
+Mox Emerald
+Calix, Destiny's Hand
+Plains x41
+
+[Bot2 Deck]
+Black Lotus
+Glorious Anthem
+Memnite
+Island x44
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Seal of Cleansing.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Calix, Destiny's Hand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: until target enchantment)
+Bot1.Target(Bot2.Battlefield.Glorious Anthem)
+Bot1.Target(Bot1.Battlefield.Seal of Cleansing)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Bot2.Battlefield.Memnite > Bot1.Battlefield.Calix, Destiny's Hand)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Calix, Destiny's Hand = (absent)
+Exile = Glorious Anthem
+Bot2.Battlefield.Memnite.Power = 1

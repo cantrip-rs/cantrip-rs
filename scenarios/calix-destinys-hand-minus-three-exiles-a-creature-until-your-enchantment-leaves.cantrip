@@ -1,0 +1,59 @@
+# -3 exiles Bot2's Memnite until Bot1's Seal of Cleansing leaves the battlefield: once Bot1 sacrifices the Seal, Memnite
+# returns under Bot2's control at once, with Calix still there (CR 610.3). Bot1's own Memnite and Bot2's Mox Ruby are
+# refused as the first target, Bot2's Glorious Anthem as the second (CR 115.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Seal of Cleansing
+Black Lotus
+Mox Emerald
+Calix, Destiny's Hand
+Memnite
+Plains x40
+
+[Bot2 Deck]
+Black Lotus
+Glorious Anthem
+Memnite
+Mox Ruby
+Island x43
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Seal of Cleansing.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Calix, Destiny's Hand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: until target enchantment)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Glorious Anthem)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Seal of Cleansing)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Calix, Destiny's Hand.Counters.Loyalty = 1
+? Exile = Memnite
+? Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Seal of Cleansing.Activate(Bot2.Battlefield.Mox Ruby)
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Calix, Destiny's Hand.Counters.Loyalty = 1
+Exile.Count = 0
+Bot2.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Power = 1

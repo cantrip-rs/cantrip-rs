@@ -1,0 +1,57 @@
+# -7 is refused at 6 loyalty. At 7 it returns Glorious Anthem and Pacifism from Bot1's graveyard, Pacifism attached to
+# Bot2's Memnite; Bot1's Memnite card stays, and so does the Glorious Anthem in Bot2's graveyard (CR 303.4f).
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Calix, Destiny's Hand
+Mox Jet
+One with Nothing
+Memnite
+Glorious Anthem
+Pacifism
+Plains x40
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Memnite
+Glorious Anthem
+Island x43
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Calix, Destiny's Hand.Cast
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: Look at the top four)
+Bot1.Arrange(| Plains; Plains; Plains; Plains)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: Look at the top four)
+Bot1.Arrange(| Plains; Plains; Plains; Plains)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: Return all enchantment; Cost: short)
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: Look at the top four)
+Bot1.Arrange(| Plains; Plains; Plains; Plains)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Calix, Destiny's Hand.Activate(Ability: Return all enchantment)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Glorious Anthem.Tapped = false
+? Bot1.Battlefield.Pacifism.AttachedTo = Memnite
+
+[Expect]
+Bot1.Battlefield.Calix, Destiny's Hand = (absent)
+Bot1.Graveyard.Memnite.Power = 1
+Bot2.Graveyard.Glorious Anthem.Colors = White
