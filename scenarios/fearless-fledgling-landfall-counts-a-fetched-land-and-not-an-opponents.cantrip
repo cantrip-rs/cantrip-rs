@@ -1,0 +1,49 @@
+# Fearless Fledgling: a land you control entering for any reason triggers landfall, played or put onto the battlefield by an
+# effect (CR 603.2). Turn 1: Bot1 plays Evolving Wilds and then fetches a basic Island with it. Two counters go on it; they
+# stay on turn 2, when flying is gone (CR 514.2). Bot2's own Island on turn 2 puts nothing on the stack.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Fearless Fledgling
+Evolving Wilds
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fearless Fledgling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fearless Fledgling.Power = 2
+? Bot1.Battlefield.Fearless Fledgling.Toughness = 2
+? Bot1.Battlefield.Fearless Fledgling.Keywords = Flying
+? Bot1.Battlefield.Fearless Fledgling.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fearless Fledgling.Power = 3
+? Bot1.Battlefield.Fearless Fledgling.Toughness = 3
+? Bot1.Battlefield.Fearless Fledgling.Keywords = Flying
+? Bot1.Battlefield.Fearless Fledgling.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Fearless Fledgling.Power = 3
+? Bot1.Battlefield.Fearless Fledgling.Toughness = 3
+? Bot1.Battlefield.Fearless Fledgling.Keywords = (absent)
+? Bot1.Battlefield.Fearless Fledgling.Counters.PlusOnePlusOne = 2
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Fearless Fledgling.Power = 3
+? Bot1.Battlefield.Fearless Fledgling.Toughness = 3
+? Bot1.Battlefield.Fearless Fledgling.Keywords = (absent)
+? Bot1.Battlefield.Fearless Fledgling.Counters.PlusOnePlusOne = 2
