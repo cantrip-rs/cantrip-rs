@@ -1,0 +1,56 @@
+# On turn 3 Bot1 keeps its Clue and no target is asked for. On turn 5 it sacrifices the Clue and gives the Bolt flashback,
+# but doesn't cast it; on turn 7 the Bolt can't be cast.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+The Fugitive Doctor
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Fugitive Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(The Fugitive Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+! Bot1.Target
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Clue Token.Token = true
+[T5 Bot1.Main1]
+Bot1.Attack(The Fugitive Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Clue Token)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Turn = 7
+Bot2.Life = 9

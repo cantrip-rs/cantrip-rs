@@ -1,0 +1,78 @@
+# The Fugitive Doctor ({3}{R}{G}, 4/4) investigates as it enters. Attacking on turn 3, Bot1 sacrifices the Clue, and only
+# then chooses the target: the Lightning Bolt in its graveyard, not Memnite there. It is cast for {2}{R}{G}, not for {R},
+# and exiled. Attacking again on turn 5 with no Clue, nothing is asked.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+The Fugitive Doctor
+Lightning Bolt
+Lightning Bolt
+Memnite
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Fugitive Doctor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Fugitive Doctor.Power = 4
+? Bot1.Battlefield.Clue Token.Token = true
+[T3 Bot1.Main1]
+Bot1.Attack(The Fugitive Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Clue Token)
+! Bot1.Target(Memnite)
+Bot1.Target(Lightning Bolt#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 10
+[T5 Bot1.Main1]
+Bot1.Attack(The Fugitive Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Exile = Lightning Bolt
