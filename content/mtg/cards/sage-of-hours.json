@@ -1,0 +1,8 @@
+{
+  "name": "Sage of Hours",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.\nRemove all +1/+1 counters from this creature: For each five counters removed this way, take an extra turn after this one."
+}

@@ -1,0 +1,45 @@
+# The 2014-04-26 ruling: "You must remove all +1/+1 counters from Sage of Hours to activate its ability, even if the
+# number of counters isn't a multiple of five." Four counters are removed and turn 2 is Bot2's. Bot2's Giant Growth on
+# the Sage is not a spell Bot1 cast: no counter.
+
+[Bot1 Deck]
+Black Lotus x2
+Sage of Hours
+Give // Take
+Island x20
+
+[Bot2 Deck]
+Forest
+Giant Growth
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sage of Hours.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Give // Take.Cast(Ability: Give; Sage of Hours)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sage of Hours.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Sage of Hours.Activate
+? Bot1.Battlefield.Sage of Hours.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Sage of Hours)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sage of Hours.Power = 4
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Sage of Hours.Counters.PlusOnePlusOne = (absent)

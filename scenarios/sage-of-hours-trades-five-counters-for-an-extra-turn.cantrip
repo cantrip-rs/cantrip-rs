@@ -1,0 +1,45 @@
+# Sage of Hours: "Heroic - Whenever you cast a spell that targets this creature, put a +1/+1 counter on it. Remove all
+# +1/+1 counters from this creature: For each five counters removed this way, take an extra turn after this one." Give
+# (heroic, then three counters) and Twiddle (heroic) make five. All are removed, and turn 2 is Bot1's.
+
+[Bot1 Deck]
+Black Lotus x2
+Sage of Hours
+Give // Take
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sage of Hours.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twiddle.Cast(Sage of Hours)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sage of Hours.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Give // Take.Cast(Ability: Give; Sage of Hours)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sage of Hours.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Sage of Hours.Activate
+? Bot1.Battlefield.Sage of Hours.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+[T3 Bot2.Main1]
+
+[Expect]
+Turn = 3
