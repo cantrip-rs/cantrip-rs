@@ -1,0 +1,55 @@
+# Phyresis (aura: "enchanted creature has infect") gives Bot1's Grizzly Bears infect on turn 5. On turn 5 the Bears attack and
+# Bot2's Kraken Hatchling (0/4) blocks. The Bears' 2 infect damage is two -1/-1 counters on the Hatchling (-2/2). The Bears take
+# nothing back, and Bot2 takes no poison, since the damage went to the blocker.
+
+[Bot1 Deck]
+Forest
+Grizzly Bears
+Swamp
+Phyresis
+Forest x20
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Phyresis.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+Bot2.Block(Kraken Hatchling > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 2
+Bot2.Battlefield.Kraken Hatchling.Power = -2
+Bot2.Battlefield.Kraken Hatchling.Toughness = 2
+Bot2.Poison = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
