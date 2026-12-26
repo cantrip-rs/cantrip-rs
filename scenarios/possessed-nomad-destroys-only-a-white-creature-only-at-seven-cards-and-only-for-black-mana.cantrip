@@ -1,0 +1,118 @@
+# Possessed Nomad with six cards in the graveyard has no activated ability. Opt makes the seventh card: the ability may target
+# Bot2's white Savannah Lions, not its blue Merfolk of the Pearl Trident nor the Nomad itself, which is black now, and mana
+# without {B} can't pay for it. Bot2 exiles the graveyard with it on the stack: Possessed Nomad is a 3/3 white creature again, and
+# the ability still destroys the Savannah Lions (CR 113.7a).
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Jet
+Mox Pearl
+Mox Pearl
+Sol Ring
+Sol Ring
+Possessed Nomad
+Opt
+Island x30
+
+[Bot2 Deck]
+Tormod's Crypt
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Merfolk of the Pearl Trident
+Island x2
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Possessed Nomad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Possessed Nomad.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Possessed Nomad.Colors = Black
+! Bot1.Battlefield.Possessed Nomad.Activate(Bot2.Battlefield.Savannah Lions; Mana: short)
+! Bot1.Battlefield.Possessed Nomad.Activate(Bot2.Battlefield.Merfolk of the Pearl Trident)
+! Bot1.Battlefield.Possessed Nomad.Activate(Bot1.Battlefield.Possessed Nomad)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Possessed Nomad.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+? Stack.Count = 1
+? Bot1.Battlefield.Possessed Nomad.Colors = White
+? Bot1.Battlefield.Possessed Nomad.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Savannah Lions; Tormod's Crypt
+Bot1.Battlefield.Possessed Nomad.Tapped = true
+Bot2.Battlefield.Merfolk of the Pearl Trident.Power = 1
