@@ -1,0 +1,86 @@
+# Anurid Barkripper {1}{G}{G}, 2/2: "Threshold — This creature gets +2/+2 as long as there are seven or more cards in your
+# graveyard" (CR 207.2c, 604.1, 613.4c). Bot1 fills its graveyard with Thought Scour cast on itself (each adds itself and two
+# milled Islands, 3 cards) and a cast Opt: turn 1 gives 3 cards; turn 3 casts the Barkripper at 3 and a second Thought Scour takes
+# Bot1 to 6, still a 2/2; on turn 5 Opt on the stack is not yet counted (6, still 2/2) and after it resolves there are 7 and it is
+# 4/4. Bot2's graveyard (3 after its own Thought Scour on turn 2, then one card discarded to hand size in its turn-4 cleanup (CR
+# 514.1), so 4) does not count toward Bot1's threshold.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Opt
+Anurid Barkripper
+Forest
+Island
+Island
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Thought Scour
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 3
+[T3 Bot1.Main1]
+? Bot2.Graveyard.Count = 3
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Anurid Barkripper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Anurid Barkripper.Power = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Anurid Barkripper.Power = 2
+? Bot1.Battlefield.Anurid Barkripper.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Anurid Barkripper.Power = 2
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Anurid Barkripper.Power = 4
+? Bot1.Battlefield.Anurid Barkripper.Toughness = 4
+? Bot2.Graveyard.Count = 4
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Anurid Barkripper.Power = 4
+Bot1.Battlefield.Anurid Barkripper.Toughness = 4
+Bot2.Graveyard.Count = 4
