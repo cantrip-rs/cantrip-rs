@@ -1,0 +1,54 @@
+# Caustic Crawler: "you may have target creature get -1/-1 until end of turn", any creature. Bot2 has Grizzly Bears (2/2). Turn
+# 3: Bot1 plays a land, targets the Bears and accepts: 1/1, and 2/2 again on turn 4 (CR 514.2). Turn 5: the same target,
+# declined: still 2/2. Bot2's Forest on turn 2 triggered nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Caustic Crawler
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Caustic Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Stack.Count = 0
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Accept
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+? Bot1.Battlefield.Caustic Crawler.Power = 4
+? Bot1.Battlefield.Caustic Crawler.Toughness = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Decline
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2

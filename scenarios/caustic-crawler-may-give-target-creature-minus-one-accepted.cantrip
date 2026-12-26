@@ -1,0 +1,27 @@
+# Caustic Crawler: landfall, "you may have target creature get -1/-1". Black Lotus B plus Mox Ruby and Mox Sapphire pay {3}{B}{B} exactly;
+# Bot1 plays a Swamp, targets the Crawler itself and accepts: 3/2 until end of turn.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Caustic Crawler
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Caustic Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Accept
+? Bot1.Battlefield.Caustic Crawler.Power = 3
+? Bot1.Battlefield.Caustic Crawler.Toughness = 2
