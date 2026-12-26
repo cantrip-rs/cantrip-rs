@@ -3526,6 +3526,16 @@ pub fn defending_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+/// "Defending player sacrifices a creature of their choice" (CR 508.5, 701.21a): the defending player of the ability's source, the
+/// creature that attacked - the player it attacked, or the controller of the planeswalker or protector of the battle it attacked
+/// (`Query::defending_player`), as it last was if it has left combat (CR 506.4). A player with no creature sacrifices nothing.
+/// Thraximundar and Nefarox, Overlord of Grixis (when it attacks alone) print it.
+pub fn defending_player_sacrifices_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = g.defending_player(item.object) else { return Ok(()) };
+    crate::sacrifice_chosen(g, player, item.object, 1, |chars| chars.is(CardType::Creature))?;
+    Ok(())
+}
+
 /// "Each opponent discards a card and loses N life" (CR 701.9, 119.3, 608.2c): the discard is the first sentence of the
 /// instruction, the life loss follows whether or not anyone could discard (ruling 2023-09-01), every opponent losing it
 /// together. Hopeless Nightmare and Arbiter of Woe print it of 2.
