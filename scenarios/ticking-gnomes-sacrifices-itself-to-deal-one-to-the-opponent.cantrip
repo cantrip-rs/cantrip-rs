@@ -1,0 +1,37 @@
+# Ticking Gnomes: "Sacrifice this creature: It deals 1 damage to any target." Cast on turn 1 for {3} (three Moxes). Sacrificed to target
+# Bot2, the opponent goes from 20 to 19 and the Gnomes are in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ticking Gnomes
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ticking Gnomes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ticking Gnomes.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Ticking Gnomes
+Bot1.Battlefield.Ticking Gnomes = (absent)

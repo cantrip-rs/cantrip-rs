@@ -1,0 +1,8 @@
+{
+  "name": "Ticking Gnomes",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Gnome",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Echo {3} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nSacrifice this creature: It deals 1 damage to any target."
+}
