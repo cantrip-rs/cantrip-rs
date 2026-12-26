@@ -1,0 +1,81 @@
+# Sleight of Mind on Mystic Crusader changes black to blue in its text (CR 612.2): "Protection from blue and from red". Bot2's
+# Disfigure can target it now, and with seven cards in the graveyard it is 3/2 with flying, so -2/-2 kills it. Before that
+# Lightning Bolt is refused still, and so is Bot1's own blue Unsummon.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mystic Crusader
+Sleight of Mind
+Unsummon
+Island x30
+
+[Bot2 Deck]
+Swamp
+Disfigure
+Lightning Bolt
+Island x4
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Mystic Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Mystic Crusader)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Mystic Crusader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+! Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Mystic Crusader)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Mystic Crusader.Power = 3
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mystic Crusader)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Mystic Crusader)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Mystic Crusader = (absent)
+Bot1.Graveyard.Count = 9
+Bot2.Graveyard = Disfigure

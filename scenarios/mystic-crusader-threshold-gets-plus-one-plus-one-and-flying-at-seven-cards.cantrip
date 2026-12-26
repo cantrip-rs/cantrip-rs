@@ -1,0 +1,77 @@
+# Mystic Crusader {1}{W}{W}, 2/1, protection from black and from red: "Threshold — As long as there are seven or more cards in
+# your graveyard, this creature gets +1/+1 and has flying" (CR 207.2c, 604.1, 613.4c, 613.1f). Cast on turn 3 (2/1, no flying). On
+# turn 5 Thought Scour and Opt reach seven: 3/2 with flying.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Thought Scour
+Thought Scour
+Opt
+Mystic Crusader
+Plains
+Island
+Island
+Island
+Island
+Island x20
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mystic Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mystic Crusader.Power = 2
+? Bot1.Battlefield.Mystic Crusader.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Mystic Crusader.Power = 2
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Mystic Crusader.Power = 3
+? Bot1.Battlefield.Mystic Crusader.Toughness = 2
+? Bot1.Battlefield.Mystic Crusader.Keywords = Flying
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Mystic Crusader.Power = 3
+Bot1.Battlefield.Mystic Crusader.Toughness = 2
+Bot1.Battlefield.Mystic Crusader.Keywords = Flying

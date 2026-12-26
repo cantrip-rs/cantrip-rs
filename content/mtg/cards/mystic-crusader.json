@@ -1,0 +1,8 @@
+{
+  "name": "Mystic Crusader",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Nomad Mystic",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from black and from red\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and has flying."
+}

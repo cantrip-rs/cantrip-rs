@@ -1,0 +1,82 @@
+# Mystic Crusader has protection from black and from red without threshold (CR 702.16b, 702.16f): the graveyard is empty here.
+# Bot2's black Muck Rats and red Raging Goblin can't block it, the white Eager Cadet can, and both die. Bot2's Disfigure and
+# Lightning Bolt can't target it.
+
+[Variant]
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mystic Crusader
+Island x3
+Island x30
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Muck Rats
+Raging Goblin
+Eager Cadet
+Disfigure
+Lightning Bolt
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Mystic Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Eager Cadet.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Mystic Crusader)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mystic Crusader)
+[T3 Bot1.Main1]
+Bot1.Attack(Mystic Crusader > Bot2)
+! Bot2.Block(Muck Rats > Mystic Crusader)
+! Bot2.Block(Raging Goblin > Mystic Crusader)
+Bot2.Block(Eager Cadet > Mystic Crusader)
+[T3 Bot1.Main2]
+? Turn = 3
+? Bot2.Life = 20
+? Bot2.Graveyard = Eager Cadet
+? Bot1.Battlefield.Mystic Crusader = (absent)
+
+[Expect]
+Bot1.Graveyard = Mystic Crusader
