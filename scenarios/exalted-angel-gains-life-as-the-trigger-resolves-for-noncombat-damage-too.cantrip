@@ -1,0 +1,43 @@
+# Exalted Angel ({4}{W}{W}, 4/5): "Whenever this creature deals damage, you gain that much life" is a triggered ability, not lifelink (CR
+# 603.2, 119.3). On turn 3 Rabid Bite has the Angel deal 4 to Bot2's Phyrexian Walker (0/3): with the trigger on the stack Bot1 is still
+# at 20, and at 24 once it resolves.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Exalted Angel
+Mox Emerald
+Forest
+Rabid Bite
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Exalted Angel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rabid Bite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Phyrexian Walker
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Exalted Angel.Toughness = 5

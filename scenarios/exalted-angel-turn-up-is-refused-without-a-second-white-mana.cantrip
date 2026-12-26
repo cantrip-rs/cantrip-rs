@@ -1,0 +1,34 @@
+# Exalted Angel: "Morph {2}{W}{W}" (CR 702.37e). On turn 5 three red mana and one white one, four in all, do not pay it and the creature
+# stays face down. With a second white one it is turned up, a 4/5.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Exalted Angel
+Mox Pearl
+Plains
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Exalted Angel.Cast(Ability: Morph)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{R}{R}{R}
+! Bot1.Battlefield..Activate(Ability: morph cost; Cost: short)
+? Bot1.Battlefield..FaceDown = true
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield..Activate(Ability: morph cost)
+? Bot1.Battlefield.Exalted Angel.Power = 4
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Exalted Angel.Toughness = 5

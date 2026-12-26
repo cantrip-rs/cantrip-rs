@@ -1,0 +1,41 @@
+# "Morph {2}{W}{W}" (CR 702.37e): on turn 5 only Mox Pearl and two Plains are available, three mana. The turn-up cost of four is short, so
+# the special action is refused and the creature stays face down. Bot2 takes no damage.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Exalted Angel
+Plains
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Exalted Angel.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield..Activate(Ability: morph cost; Cost: short)
+? Bot1.Battlefield..FaceDown = true
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20

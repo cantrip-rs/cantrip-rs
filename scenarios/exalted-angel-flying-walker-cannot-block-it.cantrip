@@ -1,0 +1,58 @@
+# Flying (CR 702.9b): the turned-up Exalted Angel (4/5 flyer) attacks Bot2 on turn 5 and Bot2's Phyrexian Walker (0/3, no flying) cannot block
+# it, so the 4 damage goes through: Bot2 goes from 20 to 16 and Bot1 gains 4 from 20 to 24. Setup as the morph scenario: Black Lotus pays the
+# face-down cast, and on turn 5 Mox Pearl, two Plains and a Forest pay {2}{W}{W} to turn it up.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Exalted Angel
+Plains
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Exalted Angel.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield..Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Exalted Angel.Power = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Exalted Angel > Bot2)
+! Bot2.Block(Phyrexian Walker > Exalted Angel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Life = 24
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 24
