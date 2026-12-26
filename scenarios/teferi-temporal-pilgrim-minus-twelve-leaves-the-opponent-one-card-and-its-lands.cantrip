@@ -1,0 +1,59 @@
+# Teferi, Temporal Pilgrim's -12 on turn 3: Doubling Season gave him 8 loyalty and doubles the counter of each draw, 10 on turn 1 and 12 on turn 3. Bot2 chooses Memnite to return to its hand; then its
+# other nonland permanents, Hill Giant and Mox Ruby, are shuffled into its library, and its Island stays. Bot1 is no legal target.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Teferi, Temporal Pilgrim
+Plains x1
+Plains x40
+
+[Bot2 Deck]
+Island
+Memnite
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x2
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi, Temporal Pilgrim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Teferi, Temporal Pilgrim.Activate(Ability: 0: Draw)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+? Bot2.Library.Count = 39
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Teferi, Temporal Pilgrim.Counters.Loyalty = 12
+! Bot1.Battlefield.Teferi, Temporal Pilgrim.Activate(Bot1; Ability: Target opponent chooses)
+Bot1.Battlefield.Teferi, Temporal Pilgrim.Activate(Bot2; Ability: Target opponent chooses)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Memnite.Power = 1
+Bot2.Battlefield = Island
+Bot2.Library.Count = 41
+Bot2.Shuffles = 1
+Bot1.Battlefield.Doubling Season.Tapped = false
+Bot1.Battlefield.Teferi, Temporal Pilgrim = (absent)

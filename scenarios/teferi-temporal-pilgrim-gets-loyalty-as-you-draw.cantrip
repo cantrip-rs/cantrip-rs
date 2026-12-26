@@ -1,0 +1,41 @@
+# Teferi, Temporal Pilgrim: whenever Bot1 draws a card he gets a loyalty counter. His 0 on turn 1 draws one (4 to 5), turn 3's draw step another (6) and his
+# 0 again (7). Bot2's draws of turns 2 and 4 add nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Teferi, Temporal Pilgrim
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi, Temporal Pilgrim.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 40
+Bot1.Battlefield.Teferi, Temporal Pilgrim.Activate(Ability: 0: Draw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Teferi, Temporal Pilgrim.Counters.Loyalty = 5
+? Bot1.Library.Count = 39
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Teferi, Temporal Pilgrim.Counters.Loyalty = 6
+Bot1.Battlefield.Teferi, Temporal Pilgrim.Activate(Ability: 0: Draw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Teferi, Temporal Pilgrim.Counters.Loyalty = 7

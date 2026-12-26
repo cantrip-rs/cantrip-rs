@@ -1,0 +1,37 @@
+# Teferi, Temporal Pilgrim's -2: a 2/2 blue Spirit with vigilance that gets a +1/+1 counter whenever Bot1 draws a card. After turn 3's draw it is a
+# 3/3; Bot2's draw of turn 2 did nothing. Teferi has 4 - 2 + 1 = 3.
+
+[Bot1 Deck]
+Black Lotus x2
+Teferi, Temporal Pilgrim
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi, Temporal Pilgrim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Teferi, Temporal Pilgrim.Activate(Ability: Create a 2/2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 2
+? Bot1.Battlefield.Spirit Token.Toughness = 2
+? Bot1.Battlefield.Spirit Token.Colors = Blue
+? Bot1.Battlefield.Spirit Token.Subtypes = Spirit
+? Bot1.Battlefield.Spirit Token.Keywords = Vigilance
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Spirit Token.Power = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Spirit Token.Power = 3
+Bot1.Battlefield.Spirit Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Teferi, Temporal Pilgrim.Counters.Loyalty = 3
