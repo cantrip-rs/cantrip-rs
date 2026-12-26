@@ -1,0 +1,59 @@
+# The Cyber-Controller, cast with X = 2 ({X}{U}{U}{B}): "each opponent mills X cards. Put all creature cards milled this way
+# onto the battlefield face down under your control. They're 2/2 Cyberman artifact creatures. Other artifact creatures you
+# control get +1/+1." Bot2 mills Memnite and an Island, Bot3 Delver of Secrets (double-faced, the ruling) and Ornithopter. The
+# three creature cards are Bot1's, 3/3 each as artifact creatures; the Island stays in Bot2's graveyard. The Controller itself
+# stays 3/3 ("other"), and the owners may not look at the cards.
+
+[Bot1 Deck]
+The Cyber-Controller
+Black Lotus
+Mox Jet
+Island x17
+
+[Bot2 Deck]
+Swamp x7
+Memnite
+Island
+Swamp x11
+
+[Bot3 Deck]
+Forest x7
+Delver of Secrets
+Ornithopter
+Forest x11
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Cyber-Controller.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Island
+? Bot3.Graveyard.Count = 0
+? Bot2.Library.Count = 11
+? Bot3.Library.Count = 11
+? Bot1.Battlefield.#1.FaceDown = true
+? Bot1.Battlefield.#2.FaceDown = true
+? Bot1.Battlefield.#3.FaceDown = true
+? Bot2.Sees.Bot1.FaceDown =
+? Bot3.Sees.Bot1.FaceDown =
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.#1.Types = Artifact; Creature
+Bot1.Battlefield.#1.Subtypes = Cyberman
+Bot1.Battlefield.#1.Power = 3
+Bot1.Battlefield.#3.Power = 3
+Bot1.Battlefield.#3.Toughness = 3
+Bot1.Battlefield.The Cyber-Controller.Power = 3
