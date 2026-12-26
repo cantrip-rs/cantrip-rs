@@ -1,0 +1,40 @@
+# Only Bot1 controls a creature, so there is none "an opponent controls", and nothing is asked: Imposter Mech is itself, a
+# 3/1 Vehicle. Bear Cub's power, 2, is too little for crew 3; with Memnite, power 1, it is enough (CR 702.122a). The control
+# is imposter-mech-is-a-vehicle-with-the-copied-creatures-size-and-abilities.
+
+[Bot1 Deck]
+Gleemox x4
+Bear Cub
+Memnite
+Imposter Mech
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Imposter Mech.Cast
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Imposter Mech.Activate(Ability: Crew; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Imposter Mech.Activate(Ability: Crew)
+[Bot1.DeclareAttackers]
+Bot1.Attack(Imposter Mech > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Bear Cub.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true

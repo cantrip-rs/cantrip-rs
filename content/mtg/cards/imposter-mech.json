@@ -1,0 +1,8 @@
+{
+  "name": "Imposter Mech",
+  "manaCost": "{1}{U}",
+  "type": "Artifact — Vehicle",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "You may have this Vehicle enter as a copy of a creature an opponent controls, except it's a Vehicle artifact with crew 3 and it loses all other card types.\nCrew 3"
+}
