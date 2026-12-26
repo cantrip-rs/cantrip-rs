@@ -1,0 +1,31 @@
+# Lolth, Spider Queen, "-3: Create two 2/1 black Spider creature tokens with reach and menace."
+
+[Bot1 Deck]
+Lolth, Spider Queen
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lolth, Spider Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lolth, Spider Queen.Activate(Ability: Create two)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lolth, Spider Queen.Counters.Loyalty = 1
+Bot1.Battlefield = Lolth, Spider Queen; Spider Token; Spider Token
+Bot1.Battlefield.Spider Token#1.Power = 2
+Bot1.Battlefield.Spider Token#1.Toughness = 1
+Bot1.Battlefield.Spider Token#1.Colors = Black
+Bot1.Battlefield.Spider Token#1.Subtypes = Spider
+Bot1.Battlefield.Spider Token#2.Keywords = Menace; Reach
+Stack.Count = 0

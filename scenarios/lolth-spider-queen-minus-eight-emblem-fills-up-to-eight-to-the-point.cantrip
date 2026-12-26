@@ -1,0 +1,96 @@
+# Lolth, Spider Queen, "-8: You get an emblem with 'Whenever an opponent is dealt combat damage by one or more creatures
+# you control, if that player lost less than 8 life this turn, they lose life equal to the difference.'" Doubling Season
+# makes her enter with 8 loyalty. On turn 3 Bot2 has lost 5 life to Lightning Bolt and Shock before Gravecrawler deals
+# 2: 7 in all, so it loses 1 more. On turn 5 it has lost 7 before the damage: it triggers, and finds 9. On turn 7
+# Gravecrawler damages Koth of the Hammer, no player: no trigger.
+
+[Bot1 Deck]
+Lolth, Spider Queen
+Doubling Season
+Black Lotus x6
+Gravecrawler
+Lightning Bolt x2
+Shock x3
+Island x9
+
+[Bot2 Deck]
+Koth of the Hammer
+Black Lotus x2
+Island x20
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lolth, Spider Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lolth, Spider Queen.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Koth of the Hammer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Gravecrawler > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 13
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 5
+Bot1.Attack(Gravecrawler > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 3
+? Stack.Count = 1
+[T5 Bot1.Main2]
+? Bot2.Life = 3
+[T7 Bot1.Main1]
+Bot1.Attack(Gravecrawler > Bot2.Battlefield.Koth of the Hammer)
+[T7 Bot1.CombatDamage]
+? Stack.Count = 0
+? Bot2.Battlefield.Koth of the Hammer.Counters.Loyalty = 1
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 3
+Stack.Count = 0

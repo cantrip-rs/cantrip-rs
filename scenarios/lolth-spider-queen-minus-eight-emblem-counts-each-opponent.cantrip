@@ -1,0 +1,58 @@
+# Lolth, Spider Queen, "-8: You get an emblem with 'Whenever an opponent is dealt combat damage by one or more creatures
+# you control, if that player lost less than 8 life this turn, they lose life equal to the difference.'" Doubling Season
+# makes her enter with 8 loyalty. A Gravecrawler deals 2 to each of two opponents: each of them loses 6 more life.
+
+[Bot1 Deck]
+Lolth, Spider Queen
+Doubling Season
+Black Lotus x4
+Gravecrawler x2
+Island x15
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lolth, Spider Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Lolth, Spider Queen.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Gravecrawler#1 > Bot2; Gravecrawler#2 > Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot3.Life = 12
+Stack.Count = 0

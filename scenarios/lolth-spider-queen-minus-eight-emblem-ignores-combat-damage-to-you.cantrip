@@ -1,0 +1,80 @@
+# Lolth, Spider Queen's emblem triggers when "an opponent" is dealt combat damage by your creatures. On turn 7 Bot2's
+# Memnite blocks Bot1's Gravecrawler, and Bot1's Jade Monolith has the Gravecrawler's damage dealt to Bot1 instead: combat
+# damage by Bot1's creature (CR 614.9) to Bot1, who is no opponent. Bot1 loses the 2 and no more.
+
+[Bot1 Deck]
+Lolth, Spider Queen
+Doubling Season
+Black Lotus x4
+Gravecrawler
+Island x2
+Black Lotus
+Jade Monolith
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x22
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lolth, Spider Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lolth, Spider Queen.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Jade Monolith.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Gravecrawler > Bot2)
+Bot2.Block(Memnite > Gravecrawler)
+[T7 Bot1.DeclareBlockers]
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Jade Monolith.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.CombatDamage]
+? Bot1.Life = 18
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Emblems.Count = 1
+Bot1.Life = 18
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Damage = 0
+Stack.Count = 0

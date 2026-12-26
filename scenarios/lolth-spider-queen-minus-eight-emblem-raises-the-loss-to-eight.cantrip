@@ -1,0 +1,65 @@
+# Lolth, Spider Queen, "-8: You get an emblem with 'Whenever an opponent is dealt combat damage by one or more creatures
+# you control, if that player lost less than 8 life this turn, they lose life equal to the difference.'" Doubling Season
+# makes her enter with 8 loyalty. Two Gravecrawlers deal 4 on turn 3: one trigger, 4 more life. Bot2's own attack
+# triggers nothing.
+
+[Bot1 Deck]
+Lolth, Spider Queen
+Doubling Season
+Black Lotus x4
+Gravecrawler x2
+Swamp
+Island x14
+
+[Bot2 Deck]
+Raging Goblin
+Mountain
+Island x21
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lolth, Spider Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lolth, Spider Queen.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin > Bot1)
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+Bot1.Attack(Gravecrawler#1 > Bot2; Gravecrawler#2 > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 16
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Emblems.Count = 1
+Bot2.Life = 12
+Bot1.Battlefield = Doubling Season; Gravecrawler; Gravecrawler
+Stack.Count = 0
