@@ -2,24 +2,8 @@
 //! abilities of its unlocked doors (`layers::doors`).
 
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, graveyards, triggers};
 use cantrip_oracle as oracle;
-
-/// Awakening Hall: "When you unlock this door, return all creature cards from your graveyard to the battlefield." Every
-/// creature card in the graveyard as this resolves enters together (CR 400.7), under its owner's control (CR 110.2a).
-fn hall(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let creatures: Vec<(ObjectId, PlayerId)> = g
-        .state()
-        .zone(Zone::graveyard(you))
-        .iter()
-        .copied()
-        .filter(|&card| g.chars(card).is(CardType::Creature))
-        .map(|card| (card, you))
-        .collect();
-    g.put_all_onto_battlefield(&creatures)?;
-    Ok(())
-}
 
 pub static FUNERAL_ROOM: CardDef = CardDef {
     abilities: &[triggered(
@@ -31,7 +15,7 @@ pub static FUNERAL_ROOM: CardDef = CardDef {
 };
 
 pub static AWAKENING_HALL: CardDef = CardDef {
-    abilities: &[triggered(triggers::YOU_UNLOCK_THIS_RIGHT_DOOR, hall, "When you unlock this door, return all creature cards from your graveyard to the battlefield.")],
+    abilities: &[triggered(triggers::YOU_UNLOCK_THIS_RIGHT_DOOR, graveyards::return_all_creature_cards_from_your_graveyard, "When you unlock this door, return all creature cards from your graveyard to the battlefield.")],
     ..oracle::AWAKENING_HALL
 };
 
