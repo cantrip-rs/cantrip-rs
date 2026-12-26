@@ -1,0 +1,66 @@
+# Cast from the graveyard for its flashback {7}{R}, Ignite the Future lets Bot1 cast each exiled card for its cost or for
+# nothing. Disintegrate is paid for with {R}{R}{R}, so its X is 2 and it deals 2 damage. In Bot1's next turn both
+# Hill Giant and Grizzly Bears are cast for nothing. The three from before, exiled by the spell cast from the hand, still
+# cost their mana.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Ignite the Future
+Memnite
+Memnite
+Memnite
+Serra Angel
+Island
+Island
+Disintegrate
+Hill Giant
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ignite the Future.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Ignite the Future.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Serra Angel.Cast(Mana: short)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Exile.Disintegrate.Cast(Bot2; Ability: Ignite the Future; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main1]
+Bot1.Exile.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Grizzly Bears
+Exile = Serra Angel; Island; Island; Ignite the Future
