@@ -1,0 +1,41 @@
+# Inverter of Truth cast with the mana of four Moxes, Bot1's graveyard being empty: the whole library is exiled and nothing
+# replaces it. Bot1 loses as it draws with Ancestral Recall (CR 104.3c).
+
+[Bot1 Deck]
+Inverter of Truth
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Ancestral Recall
+Swamp x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Inverter of Truth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 13
+? Bot1.Library.Count = 0
+? Result = InProgress
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot2 won

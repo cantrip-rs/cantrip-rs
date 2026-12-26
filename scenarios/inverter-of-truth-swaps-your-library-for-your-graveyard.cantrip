@@ -1,0 +1,55 @@
+# Inverter of Truth: "When this creature enters, exile all cards from your library face down, then shuffle all cards from your
+# graveyard into your library." Twelve cards are exiled, which no player may look at (the ruling), and the Black Lotuses and
+# the Shock from the graveyard are the new library. Bot2's library and graveyard are untouched. Inverter is a colorless 6/6
+# flyer (devoid, CR 702.114a).
+
+[Bot1 Deck]
+Inverter of Truth
+Black Lotus
+Black Lotus
+Mox Ruby
+Shock
+Swamp x15
+
+[Bot2 Deck]
+Black Lotus
+Plains x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Inverter of Truth.Cast
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 12
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 12
+? Exile.FaceDown.Count = 12
+? Bot1.Sees.Bot1.FaceDownExile =
+? Bot2.Sees.Bot1.FaceDownExile =
+
+[Expect]
+Turn = 3
+Bot1.Library.Count = 3
+Bot1.Graveyard.Count = 0
+Bot1.Shuffles = 1
+Bot1.Battlefield.Inverter of Truth.Colors = (absent)
+Bot1.Battlefield.Inverter of Truth.Power = 6
+Bot1.Battlefield.Inverter of Truth.Keywords = Flying
+Bot2.Graveyard = Black Lotus
+Bot2.Library.Count = 12
