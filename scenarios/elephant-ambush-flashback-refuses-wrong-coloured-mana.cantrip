@@ -1,0 +1,37 @@
+# Elephant Ambush, flashback {6}{G}{G}: Lion's Eye Diamond discards it on turn 1, and the pool holds eight mana with one green of the two it
+# needs. The flashback cost is refused (CR 118.3a, 601.2f-h), and the card stays in the graveyard.
+
+[Bot1 Deck]
+Elephant Ambush
+Lion's Eye Diamond
+Forest
+Sol Ring
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{W}{U}{G}{C}{C}
+! Bot1.Graveyard.Elephant Ambush.Cast(Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Exile.Count = 0
