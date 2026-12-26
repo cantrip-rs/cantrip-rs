@@ -1,0 +1,8 @@
+{
+  "name": "Belligerent Whiptail",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Wurm",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Landfall — Whenever a land you control enters, this creature gains first strike until end of turn."
+}
