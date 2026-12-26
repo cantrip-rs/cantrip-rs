@@ -1,0 +1,39 @@
+# Expose to Daylight: Bot2 casts Mox Sapphire on turn 2. On turn 3 Bot1 draws Lightning Bolt, pays {2}{W} with Black Lotus white and
+# destroys the Mox; the scry 1 looks at Mountain and keeps it on top, so Bot1 draws Mountain on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Expose to Daylight
+Plains
+Island x4
+Lightning Bolt
+Mountain
+Forest
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mox Sapphire
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Expose to Daylight.Cast(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Mox Sapphire
+Bot1.Graveyard = Expose to Daylight; Black Lotus
+Bot1.Library.Top = Mountain

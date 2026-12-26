@@ -1,0 +1,6 @@
+{
+  "name": "Expose to Daylight",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment. Scry 1."
+}

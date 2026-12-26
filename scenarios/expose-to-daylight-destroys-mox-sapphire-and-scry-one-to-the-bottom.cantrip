@@ -1,0 +1,39 @@
+# Expose to Daylight: the same destruction of Bot2's Mox Sapphire, but the scry 1 puts Mountain on the bottom. Bot1 drew Lightning Bolt
+# on turn 3, so Forest is the top card afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Expose to Daylight
+Plains
+Island x4
+Lightning Bolt
+Mountain
+Forest
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mox Sapphire
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Expose to Daylight.Cast(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Mox Sapphire
+Bot1.Graveyard = Expose to Daylight; Black Lotus
+Bot1.Library.Top = Forest
