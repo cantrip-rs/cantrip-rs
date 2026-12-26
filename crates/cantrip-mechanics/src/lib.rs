@@ -212,6 +212,7 @@ pub mod replacements;
 pub mod statics;
 pub mod station;
 pub mod storied;
+pub mod roll_table;
 pub mod storm;
 pub mod strive;
 pub mod spree;
