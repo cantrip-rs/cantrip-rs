@@ -1,0 +1,8 @@
+{
+  "name": "Grazing Gladehart",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Antelope",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Landfall — Whenever a land you control enters, you may gain 2 life."
+}
