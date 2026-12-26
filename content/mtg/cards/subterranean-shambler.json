@@ -1,0 +1,8 @@
+{
+  "name": "Subterranean Shambler",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Echo {3}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters or leaves the battlefield, it deals 1 damage to each creature without flying."
+}
