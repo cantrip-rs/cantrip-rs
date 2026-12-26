@@ -1,0 +1,41 @@
+# The 2004-12-01 ruling: "Any triggered abilities that triggered during the untap step will go onto the stack at the
+# start of the draw step." Hollowsage ("Whenever this creature becomes untapped, you may have target player discard a
+# card") attacks in turn 3 and untaps in turn 5, where the draw step is the first step with a trigger on the stack.
+
+[Bot1 Deck]
+Black Lotus x3
+Eon Hub
+Hollowsage
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eon Hub.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hollowsage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hollowsage > Bot2)
+[T5 Bot1.Draw]
+Bot1.Target(Bot2)
+? Stack.Count = 1
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Choose(Swamp)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Hand.Count = 6

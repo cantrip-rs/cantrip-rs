@@ -1,0 +1,6 @@
+{
+  "name": "Eon Hub",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "Players skip their upkeep steps."
+}
