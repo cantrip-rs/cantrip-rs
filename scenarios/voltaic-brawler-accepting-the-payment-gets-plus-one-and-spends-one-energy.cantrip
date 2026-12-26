@@ -1,0 +1,39 @@
+# Voltaic Brawler (3/2) is cast on turn 1 with Black Lotus (Red) and Mox Emerald (Green) for {R}{G}: it enters and gives two energy. On
+# turn 3 it attacks, Bot1 accepts the {E} payment: it gets +1/+1 and trample (4/3), energy goes to 1, and 4 damage goes to Bot2 (16)
+# (CR 603.2, 118.12, 107.14, 702.19).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Voltaic Brawler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Voltaic Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Voltaic Brawler)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Energy = 1
+Bot1.Battlefield.Voltaic Brawler.Power = 4
+Bot1.Battlefield.Voltaic Brawler.Toughness = 3
+Bot1.Battlefield = Voltaic Brawler; Mox Emerald
