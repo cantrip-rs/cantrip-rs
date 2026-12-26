@@ -2578,6 +2578,11 @@ pub enum Keyword {
     /// layers decide whether the permanent has it (CR 613.1f) and "loses all abilities" takes it. A permanent's printed one, and
     /// a rule about other permanents (Seedborn Muse), is `CardDef::untap_in_others_untap_steps`.
     UntapsInOthersUntapSteps = 95,
+    /// "You may have this creature assign its combat damage as though it weren't blocked" (CR 510.1b-c, 609.4), granted with "gains"
+    /// (Garruk, Savage Herald; CR 113.1a), so the layers decide whether the creature has it (CR 613.1f) and "loses all abilities"
+    /// takes it. Another permanent's "you may have that creature assign ..." is its `CardDef::damage_as_though_unblocked`, and one
+    /// with no choice `LastingRuleKind::AssignsDamageAsThoughUnblocked`.
+    MayAssignDamageAsThoughUnblocked = 97,
 }
 
 impl Keyword {

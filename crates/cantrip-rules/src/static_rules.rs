@@ -1092,9 +1092,10 @@ pub fn combat_damage_of(cx: &Cx, creature: ObjectId) -> u32 {
 }
 
 /// Whether the controller of `creature`, a blocked attacking creature, may have it assign its combat damage as though it
-/// weren't blocked (CR 510.1b-c, 609.4): a static ability of a permanent says so (`CardDef::damage_as_though_unblocked`).
+/// weren't blocked (CR 510.1b-c, 609.4): it has the ability (`Keyword::MayAssignDamageAsThoughUnblocked`), or a static ability of a
+/// permanent says so (`CardDef::damage_as_though_unblocked`).
 pub fn may_assign_as_though_unblocked(cx: &Cx, creature: ObjectId) -> bool {
-    sources(cx, &[RuleList::DamageAsThoughUnblocked]).any(|t| {
+    cx.chars(creature).has(Keyword::MayAssignDamageAsThoughUnblocked) || sources(cx, &[RuleList::DamageAsThoughUnblocked]).any(|t| {
         t.def.damage_as_though_unblocked.iter().enumerate().any(|(k, rule)| rule(cx, &t.asker(cx, RuleList::DamageAsThoughUnblocked, k), creature))
     })
 }

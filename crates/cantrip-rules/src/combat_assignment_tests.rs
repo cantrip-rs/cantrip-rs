@@ -333,6 +333,26 @@ fn a_gained_ability_follows_the_timestamp_order_of_losing_all_abilities() {
     assert_eq!(assigned(&mut game, creature), 3, "a grant timestamped after the static ability is kept");
 }
 
+/// "You may have this creature assign its combat damage as though it weren't blocked", gained (CR 510.1b-c, 609.4, 613.1f): only the
+/// creature that gained it may, losing all abilities later takes it, and it ends with its effect (CR 514.2).
+#[test]
+fn a_gained_choice_to_assign_as_though_unblocked_is_an_ability_of_the_creature() {
+    let gained = EffectKind::AddKeywords(Keywords::of(&[Keyword::MayAssignDamageAsThoughUnblocked]));
+    let mut game = gaining_game();
+    let gainer = enter(&mut game, &PLAIN, ME);
+    let other = enter(&mut game, &PLAIN, ME);
+    let may = |game: &mut Game, id| static_rules::may_assign_as_though_unblocked(&cx(game), id);
+    assert!(!may(&mut game, gainer));
+    effect(&mut game, gainer, gained);
+    assert!(may(&mut game, gainer));
+    assert!(!may(&mut game, other), "only the creature that gained it");
+    cleanup(&mut game);
+    assert!(!may(&mut game, gainer), "it ended with the turn");
+    effect(&mut game, gainer, gained);
+    effect(&mut game, gainer, EffectKind::LoseAllAbilities);
+    assert!(!may(&mut game, gainer), "granted, then lost");
+}
+
 /// CR 613.1f, 613.7: the same ability given by a static ability is in timestamp order with a loss, and is gone while its
 /// giver has no abilities.
 #[test]

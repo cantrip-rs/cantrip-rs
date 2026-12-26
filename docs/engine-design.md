@@ -4799,7 +4799,8 @@ is its source's, found by walking the battlefield
 characteristic of the holder, so a grant needs no such walk.
 
 "You may have that creature assign its combat damage as though it weren't blocked" (CR 510.1b-c, 609.4, Zilortha, Apex of
-Ikoria) is `CardDef::damage_as_though_unblocked`, which selects the creatures. `turn::attackers_as_they_assign` asks the
+Ikoria) is `CardDef::damage_as_though_unblocked`, which selects the creatures; the same words gained by a creature (Garruk,
+Savage Herald) are its own `Keyword::MayAssignDamageAsThoughUnblocked`. `turn::attackers_as_they_assign` asks the
 controller of each blocked attacker it selects, before any damage is divided, and hands the assignment a list in which a
 creature so chosen is unblocked; the combat state keeps it blocked, so nothing else sees a change and its blockers deal it
 their damage. The question is the usual `May`. All of the damage goes one way or the other.

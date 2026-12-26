@@ -436,7 +436,7 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
 }
 
 /// The keywords as a card's text words them, for the ones an effect gave an object or took from it.
-const KEYWORD_WORDS: [(Keyword, &str); 89] = [
+const KEYWORD_WORDS: [(Keyword, &str); 90] = [
     (Keyword::Flying, "Flying"),
     (Keyword::Haste, "Haste"),
     (Keyword::Vigilance, "Vigilance"),
@@ -524,6 +524,7 @@ const KEYWORD_WORDS: [(Keyword, &str); 89] = [
     (Keyword::CantBeCopied, "This spell can't be copied."),
     (Keyword::ReadAhead, "Read ahead"),
     (Keyword::AssignsDamageByToughness, "This creature assigns combat damage equal to its toughness rather than its power."),
+    (Keyword::MayAssignDamageAsThoughUnblocked, "You may have this creature assign its combat damage as though it weren't blocked."),
     (Keyword::Suspend, "Suspend"),
     (Keyword::Rebound, "Rebound"),
 ];
@@ -2778,6 +2779,7 @@ mod tests {
             (Keyword::SnowSwampwalk, "Snow swampwalk"), (Keyword::SnowMountainwalk, "Snow mountainwalk"),
             (Keyword::SnowForestwalk, "Snow forestwalk"), (Keyword::SnowLandwalk, "Snow landwalk"), (Keyword::Desertwalk, "Desertwalk"),
             (Keyword::AssignsDamageByToughness, "This creature assigns combat damage equal to its toughness rather than its power."),
+            (Keyword::MayAssignDamageAsThoughUnblocked, "You may have this creature assign its combat damage as though it weren't blocked."),
         ] {
             game.state.effects_retain(|_| false);
             let timestamp = game.state.timestamp();
