@@ -1,0 +1,47 @@
+# Glimpse the Sun God with X 0 on turn 3 and no target: nothing is tapped, but the controller still scries 1 and keeps Mountain on top (CR 107.3, 701.22a).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Glimpse the Sun God
+Plains
+Island
+Island
+Island
+Forest
+Mountain
+Plains
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glimpse the Sun God.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Library.Top = Mountain
