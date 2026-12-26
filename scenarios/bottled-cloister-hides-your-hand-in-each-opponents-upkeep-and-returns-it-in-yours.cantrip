@@ -1,0 +1,56 @@
+# Bottled Cloister with three players: "At the beginning of each opponent's upkeep, exile all cards from your hand face down.
+# At the beginning of your upkeep, return all cards you own exiled with this artifact to your hand, then draw a card." On
+# Bot2's upkeep Bot1's five cards are exiled, and no player, Bot1 included, may look at them; on Bot3's its hand is empty. On its
+# own upkeep on turn 4 it gets them back and draws, and draws again in its draw step.
+
+[Bot1 Deck]
+Bottled Cloister
+Black Lotus
+Mox Jet
+Memnite
+Island x3
+Swamp
+Forest
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bottled Cloister.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 0
+? Bot2.Hand.Count = 7
+? Exile.FaceDown = Island; Island; Island; Memnite; Swamp
+? Bot1.Sees.Bot1.FaceDownExile =
+? Bot2.Sees.Bot1.FaceDownExile =
+? Bot3.Sees.Bot1.FaceDownExile =
+[T3 Bot3.Upkeep]
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 5
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand = Forest; Island; Island; Island; Memnite; Swamp
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot1.Hand = Forest; Island; Island; Island; Memnite; Mountain; Swamp

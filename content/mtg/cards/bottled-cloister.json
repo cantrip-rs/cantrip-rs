@@ -1,0 +1,6 @@
+{
+  "name": "Bottled Cloister",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of each opponent's upkeep, exile all cards from your hand face down.\nAt the beginning of your upkeep, return all cards you own exiled with this artifact to your hand, then draw a card."
+}
