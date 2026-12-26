@@ -1,0 +1,76 @@
+# Krosan Avenger (Threshold {1}{G}: Regenerate this creature; active with seven or more cards in your graveyard): on turn 1 Bot1 casts
+# Black Lotus for three red mana and spends it on two Faithless Lootings, which puts seven cards in its graveyard (Lotus, two Lootings, four
+# discarded Forests). The Avenger is cast on turn 5 and Bot2's Fell destroys it on turn 8; Bot1 pays {1}{G} from its untapped lands in
+# response, so the shield saves it: tapped, with no damage.
+
+[Bot1 Deck]
+Black Lotus
+Faithless Looting
+Faithless Looting
+Krosan Avenger
+Swamp
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Forest)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Forest)
+? Bot1.Graveyard.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Krosan Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Krosan Avenger)
+? Stack.Count = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Krosan Avenger.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Krosan Avenger.Tapped = true
+Bot1.Battlefield.Krosan Avenger.Damage = 0
+Bot1.Battlefield.Krosan Avenger.Keywords = Trample
+Bot1.Graveyard.Count = 7

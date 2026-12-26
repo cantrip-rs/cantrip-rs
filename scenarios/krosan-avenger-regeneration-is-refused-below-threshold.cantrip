@@ -1,0 +1,61 @@
+# Krosan Avenger's threshold: on turn 7 Bot1 has only four cards in its graveyard (Black Lotus, one Faithless Looting, two Forests), so the
+# {1}{G} regeneration is refused even with four untapped lands. Bot2's Fell on turn 8 destroys the Avenger, which goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Faithless Looting
+Faithless Looting
+Krosan Avenger
+Swamp
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Krosan Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Graveyard.Count = 4
+! Bot1.Battlefield.Krosan Avenger.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Krosan Avenger)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Krosan Avenger = (absent)
