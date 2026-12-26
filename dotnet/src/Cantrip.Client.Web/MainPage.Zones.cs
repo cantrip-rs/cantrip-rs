@@ -850,6 +850,7 @@ public sealed partial class MainPage
             ManaSpendEffectView.CantBeCountered when filter == ManaSpendFilterView.Spells =>
                 text + " An instant or sorcery spell it is spent on can't be countered.",
             ManaSpendEffectView.CantBeCountered => text + " The spell it is spent on can't be countered.",
+            ManaSpendEffectView.GainsRiot => text + " A creature spell it is spent on gains riot.",
             _ => text,
         };
     }

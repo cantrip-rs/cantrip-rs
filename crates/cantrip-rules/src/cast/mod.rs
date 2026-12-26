@@ -1007,7 +1007,7 @@ pub(crate) fn cast(
         for m in Mana::ALL {
             spent.0[m as usize] += a.paid.0[m as usize];
         }
-        restrictions |= a.restrictions;
+        restrictions = mana_effects_with(restrictions, a.restrictions, 1);
     }
     // CR 106.6: a creature spell paid for with mana that gives it haste gains haste until end of turn, and so has the
     // permanent it becomes (CR 400.7a; Arena of Glory's ruling: "each of those spells (and resulting creatures)"); a spell
@@ -1016,6 +1016,16 @@ pub(crate) fn cast(
         let timestamp = cx.st().timestamp();
         let kind = EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste]));
         cx.st().effect_push(ContinuousEffect { source: spell, controller: player, timestamp, affected: spell, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        cx.state_changed();
+    }
+    // One paid for with mana that gives it riot gains an instance of riot for each (CR 702.136b), for as long as it is a spell and the
+    // permanent it becomes (CR 400.7a), so it is judged with it as it enters (CR 614.12; Domri, Chaos Bringer).
+    if restrictions >= MANA_GIVES_RIOT && cx.chars(spell).is(CardType::Creature) {
+        for _ in 0..restrictions / MANA_GIVES_RIOT {
+            let timestamp = cx.st().timestamp();
+            let kind = EffectKind::GainRiot;
+            cx.st().effect_push(ContinuousEffect { source: spell, controller: player, timestamp, affected: spell, kind, duration: Duration::Indefinite, words: Words::NONE });
+        }
         cx.state_changed();
     }
     if restrictions & MANA_MAKES_UNCOUNTERABLE != 0 {
@@ -1117,7 +1127,7 @@ pub(crate) fn cast(
 struct Assisted {
     generic: u32,
     paid: ManaPool,
-    restrictions: u8,
+    restrictions: u32,
 }
 
 /// Assist (CR 702.132a), before any mana ability is activated while casting `spell`, whose total cost `total` has generic

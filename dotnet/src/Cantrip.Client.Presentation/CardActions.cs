@@ -306,6 +306,10 @@ public sealed class CardActions
                 {
                     notes.Add("that spell can't be countered");
                 }
+                else if (option.Effect == ManaSpendEffectView.GainsRiot)
+                {
+                    notes.Add("a creature spell it pays for gains riot");
+                }
 
                 if (notes.Count > 0)
                 {
@@ -831,6 +835,7 @@ public sealed class CardActions
             // Boseiju, Who Shelters All's and Arena of Glory's, tapped with Piracy: any spell, and what the mana does to some.
             (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste) => "spells · haste",
             (ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered) => "spells · uncounterable",
+            (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsRiot) => "spells · riot",
             (ManaSpendFilterView.Spells, _) => "spells",
             (ManaSpendFilterView.SpellsWithXCosts, _) => "spells with {X}",
             (ManaSpendFilterView.Nothing, _) => "nothing",
@@ -839,6 +844,7 @@ public sealed class CardActions
             (ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels, _) => "instants, sorceries & Class levels",
             (_, ManaSpendEffectView.GainsHaste) => "haste",
             (_, ManaSpendEffectView.CantBeCountered) => "uncounterable",
+            (_, ManaSpendEffectView.GainsRiot) => "riot",
             _ => "restricted",
         };
     }

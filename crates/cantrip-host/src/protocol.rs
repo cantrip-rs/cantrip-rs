@@ -456,6 +456,8 @@ pub enum ManaSpendEffectView {
     /// A spell it pays for can't be countered - with no filter or `Spells`, only an instant or sorcery spell (Boseiju, Who Shelters
     /// All).
     CantBeCountered,
+    /// A creature spell it pays for gains riot (Domri, Chaos Bringer).
+    GainsRiot,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

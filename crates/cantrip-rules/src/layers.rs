@@ -4041,6 +4041,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::ProtectionFromColoredSpells
         | EffectKind::ProtectionFromMulticolored
         | EffectKind::ProtectionFromSnow
+        | EffectKind::GainRiot
         | EffectKind::HexproofFrom(_)
         | EffectKind::ProtectionFromEverything
         | EffectKind::ProtectionFromPlayer(_)
@@ -4199,6 +4200,7 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::ProtectionFromColoredSpells) => chars.protection_colored_spells = true,
             (Layer::Ability, EffectKind::ProtectionFromMulticolored) => chars.protection_multicolored = true,
             (Layer::Ability, EffectKind::ProtectionFromSnow) => chars.protection_snow = true,
+            (Layer::Ability, EffectKind::GainRiot) => chars.riot += 1,
             (Layer::Ability, EffectKind::HexproofFrom(qualities)) => chars.hexproof_from = chars.hexproof_from.and(qualities),
             (Layer::Ability, EffectKind::ProtectionFromEverything) => chars.protection_everything = true,
             (Layer::Ability, EffectKind::ProtectionFromPlayer(p)) => chars.protection_players |= 1 << p.0,

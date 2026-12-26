@@ -850,7 +850,7 @@ pub fn restriction_from(cx: &Cx, source: ObjectId, restriction: ManaRestriction,
 /// What mana under `restriction` does to what it is spent on, paying for `source` (CR 106.6): what any such mana does
 /// (`ManaRestriction::effects`), or, for mana whose effect depends on it (`effects_ask_payment`: Carnelian Orb of
 /// Dragonkind's haste for a Dragon creature spell), what it does to this payment, the spell's subtypes worked out.
-fn spent_effects(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, restriction: ManaRestriction) -> u8 {
+fn spent_effects(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, restriction: ManaRestriction) -> u32 {
     if !restriction.effects_ask_payment() {
         return restriction.effects();
     }
@@ -895,15 +895,15 @@ pub(crate) fn spendable(cx: &Cx, player: PlayerId, how: &Spending) -> ManaPool {
 /// Takes `spent` out of the pool, restricted mana first (it is what the C# engine prefers spending), each unit's source
 /// pushed onto `taken`. What the mana taken does to what it pays for (`ManaRestriction::effects`).
 #[allow(clippy::too_many_arguments)]
-fn take_mana(cx: &mut Cx, player: PlayerId, source: ObjectId, purpose: Paying, how: &Spending, spent: &[u32; 6], taken: &mut Vec<ManaTaken>, record: bool) -> u8 {
+fn take_mana(cx: &mut Cx, player: PlayerId, source: ObjectId, purpose: Paying, how: &Spending, spent: &[u32; 6], taken: &mut Vec<ManaTaken>, record: bool) -> u32 {
     let restricted = restricted_for(cx, player, how);
-    let mut used = 0u8;
+    let mut used = 0u32;
     for mana in Mana::ALL {
         let mut need = spent[mana as usize];
         for (restriction, _) in &restricted {
             let take = crate::takeback::spend(cx, player, Some(*restriction), mana, need, cantrip_state::ManaPick::Any, taken, record);
             if take > 0 {
-                used |= spent_effects(cx, player, source, purpose, *restriction);
+                used = mana_effects_with(used, spent_effects(cx, player, source, purpose, *restriction), take);
             }
             need -= take;
         }
@@ -1298,7 +1298,7 @@ pub(super) fn uncovered_helps(after: &ManaCost, before: &ManaCost, how: &Spendin
 /// How its Phyrexian symbols are paid, and those a static ability lets be paid with life, was announced before that window, or,
 /// paid as something resolves, just before this (CR 601.2b, 118.13b). The life of the first is a part of the cost of its own; that
 /// of the second (`Helpers::symbol_life`) is paid here.
-pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: ManaCost, helpers: &Helpers, scope: PaymentScope, mut checkpoint: Option<&mut dyn FnMut(&mut Cx, &mut PaidForMana) -> R<bool>>) -> R<(ManaPool, u8)> {
+pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: ManaCost, helpers: &Helpers, scope: PaymentScope, mut checkpoint: Option<&mut dyn FnMut(&mut Cx, &mut PaidForMana) -> R<bool>>) -> R<(ManaPool, u32)> {
     debug_assert!((helpers.abilities_closed || total.is_zero()) && !total.has_phyrexian());
     // A monocolored hybrid symbol not yet announced (a cost changed after the announcement, or paid a number of times) is announced
     // now, as the cost is paid (CR 118.13b).
@@ -1334,7 +1334,7 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
     let mut snow_spent = [0u32; 6];
     let mut owed = total;
     let mut paid = ManaPool::default();
-    let mut used = 0u8;
+    let mut used = 0u32;
     // What has paid instead of mana (`Helpers::for_mana`): the objects that pay a symbol of their colors (convoke's creatures,
     // by their colors), and those that pay {1} each.
     let mut convoking: Vec<ColorSet> = Vec::new();
@@ -1405,7 +1405,7 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
                     if take_group(cx, player, group, n, &told, &mut taken, record) != n { return Err(Stop::Cancel); }
                     paid.0[group.mana as usize] += n;
                     if group.snow { snow_spent[group.mana as usize] += n; }
-                    if let Some(r) = group.restriction { used |= spent_effects(cx, player, source, helpers.purpose, r); }
+                    if let Some(r) = group.restriction { used = mana_effects_with(used, spent_effects(cx, player, source, helpers.purpose, r), n); }
                 }
                 add_on_x(&mut on_x, Some(x));
                 break;
@@ -1445,8 +1445,8 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
         if matches!(decided, Ways::One(_)) && x_paid.is_none() {
             decided = Ways::Many;
         }
-        let spend_pool = |cx: &mut Cx, paid: &mut ManaPool, used: &mut u8, taken: &mut Vec<ManaTaken>, spent: [u32; 6]| {
-            *used |= take_mana(cx, player, source, helpers.purpose, &how, &spent, taken, record);
+        let spend_pool = |cx: &mut Cx, paid: &mut ManaPool, used: &mut u32, taken: &mut Vec<ManaTaken>, spent: [u32; 6]| {
+            *used = mana_effects_with(*used, take_mana(cx, player, source, helpers.purpose, &how, &spent, taken, record), 1);
             for mana in Mana::ALL {
                 paid.0[mana as usize] += spent[mana as usize];
             }
@@ -1511,7 +1511,7 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
                         let from = named_part(&told, action.source, action.rider, action.kinds);
                         let group = ManaGroup { mana, snow: action.snow, restriction: action.restriction, from, n: 1 };
                         if take_group(cx, player, group, 1, &told, &mut taken, record) != 1 { return Err(Stop::Cancel); }
-                        if let Some(r) = action.restriction { used |= spent_effects(cx, player, source, helpers.purpose, r); }
+                        if let Some(r) = action.restriction { used = mana_effects_with(used, spent_effects(cx, player, source, helpers.purpose, r), 1); }
                         paid.0[mana as usize] += 1;
                         if action.snow { snow_spent[mana as usize] += 1; }
                         if action.pay_snow {
@@ -1539,7 +1539,7 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
                         // Only mana of a restriction that may pay for this (CR 106.6): `validate` holds the answer
                         // to the options, which offer no other.
                         Some(r) => {
-                            used |= spent_effects(cx, player, source, helpers.purpose, r);
+                            used = mana_effects_with(used, spent_effects(cx, player, source, helpers.purpose, r), 1);
                             crate::takeback::spend(cx, player, Some(r), mana, 1, cantrip_state::ManaPick::Any, &mut taken, record);
                         }
                         // Mana of the source the option names, or of none a rule tells apart (CR 106.3).

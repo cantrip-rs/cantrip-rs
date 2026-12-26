@@ -317,3 +317,31 @@ fn an_abilitys_cost_is_the_same_choice() {
         assert!(left.len() == 1 && left[0].0 == stays, "{left:?}");
     }
 }
+
+/// CR 106.6, 702.136b: "if that mana is spent on a creature spell, it gains riot" limits nothing, and each mana that says so gives
+/// a creature spell an instance of its own; an instant gets none.
+#[test]
+fn each_mana_that_gives_riot_gives_a_creature_spell_an_instance() {
+    const RIOT: Option<ManaRestriction> = Some(ManaRestriction::GainsRiot);
+    const ONLY_SPELLS: Option<ManaRestriction> = Some(ManaRestriction::OnlySpellsGainsRiot);
+    let cases: [(&'static CardDef, &[Option<ManaRestriction>], usize); 6] = [
+        (&COMMONER, &[RIOT], 1),
+        (&TWO_GREEN, &[RIOT, RIOT], 2),
+        (&TWO_GREEN, &[RIOT, None], 1),
+        (&TWO_GREEN, &[RIOT, ONLY_SPELLS], 2),
+        (&TWO_GREEN, &[None, None], 0),
+        (&CANTRIP, &[RIOT], 0),
+    ];
+    for (def, floating, instances) in cases {
+        let floating: Vec<_> = floating.iter().map(|&r| (Mana::G, r)).collect();
+        let mut g = paying_for(def, &floating);
+        while let RequestKind::PayCosts { options, .. } = next(&mut g).kind {
+            let r = next(&mut g);
+            let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("the pool pays").clone();
+            g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+        }
+        let spell = g.state.stack.last().expect("the spell").object;
+        let given = g.state.effects.iter().filter(|e| e.affected == spell && matches!(e.kind, EffectKind::GainRiot)).count();
+        assert_eq!(given, instances, "{} for {floating:?}", def.name);
+    }
+}

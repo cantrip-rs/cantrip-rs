@@ -740,6 +740,8 @@ public sealed class PromptPresentationTests
         // What Piracy's "only to cast spells" leaves of a land's own restriction, and what the mana still does.
         Assert.Equal("spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered, [], 0));
         Assert.Equal("spells · haste", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste, [], 0));
+        Assert.Equal("spells · riot", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.GainsRiot, [], 0));
+        Assert.Equal("riot", CardActions.PoolCaption(ManaSpendFilterView.None, ManaSpendEffectView.GainsRiot, [], 0));
         Assert.Equal("spells with {X}", Caption(ManaSpendFilterView.SpellsWithXCosts));
         Assert.Equal("nothing", Caption(ManaSpendFilterView.Nothing));
         Assert.Equal("colorless eldrazi spells", Caption(ManaSpendFilterView.ColorlessSubtypeSpells, "Eldrazi"));

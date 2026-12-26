@@ -554,6 +554,8 @@ public enum ManaSpendEffectView
     None = 0,
     GainsHaste = 1,
     CantBeCountered = 2,
+    /// <summary>A creature spell it pays for gains riot (CR 702.136a; Domri, Chaos Bringer).</summary>
+    GainsRiot = 3,
 }
 
 public enum AttackTargetKindView

@@ -995,7 +995,7 @@ pub(crate) struct Paid {
     pub attacking: Option<Target>,
     /// The mana spent, and what it does to what it paid for (`ManaRestriction::effects`, CR 106.6).
     pub spent: ManaPool,
-    pub restrictions: u8,
+    pub restrictions: u32,
     pub beheld_type: Option<Subtype>,
     /// Whether a mana ability whose color is the sacrificed object's adds nothing.
     pub adds_nothing: Option<bool>,

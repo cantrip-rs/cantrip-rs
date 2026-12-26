@@ -727,6 +727,10 @@ unchanged.
 Protocol 270 adds the mana spend filters `SpellsWithXCosts` (48), `Nothing` (49) and `ColorlessSubtypeSpells` (50; CR 106.6), for mana
 Piracy restricts beside the land's own ability, and `Spells` may come with an effect. Prior filter values are unchanged.
 
+Protocol 271 adds the mana spend effect `GainsRiot` (3; CR 106.6, 702.136a), for Domri, Chaos Bringer: a creature spell the mana is
+spent on gains riot. It comes with no filter, or with `Spells` for Piracy's. The pool chip reads "riot", its tooltip "A creature spell it
+is spent on gains riot." Prior effect values are unchanged.
+
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have
 been removed, or never put on it. The card says RENOWNED.
