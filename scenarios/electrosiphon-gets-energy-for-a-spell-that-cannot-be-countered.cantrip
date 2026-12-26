@@ -1,0 +1,39 @@
+# Vexing Shusher ({R/G}{R/G}) can't be countered. Electrosiphon may target it and still resolves: the Shusher is not countered
+# and Bot1 gets energy equal to its mana value, two (CR 101.2, 202.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Electrosiphon
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Vexing Shusher
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Vexing Shusher.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Electrosiphon.Cast(Vexing Shusher)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Energy = 2
+Bot2.Battlefield = Forest; Mox Emerald; Vexing Shusher
+Bot1.Graveyard = Electrosiphon; Black Lotus

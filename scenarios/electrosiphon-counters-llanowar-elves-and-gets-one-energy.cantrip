@@ -1,0 +1,46 @@
+# Electrosiphon counters Llanowar Elves, mana value 1 ({G}), so Bot1 gets exactly one energy, not the two it gets for a
+# two-mana spell (CR 107.14, 202.3, 608.2h). The Elves goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Electrosiphon
+Island x16
+[Bot2 Deck]
+Forest x6
+Llanowar Elves
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Electrosiphon.Cast(Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Energy = 1
+Bot2.Graveyard = Llanowar Elves
