@@ -1,0 +1,58 @@
+# Flying (CR 702.9b): Ray Fillet (0/2, evolved to 1/3 with a counter by Grizzly Bears, CR 702.100a) attacks alone on turn 3. Bot2's Phyrexian Walker
+# (0/3, no flying) cannot block it, so the block is refused and Ray hits Bot2 for 1 (20 to 19). Bot2's creature has no counter, but Ray's
+# counter lets its damage draw a card: Bot1's hand goes from 2 to 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ray Fillet, Wave Warrior
+Grizzly Bears
+Island
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ray Fillet, Wave Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ray Fillet, Wave Warrior.Power = 1
+? Bot1.Battlefield.Ray Fillet, Wave Warrior.Counters.PlusOnePlusOne = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ray Fillet, Wave Warrior > Bot2)
+! Bot2.Block(Phyrexian Walker > Ray Fillet, Wave Warrior)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 3

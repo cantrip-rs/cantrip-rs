@@ -1,0 +1,54 @@
+# "Evolve" (CR 702.100a) and "Whenever a creature you control with a counter on it deals combat damage to a player, draw a card" (CR 510.2,
+# 603.2): Black Lotus (blue) casts Ray Fillet (0/2) on turn 1. Grizzly Bears (2/2) enters on turn 3 and evolves Ray to 1/3. Ray attacks alone and
+# hits Bot2 for 1, which has a counter, so Bot1 draws a card (hand 2 to 3) and Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ray Fillet, Wave Warrior
+Grizzly Bears
+Island
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ray Fillet, Wave Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ray Fillet, Wave Warrior.Power = 1
+? Bot1.Battlefield.Ray Fillet, Wave Warrior.Counters.PlusOnePlusOne = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ray Fillet, Wave Warrior > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 3

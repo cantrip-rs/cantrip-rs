@@ -1,0 +1,41 @@
+# Ray Fillet, Wave Warrior: "Whenever a creature you control with a counter on it deals combat damage to a player, draw a card" (CR
+# 120.2). Hunger of the Howlpack puts a counter on Prodigal Sorcerer (2/2 then). On turn 3 the Sorcerer pings Bot2 and nothing triggers.
+# On turn 5 it attacks and deals 2 combat damage: Bot1 draws.
+
+[Bot1 Deck]
+Black Lotus
+Ray Fillet, Wave Warrior
+Black Lotus
+Prodigal Sorcerer
+Mox Emerald
+Hunger of the Howlpack
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ray Fillet, Wave Warrior.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Prodigal Sorcerer)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Prodigal Sorcerer > Bot2)
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
