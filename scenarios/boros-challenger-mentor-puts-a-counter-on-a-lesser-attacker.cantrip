@@ -1,0 +1,35 @@
+# Mentor (CR 702.134a): Boros Challenger (power 2) attacks with an Ornithopter (power 0), and its mentor trigger puts a +1/+1 counter on
+# the Ornithopter, the attacker of lesser power, so it deals 1; the Challenger deals 2. Bot2 takes 3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Boros Challenger
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boros Challenger.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Boros Challenger > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Boros Challenger.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ornithopter.Power = 1

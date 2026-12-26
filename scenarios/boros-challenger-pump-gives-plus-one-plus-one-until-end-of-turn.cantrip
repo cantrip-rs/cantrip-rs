@@ -1,0 +1,41 @@
+# "{2}{R}{W}: This creature gets +1/+1 until end of turn" (CR 611.2a): Black Lotus gives RRR and Mox Pearl W, paying all four mana.
+# The Challenger (2/3) is 3/4 once the ability resolves on turn 3 and back to 2/3 on turn 5, with the mana pool empty after the payment.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Black Lotus
+Boros Challenger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boros Challenger.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Boros Challenger.Activate(Ability: {2}{R}{W})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Boros Challenger.Power = 3
+? Bot1.Battlefield.Boros Challenger.Toughness = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Boros Challenger.Power = 2
+? Bot1.Battlefield.Boros Challenger.Toughness = 3
+
+[Expect]
+Bot2.Life = 20

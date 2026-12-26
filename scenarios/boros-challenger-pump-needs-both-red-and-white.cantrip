@@ -1,0 +1,65 @@
+# Boros Challenger: "{2}{R}{W}: This creature gets +1/+1 until end of turn." On turn 3 four red mana do not pay it, and on turn 5 four
+# white mana do not either (the other Mox pays for a Steel Wall each time). On turn 7 a red, two white and a green one do.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Boros Challenger
+Black Lotus
+Black Lotus
+Steel Wall
+Steel Wall
+Mox Emerald
+Plains
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boros Challenger.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}{R}
+! Bot1.Battlefield.Boros Challenger.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{W}
+! Bot1.Battlefield.Boros Challenger.Activate(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Boros Challenger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boros Challenger.Power = 3
+? Bot1.Battlefield.Boros Challenger.Toughness = 4
+
+[Expect]
+Turn = 7
