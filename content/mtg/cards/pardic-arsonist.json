@@ -1,0 +1,8 @@
+{
+  "name": "Pardic Arsonist",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Barbarian",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Threshold — As long as there are seven or more cards in your graveyard, this creature has \"When this creature enters, it deals 3 damage to any target.\""
+}
