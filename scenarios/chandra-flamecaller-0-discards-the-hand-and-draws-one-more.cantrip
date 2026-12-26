@@ -1,0 +1,27 @@
+# 0: discard your hand, then draw that many cards plus one. Show and Tell puts Omniscience onto the battlefield, so spells from hand are
+# free. Three cards become four.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Flamecaller
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Flamecaller.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra, Flamecaller.Activate(Ability: Discard all)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Chandra, Flamecaller.Counters.Loyalty = 4

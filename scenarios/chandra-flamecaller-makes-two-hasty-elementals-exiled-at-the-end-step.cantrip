@@ -1,0 +1,32 @@
+# +1: two 3/1 red Elemental tokens with haste, exiled at the beginning of the next end step (CR 603.7). Show and Tell puts Omniscience onto
+# the battlefield, so spells from hand are free. They attack at once for 6 and are gone on turn 2.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Flamecaller
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Flamecaller.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra, Flamecaller.Activate(Ability: +1)
+Bot1.Attack(Elemental Token#1; Elemental Token#2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Elemental Token#2.Power = 3
+? Bot1.Battlefield.Count = 4
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot2.Life = 14
+Bot1.Battlefield = Omniscience; Chandra, Flamecaller
+Bot1.Battlefield.Chandra, Flamecaller.Counters.Loyalty = 5

@@ -1,0 +1,34 @@
+# X may be all of her four loyalty counters, not five (CR 606.6, 107.3a), and the ability still resolves once she has left (CR 113.7a). Show
+# and Tell puts Omniscience onto the battlefield, so spells from hand are free. The refusal is judged at the announcement of X in the line
+# above it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Flamecaller
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Chandra, Flamecaller.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chandra, Flamecaller.Activate(Ability: X damage; X: 4)
+! Bot1.Battlefield.Chandra, Flamecaller.Activate(Ability: X damage; X: 5)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Graveyard = Hill Giant
+Bot2.Life = 20
+Bot1.Battlefield.Chandra, Flamecaller = (absent)

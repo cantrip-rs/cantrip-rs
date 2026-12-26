@@ -1,0 +1,7 @@
+{
+  "name": "Chandra, Flamecaller",
+  "manaCost": "{4}{R}{R}",
+  "type": "Legendary Planeswalker — Chandra",
+  "loyalty": 4,
+  "oracleText": "+1: Create two 3/1 red Elemental creature tokens with haste. Exile them at the beginning of the next end step.\n0: Discard all the cards in your hand, then draw that many cards plus one.\n−X: Chandra deals X damage to each creature."
+}
