@@ -470,6 +470,8 @@ mod preparation_tests;
 #[cfg(test)]
 mod convoked_tests;
 #[cfg(test)]
+mod delve_link_tests;
+#[cfg(test)]
 mod crewed_tests;
 #[cfg(test)]
 mod cycled_tests;
