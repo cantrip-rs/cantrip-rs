@@ -1,0 +1,45 @@
+# Cloud of Faeries: "untap up to two lands" names no controller. With one land of Bot1's and one of Bot2's tapped, a Gleemox
+# (not a land) is refused, then Bot1 untaps both lands. Its cycling works only from the hand (CR 702.29a), so on the
+# battlefield it is refused with {2} in the pool.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island
+Cloud of Faeries
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cloud of Faeries.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Battlefield.Gleemox#1)
+Bot1.Choose(Island; Forest)
+? Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Cloud of Faeries.Activate(Ability: Cycling)
+
+[Expect]
+Bot2.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Cloud of Faeries.Power = 1
