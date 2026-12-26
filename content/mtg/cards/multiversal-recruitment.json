@@ -1,0 +1,6 @@
+{
+  "name": "Multiversal Recruitment",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Create a token that's a copy of target creature you control, except it isn't legendary.\nFlashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

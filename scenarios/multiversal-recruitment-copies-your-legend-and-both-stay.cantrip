@@ -1,0 +1,61 @@
+# Multiversal Recruitment ({3}{U}) makes a token copy of Isamaru, Hound of Konda that isn't legendary, so the legend rule
+# leaves both; Bot2's Memnite can't be the target. Its flashback {5}{U}{U} copies the token, and that copy isn't legendary
+# either.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Isamaru, Hound of Konda
+Multiversal Recruitment
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Multiversal Recruitment.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Multiversal Recruitment.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda#1.Supertypes = Legendary
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Token = true
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Supertypes = (absent)
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Multiversal Recruitment.Cast(Bot1.Battlefield.Isamaru, Hound of Konda#2; Ability: Flashback)
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Isamaru, Hound of Konda; Isamaru, Hound of Konda; Isamaru, Hound of Konda
+Bot1.Battlefield.Isamaru, Hound of Konda#3.Supertypes = (absent)
+Exile = Multiversal Recruitment
