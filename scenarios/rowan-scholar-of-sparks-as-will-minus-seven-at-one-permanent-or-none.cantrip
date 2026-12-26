@@ -1,0 +1,41 @@
+# The -7 on turn 1 with no target: nothing is exiled and no token is created. On turn 3 a second Will's -7 at Bot2's Hill Giant alone gives
+# Bot2 one Elemental.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Rowan, Scholar of Sparks x2
+Swamp x30
+
+[Bot2 Deck]
+Hill Giant
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Rowan, Scholar of Sparks.Cast(Ability: back face)
+Bot1.Battlefield.Will, Scholar of Frost.Activate(Ability: Exile up to five)
+Bot1.Target()
+[T1 Bot1.Main2]
+? Exile.Count = 0
+? Bot1.Battlefield = Omniscience; Doubling Season; Will, Scholar of Frost
+[T3 Bot1.Main1]
+Bot1.Hand.Rowan, Scholar of Sparks.Cast(Ability: back face)
+Bot1.Choose(Will, Scholar of Frost#2)
+Bot1.Battlefield.Will, Scholar of Frost.Activate(Ability: Exile up to five)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+
+[Expect]
+Exile = Hill Giant
+Bot2.Battlefield = Elemental Token
+Bot1.Battlefield = Omniscience; Doubling Season; Will, Scholar of Frost

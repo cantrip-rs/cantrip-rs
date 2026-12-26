@@ -1,0 +1,28 @@
+# Rowan's static ability: Divination costs {1}{U}, paid with two Moxen; one is not enough.
+
+[Bot1 Deck]
+Black Lotus
+Rowan, Scholar of Sparks
+Mox Sapphire
+Mox Jet
+Divination
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rowan, Scholar of Sparks.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Divination.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Divination.Cast
+
+[Expect]
+Bot1.Battlefield.Rowan, Scholar of Sparks.Counters.Loyalty = 2
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Divination; Black Lotus

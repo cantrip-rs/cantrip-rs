@@ -1,0 +1,42 @@
+# -7 (Doubling Season lets Will enter with 8 loyalty) at Doubling Season, Memnite, Ornithopter, Omniscience and Bot2's Hill Giant, but not
+# Will as a sixth: all are exiled, and Doubling Season is gone as the tokens are created. Bot1 gets four 4/4 blue and red Elementals and
+# Bot2 one.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Rowan, Scholar of Sparks
+Memnite
+Ornithopter
+Swamp x30
+
+[Bot2 Deck]
+Hill Giant
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Hand.Rowan, Scholar of Sparks.Cast(Ability: back face)
+Bot1.Battlefield.Will, Scholar of Frost.Activate(Ability: Exile up to five)
+! Bot1.Target(Bot1.Battlefield.Doubling Season; Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter; Bot1.Battlefield.Omniscience; Bot2.Battlefield.Hill Giant; Bot1.Battlefield.Will, Scholar of Frost)
+Bot1.Target(Bot1.Battlefield.Doubling Season; Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter; Bot1.Battlefield.Omniscience; Bot2.Battlefield.Hill Giant)
+
+[Expect]
+Bot1.Battlefield.Will, Scholar of Frost.Counters.Loyalty = 1
+Exile = Doubling Season; Memnite; Ornithopter; Omniscience; Hill Giant
+Bot1.Battlefield.Elemental Token#4.Power = 4
+Bot1.Battlefield.Elemental Token#4.Toughness = 4
+Bot1.Battlefield.Elemental Token#4.Colors = Blue; Red
+Bot1.Battlefield.Elemental Token#4.Subtypes = Elemental
+Bot1.Battlefield.Elemental Token#5 = (absent)
+Bot2.Battlefield.Elemental Token.Power = 4
+Bot2.Battlefield.Elemental Token#2 = (absent)

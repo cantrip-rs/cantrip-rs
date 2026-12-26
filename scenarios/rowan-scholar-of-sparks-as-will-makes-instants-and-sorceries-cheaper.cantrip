@@ -1,0 +1,32 @@
+# The card is cast as its back face, Will, for {4}{U}. His static ability makes Divination cost {1}{U}, paid with two Moxen; one is not
+# enough.
+
+[Bot1 Deck]
+Black Lotus x2
+Rowan, Scholar of Sparks
+Mox Sapphire
+Mox Jet
+Divination
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Rowan, Scholar of Sparks.Cast(Ability: back face)
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Divination.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Divination.Cast
+
+[Expect]
+Bot1.Battlefield.Will, Scholar of Frost.Counters.Loyalty = 4
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Divination; Black Lotus; Black Lotus
