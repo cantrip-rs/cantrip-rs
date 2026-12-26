@@ -1,0 +1,30 @@
+# Retreat to Valakut: Mox Ruby, Mox Sapphire and Mox Emerald pay {2}{R}; Bot1 plays a Mountain and chooses the first mode on the Ornithopter: 2/2.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Retreat to Valakut
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Retreat to Valakut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Retreat to Valakut",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Landfall — Whenever a land you control enters, choose one —\n• Target creature gets +2/+0 until end of turn.\n• Target creature can't block this turn."
+}
