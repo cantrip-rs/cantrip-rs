@@ -2,7 +2,7 @@
 # Lightning Bolt there is no creature card and is refused. On turn 5 both abilities are refused with a Memnite spell on the stack
 # and again after Bot1's Ornithopter attacks, and on turn 6 in Bot2's main phase, each time with the mana, the targets and an
 # untapped Dino DNA at hand. On turn 7 the {6} ability refuses Ornithopter, a creature card in a graveyard but not exiled with it,
-# and copies Memnite: a 6/6 green Dinosaur with trample.
+# and copies Memnite: a 6/6 green Dinosaur creature with trample, and no artifact (CR 205.1a).
 
 [Bot1 Deck]
 Dino DNA
@@ -74,5 +74,6 @@ Bot1.Battlefield = Mox Ruby; Dino DNA; Ornithopter; Memnite; Memnite
 Bot1.Battlefield.Memnite#2.Power = 6
 Bot1.Battlefield.Memnite#2.Toughness = 6
 Bot1.Battlefield.Memnite#2.Colors = Green
+Bot1.Battlefield.Memnite#2.Types = Creature
 Bot1.Battlefield.Memnite#2.Subtypes = Dinosaur
 Bot1.Battlefield.Memnite#2.Keywords = Trample
