@@ -1,0 +1,54 @@
+# "To 'play a card' is to play that card as a land or cast that card as a spell" (2012-10-01). Playing a Swamp in turn
+# 1 triggers and Bot1 declines; Ornithopter shares no name and triggers nothing, and neither does the Swamp Bot2 plays
+# in turn 2. In turn 3 another Swamp is played and one of the exiled Swamps comes back.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Search the City
+Ornithopter
+Swamp x2
+Swamp x2
+Memnite x3
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Search the City.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Exile.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Memnite; Memnite; Memnite; Swamp
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Swamp
+Bot1.Battlefield.Search the City.Tapped = false

@@ -1,0 +1,60 @@
+# The 2012-10-01 ruling: "If you don't sacrifice Search the City, perhaps because it was destroyed in response to its
+# ability triggering, you won't take an extra turn." The library had one card, Memnite. Bot1 casts another, Bot2
+# destroys the enchantment with Disenchant, and Bot1 still takes the exiled Memnite back. Turn 4 is Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Search the City
+Memnite
+Island x2
+Island
+Memnite
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Search the City.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Library.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Search the City)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Search the City; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile.Count = 0
+? Bot1.Hand.Count = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot2
