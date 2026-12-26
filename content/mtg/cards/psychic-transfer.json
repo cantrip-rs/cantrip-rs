@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Transfer",
+  "manaCost": "{4}{U}",
+  "type": "Sorcery",
+  "oracleText": "If the difference between your life total and target player's life total is 5 or less, exchange life totals with that player."
+}

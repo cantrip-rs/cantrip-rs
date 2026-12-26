@@ -739,6 +739,49 @@ fn largest_sharing_a_card_type(q: &dyn Query, choice: &Choice, _: u32) -> Vec<Ob
     CardType::ALL.into_iter().map(with).max_by_key(Vec::len).unwrap_or_default()
 }
 
+/// The card types a permanent can have as a permanent (CR 110.4): "artifact, battle, creature, enchantment, land, and planeswalker".
+/// Kindred is a card type and no permanent type.
+const PERMANENT_TYPES: [CardType; 6] =
+    [CardType::Artifact, CardType::Battle, CardType::Creature, CardType::Enchantment, CardType::Land, CardType::Planeswalker];
+
+fn share_a_permanent_type(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let shared: Vec<CardType> = PERMANENT_TYPES.into_iter().filter(|&t| choice.selected.iter().all(|&c| q.chars(c).is(t))).collect();
+    let addable = Bits::of(choice.candidates.len(), |i| {
+        let candidate = q.chars(choice.candidates[i]);
+        shared.iter().any(|&t| candidate.is(t))
+    });
+    Verdict { complete: !shared.is_empty(), addable }
+}
+
+/// A largest set that shares a permanent type: the candidates of the permanent type the most of them have.
+fn largest_sharing_a_permanent_type(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
+    let with = |t: CardType| choice.candidates.iter().copied().filter(|&c| q.chars(c).is(t)).collect::<Vec<_>>();
+    PERMANENT_TYPES.into_iter().map(with).max_by_key(Vec::len).unwrap_or_default()
+}
+
+/// "That share a permanent type" (CR 110.4): `SHARE_A_CARD_TYPE` of the six permanent types alone, so two Kindred permanents with no other
+/// type in common don't. Role Reversal prints it of targets.
+pub const SHARE_A_PERMANENT_TYPE: Part =
+    set_part(&(share_a_permanent_type as SelectFn), &(largest_sharing_a_permanent_type as LargestFn), 0, "that share a permanent type");
+
+fn different_controllers(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let chosen: Vec<PlayerId> = choice.selected.iter().map(|&c| q.controller(c)).collect();
+    let complete = chosen.iter().enumerate().all(|(i, p)| !chosen[..i].contains(p));
+    let addable = Bits::of(choice.candidates.len(), |i| !chosen.contains(&q.controller(choice.candidates[i])));
+    Verdict { complete, addable }
+}
+
+/// A largest set controlled by different players: the first permanent of each controller.
+fn largest_different_controllers(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
+    cantrip_api::select::largest_distinct(choice, |c| q.controller(c))
+}
+
+/// "Controlled by different players" (CR 601.2c): no two of the permanents chosen are under one player's control, judged again as the
+/// spell or ability resolves, a permanent that has left read as it last was (CR 608.2b, Run Away Together's ruling). Run Away Together,
+/// Kitsune, Dragon's Daughter and Modify Memory print it of targets.
+pub const CONTROLLED_BY_DIFFERENT_PLAYERS: Part =
+    set_part(&(different_controllers as SelectFn), &(largest_different_controllers as LargestFn), 0, "controlled by different players");
+
 /// A largest set with different mana values: the first card of each mana value.
 fn largest_different_mana_values(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
     cantrip_api::select::largest_distinct(choice, |c| q.mana_value(c))

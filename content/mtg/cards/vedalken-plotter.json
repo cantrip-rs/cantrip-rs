@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Plotter",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, exchange control of target land you control and target land an opponent controls."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Gilded Drake",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Drake",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, exchange control of this creature and up to one target creature an opponent controls. If you don't or can't make an exchange, sacrifice this creature. This ability still resolves if its target becomes illegal.",
+  "keywords": [
+    "Flying"
+  ]
+}

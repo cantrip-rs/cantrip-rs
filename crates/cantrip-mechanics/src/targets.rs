@@ -1340,6 +1340,22 @@ fn land_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     land_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
 }
 
+fn land_an_opponent_controls_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    land_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
+}
+/// "Target land an opponent controls" (CR 115.1, 109.5). Political Trickery and Vedalken Plotter print it.
+pub const LAND_AN_OPPONENT_CONTROLS: TargetSpec = target(land_an_opponent_controls_filter);
+
+/// "... that shares one of those types with it" (CR 205.2a, 601.2c), for a second target judged against the first: whether `id` and the
+/// target of the spell's or ability's first slot have one of `types` in common, each read as it is now, as the targets are chosen
+/// and again as it resolves (CR 608.2b). False of the first target itself, which "another" leaves out. Legerdemain, Daring Thief
+/// and Gauntlets of Chaos print it.
+pub fn shares_a_type_with_the_first_target(q: &dyn Query, id: ObjectId, types: &[CardType]) -> bool {
+    q.chosen_targets().first().and_then(|t| t.object()).is_some_and(|first| {
+        first != id && types.iter().any(|&t| q.chars(first).is(t) && q.chars(id).is(t))
+    })
+}
+
 fn card_in_a_graveyard_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if { let o = q.obj(id); o.zone.is(ZoneKind::Graveyard) && o.is_card() && o.became.is_none() })
 }
@@ -1631,6 +1647,8 @@ fn permanent_an_opponent_controls_filter(q: &dyn Query, asker: &Asker, t: Target
 
 /// "Target permanent an opponent controls" (CR 115.1). Assassin's Trophy and the emblem of Teferi, Hero of Dominaria print it.
 pub const PERMANENT_AN_OPPONENT_CONTROLS: TargetSpec = target(permanent_an_opponent_controls_filter);
+/// "Target nonland permanent you control" (CR 115.1, 109.5). Daring Thief and Puca's Mischief print it.
+pub const NONLAND_PERMANENT_YOU_CONTROL: TargetSpec = target(nonland_permanent_you_control_filter);
 /// "Target nonland permanent an opponent controls". Conclave Tribunal and Sheltered by Ghosts print it.
 pub const NONLAND_PERMANENT_AN_OPPONENT_CONTROLS: TargetSpec =
     target(nonland_permanent_an_opponent_controls_filter);

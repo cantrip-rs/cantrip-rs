@@ -680,7 +680,18 @@ fn choose_trigger_targets_after(
             } else {
                 *slot_player
             };
-            let candidates = candidates_for(cx, slot_player);
+            let mut candidates = candidates_for(cx, slot_player);
+            // A target that would leave a later slot without a legal one is not a legal choice while another is (CR 601.2c, 603.3d):
+            // "target permanent you control and target permanent an opponent controls with equal or lesser mana value". No player
+            // takes back a trigger's targets, so it is refused here, not once the later slot is asked.
+            if spec.bounds(counted) == (1, 1) && !spec.opponent_chooses {
+                let rest = &slots[slots.partition_point(|(_, _, other)| other <= at)..];
+                candidates.retain(|&t| {
+                    crate::targets::rest_can_be_chosen(rest, kicked, counted, &[earlier, &[t]].concat(), &|spec, earlier, player| {
+                        crate::targets::target_candidates_with_text(cx, &asker, spec, earlier, trigger.subject, trigger.data, player, text)
+                    })
+                });
+            }
             let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
             let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates);
             let (least, most) = spec.bounds(counted);

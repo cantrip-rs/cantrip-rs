@@ -1227,6 +1227,11 @@ impl AbilityDef {
         AbilityDef::Triggered(TriggeredDef { subject_chooses_targets: true, ..triggered_def(self, "only a triggered ability's subject chooses") })
     }
 
+    /// "This ability still resolves if its target becomes illegal" (CR 101.1, 608.2b).
+    pub const fn resolves_without_legal_targets(self) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { resolves_without_legal_targets: true, ..triggered_def(self, "only a triggered ability says it still resolves") })
+    }
+
     /// A ward ability (CR 702.21a).
     pub const fn ward(self) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { ward: true, ..triggered_def(self, "only a triggered ability is a ward ability") })
@@ -1757,7 +1762,7 @@ impl crate::GrantedPreventionDef {
 
 /// An alternative way to cast the card (CR 118.9): for `cost`, from the zone `from`.
 pub const fn way(cost: Cost, from: ZoneKind, text: &'static str) -> WayDef {
-    WayDef { text, cost, from, only_from: false, exile_after: false, condition: None, instant_speed: false, enters_attacking: false, kind: WayKind::Other, turn_up: Cost::NONE, turn_up_change: None }
+    WayDef { text, cost, from, only_from: false, exile_after: false, condition: None, instant_speed: false, enters_attacking: false, kind: WayKind::Other, turn_up: Cost::NONE, turn_up_change: None, cost_change: None }
 }
 
 /// What casting a card face down costs by morph, megamorph or disguise: {3} rather than its mana cost (CR 702.37a, 702.168a).
@@ -1803,6 +1808,12 @@ impl WayDef {
     /// permanent is turned face up, and of nothing else.
     pub const fn turn_up_change(self, change: CostChange) -> WayDef {
         WayDef { turn_up_change: Some(change), ..self }
+    }
+
+    /// The spell costs what `change` says when cast this way, and only then: "This spell costs {X} less to cast this way"
+    /// (CR 601.2f, 118.7).
+    pub const fn cost_change(self, change: CostChange) -> WayDef {
+        WayDef { cost_change: Some(change), ..self }
     }
 
     /// A permanent spell cast this way enters tapped and attacking what the creature its cost returned to its owner's hand

@@ -1,0 +1,8 @@
+{
+  "name": "Daring Thief",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, you may exchange control of target nonland permanent you control and target permanent an opponent controls that shares a card type with it."
+}

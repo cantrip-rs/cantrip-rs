@@ -1,0 +1,55 @@
+# Volatile Stormdrake: "... you get {E}{E}{E}{E}, then sacrifice that creature unless you pay an amount of {E} equal to its mana value."
+# Bot1's own Memnite and a Gleemox are no target. The four energy just gotten pay for the Juggernaut (mana value 4), none left, and Bot1
+# keeps it (CR 107.14, 118.12a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Memnite
+Volatile Stormdrake
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Juggernaut
+Memnite
+Forest x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Juggernaut.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Volatile Stormdrake.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Gleemox)
+Bot1.Target(Bot2.Battlefield.Juggernaut)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Juggernaut; Memnite
+Bot1.Energy = 0
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite; Volatile Stormdrake
+Bot2.Battlefield.Volatile Stormdrake.Keywords = Flying
+Bot2.Battlefield.Volatile Stormdrake.HexproofFrom = Abilities

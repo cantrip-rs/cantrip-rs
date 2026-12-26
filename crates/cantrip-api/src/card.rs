@@ -1827,6 +1827,7 @@ impl TriggeredDef {
         modal: None,
         divide: None,
         subject_chooses_targets: false,
+        resolves_without_legal_targets: false,
         ward: false,
         flanking: false,
         bushido: None,
@@ -2063,6 +2064,9 @@ pub struct TriggeredDef {
     /// targets (Oath of Druids and Oath of Mages at each player's upkeep). Targeting is otherwise the controller's: legality, hexproof
     /// and the ability itself stay theirs.
     pub subject_chooses_targets: bool,
+    /// "This ability still resolves if its target becomes illegal" (Gilded Drake): it does not leave the stack without effect
+    /// when every target is illegal (CR 608.2b), and its effect does what it can without them (CR 101.1).
+    pub resolves_without_legal_targets: bool,
     /// A ward ability (CR 702.21a): a targeting rule can stop it from triggering (`TargetingRuleKind::SuppressWard`).
     pub ward: bool,
     /// A flanking ability (CR 702.25a): "a creature without flanking" asks whether a creature has one (`Query::triggered_ability`).
@@ -2356,6 +2360,19 @@ pub struct WayDef {
     /// of the card is turned face up (CR 702.37e, 702.168d) - the cost it states, which the special action pays - and for no
     /// other cost of the permanent or the spell (`WayDef::turn_up_change`).
     pub turn_up_change: Option<CostChange>,
+    /// What changes the total cost of the spell cast this way where the card says so of this way alone: "This spell costs {X}
+    /// less to cast this way" after a flashback cost (CR 601.2f, 702.34a; Visions of Duplicity). Asked as the spell is cast by
+    /// it, among the card's own changes (`CardDef::own_cost_changes`), and for no other way of casting the card
+    /// (`WayDef::cost_change`).
+    pub cost_change: Option<CostChange>,
+}
+
+impl CardDef {
+    /// Whether the card says anything of its own spell's cost (CR 601.2f): a change of it however it is cast, or of one of its
+    /// ways (`WayDef::cost_change`).
+    pub fn changes_its_cost(&self) -> bool {
+        !self.own_cost_changes.is_empty() || self.ways.iter().any(|way| way.cost_change.is_some())
+    }
 }
 
 #[derive(Clone, Copy)]

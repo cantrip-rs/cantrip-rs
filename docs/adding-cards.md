@@ -322,7 +322,8 @@ stops there (`?` carries the `Suspend` out). Once the question is answered, the 
   announced, and "with total power 10 or less" is `.together(select::total_power_at_most(10))`. Only a rule of the targets
   together goes there (`select::set_part`; anything else does not compile): a quality of each target is the filter's, so that
   a target that loses it is illegal alone. The core offers, checks and
-  rechecks the set on resolution (CR 608.2b); the card reads its legal targets as for any slot (`targets::legal_objects`).
+  rechecks the set on resolution (CR 608.2b); the card reads its legal targets as for any slot (`targets::legal_objects`). "This
+  ability still resolves if its target becomes illegal" (Gilded Drake) is `.resolves_without_legal_targets()` on the trigger.
 
 **The questions** (`RequestKind`, `crates/cantrip-state/src/decision.rs`), and the script verb that answers each:
 
@@ -505,8 +506,9 @@ shapes have an example:
   (The Mind Stone). `Duration::UntilNextTurnOf(p)` is "until your next turn".
 - **Cost changes** are `CardDef.cost_changes` (Thalia-likes, Bilbo, Anointed Peacekeeper), a spell's own
   `own_cost_changes` (affinity; asked by the core only as the card is cast, never for an ability of it or a special
-  action, so it needs no `Costed` check), and an ability's own `.cost_change(f)` ("this ability costs ... less",
-  channel, power-up). Each
+  action, so it needs no `Costed` check), a way's own `.cost_change(f)` ("this spell
+  costs {X} less to cast this way" after a flashback cost, Visions of Duplicity), and an ability's own `.cost_change(f)`
+  ("this ability costs ... less", channel, power-up). Each
   returns a `CostDelta`: `more(n)` generic, `less(n)` generic, `less_mana(cost)` for an amount that may be colored,
   whose colored part comes off that color and any excess off generic (CR 118.7), `less_colored_only(cost)` for one that
   "reduces only the amount of colored mana you pay" (never generic), or `at_least(n)` for the least the total
@@ -609,7 +611,7 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   `item.gift.is_some()` and a target filter `gift::promised(q, asker.source)`. An instant or sorcery gives it as it
   resolves (the core); a permanent lists `gift::trigger(text)`. Tokens a gift makes are listed in the card's `EXTRA`. **Player hexproof** a resolved effect gives is `EffectKind::PlayerHexproof`, and hexproof from a quality (CR 702.11d, Veil of Summer's "you ... gain hexproof from blue and from black") is `EffectKind::PlayerHexproofFrom(qualities)`, made with `.worded(g.words(item.object))` so its colors follow a text change (CR 612.2); a permanent's static "You have shroud" (or hexproof) is `CardDef::player_keywords` (`cantrip_mechanics::statics::YOU_HAVE_SHROUD`), which targeting and the host read. **Player protection** from everything a resolved effect gives is `EffectKind::PlayerProtectionFromEverything` (CR 702.16j), and from a player `EffectKind::PlayerProtectionFromPlayer(player)` (CR 702.16k, Guardian Archon); a permanent's static protection of players is `CardDef::player_protection`, a `PlayerProtectionRule` of which players have it (`applies`) and what it is from (`apply`, the function a static ability giving a permanent the same protection has, so any quality of CR 702.16a works for a player): `cantrip_mechanics::protection::YOU_HAVE_PROTECTION_FROM_EACH_OPPONENT` (CR 702.16k), `YOU_HAVE_PROTECTION_FROM_THE_CHOSEN_CARD_TYPE`. "You and creatures you control have protection from the chosen card type" is the latter beside a `static_ability(Layer::Ability, .., protection::from_chosen_card_type_apply, ..)`. Damage prevention (and its ordering, CR 616.1) and enchanting (CR 702.16c) ask `layers::player_protection` of the source, targeting asks the same in `layers::can_target`, and the host shows it. **"As this enters, choose a card type"** (CR 614.12a, 607.2d) is `choose::option_as_enters(g, entering, &CARD, 0..CardType::WORDS.len() as u8)` with `labels: CardType::WORDS` (every card type of CR 205.2a), read with `choose::chosen_card_type`, or `chosen_card_type_in_layers` in a static ability. **Hexproof from [quality]** (CR 702.11d) printed on a card is
   `CardDef.hexproof_from` (`HexproofFrom::color(Color::Black)`, `HexproofFrom::MONOCOLORED`, card types with
-  `HexproofFrom::card_type`; a color in it is a word of the text, CR 612.2); given by a static ability it is
+  `HexproofFrom::card_type`; a color in it is a word of the text, CR 612.2; `HexproofFrom::ABILITIES`, "from activated and triggered abilities"); given by a static ability it is
   `cantrip_mechanics::hexproof_from::gives::<Q>`; given by a resolved effect, `EffectKind::HexproofFrom(qualities)` (Mondo Gecko). The core judges it
   as a target is chosen, loses it with hexproof (CR 702.11e) and the host shows a granted one on the card.
   **"Can't be the target of [quality] spells or abilities ..."** on a permanent (Thrun, Breaker of Silence) is a

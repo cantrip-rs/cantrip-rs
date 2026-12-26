@@ -10,7 +10,7 @@ use crate::activate::{activation_available, granted_by, ability_text, ability_wo
 use crate::cast::announce::{at_least_x, x_only_zero};
 use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
-use crate::cast::cost::{cast_changes, cost_addition_sources, phyrexian_with_life, cast_parts, CastParts, change_total, cost_changers, deltas, life_for_mana_value};
+use crate::cast::cost::{cast_changes, cost_addition_sources, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value};
 use crate::cast::payable::{cast_looks_covered, LooksCast, raised_x, spell_may_tap, x_available, x_payable};
 use crate::cast::as_cast::as_though_flash;
 use crate::permissions::{flash_cost_needed, judging_cast};
@@ -190,6 +190,7 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
     }
     advice.with(|cx| {
         let _face_up = layers::judged_face_up(cx.s(), card);
+        let _way = judged_way(cx.s(), card, own_way(option));
         let other = |cost: &Cost| can_pay_other_now(cx, &Asker::spell(card, player), cost, Judged::Cast, Some(CostFor::Spell));
         if !other(&parts.way) || !parts.owed.iter().all(other) {
             return false;
@@ -416,6 +417,7 @@ impl<'g> Advice<'g> {
         let fresh = || {
             let copy = advice_game(self.game);
             copy.state.judged_face_up.set(None);
+            copy.state.judged_way.set(None);
             copy
         };
         match self.copy.try_borrow_mut() {
@@ -478,6 +480,12 @@ fn activation_option_costs(advice: &Advice, player: PlayerId, option: &ActionOpt
     costs
 }
 
+/// The way of the card's own that the cast `option` is made by (`WayDef`, CR 118.9), for what the card says of that way's cost
+/// (`judged_way`): none where another object's alternative cost is paid instead.
+fn own_way(option: &ActionOption) -> u8 {
+    if option.paid_by.is_some() { 0 } else { option.index }
+}
+
 /// `option_costs` of a cast (CR 601.2): what it pays whatever is announced, from what the option is made by as `cast` pays
 /// it (`cast_parts`) - the life of the cost of its way (Snuff Out's "Pay 4 life", an alternative cost another object
 /// gives), life equal to the mana value a permission names (Bolas's Citadel), what every cast owes besides (Fumarole's
@@ -500,6 +508,7 @@ fn cast_option_costs(advice: &Advice, player: PlayerId, option: &ActionOption, c
     let announced = targets_with_cast(game.cards, def) && option.targets_required == 1 && !option.target_candidates.is_empty();
     costs.life = advice.with(|cx| {
         let _face_up = layers::judged_face_up(cx.s(), card);
+        let _way = judged_way(cx.s(), card, own_way(option));
         // Each total with the cost's own life and what the changes add: the life the cast pays.
         let total = |targets: &[Target]| {
             let (mana, added) = change_total(cx, advice.sources(), player, Costed::Spell(card), base, face, targets);
@@ -799,6 +808,7 @@ pub fn cast_total(advice: &Advice, player: PlayerId, option: &ActionOption) -> O
     }
     let (total, life) = advice.with(|cx| {
         let _face_up = layers::judged_face_up(cx.s(), card);
+        let _way = judged_way(cx.s(), card, own_way(option));
         change_total(cx, advice.sources(), player, Costed::Spell(card), base, face, &[])
     });
     // `cast_total` says the life the changes add (its callers read it so); `option_costs` says the whole life paid.

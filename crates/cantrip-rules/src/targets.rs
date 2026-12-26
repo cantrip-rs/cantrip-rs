@@ -338,6 +338,17 @@ pub(crate) fn enough_together(q: &dyn Query, asker: &Asker, together: &Option<Pa
         && (together.is_none() || least == 0 || select::first_targets(q, together.as_ref(), asker.controller, asker.source, candidates, least as usize).is_some())
 }
 
+/// Whether a target can still be chosen for each of the slots `rest` after the targets `earlier` (CR 601.2c, 603.3d). A slot that is
+/// not of exactly one target of the controller's own choice ends the search, taken as possible: it is judged as it is asked.
+pub(crate) fn rest_can_be_chosen(rest: &[(TargetSpec, Option<PlayerId>, u8)], kicked: u32, counted: u32, earlier: &[Target], candidates: &dyn Fn(&TargetSpec, &[Target], Option<PlayerId>) -> Vec<Target>) -> bool {
+    let Some(((spec, slot_player, _), rest)) = rest.split_first() else { return true };
+    let spec = spec.when_paid(kicked);
+    if spec.bounds(counted) != (1, 1) || spec.opponent_chooses {
+        return true;
+    }
+    candidates(&spec, earlier, *slot_player).into_iter().any(|t| rest_can_be_chosen(rest, kicked, counted, &[earlier, &[t]].concat(), candidates))
+}
+
 /// How many times the optional additional cost of a spell as announced was paid, as `TargetSpec::when_paid` reads it: the
 /// times kicked (CR 702.33a), or 1 if its `optional_cost` was paid (bargained, CR 702.166a).
 pub(crate) fn optional_cost_paid(item: &StackItem) -> u32 {

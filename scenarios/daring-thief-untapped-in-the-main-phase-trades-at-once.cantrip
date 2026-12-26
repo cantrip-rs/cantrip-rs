@@ -1,0 +1,50 @@
+# Daring Thief, inspired: any untapping of it triggers the exchange, not the untap step alone (CR 603.2, 701.26b). It attacks on turn 3, and
+# in the second main phase Pestermite's trigger untaps it: Bot1 then gives the Pestermite for Bot2's Memnite, a creature for a creature.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Daring Thief
+Pestermite
+Island x13
+
+[Bot2 Deck]
+Memnite
+Forest x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Daring Thief.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Daring Thief > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Pestermite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Daring Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Target(Bot1.Battlefield.Pestermite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Daring Thief; Memnite
+Bot2.Battlefield = Pestermite
+Bot1.Battlefield.Daring Thief.Tapped = false
+Bot2.Life = 18

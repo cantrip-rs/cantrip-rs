@@ -1,0 +1,68 @@
+# Shifting Loyalties: "Exchange control of two target permanents that share a card type." Kindred is a card type (CR 205.2a), so
+# Bitterblossom (Kindred Enchantment) and Firdoch Core (Kindred Artifact) share one, while a Gleemox and a Forest share none and can't be the
+# two targets (CR 601.2c). The exchange has no duration (CR 701.12b, 611.2a): on turn 4 Bitterblossom, now Bot2's, costs Bot2 the life
+# and gives Bot2 the Faerie.
+# One target is refused, and so are three (CR 601.2c).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Bitterblossom
+Shifting Loyalties
+Island x13
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Firdoch Core
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Bitterblossom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Firdoch Core.Cast
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Shifting Loyalties.Cast
+! Bot1.Target(Bot1.Battlefield.Gleemox#1; Bot2.Battlefield.Forest)
+! Bot1.Target(Count: 1)
+! Bot1.Target(Count: 3)
+Bot1.Target(Bot1.Battlefield.Bitterblossom; Bot2.Battlefield.Firdoch Core)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Bitterblossom.Types = Kindred; Enchantment
+? Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact
+[T4 Bot2.Main1]
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Shifting Loyalties
+Bot1.Battlefield.Firdoch Core.Tapped = false
+Bot2.Battlefield.Faerie Rogue Token.Power = 1

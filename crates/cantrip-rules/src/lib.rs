@@ -407,6 +407,12 @@ mod spells_cant_be_countered_tests;
 #[cfg(test)]
 mod ward_words_tests;
 #[cfg(test)]
+mod still_resolves_tests;
+#[cfg(test)]
+mod trigger_targets_ahead_tests;
+#[cfg(test)]
+mod hexproof_from_abilities_tests;
+#[cfg(test)]
 mod player_hexproof_from_tests;
 #[cfg(test)]
 mod player_protection_tests;
@@ -551,6 +557,8 @@ mod commander_tests;
 mod command_zone_tests;
 #[cfg(test)]
 mod command_zone_cost_tests;
+#[cfg(test)]
+mod way_cost_change_tests;
 mod validate;
 
 use cantrip_api::*;

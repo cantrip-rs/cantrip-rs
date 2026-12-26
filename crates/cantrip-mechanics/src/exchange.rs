@@ -1,4 +1,5 @@
-//! Exchange (CR 701.12): the keyword action, for life totals (CR 701.12c) and for control of two targets (CR 701.12b).
+//! Exchange (CR 701.12): the keyword action, for life totals (CR 701.12c) and for control of permanents and spells
+//! (CR 701.12b).
 
 use cantrip_api::*;
 
@@ -56,6 +57,93 @@ pub fn life_total_with_value(g: &mut dyn Game, player: PlayerId, object: ObjectI
         Stat::Toughness => EffectKind::SetToughness(before),
     };
     g.add_effect(object, object, kind, Duration::Indefinite);
+    true
+}
+
+/// "Exchange control of this [permanent] and target [permanent]" (CR 701.12a-b): `item`'s source and its first target. With the
+/// source gone, or no legal target, none of it happens. Whether they were exchanged, for an "if you do" or "if you don't".
+/// `control_of_this_and_target` is the whole instruction; Gilded Drake, Volatile Stormdrake and Conjured Currency read the answer or ask first.
+pub fn this_for_target(g: &mut dyn Game, item: &StackItem) -> bool {
+    crate::targets::object(g, item, 0).is_some_and(|target| g.exchange_control(item.object, item.object, target))
+}
+
+/// "Exchange control of this [permanent] and target [permanent]" as the whole effect of an ability (`this_for_target`). Avarice Totem,
+/// Eyes Everywhere and Phyrexian Infiltrator print it.
+pub fn control_of_this_and_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_for_target(g, item);
+    Ok(())
+}
+
+const EXCHANGE: Question = Question::new("Exchange", "exchange control of those permanents?", "Chosen as the ability resolves", "Exchange", "Don't");
+
+/// "You may exchange control of [target A] and [target B]" (CR 701.12a-b, 608.2d): `control_of_two_targets`, its controller choosing as the
+/// ability resolves. Nothing is asked with a target illegal or both controlled by one player, as no exchange could be made. Kitsune,
+/// Dragon's Daughter, Chromeshell Crab, Daring Thief, Puca's Mischief, Spawnbroker and The Trickster-God's Heist print it.
+pub fn may_exchange_control_of_two_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let (Some(first), Some(second)) = (crate::targets::object(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
+    if g.controller(first) != g.controller(second) && crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&EXCHANGE))? {
+        g.exchange_control(item.object, first, second);
+    }
+    Ok(())
+}
+
+/// "You may exchange control of this [permanent] and target [permanent]" (CR 701.12a-b, 608.2d): `control_of_this_and_target`, its
+/// controller choosing as the ability resolves. Nothing is asked once the source has left the battlefield or the target is illegal.
+/// Conjured Currency prints it.
+pub fn may_exchange_control_of_this_and_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if is_live(g, item.object)
+        && g.is_on_battlefield(item.object)
+        && crate::targets::object(g, item, 0).is_some()
+        && crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&EXCHANGE))?
+    {
+        this_for_target(g, item);
+    }
+    Ok(())
+}
+
+/// Who controls a spell on the stack (CR 112.2), if `id` is one.
+pub fn spell_controller(q: &dyn Query, id: ObjectId) -> Option<PlayerId> {
+    q.state().stack.iter().find(|i| i.kind == StackKind::Spell && i.object == id).map(|i| i.controller)
+}
+
+/// Control of `spell`, on the stack, and of `permanent` are exchanged by an effect of `source` (CR 701.12a-b, 112.2): the spell changes
+/// hands on the stack, and the permanent by an effect of control with no end (CR 613.1b). All or nothing: with the spell or the
+/// permanent gone, both controlled by one player, or a player who can't gain control of the permanent (CR 101.2), nothing
+/// changes hands. Whether it happened. Sudden Substitution and Perplexing Chimera print it.
+pub fn spell_and_permanent(g: &mut dyn Game, source: ObjectId, spell: ObjectId, permanent: ObjectId) -> bool {
+    if !is_live(g, permanent) || !g.is_on_battlefield(permanent) {
+        return false;
+    }
+    let Some(spell_by) = spell_controller(g, spell) else { return false };
+    let permanent_by = g.controller(permanent);
+    if spell_by == permanent_by || g.cant_gain_control(spell_by, permanent) {
+        return false;
+    }
+    // One exchange (CR 701.12a).
+    instruction(g, |g| {
+        g.change_controller(spell, permanent_by);
+        g.add_effect(source, permanent, EffectKind::Control(spell_by), Duration::Indefinite);
+    });
+    true
+}
+
+/// "Those players exchange control of those [permanents]" (CR 701.12a-b) for several at once: every one of `from_a` goes to `b` and every one of
+/// `from_b` to `a`, in one simultaneous event with no end. All or nothing: if one of them isn't on the battlefield under the
+/// control of the player it is given by, or can't be controlled by the player it goes to (CR 101.2), nothing changes hands.
+/// Whether it happened. Cultural Exchange prints it.
+pub fn control_of_groups(g: &mut dyn Game, source: ObjectId, (a, from_a): (PlayerId, &[ObjectId]), (b, from_b): (PlayerId, &[ObjectId])) -> bool {
+    let given: Vec<(ObjectId, PlayerId, PlayerId)> = from_a.iter().map(|&id| (id, a, b)).chain(from_b.iter().map(|&id| (id, b, a))).collect();
+    if a == b || !given.iter().all(|&(id, from, to)| is_live(g, id) && g.is_on_battlefield(id) && g.controller(id) == from && !g.cant_gain_control(to, id)) {
+        return false;
+    }
+    let _ = g.one_instruction(&mut |g| {
+        g.settle_once(&mut |g| {
+            for &(id, _, to) in &given {
+                g.add_effect(source, id, EffectKind::Control(to), Duration::Indefinite);
+            }
+        });
+        Ok(())
+    });
     true
 }
 

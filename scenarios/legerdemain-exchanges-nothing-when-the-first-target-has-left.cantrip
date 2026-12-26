@@ -1,0 +1,39 @@
+# Legerdemain with its first target gone: Bot2 sacrifices the Black Lotus in response. The exchange can't be completed, and the second target has
+# nothing left to share a type with (CR 608.2b, 701.12a): Bot1 keeps its Memnite.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Legerdemain
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Forest x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Legerdemain.Cast
+Bot1.Target(Bot2.Battlefield.Black Lotus)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite
+Bot2.Battlefield =

@@ -1,0 +1,6 @@
+{
+  "name": "Role Reversal",
+  "manaCost": "{U}{U}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exchange control of two target permanents that share a permanent type."
+}

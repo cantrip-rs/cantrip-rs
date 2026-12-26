@@ -1,0 +1,47 @@
+# Avarice Totem's ability with the Totem itself gone: Bot2 destroys it with Naturalize in response, so the exchange can't be completed and
+# no part of it occurs (CR 701.12a): Bot2 keeps its Memnite.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Avarice Totem
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Memnite
+Naturalize
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Avarice Totem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Avarice Totem.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Avarice Totem)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Avarice Totem
+Bot2.Battlefield = Gleemox; Gleemox; Memnite

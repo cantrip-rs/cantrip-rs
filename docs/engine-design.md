@@ -3085,7 +3085,9 @@ asked once the targets and X are announced (CR 601.2f): "can't reduce the mana i
 (`CostDelta::less_to_one`, Forensic Gadgeteer, Zirda) is a change like any other. A land play has no cost and no change
 applies to it. A card's own changes ("this spell costs {1} less to cast ...", `CardDef::own_cost_changes`) are asked only
 as it is cast (`Costed::Spell`, however it is cast), never for an ability of it or of its permanent (CR 602.2b) nor for a
-special action; an ability's own ("this ability costs {1} less to activate ...": channel) is that ability's
+special action; what it says of one of its ways alone ("this spell costs {X} less to cast this way", `WayDef::cost_change`)
+only as it is cast that way - the stack item's way, or for a card not yet cast the one advice judges it by
+(`GameState::judged_way`); an ability's own ("this ability costs {1} less to activate ...": channel) is that ability's
 (`ActivatedDef::cost_change`), asked only as it is activated.
 
 **On the wire** the host numbers each option of a question (`ActionOptionMessage::OptionId`, from 1) and the client echoes
@@ -3240,7 +3242,8 @@ word in it changes with the text, CR 612.2); a static ability gives it in layer 
 `layers::can_target` refuses a source with one of the qualities - a spell, or an
 ability's source, as it is now - controlled by an opponent of the permanent's controller, unless a targeting rule lets
 hexproof be ignored; losing hexproof (Shadowspear) or all abilities loses it (CR 702.11e). Knight of Grace, Knight of
-Malice, Sphinx of the Guildpact, General Ferrous Rokiric and Dragonfire Blade have it. A resolved effect gives it to a
+Malice, Sphinx of the Guildpact, General Ferrous Rokiric and Dragonfire Blade have it. "Hexproof from activated and
+triggered abilities" (Volatile Stormdrake) is the bit `HexproofFrom::ABILITIES`, asked of what targets it and not of the source. A resolved effect gives it to a
 permanent in layer 6 (`EffectKind::HexproofFrom`: Mondo Gecko, Skrelv). A player's hexproof from a quality is a resolved
 effect about the player (`EffectKind::PlayerHexproofFrom`, CR 702.11c-d: Veil of Summer's "you ... gain hexproof from blue
 and from black until end of turn", its colors the words of its text, CR 612.2): `can_target` refuses an opponent's spell

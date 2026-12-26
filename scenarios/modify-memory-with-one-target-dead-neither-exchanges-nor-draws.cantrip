@@ -1,0 +1,54 @@
+# Modify Memory among three players: Bot1 has no creature and targets Bot2's Memnite and Bot3's Ornithopter.
+# Bot3 kills its own Ornithopter with Lightning Bolt in response: the exchange can't be completed (CR 701.12a), and with
+# that target illegal nothing is known of who controls it, so Bot1 draws nothing (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Modify Memory
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x18
+
+[Bot3 Deck]
+Mountain
+Ornithopter
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Modify Memory.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot3.Battlefield.Ornithopter)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Battlefield = Island; Memnite
+Bot3.Battlefield = Mountain

@@ -113,6 +113,7 @@ impl GameState {
             static_sources: _,
             judged_face_up: _,
             judged_as: _,
+            judged_way: _,
             judged_entering: _,
             moving_together: _,
             settle_held: _,

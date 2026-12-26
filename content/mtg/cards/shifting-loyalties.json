@@ -1,0 +1,6 @@
+{
+  "name": "Shifting Loyalties",
+  "manaCost": "{5}{U}",
+  "type": "Sorcery",
+  "oracleText": "Exchange control of two target permanents that share a card type. (Artifact, creature, enchantment, land, and planeswalker are card types.)"
+}

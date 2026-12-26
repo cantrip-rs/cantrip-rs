@@ -1,0 +1,37 @@
+# Gilded Drake killed with its trigger on the stack: there is nothing to give, so Bot2 keeps the Memnite (CR 701.12a) and the Drake is
+# where it died.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gilded Drake
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Lightning Bolt
+Forest x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Gilded Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gilded Drake)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox
+Bot1.Graveyard = Gilded Drake
+Bot2.Battlefield = Gleemox; Memnite
