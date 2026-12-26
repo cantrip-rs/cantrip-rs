@@ -1,0 +1,42 @@
+# Sorin Markov's -7, with the 8 loyalty Doubling Season gave him: Bot1 controls Bot2 during Bot2's next turn (CR 724.1), turn 2, and no longer on turn 4.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Sorin Markov
+Plains x1
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin Markov.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin Markov.Activate(Bot2; Ability: You control target player)
+Bot1.Pass
+Bot2.Pass
+? Bot2.NextTurnControlledBy = Bot1
+? Bot2.ControlledBy = (absent)
+[T2 Bot2.Main1]
+? Bot2.ControlledBy = Bot1
+? Bot2.NextTurnControlledBy = (absent)
+[T3 Bot1.Main1]
+? Bot2.ControlledBy = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.ControlledBy = (absent)
+Bot1.Battlefield.Sorin Markov.Counters.Loyalty = 1

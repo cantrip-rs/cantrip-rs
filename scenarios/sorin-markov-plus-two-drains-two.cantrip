@@ -1,0 +1,44 @@
+# Sorin Markov's +2: 2 damage to any target and you gain 2 life. Turn 1 the target is Bot2, turn 3 its Hill Giant.
+
+[Bot1 Deck]
+Black Lotus x2
+Sorin Markov
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x4
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin Markov.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin Markov.Activate(Bot2; Ability: 2 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sorin Markov.Activate(Bot2.Battlefield.Hill Giant; Ability: 2 damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 18
+Bot2.Battlefield.Hill Giant.Damage = 2
+Bot1.Battlefield.Sorin Markov.Counters.Loyalty = 8
