@@ -1,0 +1,47 @@
+# Murasa Sproutling cast with its kicker {1}{G}, five mana in all. Bot1's graveyard holds Field Research and Might of Murasa,
+# which have kicker, and Careful Study, which doesn't; Bot2's holds Jilt, which has it. The enters trigger can't take Careful
+# Study or Bot2's Jilt. It takes Field Research, which returns to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Careful Study
+Murasa Sproutling
+Island x2
+Field Research
+Might of Murasa
+Island x20
+
+[Bot2 Deck]
+Jilt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Field Research; Might of Murasa)
+[T2 Bot2.Main1]
+Bot2.Discard(Jilt)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Murasa Sproutling.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Careful Study)
+! Bot1.Target(Bot2.Graveyard.Jilt)
+Bot1.Target(Bot1.Graveyard.Field Research)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Field Research; Island; Island; Island
+Bot1.Graveyard = Black Lotus; Careful Study; Might of Murasa
+Bot2.Graveyard = Jilt
