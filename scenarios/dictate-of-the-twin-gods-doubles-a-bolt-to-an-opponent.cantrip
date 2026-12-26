@@ -1,0 +1,44 @@
+# Dictate of the Twin Gods: "If a source would deal damage to a permanent or player, it deals double that damage to that permanent or
+# player instead." Dictate is flashed in on Bot2's turn 2 (Black Lotus red x3, Mox Ruby, Mox Sapphire). Lightning Bolt's 3 damage to Bot2 on
+# turn 3 is doubled to 6, not 4 as "plus one" would give: Bot2 goes 20 to 14.
+
+[Bot1 Deck]
+Black Lotus
+Dictate of the Twin Gods
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dictate of the Twin Gods.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20

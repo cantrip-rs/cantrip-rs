@@ -1,0 +1,40 @@
+# Dictate of the Twin Gods doubles damage from any source once it is divided: Bot2's Arc Trail deals 2 to Bot1 and 1 to Bot2's own
+# Phyrexian Walker (0/3), so 4 and 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Dictate of the Twin Gods
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Arc Trail
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dictate of the Twin Gods.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Arc Trail.Cast
+Bot2.Target(Bot1)
+Bot2.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
