@@ -1,0 +1,56 @@
+# Crystal Carapace grants ward {2} (CR 702.21a): Bot2's Lightning Bolt at Bot1's 5/5 Grizzly Bears is countered when Bot2 declines to pay {2}; Bears takes no damage.
+[Bot1 Deck]
+Forest
+Grizzly Bears
+Crystal Carapace
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Crystal Carapace.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Decline
+Bot1.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.Grizzly Bears.Damage = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Crystal Carapace.AttachedTo = Grizzly Bears
