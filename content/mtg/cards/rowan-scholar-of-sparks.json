@@ -1,0 +1,14 @@
+{
+  "name": "Rowan, Scholar of Sparks",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Planeswalker — Rowan",
+  "loyalty": 2,
+  "oracleText": "Instant and sorcery spells you cast cost {1} less to cast.\n+1: Rowan deals 1 damage to each opponent. If you've drawn three or more cards this turn, she deals 3 damage to each opponent instead.\n−4: You get an emblem with \"Whenever you cast an instant or sorcery spell, you may pay {2}. If you do, copy that spell. You may choose new targets for the copy.\"",
+  "backFace": {
+    "name": "Will, Scholar of Frost",
+    "manaCost": "{4}{U}",
+    "type": "Legendary Planeswalker — Will",
+    "loyalty": 4,
+    "oracleText": "Instant and sorcery spells you cast cost {1} less to cast.\n+1: Up to one target creature has base power and toughness 0/2 until your next turn.\n−3: Draw two cards.\n−7: Exile up to five target permanents. For each permanent exiled this way, its controller creates a 4/4 blue and red Elemental creature token."
+  }
+}

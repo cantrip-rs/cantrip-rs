@@ -1,0 +1,21 @@
+# -3: Bot1 draws two cards.
+
+[Bot1 Deck]
+Black Lotus x2
+Rowan, Scholar of Sparks
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Rowan, Scholar of Sparks.Cast(Ability: back face)
+Bot1.Battlefield.Will, Scholar of Frost.Activate(Ability: Draw two cards)
+
+[Expect]
+Bot1.Battlefield.Will, Scholar of Frost.Counters.Loyalty = 1
+Bot1.Hand.Count = 6
