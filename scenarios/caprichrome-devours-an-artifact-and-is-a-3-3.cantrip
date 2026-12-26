@@ -1,0 +1,40 @@
+# Caprichrome devour artifact 1 (CR 702.82a): as it enters Bot1 sacrifices Mox Ruby, an artifact, and it enters with one
+# +1/+1 counter. Mox Emerald is an artifact too and is not chosen, so it stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Plains
+Caprichrome
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Caprichrome.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Caprichrome.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Caprichrome.Power = 3
+Bot1.Battlefield.Caprichrome.Toughness = 3
+Bot1.Battlefield.Mox Ruby = (absent)
+Bot1.Graveyard = Mox Ruby

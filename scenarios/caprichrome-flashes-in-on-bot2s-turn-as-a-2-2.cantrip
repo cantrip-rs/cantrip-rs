@@ -1,0 +1,47 @@
+# Caprichrome (flash, {3}{W}) cast on turn 2, Bot2's, with four mana from Forest, Mox Emerald, Mox Ruby and Mox Pearl. The three Moxen are
+# artifacts it could devour (CR 702.82c); Bot1 sacrifices none, so it enters as a 2/2 without counters. Bot2's Memnite is not Bot1's to
+# devour and stays.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Caprichrome
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+? Stack = Memnite
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Caprichrome.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Caprichrome.Power = 2
+Bot1.Battlefield.Caprichrome.Toughness = 2
+Bot1.Battlefield.Caprichrome.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
