@@ -1,0 +1,11 @@
+{
+  "name": "Avalanche Riders",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Nomad",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nEcho {3}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, destroy target land.",
+  "keywords": [
+    "Haste"
+  ]
+}

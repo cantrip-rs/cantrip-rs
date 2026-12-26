@@ -1,0 +1,50 @@
+# Avalanche Riders: "Echo {3}{R}" (CR 702.30a). Cast on turn 3, destroying Bot2's Island, so Bot1 keeps its Mountain. At Bot1's turn 5 upkeep three mana
+# with a red one among them are refused; a fourth makes the echo payable and the Riders stay. At the turn 7 upkeep echo doesn't trigger again.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Emerald
+Avalanche Riders
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Avalanche Riders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Island
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+? Turn = 5
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Avalanche Riders.Power = 2
