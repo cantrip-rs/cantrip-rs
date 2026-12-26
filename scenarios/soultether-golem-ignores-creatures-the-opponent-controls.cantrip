@@ -1,0 +1,39 @@
+# Soultether Golem (vanishing 1, "whenever another creature YOU control enters"): Bot2's creature entering does not add a counter. Bot1
+# casts the Golem on turn 1 with one time counter. On turn 2 Bot2 plays a Forest and casts Llanowar Elves with it; the Golem still has
+# one counter. Bot1's turn-3 upkeep takes that last counter and the Golem is sacrificed; Bot2's Elves remain.
+
+[Bot1 Deck]
+Black Lotus
+Soultether Golem
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Soultether Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soultether Golem.Counters.Time = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Soultether Golem.Counters.Time = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard = Soultether Golem; Black Lotus
+Bot2.Battlefield = Forest; Llanowar Elves

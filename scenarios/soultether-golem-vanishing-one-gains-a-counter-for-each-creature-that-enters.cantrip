@@ -1,0 +1,42 @@
+# Soultether Golem, {2} 3/3, vanishing 1 (CR 702.63a), and "Whenever another creature you control enters, put a time counter on this
+# creature." Cast on turn 1 with Black Lotus (GGG): the Golem costs {2} and Llanowar Elves {G}. It enters with one time counter; the
+# Elves entering makes its trigger go on the stack, and it resolves to make the Golem two. Bot1's turn-3 upkeep takes one (1 left), and
+# its turn-5 upkeep takes the last one, so the Golem is sacrificed then. The Elves stay.
+
+[Bot1 Deck]
+Black Lotus
+Soultether Golem
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Soultether Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soultether Golem.Counters.Time = 1
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Soultether Golem.Counters.Time = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Soultether Golem.Counters.Time = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Soultether Golem.Counters.Time = 1
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Llanowar Elves
+Bot1.Graveyard = Soultether Golem; Black Lotus
