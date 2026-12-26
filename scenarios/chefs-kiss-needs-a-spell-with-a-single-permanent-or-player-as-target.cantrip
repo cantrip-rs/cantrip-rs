@@ -1,0 +1,73 @@
+# On the stack, all Bot2's: Prodigal Sorcerer's ability aimed at Bot1 (no spell), Run Away Together aimed at two creatures, Opt aimed
+# at nothing, Lightning Bolt aimed at Bot1, Red Elemental Blast aimed at Opt (a spell), and Ancestral Recall aimed at Bot2. Only the
+# Bolt and the Recall may be taken. Bot1 takes the Recall: Bot2 is the only new target there is for it and its copy.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Chef's Kiss
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Run Away Together
+Opt
+Lightning Bolt
+Red Elemental Blast
+Ancestral Recall
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Run Away Together.Cast
+Bot2.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Prodigal Sorcerer)
+Bot2.Hand.Opt.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Red Elemental Blast.Cast
+Bot2.Modes(1)
+Bot2.Target(Opt)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+? Stack.Count = 6
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Chef's Kiss.Cast(Stack.Prodigal Sorcerer)
+! Bot1.Hand.Chef's Kiss.Cast(Stack.Run Away Together)
+! Bot1.Hand.Chef's Kiss.Cast(Stack.Opt)
+! Bot1.Hand.Chef's Kiss.Cast(Stack.Red Elemental Blast)
+Bot1.Hand.Chef's Kiss.Cast(Stack.Ancestral Recall)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 7
+? Stack.Ancestral Recall#1.Controller = Bot1
+? Stack.Ancestral Recall#2.Controller = Bot1
+? Bot2.Hand.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 3
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 6
+? Stack.Count = 5
+? Bot1.Graveyard = Chef's Kiss; Black Lotus
+
+[Expect]
+Bot1.Graveyard = Chef's Kiss; Black Lotus

@@ -1,0 +1,38 @@
+# Murder needs a creature, and Bot1's Memnite is the only one: with no legal new target the spell and its copy stay aimed at it
+# (CR 115.7). The copy destroys Memnite and Murder itself then does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Chef's Kiss
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chef's Kiss.Cast(Stack.Murder)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Stack.Murder#1.Controller = Bot1
+? Stack.Murder#2.Controller = Bot1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Chef's Kiss; Black Lotus
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Murder; Black Lotus
+Bot1.Battlefield.Count = 0
