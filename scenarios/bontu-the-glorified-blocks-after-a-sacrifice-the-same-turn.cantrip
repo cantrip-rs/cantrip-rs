@@ -1,0 +1,49 @@
+# Bontu the Glorified on turn 4: Bot1 sacrifices Ornithopter to its ability on Bot2's turn, so a creature died under Bot1's
+# control this turn and Bontu may block (CR 509.1b). It kills Bot2's Memnite; Bot1 keeps the life it gained.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Bontu the Glorified
+Ornithopter
+Mox Jet
+Island x2
+Mountain
+Forest
+Island x11
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bontu the Glorified.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bontu the Glorified.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Bontu the Glorified > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 21
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Bontu the Glorified.Damage = 1

@@ -1,0 +1,50 @@
+# Bontu the Glorified on turn 3: one Swamp does not pay {1}{B}; with Mox Jet Bot1 pays it and sacrifices Memnite, the only other
+# creature it controls. Scry 1 sends Forest to the bottom, Bot2 loses 1 life and Bot1 gains 1 (CR 701.22a, 119.3). A creature died
+# under Bot1's control this turn, so Bontu may attack, and deals 4.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Bontu the Glorified
+Memnite
+Mox Jet
+Island x2
+Island
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bontu the Glorified.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Bontu the Glorified.Activate(Cost: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bontu the Glorified.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+! Bot1.Arrange
+? Bot2.Life = 19
+? Bot1.Life = 21
+Bot1.Attack(Bontu the Glorified > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot1.Life = 21
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Library.Top = Plains
