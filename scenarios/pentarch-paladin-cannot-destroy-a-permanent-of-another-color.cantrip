@@ -1,0 +1,48 @@
+# Pentarch Paladin chooses blue as it enters. No permanent on the battlefield is blue (Bot2's Savannah Lions is white and Pentarch
+# Paladin is white), so on turn 3 its ability has no legal target and cannot be activated; the Lions survives with power 2.
+[Bot1 Deck]
+Pentarch Paladin
+Black Lotus
+Mox Pearl x2
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Pentarch Paladin.Cast
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Pentarch Paladin.ChosenColor = Blue
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Pentarch Paladin.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Pentarch Paladin.Tapped = false

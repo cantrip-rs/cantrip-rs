@@ -1,0 +1,48 @@
+# Pentarch Paladin chose white. On turn 3 its ability targets Bot2's white Savannah Lions, and Bot2 answers with Thoughtlace, which makes the Lions blue.
+# As the ability resolves its target is no longer of the chosen color, so it does nothing (CR 608.2b) and the Lions stay.
+
+[Bot1 Deck]
+Pentarch Paladin
+Black Lotus
+Mox Pearl x2
+Plains x16
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Mox Sapphire
+Thoughtlace
+Plains x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Pentarch Paladin.Cast
+Bot1.Colors(White)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Pentarch Paladin.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Thoughtlace.Cast(Bot2.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Savannah Lions.Colors = Blue
+Bot1.Battlefield.Pentarch Paladin.Tapped = true

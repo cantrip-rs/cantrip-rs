@@ -1,0 +1,55 @@
+# Pentarch Paladin (3/3, flanking) chose white as it entered. On turn 3 its {W}{W}, {T} ability targets Bot2's white Savannah Lions;
+# Bot1 then burns the Paladin with Lightning Bolt while the ability is on the stack. The Paladin is gone before the ability resolves.
+# The ability exists independently of its source (CR 113.7a), so the chosen colour is still used and the Lions are destroyed.
+[Bot1 Deck]
+Pentarch Paladin
+Black Lotus
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pentarch Paladin.Cast
+Bot1.Colors(White)
+? Bot1.Battlefield.Pentarch Paladin.ChosenColor = White
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Pentarch Paladin.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pentarch Paladin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pentarch Paladin = (absent)
+Bot2.Battlefield.Savannah Lions = (absent)
