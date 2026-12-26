@@ -1,0 +1,44 @@
+# Gods Willing: the same protection for Grizzly Bears, but scry 1 puts Ornithopter on the bottom, so Island is Bot1's top card.
+
+[Bot1 Deck]
+Black Lotus
+Gods Willing
+Forest
+Plains
+Grizzly Bears
+Lightning Bolt
+Island
+Mountain
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gods Willing.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Arrange( | Ornithopter)
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Gods Willing; Black Lotus
+Bot1.Library.Top = Island
