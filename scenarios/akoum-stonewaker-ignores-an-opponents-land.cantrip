@@ -1,0 +1,35 @@
+# Akoum Stonewaker's landfall is "a land you control": Bot2's Mountain entering on Bot2's turn 2 puts nothing on the stack and asks Bot1
+# nothing, though Bot1 has three untapped Moxen and the Lotus's red to pay {2}{R} (CR 603.2). No Elemental token appears.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Akoum Stonewaker
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Akoum Stonewaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Elemental Token = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Elemental Token = (absent)
+Bot1.Battlefield.Akoum Stonewaker.Power = 2
+Bot1.Life = 20

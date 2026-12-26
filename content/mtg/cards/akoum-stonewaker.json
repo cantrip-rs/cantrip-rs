@@ -1,0 +1,8 @@
+{
+  "name": "Akoum Stonewaker",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Landfall — Whenever a land you control enters, you may pay {2}{R}. If you do, create a 3/1 red Elemental creature token with trample and haste. Exile that token at the beginning of the next end step."
+}

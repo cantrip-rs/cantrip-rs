@@ -1,0 +1,45 @@
+# Akoum Stonewaker, {1}{R}, 2/1: "Landfall - Whenever a land you control enters, you may pay {2}{R}. If you do, create a 3/1 red
+# Elemental creature token with trample and haste. Exile that token at the beginning of the next end step." Bot1 casts it on turn 1
+# with Mox Ruby and Mox Emerald, then plays a Mountain and pays {2}{R} from the Mountain's red, Mox Pearl and Mox Jet, with no green
+# to spare. The 3/1 red trample haste token is there in Main 2 of that turn, and gone on Bot2's turn after the end step (CR 603.7, 603.7c).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Akoum Stonewaker
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akoum Stonewaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.PayCost
+? Bot1.Mana =
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Elemental Token.Power = 3
+? Bot1.Battlefield.Elemental Token.Toughness = 1
+? Bot1.Battlefield.Elemental Token.Colors = Red
+? Bot1.Battlefield.Elemental Token.Keywords = Haste; Trample
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Elemental Token = (absent)
+
+[Expect]
+Bot1.Battlefield.Elemental Token = (absent)
+Bot1.Battlefield.Akoum Stonewaker.Power = 2
+Bot1.Battlefield.Akoum Stonewaker.Toughness = 1
