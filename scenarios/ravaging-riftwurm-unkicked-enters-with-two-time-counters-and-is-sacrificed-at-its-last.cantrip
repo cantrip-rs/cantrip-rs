@@ -1,0 +1,35 @@
+# Ravaging Riftwurm, {1}{G}{G} 6/6, kicker {4}, vanishing 2 (CR 702.63a). Unkicked, cast on turn 1 for {1}{G}{G} from Black Lotus
+# (three green). It enters with two time counters and is a 6/6. One comes off at Bot1's turn-3 upkeep; the last comes off at turn-5
+# upkeep and it is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Ravaging Riftwurm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ravaging Riftwurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ravaging Riftwurm.Counters.Time = 2
+? Bot1.Battlefield.Ravaging Riftwurm.Power = 6
+? Bot1.Battlefield.Ravaging Riftwurm.Toughness = 6
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ravaging Riftwurm.Counters.Time = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ravaging Riftwurm.Counters.Time = 1
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Ravaging Riftwurm; Black Lotus

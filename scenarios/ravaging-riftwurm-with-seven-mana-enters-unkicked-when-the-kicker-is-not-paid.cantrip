@@ -1,0 +1,49 @@
+# Ravaging Riftwurm with seven mana available: Black Lotus (three green), Mox Emerald, Mox Jet, Mox Pearl and Mox Sapphire make seven, but the
+# cast does not pay the kicker, so it is an unkicked cast for {1}{G}{G} (CR 702.33a: kicker is optional). It enters with only its two
+# vanishing time counters and is a 6/6, with no extra counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Ravaging Riftwurm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ravaging Riftwurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ravaging Riftwurm.Counters.Time = 2
+? Bot1.Battlefield.Ravaging Riftwurm.Power = 6
+? Bot1.Battlefield.Ravaging Riftwurm.Toughness = 6
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ravaging Riftwurm.Counters.Time = 1
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Ravaging Riftwurm
+Bot1.Graveyard = Black Lotus
