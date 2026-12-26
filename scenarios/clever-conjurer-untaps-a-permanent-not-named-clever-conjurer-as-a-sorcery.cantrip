@@ -1,0 +1,63 @@
+# Clever Conjurer: "{T}: Untap target permanent not named Clever Conjurer. Activate only as a sorcery." On turn 3 it is refused in the upkeep and at
+# the beginning of combat (CR 602.5d). In the main phase it is refused itself, Bot2's Clever Conjurer and Bot2 as targets, then untaps
+# Bot2's Island. On turn 5 it untaps Bot1's own Mox Ruby.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Clever Conjurer
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Clever Conjurer
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clever Conjurer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Clever Conjurer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Clever Conjurer.Activate(Bot2.Battlefield.Island)
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Clever Conjurer.Activate(Bot2.Battlefield.Island)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Clever Conjurer.Activate(Bot1.Battlefield.Clever Conjurer)
+! Bot1.Battlefield.Clever Conjurer.Activate(Bot2.Battlefield.Clever Conjurer)
+! Bot1.Battlefield.Clever Conjurer.Activate(Bot2)
+? Bot2.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Clever Conjurer.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Clever Conjurer.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Clever Conjurer.Activate(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Clever Conjurer.Tapped = true

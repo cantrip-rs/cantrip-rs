@@ -1,0 +1,8 @@
+{
+  "name": "Clever Conjurer",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Gnome Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Mage Hand — {T}: Untap target permanent not named Clever Conjurer. Activate only as a sorcery."
+}
