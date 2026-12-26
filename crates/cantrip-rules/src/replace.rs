@@ -3059,7 +3059,7 @@ fn drop_replaced_arrival(before: &Proposal, after: &mut Proposal) {
 }
 
 /// What one effect does to the event, and nothing else: its `apply`, with the "you" it has (`apply` does this and the rest).
-/// For the outcomes an event could have (`mana_outcomes`), which do nothing to the game.
+/// For the outcomes an event could have (`mana_outcomes`, `redirects_all`), which do nothing to the game.
 fn reshape(cx: &Cx, c: &Candidate, proposal: &mut Proposal) {
     let _others = cx.others_text();
     match c.origin {
@@ -3074,7 +3074,7 @@ fn reshape(cx: &Cx, c: &Candidate, proposal: &mut Proposal) {
             let reads = WithWords::effect(cx, &e);
             (def.apply)(&reads, &asker, e.affected, proposal);
         }
-        // No other kind of effect applies to the mana a permanent produces.
+        // No other kind of effect applies to the mana a permanent produces, or has damage dealt to somebody else.
         _ => {}
     }
 }
@@ -4115,6 +4115,80 @@ impl Recipients<'_> {
     }
 }
 
+/// The damage as the effect `c` would have it dealt, to somebody else (CR 614.9), where it redirects all it applies to each time
+/// it does. None for a redirection of a number (`Numbered`), which leaves the rest, or of the next time, which takes the whole
+/// event at once as it is.
+fn redirects_all(cx: &Cx, c: Candidate, damage: &DamageEvent) -> Option<DamageEvent> {
+    if let Origin::Granted(timestamp) = c.origin
+        && granted(cx, timestamp).is_none_or(|(_, def)| def.counted || def.once)
+    {
+        return None;
+    }
+    let mut proposal = Proposal::Damage(*damage);
+    reshape(cx, &c, &mut proposal);
+    match proposal {
+        Proposal::Damage(after) if after.target != damage.target => Some(after),
+        _ => None,
+    }
+}
+
+/// What comes next of the damage dealt at once to one player and theirs, where redirections of all of it are about it
+/// (`redirection_first`).
+struct RedirectionFirst {
+    /// The damage it is about.
+    at: usize,
+    /// The effects that may come next. Of a question about the whole event some may not apply to the damage at `at` itself.
+    found: Vec<Candidate>,
+    /// The redirections of which the one chosen comes first wherever it applies. Empty where none is to be chosen.
+    rivals: Vec<Candidate>,
+}
+
+/// All the damage dealt at once is one event, and its player chooses once which redirection of it comes first (CR 616.1): "all
+/// damage that would be dealt at once to you and/or permanents you control is dealt to one of the chosen permanents of your
+/// choice ... you can't split the damage between them" (Gideon's Sacrifice, 2019-05-03; Pariah, 2024-04-12). Where `found`, what
+/// applies to the damage at `at`, has a redirection: the one the player has `chosen`, wherever it has yet to apply, else the
+/// question, where the order of two of them matters. None where neither is so. `open` is the damage that isn't held back.
+fn redirection_first(cx: &Cx, to: &Recipients, open: &[usize], chosen: &[(PlayerId, Candidate)], at: usize, found: &[Candidate]) -> Option<RedirectionFirst> {
+    if open.len() < 2 || !found.iter().any(|&c| redirects_all(cx, c, &to.events[at]).is_some()) {
+        return None;
+    }
+    let whose = |i: usize| affected(cx, &Proposal::Damage(to.events[i]));
+    let player = whose(at);
+    let met: Vec<(usize, Vec<Candidate>)> = open.iter()
+        .filter(|&&i| whose(i) == player)
+        .map(|&i| (i, formed_candidates(cx, to.parts, &to.grouped[i])))
+        .collect();
+    for &(_, first) in chosen.iter().filter(|&&(by, _)| by == player) {
+        if let Some((i, its)) = met.iter().find(|(_, its)| its.contains(&first)) {
+            let found = its.iter().copied().filter(|&c| c == first || redirects_all(cx, c, &to.events[*i]).is_none()).collect();
+            return Some(RedirectionFirst { at: *i, found, rivals: Vec::new() });
+        }
+    }
+    let ways: Vec<(usize, Candidate, DamageEvent)> = met.iter()
+        .flat_map(|(i, its)| its.iter().filter_map(|&c| Some((*i, c, redirects_all(cx, c, &to.events[*i])?))))
+        .collect();
+    // Two redirections of the same damage, or one that is about what the other makes of other damage.
+    let after = |i: usize, made: &DamageEvent, c: Candidate| {
+        !eligibility(cx, to.parts, &to.grouped[i], (c.source, c.index, c.origin)).is_empty()
+            && candidates(cx, &Proposal::Damage(*made), &[], None, [None; 8]).contains(&c)
+    };
+    let rival = |&(i, a, ref made): &(usize, Candidate, DamageEvent), &(j, b, ref other): &(usize, Candidate, DamageEvent)| {
+        a != b && (i == j || after(i, made, b) || after(j, other, a))
+    };
+    let mut rivals: Vec<Candidate> = Vec::new();
+    for way in &ways {
+        if !rivals.contains(&way.1) && ways.iter().any(|w| rival(way, w)) {
+            rivals.push(way.1);
+        }
+    }
+    if !found.iter().any(|c| rivals.contains(c)) {
+        return None;
+    }
+    let mut found = found.to_vec();
+    found.extend(rivals.iter().filter(|c| !found.contains(c)).copied().collect::<Vec<_>>());
+    Some(RedirectionFirst { at, found, rivals })
+}
+
 /// Damage that has come to a shield over several recipients in the order of its effects (CR 616.1), and waits there until
 /// the shield's other damage has come to it too.
 struct Met {
@@ -4257,6 +4331,8 @@ fn damage_event_inner(
         .collect();
     let mut plan: Option<DamagePlan> = None;
     let mut divided = DividedShields::default();
+    // The redirections players have chosen to come first on all the damage dealt them and theirs (`redirection_first`).
+    let mut first_sent: Vec<(PlayerId, Candidate)> = Vec::new();
     loop {
         for p in &mut parts {
             if let Some(&id) = shielded
@@ -4326,6 +4402,11 @@ fn damage_event_inner(
                         }
                     }
                 }
+                let open: Vec<usize> = order.iter().copied().filter(|&i| divided.met.is_empty() || !divided.holds_back(cx, &to, i)).collect();
+                let mut rivals = Vec::new();
+                if let Some(first) = redirection_first(cx, &to, &open, &first_sent, at, &found) {
+                    (at, found, rivals) = (first.at, first.found, first.rivals);
+                }
                 if let Some(player) = current.unsourced(cx, &events[at]) {
                     current.order_sources(cx, &events, player);
                     sourced = true;
@@ -4351,6 +4432,14 @@ fn damage_event_inner(
                     unasked = true;
                     break;
                 };
+                if rivals.contains(&found[pick]) {
+                    first_sent.push((affected(cx, &proposal), found[pick]));
+                    // It comes first on the damage it is about, which may be other damage than this.
+                    if !to.meets(cx, at, found[pick]) {
+                        sourced = true;
+                        break;
+                    }
+                }
                 if to.divider(cx, at, found[pick]).is_some() {
                     // It waits at the shield while the shield's other damage comes to it.
                     divided.met.push(Met { scope: DamageScope::of(&events[at]), amount: events[at].amount, by: found[pick] });
@@ -4493,6 +4582,12 @@ fn damage_event_inner(
                             parts[i].applied.push(key);
                         }
                     }
+                }
+            }
+            // The damage already dealt where the redirection chosen first sends the rest is part of the same event, and has had it.
+            if first_sent.iter().any(|&(_, c)| c == candidate) {
+                for p in parts.iter_mut().filter(|p| p.part.event.target == after.target && !p.applied.contains(&key)) {
+                    p.applied.push(key);
                 }
             }
         }
