@@ -1,0 +1,82 @@
+# Tangle Wire enters on turn 3 with four fade counters, paid for with Black Lotus alone ({3}). Bot1 has no lands, so its only eligible
+# permanent at each of its upkeeps is the Wire. Bot2 has one Island and Flood (an enchantment, not an artifact, creature or land).
+# At each of Bot2's upkeeps the count falls (3, 2, 1, 0) while Bot2 has one eligible land (CR 101.4, 503.1a): the Island is tapped
+# when the count is 3, 2 and 1, and no permanent is tapped at 0. Flood is never tapped, since an enchantment is not eligible.
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Black Lotus
+Tangle Wire
+Forest x20
+
+[Bot2 Deck]
+Island
+Flood
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tangle Wire.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Triggers(remove a fade counter; taps an untapped)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Flood.Tapped = false
+[T7 Bot1.Upkeep]
+Bot1.Triggers(remove a fade counter; taps an untapped)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Flood.Tapped = false
+[T9 Bot1.Upkeep]
+Bot1.Triggers(remove a fade counter; taps an untapped)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Flood.Tapped = false
+[T11 Bot1.Upkeep]
+Bot1.Triggers(remove a fade counter; taps an untapped)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Island.Tapped = false
+? Bot2.Battlefield.Flood.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Tangle Wire.Counters.Fade = (absent)
+Bot2.Battlefield.Island.Tapped = false
+Bot2.Battlefield.Flood.Tapped = false

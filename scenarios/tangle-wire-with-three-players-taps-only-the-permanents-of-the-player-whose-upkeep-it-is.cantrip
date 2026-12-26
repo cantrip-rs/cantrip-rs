@@ -1,0 +1,32 @@
+# "At the beginning of each player's upkeep, that player taps" (CR 503.1a) with three players: in Bot2's upkeep Bot2's
+# Memnite is tapped and Bot3's is not, and in Bot3's upkeep Bot3's is.
+
+[Bot1 Deck]
+Black Lotus
+Tangle Wire
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tangle Wire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T5 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot3.Battlefield.Memnite.Tapped = false
+[T6 Bot3.Main1]
+
+[Expect]
+Bot3.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Tangle Wire.Counters.Fade = 3

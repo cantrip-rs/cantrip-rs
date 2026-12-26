@@ -1,0 +1,45 @@
+# In its controller's upkeep both of Tangle Wire's abilities trigger, and that player orders them (CR 603.3b). Bot1 has the
+# tapping resolve first: the Wire still has four fade counters, so four of Bot1's six permanents are tapped, the Wire among
+# them. Fading then takes one counter off.
+
+[Bot1 Deck]
+Black Lotus
+Tangle Wire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tangle Wire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Triggers(remove a fade counter; taps an untapped)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Tangle Wire; Memnite; Ornithopter)
+Bot1.Choose(Tangle Wire; Memnite; Ornithopter; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tangle Wire.Tapped = true
+Bot1.Battlefield.Tangle Wire.Counters.Fade = 3
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false

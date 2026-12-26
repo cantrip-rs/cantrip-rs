@@ -1,0 +1,6 @@
+{
+  "name": "Tangle Wire",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Fading 4 (This artifact enters with four fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\nAt the beginning of each player's upkeep, that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact."
+}

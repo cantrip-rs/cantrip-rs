@@ -1,0 +1,45 @@
+# Bot2 has a Grizzly Bears (a creature that is not an artifact or a land) and two Forests on turn 6, all untapped at its upkeep.
+# Tangle Wire has four fade counters, and there are three eligible permanents, no more than four counters, so all three are
+# tapped without a choice (CR 101.4). The Bears must be tapped too: a creature is an eligible permanent (the card's text says
+# "artifact, creature, or land"). Had creatures not counted, only the two Forests would be tapped and the Bears would stay untapped.
+
+[Bot1 Deck]
+Forest x6
+Tangle Wire
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Tangle Wire.Cast
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Forest#1.Tapped = true
+Bot2.Battlefield.Forest#2.Tapped = true
+Bot1.Battlefield.Tangle Wire.Counters.Fade = 4

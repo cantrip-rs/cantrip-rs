@@ -1,0 +1,47 @@
+# Tangle Wire enters on turn 5 with four fade counters. At Bot2's upkeep on turn 6 (not the Wire's controller's upkeep), Bot2 has
+# five eligible permanents: Ornithopter, Mox Sapphire, Mox Pearl (artifacts) and two Islands (lands). Four must be tapped, and Bot2
+# chooses which four; the Island it leaves out stays untapped. Bot1 (the controller) takes no upkeep before this point in the scenario.
+
+[Bot1 Deck]
+Forest x6
+Tangle Wire
+Forest x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Mox Sapphire
+Mox Pearl
+Island x3
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Tangle Wire.Cast
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Ornithopter; Mox Sapphire; Mox Pearl; Island#1)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Battlefield.Mox Pearl.Tapped = true
+Bot2.Battlefield.Island#1.Tapped = true
+Bot2.Battlefield.Island#2.Tapped = false
+Bot1.Battlefield.Tangle Wire.Counters.Fade = 4

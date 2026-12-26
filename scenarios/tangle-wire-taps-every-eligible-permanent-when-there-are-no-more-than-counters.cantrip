@@ -1,0 +1,43 @@
+# Tangle Wire enters on turn 5 with four fade counters. At Bot2's upkeep on turn 6, Bot2 has exactly four eligible permanents:
+# Ornithopter and Mox Sapphire (artifacts) and two Islands (lands). That is no more than the four counters, so all four are tapped
+# without a choice (CR 101.4). Bot2 is asked nothing, and the scenario has no Bot2.Choose line.
+
+[Bot1 Deck]
+Forest x6
+Tangle Wire
+Forest x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Mox Sapphire
+Island x4
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Tangle Wire.Cast
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Battlefield.Island#1.Tapped = true
+Bot2.Battlefield.Island#2.Tapped = true
+Bot1.Battlefield.Tangle Wire.Counters.Fade = 4

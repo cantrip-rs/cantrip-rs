@@ -1,0 +1,45 @@
+# Tangle Wire enters on turn 3 with four fade counters, paid for with Black Lotus (the Lotus is sacrificed, so it is no longer eligible).
+# Bot1 has two Forests and the Wire itself as untapped artifact or land permanents at its turn-5 upkeep. Two of its triggers go on the
+# stack there: the fading removal (4 to 3) and the tap for each fade counter. Bot1 orders the removal first. Whichever resolves first,
+# the tap sees no more than 4 eligible permanents and at most 3 or 4 counters, so all three are tapped without a choice (CR 101.4).
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Tangle Wire
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tangle Wire.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Triggers(remove a fade counter; taps an untapped)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tangle Wire.Counters.Fade = 3
+Bot1.Battlefield.Tangle Wire.Tapped = true
+Bot1.Battlefield.Forest#1.Tapped = true
+Bot1.Battlefield.Forest#2.Tapped = true

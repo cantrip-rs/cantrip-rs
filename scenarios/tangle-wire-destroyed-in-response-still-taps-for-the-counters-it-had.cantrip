@@ -1,0 +1,48 @@
+# Bot2's turn-4 upkeep: the trigger is on the stack, Tangle Wire has three fade counters, and Bot2 Disenchants it. The Wire
+# is gone as the trigger resolves, so the counters it last had count (CR 608.2h): Bot2 taps three of the four permanents it
+# has untapped and leaves Mox Sapphire.
+
+[Bot1 Deck]
+Black Lotus
+Tangle Wire
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Disenchant
+Memnite
+Ornithopter
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tangle Wire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Tangle Wire.Counters.Fade = 3
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Tangle Wire)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tangle Wire = (absent)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Memnite; Ornithopter)
+Bot2.Choose(Memnite; Ornithopter; Mox Ruby)
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot2.Battlefield.Mox Sapphire.Tapped = false
