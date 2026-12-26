@@ -1,0 +1,32 @@
+# Wipe Clean {1}{W}: "Exile target enchantment." Fastbond is cast on turn one; Mox Emerald and Mox Pearl pay {1}{W}. Bot1's Forest is refused; Fastbond is exiled, so it is not in the graveyard and is not on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Fastbond
+Wipe Clean
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Wipe Clean.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Wipe Clean.Cast(Bot1.Battlefield.Fastbond)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Wipe Clean
+Exile = Fastbond
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl
+Bot1.Hand.Count = 2

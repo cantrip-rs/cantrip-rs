@@ -1,0 +1,33 @@
+# Wipe Clean cycling {3}: Plains and Mox Pearl alone are refused (Mana: short); Plains, Mox Pearl and Mox Emerald pay exactly {3}. Wipe Clean goes to the graveyard and one card is drawn. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Wipe Clean
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Wipe Clean.Activate(Ability: Cycling; Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wipe Clean.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Wipe Clean
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Wipe Clean
+Bot1.Hand.Count = 4
