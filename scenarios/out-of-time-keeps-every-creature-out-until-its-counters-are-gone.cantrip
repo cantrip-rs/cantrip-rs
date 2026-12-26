@@ -1,0 +1,66 @@
+# Out of Time enters after Memnite attacked on turn 3. The tapped Memnite and Bot2's Phyrexian Walker are untapped and
+# phase out, two time counters for two creatures. They don't phase in in their controllers' untap steps (CR 610.4).
+# Vanishing takes a counter on turn 5 and the last on turn 7: Out of Time is sacrificed and both phase in at once.
+
+[Bot1 Deck]
+Gleemox x3
+Memnite
+Out of Time
+Island x15
+
+[Bot2 Deck]
+Phyrexian Walker
+Bonesplitter
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Out of Time.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Memnite
+? Bot1.PhasedOut.Memnite.Tapped = false
+? Bot2.PhasedOut = Phyrexian Walker
+? Bot1.Battlefield.Out of Time.Counters.Time = 2
+[T4 Bot2.Main1]
+? Bot2.PhasedOut = Phyrexian Walker
+[T5 Bot1.Main1]
+? Bot1.PhasedOut = Memnite
+? Bot1.Battlefield.Out of Time.Counters.Time = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Out of Time
+Bot1.PhasedOut.Count = 0
+Bot2.PhasedOut.Count = 0
+Bot1.Battlefield.Memnite.Tapped = false

@@ -1,0 +1,64 @@
+# King of the Oathbreakers with "Spirit" changed to "Elf" by Artificial Evolution as he is cast (CR 612.1). A Lightning
+# Bolt on Bot1's Llanowar Elves makes them phase out, and as they phase in on turn 3 the token made is an Elf.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+King of the Oathbreakers
+Llanowar Elves
+Artificial Evolution
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.King of the Oathbreakers.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.King of the Oathbreakers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.PhasedOut = Llanowar Elves
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Battlefield.Elf Token.Tapped = true

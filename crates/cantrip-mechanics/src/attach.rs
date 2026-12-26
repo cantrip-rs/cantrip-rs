@@ -377,6 +377,19 @@ pub fn exile_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
+/// "Enchanted creature phases out" and "Equipped creature phases out" (CR 702.26b): the creature the source is attached to as the
+/// ability resolves, or, if the source has left the battlefield by then, the one it was attached to as it left (CR 608.2h), phased out
+/// only if it is still on the battlefield (CR 400.7). What is attached to it, the source included, phases out with it, indirectly
+/// (CR 702.26g). Vanishing and Robe of Stars print it.
+pub fn attached_creature_phases_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = g.obj(item.object).attached_to
+        && targets::permanent(g, creature)
+    {
+        g.phase_out(&[creature]);
+    }
+    Ok(())
+}
+
 /// "Destroy enchanted land" (CR 701.8a): the land the Aura is attached to as the ability resolves, or, if the Aura has left the
 /// battlefield by then, the one it was attached to as it left (CR 608.2h), destroyed only if it is still on the battlefield
 /// (CR 400.7). Orcish Mine and Pooling Venom print it.

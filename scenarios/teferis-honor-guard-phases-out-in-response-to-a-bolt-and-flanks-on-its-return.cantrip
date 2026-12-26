@@ -1,0 +1,71 @@
+# Teferi's Honor Guard: "{U}{U}: This creature phases out." In response to Lightning Bolt on turn 2 Bot1 pays {U}{U} and
+# the Guard phases out, so the Bolt does nothing (CR 702.26b, 608.2b). It is back in Bot1's untap step of turn 3 and can
+# attack: it was under Bot1's control all along (CR 302.6, 702.26d). Flanking (CR 702.25a): Bot2's Phyrexian Walker, 0/3
+# without flanking, blocks and gets -1/-1, so the Guard's 2 damage kills it.
+
+[Bot1 Deck]
+Gleemox x5
+Teferi's Honor Guard
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Phyrexian Walker
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Teferi's Honor Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Teferi's Honor Guard)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Teferi's Honor Guard.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Teferi's Honor Guard
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Battlefield.Teferi's Honor Guard.Activate(Mana: short)
+Bot1.Attack(Teferi's Honor Guard > Bot2)
+Bot2.Block(Phyrexian Walker > Teferi's Honor Guard)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Graveyard = Phyrexian Walker; Lightning Bolt
+Bot1.Battlefield.Teferi's Honor Guard.Damage = 0

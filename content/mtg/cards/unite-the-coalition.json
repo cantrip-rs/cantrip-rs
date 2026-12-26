@@ -1,0 +1,6 @@
+{
+  "name": "Unite the Coalition",
+  "manaCost": "{2}{W}{U}{B}{R}{G}",
+  "type": "Instant",
+  "oracleText": "Choose five. You may choose the same mode more than once.\n• Target permanent phases out.\n• Target player draws a card.\n• Exile target player's graveyard.\n• Unite the Coalition deals 2 damage to any target.\n• Destroy target artifact or enchantment."
+}

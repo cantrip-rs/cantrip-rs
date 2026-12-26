@@ -1,0 +1,40 @@
+# Galadriel's Dismissal on a blocker: Bot2's Phyrexian Walker blocks Bot1's Memnite and phases out. It is removed from combat
+# (CR 506.4), but Memnite stays blocked (CR 509.1h) and deals no damage to Bot2.
+
+[Bot1 Deck]
+Gleemox
+Memnite
+Galadriel's Dismissal
+Island x15
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Galadriel's Dismissal.Cast
+Bot1.Target(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Phyrexian Walker
+? Combat.Attackers = Memnite > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.PhasedOut = Phyrexian Walker

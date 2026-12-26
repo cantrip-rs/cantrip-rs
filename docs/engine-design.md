@@ -2164,10 +2164,10 @@ attachment that phased out directly phases in unattached if what it was attached
 actions. "Until [this] leaves the battlefield" goes on while its source is phased out (`phasing::still_on_battlefield`:
 Banishing Light's ruling), "for as long as" durations end (702.26f: `WhileSourceOnBattlefield` asks the battlefield), and a
 resolved effect never includes a phased-out permanent (702.26e, `add_effect`). Cleanup removes damage from phased-out
-permanents too (514.2). Events: `PhasedOut`, `PhasedIn` (recorded; nothing triggers on them). The phasing keyword itself
+permanents too (514.2). Events: `PhasedOut`, `PhasedIn`, which abilities trigger on (603.10b looks back for phasing out). The phasing keyword itself
 (`Keyword::Phasing`, 702.26a) is the core's: Breezekeeper, Merfolk Raiders, Sandbar Crocodile, Teferi's Drake and Tolarian
 Drake print it. Teferi's Protection (`Game::phase_out`) and Oubliette
-(`Game::phase_out_until_leaves`) use it. "It can't phase in for as long as ..." of one permanent is `EffectKind::CantPhaseIn` (The Phasing of Zhalfir), made just
+(`Game::phase_out_until_leaves`) use it. `Game::phase_out_all_until_leaves` is that for several at once and names those that phased out (Out of Time). "It can't phase in for as long as ..." of one permanent is `EffectKind::CantPhaseIn` (The Phasing of Zhalfir), made just
 before the permanent phases out because no effect begins on one already out (702.26e); a static "Permanents can't phase in" is
 `CardDef.phase_in_bans`. The host shows a phased-out permanent with the battlefield, marked
 `ObjectView::phased_out`, and the script dump lists them as `BotN.PhasedOut`.

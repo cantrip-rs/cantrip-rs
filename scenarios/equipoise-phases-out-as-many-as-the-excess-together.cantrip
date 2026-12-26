@@ -1,0 +1,49 @@
+# Equipoise on turn 3: Bot2's Memnite, Ornithopter and Phyrexian Walker are three artifacts to Bot1's Mox Pearl, two in
+# excess, so two are chosen together, not three. Of the creatures one is left to Bot1's none, and that one
+# phases out too.
+
+[Bot1 Deck]
+Black Lotus
+Equipoise
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Equipoise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite; Ornithopter; Phyrexian Walker)
+Bot1.Choose(Memnite; Ornithopter)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.PhasedOut = Memnite; Ornithopter; Phyrexian Walker
+Bot1.PhasedOut.Count = 0

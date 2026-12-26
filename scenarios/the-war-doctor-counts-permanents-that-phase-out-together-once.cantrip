@@ -1,0 +1,76 @@
+# The War Doctor: Galadriel's Dismissal phases out Bot2's Memnite and Ornithopter together and he gets one time counter
+# (CR 603.2c). Attacking on turn 3 he deals 1 damage, the number of his time counters, to Bot2, and 3 in combat. As he
+# phases out himself with Slip Out the Back on turn 5 nothing triggers: "one or more other permanents".
+
+[Bot1 Deck]
+Gleemox x4
+The War Doctor
+Galadriel's Dismissal
+Slip Out the Back
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.The War Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Galadriel's Dismissal.Cast(Kicked: 1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The War Doctor.Counters.Time = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The War Doctor > Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Slip Out the Back.Cast(The War Doctor)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = The War Doctor
+? Stack.Count = 0
+[T7 Bot1.Upkeep]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.The War Doctor.Counters.Time = 1

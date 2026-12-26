@@ -1,0 +1,46 @@
+# Vision Charm's third mode: "Target artifact phases out." Bot2's Island and Savannah Lions are refused; its Memnite
+# phases out until turn 4.
+
+[Bot1 Deck]
+Gleemox
+Vision Charm
+Island x15
+
+[Bot2 Deck]
+Gleemox
+Island
+Memnite
+Savannah Lions
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vision Charm.Cast
+Bot1.Modes(3)
+! Bot1.Target(Bot2.Battlefield.Island)
+! Bot1.Target(Savannah Lions)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Memnite
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut.Count = 0

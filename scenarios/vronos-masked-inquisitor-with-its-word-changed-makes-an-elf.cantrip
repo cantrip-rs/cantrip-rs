@@ -1,0 +1,63 @@
+# Vronos, Masked Inquisitor with "Construct" changed to "Elf" by Artificial Evolution (CR 612.1): his -7 makes the
+# Ornithopter a 9/9 Elf.
+
+[Bot1 Deck]
+Gleemox x4
+Mox Sapphire
+Vronos, Masked Inquisitor
+Ornithopter
+Artificial Evolution
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vronos, Masked Inquisitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Vronos, Masked Inquisitor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Ornithopter; Ability: 9/9)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ornithopter.Subtypes = Elf
+Bot1.Battlefield.Ornithopter.Power = 9

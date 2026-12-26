@@ -1,0 +1,83 @@
+# Teferi's Realm. Turn 2: Bot2 chooses land and Bot1's Island phases out. Turn 3: Bot1 chooses creature; Bot2's Memnite
+# phases out, its Holy Strength with it (CR 702.26g), and Bot1's Goblin tokens stay. Turn 4: Bot2 chooses non-Aura
+# enchantment; the Realm itself phases out and Holy Strength stays. It is back on turn 5 in time to trigger: Bot1
+# chooses artifact, and the four Gleemoxes and the Memnite phase out.
+
+[Bot1 Deck]
+Gleemox x4
+Teferi's Realm
+Dragon Fodder
+Island
+Island x15
+
+[Bot2 Deck]
+Memnite
+Plains
+Holy Strength
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Teferi's Realm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Name(Land)
+? Bot1.PhasedOut = Island
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Holy Strength.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.PhasedOut.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Creature)
+? Bot2.PhasedOut = Holy Strength; Memnite
+? Bot1.PhasedOut.Count = 0
+[T4 Bot2.Upkeep]
+? Bot2.Battlefield.Memnite.Power = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Name(Non-Aura enchantment)
+? Bot1.PhasedOut = Teferi's Realm
+? Bot2.PhasedOut.Count = 0
+[T5 Bot1.Upkeep]
+? Bot1.PhasedOut.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Artifact)
+
+[Expect]
+Turn = 5
+Bot1.PhasedOut.Count = 4
+Bot2.PhasedOut = Holy Strength; Memnite
+Bot1.Battlefield.Teferi's Realm.Tapped = false

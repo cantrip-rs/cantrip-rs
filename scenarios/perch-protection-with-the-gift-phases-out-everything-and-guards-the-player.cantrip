@@ -1,0 +1,87 @@
+# Perch Protection with the gift promised (CR 702.174a): Bot2 takes an extra turn after this one, and everything Bot1
+# controls, the four new Birds too, phases out together. "Until your next turn, your life total can't change and you
+# gain protection from everything": on turn 2 Bot2's Exsanguinate for 2 takes no life from Bot1 (CR 119.8) and gains
+# Bot2 none, and on turn 3 Lightning Bolt can't target Bot1 (CR 702.16b, 702.16j). Both turns are Bot2's. On turn 4 all
+# is back and the Bolt can hit.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Memnite
+Perch Protection
+Island x10
+
+[Bot2 Deck]
+Gleemox x4
+Exsanguinate
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Perch Protection.Cast
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 0
+? Bot1.PhasedOut.Count = 8
+? Bot1.PhasedOut.Bird Token#1.Power = 2
+? Bot1.PhasedOut.Memnite.Tapped = false
+? Exile = Perch Protection
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Exsanguinate.Cast(X: 2)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T3 Bot2.Main1]
+? Bot1.PhasedOut.Count = 8
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+? Bot1.Battlefield.Bird Token#1.Keywords = Flying
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Count = 8
+Bot1.Life = 17

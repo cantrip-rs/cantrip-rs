@@ -45,6 +45,16 @@ pub fn phase_out(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<Obje
     cx.instruction(|cx| as_one_event(cx, true, |cx| phase_out_event(cx, permanents, until_leaves, tapped_as_it_returns)), |_| true);
 }
 
+/// "[These permanents] phase out until [`source`] leaves the battlefield" (CR 610.4), all at once: which of `permanents` phased out,
+/// directly or with what they are attached to (CR 702.26g). One phased out already, or that can't phase out, is not among them.
+pub fn phase_out_all_until_leaves(cx: &mut Cx, permanents: &[ObjectId], source: ObjectId) -> Vec<ObjectId> {
+    let is_in = |cx: &Cx, id: ObjectId, zone: ZoneKind| live(cx.s(), id) && cx.s().obj(id).zone.is(zone);
+    let mut phased: Vec<ObjectId> = permanents.iter().copied().filter(|&id| is_in(cx, id, ZoneKind::Battlefield)).collect();
+    phase_out(cx, &phased, Some(source), false);
+    phased.retain(|&id| is_in(cx, id, ZoneKind::PhasedOut));
+    phased
+}
+
 /// Phases permanents in, out or both by `phase`, which records and returns what phased, and looks for what that triggers as
 /// one event once it is done (CR 603.2c, 603.3). An ability that triggers on a permanent phasing out looks back: it is asked
 /// of the game just before, its own source among the permanents phased in then (CR 603.10b), so `phases_out` says whether any
@@ -660,6 +670,39 @@ mod tests {
         assert!(!cx.s().obj(bear).tapped);
     }
 
+    /// CR 610.4, 702.26b: several phase out at once until one permanent leaves, and those that did are named - not one phased out
+    /// already, nor one that can't phase out - and all phase in once it has left, that other one in its untap step.
+    #[test]
+    fn several_phase_out_until_a_permanent_leaves_and_are_counted() {
+        let (mut game, ids) = board(&[&BEAR, &BEAR, &BEAR, &BEAR, &WARDEN]);
+        let (one, two, out, stays, warden) = (ids[0], ids[1], ids[2], ids[3], ids[4]);
+        banned(&mut game, stays);
+        let mut cx = cx(&mut game);
+        phase_out(&mut cx, &[out], None, false);
+        assert_eq!(phase_out_all_until_leaves(&mut cx, &[one, two, out, stays], warden), [one, two]);
+        assert_eq!(cx.s().battlefield(), &[stays, warden]);
+        untap_step(&mut cx, PlayerId(0));
+        assert_eq!(cx.s().battlefield(), &[stays, warden, out]);
+        crate::ops::move_to(&mut cx, warden, Zone::graveyard(PlayerId(0)));
+        assert_eq!(phase_out_all_until_leaves(&mut cx, &[stays, out], warden), [], "nothing phases out until what has left leaves");
+        assert!(phase_in_returning(&mut cx));
+        assert_eq!(cx.s().battlefield(), &[stays, out, one, two]);
+    }
+
+    /// CR 610.4, 702.26d: a permanent that phases out itself with those it holds has not left the battlefield, and its own phasing
+    /// in is what it waits for, so none of them phases in: Out of Time as a creature (its ruling of 2021-06-18).
+    #[test]
+    fn a_permanent_that_phases_out_with_those_it_holds_keeps_them_and_itself_out() {
+        let (mut game, ids) = board(&[&BEAR, &WARDEN]);
+        let (bear, warden) = (ids[0], ids[1]);
+        let mut cx = cx(&mut game);
+        assert_eq!(phase_out_all_until_leaves(&mut cx, &[bear, warden], warden), [bear, warden]);
+        assert!(!phase_in_returning(&mut cx));
+        untap_step(&mut cx, PlayerId(0));
+        assert!(cx.s().battlefield().is_empty());
+        assert_eq!(cx.s().zone(Zone::PHASED_OUT), &[bear, warden]);
+    }
+
     #[test]
     fn an_aura_that_phased_out_alone_phases_in_unattached_once_its_creature_is_gone() {
         let (mut game, bear, aura, _) = game();
@@ -736,6 +779,29 @@ mod tests {
         assert_eq!(game.state.zone(Zone::PHASED_OUT), &[stolen]);
         untap_step_of(&mut game, 10, PlayerId(0));
         assert!(game.state.zone(Zone::PHASED_OUT).is_empty());
+    }
+
+    /// CR 610.4, 702.26n, 800.4a: held until another permanent leaves, one that player 2 controlled when they left the
+    /// game is exiled, and one an effect gave them is player 0's again, still held through the untap step after their next turn
+    /// would have begun. Once the permanent that holds it leaves, it phases in, and the one that left does not come back.
+    #[test]
+    fn a_permanent_held_under_a_player_who_left_waits_for_the_one_that_holds_it() {
+        let (mut game, stolen, kept) = three_players(5, PlayerId(1), 3);
+        untap_step_of(&mut game, 6, PlayerId(2));
+        let warden = game.state.push_obj(Obj::new(game.state.obj(stolen).card, PlayerId(0), Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, warden);
+        assert_eq!(phase_out_all_until_leaves(&mut cx(&mut game), &[stolen, kept], warden), [stolen, kept]);
+        game.state.update_player(PlayerId(2), |p| p.lost = true);
+        crate::ops::leave_game(&mut cx(&mut game), &[PlayerId(2)], None);
+        assert_eq!(game.state.zone(Zone::PHASED_OUT), &[stolen]);
+        untap_step_of(&mut game, 7, PlayerId(0));
+        untap_step_of(&mut game, 10, PlayerId(0));
+        assert_eq!(game.state.zone(Zone::PHASED_OUT), &[stolen]);
+        let mut cx = cx(&mut game);
+        crate::ops::move_to(&mut cx, warden, Zone::graveyard(PlayerId(0)));
+        assert!(phase_in_returning(&mut cx));
+        assert_eq!(cx.s().battlefield(), &[stolen]);
+        assert_eq!(cx.s().obj(stolen).controller, PlayerId(0));
     }
 
     static JUMP: CardDef = CardDef { name: "Phasing Test Jump", types: TypeSet::of(&[CardType::Instant]), has_cost: true, ..CardDef::BLANK };

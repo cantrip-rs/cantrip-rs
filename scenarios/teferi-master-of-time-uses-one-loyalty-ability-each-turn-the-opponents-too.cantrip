@@ -1,0 +1,83 @@
+# Teferi, Master of Time: "You may activate loyalty abilities of Teferi on any player's turn any time you could cast
+# an instant." On turn 1 Bot1 uses his +1 (draw, then discard Island), and a second one that turn is refused (CR
+# 606.3). On turn 2, Bot2's, with Bot2's Lightning Bolt on the stack, Bot1 uses the -3: its own Memnite is refused,
+# Bot2's Phyrexian Walker phases out until Bot2's untap step of turn 4, when Wrenn and Six's ability is still refused:
+# only those of Teferi.
+
+[Bot1 Deck]
+Gleemox x4
+Teferi, Master of Time
+Memnite
+Island
+Ornithopter
+Wrenn and Six
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Phyrexian Walker
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Teferi, Master of Time.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Hand = Ornithopter
+? Bot1.Battlefield.Teferi, Master of Time.Counters.Loyalty = 4
+! Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: +1)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Teferi, Master of Time.Activate(Bot1.Battlefield.Memnite; Ability: phases out)
+Bot1.Battlefield.Teferi, Master of Time.Activate(Phyrexian Walker; Ability: phases out)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Phyrexian Walker
+? Bot1.Battlefield.Teferi, Master of Time.Counters.Loyalty = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Wrenn and Six.Activate(Ability: +1)
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut.Count = 0
+Bot1.Life = 17

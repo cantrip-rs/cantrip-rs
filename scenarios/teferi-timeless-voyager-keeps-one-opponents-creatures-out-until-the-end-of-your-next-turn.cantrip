@@ -1,0 +1,99 @@
+# Teferi, Timeless Voyager's -8 on turn 16 with three players: it is refused on turn 13 at 7 loyalty; himself is no
+# opponent and Bot1 is refused; Bot2 is chosen. Bot2's Memnite and Ornithopter phase out, not its Sol Ring, nor Bot3's
+# Memnite. They can't phase in on Bot2's turn 17. The effect ends with Bot1's next turn, 19, and they phase in on turn
+# 20.
+
+[Bot1 Deck]
+Gleemox x4
+Sol Ring
+Teferi, Timeless Voyager
+Island x40
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Gleemox
+Sol Ring
+Island x40
+
+[Bot3 Deck]
+Memnite
+Island x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Teferi, Timeless Voyager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T13 Bot1.Main1]
+! Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Bot2; Ability: phase in; Cost: short)
+Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T16 Bot1.Main1]
+! Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Bot1; Ability: phase in)
+Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Bot2; Ability: phase in)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.PhasedOut = Memnite; Ornithopter
+? Bot3.PhasedOut.Count = 0
+[T17 Bot2.Main1]
+? Bot2.PhasedOut = Memnite; Ornithopter
+[T19 Bot1.Main2]
+? Bot2.PhasedOut.Count = 2
+[T20 Bot2.Upkeep]
+
+[Expect]
+Turn = 20
+Bot2.PhasedOut.Count = 0
