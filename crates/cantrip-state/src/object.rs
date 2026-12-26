@@ -3900,6 +3900,12 @@ pub enum ManaRestriction {
     /// permanent that is a creature as it is turned up (Tin Street Gossip: "turn creatures face up"); without, any.
     /// Permanents: Overgrown Zealot.
     TurnFaceUp { creature: bool },
+    /// "Spend this mana only to ... pay a mana cost to turn a manifested creature face up, or pay a morph cost" (CR 106.6,
+    /// 116.2b, 701.40b, 702.37e): only on the special action of turning a face-down permanent face up for its morph cost, a
+    /// megamorph cost included (CR 702.37b), however it came to be face down, or a manifested creature for its mana cost -
+    /// never a disguise cost, nor the mana cost of a cloaked one (CR 701.58b). Only as a part of a union (Qarsi Deceiver's): alone it
+    /// has no word on the wire, so it is not one of `NAMED`.
+    MorphOrManifested,
     /// "Spend this mana only to cast [a] non[type] spell[s]" (CR 106.6, 205.2a): only on casting a spell (CR 601.2g) that
     /// has none of these card types as it is on the stack - an artifact creature spell is a creature spell, so no
     /// noncreature spell. Never on an ability. Noncreature: Chandra, Chill of Compliance, Narset of the Ancient Way, The
@@ -4151,8 +4157,9 @@ pub enum ManaPayment {
     /// mana cost, which only restricted mana that says "turn face up" may pay. `creature`: whether the permanent is a creature
     /// as it is turned up (CR 708.2: a face-down permanent is a 2/2 creature, until an effect says it is not), which "turn
     /// creatures face up" reads. `x_cost`: whether that cost contains {X} - a disguise {X}{3}{W}, or the mana cost of a
-    /// manifested card with {X}, whose X is 0 (CR 701.40b, 107.3h) and still an {X}.
-    TurnFaceUp { creature: bool, x_cost: bool },
+    /// manifested card with {X}, whose X is 0 (CR 701.40b, 107.3h) and still an {X}. `morph_or_manifested`: whether that cost is
+    /// a morph cost, or the mana cost of a manifested creature (CR 702.37e, 701.40b).
+    TurnFaceUp { creature: bool, morph_or_manifested: bool, x_cost: bool },
     /// Anything else: a special action, "unless ... pays", a cost a resolving effect asks for, a cost to attack or to block.
     /// `x_cost`: whether that cost contains {X} (CR 107.3) - a suspend cost's, a resolving "pay {X}" (CR 118.12), a cost to
     /// attack whose {X} its text defines (CR 508.1h, 107.3c) - at any X.
@@ -4252,15 +4259,21 @@ impl ManaRestriction {
     pub const FACE_DOWN_SPELLS_OR_TURNING_CREATURES_FACE_UP: ManaRestriction =
         ManaRestriction::AnyOf(&[ManaRestriction::FACE_DOWN_SPELLS, ManaRestriction::TURN_CREATURES_FACE_UP]);
 
+    /// "Spend this mana only to cast a face-down creature spell, pay a mana cost to turn a manifested creature face up, or pay a
+    /// morph cost" (Qarsi Deceiver): a face-down spell is a creature spell (CR 708.2a).
+    pub const FACE_DOWN_SPELLS_OR_MORPH_COSTS: ManaRestriction =
+        ManaRestriction::AnyOf(&[ManaRestriction::FACE_DOWN_SPELLS, ManaRestriction::MorphOrManifested]);
+
     /// "Spend this mana only to cast an instant or sorcery spell or to gain a Class level" (Sorcerer Class).
     pub const INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS: ManaRestriction =
         ManaRestriction::AnyOf(&[ManaRestriction::INSTANT_OR_SORCERY_SPELLS, ManaRestriction::CLASS_LEVELS]);
 
     /// The unions the wire has a word for, by their parts (`AnyOf`).
-    pub const ANY_OF: [&'static [ManaRestriction]; 4] = [
+    pub const ANY_OF: [&'static [ManaRestriction]; 5] = [
         &[ManaRestriction::ARTIFACT_SPELLS, ManaRestriction::ABILITIES],
         &[ManaRestriction::ENCHANTMENT_SPELLS, ManaRestriction::UNLOCK_DOORS, ManaRestriction::TURN_FACE_UP],
         &[ManaRestriction::FACE_DOWN_SPELLS, ManaRestriction::TURN_CREATURES_FACE_UP],
+        &[ManaRestriction::FACE_DOWN_SPELLS, ManaRestriction::MorphOrManifested],
         &[ManaRestriction::INSTANT_OR_SORCERY_SPELLS, ManaRestriction::CLASS_LEVELS],
     ];
 
@@ -4360,6 +4373,7 @@ impl ManaRestriction {
             | ManaRestriction::UnlockDoors
             | ManaRestriction::ClassLevels
             | ManaRestriction::TurnFaceUp { .. }
+            | ManaRestriction::MorphOrManifested
             | ManaRestriction::CumulativeUpkeep
             | ManaRestriction::Nothing => ManaRestriction::Nothing,
             ManaRestriction::LegendaryUncounterable
@@ -4395,6 +4409,7 @@ impl ManaRestriction {
             | (ManaRestriction::FaceDownSpells, ManaRestriction::FaceDownSpells)
             | (ManaRestriction::ColorlessSpells, ManaRestriction::ColorlessSpells)
             | (ManaRestriction::ClassLevels, ManaRestriction::ClassLevels)
+            | (ManaRestriction::MorphOrManifested, ManaRestriction::MorphOrManifested)
             | (ManaRestriction::OnlySpellsGainsHaste, ManaRestriction::OnlySpellsGainsHaste)
             | (ManaRestriction::OnlySpellsGainsRiot, ManaRestriction::OnlySpellsGainsRiot)
             | (ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, ManaRestriction::OnlySpellsInstantOrSorceryUncounterable)
@@ -4576,6 +4591,7 @@ impl ManaRestriction {
             (ManaRestriction::FaceDownSpells, ManaPayment::Spell { face_down, .. }) => face_down,
             (ManaRestriction::ColorlessSpells, ManaPayment::Spell { colors, .. }) => colors.is_empty(),
             (ManaRestriction::TurnFaceUp { creature }, ManaPayment::TurnFaceUp { creature: is, .. }) => is || !creature,
+            (ManaRestriction::MorphOrManifested, ManaPayment::TurnFaceUp { morph_or_manifested, .. }) => morph_or_manifested,
             _ => false,
         }
     }
@@ -5303,7 +5319,7 @@ mod tests {
     /// "turn creatures face up" is no help to a permanent that is not a creature as it is turned up (CR 708.2).
     #[test]
     fn special_action_restrictions_pay_only_their_own_action() {
-        let turn = |creature| ManaPayment::TurnFaceUp { creature, x_cost: false };
+        let turn = |creature| ManaPayment::TurnFaceUp { creature, morph_or_manifested: false, x_cost: false };
         let spell = ManaPayment::Spell {
             types: TypeSet::of(&[CardType::Enchantment]),
             subtypes: SubtypeSet::NONE,
@@ -5353,7 +5369,7 @@ mod tests {
         assert!(r.may_pay(&spell(true, true)) && r.may_pay(&spell(false, true)) && !r.may_pay(&spell(true, false)));
         assert!(r.may_pay(&ability(true)) && !r.may_pay(&ability(false)));
         assert!(r.may_pay(&ManaPayment::PlayerAbility { x_cost: true }) && !r.may_pay(&ManaPayment::PlayerAbility { x_cost: false }));
-        assert!(r.may_pay(&ManaPayment::TurnFaceUp { creature: true, x_cost: true }) && !r.may_pay(&ManaPayment::TurnFaceUp { creature: true, x_cost: false }));
+        assert!(r.may_pay(&ManaPayment::TurnFaceUp { creature: true, morph_or_manifested: true, x_cost: true }) && !r.may_pay(&ManaPayment::TurnFaceUp { creature: true, morph_or_manifested: true, x_cost: false }));
         assert!(r.may_pay(&ManaPayment::Other { x_cost: true }) && !r.may_pay(&ManaPayment::OTHER));
         assert!(!r.may_pay(&ManaPayment::UnlockDoor) && !r.may_pay(&ManaPayment::CumulativeUpkeep));
         // A restriction of its own kind: no other restriction pays a cost for containing {X}.
@@ -5434,7 +5450,7 @@ mod tests {
         }
         let mut others = vec![ManaPayment::UnlockDoor, ManaPayment::CumulativeUpkeep];
         for x_cost in [false, true] {
-            others.extend([ManaPayment::Other { x_cost }, ManaPayment::PlayerAbility { x_cost }, ManaPayment::TurnFaceUp { creature: true, x_cost }]);
+            others.extend([ManaPayment::Other { x_cost }, ManaPayment::PlayerAbility { x_cost }, ManaPayment::TurnFaceUp { creature: true, morph_or_manifested: true, x_cost }]);
             for source in [CardType::Artifact, CardType::Creature, CardType::Land] {
                 others.push(ManaPayment::Ability { source: TypeSet::of(&[source]), subtypes: elf, colors: ColorSet::NONE, on_battlefield: true, equip: true, class_level: true, x_cost });
             }
@@ -5783,7 +5799,7 @@ mod tests {
         assert!(!restriction.may_pay(&spell(artifact, SubtypeSet::NONE, ColorSet::of(Color::Blue), false)), "a blue artifact spell");
         assert!(!restriction.may_pay(&spell(creature, SubtypeSet::of(&[Subtype::Eldrazi]), ColorSet::of(Color::Green), false)), "a green Eldrazi spell");
         assert!(!restriction.may_pay(&ManaPayment::Ability { source: artifact, subtypes: SubtypeSet::NONE, colors: none, on_battlefield: true, equip: false, class_level: false, x_cost: false }), "an ability of a colorless artifact");
-        for other in [ManaPayment::PlayerAbility { x_cost: false }, ManaPayment::OTHER, ManaPayment::UnlockDoor, ManaPayment::TurnFaceUp { creature: true, x_cost: false }, ManaPayment::CumulativeUpkeep] {
+        for other in [ManaPayment::PlayerAbility { x_cost: false }, ManaPayment::OTHER, ManaPayment::UnlockDoor, ManaPayment::TurnFaceUp { creature: true, morph_or_manifested: true, x_cost: false }, ManaPayment::CumulativeUpkeep] {
             assert!(!restriction.may_pay(&other), "{other:?}");
         }
         assert_eq!(restriction.name(), "ColorlessSpells");
@@ -5845,7 +5861,7 @@ mod tests {
             ManaPayment::OTHER,
             ManaPayment::Other { x_cost: true },
             ManaPayment::UnlockDoor,
-            ManaPayment::TurnFaceUp { creature: true, x_cost: false },
+            ManaPayment::TurnFaceUp { creature: true, morph_or_manifested: true, x_cost: false },
             ManaPayment::CumulativeUpkeep,
         ] {
             assert!(!restriction.may_pay(&other), "{other:?}");
@@ -5890,7 +5906,7 @@ mod tests {
             assert!(!restriction.may_pay(&spell(types)), "{types:?}");
         }
         let ability = |source| ManaPayment::Ability { source: TypeSet::of(&[source]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, x_cost: false };
-        for other in [ability(CardType::Artifact), ability(CardType::Creature), ManaPayment::OTHER, ManaPayment::TurnFaceUp { creature: true, x_cost: false }] {
+        for other in [ability(CardType::Artifact), ability(CardType::Creature), ManaPayment::OTHER, ManaPayment::TurnFaceUp { creature: true, morph_or_manifested: true, x_cost: false }] {
             assert!(!restriction.may_pay(&other), "{other:?}");
         }
         assert_eq!(restriction.name(), "ArtifactOrCreatureSpells");

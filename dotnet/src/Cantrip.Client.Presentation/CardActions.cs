@@ -736,6 +736,7 @@ public sealed class CardActions
         ManaSpendFilterView.EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp => "enchantment spells, unlocking doors and turning permanents face up",
         ManaSpendFilterView.FaceDownSpells => "face-down spells",
         ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp => "face-down spells and turning creatures face up",
+        ManaSpendFilterView.FaceDownSpellsOrMorphCosts => "face-down spells, morph costs and turning manifested creatures face up",
         ManaSpendFilterView.ColorlessSpells => "colorless spells",
         ManaSpendFilterView.Spells => "spells",
         ManaSpendFilterView.GainingClassLevels => "gaining Class levels",
@@ -831,6 +832,7 @@ public sealed class CardActions
             (ManaSpendFilterView.EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp, _) => "enchantments, doors & turning face up",
             (ManaSpendFilterView.FaceDownSpells, _) => "face-down spells",
             (ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp, _) => "face-down spells & turning creatures face up",
+            (ManaSpendFilterView.FaceDownSpellsOrMorphCosts, _) => "face-down spells, morph costs & manifested creatures",
             (ManaSpendFilterView.ColorlessSpells, _) => "colorless spells",
             // Boseiju, Who Shelters All's and Arena of Glory's, tapped with Piracy: any spell, and what the mana does to some.
             (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste) => "spells · haste",

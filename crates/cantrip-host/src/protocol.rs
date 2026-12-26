@@ -444,6 +444,9 @@ pub enum ManaSpendFilterView {
     /// Only to cast colorless spells with one of the subtypes named beside it: Eldrazi Temple's mana that may be spent only to cast
     /// spells too (Piracy).
     ColorlessSubtypeSpells,
+    /// "Cast a face-down creature spell, pay a mana cost to turn a manifested creature face up, or pay a morph cost" (CR 106.6,
+    /// 116.2b, 701.40b, 702.37e): never a disguise cost nor a cloaked permanent's mana cost (`ManaRestriction::AnyOf`; Qarsi Deceiver).
+    FaceDownSpellsOrMorphCosts,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

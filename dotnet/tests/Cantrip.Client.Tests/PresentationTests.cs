@@ -731,6 +731,8 @@ public sealed class PromptPresentationTests
         // Sorcerer Class's: an instant or sorcery spell, or gaining a Class level (CR 717.2c).
         Assert.Equal("instants, sorceries & Class levels", Caption(ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels));
         Assert.Equal("Class levels", Caption(ManaSpendFilterView.GainingClassLevels));
+        // Qarsi Deceiver's: a manifested creature's mana cost and a morph cost, not every way to turn a creature face up.
+        Assert.Equal("face-down spells, morph costs & manifested creatures", Caption(ManaSpendFilterView.FaceDownSpellsOrMorphCosts));
         // Mm'menon's artifacts': only spells, where Heartwood Crafter's pays for abilities too.
         Assert.Equal("spells not from hand", Caption(ManaSpendFilterView.SpellsNotFromHand));
         Assert.Equal("not from hand", Caption(ManaSpendFilterView.NotSpellsFromHand));

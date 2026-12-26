@@ -767,7 +767,9 @@ pub(crate) fn payment_for(cx: &Cx, player: PlayerId, source: ObjectId, purpose: 
         Paying::CumulativeUpkeep => ManaPayment::CumulativeUpkeep,
         Paying::Unlocking => ManaPayment::UnlockDoor,
         // The permanent is a creature as it is turned up (CR 116.2b, 708.2a), as "turn creatures face up" reads it.
-        Paying::TurningUp { x_cost } => ManaPayment::TurnFaceUp { creature: cx.chars(source).types.has(CardType::Creature), x_cost },
+        Paying::TurningUp { morph_or_manifested, x_cost } => {
+            ManaPayment::TurnFaceUp { creature: cx.chars(source).types.has(CardType::Creature), morph_or_manifested, x_cost }
+        }
         Paying::Casting { x_cost } | Paying::Other { x_cost } => ManaPayment::Other { x_cost },
     }
 }
@@ -1000,8 +1002,9 @@ pub(crate) enum Paying {
     /// Unlocking a door (CR 709.5e), a special action (CR 116.2): only mana limited to unlocking doors is limited to it.
     Unlocking,
     /// Turning a face-down permanent face up (CR 116.2b, 702.37e, 702.168d, 701.40b, 701.58b), a special action: only mana limited
-    /// to turning permanents face up is limited to it.
-    TurningUp { x_cost: bool },
+    /// to turning permanents face up is limited to it. `morph_or_manifested`: for a morph cost, or for the mana cost of a manifested
+    /// creature (`ManaPayment::TurnFaceUp::morph_or_manifested`).
+    TurningUp { morph_or_manifested: bool, x_cost: bool },
     Other { x_cost: bool },
 }
 

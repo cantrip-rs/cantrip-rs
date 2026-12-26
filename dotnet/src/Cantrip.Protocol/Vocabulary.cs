@@ -546,6 +546,11 @@ public enum ManaSpendFilterView
     /// spells too (Piracy).
     /// </summary>
     ColorlessSubtypeSpells = 50,
+    /// <summary>
+    /// Only to cast face-down spells, to turn a manifested creature face up for its mana cost or to pay a morph cost (CR 106.6,
+    /// 701.40b, 702.37e), never a disguise cost nor a cloaked permanent's mana cost (Qarsi Deceiver).
+    /// </summary>
+    FaceDownSpellsOrMorphCosts = 51,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>
