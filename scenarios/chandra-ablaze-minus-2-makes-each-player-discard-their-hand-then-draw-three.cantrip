@@ -1,0 +1,40 @@
+# CR 101.4, 701.9: -2 has each player discard their whole hand, and only then does each draw three. Show and Tell puts Omniscience onto the
+# battlefield, so spells from hand are free. Bot1 has two cards left, Bot2 and Bot3 seven each; each has three after.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra Ablaze
+Ponder
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot3.Choose()
+Bot1.Hand.Chandra Ablaze.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra Ablaze.Activate(Ability: each player discards)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 3
+Bot3.Hand.Count = 3
+Bot1.Graveyard.Count = 6
+Bot2.Graveyard.Count = 7
+Bot3.Graveyard.Count = 7
+Bot1.Battlefield.Chandra Ablaze.Counters.Loyalty = 3

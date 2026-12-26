@@ -1,0 +1,7 @@
+{
+  "name": "Chandra Ablaze",
+  "manaCost": "{4}{R}{R}",
+  "type": "Legendary Planeswalker — Chandra",
+  "loyalty": 5,
+  "oracleText": "+1: Discard a card. If a red card is discarded this way, Chandra deals 4 damage to any target.\n−2: Each player discards their hand, then draws three cards.\n−7: Cast any number of red instant and/or sorcery cards from your graveyard without paying their mana costs."
+}

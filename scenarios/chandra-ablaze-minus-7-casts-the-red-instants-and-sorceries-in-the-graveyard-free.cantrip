@@ -1,0 +1,48 @@
+# CR 608.2g, 118.9: -7 casts any number of red instant and sorcery cards from the graveyard as it resolves, without paying. Show and Tell
+# puts Omniscience onto the battlefield, so spells from hand are free. Vorinclex, Monstrous Raider doubles her starting loyalty, so she has
+# ten. Bot1 casts Lightning Bolt and the sorcery Firebolt again; Divination is blue and Raging Goblin no instant or sorcery, so neither may
+# be chosen.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Chandra Ablaze
+Lightning Bolt
+Firebolt
+Divination
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Chandra Ablaze.Cast(Ability: Without paying)
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Hand.Firebolt.Cast(Bot2; Ability: Without paying)
+Bot1.Hand.Divination.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Battlefield.Chandra Ablaze.Activate(Ability: cast any number)
+! Bot1.Choose(Divination)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Firebolt)
+Bot1.Target(Bot2)
+
+[Expect]
+Turn = 1
+Bot2.Life = 10
+Bot1.Battlefield.Chandra Ablaze.Counters.Loyalty = 3
