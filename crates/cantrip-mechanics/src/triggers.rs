@@ -1195,6 +1195,16 @@ pub fn this_blocks(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fir
     }
 }
 
+/// "Whenever a creature blocks" (CR 509.1, 509.3a, 603.2): any creature's block, once per blocking creature, whoever controls it. The
+/// blocker is the subject, so a `ping_subject_controller` effect reaches its controller. Heat of Battle and Battle Strain print it,
+/// Powerstone Minefield as "attacks or blocks" and Battle Cry as "blocks this turn".
+pub fn a_creature_blocks(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Blocks { blocker, declared: true, .. } => Fired::about(Target::Object(*blocker)),
+        _ => None,
+    }
+}
+
 /// "Whenever this creature blocks or becomes blocked" (CR 509.3a, 509.3c): it blocks (`this_blocks`), or it becomes blocked (CR
 /// 509.1h, the transition once, however many creatures block it, or an effect makes it blocked). Use with
 /// `when_asked(EventMask(EventMask::BLOCKS.0 | EventMask::BECAME_BLOCKED.0), ..)`. Chub Toad and Spitting Slug print it.
@@ -1764,7 +1774,7 @@ pub const fn cycling(mana: ManaCost, text: &'static str) -> AbilityDef {
 
 /// "Whenever a creature you control becomes blocked" (CR 509.1h, 603.2): once for each creature of yours that becomes blocked, however
 /// many creatures block it, that creature the subject; with `once_per_batch`, "whenever one or more creatures you control become
-/// blocked" (CR 603.2c). Hezrou, Norin, Swift Survivalist, Neyith of the Dire Hunt and Unstoppable Ash print it.
+/// blocked" (CR 603.2c). Hezrou, Norin, Swift Survivalist, Neyith of the Dire Hunt, Unstoppable Ash and Close Quarters print it.
 pub fn creature_you_control_becomes_blocked(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::BecameBlocked { attacker } if q.controller(*attacker) == me.controller => Fired::about(Target::Object(*attacker)),
@@ -3636,6 +3646,15 @@ pub fn creature_you_control_attacks(q: &dyn Query, me: &Asker, event: &Event) ->
         Event::Attacks { attacker, .. } if q.controller(*attacker) == me.controller => Fired::about(Target::Object(*attacker)),
         _ => None,
     }
+}
+
+/// "Whenever a creature you control with power `N` or less attacks" (CR 508.3a, 603.2): a creature its controller has attacks (the shared
+/// matcher, about that attacker) and its power is `N` or less as the attack is declared, one below 0 too. Cavalcade of Calamity (1),
+/// Raid Bombardment (2) and MacCready, Lamplight Mayor (2) print it.
+pub fn creature_you_control_attacks_with_power_at_most<const N: i32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = creature_you_control_attacks(q, me, event)?;
+    let Target::Object(attacker) = fired.subject else { return None };
+    (q.chars(attacker).power.unwrap_or(0) <= N).then_some(fired)
 }
 
 /// "Whenever a creature you control with a +1/+1 counter on it attacks" (CR 508.3a, 603.2, 122.1): a creature its controller has
