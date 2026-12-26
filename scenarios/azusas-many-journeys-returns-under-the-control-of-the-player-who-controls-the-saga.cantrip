@@ -1,0 +1,49 @@
+# Bot2 controls Bot1's Azusa's Many Journeys through Confiscate: "under your control" is the controller of the
+# third chapter ability, not the owner (CR 109.5, 110.2a), so Likeness of the Seeker comes back as Bot2's and
+# stays so without Confiscate.
+
+[Bot1 Deck]
+Black Lotus
+Azusa's Many Journeys
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Confiscate
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Azusa's Many Journeys.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Azusa's Many Journeys)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Azusa's Many Journeys.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Likeness of the Seeker.Transformed = true
+Bot2.Battlefield.Confiscate = (absent)

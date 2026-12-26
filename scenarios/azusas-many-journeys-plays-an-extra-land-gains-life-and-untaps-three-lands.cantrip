@@ -1,0 +1,77 @@
+# Azusa's Many Journeys. I: one additional land this turn, so two are played and a third isn't offered, and the next
+# turn has one land play again (CR 305.2). II: 3 life. III: it returns as Likeness of the Seeker, a 3/3. As Likeness
+# becomes blocked, up to three lands its controller controls untap: three of four tapped ones, not a tapped artifact
+# and not an opponent's land.
+
+[Bot1 Deck]
+Black Lotus
+Azusa's Many Journeys
+Forest
+Mountain
+Plains
+Swamp
+Mox Jet
+Island x12
+
+[Bot2 Deck]
+Forest
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Azusa's Many Journeys.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Likeness of the Seeker.Power = 3
+? Bot1.Battlefield.Likeness of the Seeker.Toughness = 3
+? Bot1.Battlefield.Likeness of the Seeker.Transformed = true
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Likeness of the Seeker)
+Bot2.Block(Memnite > Likeness of the Seeker)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Jet)
+! Bot1.Choose(Bot2.Battlefield.Forest)
+! Bot1.Choose(Forest; Mountain; Plains; Swamp)
+Bot1.Choose(Mountain; Plains; Swamp)
+? Bot1.Battlefield.Mountain.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = true

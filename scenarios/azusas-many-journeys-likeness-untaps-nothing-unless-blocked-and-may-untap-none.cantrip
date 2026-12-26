@@ -1,0 +1,56 @@
+# Likeness of the Seeker, unblocked on turn 7, has no trigger and its controller's land stays tapped. Blocked on
+# turn 9, "up to three" may be none (CR 107.1c), and the land stays tapped too.
+
+[Bot1 Deck]
+Black Lotus
+Azusa's Many Journeys
+Forest
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Azusa's Many Journeys.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Likeness of the Seeker)
+Bot2.Block()
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot2.Life = 17
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Likeness of the Seeker)
+Bot2.Block(Memnite > Likeness of the Seeker)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Life = 17
