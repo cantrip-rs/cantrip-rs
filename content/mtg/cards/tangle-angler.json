@@ -1,0 +1,11 @@
+{
+  "name": "Tangle Angler",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Phyrexian Horror",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{G}: Target creature blocks this creature this turn if able.",
+  "keywords": [
+    "Infect"
+  ]
+}

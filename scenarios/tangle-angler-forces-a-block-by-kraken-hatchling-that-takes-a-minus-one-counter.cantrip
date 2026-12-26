@@ -1,0 +1,64 @@
+# Tangle Angler (1/5 infect) is cast on turn 3. On turn 5 Bot1 pays {G} to make Bot2's Kraken Hatchling (0/4) block the Angler this turn
+# (CR 509.1c), then the Angler attacks and the Hatchling blocks. The Angler's 1 infect damage puts one -1/-1 counter on the Hatchling,
+# which is -1/3. The Hatchling deals no damage back, so the Angler stays 1/5 and Bot2 gets no poison.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Forest
+Tangle Angler
+Forest x20
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Tangle Angler.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Tangle Angler.Activate(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Tangle Angler)
+! Bot2.Block(Count: 0)
+Bot2.Block(Kraken Hatchling > Tangle Angler)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Kraken Hatchling.Power = -1
+Bot2.Battlefield.Kraken Hatchling.Toughness = 3
+Bot2.Poison = 0
+Bot2.Life = 20
+Bot1.Battlefield.Tangle Angler.Power = 1
+Bot1.Battlefield.Tangle Angler.Toughness = 5

@@ -1,0 +1,51 @@
+# Tangle Angler (1/5 infect, {3}{G}) is cast on turn 3 with three moxes and a Forest. On turn 5 it attacks and Bot2 has no creatures, so its
+# 1 infect damage is 1 poison counter and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Forest
+Tangle Angler
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Tangle Angler.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Tangle Angler)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 20
+Bot1.Battlefield.Tangle Angler.Power = 1
+Bot1.Battlefield.Tangle Angler.Toughness = 5

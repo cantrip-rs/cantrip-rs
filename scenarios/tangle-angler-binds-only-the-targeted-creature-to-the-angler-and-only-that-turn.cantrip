@@ -1,0 +1,47 @@
+# Tangle Angler: the target must block the Angler, not another attacker. Bot2's Ornithopter may not block the Memnite in its
+# place, though the Hatchling, not targeted, may. On turn 5 the ability isn't used and Bot2 needn't block at all.
+
+[Bot1 Deck]
+Black Lotus x2
+Tangle Angler
+Memnite
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Kraken Hatchling
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tangle Angler.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tangle Angler.Activate(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tangle Angler > Bot2; Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+! Bot2.Block(Kraken Hatchling > Tangle Angler)
+Bot2.Block(Ornithopter > Tangle Angler; Kraken Hatchling > Memnite)
+[T5 Bot1.DeclareAttackers]
+? Bot2.Poison = 0
+Bot1.Attack(Tangle Angler > Bot2)
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Kraken Hatchling.Damage = 0
