@@ -1,0 +1,7 @@
+{
+  "name": "Sorin, Grim Nemesis",
+  "manaCost": "{4}{W}{B}",
+  "type": "Legendary Planeswalker — Sorin",
+  "loyalty": 6,
+  "oracleText": "+1: Reveal the top card of your library and put that card into your hand. Each opponent loses life equal to its mana value.\n−X: Sorin deals X damage to target creature or planeswalker and you gain X life.\n−9: Create a number of 1/1 black Vampire Knight creature tokens with lifelink equal to the highest life total among all players."
+}

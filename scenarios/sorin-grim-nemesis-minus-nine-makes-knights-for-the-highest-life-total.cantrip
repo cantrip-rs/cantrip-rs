@@ -1,0 +1,43 @@
+# Sorin, Grim Nemesis's -9 on turn 7, after three +1s that revealed lands (mana value 0). The highest life total is Bot2's 7, not Bot1's 3: seven 1/1 black
+# Vampire Knights with lifelink.
+
+[Life]
+Bot1: 3
+Bot2: 7
+
+[Bot1 Deck]
+Black Lotus x2
+Sorin, Grim Nemesis
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin, Grim Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Grim Nemesis.Activate(Ability: Reveal the top card)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sorin, Grim Nemesis.Activate(Ability: Reveal the top card)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sorin, Grim Nemesis.Activate(Ability: Reveal the top card)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sorin, Grim Nemesis.Activate(Ability: Vampire Knight)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 7
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Vampire Knight Token#7.Power = 1
+Bot1.Battlefield.Vampire Knight Token#7.Toughness = 1
+Bot1.Battlefield.Vampire Knight Token#7.Colors = Black
+Bot1.Battlefield.Vampire Knight Token#7.Subtypes = Knight; Vampire
+Bot1.Battlefield.Vampire Knight Token#7.Keywords = Lifelink
