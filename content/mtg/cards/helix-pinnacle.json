@@ -1,0 +1,9 @@
+{
+  "name": "Helix Pinnacle",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "Shroud (This enchantment can't be the target of spells or abilities.)\n{X}: Put X tower counters on this enchantment.\nAt the beginning of your upkeep, if there are 100 or more tower counters on this enchantment, you win the game.",
+  "keywords": [
+    "Shroud"
+  ]
+}

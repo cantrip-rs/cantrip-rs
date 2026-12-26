@@ -1,0 +1,25 @@
+# Helix Pinnacle has shroud (CR 702.18a): Bot1's own Naturalize, "Destroy target artifact or enchantment", is refused a target
+# of Helix Pinnacle even though it is an enchantment Bot1 controls and the mana for Naturalize is paid. Bot1 casts Pinnacle on
+# Turn 1 and holds Naturalize; on Turn 3 both Forests are tapped, and the Naturalize cast on the Pinnacle is refused.
+
+[Bot1 Deck]
+Helix Pinnacle
+Naturalize
+Forest x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Helix Pinnacle.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Hand.Naturalize.Cast(Bot1.Battlefield.Helix Pinnacle)
+? Bot1.Battlefield.Helix Pinnacle.Types = Enchantment
+? Bot1.Hand.Count = 5
