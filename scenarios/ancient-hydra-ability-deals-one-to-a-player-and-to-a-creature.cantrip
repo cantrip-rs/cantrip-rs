@@ -1,0 +1,57 @@
+# Ancient Hydra: "{1}, Remove a fade counter from Ancient Hydra: It deals 1 damage to any target." Bot1 casts it on turn 1 as in the
+# fading scenario. On turn 3 Bot1 plays Plains and taps Plains and Mox Jet for the two {1} costs, then deals 1 to Bot2 (19) and
+# 1 to Bot2's Ornithopter (0/2, survives with 1 damage). The upkeep takes a counter (5 -> 4), then each use takes one (3, then 2); the pool is empty after.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Ancient Hydra
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ancient Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ancient Hydra.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Ancient Hydra.Counters.Fade = 3
+Bot1.Battlefield.Ancient Hydra.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot1.Battlefield.Ancient Hydra.Counters.Fade = 2
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Ancient Hydra.Counters.Fade = 2

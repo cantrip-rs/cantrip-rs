@@ -1,0 +1,8 @@
+{
+  "name": "Ancient Hydra",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Hydra",
+  "power": 5,
+  "toughness": 1,
+  "oracleText": "Fading 5 (This creature enters with five fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\n{1}, Remove a fade counter from this creature: It deals 1 damage to any target."
+}

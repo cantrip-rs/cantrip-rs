@@ -1,0 +1,54 @@
+# Ancient Hydra, fading 5 (CR 702.32a): it enters with five fade counters and loses one at each of its controller's upkeeps;
+# when none can be removed it is sacrificed. Cast on turn 1 for {4}{R} from Black Lotus (three red), Mox Ruby (red) and Mox
+# Jet (black). It has 4 counters after turn 3's upkeep, then 3, 2, 1, and none after turn 11's (absent); turn 13 sacrifices
+# it. The ability is not used here.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Ancient Hydra
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ancient Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ancient Hydra.Counters.Fade = 5
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Ancient Hydra.Counters.Fade = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Ancient Hydra.Counters.Fade = 3
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Ancient Hydra.Counters.Fade = 2
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Ancient Hydra.Counters.Fade = 1
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Ancient Hydra.Counters.Fade = (absent)
+[T13 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Plains; Plains; Plains; Plains; Plains
+Bot1.Graveyard = Ancient Hydra; Black Lotus
