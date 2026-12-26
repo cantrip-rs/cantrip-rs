@@ -71,18 +71,25 @@ fn your_upkeep(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> 
     }
 }
 
+/// The ability's resolution (CR 702.30a), for a card that does nothing more with it: `pay_or_sacrifice`, its answer unused.
+pub fn resolve(g: &mut dyn Game, item: &StackItem, cost: Cost, question: &'static Question) -> Result<(), Suspend> {
+    pay_or_sacrifice(g, item, cost, question).map(drop)
+}
+
 /// The ability's resolution (CR 702.30a): its controller pays `cost`, or sacrifices the permanent. Nothing happens if it is
 /// no longer on the battlefield as the same object under that controller (CR 603.4, 400.7). `question` is what the payer is
-/// asked.
-pub fn resolve(g: &mut dyn Game, item: &StackItem, cost: Cost, question: &'static Question) -> Result<(), Suspend> {
+/// asked. Returns whether the echo cost was paid (a cost of {0} is paid only by saying so, CR 118.5), which "when this creature's
+/// echo cost is paid" asks (Shah of Naar Isle).
+pub fn pay_or_sacrifice(g: &mut dyn Game, item: &StackItem, cost: Cost, question: &'static Question) -> Result<bool, Suspend> {
     let this = item.object;
     if !g.is_on_battlefield(this) || g.obj(this).became.is_some() || g.controller(this) != item.controller {
-        return Ok(());
+        return Ok(false);
     }
-    if !g.may_pay(g.item_asker(item, item.controller), this, cost, question)? {
+    let paid = g.may_pay(g.item_asker(item, item.controller), this, cost, question)?;
+    if !paid {
         g.sacrifice(item.controller, &[this]);
     }
-    Ok(())
+    Ok(paid)
 }
 
 /// The triggered ability of echo, its effect `pay` being the card's `resolve` with its cost. Use `echo!`.
