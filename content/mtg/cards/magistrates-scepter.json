@@ -1,0 +1,6 @@
+{
+  "name": "Magistrate's Scepter",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}: Put a charge counter on this artifact.\n{T}, Remove three charge counters from this artifact: Take an extra turn after this one."
+}

@@ -1,0 +1,63 @@
+# Magistrate's Scepter: "{4}, {T}: Put a charge counter on this artifact. {T}, Remove three charge counters from this
+# artifact: Take an extra turn after this one." One counter in each of turns 1, 3 and 5; with two the second ability
+# is refused. In turn 7 the three are removed and turn 8 is Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Magistrate's Scepter
+Sol Ring
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magistrate's Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: Put a charge; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: Put a charge)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Magistrate's Scepter.Counters.Charge = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: Put a charge)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Magistrate's Scepter.Counters.Charge = 2
+! Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: extra turn; Cost: short)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: Put a charge)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: extra turn)
+? Bot1.Battlefield.Magistrate's Scepter.Counters.Charge = (absent)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot1.Main1]
+[T9 Bot2.Main1]
+
+[Expect]
+Turn = 9

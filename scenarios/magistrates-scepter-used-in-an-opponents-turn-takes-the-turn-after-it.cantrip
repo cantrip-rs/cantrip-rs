@@ -1,0 +1,60 @@
+# "After this one" is the turn it is used in: with three counters Bot1 uses the Scepter in Bot2's turn 8. Turn 9 is
+# the extra turn, turn 10 Bot1's own, and turn 11 Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Magistrate's Scepter
+Sol Ring
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magistrate's Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: Put a charge)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: Put a charge)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: Put a charge)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Magistrate's Scepter.Activate(Ability: extra turn)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+[T10 Bot1.Main1]
+[T11 Bot2.Main1]
+
+[Expect]
+Turn = 11
