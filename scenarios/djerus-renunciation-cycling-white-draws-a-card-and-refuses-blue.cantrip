@@ -1,0 +1,31 @@
+# Djeru's Renunciation cycling {W}: Mox Sapphire's blue cannot pay {W} (Mana: short, Plains still in hand); Plains then pays {W} and Djeru's Renunciation is discarded for one card. The blue mana is left in the pool. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Mox Sapphire
+Djeru's Renunciation
+Plains
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Djeru's Renunciation.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Djeru's Renunciation.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Djeru's Renunciation
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Djeru's Renunciation
+Bot1.Battlefield = Mox Sapphire; Plains
+Bot1.Hand.Count = 5

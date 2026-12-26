@@ -1,0 +1,33 @@
+# Djeru's Renunciation {1}{W}: "Tap up to two target creatures." Plains and Mox Sapphire pay; Mox Sapphire, an artifact that is not a creature, is refused; one of two Ornithopters is named as the target and tapped, the other stays untapped.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Ornithopter x2
+Djeru's Renunciation
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Djeru's Renunciation.Cast
+! Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Target(Bot1.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Djeru's Renunciation
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#2.Tapped = false
+Bot1.Hand.Count = 2

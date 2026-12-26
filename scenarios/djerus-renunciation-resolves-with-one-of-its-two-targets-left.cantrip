@@ -1,0 +1,60 @@
+# Djeru's Renunciation {1}{W}: "Tap up to two target creatures." On turn two Bot2 has a Forest, two Moxen, Ornithopter, Fastbond and Grizzly Bears. Fastbond and a Mox are refused; the Bears and Ornithopter are the targets. Unsummon returns the Bears in response: the spell still resolves for the target that is left, and Ornithopter is tapped (CR 608.2b).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Djeru's Renunciation
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ornithopter
+Fastbond
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Djeru's Renunciation.Cast
+! Bot1.Target(Bot2.Battlefield.Fastbond)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Djeru's Renunciation; Unsummon
+Bot2.Battlefield = Forest; Mox Emerald; Mox Pearl; Fastbond; Ornithopter
+Bot2.Battlefield.Ornithopter.Tapped = true

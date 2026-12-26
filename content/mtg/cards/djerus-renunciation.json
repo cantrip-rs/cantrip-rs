@@ -1,0 +1,6 @@
+{
+  "name": "Djeru's Renunciation",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Tap up to two target creatures.\nCycling {W} ({W}, Discard this card: Draw a card.)"
+}
