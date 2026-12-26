@@ -1,0 +1,6 @@
+{
+  "name": "Fated Retribution",
+  "manaCost": "{4}{W}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy all creatures and planeswalkers. If it's your turn, scry 2."
+}
