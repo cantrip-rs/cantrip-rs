@@ -1,0 +1,48 @@
+# Twinning Staff: "if you would copy a spell one or more times". Frontline Heroism makes a Soldier for Bot1's Shatter on its own
+# Memnite, but the Soldier is no artifact, so there is no copy to add one to. The Memnite is destroyed; the Staff stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Twinning Staff
+Frontline Heroism
+Memnite
+Shatter
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Twinning Staff.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Frontline Heroism.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Count = 4

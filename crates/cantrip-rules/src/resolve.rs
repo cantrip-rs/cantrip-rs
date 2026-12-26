@@ -574,6 +574,10 @@ impl Query for Given<'_> {
         self.q.can_target(asker, target)
     }
 
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.q.things_it_could_target(of)
+    }
+
     fn chosen_targets(&self) -> &[Target] {
         self.earlier
     }
@@ -732,6 +736,10 @@ impl Query for Reader<'_> {
 
     fn can_target(&self, asker: &Asker, target: Target) -> bool {
         layers::can_target(self.cards, self.state, self.events, asker, target)
+    }
+
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        crate::ops::things_it_could_target(self, of)
     }
 }
 

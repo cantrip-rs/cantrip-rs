@@ -1,0 +1,66 @@
+# Verazol, the Split Current: {X}{G}{U} with X = 2 is four mana, so four counters. For a kicked Burst Lightning (4 damage) at
+# Bot2, Bot1 removes two and copies it, kicked as the original is (CR 707.10), at Bot1. The unkicked one after it triggers
+# nothing: Bot1 16, Bot2 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Verazol, the Split Current
+Black Lotus
+Mox Ruby
+Mox Pearl
+Burst Lightning
+Mox Ruby
+Burst Lightning
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Verazol, the Split Current.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Verazol, the Split Current.Counters.PlusOnePlusOne = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Burst Lightning.Cast(Bot2; Kicked: 1)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Burst Lightning.Cast(Bot2)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 14
+Bot1.Battlefield.Verazol, the Split Current.Power = 2

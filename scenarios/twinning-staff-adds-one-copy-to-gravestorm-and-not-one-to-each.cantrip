@@ -1,0 +1,29 @@
+# Twinning Staff: "that many times plus an additional time". Two Black Lotuses went to the graveyard from the battlefield this turn,
+# so gravestorm would copy Follow the Bodies twice (CR 702.69a), and that is one instruction: the Staff makes it three copies, not
+# four. Three copies and the spell: four Clues.
+
+[Bot1 Deck]
+Black Lotus x2
+Twinning Staff
+Follow the Bodies
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Twinning Staff.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Follow the Bodies.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 4
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Clue Token; Clue Token; Clue Token; Clue Token; Twinning Staff
+Bot1.Graveyard = Follow the Bodies; Black Lotus; Black Lotus

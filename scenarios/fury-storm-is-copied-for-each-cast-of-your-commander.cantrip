@@ -1,0 +1,67 @@
+# Fury Storm: Bot1 has cast its commander from the command zone once, so Fury Storm is copied once as it is cast. The copy and
+# the original each copy Lightning Bolt: one at Bot1, one at Bot2, and the Bolt itself at Bot2. Of 40 life Bot1 has 37 and Bot2
+# 34.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Fury Storm
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Fury Storm.Cast(Stack.Lightning Bolt)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 37
+Bot2.Life = 34

@@ -1,0 +1,6 @@
+{
+  "name": "Frontline Heroism",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create a 1/1 red Soldier creature token with haste.\nWhenever you cast a spell that targets only a single creature you control, create a 1/1 red Soldier creature token with haste, then copy that spell. The copy targets that token."
+}

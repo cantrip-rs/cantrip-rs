@@ -366,6 +366,10 @@ impl Query for AsSpell<'_> {
     fn can_target(&self, asker: &Asker, target: Target) -> bool {
         self.q.can_target(asker, target)
     }
+
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.q.things_it_could_target(of)
+    }
 }
 
 /// Any query, with `source`'s text read through `words`: those a resolved spell or ability's effect was made with (CR 612.1,
@@ -541,6 +545,10 @@ impl Query for WithWords<'_> {
 
     fn can_target(&self, asker: &Asker, target: Target) -> bool {
         self.q.can_target(asker, target)
+    }
+
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.q.things_it_could_target(of)
     }
 }
 
@@ -925,6 +933,10 @@ impl Query for AsFace<'_> {
     fn can_target(&self, asker: &Asker, target: Target) -> bool {
         self.cx.can_target(asker, target)
     }
+
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.cx.things_it_could_target(of)
+    }
 }
 
 /// The faces a card may be cast as (CR 709.3, 716.3, 721.3, 712.6a, 719.3), each with the way number a cast of it has: a split
@@ -1135,6 +1147,10 @@ impl Query for QueryAsFace<'_> {
     fn can_target(&self, asker: &Asker, target: Target) -> bool {
         self.q.can_target(asker, target)
     }
+
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.q.things_it_could_target(of)
+    }
 }
 
 /// Any query, with `spell` - a card not yet cast - given the mana value it would have with an X announced, `more` the mana
@@ -1281,6 +1297,10 @@ impl Query for WithX<'_> {
 
     fn can_target(&self, asker: &Asker, target: Target) -> bool {
         self.q.can_target(asker, target)
+    }
+
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.q.things_it_could_target(of)
     }
 }
 

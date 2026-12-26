@@ -1,0 +1,40 @@
+# Unbound Flourishing: Walking Ballista cast with X = 1 has its X doubled on the stack (CR 107.3) and enters with two counters.
+# It is a permanent spell, so it is not copied.
+
+[Bot1 Deck]
+Black Lotus
+Unbound Flourishing
+Black Lotus
+Walking Ballista
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Unbound Flourishing.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Count = 2

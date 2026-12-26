@@ -12,9 +12,8 @@ use cantrip_api::*;
 /// Copies the spell once for each of those permanents, each copy offered new targets (CR 707.10, 707.10c), whether or not the spell
 /// is still on the stack (CR 608.2h). The number is counted once, before the first copy is made.
 fn copy_per_permanent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    for _ in 0..permanents_put_into_a_graveyard_this_turn(g) {
-        g.copy_spell(item.object, item.controller, true)?;
-    }
+    let times = permanents_put_into_a_graveyard_this_turn(g) as u32;
+    g.copy_spell_times(item.object, item.controller, true, times)?;
     Ok(())
 }
 

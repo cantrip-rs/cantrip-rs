@@ -1,0 +1,48 @@
+# Barroom Brawl: with two players the opponent to Bot1's left is Bot2, whose creature can't be the one you control. Grizzly Bears and Memnite fight, and Bot2 declines to
+# copy the spell, so its Ornithopter does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Mox Emerald
+Mox Sapphire
+Barroom Brawl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Barroom Brawl.Cast
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Grizzly Bears.Damage = 1
+Bot2.Battlefield.Ornithopter.Damage = 0

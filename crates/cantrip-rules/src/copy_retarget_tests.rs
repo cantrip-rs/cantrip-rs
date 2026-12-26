@@ -735,8 +735,8 @@ fn a_copy_made_to_target_something_has_it_for_each_of_its_targets() {
     assert_eq!(copy_targeting(&mut g, object, Target::Object(mine)), None);
 }
 
-/// CR 115.1, 601.2c, 707.10: what else a spell could target is judged as the spell's own - its controller, its color - and
-/// leaves out what it targets; the copy made for one of them targets it, under the copier, and the original keeps its own.
+/// CR 707.10, 707.10d: what a spell could target is judged as the spell's own - its controller, its color - and what it
+/// targets now is part of it while legal; the copy made for one of them targets it, under the copier, and the original keeps its own.
 #[test]
 fn a_copy_is_made_for_another_thing_the_spell_could_target() {
     let mut g = game();
@@ -747,13 +747,13 @@ fn a_copy_is_made_for_another_thing_the_spell_could_target() {
     put(&mut g, &CREATURE, YOU, Zone::graveyard(YOU));
     let spell = on_stack(&mut g, &SPELL, THEM, current);
     let mut c = cx(&mut g);
-    assert_eq!(ops::other_things_it_could_target(&c, Target::Object(spell)), [Target::Object(other), Target::Object(own_hexproof)]);
-    ops::copy_targeting(&mut c, Target::Object(spell), YOU, Target::Object(other)).unwrap();
+    assert_eq!(c.things_it_could_target(Target::Object(spell)), [current, other, own_hexproof].map(Target::Object));
+    ops::copy_targeting_each(&mut c, Target::Object(spell), YOU, &[Target::Object(other)]).unwrap();
     let stack = c.s().stack.clone();
     assert_eq!(stack.len(), 2);
     assert_eq!((c.s().targets(&stack[0]), c.s().targets(&stack[1])), (&[Target::Object(current)][..], &[Target::Object(other)][..]));
     assert_eq!((stack[0].controller, stack[1].controller), (THEM, YOU));
-    assert_eq!(ops::other_things_it_could_target(&c, Target::Object(current)), [], "a permanent is no spell on the stack");
+    assert_eq!(c.things_it_could_target(Target::Object(current)), [], "a permanent is no spell on the stack");
 }
 
 /// A spell whose two slots both target one artifact creature could target only what is legal for both (CR 601.2c), and the
@@ -771,8 +771,8 @@ fn a_copy_for_another_thing_changes_every_slot() {
     item.inline_spec_of[1] = 1;
     g.state.stack_push(item);
     let mut c = cx(&mut g);
-    assert_eq!(ops::other_things_it_could_target(&c, Target::Object(spell)), [second], "the creature is no artifact");
-    ops::copy_targeting(&mut c, Target::Object(spell), YOU, second).unwrap();
+    assert_eq!(c.things_it_could_target(Target::Object(spell)), [first, second], "the creature is no artifact");
+    ops::copy_targeting_each(&mut c, Target::Object(spell), YOU, &[second]).unwrap();
     assert_eq!(c.s().targets(&c.s().stack[1]), &[second, second]);
 
     let source = put(&mut g, &COPIER, YOU, Zone::BATTLEFIELD);
@@ -787,10 +787,138 @@ fn a_copy_for_another_thing_changes_every_slot() {
         })
         .collect();
     let mut c = cx(&mut g);
-    assert_eq!(ops::other_things_it_could_target(&c, serials[2]), [], "an ability on the stack is neither permanent nor player");
-    ops::copy_targeting(&mut c, serials[2], YOU, first).unwrap();
+    assert_eq!(c.things_it_could_target(serials[2]), [], "an ability on the stack is neither permanent nor player");
+    ops::copy_targeting_each(&mut c, serials[2], YOU, &[first]).unwrap();
     assert_eq!(c.s().stack.len(), 5, "no copy with a creature as the target of \"target ability\"");
-    ops::copy_targeting(&mut c, serials[2], YOU, serials[1]).unwrap();
+    ops::copy_targeting_each(&mut c, serials[2], YOU, &[serials[1]]).unwrap();
     let copy = c.s().stack[5];
     assert_eq!((copy.kind, copy.controller, copy.copied, c.s().targets(&copy)), (StackKind::Activated, YOU, true, &[serials[1]][..]));
+}
+
+/// CR 608.2h, 707.10: a spell and an activated ability that have left the stack are judged as they last were on it, and copied so.
+#[test]
+fn what_has_left_the_stack_could_target_what_it_could_there() {
+    let mut g = game();
+    let current = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let other = Target::Object(put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD));
+    let spell = on_stack(&mut g, &YOUR_SPELL, YOU, current);
+    put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    g.state.stack_remove(0);
+    let mut c = cx(&mut g);
+    assert_eq!(c.things_it_could_target(Target::Object(spell)), [Target::Object(current), other], "only a creature of the spell's controller");
+    ops::copy_targeting_each(&mut c, Target::Object(spell), YOU, &[other]).unwrap();
+    assert_eq!(c.s().targets(&c.s().stack[0]), &[other]);
+}
+
+fn you_copy(_: &dyn Query, asker: &Asker, p: &Proposal) -> bool {
+    matches!(p, Proposal::SpellCopies(c) if c.copier == asker.controller)
+}
+fn once_more(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::SpellCopies(c) = p {
+        c.count += 1;
+    }
+}
+static ONE_MORE: CardDef = CardDef {
+    name: "Retarget one more copy", types: TypeSet::of(&[CardType::Artifact]),
+    replacements: &[replacement(ReplacementKind::SpellCopies, you_copy, once_more, "one more copy")],
+    ..CardDef::BLANK
+};
+/// A game where `YOU` control `staffs` effects that make them copy a spell one more time, `YOU` and `THEM` a creature each and
+/// `YOU` a spell with their creature as its target: the game, the spell and the creatures.
+fn copying_more(staffs: usize) -> (Game, ObjectId, [Target; 2]) {
+    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &HEXPROOF, &SPELL, &COPIER, &ONE_MORE])));
+    let mut g = Game::new(table, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+    g.state.frame_push(Frame::new(FrameKind::Resolve { serial: 1 }));
+    for _ in 0..staffs {
+        put(&mut g, &ONE_MORE, YOU, Zone::BATTLEFIELD);
+    }
+    let mine = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let theirs = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let spell = on_stack(&mut g, &SPELL, YOU, mine);
+    (g, spell, [Target::Object(mine), Target::Object(theirs)])
+}
+fn answer(g: &mut Game, answers: Vec<Answer>) {
+    g.state.update_frame(0, |f| f.answers.extend(answers.into_iter().map(|a| (Some(YOU), a))));
+}
+fn targets_of_copies(g: &Game) -> Vec<Target> {
+    g.state.stack[1..].iter().map(|item| g.state.targets(item)[0]).collect()
+}
+
+/// CR 614.1a, 707.10: an effect that adds a copy adds it once to an instruction however many copies that makes, and each such effect
+/// adds its own, for its own player's copies alone.
+#[test]
+fn an_instruction_to_copy_a_spell_makes_one_more_copy_for_each_effect() {
+    for (staffs, times, copier, made) in [(1, 1, YOU, 2), (1, 2, YOU, 3), (2, 2, YOU, 4), (1, 0, YOU, 0), (1, 2, THEM, 2), (0, 2, YOU, 2)] {
+        let (mut g, spell, [mine, _]) = copying_more(staffs);
+        // Each copy keeps the target it copied.
+        g.state.update_frame(0, |f| f.answers.extend(vec![(Some(copier), Answer::Targets(vec![])); made]));
+        let copies = ops::copy_spell_times(&mut cx(&mut g), spell, copier, true, times).unwrap();
+        assert_eq!(copies, g.state.stack[1..].iter().map(|i| i.object).collect::<Vec<_>>());
+        assert_eq!(targets_of_copies(&g), vec![mine; made], "{staffs} effects, {times} times by {copier:?}");
+        let told = g.log.iter().filter(|r| matches!(r.event, Event::Copied { original, .. } if original == spell)).count();
+        assert_eq!(told, made, "each copy is made on the stack, one by one");
+    }
+}
+
+/// The additional copy may have new targets where the others may not, and is put before, among or after them (Twinning Staff's
+/// rulings).
+#[test]
+fn the_additional_copy_has_its_own_targets_and_its_own_place() {
+    for before in 0..=2 {
+        let (mut g, spell, [mine, theirs]) = copying_more(1);
+        let _ = ops::copy_spell_times(&mut cx(&mut g), spell, YOU, false, 2);
+        let request = g.state.agenda[0].pending.as_ref().expect("the copier places it");
+        assert!(matches!(request.kind, RequestKind::ChooseNumber { least: 0, most: 2, .. }), "{:?}", request.kind);
+
+        let (mut g, spell, _) = copying_more(1);
+        answer(&mut g, vec![Answer::Announce(before), Answer::Targets(vec![theirs])]);
+        ops::copy_spell_times(&mut cx(&mut g), spell, YOU, false, 2).unwrap();
+        let mut expected = vec![mine; 2];
+        expected.insert(before as usize, theirs);
+        assert_eq!(targets_of_copies(&g), expected);
+    }
+}
+
+/// A copy that couldn't target what it must isn't made, and an instruction that would make none makes no additional one. A copy
+/// of an ability is no copy of a spell.
+#[test]
+fn no_additional_copy_without_a_copy_of_a_spell() {
+    let (mut g, spell, [mine, theirs]) = copying_more(1);
+    let hexproof = Target::Object(put(&mut g, &HEXPROOF, THEM, Zone::BATTLEFIELD));
+    ops::copy_targeting_each(&mut cx(&mut g), Target::Object(spell), YOU, &[hexproof]).unwrap();
+    assert_eq!(g.state.stack.len(), 1);
+    assert_eq!(g.state.zone(Zone::STACK).len(), 1);
+    answer(&mut g, vec![Answer::Announce(1), Answer::Targets(vec![])]);
+    ops::copy_targeting_each(&mut cx(&mut g), Target::Object(spell), YOU, &[hexproof, theirs]).unwrap();
+    assert_eq!(targets_of_copies(&g), [theirs, mine], "one of the two, and the additional copy above it");
+
+    let (mut g, _, _) = copying_more(1);
+    let source = put(&mut g, &COPIER, YOU, Zone::BATTLEFIELD);
+    let ability = AbilityRef { card: g.cards.id_of(&COPIER), index: 0 };
+    g.state.stack_push(stack_item(StackKind::Activated, source, ability, YOU, &[]));
+    let serial = g.state.stack[1].serial;
+    ops::copy_ability(&mut cx(&mut g), Target::Ability(serial), YOU, false).unwrap();
+    assert_eq!(g.state.stack.len(), 3);
+}
+
+/// "Double the value of X" (CR 107.3): the spell on the stack, and so a copy made of it later, has twice the X; one that has left
+/// the stack is left alone.
+#[test]
+fn doubling_x_changes_the_spell_on_the_stack_and_what_copies_it() {
+    let (mut g, spell, _) = copying_more(0);
+    ops::double_x(&mut cx(&mut g), spell);
+    assert_eq!((g.state.obj(spell).x, g.state.stack[0].x), (0, 0), "twice nothing");
+    let mut item = g.state.stack[0];
+    item.x = 3;
+    g.state.stack_set(0, item);
+    g.state.update_obj(spell, |o| o.x = 3);
+    for x in [6, 12] {
+        ops::double_x(&mut cx(&mut g), spell);
+        assert_eq!((g.state.obj(spell).x, g.state.stack[0].x), (x, x));
+    }
+    ops::copy_spell_times(&mut cx(&mut g), spell, YOU, false, 1).unwrap();
+    assert_eq!((g.state.obj(g.state.stack[1].object).x, g.state.stack[1].x), (12, 12));
+    let elsewhere = put(&mut g, &SPELL, YOU, Zone::graveyard(YOU));
+    ops::double_x(&mut cx(&mut g), elsewhere);
+    assert_eq!(g.state.obj(elsewhere).x, 0);
 }

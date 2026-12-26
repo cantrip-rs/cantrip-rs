@@ -1,0 +1,70 @@
+# Frontline Heroism: "whenever you cast a spell that targets only a single creature you control". Bot1's Shatter on its own Mox
+# Ruby targets no creature and Bot2's Shock on Bot1's Llanowar Elves is not Bot1's; neither triggers it, so there is one
+# Soldier. Giant Growth on the Elves makes another.
+
+[Bot1 Deck]
+Black Lotus
+Frontline Heroism
+Mox Emerald
+Mox Emerald
+Llanowar Elves
+Black Lotus
+Mox Ruby
+Shatter
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Frontline Heroism.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Mox Ruby)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Giant Growth.Cast(Llanowar Elves)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 6

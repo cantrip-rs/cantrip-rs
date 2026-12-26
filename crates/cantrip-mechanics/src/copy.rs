@@ -527,9 +527,8 @@ pub fn may_copy_the_cast_spell(g: &mut dyn Game, item: &StackItem) -> Result<(),
 /// copy of the spell, not cast, with its own choice of new targets, and none is made when `times` is zero. Summon: G.F. Cerberus's
 /// chapter III (twice) and Thousand-Year Storm (once for each other instant and sorcery cast before it) print it.
 pub fn copy_the_cast_spell_times(g: &mut dyn Game, item: &StackItem, times: u32) -> Result<(), Suspend> {
-    for _ in 0..times {
-        copy_the_cast_spell(g, item)?;
-    }
+    let spell = item.subject.object().expect("the cast spell");
+    g.copy_spell_times(spell, item.controller, true, times)?;
     Ok(())
 }
 
@@ -549,6 +548,59 @@ pub fn copy_the_activated_ability(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
+const PAY_TO_COPY: Question =
+    Question::new("Pay", "pay {cost} to copy that ability?", "You may choose new targets for the copy", "Pay {cost}", "Don't pay");
+
+/// "You may pay [`cost`]. If you do, copy that ability. You may choose new targets for the copy." (CR 118.12, 707.10, 707.10c) for a
+/// trigger about the ability that was activated: paid once at most, as it resolves. Rings of Brighthearth ({2}), Kurkesh, Onakke
+/// Ancient ({R}) and Battlemage's Bracers ({1}) print it.
+pub fn may_pay_to_copy_the_activated_ability(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
+    if g.may_pay(g.item_asker(item, item.controller), item.object, cost, &PAY_TO_COPY)? {
+        copy_the_activated_ability(g, item)?;
+    }
+    Ok(())
+}
+
+/// "Copy that spell or ability. You may choose new targets for the copy." (CR 707.10, 707.10c) for a trigger about a spell that was
+/// cast or an ability that was activated: as it is on the stack, or as it last was there. Bill Potts, Magus Lucea Kane, Sunken
+/// Palace and Unbound Flourishing print it.
+pub fn copy_that_spell_or_ability(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    copy_that_spell_or_ability_times(g, item, 1)
+}
+
+/// `copy_that_spell_or_ability` made `times` times: "copy that spell or ability twice. You may choose new targets for the copies."
+/// Repeated Reverberation prints it.
+pub fn copy_that_spell_or_ability_times(g: &mut dyn Game, item: &StackItem, times: u32) -> Result<(), Suspend> {
+    if let Target::Object(spell) = item.subject {
+        g.copy_spell_times(spell, item.controller, true, times)?;
+        return Ok(());
+    }
+    for _ in 0..times {
+        g.copy_ability(item.subject, item.controller, true)?;
+    }
+    Ok(())
+}
+
+/// Whether the spell a trigger condition is about could target something that `counts`: "if you control one or more other
+/// creatures that spell could target" (CR 603.4, 707.10d), read with `copy_choosing_one_it_could_target` for the effect. `counts`
+/// leaves out what the text's "other" does. Beamsplitter Mage prints it.
+pub fn could_target_one(q: &dyn Query, spell: ObjectId, counts: impl Fn(&dyn Query, Target) -> bool) -> bool {
+    q.things_it_could_target(Target::Object(spell)).into_iter().any(|t| counts(q, t))
+}
+
+/// "Choose one of those [creatures]. Copy that spell. The copy targets the chosen creature." (CR 608.2d, 707.10) for a trigger about
+/// the spell: of what it could target, one that `counts`, which the controller chooses as the ability resolves; every
+/// target of the copy is that one. With none left nothing is copied (CR 603.4). Beamsplitter Mage prints it.
+pub fn copy_choosing_one_it_could_target(g: &mut dyn Game, item: &StackItem, counts: impl Fn(&dyn Query, Target) -> bool) -> Result<(), Suspend> {
+    let Some(spell) = item.subject.object() else { return Ok(()) };
+    let mut among = g.things_it_could_target(item.subject);
+    among.retain(|&t| counts(&*g, t));
+    if let Some(chosen) = crate::choose::one_target(g, item.controller, item.object, among, "target of the copy")? {
+        g.copy_spell_targeting(spell, item.controller, chosen)?;
+    }
+    Ok(())
+}
+
 /// "Copy target [...] spell [you control]. You may choose new targets for the copy" (CR 707.10, 707.10c) for a spell or ability whose
 /// target 0 is the spell: the copy is created on the stack above it and is not cast; a permanent spell's copy becomes a token as
 /// it resolves (CR 707.10a, 111.1). With the target gone it does nothing (CR 608.2b). Choreographed Sparks, Lutri, the
@@ -556,6 +608,60 @@ pub fn copy_the_activated_ability(g: &mut dyn Game, item: &StackItem) -> Result<
 pub fn copy_target_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.copy_spell(spell, item.controller, true)?;
+    Ok(())
+}
+
+/// "Choose target spell that targets only a single [thing]. Copy that spell for each other [thing] it could target" (CR 707.10d):
+/// `copy_for_each_it_could_target` for what is other than the one the spell or ability `original` targets, which its text names.
+/// Radiant Performer and Radiate print it. Where the text names the object it is on ("targets only Zada"), "other" leaves out that
+/// one alone (CR 201.5), and `copy_for_each_it_could_target` is the function to call.
+pub fn copy_for_each_other_it_could_target(
+    g: &mut dyn Game,
+    item: &StackItem,
+    original: Target,
+    counts: impl Fn(&dyn Query, Target) -> bool,
+) -> Result<(), Suspend> {
+    let its_target = crate::targets::single_target(g, original);
+    copy_for_each_it_could_target(g, item, original, |q, t| Some(t) != its_target && counts(q, t))
+}
+
+/// "Copy that spell [or ability] for each [other creature you control] it could target. Each copy targets a different one of those"
+/// (CR 707.10, 707.10d): of what `original`, a spell or an ability, could target as this is done (CR 608.2h), each that `counts`,
+/// what it targets now not left out. The resolving object's controller controls every copy and says which comes when, so the last
+/// one put onto the stack resolves first and the original after them all (the rulings). Zada, Hedron Grinder prints it.
+pub fn copy_for_each_it_could_target(
+    g: &mut dyn Game,
+    item: &StackItem,
+    original: Target,
+    counts: impl Fn(&dyn Query, Target) -> bool,
+) -> Result<(), Suspend> {
+    let mut others = g.things_it_could_target(original);
+    others.retain(|&t| counts(&*g, t));
+    let mut ordered = Vec::new();
+    while others.len() > 1 {
+        let label = "target of the next copy, the last one resolving first";
+        let Some(next) = crate::choose::one_target(g, item.controller, item.object, others.clone(), label)? else { break };
+        others.retain(|&t| t != next);
+        ordered.push(next);
+    }
+    ordered.append(&mut others);
+    g.copy_targeting_each(original, item.controller, &ordered)
+}
+
+/// "Copy target [...] spell you control", where the text gives no new targets: the copy keeps those of the spell, target 0 (CR 707.10,
+/// 707.10c), and a permanent spell's copy becomes a token as it resolves (CR 608.3f). With the target gone it does nothing (CR 608.2b).
+/// Drafna, Founder of Lat-Nam and Lithoform Engine print it.
+pub fn copy_target_spell_as_it_is(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.copy_spell(spell, item.controller, false)?;
+    Ok(())
+}
+
+/// "Copy target [...] spell twice. You may choose new targets for the copies" (CR 707.10, 707.10c): `copy_target_spell` made twice by one
+/// instruction, each copy with its own choice of new targets. Echo Mage and Venser, Fervent Forger print it.
+pub fn copy_target_spell_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.copy_spell_times(spell, item.controller, true, 2)?;
     Ok(())
 }
 

@@ -29,10 +29,10 @@ fn copy_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         return Ok(());
     }
     g.note_done(item);
-    if let Some(copy) = g.copy_spell(spell, item.controller, true)?
-        && is_permanent_card(&g.chars(copy))
-    {
-        cantrip_mechanics::effects::gain_haste(g, item.object, copy);
+    for copy in g.copy_spell_times(spell, item.controller, true, 1)? {
+        if is_permanent_card(&g.chars(copy)) {
+            cantrip_mechanics::effects::gain_haste(g, item.object, copy);
+        }
     }
     Ok(())
 }

@@ -1,0 +1,42 @@
+# Feather, Radiant Arbiter: "whenever you cast a noncreature spell". Vulpikeet cast for its mutate cost onto Feather targets
+# only Feather, but is a creature spell (CR 702.140a), so nothing triggers though Memnite is there.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Feather, Radiant Arbiter
+Memnite
+Black Lotus
+Vulpikeet
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Feather, Radiant Arbiter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vulpikeet.Cast(Bot1.Battlefield.Feather, Radiant Arbiter; Ability: Mutate)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Memnite.Power = 1

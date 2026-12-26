@@ -1,0 +1,50 @@
+# Unbound Flourishing: Braingeyser with X = 1 is copied with the same X (CR 707.10), not doubled, and Bot1 aims the copy at
+# Bot2: each draws one card. Lightning Bolt has no {X} and is not copied.
+
+[Bot1 Deck]
+Black Lotus
+Unbound Flourishing
+Black Lotus
+Braingeyser
+Mox Ruby
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Unbound Flourishing.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Braingeyser.Cast(Bot1; X: 1)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 8
+Bot2.Life = 17

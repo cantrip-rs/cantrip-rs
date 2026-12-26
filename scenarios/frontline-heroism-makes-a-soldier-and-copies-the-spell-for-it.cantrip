@@ -1,0 +1,52 @@
+# Frontline Heroism: a 1/1 red Soldier with haste as it enters. Giant Growth on Memnite then makes a second Soldier and copies
+# the spell; the copy targets that new token, not the first one. Memnite and the new Soldier get +3/+3.
+
+[Bot1 Deck]
+Black Lotus
+Frontline Heroism
+Mox Emerald
+Memnite
+Giant Growth
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Frontline Heroism.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token.Colors = Red
+? Bot1.Battlefield.Soldier Token.Keywords = Haste
+? Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Giant Growth.Cast(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#2.Power = 4
+Bot1.Battlefield.Soldier Token#2.Keywords = Haste
+Bot1.Battlefield.Memnite.Power = 4

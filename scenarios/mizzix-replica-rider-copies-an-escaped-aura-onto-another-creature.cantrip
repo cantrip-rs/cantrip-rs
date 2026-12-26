@@ -1,0 +1,75 @@
+# Mizzix, Replica Rider: an Aura cast from the graveyard is copied, and "you may choose new targets for the copy" holds for a
+# permanent spell too. Sentinel's Eyes, put into the graveyard with the Memnite it was cast on, escapes for {W} at Mizzix; the
+# copy goes to Ornithopter, as a token with haste.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mizzix, Replica Rider
+Mox Pearl
+Memnite
+Ornithopter
+Sentinel's Eyes
+Lightning Bolt
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mizzix, Replica Rider.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sentinel's Eyes.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Graveyard.Sentinel's Eyes.Cast(Bot1.Battlefield.Mizzix, Replica Rider; Ability: Escape)
+Bot1.Choose(Memnite; Lightning Bolt)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sentinel's Eyes.Token = true
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Sentinel's Eyes.Keywords = Haste
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Mizzix, Replica Rider.Keywords = Flying; Vigilance

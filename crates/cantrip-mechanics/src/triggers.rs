@@ -2019,6 +2019,14 @@ pub fn counter_that_spell_or_ability_unless_its_controller_pays<const N: u8>(g: 
     countered_unless_mana_and_life(g, item, payer, u32::from(N), 0)
 }
 
+/// "Counter that spell or ability unless that player pays N life" (CR 118.12a, 119.4, 701.6a) after a trigger on "becomes the target
+/// of a spell or ability an opponent controls" whose event carries what `ward_matches` does: `ward_life`'s payment and counter on a
+/// card that does not print ward. "That player" is the opponent who controlled it as it targeted. Parnesse, the Subtle Brush prints
+/// it with 4.
+pub fn counter_that_spell_or_ability_unless_that_player_pays_life<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    ward_pay_life(g, item, u32::from(N))
+}
+
 fn ward_mana_and_life_effect<const MANA: u8, const LIFE: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     ward_pay_mana_and_life(g, item, u32::from(MANA), u32::from(LIFE))
 }
@@ -4863,7 +4871,47 @@ pub fn you_activate_a_nonmana_ability(q: &dyn Query, me: &Asker, event: &Event) 
     Fired::about(activated_ability_on_stack(q, event)?)
 }
 
+/// "Whenever an ability of equipped creature is activated, if it isn't a mana ability" (CR 602.2, 605.1a, 702.6): whoever activates
+/// it, about that ability on the stack. The creature is the one this Equipment is on once the costs are paid: with either of them
+/// sacrificed for the cost nothing triggers (the rulings). Illusionist's Bracers and Battlemage's Bracers print it.
+fn an_ability_of_equipped_creature_is_activated(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let (object, _, def) = activation(q, event)?;
+    if def.is_mana_ability() || q.attached_to(me.source) != Some(object) {
+        return None;
+    }
+    Fired::about(activated_ability_on_stack(q, event)?)
+}
+
+/// "You cast a spell with {X} in its mana cost or activate an ability with {X} in its activation cost" (CR 107.3, 202.1, 602.1), about
+/// that spell or ability on the stack, to copy it. An {X} in an additional cost is not in the mana cost, and an X without the
+/// symbol (a loyalty cost of -X) is not {X} (the rulings); a mana ability never is on the stack (CR 605.3b), so none counts. Magus
+/// Lucea Kane and Unbound Flourishing print it.
+pub fn you_cast_or_activate_with_x_in_the_cost(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    if let Event::SpellCast { .. } = event {
+        return you_cast_a_spell_with_x_in_its_mana_cost(q, me, event);
+    }
+    let (_, player, def) = activation(q, event)?;
+    if player != me.controller || def.cost.mana.x == 0 {
+        return None;
+    }
+    Fired::about(activated_ability_on_stack(q, event)?)
+}
+
+/// The spell cast, who cast it and the one permanent it targets, of "casts a spell that targets only [a single permanent]" (CR
+/// 115.1, 601.2c): every target the spell was announced with is that permanent, however many times it is chosen. A card in a
+/// graveyard or a spell is no permanent (CR 110.1). The caller adds what the text says of the three. Leyline of Resonance, Zada,
+/// Hedron Grinder, Beamsplitter Mage and Ivy, Gleeful Spellthief print it.
+pub fn spell_cast_targeting_only_one_permanent(q: &dyn Query, event: &Event) -> Option<(ObjectId, PlayerId, ObjectId)> {
+    let Event::SpellCast { spell, player, .. } = *event else { return None };
+    let (_, only) = crate::targets::spell_targeting_only_one_object(q, spell)?;
+    crate::targets::permanent(q, only).then_some((spell, player, only))
+}
+
 // --- The triggers, each with the events it listens to: `triggered(THIS_ENTERS, effect, text)` ---------------------
+
+/// "Whenever an ability of equipped creature is activated, if it isn't a mana ability".
+pub const AN_ABILITY_OF_EQUIPPED_CREATURE_IS_ACTIVATED: Trigger =
+    when_asked(EventMask::ABILITY_ACTIVATED, an_ability_of_equipped_creature_is_activated);
 
 pub const YOU_ACTIVATE_A_NONMANA_ABILITY: Trigger = when_asked(EventMask::ABILITY_ACTIVATED, you_activate_a_nonmana_ability);
 

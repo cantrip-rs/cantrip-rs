@@ -1,0 +1,49 @@
+# Magus Lucea Kane adds exactly two mana: with Bot2's Propaganda, what Bot1 could pay for attacks is 6, 4 from its Moxen and 2
+# from Magus (CR 508.1h-j). Memnite attacks, and Magus, tapped for {C}{C} during the payment, pays the {2}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Magus Lucea Kane
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Propaganda
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Magus Lucea Kane.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Propaganda.Cast
+[T3 Bot1.DeclareAttackers]
+? Combat.AttackMana = 6
+Bot1.Attack(Memnite > Bot2)
+? Combat.AttackCost = {2}
+Bot1.Battlefield.Magus Lucea Kane.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Magus Lucea Kane.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = false

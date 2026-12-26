@@ -721,8 +721,9 @@ impl Adds {
     /// "Add [mana]. When that mana is spent [to cast ...], [effect]" (CR 603.7a, 106.3): as the ability resolves it creates
     /// the card's delayed triggered ability `delayed` (`CardDef::delayed[delayed]`), which rides the mana it produces, through
     /// whatever replacement effects change it (`DelayedWhen::ThatMana`). That ability's `listens` is `SPELL_CAST`, and its
-    /// `matches` says which spell cast with that mana makes it trigger, once for each mana of it spent. Path of Ancestry,
-    /// Pyromancer's Goggles, Primal Wellspring and Second City print it.
+    /// `matches` says which spell cast with that mana makes it trigger, once for each mana of it spent; one that says "to cast a
+    /// spell or activate an ability" listens for `ABILITY_ACTIVATED` too, which triggers it for an ability that uses the stack.
+    /// Path of Ancestry, Pyromancer's Goggles, Primal Wellspring, Second City and Sunken Palace print it.
     pub const fn when_spent(self, delayed: u8) -> Adds {
         Adds { rider: Some(delayed), ..self }
     }

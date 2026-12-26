@@ -1,0 +1,7 @@
+{
+  "name": "Chandra, the Firebrand",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Planeswalker — Chandra",
+  "loyalty": 3,
+  "oracleText": "+1: Chandra deals 1 damage to any target.\n−2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\n−6: Chandra deals 6 damage to each of up to six targets."
+}

@@ -1,0 +1,62 @@
+# Radiate: Lightning Bolt at Bot2 is copied for each other permanent or player it could target: Bot1, Bot1's Memnite and Bot2's
+# Memnite. Slippery Bogle, with hexproof, is Bot2's and could not be targeted, the Moxen are no legal target for it, and Bot2 is
+# not targeted again. Each copy hits a different one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Radiate
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Slippery Bogle
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Slippery Bogle.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Radiate.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Slippery Bogle)
+! Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+Bot1.Target(Bot1)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Graveyard.Count = 5
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Slippery Bogle.Damage = 0

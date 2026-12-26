@@ -1,0 +1,69 @@
+# Magus Lucea Kane: "or activate an ability with {X} in its activation cost this turn". The {C}{C} pays X = 2 of Oracle of
+# Nectars, which is copied: 24 life. Prodigal Pyromancer's ability before it has no {X} and is not. On turn 3 the mana was made
+# and nothing with {X} followed, and by turn 5 that ability has ended (CR 603.7b), so there is one copy.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Magus Lucea Kane
+Black Lotus
+Oracle of Nectars
+Black Lotus
+Prodigal Pyromancer
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Magus Lucea Kane.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Oracle of Nectars.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Prodigal Pyromancer.Cast
+[T1 Bot1.DeclareAttackers]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Magus Lucea Kane.Activate
+? Delayed.Count = 1
+[T5 Bot1.Main1]
+? Delayed.Count = 0
+Bot1.Battlefield.Magus Lucea Kane.Activate
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot2)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Oracle of Nectars.Activate(X: 2)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 19

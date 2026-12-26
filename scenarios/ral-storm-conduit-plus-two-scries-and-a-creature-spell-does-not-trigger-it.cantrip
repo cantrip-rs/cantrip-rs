@@ -1,0 +1,45 @@
+# Ral, Storm Conduit: +2 makes 6 loyalty and scries 1: Memnite goes to the bottom. Ornithopter, a creature spell, triggers
+# nothing. Bot1 draws the Forest on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ral, Storm Conduit
+Ornithopter
+Memnite
+Forest
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ral, Storm Conduit.Cast
+Bot1.Battlefield.Ral, Storm Conduit.Activate(Ability: Scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Memnite)
+? Bot1.Battlefield.Ral, Storm Conduit.Counters.Loyalty = 6
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Forest
+Bot2.Life = 20
