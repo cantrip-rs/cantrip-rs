@@ -1,0 +1,51 @@
+# Hoarding Ogre attacks and rolls 1: one Treasure token; the 3 combat damage is dealt.
+
+[Bot1 Deck]
+Hoarding Ogre
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Mountain
+Grizzly Bears
+Forest
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hoarding Ogre.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hoarding Ogre > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.DiceRolled = d20: 1
+Stack.Count = 0
