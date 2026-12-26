@@ -1,0 +1,31 @@
+# Bash to Bits, flashback {4}{R}{R}: Lion's Eye Diamond discards it on turn 1, and the pool holds six mana with one red of the two it needs.
+# The flashback cost is refused (CR 118.3a, 601.2f-h), and the card stays in the graveyard.
+
+[Bot1 Deck]
+Bash to Bits
+Lion's Eye Diamond
+Mountain
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Green)
+? Bot1.Mana = {W}{R}{G}{G}{G}{G}
+! Bot1.Graveyard.Bash to Bits.Cast(Bot1.Battlefield.Mox Pearl; Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Exile.Count = 0
