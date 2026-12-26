@@ -1,0 +1,48 @@
+# Spark Double is a copy of Kaito, Dancing Shadow with one more loyalty counter. Each Kaito triggers for the one Memnite: the ability that
+# resolves first returns it, the other finds nothing to return. "Kaito" is the permanent the ability is from (CR 201.5), so only one of the
+# two acts twice.
+
+[Bot1 Deck]
+Black Lotus x3
+Kaito, Dancing Shadow
+Spark Double
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaito, Dancing Shadow.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spark Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Kaito, Dancing Shadow)
+? Bot1.Battlefield.Kaito, Dancing Shadow#1.Counters.Loyalty = 3
+? Bot1.Battlefield.Kaito, Dancing Shadow#2.Counters.Loyalty = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Kaito, Dancing Shadow#1.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kaito, Dancing Shadow#1.Activate(Ability: Draw a card)
+Bot1.Battlefield.Kaito, Dancing Shadow#2.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kaito, Dancing Shadow#2.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kaito, Dancing Shadow#2.Activate(Ability: Draw a card)
+
+[Expect]
+Bot2.Life = 19

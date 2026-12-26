@@ -1,0 +1,47 @@
+# Kaito, Dancing Shadow's +1 on turn 3: Bot2's Memnite cannot block that turn nor attack on turn 4, while its Kobolds block and its
+# Ornithopter attacks. On turn 5, Bot1's next turn, it blocks again.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaito, Dancing Shadow
+Isamaru, Hound of Konda
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Kobolds of Kher Keep
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaito, Dancing Shadow.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Memnite; Ability: can't attack or block)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+! Bot2.Block(Memnite > Isamaru, Hound of Konda)
+Bot2.Block(Kobolds of Kher Keep > Isamaru, Hound of Konda)
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+Bot2.Block(Memnite > Isamaru, Hound of Konda)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Kobolds of Kher Keep
+Bot1.Battlefield.Kaito, Dancing Shadow.Counters.Loyalty = 4

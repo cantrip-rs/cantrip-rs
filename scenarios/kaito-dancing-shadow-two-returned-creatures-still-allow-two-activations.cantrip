@@ -1,0 +1,45 @@
+# The ruling for Kaito, Dancing Shadow: "not additive". Youthful Knight's first strike damage and then the Memnite's return one creature each,
+# and two different abilities are activated on turn 3, but no third.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaito, Dancing Shadow
+Memnite
+Youthful Knight
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaito, Dancing Shadow.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Youthful Knight.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Youthful Knight > Bot2)
+Bot1.Choose(Youthful Knight)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Ability: 2/2 colorless Drone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Ability: can't attack or block)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Ability: Draw a card)
+
+[Expect]
+Bot1.Hand = Memnite; Youthful Knight; Island
+Bot1.Battlefield.Kaito, Dancing Shadow.Counters.Loyalty = 2
+Bot1.Battlefield.Drone Token.Tapped = False

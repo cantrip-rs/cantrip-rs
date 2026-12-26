@@ -1,0 +1,50 @@
+# Kaito, Dancing Shadow's -2: the Drone token, returned to its owner's hand by Unsummon, takes 2 life from each of two opponents and gives Bot1
+# 2 (not 4).
+
+[Bot1 Deck]
+Black Lotus x2
+Kaito, Dancing Shadow
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaito, Dancing Shadow.Cast
+Bot1.Battlefield.Kaito, Dancing Shadow.Activate(Ability: 2/2 colorless Drone)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Kaito, Dancing Shadow.Counters.Loyalty = 1
+? Bot1.Battlefield.Drone Token.Power = 2
+? Bot1.Battlefield.Drone Token.Toughness = 2
+? Bot1.Battlefield.Drone Token.Types = Artifact; Creature
+? Bot1.Battlefield.Drone Token.Subtypes = Drone
+? Bot1.Battlefield.Drone Token.Colors = (absent)
+? Bot1.Battlefield.Drone Token.Keywords = Deathtouch
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Drone Token)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield = Kaito, Dancing Shadow; Mox Sapphire
