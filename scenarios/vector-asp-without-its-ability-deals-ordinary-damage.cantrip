@@ -1,0 +1,31 @@
+# Vector Asp: infect comes only from the ability and lasts until end of turn. On turn 3 the ability is used and the Asp gives
+# Bot2 1 poison; on turn 5 it isn't, and the Asp deals 1 ordinary damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Vector Asp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vector Asp.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vector Asp.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vector Asp > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Poison = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Vector Asp > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 19

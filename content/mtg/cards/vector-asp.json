@@ -1,0 +1,8 @@
+{
+  "name": "Vector Asp",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Phyrexian Snake",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}: This creature gains infect until end of turn. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)"
+}
