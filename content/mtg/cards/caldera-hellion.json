@@ -1,0 +1,8 @@
+{
+  "name": "Caldera Hellion",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Hellion",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.)\nWhen this creature enters, it deals 3 damage to each creature."
+}
