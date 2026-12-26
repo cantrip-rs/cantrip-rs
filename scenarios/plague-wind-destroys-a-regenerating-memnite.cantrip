@@ -1,0 +1,56 @@
+# Plague Wind ({7}{B}{B}) destroys each creature its controller does not control, and those creatures can't be regenerated (CR 701.19c).
+# Bot1 pays nine with two Black Lotuses, two Mox Jets and an Island. Bot2's Memnite is shielded by Welding Jar but is destroyed.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet x2
+Plague Wind
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Memnite
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Plague Wind.Cast
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite; Welding Jar
+Bot1.Life = 20

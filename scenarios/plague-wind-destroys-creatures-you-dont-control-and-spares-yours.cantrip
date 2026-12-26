@@ -1,0 +1,51 @@
+# Plague Wind ({7}{B}{B}, paid exactly by three Black Lotuses in black): destroys Bot2's Memnite, a creature Bot1 does not control,
+# and spares Bot1's own Memnite (CR 701.19c). Bot1's deck is eight cards, all in hand by its turn-3 draw.
+
+[Bot1 Deck]
+Black Lotus x3
+Memnite
+Plague Wind
+Island x3
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Island x6
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Wind.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Hand.Plague Wind = (absent)

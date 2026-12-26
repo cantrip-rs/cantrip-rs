@@ -1,0 +1,6 @@
+{
+  "name": "Plague Wind",
+  "manaCost": "{7}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures you don't control. They can't be regenerated."
+}
