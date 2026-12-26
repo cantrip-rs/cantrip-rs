@@ -1,0 +1,19 @@
+{
+  "name": "The Modern Age",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI, II — Draw a card, then discard a card.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+  "backFace": {
+    "name": "Vector Glider",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Enchantment Creature — Spirit",
+    "power": 2,
+    "toughness": 3,
+    "oracleText": "Flying",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

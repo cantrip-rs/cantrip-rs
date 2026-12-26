@@ -1,0 +1,56 @@
+# The Modern Age. I and II each draw a card and then discard one, the card just drawn included (CR 608.2c). III
+# returns it as Vector Glider, a 2/3 with flying.
+
+[Bot1 Deck]
+Black Lotus
+The Modern Age
+Island
+Island
+Island
+Island
+Island
+Memnite
+Ornithopter
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Modern Age.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Graveyard = Memnite; Black Lotus
+? Bot1.Hand.Count = 5
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard = Island; Memnite; Black Lotus
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Vector Glider = (absent)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vector Glider.Power = 2
+Bot1.Battlefield.Vector Glider.Toughness = 3
+Bot1.Battlefield.Vector Glider.Keywords = Flying
+Bot1.Battlefield.Vector Glider.Transformed = true
+Bot1.Life = 20
