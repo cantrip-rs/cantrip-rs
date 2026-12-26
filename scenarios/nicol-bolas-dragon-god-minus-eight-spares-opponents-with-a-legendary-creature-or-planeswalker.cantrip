@@ -1,0 +1,46 @@
+# Four players; Doubling Season lets Nicol Bolas enter with 8 loyalty. Turn 5: Bot2 controls a legendary creature, Baird, and Bot4 a
+# legendary planeswalker, Elspeth, whom they cast on turn 4: neither loses. Bot3 controls only Hill Giant, which is not legendary, and loses
+# the game (CR 104.3e).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Nicol Bolas, Dragon-God
+Swamp x30
+
+[Bot2 Deck]
+Baird, Steward of Argive
+Swamp x30
+
+[Bot3 Deck]
+Hill Giant
+Swamp x30
+
+[Bot4 Deck]
+Omniscience
+Elspeth, Sun's Champion
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Baird, Steward of Argive)
+Bot3.Choose(Hill Giant)
+Bot4.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Nicol Bolas, Dragon-God.Cast(Ability: Without paying)
+[T4 Bot4.Main1]
+Bot4.Hand.Elspeth, Sun's Champion.Cast(Ability: Without paying)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Nicol Bolas, Dragon-God.Activate(Ability: Each opponent who)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot3.LostTo = Effect
+Bot2.LostTo = (absent)
+Bot4.LostTo = (absent)
+Bot1.Battlefield.Nicol Bolas, Dragon-God = (absent)
