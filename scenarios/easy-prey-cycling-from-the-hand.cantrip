@@ -1,0 +1,26 @@
+# Easy Prey's cycling {2} (CR 702.29a): with one Swamp the cycling is not offered; two Swamps pay {2} exactly, the pool ends empty,
+# the card goes to the graveyard, and one card is drawn.
+
+[Bot1 Deck]
+Swamp
+Easy Prey
+Swamp x20
+
+[Bot2 Deck]
+Swamp x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Easy Prey.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Easy Prey.Activate
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Easy Prey
+Bot1.Hand.Count = 6

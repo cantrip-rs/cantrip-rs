@@ -1,0 +1,62 @@
+# Easy Prey destroys Grizzly Bears, a creature of mana value 2. On turn 7 it is refused Alpine Grizzly (mana value 3) and Bot2's Forest
+# (not a creature) (CR 115.1, 601.2c). On turn 9 it is cast on Grizzly Bears.
+# Bot1 pays {1}{B} with two Swamps, so the pool ends empty.
+
+[Bot1 Deck]
+Swamp
+Easy Prey
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Alpine Grizzly
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Easy Prey.Cast(Bot2.Battlefield.Alpine Grizzly)
+! Bot1.Hand.Easy Prey.Cast(Bot2.Battlefield.Forest#1)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Easy Prey.Cast(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Easy Prey
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Alpine Grizzly.Toughness = 2
