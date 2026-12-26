@@ -5106,7 +5106,8 @@ pub struct CardDef {
     /// time as the active player's, and with no choice (ruling). "Doesn't untap during its controller's untap step" and
     /// "you may choose not to untap" speak of that player's own untap step, so they don't stop it; a stun counter still
     /// replaces the untap (CR 122.1d). "This": Bender's Waterskin, Victory Chimes, Endbringer, Thousand Moons Infantry;
-    /// "all permanents you control": Seedborn Muse; of a kind: Prophet of Kruphix, Unwinding Clock, Drumbellower.
+    /// "all permanents you control": Seedborn Muse; of a kind: Prophet of Kruphix, Unwinding Clock, Drumbellower. An emblem's
+    /// functions in the command zone (CR 114.4: Teferi, Who Slows the Sunset's).
     pub untap_in_others_untap_steps: &'static [OthersUntapRule],
     /// Its static abilities that allow sorcery-speed abilities at instant speed (CR 606.3).
     pub instant_activation: &'static [InstantActivationRule],
@@ -5120,6 +5121,10 @@ pub struct CardDef {
     /// Its static abilities that make triggered abilities trigger an additional time (CR 603.2d), while it is on the
     /// battlefield: Elesh Norn, Mother of Machines, Panharmonicon, Teysa Karlov.
     pub additional_triggers: &'static [AdditionalTrigger],
+    /// "You draw [this many] cards during each opponent's draw step": as that player's draw of the step has been made, before
+    /// anyone has priority (Teferi, Who Slows the Sunset's ruling), and not a triggered ability. A permanent's or an emblem's
+    /// (CR 114.4). Zero on nearly every card.
+    pub draws_in_opponents_draw_steps: u32,
     /// Gift (CR 702.174): an optional additional cost of promising an opponent a gift, given as it resolves, before its
     /// other effects (an instant or sorcery), or when it enters (a permanent).
     pub gift: Option<GiftDef>,
@@ -5336,6 +5341,7 @@ impl CardDef {
         self.colors.unwrap_or_else(|| self.cost.colors())
     }
 
+        draws_in_opponents_draw_steps: 0,
     /// The spells printed in an inset frame that it may be cast as instead of itself (CR 716.2, 721.2): its Adventure, cast
     /// with `WAY_ADVENTURE`, and its Omen, cast with `WAY_OMEN`.
     pub fn inset_faces(&self) -> impl Iterator<Item = (u8, &'static CardDef)> {
@@ -5789,6 +5795,7 @@ rule_lists! {
         OpeningHand => |d| usize::from(d.opening_hand.is_some()),
         StepBegin => |d| d.step_begin.len(),
         TurnBegin => |d| d.turn_begin.len(),
+        DrawsInOpponentsDrawSteps => |d| usize::from(d.draws_in_opponents_draw_steps > 0),
         LandwalkExceptions => |d| d.landwalk_exceptions.len(),
         UntapLimits => |d| d.untap_limits.len(),
         BlockersInstead => |d| d.blockers_instead.len(),

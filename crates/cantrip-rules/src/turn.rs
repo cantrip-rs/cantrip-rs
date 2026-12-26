@@ -823,6 +823,10 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         }
         _ => {}
     }
+    // CR 504.1: the other players' draws of the step follow the active player's, before anyone has priority.
+    if turn.step() == Step::Draw {
+        draws_with_the_step(cx, active);
+    }
     push_priority(cx);
     Ok(Flow::Done)
 }
@@ -1120,8 +1124,38 @@ fn untapping_now(cx: &mut Cx, active: PlayerId) -> R<(Vec<ObjectId>, Vec<UntapsI
         }
         untapping.push(id);
     }
+    // An emblem's abilities function in the command zone (CR 114.4).
+    for id in emblems(cx) {
+        for (card, by) in cx.cards().texts_linked(cx.s(), id) {
+            if !cx.card(card).untap_in_others_untap_steps.is_empty() {
+                others.push(crate::static_rules::RuleText::of(cx, id, card, by));
+            }
+        }
+    }
     crate::untap_limits::restrict(cx, active, &mut untapping)?;
     Ok((untapping, others))
+}
+
+/// The emblems in the command zone.
+fn emblems(cx: &Cx) -> Vec<ObjectId> {
+    cx.s().zone(Zone::COMMAND).iter().copied().filter(|&id| cx.cards().is_emblem(cx.s().obj(id))).collect()
+}
+
+/// "You draw a card during each opponent's draw step" (`CardDef::draws_in_opponents_draw_steps`): once `active` has drawn for the
+/// step, each other player draws what their permanents and emblems say, in turn order, before anyone has priority.
+fn draws_with_the_step(cx: &mut Cx, active: PlayerId) {
+    let mut draws: Vec<(PlayerId, u32)> = Vec::new();
+    for id in cx.s().battlefield().iter().copied().chain(emblems(cx)) {
+        let n: u32 = cx.cards().texts(cx.s(), cx.s().obj(id)).map(|c| cx.card(c).draws_in_opponents_draw_steps).sum();
+        if n > 0 && cx.s().obj(id).controller != active && !cx.lost_all_abilities(id) {
+            draws.push((cx.s().obj(id).controller, n));
+        }
+    }
+    for player in cx.s().turn_order_from(active).collect::<Vec<_>>() {
+        for &(_, n) in draws.iter().filter(|d| d.0 == player) {
+            ops::draw_cards(cx, player, n);
+        }
+    }
 }
 
 /// CR 502.3: the active player's permanents untap, all at once. Except an exerted one, for the untap step it sits out
