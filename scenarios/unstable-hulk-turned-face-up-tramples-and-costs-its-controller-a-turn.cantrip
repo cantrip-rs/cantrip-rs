@@ -1,0 +1,52 @@
+# Unstable Hulk: "When this creature is turned face up, it gets +6/+6 and gains trample until end of turn. You skip
+# your next turn." Turned up in turn 3 for {3}{R}{R} it is 8/8; blocked by a 1/1 Memnite it deals 7 to Bot2. Bot2
+# takes turns 4 and 5, and the Hulk is 2/2 again.
+
+[Bot1 Deck]
+Black Lotus x2
+Unstable Hulk
+Mountain
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Unstable Hulk.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Unstable Hulk.Power = 8
+? Bot1.Battlefield.Unstable Hulk.Toughness = 8
+? Bot1.Battlefield.Unstable Hulk.Keywords = Morph; Trample
+? Bot1.TurnsToSkip = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Unstable Hulk > Bot2)
+Bot2.Block(Memnite > Unstable Hulk)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Unstable Hulk.Power = 2
+[T5 Bot2.Main1]
+[T6 Bot1.Main1]
+
+[Expect]
+Turn = 6

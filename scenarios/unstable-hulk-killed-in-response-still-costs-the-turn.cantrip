@@ -1,0 +1,45 @@
+# "You skip your next turn" is not about the Hulk: Bot2 answers the trigger with Lightning Bolt on the 2/2, and Bot2
+# still takes turns 4 and 5.
+
+[Bot1 Deck]
+Black Lotus x2
+Unstable Hulk
+Mountain
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Unstable Hulk.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Unstable Hulk)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Unstable Hulk; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot2.Main1]
+[T6 Bot1.Main1]
+
+[Expect]
+Turn = 6
