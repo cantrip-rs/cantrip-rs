@@ -1,0 +1,60 @@
+# Koth, Fire of Resistance, "-7: You get an emblem with 'Whenever a Mountain you control enters, this emblem deals 4
+# damage to any target.'" Doubling Season makes him enter with 8 loyalty. Bot1's Mountain burns Bot2 for 4 and the next
+# one kills the Craw Wurm; Bot2's own Mountain and Bot1's Forest do nothing.
+
+[Bot1 Deck]
+Koth, Fire of Resistance
+Doubling Season
+Black Lotus x3
+Mountain
+Forest
+Mountain
+Island x15
+
+[Bot2 Deck]
+Craw Wurm
+Black Lotus x2
+Mountain
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Koth, Fire of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Koth, Fire of Resistance.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Koth, Fire of Resistance.Counters.Loyalty = 1
+? Bot1.Emblems.Count = 1
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot2.Battlefield.Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Craw Wurm; Black Lotus; Black Lotus
+Bot1.Life = 20
+Bot2.Life = 16
+Stack.Count = 0

@@ -1,0 +1,45 @@
+# Koth, Fire of Resistance, "-3: Koth deals damage to target creature equal to the number of Mountains you control."
+# Bot1 controls a Mountain and a Stomping Ground, which is a Mountain too: 2 damage to Craw Wurm. Bot1's Forest and
+# Bot2's Mountain don't count.
+
+[Bot1 Deck]
+Koth, Fire of Resistance
+Black Lotus x2
+Mountain
+Stomping Ground
+Forest
+Island x17
+
+[Bot2 Deck]
+Craw Wurm
+Black Lotus x2
+Mountain
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Koth, Fire of Resistance.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Stomping Ground.Play
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Koth, Fire of Resistance.Activate(Bot2.Battlefield.Craw Wurm; Ability: damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Koth, Fire of Resistance.Counters.Loyalty = 1
+Bot2.Battlefield.Craw Wurm.Damage = 2
+Stack.Count = 0
