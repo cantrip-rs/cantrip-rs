@@ -1,0 +1,53 @@
+# CR 205.1b: an effect that makes something a creature of a creature type replaces the creature types it had. Monk's
+# Fist makes the 1/2 Atog a Monk as well; the Totem's {1}{U} ability then resolves a second time, later than the
+# Equipment was attached (CR 613.7), and leaves an Atog alone.
+
+[Bot1 Deck]
+Black Lotus
+Chronatog Totem
+Sol Ring
+Monk's Fist
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chronatog Totem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Monk's Fist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Chronatog Totem.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Monk's Fist.Activate(Chronatog Totem; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronatog Totem.Subtypes = Atog; Monk
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Chronatog Totem.Activate(Ability: Add)
+Bot1.Battlefield.Chronatog Totem.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronatog Totem.Subtypes = Atog
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Chronatog Totem.Power = 2

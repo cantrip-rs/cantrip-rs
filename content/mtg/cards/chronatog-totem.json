@@ -1,0 +1,6 @@
+{
+  "name": "Chronatog Totem",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {U}.\n{1}{U}: This artifact becomes a 1/2 blue Atog artifact creature until end of turn.\n{0}: This creature gets +3/+3 until end of turn. You skip your next turn. Activate only once each turn and only if this permanent is a creature."
+}

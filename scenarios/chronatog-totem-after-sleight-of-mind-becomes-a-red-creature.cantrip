@@ -1,0 +1,39 @@
+# Sleight of Mind changes the word "blue" in "becomes a 1/2 blue Atog artifact creature" to "red" (CR 612.1); the {U}
+# of the cost is a mana symbol, not a word, and is still paid (CR 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Chronatog Totem
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chronatog Totem.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Chronatog Totem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Chronatog Totem.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronatog Totem.Colors = Red
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Chronatog Totem.Power = 1

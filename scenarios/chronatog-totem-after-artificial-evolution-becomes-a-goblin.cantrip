@@ -1,0 +1,39 @@
+# "Atog" is a creature type in the Totem's own text, so Artificial Evolution can change it: with Atog replaced by
+# Goblin, {1}{U} makes the Totem a 1/2 blue Goblin artifact creature (CR 612.1, 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Chronatog Totem
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chronatog Totem.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Chronatog Totem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Atog)
+Bot1.Modes(Goblin)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Chronatog Totem.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronatog Totem.Colors = Blue
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Chronatog Totem.Subtypes = Goblin

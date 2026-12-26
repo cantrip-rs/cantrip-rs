@@ -1,0 +1,48 @@
+# Chronatog Totem: "{0}: This creature gets +3/+3 until end of turn. You skip your next turn. Activate only once each
+# turn and only if this permanent is a creature." Refused while it is only an artifact; animated for {1}{U} it is a
+# blue 1/2 Atog, then 4/5, and a second activation is refused. Bot2 takes turns 4 and 5, and the Totem is no creature
+# any more.
+
+[Bot1 Deck]
+Black Lotus
+Chronatog Totem
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chronatog Totem.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Chronatog Totem.Activate(Ability: gets +3/+3)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Chronatog Totem.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronatog Totem.Types = Artifact; Creature
+? Bot1.Battlefield.Chronatog Totem.Subtypes = Atog
+? Bot1.Battlefield.Chronatog Totem.Colors = Blue
+? Bot1.Battlefield.Chronatog Totem.Power = 1
+Bot1.Battlefield.Chronatog Totem.Activate(Ability: gets +3/+3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronatog Totem.Power = 4
+? Bot1.Battlefield.Chronatog Totem.Toughness = 5
+! Bot1.Battlefield.Chronatog Totem.Activate(Ability: gets +3/+3)
+? Bot1.TurnsToSkip = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Chronatog Totem.Types = Artifact
+[T5 Bot2.Main1]
+[T6 Bot1.Main1]
+Bot1.Battlefield.Chronatog Totem.Activate(Ability: Add)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 6
