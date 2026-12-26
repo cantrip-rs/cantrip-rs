@@ -1,0 +1,42 @@
+# Firecat Blitz with X of 2 costs {2}{R}{R} and makes two 1/1 red Elemental Cats with haste, which attack at once for 2.
+# At the beginning of the next end step they are exiled; the Raging Goblin beside them stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Firecat Blitz
+Raging Goblin
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firecat Blitz.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Cat Token#1.Power = 1
+? Bot1.Battlefield.Elemental Cat Token#1.Toughness = 1
+? Bot1.Battlefield.Elemental Cat Token#1.Colors = Red
+? Bot1.Battlefield.Elemental Cat Token#1.Keywords = Haste
+Bot1.Attack(Elemental Cat Token#1 > Bot2; Elemental Cat Token#2 > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield = Mox Ruby; Mountain; Raging Goblin; Elemental Cat Token; Elemental Cat Token
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mountain; Raging Goblin
+Bot1.Graveyard = Firecat Blitz; Black Lotus

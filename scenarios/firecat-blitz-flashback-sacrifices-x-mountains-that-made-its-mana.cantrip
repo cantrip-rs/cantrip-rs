@@ -1,0 +1,51 @@
+# The flashback is {R}{R} and X Mountains. Bot1's only sources of red are three Mountains: it taps two of them for {R}{R}
+# and then sacrifices two, one of them tapped for that mana, for X of 2. Four can't be announced, the Island may not be
+# sacrificed, and the card is exiled.
+
+[Variant]
+Bot1: hand 7
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Firecat Blitz
+Mountain
+Mountain
+Badlands
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firecat Blitz.Cast(X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Graveyard.Firecat Blitz.Cast(X: 2; Ability: Flashback)
+! Bot1.Graveyard.Firecat Blitz.Cast(X: 4; Ability: Flashback)
+Bot1.Choose(Confirm X)
+! Bot1.Choose(Island)
+Bot1.Choose(Mountain#1; Badlands)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Island; Elemental Cat Token; Elemental Cat Token
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Island
+Exile = Firecat Blitz
