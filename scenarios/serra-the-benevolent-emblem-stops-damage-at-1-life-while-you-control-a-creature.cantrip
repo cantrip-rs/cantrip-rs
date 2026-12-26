@@ -1,0 +1,65 @@
+# Serra the Benevolent's -6, with the 8 loyalty Doubling Season gave her. Bot1 has 5 life and an Ornithopter. The first Lightning Bolt takes it to
+# 2; the second would take it to -1 and leaves it at 1 instead. A third kills the Ornithopter, and the last then takes Bot1 to -2.
+
+[Variant]
+Bot1: hand 13
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Mox Pearl
+Serra the Benevolent
+Ornithopter
+Lightning Bolt x4
+Mox Ruby
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serra the Benevolent.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Serra the Benevolent.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+? Bot1.Battlefield.Serra the Benevolent.Counters.Loyalty = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 2
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = -2
+Result = Bot2 won
