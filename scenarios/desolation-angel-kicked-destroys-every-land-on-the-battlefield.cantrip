@@ -1,0 +1,47 @@
+# Desolation Angel cast with its kicker {W}{W}, seven mana in all: three white from Black Lotus, two black from Swamps, and
+# the two Moxen. As it was kicked, its enters trigger destroys all lands: Bot2's Island as well as Bot1's two Swamps. Mox Jet
+# and Mox Pearl are not lands and stay, with the Angel.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Swamp
+Desolation Angel
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Desolation Angel.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Desolation Angel.Power = 5
+Bot1.Battlefield.Desolation Angel.Toughness = 4
+Bot1.Battlefield.Desolation Angel.Keywords = Flying

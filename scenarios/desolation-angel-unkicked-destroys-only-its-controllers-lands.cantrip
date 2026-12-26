@@ -1,0 +1,41 @@
+# Desolation Angel {3}{B}{B} with seven mana but no white for its kicker {W}{W}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, its enters trigger destroys the two Swamps Bot1 controls, and Bot2's Island stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Desolation Angel
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Desolation Angel.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Desolation Angel.Cast
+Bot1.Pass
+? Bot1.Mana = {U}{U}
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Swamp; Swamp; Black Lotus
+Bot1.Battlefield = Desolation Angel; Mox Sapphire; Mox Sapphire
+Bot2.Battlefield = Island
