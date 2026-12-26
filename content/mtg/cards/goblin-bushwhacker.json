@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Bushwhacker",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\nWhen this creature enters, if it was kicked, creatures you control get +1/+0 and gain haste until end of turn."
+}
