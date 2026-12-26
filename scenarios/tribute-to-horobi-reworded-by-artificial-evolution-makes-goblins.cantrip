@@ -1,0 +1,52 @@
+# Artificial Evolution changing Rat to Goblin on Tribute to Horobi (CR 612.2a): the token chapter II makes is a
+# Goblin Rogue. Returned as Echo of Death's Wail it is a new object with its printed words (CR 400.7), so it takes
+# the Rat token of chapter I and not the Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Tribute to Horobi
+Mox Sapphire
+Artificial Evolution
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tribute to Horobi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Tribute to Horobi)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rat)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Goblin Rogue Token; Rat Rogue Token
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Echo of Death's Wail; Mox Sapphire; Rat Rogue Token
+Bot2.Battlefield = Goblin Rogue Token

@@ -1,0 +1,49 @@
+# Echo of Death's Wail takes the Rat tokens only: Bot2's Goblin token stays (CR 109.2). Attacking, its controller
+# sacrifices nothing and draws nothing (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Tribute to Horobi
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tribute to Horobi.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Echo of Death's Wail; Rat Rogue Token; Rat Rogue Token
+? Bot2.Battlefield = Goblin Token; Goblin Token
+? Bot1.Hand.Count = 7
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Echo of Death's Wail)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Echo of Death's Wail; Rat Rogue Token; Rat Rogue Token
+Bot1.Hand.Count = 7

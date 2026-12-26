@@ -1,0 +1,86 @@
+# Tribute to Horobi with three players. I and II: each opponent, and not its controller, creates a 1/1 black Rat
+# Rogue. III returns it as Echo of Death's Wail, a 3/3 with flying and haste, whose controller gains control of
+# every Rat token and keeps them (CR 611.2a): not a Rat card, nor a token that is no Rat. Attacking, it may
+# sacrifice another creature, not itself, to draw a card.
+
+[Bot1 Deck]
+Black Lotus
+Tribute to Horobi
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Muck Rats
+Black Lotus
+Mox Emerald
+Island
+Island
+Island
+Island x12
+
+[Bot3 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tribute to Horobi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Tribute to Horobi
+? Bot2.Battlefield = Rat Rogue Token
+? Bot3.Battlefield = Rat Rogue Token
+? Bot2.Battlefield.Rat Rogue Token.Power = 1
+? Bot2.Battlefield.Rat Rogue Token.Toughness = 1
+? Bot2.Battlefield.Rat Rogue Token.Colors = Black
+? Bot2.Battlefield.Rat Rogue Token.Subtypes = Rat; Rogue
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Muck Rats.Cast
+[T7 Bot1.Main1]
+? Bot3.Battlefield = Rat Rogue Token; Rat Rogue Token
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Echo of Death's Wail; Rat Rogue Token; Rat Rogue Token; Rat Rogue Token; Rat Rogue Token
+? Bot2.Battlefield = Mox Jet; Muck Rats
+? Bot3.Battlefield.Count = 0
+? Bot1.Battlefield.Echo of Death's Wail.Power = 3
+? Bot1.Battlefield.Echo of Death's Wail.Toughness = 3
+? Bot1.Battlefield.Echo of Death's Wail.Keywords = Flying; Haste
+? Bot1.Hand.Count = 8
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Echo of Death's Wail > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Echo of Death's Wail)
+Bot1.Choose(Rat Rogue Token)
+? Bot1.Hand.Count = 9
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Echo of Death's Wail; Rat Rogue Token; Rat Rogue Token; Rat Rogue Token
+Bot2.Battlefield = Mox Jet; Muck Rats
+Bot3.Life = 17
