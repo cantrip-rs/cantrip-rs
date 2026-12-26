@@ -1655,6 +1655,22 @@ pub fn create_elks<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// The 6/6 green Wurm creature token (CR 111.1, 111.4). Roar of the Wurm and Crush of Wurms make it.
+pub static WURM_6_6: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(6),
+    toughness: Some(6),
+    ..token!(Wurm)
+};
+
+/// "Create `COUNT` 6/6 green Wurm creature tokens" as an effect (CR 111.1): `WURM_6_6`s under the controller of the resolving spell
+/// or ability. Roar of the Wurm (one) and Crush of Wurms (three) print it.
+pub fn create_6_6_wurms<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WURM_6_6, COUNT)?;
+    Ok(())
+}
+
 /// The 3/3 green Elephant creature token. Autarch Mammoth and March of the World Ooze make it.
 pub static ELEPHANT_3_3: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
@@ -1885,6 +1901,13 @@ pub static HUMAN: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Human)
 };
+
+/// "Create `COUNT` 1/1 white Human creature tokens" as an effect (CR 111.1): `HUMAN`s under the controller of the resolving spell or
+/// ability. Castle Ardenvale, Lovestruck Beast, Return from the Wilds and Welcome to Sweettooth (one) and Join the Dance (two) print it.
+pub fn create_humans<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &HUMAN, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 red Human creature token (CR 111.4). Hanweir Garrison makes it, and Thatcher Revolt and Stensia Uprising print it.
 pub static HUMAN_1_1_RED: CardDef = CardDef {
@@ -2140,6 +2163,13 @@ pub static SQUIRREL: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Squirrel)
 };
+
+/// "Create a 1/1 green Squirrel creature token" (CR 111.1, 111.2): one `SQUIRREL` under the ability's controller. Squirrel Nest,
+/// Squirrel Sanctuary, The Unbeatable Squirrel Girl and Camellia, the Seedmiser print it.
+pub fn create_a_squirrel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SQUIRREL, 1)?;
+    Ok(())
+}
 
 /// The 1/1 black Snail creature token (CR 111.4). Wick, the Whorled Mind makes it.
 pub static SNAIL: CardDef = CardDef {
