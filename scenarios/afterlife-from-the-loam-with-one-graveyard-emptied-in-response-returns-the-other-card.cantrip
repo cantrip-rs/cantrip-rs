@@ -1,0 +1,53 @@
+# A target that has become illegal is left out and the other is still put onto the battlefield (CR 608.2b). Bot2 answers with Tormod's
+# Crypt and exiles its own graveyard: Hill Giant is gone, and Bot1's Grizzly Bears still enters as a Bear and a Zombie. One delved card and
+# seven mana pay for the spell.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Thought Scour
+Black Lotus
+Black Lotus
+Afterlife from the Loam
+Swamp
+Island
+Swamp
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x6
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Thought Scour; Grizzly Bears; Swamp; Thought Scour
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Afterlife from the Loam.Cast(Delve: 1)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Target(Bot2.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Mox Sapphire; Island; Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Zombie
+
+? Exile = Thought Scour; Hill Giant; Island; Tormod's Crypt
+? Bot2.Battlefield.Count = 0
+
+[Expect]
+Stack.Count = 0
