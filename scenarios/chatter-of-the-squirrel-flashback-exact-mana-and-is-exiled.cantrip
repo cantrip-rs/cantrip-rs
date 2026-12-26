@@ -1,0 +1,34 @@
+# Chatter of the Squirrel, cast from hand on turn 1 (one Squirrel token), is flashed back on turn 3 for exactly {1}{G}: the two Forests are the
+# only sources tapped, and the pool is empty afterwards. A second Squirrel token is created and Chatter of the Squirrel is then exiled.
+
+[Bot1 Deck]
+Chatter of the Squirrel
+Forest x2
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Chatter of the Squirrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Chatter of the Squirrel.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Chatter of the Squirrel
+Bot1.Battlefield = Forest; Mox Sapphire; Squirrel Token; Forest; Squirrel Token

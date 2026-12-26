@@ -1,0 +1,26 @@
+# Chatter of the Squirrel, {G} sorcery: cast from hand on turn 1 (the Forest's green) creates one 1/1 green Squirrel token (CR 111.1). Chatter of
+# the Squirrel goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Chatter of the Squirrel
+Forest x2
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chatter of the Squirrel.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Squirrel Token
+Bot1.Graveyard = Chatter of the Squirrel
+Bot1.Battlefield.Squirrel Token.Power = 1
+Bot1.Battlefield.Squirrel Token.Toughness = 1
+Bot1.Battlefield.Squirrel Token.Colors = Green
+Bot1.Battlefield.Squirrel Token.Subtypes = Squirrel

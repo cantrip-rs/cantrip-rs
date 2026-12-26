@@ -1,0 +1,28 @@
+# Chatter of the Squirrel, {G}: with only Mox Ruby (red) and Mox Sapphire (blue) it is not offered (no green, CR 601.2f-h). The Forest stays in hand,
+# so no green source is on the battlefield. Chatter of the Squirrel stays in hand, and Bot1 holds five cards.
+
+[Bot1 Deck]
+Chatter of the Squirrel
+Forest
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Chatter of the Squirrel.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield = Mox Ruby; Mox Sapphire
