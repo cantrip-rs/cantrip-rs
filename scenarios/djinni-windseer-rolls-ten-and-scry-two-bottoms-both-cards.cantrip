@@ -1,0 +1,40 @@
+# Djinni Windseer's ETB at roll 10 (the bottom of the 10—19 row): Scry 2 with Grizzly Bears and Forest both put on the bottom,
+# so Lightning Bolt is the new top (CR 701.22).
+# Bot1 casts Djinni Windseer with four Moxen on turn 1; the library top is Grizzly Bears, then Forest, then Lightning Bolt.
+
+[Bot1 Deck]
+Djinni Windseer
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Island
+Grizzly Bears
+Forest
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Djinni Windseer.Cast
+Bot1.Pass
+Bot1.Arrange( | Grizzly Bears; Forest)
+
+[Expect]
+Bot1.Library.Top = Lightning Bolt
+Bot1.DiceRolled = d20: 10
+Stack.Count = 0

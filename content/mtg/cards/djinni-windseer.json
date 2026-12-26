@@ -1,0 +1,11 @@
+{
+  "name": "Djinni Windseer",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Djinn",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, roll a d20.\n1—9 | Scry 1.\n10—19 | Scry 2.\n20 | Scry 3.",
+  "keywords": [
+    "Flying"
+  ]
+}
