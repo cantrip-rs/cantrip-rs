@@ -1,0 +1,7 @@
+{
+  "name": "Nahiri, Storm of Stone",
+  "manaCost": "{2}{R/W}{R/W}",
+  "type": "Legendary Planeswalker — Nahiri",
+  "loyalty": 6,
+  "oracleText": "During your turn, creatures you control have first strike and equip abilities you activate cost {1} less to activate.\n−X: Nahiri deals X damage to target tapped creature."
+}

@@ -1,0 +1,44 @@
+# Nahiri, Storm of Stone, "-X: Nahiri deals X damage to target tapped creature." Bot2's Craw Wurm has attacked and is
+# tapped; the untapped Llanowar Elves are no target. X is 3.
+
+[Bot1 Deck]
+Nahiri, Storm of Stone
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Craw Wurm
+Black Lotus x3
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Nahiri, Storm of Stone.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Craw Wurm.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Craw Wurm > Bot1)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Nahiri, Storm of Stone.Activate(Llanowar Elves; X: 3; Ability: deals X damage)
+Bot1.Battlefield.Nahiri, Storm of Stone.Activate(Craw Wurm; X: 3; Ability: deals X damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nahiri, Storm of Stone.Counters.Loyalty = 3
+Bot1.Life = 14
+Bot2.Battlefield.Craw Wurm.Damage = 3
+Stack.Count = 0

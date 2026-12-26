@@ -1,0 +1,71 @@
+# Nahiri, Storm of Stone, "During your turn, creatures you control have first strike and equip abilities you activate
+# cost {1} less to activate." Bot1 equips Vulshok Morningstar (equip {2}) with one mana, not with none; Mishra's
+# Factory's {1} costs no less. Bot2, with one mana on its own turn, can't, its Llanowar Elves have no first strike, and
+# Bot1's Grizzly Bears have lost theirs.
+
+[Bot1 Deck]
+Nahiri, Storm of Stone
+Black Lotus x3
+Grizzly Bears
+Vulshok Morningstar
+Mountain
+Mishra's Factory
+Island x15
+
+[Bot2 Deck]
+Llanowar Elves
+Vulshok Morningstar
+Black Lotus x2
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Nahiri, Storm of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vulshok Morningstar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Vulshok Morningstar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Battlefield.Vulshok Morningstar.Activate(Bot2.Battlefield.Llanowar Elves; Mana: short)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Vulshok Morningstar.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vulshok Morningstar.Activate(Grizzly Bears; Mana: short)
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: Add {C})
+Bot1.Battlefield.Vulshok Morningstar.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mishra's Factory.Activate(Ability: {1}; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Nahiri, Storm of Stone.Counters.Loyalty = 6
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike
+Stack.Count = 0
