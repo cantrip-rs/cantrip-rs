@@ -1,0 +1,31 @@
+# Jace Beleren's +2 with three players: each draws one card. The first player of a three-player game draws on turn 1 (CR 103.8a), so Bot1
+# holds 8 - 2 (Black Lotus, Jace) + 1.
+
+[Bot1 Deck]
+Black Lotus
+Jace Beleren
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Battlefield.Jace Beleren.Activate(Ability: Each player draws)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 8
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 5
