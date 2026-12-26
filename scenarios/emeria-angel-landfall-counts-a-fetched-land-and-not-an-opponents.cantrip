@@ -1,0 +1,45 @@
+# Emeria Angel: a land you control entering for any reason triggers landfall, played or put onto the battlefield by an effect
+# (CR 603.2). Turn 1: Bot1 plays Evolving Wilds and then fetches a basic Island with it. Bot1 accepts both times and has two
+# 1/1 white Birds with flying. Bot2's own Island on turn 2 puts nothing on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Emeria Angel
+Evolving Wilds
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Emeria Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Accept
+? Bot1.Battlefield.Bird Token.Power = 1
+? Bot1.Battlefield.Bird Token.Toughness = 1
+? Bot1.Battlefield.Bird Token.Colors = White
+? Bot1.Battlefield.Bird Token.Subtypes = Bird
+? Bot1.Battlefield.Bird Token.Keywords = Flying
+? Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Accept
+? Bot1.Battlefield.Bird Token#2.Power = 1
+? Bot1.Battlefield.Bird Token#2.Toughness = 1
+? Bot1.Battlefield.Bird Token#2.Colors = White
+? Bot1.Battlefield.Bird Token#2.Subtypes = Bird
+? Bot1.Battlefield.Bird Token#2.Keywords = Flying
+? Bot1.Battlefield.Count = 5
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 5
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 5

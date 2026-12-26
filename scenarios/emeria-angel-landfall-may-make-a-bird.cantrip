@@ -1,0 +1,32 @@
+# Emeria Angel, {2}{W}{W}, 3/3 with flying: landfall lets its controller create a 1/1 white Bird with flying (CR 603.2, 111.4). Bot1 casts it with Black Lotus for white and Mox Pearl, plays a Plains, accepts the optional token, and gets a 1/1 flying Bird.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Emeria Angel
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Emeria Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bird Token.Power = 1
+Bot1.Battlefield.Bird Token.Toughness = 1
+Bot1.Battlefield.Bird Token.Keywords = Flying
