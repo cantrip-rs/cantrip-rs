@@ -1,0 +1,51 @@
+# On turn 1 the +2 has no targets. Turn 3, after combat: Memnite and Hill Giant are tapped from attacking and both Forests from mana. The +2
+# untaps all four; a third creature can't be a target.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Genesis Mage
+Memnite
+Hill Giant
+Ornithopter
+Forest
+Forest x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa, Genesis Mage.Cast(Ability: Without paying)
+Bot1.Battlefield.Nissa, Genesis Mage.Activate(Ability: Untap up to two)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite; Hill Giant)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Battlefield.Forest#2.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Nissa, Genesis Mage.Activate(Ability: Untap up to two)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Hill Giant; Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Forest#1; Bot1.Battlefield.Forest#2)
+
+[Expect]
+Bot1.Battlefield.Nissa, Genesis Mage.Counters.Loyalty = 9
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Battlefield.Forest#1.Tapped = false
+Bot1.Battlefield.Forest#2.Tapped = false
