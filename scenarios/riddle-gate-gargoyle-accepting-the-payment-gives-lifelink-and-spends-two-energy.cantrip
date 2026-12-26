@@ -1,0 +1,44 @@
+# Riddle Gate Gargoyle (2/2 flying artifact) is cast on turn 1 with Mox Pearl (W) and Black Lotus (U); its entry gives three energy.
+# Bot1's Memnite is cast free so there are two creatures to target. Turn 3 the Gargoyle and Memnite attack Bot2, who has no
+# creatures. Bot1 accepts the {E}{E} payment as the attack trigger resolves, then the reflexive trigger gives Memnite lifelink
+# (the reflexive target is a choice between two creatures). Energy goes 3 -> 1; Memnite's 1 damage gains Bot1 1 life (21);
+# the Gargoyle's 2 flying damage plus Memnite's 1 puts Bot2 at 17 (CR 603.12, 118.12, 510.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Riddle Gate Gargoyle
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Riddle Gate Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T3 Bot1.Main1]
+Bot1.Attack(Riddle Gate Gargoyle; Memnite)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 21
+Bot1.Energy = 1
+Bot1.Battlefield.Memnite.Keywords = Lifelink
+Bot1.Battlefield.Memnite.Toughness = 1
