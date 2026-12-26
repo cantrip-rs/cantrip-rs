@@ -1,0 +1,6 @@
+{
+  "name": "Easy Prey",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with mana value 2 or less.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
