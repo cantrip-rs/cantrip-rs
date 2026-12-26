@@ -1,0 +1,11 @@
+{
+  "name": "Stunt Double",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flash\nYou may have this creature enter as a copy of any creature on the battlefield.",
+  "keywords": [
+    "Flash"
+  ]
+}
