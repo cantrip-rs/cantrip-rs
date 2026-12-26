@@ -1,0 +1,39 @@
+# Jace, the Perfected Mind's -2 with Bot1's graveyard at 19 after the mill, one short of twenty: Bot1 draws one card.
+
+[Bot1 Deck]
+Black Lotus x2
+Jace, the Perfected Mind
+Glimpse the Unthinkable
+Mox Sapphire
+Mox Jet
+Lotus Petal
+Island x60
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, the Perfected Mind.Cast
+Bot1.Modes()
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot1)
+Bot1.Battlefield.Jace, the Perfected Mind.Activate(Bot1; Ability: mills three cards.)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Jace, the Perfected Mind.Activate(Bot1; Ability: mills three cards.)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 19
+Bot1.Hand.Count = 4
