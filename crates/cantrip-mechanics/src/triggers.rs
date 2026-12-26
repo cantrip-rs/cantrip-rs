@@ -23,6 +23,40 @@ pub fn this_enters_from_a_graveyard(q: &dyn Query, source: ObjectId, event: &Eve
     }
 }
 
+/// "If it entered from your graveyard or you cast it from your graveyard" (CR 603.4): `permanent` entered from a graveyard of which
+/// `you` are the owner (a graveyard is its owner's, CR 404.1), or `cast` - the cast from a graveyard of the spell it entered as, if
+/// any - was `you` casting it from your graveyard.
+fn from_your_graveyard(q: &dyn Query, you: PlayerId, permanent: ObjectId, from: Zone, cast: Option<&Cast>) -> bool {
+    (from.is(ZoneKind::Graveyard) && q.obj(permanent).owner == you)
+        || cast.is_some_and(|cast| cast.player == you && q.obj(cast.spell).owner == you)
+}
+
+/// "Whenever a [permanent] enters, if it entered from your graveyard or you cast it from your graveyard" (CR 603.2): about the
+/// permanent, whatever it is and whoever controls it, the intervening "if" asked as the event is checked (CR 603.4), from the
+/// history just before the entry; one that came from the stack entered as the spell that resolved (`ZoneChange::old`). Asked again
+/// as the ability resolves by `entered_or_was_cast_from_graveyard_of`. Prized Amalgam and Grist, Voracious Larva print it.
+pub fn a_permanent_enters_from_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::ZoneChange { old, new, from, to, reason, .. } = event else { return None };
+    if !to.is(ZoneKind::Battlefield) {
+        return None;
+    }
+    let cast = if *reason == ZoneReason::Resolve { crate::history::cast_from_graveyard(q.history(), *old) } else { None };
+    if from_your_graveyard(q, me.controller, *new, *from, cast) { Fired::about(Target::Object(*new)) } else { None }
+}
+
+/// "If it entered from your graveyard or you cast it from your graveyard" (CR 603.4) of a permanent that entered this turn, asked
+/// from the history as the ability that `a_permanent_enters_from_your_graveyard` triggered resolves; `you` are its controller.
+/// Prized Amalgam and Grist, Voracious Larva ask it.
+pub fn entered_or_was_cast_from_graveyard_of(q: &dyn Query, you: PlayerId, permanent: ObjectId) -> bool {
+    let history = q.history();
+    let entered_from = history.select(EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield)).rev().find_map(|r| match r.event {
+        Event::ZoneChange { new, from, .. } if new == permanent => Some(from),
+        _ => None,
+    });
+    let cast = crate::history::cast_from_graveyard_as_it_entered(history, permanent);
+    entered_from.is_some_and(|from| from_your_graveyard(q, you, permanent, from, cast))
+}
+
 /// "When this land enters untapped" (CR 603.6a, 603.6d): the land's own zone change to the battlefield, provided its
 /// entering replacement effects left it untapped. Dwarven Mine, Gingerbread Cabin, Idyllic Grange and Federation Outpost
 /// print this trigger.
@@ -4736,6 +4770,14 @@ pub fn you_scry(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
         }
         _ => None,
     }
+}
+
+/// "Whenever you scry, ... X, where X is the number of cards looked at while scrying this way" (CR 701.22, 603.2): `you_scry` with the
+/// number of cards looked at (`Event::Scried`'s `looked`, not the number scried) as the amount of the event, `Fired::data`'s
+/// first; a scry with an empty library triggers it with 0 (CR 701.22d). Elvish Mariner and Elminster print it.
+pub fn you_scry_looking_at(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = you_scry(q, me, event)?;
+    Some(Fired { subject: Target::None, data: [fired.data[1], 0] })
 }
 
 /// "Whenever you surveil" (CR 701.25, 603.2): its controller surveilled, once the surveil was complete (CR 701.25d).
