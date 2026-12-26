@@ -1,0 +1,6 @@
+{
+  "name": "Tectonic Reformation",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Each land card in your hand has cycling {R}.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

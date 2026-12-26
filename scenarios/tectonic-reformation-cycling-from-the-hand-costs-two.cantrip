@@ -1,0 +1,27 @@
+# Tectonic Reformation's own cycling {2} (CR 702.29a): with one Mountain the cycling is refused; with two it is paid exactly, the card
+# goes to the graveyard, and one card is drawn. The static on a land in hand is not needed here, so none is shown.
+
+[Bot1 Deck]
+Mountain
+Tectonic Reformation
+Mountain x20
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Tectonic Reformation.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tectonic Reformation.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Tectonic Reformation
+Bot1.Hand.Count = 6

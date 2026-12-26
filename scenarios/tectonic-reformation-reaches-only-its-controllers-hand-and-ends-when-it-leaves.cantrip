@@ -1,0 +1,52 @@
+# Tectonic Reformation: "each land card in your hand". With {R} ready, Bot2's Mountain in hand is refused cycling, and so is
+# Bot1's Forest on the battlefield. Bot1's Mountain in hand is cycled for {R}. Once Aura Extraction has taken the enchantment
+# away, the next Mountain in Bot1's hand has no cycling.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Tectonic Reformation
+Forest
+Aura Extraction
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Gleemox
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Tectonic Reformation.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Forest.Activate(Ability: Cycling)
+Bot1.Hand.Mountain.Activate
+? Bot1.Graveyard = Mountain
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Aura Extraction.Cast(Bot1.Battlefield.Tectonic Reformation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Mountain.Activate
+
+[Expect]
+Bot1.Graveyard = Aura Extraction; Mountain
+Bot1.Hand = Mountain
