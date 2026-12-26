@@ -1,0 +1,38 @@
+# Savage Hunger (CR 303.4a, 613.4c): on turn 5 the Aura goes on Bot2's Grizzly Bears (2/2 to 3/2); a Forest is refused as its target.
+[Bot1 Deck]
+Forest
+Savage Hunger
+Forest x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Savage Hunger.Cast(Bot2.Battlefield.Forest#1)
+Bot1.Hand.Savage Hunger.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Savage Hunger.AttachedTo = Grizzly Bears
+Bot2.Battlefield.Grizzly Bears.Toughness = 2

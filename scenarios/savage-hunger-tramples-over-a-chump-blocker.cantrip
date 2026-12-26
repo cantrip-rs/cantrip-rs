@@ -1,0 +1,48 @@
+# Savage Hunger gives the enchanted creature trample (CR 702.19b): on turn 7 Bot1's Grizzly Bears (2/2, now 3/2 with the Aura) is blocked
+# by Bot2's 0/2 Ornithopter. Lethal damage to the Ornithopter is 2, so the other 1 tramples over (20 to 19). Without trample Bot2 would stay at 20.
+[Bot1 Deck]
+Forest
+Grizzly Bears
+Savage Hunger
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Savage Hunger.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter > Grizzly Bears)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 3
