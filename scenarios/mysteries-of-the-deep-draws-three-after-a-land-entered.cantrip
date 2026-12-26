@@ -1,0 +1,25 @@
+# Mysteries of the Deep: Bot1 plays a Forest before the spell resolves, so a land entered under its control this turn: draw three (18 to 15).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mysteries of the Deep
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mysteries of the Deep.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 15
+? Bot1.Hand.Count = 5

@@ -1,0 +1,29 @@
+# Mysteries of the Deep: "if you had a land enter the battlefield under your control this turn". Bot1's Island entered on turn
+# 1 and Bot2's this turn, so on turn 2 Bot1 draws two cards, not three.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Ruby
+Mysteries of the Deep
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+? Bot1.Hand.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mysteries of the Deep.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
