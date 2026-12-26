@@ -1,0 +1,44 @@
+# "Other spells and/or abilities" are anyone's: Boltbender turned up turns Bot2's Prodigal Sorcerer's ability, aimed at
+# Bot1, on Bot2, and asks nothing else, being the only other object on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Boltbender
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Boltbender.Cast(Ability: Disguise)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.#1.Activate(Ability: disguise cost)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Battlefield.Boltbender.Toughness = 2
