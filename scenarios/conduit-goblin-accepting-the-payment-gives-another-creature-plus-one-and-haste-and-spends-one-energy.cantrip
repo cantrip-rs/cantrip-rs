@@ -1,0 +1,53 @@
+# Conduit Goblin (2/2) is cast on turn 1 with Black Lotus (Red) and Mox Pearl ({R}{W}) and enters with two energy. On turn 3 Bot1 casts
+# Ornithopter and Memnite in its first main phase; both are summoning sick. At the beginning of combat the Goblin's trigger targets
+# Ornithopter, and Bot1 pays {E}: Ornithopter gets +1/+0 and haste, so it attacks beside the Goblin. Bot2 takes 2 + 1 = 3 (17), and
+# energy goes from 2 to 1 (CR 603.2, 118.12, 702.10).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Conduit Goblin
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Conduit Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Attack(Conduit Goblin > Bot2; Ornithopter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Energy = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+Bot1.Battlefield.Conduit Goblin.Power = 2
