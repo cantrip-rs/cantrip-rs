@@ -1,0 +1,37 @@
+# Cyber Conversion on a permanent that is face down already: it can't be turned face down (CR 708.2b), so nothing changes what
+# it is. Bot1's own Zombie Cutthroat, cast face down, stays a 2/2 creature that is no artifact and no Cyberman (CR 708.2a), and
+# Bot1 may still turn it up for its morph cost of 5 life (CR 702.37e).
+
+[Bot1 Deck]
+Cyber Conversion
+Zombie Cutthroat
+Black Lotus
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cyber Conversion.Cast(Bot1.Battlefield.#1)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Cyber Conversion.Colors = Blue
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Types = Creature
+? Bot1.Battlefield..Subtypes = (absent)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Turn = 1
+Bot1.Life = 15
+Bot1.Battlefield.Zombie Cutthroat.Power = 3
+Bot1.Battlefield.Zombie Cutthroat.Toughness = 4

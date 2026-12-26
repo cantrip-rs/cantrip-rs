@@ -1,0 +1,48 @@
+# Cyber Conversion's ruling: a double-faced permanent on the battlefield can't be turned face down (CR 712.13). Bot2's Delver
+# of Secrets is a legal target, and stays a face-up blue 1/1; the Memnite beside it, targeted by a second copy, is turned face
+# down.
+
+[Bot1 Deck]
+Cyber Conversion
+Cyber Conversion
+Black Lotus
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Delver of Secrets
+Memnite
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Delver of Secrets.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cyber Conversion.Cast(Bot2.Battlefield.Delver of Secrets)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Delver of Secrets.FaceDown = (absent)
+? Bot2.Battlefield.Delver of Secrets.Types = Creature
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cyber Conversion.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Delver of Secrets.Power = 1
+Bot2.Battlefield.Delver of Secrets.Colors = Blue
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield..FaceDownName = Memnite
+Bot2.Battlefield..Subtypes = Cyberman

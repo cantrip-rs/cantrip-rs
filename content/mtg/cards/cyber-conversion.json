@@ -1,0 +1,6 @@
+{
+  "name": "Cyber Conversion",
+  "manaCost": "{U}{U}",
+  "type": "Instant",
+  "oracleText": "Turn target creature face down. It's a 2/2 Cyberman artifact creature."
+}

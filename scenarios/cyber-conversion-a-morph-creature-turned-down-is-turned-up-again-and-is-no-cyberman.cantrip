@@ -1,0 +1,47 @@
+# Cyber Conversion's rulings: a face-down card with a morph ability may be turned face up for its morph cost (CR 702.37e), and
+# turned up it is no Cyberman any more but what is printed on it (CR 708.8). Bot1's face-up Zombie Cutthroat (3/4) becomes a
+# 2/2 Cyberman artifact creature; paying 5 life turns it up as a black 3/4 Zombie. Only its controller may look at it meanwhile.
+
+[Bot1 Deck]
+Cyber Conversion
+Zombie Cutthroat
+Black Lotus
+Black Lotus
+Black Lotus
+Island x15
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Cutthroat.Toughness = 4
+[T1 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cyber Conversion.Cast(Zombie Cutthroat)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Types = Artifact; Creature
+? Bot1.Battlefield..Subtypes = Cyberman
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot2.Sees.Bot1.FaceDown =
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Turn = 1
+Bot1.Life = 15
+Bot1.Battlefield.Zombie Cutthroat.FaceDown = (absent)
+Bot1.Battlefield.Zombie Cutthroat.Types = Creature
+Bot1.Battlefield.Zombie Cutthroat.Subtypes = Zombie
+Bot1.Battlefield.Zombie Cutthroat.Colors = Black
+Bot1.Battlefield.Zombie Cutthroat.Power = 3
+Bot1.Battlefield.Zombie Cutthroat.Toughness = 4
