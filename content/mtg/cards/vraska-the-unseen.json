@@ -1,0 +1,7 @@
+{
+  "name": "Vraska the Unseen",
+  "manaCost": "{3}{B}{G}",
+  "type": "Legendary Planeswalker — Vraska",
+  "loyalty": 5,
+  "oracleText": "+1: Until your next turn, whenever a creature deals combat damage to Vraska, destroy that creature.\n−3: Destroy target nonland permanent.\n−7: Create three 1/1 black Assassin creature tokens with \"Whenever this token deals combat damage to a player, that player loses the game.\""
+}

@@ -1,0 +1,68 @@
+# "−7: Create three 1/1 black Assassin creature tokens with "Whenever this token deals combat damage to a player, that player loses the
+# game."" Refused at 6 loyalty; Teyo, Lightshield Expert's counter makes it exactly 7. Clone as a copy of an Assassin has the ability too
+# (2012-10-01 ruling): it alone hits Bot2, who loses, and Bot3 plays on.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vraska the Unseen
+Black Lotus
+Teyo, Lightshield Expert
+Black Lotus
+Clone
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vraska the Unseen.Cast
+Bot1.Battlefield.Vraska the Unseen.Activate(Ability: Until your next turn)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Vraska the Unseen.Counters.Loyalty = 6
+! Bot1.Battlefield.Vraska the Unseen.Activate(Ability: three 1/1 black Assassin; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vraska the Unseen)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Vraska the Unseen.Activate(Ability: three 1/1 black Assassin)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Vraska the Unseen = (absent)
+? Bot1.Battlefield = Teyo, Lightshield Expert; Assassin Token; Assassin Token; Assassin Token
+? Bot1.Battlefield.Assassin Token#1.Power = 1
+? Bot1.Battlefield.Assassin Token#1.Toughness = 1
+? Bot1.Battlefield.Assassin Token#1.Colors = Black
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Assassin Token#1)
+? Bot1.Battlefield.Assassin Token#4.Token = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Assassin Token#4 > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.LostTo = Effect
+Bot3.Status = (absent)
+Bot3.Life = 20

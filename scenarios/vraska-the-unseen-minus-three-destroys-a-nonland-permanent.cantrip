@@ -1,0 +1,32 @@
+# "−3: Destroy target nonland permanent." Mox Sapphire is destroyed; Island is no legal
+# target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vraska the Unseen
+Island x17
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vraska the Unseen.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vraska the Unseen.Activate(Bot2.Battlefield.Island; Ability: Destroy target nonland)
+Bot1.Battlefield.Vraska the Unseen.Activate(Bot2.Battlefield.Mox Sapphire; Ability: Destroy target nonland)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vraska the Unseen.Counters.Loyalty = 2
+Bot2.Battlefield = Island
