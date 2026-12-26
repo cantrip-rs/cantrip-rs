@@ -1,0 +1,79 @@
+# Boneshard Slasher has its triggered ability only with seven cards in the graveyard as it becomes the target (CR 603.2). At six
+# cards Bot1's Giant Growth targets it and nothing triggers; the Growth resolves and is itself the seventh card, so the Slasher is
+# 3/3 plus 3/3. The next Growth targets it at seven cards, and the Slasher is sacrificed before that spell resolves.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Jet
+Mox Emerald
+Sol Ring
+Boneshard Slasher
+Giant Growth
+Giant Growth
+Forest
+Island x30
+
+[Bot2 Deck]
+Island
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boneshard Slasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Boneshard Slasher)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Boneshard Slasher.Power = 6
+? Bot1.Battlefield.Boneshard Slasher.Toughness = 6
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Boneshard Slasher)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boneshard Slasher = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 9
