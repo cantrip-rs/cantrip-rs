@@ -1,0 +1,48 @@
+# Quest for Pure Flame: Bot1's Grizzly Bears is blocked by Bot2's Memnite and deals its combat damage to a creature, not to an
+# opponent, so the trigger does not fire and no quest counter goes on the enchantment (CR 120.3, 603.2). Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest x3
+Mountain
+Grizzly Bears
+Quest for Pure Flame
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Quest for Pure Flame.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Quest for Pure Flame.Counters.Quest = (absent)
+Bot2.Life = 20
