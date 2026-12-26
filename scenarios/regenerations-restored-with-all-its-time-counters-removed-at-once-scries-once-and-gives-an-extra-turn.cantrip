@@ -1,0 +1,60 @@
+# Regenerations Restored: "Whenever one or more time counters are removed from this enchantment" triggers once for the twelve
+# that Vampire Hexmage takes off together (CR 603.2c). Bot1 lets that trigger resolve before vanishing's sacrifice: it scries
+# 1 once (the Forest goes to the bottom), gains 1 life, and exiles the enchantment, as no time counter is left. The extra
+# turn is a trigger of its own ("When you do", CR 603.12), on the stack above the sacrifice. Turn 2 is Bot1's.
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Regenerations Restored
+Vampire Hexmage
+Plains
+Plains
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Regenerations Restored.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Regenerations Restored.Counters.Time = 12
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Regenerations Restored)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Regenerations Restored.Counters.Time = (absent)
+Bot1.Triggers(sacrifice it; scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Forest)
+? Bot1.Life = 21
+? Exile = Regenerations Restored
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Hand = Mountain; Plains; Plains
+Bot1.Graveyard = Vampire Hexmage; Black Lotus
+Exile = Regenerations Restored

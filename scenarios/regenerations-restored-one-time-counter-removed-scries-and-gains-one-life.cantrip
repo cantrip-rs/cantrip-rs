@@ -1,0 +1,49 @@
+# Regenerations Restored (vanishing 12) is cast on turn 3 with Plains and Island (WU). Bot1's turn-5 upkeep removes one time counter (12 to 11);
+# that removal triggers "scry 1 and you gain 1 life". The top card (Forest) goes to the bottom, Bot1 gains 1 (20 to 21). The enchantment
+# still has time counters, so it is not exiled and no extra turn is taken. Bot1's turn-5 draw then takes Mountain, the card under Forest's
+# old place, so the scry is visible as Mountain being drawn rather than Forest.
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Plains
+Island
+Regenerations Restored
+Plains
+Island
+Forest
+Island
+Island
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Regenerations Restored.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Regenerations Restored.Counters.Time = 11
+Bot1.Life = 21
+Bot1.Battlefield = Plains; Island; Regenerations Restored
+Bot1.Library.Top = Island
+Exile.Count = 0

@@ -1,0 +1,62 @@
+# Regenerations Restored: "exile it. When you do, take an extra turn after this one" is a reflexive trigger (CR 603.12), so
+# it can be countered once the enchantment is in exile. All twelve time counters come off to Vampire Hexmage, the scry
+# trigger resolves and exiles the enchantment, and Bot2's Stifle counters the trigger it leaves on the stack above
+# vanishing's sacrifice: turn 4 is Bot2's.
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Regenerations Restored
+Vampire Hexmage
+Plains
+Plains
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Stifle
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Regenerations Restored.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Regenerations Restored.Counters.Time = 12
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Regenerations Restored)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Regenerations Restored.Counters.Time = (absent)
+Bot1.Triggers(sacrifice it; scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Mountain)
+? Bot1.Life = 21
+? Exile = Regenerations Restored
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Stifle.Cast(Stack.Regenerations Restored#1)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 21
+Exile = Regenerations Restored

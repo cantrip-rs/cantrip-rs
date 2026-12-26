@@ -1,0 +1,164 @@
+# Regenerations Restored (vanishing 12) is cast on turn 3. Bot1's upkeeps on turns 5, 7, ..., 25 each remove one time
+# counter, never the last, so the trigger scries 1 (Bot1 bottoms the top card) and gains 1 life, and the enchantment stays.
+# Turn 27's upkeep removes the twelfth: this card's trigger, which Bot1 has resolve before vanishing's sacrifice, scries 1,
+# gains 1 life (20 to 32 in total) and exiles the enchantment, and the "When you do" trigger gives an extra turn (CR 603.12):
+# turn 28 is Bot1's. The sacrifice then finds nothing.
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Plains
+Island
+Regenerations Restored
+Plains
+Island
+Forest
+Island
+Island
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Regenerations Restored.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Forest)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T15 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T17 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T19 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T21 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T21 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T23 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T23 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T25 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T25 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T27 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(sacrifice it; scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Forest)
+? Exile = Regenerations Restored
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T28 Bot1.Upkeep]
+
+[Expect]
+Bot1.Life = 32
+Bot1.Battlefield.Regenerations Restored = (absent)
+Exile = Regenerations Restored
