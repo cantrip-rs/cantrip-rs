@@ -1,0 +1,11 @@
+{
+  "name": "Sylvan Shepherd",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Vigilance\nWhenever this creature attacks, roll a d20.\n1—9 | You gain 1 life.\n10—19 | You gain 2 life.\n20 | You gain 5 life.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
