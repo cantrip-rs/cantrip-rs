@@ -1,14 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::pump;
+use cantrip_mechanics::{pump, triggers};
 use cantrip_oracle as oracle;
-
-/// Each creature that begins blocking triggers once, even if it blocks several attackers (CR 509.3a).
-fn creature_blocks(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Blocks { blocker, declared: true, .. } => Fired::about(Target::Object(*blocker)),
-        _ => None,
-    }
-}
 
 /// The creature that blocked gets +0/+1 until end of turn (CR 611.2a).
 fn bolster_blocker(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -40,7 +32,7 @@ pub static CARD: CardDef = CardDef {
     spell: spell(&[], effect),
     delayed: &[
         triggered(
-            when_asked(EventMask::BLOCKS, creature_blocks),
+            when_asked(EventMask::BLOCKS, triggers::a_creature_blocks),
             bolster_blocker,
             "Whenever a creature blocks this turn, it gets +0/+1 until end of turn.",
         ),
