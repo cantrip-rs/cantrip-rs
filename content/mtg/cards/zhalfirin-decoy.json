@@ -1,0 +1,8 @@
+{
+  "name": "Zhalfirin Decoy",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Tap target creature. Activate only if you had a creature enter the battlefield under your control this turn."
+}

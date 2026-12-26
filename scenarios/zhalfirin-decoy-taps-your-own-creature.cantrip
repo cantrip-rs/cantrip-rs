@@ -1,0 +1,33 @@
+# Zhalfirin Decoy: "{T}: Tap target creature." The target may be a creature you control: on turn 3 Bot1 casts a Memnite, which lets the Decoy be
+# activated, and taps that Memnite. On turn 1 the Decoy itself has entered, but it can't pay {T} yet (CR 302.6).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Zhalfirin Decoy
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zhalfirin Decoy.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Zhalfirin Decoy.Activate(Bot1.Battlefield.Zhalfirin Decoy; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Zhalfirin Decoy.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Tapped = true
