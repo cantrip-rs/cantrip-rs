@@ -1,0 +1,6 @@
+{
+  "name": "Pursue Glory",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Attacking creatures get +2/+0 until end of turn.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
