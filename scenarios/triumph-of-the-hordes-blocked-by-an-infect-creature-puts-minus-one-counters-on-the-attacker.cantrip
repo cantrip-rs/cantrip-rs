@@ -1,0 +1,72 @@
+# Grizzly Bears (2/2) is cast on turn 3. Triumph of the Hordes on turn 5 makes the Bears 3/3 with trample and infect. Bot2 casts Ichorclaw Myr
+# (1/1 infect) on turn 4, and it blocks the attacking Bears. The Myr's 1 infect damage puts a -1/-1 counter on the Bears, which is 2/2 with the
+# pump. The Bears have trample, so 1 of their 3 infect damage is lethal to the 1/1 Myr and the other 2 is assigned to Bot2 as 2 poison counters.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest
+Forest
+Grizzly Bears
+Triumph of the Hordes
+Forest x20
+
+[Bot2 Deck]
+Ichorclaw Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Ichorclaw Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Triumph of the Hordes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+Bot2.Block(Ichorclaw Myr > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ichorclaw Myr = (absent)
+Bot1.Poison = 0
+Bot2.Poison = 2
+Bot1.Life = 20
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

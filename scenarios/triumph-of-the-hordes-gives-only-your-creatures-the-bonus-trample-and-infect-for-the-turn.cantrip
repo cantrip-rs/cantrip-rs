@@ -1,0 +1,43 @@
+# Triumph of the Hordes: Bot1's Grizzly Bears, 3/3 with trample and infect, are blocked by Bot2's Memnite: 1 damage is lethal
+# to it and 2 tramples over as poison. The Memnite is Bot2's and stays an ordinary 1/1: its damage puts no counter on the
+# Bears. On turn 4 the Bears are 2/2 again.
+
+[Bot1 Deck]
+Black Lotus x3
+Grizzly Bears
+Triumph of the Hordes
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Triumph of the Hordes.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+Bot1.AssignDamage(Grizzly Bears > Memnite: 1; Grizzly Bears > Bot2: 2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Damage = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Poison = 2
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = (absent)
