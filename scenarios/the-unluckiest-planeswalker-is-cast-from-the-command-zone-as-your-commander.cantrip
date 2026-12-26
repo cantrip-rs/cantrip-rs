@@ -1,0 +1,27 @@
+# The Unluckiest Planeswalker can be your commander (CR 903.3a): cast from the command zone, with loyalty 4 on the battlefield.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+The Unluckiest Planeswalker
+
+[Bot1 Deck]
+Black Lotus
+Mountain x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Command = The Unluckiest Planeswalker
+Bot1.Command.The Unluckiest Planeswalker.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Command.Count = 0
+Bot1.Battlefield.The Unluckiest Planeswalker.Counters.Loyalty = 4

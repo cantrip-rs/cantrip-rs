@@ -1,0 +1,58 @@
+# "+1: Add one mana of any color. When you spend this mana to cast an Aura spell this turn, create a 1/1 red Gremlin creature token." Bot1
+# makes {G} and casts Rancor with it: a Gremlin. On turn 3 the {G} pays for Llanowar Elves, no Aura, and Pacifism is cast with other mana:
+# no second Gremlin.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+The Unluckiest Planeswalker
+Ornithopter
+Rancor
+Llanowar Elves
+Pacifism
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Unluckiest Planeswalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.The Unluckiest Planeswalker.Activate(Ability: Add one mana)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Hand.Rancor.Cast(Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gremlin Token.Power = 1
+? Bot1.Battlefield.Gremlin Token.Toughness = 1
+? Bot1.Battlefield.Gremlin Token.Colors = Red
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Unluckiest Planeswalker.Activate(Ability: Add one mana)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.The Unluckiest Planeswalker.Counters.Loyalty = 6

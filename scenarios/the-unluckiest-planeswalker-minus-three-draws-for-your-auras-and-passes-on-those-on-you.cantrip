@@ -1,0 +1,86 @@
+# "−3: Discard your hand, then draw cards equal to twice the number of Auras you control. For each Aura attached to you, attach it to an
+# opponent of your choice." Lightning Bolt leaves 2 loyalty: refused on turn 4; Teyo, Lightshield Expert's counter makes exactly 3. Bot1 controls
+# two Rancors, so it draws 4; Bot2's Curse of Opulence on Bot1 is not counted, and goes to Bot3 though Bot2 controls it. Bot1 can't choose itself.
+# The Curse on Bot2 itself stays where it is.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+The Unluckiest Planeswalker
+Ornithopter
+Rancor
+Rancor
+Teyo, Lightshield Expert
+Mox Emerald
+Island x12
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Curse of Opulence
+Curse of Opulence
+Lightning Bolt
+Mountain x14
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Unluckiest Planeswalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.The Unluckiest Planeswalker.Activate(Ability: Add one mana)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Colors(Green)
+Bot1.Hand.Rancor.Cast(Ornithopter)
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Curse of Opulence.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Curse of Opulence.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(The Unluckiest Planeswalker)
+[T4 Bot1.Main1]
+? Bot2.Battlefield.Curse of Opulence#1.AttachedTo = Bot2
+? Bot2.Battlefield.Curse of Opulence#2.AttachedTo = Bot1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.The Unluckiest Planeswalker.Activate(Ability: Discard your hand; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(The Unluckiest Planeswalker)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.The Unluckiest Planeswalker.Activate(Ability: Discard your hand)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+
+[Expect]
+Bot1.Battlefield.The Unluckiest Planeswalker = (absent)
+Bot1.Hand.Count = 4
+Bot2.Battlefield.Curse of Opulence#1.AttachedTo = Bot2
+Bot2.Battlefield.Curse of Opulence#2.AttachedTo = Bot3
