@@ -1,0 +1,11 @@
+{
+  "name": "Cloudskate",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Illusion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nFading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)",
+  "keywords": [
+    "Flying"
+  ]
+}

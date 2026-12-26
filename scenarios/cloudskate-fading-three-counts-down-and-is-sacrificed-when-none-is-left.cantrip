@@ -1,0 +1,42 @@
+# Cloudskate, fading 3 (CR 702.32a): it enters with three fade counters; at the beginning of its controller's upkeep one is
+# removed, and if none can be, it is sacrificed. Cast on turn 1 for {1}{U} from Mox Sapphire (blue) and Mox Pearl (generic).
+# It is a 2/2 with flying; it has 3 counters through turn 2, 2 after turn 3's upkeep, 1 after turn 5's, none after turn 7's
+# (the counter kind is absent), and turn 9's upkeep sacrifices it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Cloudskate
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudskate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Cloudskate.Counters.Fade = 3
+? Bot1.Battlefield.Cloudskate.Keywords = Flying
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Cloudskate.Counters.Fade = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Cloudskate.Counters.Fade = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Cloudskate.Counters.Fade = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Cloudskate.Counters.Fade = (absent)
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Cloudskate
