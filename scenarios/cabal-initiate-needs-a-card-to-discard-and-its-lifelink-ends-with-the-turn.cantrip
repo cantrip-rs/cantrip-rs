@@ -1,0 +1,52 @@
+# Cabal Initiate's cost is discarding a card (CR 118.3): with an empty hand it can't be paid. On turn 3 Bot1 discards the card it
+# drew and attacks for 2 with lifelink (CR 702.15b): 22 life. On turn 5 the lifelink of turn 3 is gone, and the same attack gains
+# nothing.
+
+[Variant]
+Bot1: hand 3
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Cabal Initiate
+Island x4
+Island x30
+
+[Bot2 Deck]
+Island
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Cabal Initiate.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cabal Initiate.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Cabal Initiate.Keywords = Lifelink
+Bot1.Attack(Cabal Initiate > Bot2)
+[T3 Bot1.Main2]
+? Turn = 3
+? Bot1.Life = 22
+? Bot1.Battlefield.Cabal Initiate.Keywords = Lifelink
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Cabal Initiate.Keywords = (absent)
+Bot1.Attack(Cabal Initiate > Bot2)
+[T5 Bot1.Main2]
+? Turn = 5
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 16
