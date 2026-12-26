@@ -1,0 +1,6 @@
+{
+  "name": "Aethersnatch",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Gain control of target spell. You may choose new targets for it. (If that spell becomes a permanent, it enters under your control.)"
+}

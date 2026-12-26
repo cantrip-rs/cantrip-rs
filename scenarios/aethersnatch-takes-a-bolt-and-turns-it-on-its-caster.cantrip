@@ -1,0 +1,40 @@
+# "Gain control of target spell. You may choose new targets for it." (CR 112.2, 115.7d): Bot2's Lightning Bolt is Bot1's once
+# Aethersnatch has resolved, and Bot1 aims it at Bot2. The card still goes to its owner's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aethersnatch
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Lightning Bolt.Controller = Bot2
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aethersnatch.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack = Lightning Bolt
+? Stack.Lightning Bolt.Controller = Bot1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Aethersnatch; Black Lotus; Black Lotus
