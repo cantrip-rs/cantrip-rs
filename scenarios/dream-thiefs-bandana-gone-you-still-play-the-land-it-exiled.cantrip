@@ -1,0 +1,42 @@
+# Dream-Thief's Bandana's rulings: Bot1 may still look at and play the card after the Bandana has left the battlefield; Shatter
+# destroys it. The exiled card is a Forest, which is played as Bot1's land on turn 3 (CR 305.1), and only once a turn: the
+# Island can't follow.
+
+[Bot1 Deck]
+Dream-Thief's Bandana
+Memnite
+Black Lotus
+Shatter
+Black Lotus
+Island x15
+
+[Bot2 Deck]
+Plains x8
+Forest
+Plains x11
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dream-Thief's Bandana.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dream-Thief's Bandana.Activate(Ability: Equip; Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Sees.Bot2.FaceDownExile = Forest
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Dream-Thief's Bandana)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot2.FaceDownExile = Forest
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield = Forest; Memnite

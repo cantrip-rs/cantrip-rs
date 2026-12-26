@@ -1,0 +1,56 @@
+# Dream-Thief's Bandana: "Whenever equipped creature deals combat damage to a player, look at the top card of their library,
+# then exile it face down. For as long as it remains exiled, you may play it, and mana of any type can be spent to cast that
+# spell. Equip {1}." With three players Memnite hits Bot2 and Hill Giant is exiled from Bot2's library; Bot1 alone may look at
+# it. It keeps its timing (the ruling: not in the end step), and Bot1 casts it on turn 7 for {3}{R} with blue mana.
+
+[Bot1 Deck]
+Dream-Thief's Bandana
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Island x15
+
+[Bot2 Deck]
+Plains x8
+Hill Giant
+Plains x11
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dream-Thief's Bandana.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Dream-Thief's Bandana.Activate(Ability: Equip; Memnite)
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+? Exile = (face down)
+? Bot1.Sees.Bot2.FaceDownExile = Hill Giant
+? Bot2.Sees.Bot2.FaceDownExile =
+? Bot3.Sees.Bot2.FaceDownExile =
+? Bot3.Library.Count = 12
+[T4 Bot1.End]
+! Bot1.Exile.Hill Giant.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Exile.Hill Giant.Cast
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Exile.Count = 0
+Bot1.Battlefield.Hill Giant.Power = 3

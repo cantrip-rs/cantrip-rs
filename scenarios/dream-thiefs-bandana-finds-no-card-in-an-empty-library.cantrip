@@ -1,0 +1,32 @@
+# Dream-Thief's Bandana: Bot2 drew the last card of its library on turn 2, so when Memnite hits it on turn 3 there is no top card
+# and nothing is exiled (CR 609.3).
+
+[Bot1 Deck]
+Dream-Thief's Bandana
+Memnite
+Black Lotus
+Island x17
+
+[Bot2 Deck]
+Plains x8
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dream-Thief's Bandana.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dream-Thief's Bandana.Activate(Ability: Equip; Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 19
+? Bot2.Library.Count = 0
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Result = InProgress
