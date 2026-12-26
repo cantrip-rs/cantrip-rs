@@ -1,0 +1,34 @@
+# Whisperwood Elemental: at the beginning of Bot1's end step Bot1 manifests the top card; at Bot2's end step nothing happens.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Whisperwood Elemental
+Island x3
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Whisperwood Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield..FaceDownName = Llanowar Elves
+? Bot1.Battlefield.Count = 4
+[T3 Bot1.Upkeep]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 4

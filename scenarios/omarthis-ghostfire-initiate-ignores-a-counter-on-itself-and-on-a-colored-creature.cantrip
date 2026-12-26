@@ -1,0 +1,45 @@
+# Two Gladewalkers: the first puts its counter on itself, a green creature, the second on Omarthis, which is not "another" creature. Neither
+# triggers Omarthis.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Mox Emerald
+Omarthis, Ghostfire Initiate
+Guardian Gladewalker x2
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Omarthis, Ghostfire Initiate.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Guardian Gladewalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Guardian Gladewalker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Gladewalker.Power = 2
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Guardian Gladewalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Omarthis, Ghostfire Initiate)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Omarthis, Ghostfire Initiate.Counters.PlusOnePlusOne = 2

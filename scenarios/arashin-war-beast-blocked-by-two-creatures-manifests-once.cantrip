@@ -1,0 +1,45 @@
+# Arashin War Beast (6/6) attacks and is blocked by Memnite and Ornithopter: it damages both at one time, and the ability
+# triggers once (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Arashin War Beast
+Island x3
+Island
+Llanowar Elves
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arashin War Beast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Arashin War Beast > Bot2)
+Bot2.Block(Memnite > Arashin War Beast; Ornithopter > Arashin War Beast)
+Bot1.AssignDamage(Arashin War Beast > Memnite: 3; Arashin War Beast > Ornithopter: 3)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 2
+Bot2.Life = 20
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield..FaceDownName = Llanowar Elves

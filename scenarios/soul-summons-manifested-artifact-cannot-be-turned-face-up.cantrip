@@ -1,0 +1,29 @@
+# A manifested card that is no creature card can't be turned face up, whatever its mana cost (CR 701.40b): the Mox Ruby on top
+# costs {0}, and stays a face-down 2/2 with no mana ability.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Soul Summons
+Island x4
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Summons.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Mox Ruby
+! Bot1.Battlefield.#1.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 2

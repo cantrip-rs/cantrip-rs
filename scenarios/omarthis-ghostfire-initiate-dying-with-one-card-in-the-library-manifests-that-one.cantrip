@@ -1,0 +1,35 @@
+# Omarthis dies with two counters and one card in Bot1's library: that one is manifested, and the second time nothing is (CR 701.40e).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Jet
+Omarthis, Ghostfire Initiate
+Shock
+Island x2
+Llanowar Elves
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Omarthis, Ghostfire Initiate.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Omarthis, Ghostfire Initiate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield..FaceDownName = Llanowar Elves
+Bot1.Library.Count = 0

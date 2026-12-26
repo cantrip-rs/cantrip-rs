@@ -1863,6 +1863,27 @@ pub fn random_of<T: Copy>(g: &mut dyn Game, items: &[T]) -> Option<T> {
     }
 }
 
+/// "Shuffle that pile" (CR 406.3, 701.24a) of cards exiled face down: the same cards in an order drawn at random, one after another,
+/// so that what is done with them next - put back on a library, manifested - tells no one which is which. No library is
+/// shuffled. Triumph of Saint Katherine, Ghastly Conscription, Jeskai Infiltrator and Expose the Culprit print it.
+pub fn shuffle_pile(g: &mut dyn Game, mut pile: Vec<ObjectId>) -> Vec<ObjectId> {
+    let mut shuffled = Vec::with_capacity(pile.len());
+    while !pile.is_empty() {
+        let next = g.choose_at_random(pile.len());
+        shuffled.push(pile.remove(next));
+    }
+    shuffled
+}
+
+/// "Exile [these] in a face-down pile, shuffle that pile" (CR 406.3, 701.24a): the cards that reached exile, in the shuffled order; a
+/// token exiled is no card (CR 111.7). Ghastly Conscription and Jeskai Infiltrator then manifest them, Expose the Culprit cloaks them.
+pub fn exile_in_a_shuffled_pile(g: &mut dyn Game, pile: &[ObjectId]) -> Vec<ObjectId> {
+    let exiled = g.exile_face_down(pile, None).into_iter().filter(|&id| g.obj(id).zone.is(ZoneKind::Exile) && !g.obj(id).token).collect();
+    let shuffled = shuffle_pile(g, exiled);
+    g.end_sentence();
+    shuffled
+}
+
 /// "Return an instant or sorcery card at random from your graveyard to your hand" (CR 400.7): the candidates are the instant and
 /// sorcery cards in your graveyard as the ability resolves, one picked by `random_of`; with none, nothing. Charmbreaker Devils and
 /// Exalted Flamer of Tzeentch print it, each at the beginning of your upkeep.

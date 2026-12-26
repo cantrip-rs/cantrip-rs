@@ -1314,6 +1314,19 @@ pub fn turn_first_target_face_up(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
+/// "You may turn [one of these] face up" (CR 708.2, 708.8) as an effect: the controller of the spell or ability may choose one of the
+/// face-down permanents of `among` as it resolves, asked under `called`, and it is turned up for no cost. A manifested instant or
+/// sorcery card is revealed and stays face down (CR 701.40g). Bustle and Ugin's Mastery offer the creatures they control,
+/// Zimone, Mystery Unraveler the permanents.
+pub fn may_turn_one_face_up(g: &mut dyn Game, item: &StackItem, among: Vec<ObjectId>, called: &'static str) -> Result<(), Suspend> {
+    let face_down: Vec<ObjectId> = among.into_iter().filter(|&id| g.controller(id) == item.controller && g.obj(id).face_down).collect();
+    let one = crate::select::Selection::of(crate::select::up_to(1), &[]).called(called);
+    for permanent in crate::choose::select(g, item.controller, item.object, Purpose::Choose, face_down, one)? {
+        g.turn_face_up(permanent, item.controller);
+    }
+    Ok(())
+}
+
 /// "Target [player] skips all combat phases of their next turn" (CR 500.11, 614.10): of the next turn that player begins, however
 /// many combat phases it would have; a target no longer legal skips nothing (CR 608.2b). False Peace and Empty City Ruse print it.
 pub fn target_player_skips_combat_phases_of_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

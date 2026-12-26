@@ -1,0 +1,36 @@
+# Bot2 kills the manifested creature on turn 2: Rageform, an Aura still, is put into the graveyard (CR 704.5m).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Rageform
+Swamp x4
+Island
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rageform.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Mox Ruby
+Bot1.Graveyard.Count = 3

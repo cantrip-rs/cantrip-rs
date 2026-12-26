@@ -2478,6 +2478,10 @@ pub trait Game: Query {
     /// `put_onto_battlefield_face_down` for several objects at once (CR 110.2a): they enter together, so each sees the others
     /// enter (CR 603.6a). For each object, the permanent it became, or None if it did not enter face down.
     fn put_all_onto_battlefield_face_down(&mut self, objects: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Vec<Option<ObjectId>>, Suspend>;
+    /// `put_all_onto_battlefield_face_down`, untapped, each object under the player given with it: what several players put onto
+    /// the battlefield in one instruction enters together (CR 101.4: they choose in turn order, "then the actions happen at the
+    /// same time"). For each object, in the order given, the permanent it became, or None if it did not enter face down.
+    fn put_all_onto_battlefield_face_down_under(&mut self, objects: &[(ObjectId, PlayerId)], how: FaceDown) -> Result<Vec<Option<ObjectId>>, Suspend>;
     /// `player` turns a face-down permanent face up (CR 701.40b, 708.2, 708.8): the player taking the special action, or
     /// the controller of the effect that turns it up. Recorded as `Event::TurnedFaceUp`. Nothing if it is not one.
     fn turn_face_up(&mut self, permanent: ObjectId, player: PlayerId);

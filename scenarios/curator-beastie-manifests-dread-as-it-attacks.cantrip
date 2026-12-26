@@ -1,0 +1,38 @@
+# On turn 3 the Beastie attacks and Bot1 manifests dread again.
+
+[Bot1 Deck]
+Black Lotus x2
+Curator Beastie
+Island x4
+Shock
+Lightning Bolt
+Island
+Grizzly Bears
+Swamp
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Curator Beastie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock | Lightning Bolt)
+[T3 Bot1.Main1]
+Bot1.Attack(Curator Beastie > Bot2)
+Bot1.Arrange(Grizzly Bears | Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.#2.FaceDownName = Grizzly Bears
+Bot1.Battlefield.#2.Power = 4

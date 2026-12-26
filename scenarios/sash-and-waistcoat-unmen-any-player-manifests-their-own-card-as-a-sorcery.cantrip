@@ -1,0 +1,45 @@
+# Any player may activate the ability, only as a sorcery: Bot2 can in its main phase and can't on turn 3, in Bot1's upkeep. Bot2 manifests the top card of
+# Bot2's library. That creature attacks Bot1, who is no opponent of Sash and Waistcoat's controller, so Bot1 may block it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Sash and Waistcoat, Unmen
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Black Lotus x2
+Swamp x6
+Shock
+Swamp x9
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sash and Waistcoat, Unmen.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Sash and Waistcoat, Unmen.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield..FaceDownName = Shock
+? Bot1.Battlefield.Count = 4
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot2.Battlefield.Sash and Waistcoat, Unmen.Activate
+[T4 Bot2.Main1]
+Bot2.Attack(#1 > Bot1)
+Bot1.Block(Ornithopter > #1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Graveyard = Ornithopter

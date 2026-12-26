@@ -1,0 +1,54 @@
+# Bot2 kills the face-down creature in response to Staff Room's trigger. The ability finds no creature to turn up or to put a counter on:
+# Bot1 is asked nothing, and Shock, the card it was, stays in the graveyard (CR 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Experimental Lab // Staff Room
+Soul Summons
+Island x2
+Shock
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Experimental Lab // Staff Room.Cast(Ability: Staff Room)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Summons.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Shock
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(#1 > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Shock; Soul Summons; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Count = 3

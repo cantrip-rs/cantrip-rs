@@ -14,17 +14,11 @@ fn big_colorless_spells_cost_1_less(q: &dyn Query, source: ObjectId, player: Pla
     }
 }
 
-/// "Other colorless creatures you control get +1/+1." (CR 613.4c, layer 7c): every colorless creature its controller controls
-/// but the source itself, judged on what the earlier layers made the object.
-fn other_colorless_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    statics::other_creatures_you_control(q, source, affected, so_far) && so_far.colors.is_empty()
-}
-
 pub static CARD: CardDef = CardDef {
     cost_changes: &[big_colorless_spells_cost_1_less],
     statics: &[static_ability(
         Layer::PtModify,
-        other_colorless_creatures_you_control,
+        statics::other_colorless_creatures_you_control,
         statics::plus_pt::<1, 1>,
         "Other colorless creatures you control get +1/+1.",
     )],

@@ -1,0 +1,45 @@
+# The manifested card is Grizzly Bears: neither an instant nor a sorcery, it stays in the graveyard as the face-down creature dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby x2
+Cryptic Pursuit
+Lightning Bolt x2
+Mountain
+Grizzly Bears
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Cryptic Pursuit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Exile =
+Bot1.Graveyard = Grizzly Bears; Lightning Bolt; Lightning Bolt; Black Lotus

@@ -4148,6 +4148,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::put_all_onto_battlefield_face_down(self, objects, controller, how, tapped).map_err(|_| Suspend)
     }
 
+    fn put_all_onto_battlefield_face_down_under(&mut self, objects: &[(ObjectId, PlayerId)], how: FaceDown) -> Result<Vec<Option<ObjectId>>, Suspend> {
+        ops::put_all_onto_battlefield_face_down_under(self, objects, how, false).map_err(|_| Suspend)
+    }
+
     fn turn_face_up(&mut self, permanent: ObjectId, player: PlayerId) {
         ops::turn_face_up(self, permanent, player);
     }

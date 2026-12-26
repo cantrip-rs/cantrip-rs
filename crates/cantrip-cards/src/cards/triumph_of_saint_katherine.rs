@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{top_of_library, triggers};
+use cantrip_mechanics::{library, top_of_library, triggers};
 use cantrip_oracle as oracle;
 
 /// "When this creature is put into your graveyard from the battlefield" (CR 603.10a, 109.5): its owner's graveyard is the one it
@@ -10,8 +10,8 @@ fn this_is_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> 
 
 /// "Exile it and the top six cards of your library in a face-down pile. If you do, shuffle that pile and put it back on top of
 /// your library" (CR 406.3, 401.4). With fewer than six cards in the library, or with this card no longer in the graveyard,
-/// nothing is exiled and the ability does nothing (the 2024-01-12 ruling). The pile is shuffled by itself, one card after
-/// another drawn from it at random, and lies on a library that is not shuffled.
+/// nothing is exiled and the ability does nothing (the 2024-01-12 ruling). The pile is shuffled by itself, and lies on a library
+/// that is not shuffled.
 fn exile_it_and_top_six_then_shuffle_back(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     // "It" is the card this creature became in the graveyard (CR 400.7e), every card of a merged one (CR 731.3c).
@@ -21,12 +21,8 @@ fn exile_it_and_top_six_then_shuffle_back(g: &mut dyn Game, item: &StackItem) ->
         return Ok(());
     }
     pile.extend(top);
-    let mut exiled = g.exile_face_down(&pile, Some(g.linked(item)));
-    let mut shuffled = Vec::new();
-    while !exiled.is_empty() {
-        let next = g.choose_at_random(exiled.len());
-        shuffled.push(exiled.remove(next));
-    }
+    let exiled = g.exile_face_down(&pile, Some(g.linked(item)));
+    let shuffled = library::shuffle_pile(g, exiled);
     g.put_into_library(&shuffled, LibraryPlace::Top);
     Ok(())
 }
