@@ -1,0 +1,54 @@
+# Mad Auntie's +1/+1 is for Goblins its controller controls, so Bot2's Goblin Turncoat stays 2/1; "another target
+# Goblin" is anyone's, so Bot1 may give it a shield, which saves it from Bot1's own Lightning Bolt.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mad Auntie
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Goblin Turncoat
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mad Auntie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Goblin Turncoat.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Turncoat.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mad Auntie.Activate(Bot2.Battlefield.Goblin Turncoat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Goblin Turncoat)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Goblin Turncoat.Tapped = true
+Bot2.Battlefield.Goblin Turncoat.Damage = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Mad Auntie",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Goblin creatures you control get +1/+1.\n{T}: Regenerate another target Goblin."
+}
