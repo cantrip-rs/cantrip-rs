@@ -3381,6 +3381,9 @@ pub enum DelayedWhen {
     /// Path of Ancestry's rulings: two of its mana spent are two triggers, on one spell or two), and is gone once none of
     /// that mana is left in a pool. Path of Ancestry, Pyromancer's Goggles, Primal Wellspring and Second City print it.
     ThatMana(u32),
+    /// "When you spend this mana to cast [a spell] this turn, [effect]" (CR 603.7a-b): as `ThatMana`, riding the mana a resolving
+    /// spell or ability added, until the turn ends: mana kept past it (Upwelling) triggers nothing. The Unluckiest Planeswalker prints it.
+    ThatManaThisTurn(u32),
     /// The next time any captured object leaves the battlefield, trigger once with no event payload (CR 603.7b-e,
     /// 603.10a). The members are exact object identities, captured with `delayed_trigger_about`; all matching
     /// departures have the same outcome. Stangg uses this for its created Twins; Mechtitan Core (not yet implemented)
@@ -3407,6 +3410,7 @@ impl DelayedWhen {
                 | DelayedWhen::NextThisTurn
                 | DelayedWhen::WhenEvent
                 | DelayedWhen::ThatMana(_)
+                | DelayedWhen::ThatManaThisTurn(_)
                 | DelayedWhen::AnyOfObjectsLeaves
                 | DelayedWhen::WatchingOnBattlefield
         )
@@ -3419,6 +3423,14 @@ impl DelayedWhen {
     /// otherwise.
     pub fn watching(self) -> bool {
         matches!(self, DelayedWhen::WatchingThisTurn | DelayedWhen::WatchingUntilNextTurnOf(_) | DelayedWhen::WatchingOnBattlefield)
+    }
+
+    /// The mana it rides (`ManaFrom::rider`), for one that waits for that mana to be spent.
+    pub fn rides_mana(self) -> Option<u32> {
+        match self {
+            DelayedWhen::ThatMana(rider) | DelayedWhen::ThatManaThisTurn(rider) => Some(rider),
+            _ => None,
+        }
     }
 
     /// The player whose next turn beginning ends it, for one that lasts "until your next turn" (CR 611.2a, 603.7b).
@@ -3659,7 +3671,7 @@ pub struct ManaFrom {
     /// How long the mana lasts (CR 106.4, 500.5a).
     pub lasts: ManaLasts,
     /// The delayed triggered ability "when that mana is spent" the ability that produced it created (CR 603.7a, 106.3:
-    /// Path of Ancestry, Pyromancer's Goggles), its `DelayedWhen::ThatMana` number; 0 for none. Mana of one rider is kept
+    /// Path of Ancestry, Pyromancer's Goggles), its `DelayedWhen::ThatMana` (or `ThatManaThisTurn`) number; 0 for none. Mana of one rider is kept
     /// apart from all other mana, the same source's included.
     pub rider: u32,
     pub pool: ManaPool,

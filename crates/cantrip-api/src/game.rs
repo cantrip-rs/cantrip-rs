@@ -2688,6 +2688,10 @@ pub trait Game: Query {
     /// `lose_life_together`. Returns the actual life lost, excluding blocked losses and losses replaced with gains.
     fn each_opponent_loses_life(&mut self, player: PlayerId, amount: i32) -> i32;
     fn add_mana(&mut self, player: PlayerId, mana: Mana, amount: u32);
+    /// `add_mana` as a spell or ability of `source` resolves, with "when you spend this mana to cast [a spell] this turn, [effect]"
+    /// (CR 603.7a, 106.3): the delayed triggered ability `ability` of `player`'s rides that mana (`DelayedWhen::ThatManaThisTurn`), its
+    /// `listens` and `matches` as `Adds::when_spent` has them for a mana ability's own. The Unluckiest Planeswalker prints it.
+    fn add_mana_when_spent_this_turn(&mut self, player: PlayerId, mana: Mana, amount: u32, source: ObjectId, ability: AbilityRef);
     /// Adds a full-width count in any combination of the listed colors (CR 106.4, 608.2d):
     /// independently choose each unit, in successive wire-sized requests. Wizard's Rockets and
     /// Vivi Ornitier use this exact procedure. It never summarizes an opaque caller's later steps.

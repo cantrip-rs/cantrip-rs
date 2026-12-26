@@ -5108,6 +5108,17 @@ impl cantrip_api::Game for Cx<'_> {
         self.add_mana_with(player, mana, amount, None, ManaLasts::Step);
     }
 
+    fn add_mana_when_spent_this_turn(&mut self, player: PlayerId, mana: Mana, amount: u32, source: ObjectId, ability: AbilityRef) {
+        let rider = self.g.state.new_mana_rider();
+        let outer = std::mem::replace(&mut self.g.mana_rider, rider);
+        self.add_mana(player, mana, amount);
+        self.g.mana_rider = outer;
+        // No mana, none to wait for.
+        if self.g.state.mana_from.iter().any(|e| e.rider == rider) {
+            self.delayed(DelayedWhen::ThatManaThisTurn(rider), source, player, ability, Target::None, None);
+        }
+    }
+
     fn add_mana_with(&mut self, player: PlayerId, mana: Mana, amount: u32, restriction: Option<ManaRestriction>, lasts: ManaLasts) {
         // Every effect that adds restricted mana comes through here, whose restriction no build checks as
         // `Adds::only_for`'s: one the host has no word for would stop a table as soon as the pool is shown.

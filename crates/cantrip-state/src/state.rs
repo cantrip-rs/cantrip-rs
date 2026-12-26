@@ -1465,7 +1465,7 @@ impl GameState {
     /// A number for the delayed ability that will ride mana about to be produced (`DelayedWhen::ThatMana`): one no
     /// waiting delayed ability or mana in a pool has, so that no other mana is told for that mana.
     pub fn new_mana_rider(&self) -> u32 {
-        let mut n = self.delayed.iter().filter_map(|d| match d.when { DelayedWhen::ThatMana(n) => Some(n), _ => None }).max().unwrap_or(0).wrapping_add(1);
+        let mut n = self.delayed.iter().filter_map(|d| d.when.rides_mana()).max().unwrap_or(0).wrapping_add(1);
         while n == 0 || self.mana_rider_used(n) {
             n = n.wrapping_add(1);
         }
@@ -1474,7 +1474,7 @@ impl GameState {
 
     /// Whether some waiting delayed ability or mana in a pool has this rider number (`DelayedWhen::ThatMana`).
     pub fn mana_rider_used(&self, n: u32) -> bool {
-        self.mana_from.iter().any(|e| e.rider == n) || self.delayed.iter().any(|d| d.when == DelayedWhen::ThatMana(n))
+        self.mana_from.iter().any(|e| e.rider == n) || self.delayed.iter().any(|d| d.when.rides_mana() == Some(n))
     }
 
     /// Removes each "when that mana is spent" delayed ability none of whose mana is left in a pool (`DelayedWhen::ThatMana`):
@@ -1482,7 +1482,7 @@ impl GameState {
     pub fn drop_spent_mana_riders(&mut self) {
         let mut at = 0;
         while at < self.delayed.len() {
-            if let DelayedWhen::ThatMana(n) = self.delayed[at].when
+            if let Some(n) = self.delayed[at].when.rides_mana()
                 && !self.mana_from.iter().any(|e| e.rider == n)
             {
                 self.delayed_remove(at);

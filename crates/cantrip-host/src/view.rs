@@ -1077,6 +1077,7 @@ impl<'a> Projector<'a> {
                         | DelayedWhen::AnyOfObjectsLeaves
                         | DelayedWhen::WatchingOnBattlefield
                         | DelayedWhen::ThatMana(_)
+                        | DelayedWhen::ThatManaThisTurn(_)
                 )
         }) {
             let printed = game.cards.ability(d.ability).text();

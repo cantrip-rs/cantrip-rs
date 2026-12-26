@@ -315,6 +315,45 @@ fn mana_an_effect_adds_under_its_abilitys_restriction_keeps_the_rider() {
     assert_eq!(g.state.player(YOU).life, life + 1, "the delayed ability triggered as the mana was spent");
 }
 
+/// The Probe's first delayed ability riding {R}{R} a resolving effect adds, "this turn".
+fn two_red_when_spent_this_turn(g: &mut Game, probe: ObjectId) {
+    let ability = AbilityRef::delayed(g.state.obj(probe).card, 0);
+    let mut cx = crate::Cx { g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    cantrip_api::Game::add_mana_when_spent_this_turn(&mut cx, YOU, Mana::R, 2, probe, ability);
+}
+
+/// CR 603.7a: mana a resolving ability adds carries "when you spend this mana to cast a spell this turn" as a mana ability's
+/// does, apart from the other mana in the pool, and the ability is gone with the last of its mana.
+#[test]
+fn mana_a_resolving_ability_adds_carries_its_delayed_ability() {
+    let mut g = game();
+    let probe = put(&mut g, &PROBE, Zone::BATTLEFIELD);
+    let imps = [put(&mut g, &IMP, Zone::hand(YOU)), put(&mut g, &IMP, Zone::hand(YOU))];
+    let life = g.state.player(YOU).life;
+    two_red_when_spent_this_turn(&mut g, probe);
+    let row = riders(&g);
+    assert!(row.len() == 1 && row[0].1 != 0 && row[0].2 == 2, "both ride one delayed ability: {row:?}");
+    for (cast, imp) in imps.into_iter().enumerate() {
+        choose(&mut g, |o| o.kind == ActionKind::CastSpell && o.source == Some(imp), "the Imp");
+        resolve(&mut g);
+        assert_eq!(g.state.player(YOU).life, life + 1 + cast as i32, "each mana of it triggers as it is spent");
+    }
+    assert!(g.state.delayed.is_empty(), "none of its mana is left");
+}
+
+/// CR 603.7b, 514.2: "this turn" ends in the cleanup step, though the mana itself is still there.
+#[test]
+fn a_rider_for_this_turn_ends_with_it_while_its_mana_stays() {
+    let mut g = game();
+    let probe = put(&mut g, &PROBE, Zone::BATTLEFIELD);
+    two_red_when_spent_this_turn(&mut g, probe);
+    assert_eq!(g.state.delayed.len(), 1);
+    let mut cx = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    crate::turn::cleanup(&mut cx).unwrap();
+    assert!(g.state.delayed.is_empty(), "the ability ended with the turn");
+    assert_eq!(riders(&g).iter().map(|row| row.2).sum::<u32>(), 2, "the mana did not");
+}
+
 /// CR 734.1: a cast given up with a mana ability that drew kept, whose {1} the payer paid with one of two riders, is taken
 /// back, and the kept ability has been paid for with that same rider: the other one stays in the pool.
 #[test]
