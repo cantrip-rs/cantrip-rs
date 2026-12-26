@@ -1,0 +1,5 @@
+{
+  "name": "Tranquil Thicket",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {G}.\nCycling {G} ({G}, Discard this card: Draw a card.)"
+}

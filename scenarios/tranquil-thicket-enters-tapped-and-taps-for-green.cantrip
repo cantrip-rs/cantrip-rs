@@ -1,0 +1,30 @@
+# Tranquil Thicket enters tapped: a tap is refused on its entry turn; on turn three it untaps, taps for one Green, and that exact {G} pays the cycling of a Tranquil Thicket in hand, which proves the colour. The one on the battlefield cannot be cycled (CR 702.29a).
+
+[Bot1 Deck]
+Tranquil Thicket
+Tranquil Thicket
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Tranquil Thicket.Play
+? Bot1.Battlefield.Tranquil Thicket.Tapped = true
+! Bot1.Battlefield.Tranquil Thicket.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tranquil Thicket.Activate(Ability: Cycling)
+Bot1.Battlefield.Tranquil Thicket.Activate
+Bot1.Hand.Tranquil Thicket.Activate(Ability: Cycling)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Tranquil Thicket
+Bot1.Battlefield = Tranquil Thicket
+Bot1.Battlefield.Tranquil Thicket.Tapped = true
+Bot1.Hand.Count = 7
