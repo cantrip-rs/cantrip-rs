@@ -1,0 +1,28 @@
+# The coin is won and Bot1 declines: Ral stays, and no damage is dealt to Bot1.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Ral, Monsoon Mage
+Lightning Bolt
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ral, Monsoon Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Ral, Monsoon Mage.Power = 1
+Bot1.Battlefield.Ral, Leyline Prodigy = (absent)
+Bot1.Life = 20
+Bot2.Life = 17

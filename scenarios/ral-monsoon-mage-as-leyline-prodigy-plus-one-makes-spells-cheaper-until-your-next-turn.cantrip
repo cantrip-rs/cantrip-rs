@@ -1,0 +1,43 @@
+# Ral transforms on turn 1 and his +1 makes Divination cost {1}{U}: Bot1 pays it with two Moxen; one is not enough. On turn 3 the effect is
+# over, and the same two Moxen can't pay for the second one.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Ral, Monsoon Mage
+Lightning Bolt
+Mox Sapphire
+Mox Jet
+Divination x2
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ral, Monsoon Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Accept
+Bot1.Battlefield.Ral, Leyline Prodigy.Activate(Ability: Until your next turn)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Divination.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Divination.Cast
+[T1 Bot1.Main2]
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Ral, Leyline Prodigy.Counters.Loyalty = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Divination.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 4

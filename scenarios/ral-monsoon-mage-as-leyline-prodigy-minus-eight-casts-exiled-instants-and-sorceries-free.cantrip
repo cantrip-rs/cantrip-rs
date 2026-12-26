@@ -1,0 +1,46 @@
+# Two instants and sorceries were cast this turn, so Ral enters with 2 + 2 loyalty, doubled by Doubling Season to 8. The -8 exiles the top
+# eight cards: Bot1 casts Lightning Bolt and Divination from exile without paying, and can't cast Hill Giant.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Ral, Monsoon Mage
+Lightning Bolt
+Swamp
+Lightning Bolt
+Divination
+Hill Giant
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Ral, Monsoon Mage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Accept
+Bot1.Battlefield.Ral, Leyline Prodigy.Activate(Ability: Exile the top eight)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 8
+! Bot1.Exile.Hill Giant.Cast
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Exile.Divination.Cast
+
+[Expect]
+Bot2.Life = 14
+Exile.Count = 6
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Ral, Leyline Prodigy = (absent)
