@@ -1,0 +1,62 @@
+# Dack's Duplicate enters as a copy of Bear Cub with haste and dethrone (CR 707.9a). It attacks Bot2 the turn it enters,
+# Bot2 tied for the most life, and gets a +1/+1 counter (CR 702.105a). Both are copiable (the ruling): a Clone of it attacks
+# on turn 3 while Bot2 has less life, and gets no counter; Bear Cub itself has no haste.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Bear Cub
+Dack's Duplicate
+Clone
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Dack's Duplicate.Cast
+Bot1.Accept
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Bear Cub#2)
+? Bot1.Battlefield.Bear Cub#1.Keywords = (absent)
+? Bot1.Battlefield.Bear Cub#2.Keywords = Haste
+? Bot1.Battlefield.Bear Cub#3.Keywords = Haste
+[Bot1.DeclareAttackers]
+Bot1.Attack(Bear Cub#2 > Bot2; Bear Cub#3 > Bot2)
+? Bot1.Battlefield.Bear Cub#2.Power = 2
+[Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield.Bear Cub#2.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Bear Cub#3.Counters.PlusOnePlusOne = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bear Cub#3 > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 11
+Bot1.Battlefield.Bear Cub#3.Counters.PlusOnePlusOne = 1
