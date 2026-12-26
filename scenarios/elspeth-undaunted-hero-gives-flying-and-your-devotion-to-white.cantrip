@@ -1,0 +1,52 @@
+# -8 (from Doubling Season's 10): Bot1's devotion to white is 4, three from Elspeth herself and one from Savannah Lions, so its creatures get
+# +4/+4 and flying until end of turn; Bot2's creature does not.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elspeth, Undaunted Hero
+Doubling Season
+Savannah Lions
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elspeth, Undaunted Hero.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elspeth, Undaunted Hero.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elspeth, Undaunted Hero.Counters.Loyalty = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 6
+? Bot1.Battlefield.Grizzly Bears.Toughness = 6
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)

@@ -1,0 +1,46 @@
+# -8 (from Doubling Season's 10) with a devotion to white of 3, all from Elspeth: Grizzly Bears is 5/5 with flying. Hill Giant, cast after it
+# resolved, gets nothing (CR 611.2c).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elspeth, Undaunted Hero
+Doubling Season
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elspeth, Undaunted Hero.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elspeth, Undaunted Hero.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Hill Giant.Keywords = (absent)

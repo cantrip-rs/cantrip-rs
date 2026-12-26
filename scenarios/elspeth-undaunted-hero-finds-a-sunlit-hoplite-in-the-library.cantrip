@@ -1,0 +1,41 @@
+# -2: a card named Sunlit Hoplite from the library goes onto the battlefield, a 3/1 beside this Elspeth on Bot1's turn; Grizzly Bears is no
+# choice, nor is a second Hoplite. Loyalty 5 -> 3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elspeth, Undaunted Hero
+Island x5
+Grizzly Bears
+Sunlit Hoplite
+Sunlit Hoplite
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Elspeth, Undaunted Hero.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elspeth, Undaunted Hero.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Sunlit Hoplite; Sunlit Hoplite)
+Bot1.Search(Sunlit Hoplite)
+
+[Expect]
+Bot1.Battlefield.Sunlit Hoplite.Power = 3
+Bot1.Battlefield.Elspeth, Undaunted Hero.Counters.Loyalty = 3
+Bot1.Library.Count = 9
