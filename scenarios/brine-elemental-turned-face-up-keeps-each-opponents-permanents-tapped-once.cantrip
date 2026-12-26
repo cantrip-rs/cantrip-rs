@@ -1,0 +1,59 @@
+# Brine Elemental: "When this creature is turned face up, each opponent skips their next untap step." Bot2 and Bot3
+# tap their Swamps in turns 2 and 3. Bot1 turns the Elemental up in turn 4 for {5}{U}{U}, with an Island among the
+# mana. Both Swamps are still tapped in turns 5 and 6, Bot1's own Island is untapped in turn 7, and turn 8 untaps
+# Bot2's.
+
+[Bot1 Deck]
+Black Lotus x3
+Brine Elemental
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Brine Elemental.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Battlefield.Swamp.Activate
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Battlefield.Brine Elemental.Power = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.UntapStepsToSkip = (absent)
+? Bot2.UntapStepsToSkip = 1
+? Bot3.UntapStepsToSkip = 1
+[T5 Bot2.Main1]
+? Bot2.Battlefield.Swamp.Tapped = true
+[T6 Bot3.Main1]
+? Bot3.Battlefield.Swamp.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = false
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Swamp.Tapped = false
+[T9 Bot3.Main1]
+
+[Expect]
+Turn = 9
+Bot3.Battlefield.Swamp.Tapped = false
