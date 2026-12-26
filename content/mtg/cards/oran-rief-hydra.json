@@ -1,0 +1,11 @@
+{
+  "name": "Oran-Rief Hydra",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Hydra",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nLandfall — Whenever a land you control enters, put a +1/+1 counter on this creature. If that land is a Forest, put two +1/+1 counters on this creature instead.",
+  "keywords": [
+    "Trample"
+  ]
+}
