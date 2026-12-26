@@ -1,0 +1,42 @@
+# -9: tap all permanents target opponent controls, and that player skips their next untap step (CR 500.11). Show and Tell puts Omniscience
+# onto the battlefield, so spells from hand are free. Vorinclex, Monstrous Raider doubles his starting loyalty: ten. Bot2's Hill Giant and
+# Island are tapped on turn 4 and untap on turn 6; Bot1's Vorinclex stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Dovin, Architect of Law
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Dovin, Architect of Law.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dovin, Architect of Law.Activate(Bot2; Ability: Tap all)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vorinclex, Monstrous Raider.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Tapped = true
+? Bot2.Battlefield.Island.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Hill Giant.Tapped = false
+Bot2.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Dovin, Architect of Law.Counters.Loyalty = 1
