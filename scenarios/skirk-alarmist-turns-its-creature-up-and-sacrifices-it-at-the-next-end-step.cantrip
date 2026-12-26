@@ -1,0 +1,46 @@
+# Skirk Alarmist: "{T}: Turn target face-down creature you control face up. At the beginning of the next end step, sacrifice
+# it." It has haste, so it works on the turn it is cast. The face-up Memnite is refused; Zombie Cutthroat is turned up without
+# its morph cost (CR 708.8), and at the end step it is sacrificed (CR 603.7).
+
+[Bot1 Deck]
+Skirk Alarmist
+Zombie Cutthroat
+Memnite
+Black Lotus
+Black Lotus
+Mountain x15
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skirk Alarmist.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Skirk Alarmist.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Skirk Alarmist.Activate(Bot1.Battlefield.#1)
+? Bot1.Battlefield.Skirk Alarmist.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Zombie Cutthroat.Power = 3
+? Bot1.Battlefield.Zombie Cutthroat.Toughness = 4
+[T1 Bot1.End]
+? Turn = 1
+? Stack.Count = 1
+? Bot1.Battlefield.Zombie Cutthroat.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Memnite; Skirk Alarmist
+Bot1.Graveyard = Zombie Cutthroat; Black Lotus; Black Lotus

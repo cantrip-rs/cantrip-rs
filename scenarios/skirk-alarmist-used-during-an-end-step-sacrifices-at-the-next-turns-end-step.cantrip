@@ -1,0 +1,49 @@
+# Skirk Alarmist's ruling: used during an end step, whose beginning has passed, the creature is sacrificed at the next turn's
+# end step (CR 603.7b, 513.2). An opponent's face-down creature is no legal target ("you control").
+
+[Bot1 Deck]
+Skirk Alarmist
+Zombie Cutthroat
+Black Lotus
+Black Lotus
+Mountain x16
+
+[Bot2 Deck]
+Spined Basher
+Black Lotus
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skirk Alarmist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Spined Basher.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+! Bot1.Battlefield.Skirk Alarmist.Activate(Bot2.Battlefield.#1)
+Bot1.Battlefield.Skirk Alarmist.Activate(Bot1.Battlefield.#1)
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Battlefield.Zombie Cutthroat.Power = 3
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Zombie Cutthroat.Power = 3
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Zombie Cutthroat = (absent)
+Bot1.Graveyard = Zombie Cutthroat; Black Lotus; Black Lotus
