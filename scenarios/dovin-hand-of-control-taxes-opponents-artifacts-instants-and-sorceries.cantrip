@@ -1,0 +1,58 @@
+# Artifact, instant and sorcery spells your opponents cast cost {1} more (CR 601.2f). Show and Tell puts Omniscience onto the battlefield,
+# so spells from hand are free. With one Mountain Bot2 can't pay for Shock, Firebolt or Ornithopter, and does cast Raging Goblin; Bot1 casts
+# Ornithopter for {0}. On turn 4 Firebolt is cast for {1}{R}, no more.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dovin, Hand of Control
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Ornithopter
+Raging Goblin
+Firebolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Dovin, Hand of Control.Cast(Ability: Without paying)
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1; Mana: short)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Firebolt.Cast(Bot1; Mana: short)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast(Mana: short)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+[T4 Bot2.Main1]
+? Bot1.Life = 20
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Firebolt.Cast(Bot1)
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Mana =
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Dovin, Hand of Control.Counters.Loyalty = 5

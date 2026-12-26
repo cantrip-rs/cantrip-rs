@@ -1,0 +1,41 @@
+# -1 paid with the last counter still resolves (CR 606.4, 113.7a), and prevents the damage until Bot1's next turn though Dovin has left.
+# Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. Lightning Bolt leaves him two.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dovin, Hand of Control
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Dovin, Hand of Control.Cast(Ability: Without paying)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dovin, Hand of Control; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dovin, Hand of Control.Activate(Hill Giant; Ability: prevent all)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dovin, Hand of Control.Counters.Loyalty = 1
+Bot1.Battlefield.Dovin, Hand of Control.Activate(Hill Giant; Ability: prevent all)
+[T4 Bot2.Main1]
+Bot2.Attack(Hill Giant)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[T6 Bot2.Main1]
+Bot2.Attack(Hill Giant)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 17
+Bot1.Battlefield.Dovin, Hand of Control = (absent)
