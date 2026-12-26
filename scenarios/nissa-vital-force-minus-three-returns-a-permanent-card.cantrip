@@ -1,0 +1,27 @@
+# -3: Black Lotus returns from Bot1's graveyard to hand. Show and Tell, a sorcery card, can't be the target (CR 110.4a).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Vital Force
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa, Vital Force.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nissa, Vital Force.Activate(Bot1.Graveyard.Show and Tell; Ability: Return target permanent)
+Bot1.Battlefield.Nissa, Vital Force.Activate(Bot1.Graveyard.Black Lotus; Ability: Return target permanent)
+
+[Expect]
+Bot1.Battlefield.Nissa, Vital Force.Counters.Loyalty = 2
+Bot1.Graveyard = Show and Tell
+Bot1.Hand.Count = 4

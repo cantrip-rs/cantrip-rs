@@ -1,0 +1,30 @@
+# The +1 at Dryad Arbor, already a creature: "It's still a land", so it keeps the types it has (CR 205.1b), a 5/5 Dryad Elemental until
+# Bot1's next turn.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Vital Force
+Dryad Arbor
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa, Vital Force.Cast(Ability: Without paying)
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Nissa, Vital Force.Activate(Bot1.Battlefield.Dryad Arbor; Ability: Untap target land)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Dryad Arbor.Power = 5
+? Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Elemental; Forest
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Power = 1
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Forest
