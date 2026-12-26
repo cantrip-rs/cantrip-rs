@@ -1,0 +1,6 @@
+{
+  "name": "Skull Fracture",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards a card.\nFlashback {3}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
