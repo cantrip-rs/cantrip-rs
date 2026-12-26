@@ -1,0 +1,52 @@
+# Breath of Darigaaz cast with its kicker {2}, four mana in all, in a three-player game. It deals 4 damage to each player and
+# each creature without flying: Bot1's and Bot3's Phyrexian Walkers 0/3 die, Bot2's Wall of Ice 0/7 takes 4, and Bot2's
+# Ornithopter, which flies, takes none.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire x3
+Breath of Darigaaz
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Ice
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Breath of Darigaaz.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16
+Bot3.Life = 16
+Bot1.Graveyard = Phyrexian Walker; Breath of Darigaaz
+Bot2.Battlefield.Wall of Ice.Damage = 4
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot3.Graveyard = Phyrexian Walker
