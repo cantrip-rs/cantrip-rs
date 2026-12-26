@@ -1,0 +1,36 @@
+# Kiora, the Crashing Wave, "-1: Draw a card. You may play an additional land this turn." Bot1 plays the Forest it drew
+# after its Island, but not a third land; on turn 3 it is one land again.
+
+[Bot1 Deck]
+Kiora, the Crashing Wave
+Black Lotus x2
+Island x4
+Forest
+Island x15
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kiora, the Crashing Wave.Cast
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+Bot1.Battlefield.Kiora, the Crashing Wave.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+? Turn = 1
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield.Kiora, the Crashing Wave.Counters.Loyalty = 1
+Bot1.Hand = Island; Island; Island
+Bot1.Battlefield = Island; Island; Forest; Kiora, the Crashing Wave
+Stack.Count = 0
