@@ -1,0 +1,39 @@
+# Darksteel Pendant is indestructible: Bot2's Shatter ("Destroy target artifact.") on turn 2 does not destroy it, so the Pendant stays on Bot1's battlefield.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Darksteel Pendant
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Darksteel Pendant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Darksteel Pendant)
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Island; Darksteel Pendant
+Bot2.Graveyard = Shatter; Black Lotus

@@ -1,0 +1,9 @@
+{
+  "name": "Darksteel Pendant",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\n{1}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "keywords": [
+    "Indestructible"
+  ]
+}

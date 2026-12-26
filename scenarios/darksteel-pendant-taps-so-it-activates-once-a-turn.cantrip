@@ -1,0 +1,48 @@
+# Darksteel Pendant taps for its ability: on turn 3 the first activation scries 1 with Mountain kept on top, and a second
+# activation is refused while Bot1 still has an untapped Island to pay the {1}.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Darksteel Pendant
+Island
+Island
+Island
+Island
+Forest
+Mountain
+Plains
+Ornithopter
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Darksteel Pendant.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Darksteel Pendant.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+! Bot1.Arrange
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Darksteel Pendant.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Library.Top = Mountain
