@@ -1,0 +1,34 @@
+# "Put your choice of a reach counter, a vigilance counter, or a trample counter on it." Reach on turn 1, vigilance on turn 3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Vivien, Monsters' Advocate
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien, Monsters' Advocate.Cast
+Bot1.Battlefield.Vivien, Monsters' Advocate.Activate(Ability: Beast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Reach)
+? Bot1.Battlefield.Beast Token.Keywords = Reach
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vivien, Monsters' Advocate.Activate(Ability: Beast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vigilance)
+
+[Expect]
+Bot1.Battlefield.Vivien, Monsters' Advocate.Counters.Loyalty = 5
+Bot1.Battlefield.Beast Token#1.Counters.Reach = 1
+Bot1.Battlefield.Beast Token#2.Counters.Vigilance = 1
+Bot1.Battlefield.Beast Token#2.Counters.Reach = (absent)

@@ -1,0 +1,66 @@
+# "You may look at the top card of your library any time. You may cast creature spells from the top of your library." Llanowar Elves are cast
+# from there, Mox Pearl isn't. "−2: When you next cast a creature spell this turn, search ..." finds Memnite, of lesser mana value, and
+# puts it onto the battlefield before the Elves resolve; Ornithopter, cast next, finds nothing. On turn 3 the ability is refused at 1
+# loyalty; Teyo, Lightshield Expert's counter makes it exactly 2. Not used that turn, it does nothing for the Memnite cast on turn 5.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Vivien, Monsters' Advocate
+Ornithopter
+Black Lotus
+Teyo, Lightshield Expert
+Llanowar Elves
+Mox Pearl
+Memnite
+Memnite
+Grizzly Bears
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien, Monsters' Advocate.Cast
+Bot1.Battlefield.Vivien, Monsters' Advocate.Activate(Ability: lesser mana value)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vivien, Monsters' Advocate.Counters.Loyalty = 1
+? Bot1.Sees.Bot1.LibraryTop = Llanowar Elves
+Bot1.Library.Llanowar Elves.Cast
+! Bot1.Library.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Memnite)
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vivien, Monsters' Advocate.Activate(Ability: lesser mana value; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vivien, Monsters' Advocate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vivien, Monsters' Advocate.Activate(Ability: lesser mana value)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vivien, Monsters' Advocate = (absent)
+[T5 Bot1.Main1]
+? Bot1.Searches = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1

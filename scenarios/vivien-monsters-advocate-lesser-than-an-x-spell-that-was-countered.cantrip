@@ -1,0 +1,61 @@
+# Walking Ballista cast with X = 2 has mana value 4 on the stack. Bot2 counters it with the triggered ability on the stack; the ability
+# still resolves and takes the mana value the spell had: Grizzly Bears may be found, Hill Giant, mana value 4, may not.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Vivien, Monsters' Advocate
+Black Lotus
+Walking Ballista
+Island
+Island
+Hill Giant
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien, Monsters' Advocate.Cast
+Bot1.Battlefield.Vivien, Monsters' Advocate.Activate(Ability: Beast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Trample)
+? Bot1.Battlefield.Vivien, Monsters' Advocate.Counters.Loyalty = 4
+? Bot1.Battlefield.Beast Token.Power = 3
+? Bot1.Battlefield.Beast Token.Toughness = 3
+? Bot1.Battlefield.Beast Token.Colors = Green
+? Bot1.Battlefield.Beast Token.Counters.Trample = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vivien, Monsters' Advocate.Activate(Ability: lesser mana value)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Walking Ballista)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Walking Ballista; Black Lotus; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Hill Giant)
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Vivien, Monsters' Advocate.Counters.Loyalty = 2

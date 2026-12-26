@@ -1,0 +1,43 @@
+# "You may cast creature spells from the top of your library." Endurance is cast from there for its evoke cost, exiling Llanowar Elves from
+# hand (CR 118.9). "−2: When you next cast a creature spell this turn, search your library for a creature card with lesser mana value": the
+# spell's mana value is 3 whatever was paid for it (CR 118.9c), so Centaur Courser is refused and Grizzly Bears are found.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vivien, Monsters' Advocate
+Llanowar Elves
+Island
+Island
+Island
+Endurance
+Centaur Courser
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien, Monsters' Advocate.Cast
+Bot1.Battlefield.Vivien, Monsters' Advocate.Activate(Ability: lesser mana value)
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Endurance.Cast(Ability: Evoke)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Centaur Courser)
+Bot1.Search(Grizzly Bears)
+? Exile = Llanowar Elves
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Endurance = (absent)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Vivien, Monsters' Advocate; Grizzly Bears
+Bot1.Graveyard = Endurance; Black Lotus; Black Lotus
+Exile = Llanowar Elves
