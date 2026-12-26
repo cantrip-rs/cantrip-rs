@@ -1,0 +1,7 @@
+{
+  "name": "Nissa, Nature's Artisan",
+  "manaCost": "{4}{G}{G}",
+  "type": "Legendary Planeswalker — Nissa",
+  "loyalty": 5,
+  "oracleText": "+3: You gain 3 life.\n−4: Reveal the top two cards of your library. Put all land cards from among them onto the battlefield and the rest into your hand.\n−12: Creatures you control get +5/+5 and gain trample until end of turn."
+}

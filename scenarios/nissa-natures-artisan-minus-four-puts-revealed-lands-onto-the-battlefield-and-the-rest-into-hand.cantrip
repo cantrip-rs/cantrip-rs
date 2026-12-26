@@ -1,0 +1,35 @@
+# -4: of Forest and Hill Giant on top of the library, the Forest enters untapped and the Giant goes to Bot1's hand. The third card, a Swamp,
+# stays.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Nature's Artisan
+Swamp x3
+Forest
+Hill Giant
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa, Nature's Artisan.Cast(Ability: Without paying)
+Bot1.Battlefield.Nissa, Nature's Artisan.Activate(Ability: Reveal the top two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Forest; Hill Giant
+[T1 Bot1.Main2]
+? Bot1.Hand.Count = 4
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+
+[Expect]
+Bot1.Battlefield.Nissa, Nature's Artisan.Counters.Loyalty = 1
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield = Omniscience; Nissa, Nature's Artisan; Forest; Hill Giant
