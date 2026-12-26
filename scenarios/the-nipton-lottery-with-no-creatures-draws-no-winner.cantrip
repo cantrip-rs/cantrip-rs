@@ -1,0 +1,24 @@
+# With no creature on the battlefield there is no winner and nothing to destroy.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+The Nipton Lottery
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Nipton Lottery.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Jet
+Bot1.Graveyard = The Nipton Lottery; Black Lotus

@@ -1,0 +1,31 @@
+# Bot2's Phyrexian Walker, the only creature, wins without a roll. It can attack for Bot1 at once, and has no haste left next turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+The Nipton Lottery
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Nipton Lottery.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Keywords = Haste
+Bot1.Attack(Phyrexian Walker > Bot2)
+? Combat.Attackers = Phyrexian Walker > Bot2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Phyrexian Walker
+Bot2.Battlefield.Phyrexian Walker.Keywords = (absent)

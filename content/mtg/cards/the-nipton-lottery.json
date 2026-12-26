@@ -1,0 +1,6 @@
+{
+  "name": "The Nipton Lottery",
+  "manaCost": "{2}{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose a creature at random. You gain control of that creature until end of turn. Untap it. It gains haste until end of turn. Then destroy all other creatures."
+}
