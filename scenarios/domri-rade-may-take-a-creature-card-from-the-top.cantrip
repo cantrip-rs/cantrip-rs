@@ -1,0 +1,46 @@
+# +1: look at the top card; if it's a creature card you may reveal it and put it into your hand (CR 608.2d). Show and Tell puts Omniscience
+# onto the battlefield, so spells from hand are free. Turn 1: Grizzly Bears, taken. Turn 3: Shock, which stays on top even if Bot1 says yes.
+# Turn 5: Hill Giant, left on top and drawn on turn 7.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Domri Rade
+Island
+Island
+Island
+Grizzly Bears
+Island
+Shock
+Hill Giant
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Domri Rade.Cast(Ability: Without paying)
+Bot1.Battlefield.Domri Rade.Activate(Ability: +1)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Island; Grizzly Bears
+[T3 Bot1.Main1]
+Bot1.Battlefield.Domri Rade.Activate(Ability: +1)
+Bot1.Accept
+? Bot1.Hand.Count = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Domri Rade.Activate(Ability: +1)
+Bot1.Decline
+
+[Expect]
+Turn = 5
+Bot1.Hand = Island; Island; Island; Island; Grizzly Bears; Shock
+Bot1.Battlefield.Domri Rade.Counters.Loyalty = 6

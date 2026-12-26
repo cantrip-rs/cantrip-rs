@@ -1,0 +1,41 @@
+# -7: an emblem with "Creatures you control have double strike, trample, hexproof, and haste." Show and Tell puts Omniscience onto the
+# battlefield, so spells from hand are free. Vorinclex, Monstrous Raider doubles his starting loyalty, and of +1 too: eight. Grizzly Bears,
+# cast on turn 3 after it, attacks at once for 4, and Bot2's Shock can't target it (CR 702.11b).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Domri Rade
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Domri Rade.Cast(Ability: Without paying)
+Bot1.Battlefield.Domri Rade.Activate(Ability: +1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Domri Rade.Activate(Ability: emblem)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Attack(Grizzly Bears)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+
+[Expect]
+Turn = 4
+Bot2.Life = 16
+Bot1.Battlefield.Grizzly Bears.Keywords = DoubleStrike; Haste; Hexproof; Trample
+Bot1.Emblems = Domri Rade emblem
+Bot1.Battlefield.Domri Rade.Counters.Loyalty = 1
