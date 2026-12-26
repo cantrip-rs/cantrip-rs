@@ -1,0 +1,48 @@
+# {1}{R}: this creature gains menace until end of turn (CR 702.111b). Searing Spear Askari (2/2) attacks on turn 3, and before blockers
+# Bot1 pays {1}{R} from Mox Ruby and Mox Pearl. Bot2's lone Memnite may not block it (refused), so Bot2 takes 2: 20 -> 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Searing Spear Askari
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Searing Spear Askari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Searing Spear Askari > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Searing Spear Askari.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Searing Spear Askari)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Searing Spear Askari.Damage = 0
