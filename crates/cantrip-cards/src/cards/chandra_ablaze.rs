@@ -1,13 +1,15 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, damage_target, discard_chosen, effects, targets};
+use cantrip_mechanics::{choose, choose_from_hand, damage_target, effects, hand, targets};
 use cantrip_oracle as oracle;
 
 /// "+1: Discard a card. If a red card is discarded this way, Chandra deals 4 damage to any target." (CR 701.9a): the color is the
-/// discarded card's own, "red" read through Chandra's words (CR 612.2). An empty hand discards nothing, so nothing is dealt.
+/// discarded card's own, "red" read through Chandra's words (CR 612.2); one Library of Leng put on the library unrevealed has none (CR
+/// 701.9c). An empty hand discards nothing, so nothing is dealt.
 fn discard_for_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let discarded = discard_chosen(g, item.controller, item.object, 1)?;
+    let chosen = choose_from_hand(g, item.controller, item.object, 1)?;
+    let discarded = g.discard_together(&chosen);
     let red = g.words(item.object).color(Color::Red);
-    if discarded.iter().any(|&card| g.chars(card).colors.has(red)) {
+    if discarded.iter().any(|&card| hand::discarded_chars(&*g, card).is_some_and(|chars| chars.colors.has(red))) {
         damage_target(g, item, 0, 4);
     }
     Ok(())
