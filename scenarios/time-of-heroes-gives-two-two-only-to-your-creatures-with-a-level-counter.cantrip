@@ -1,0 +1,57 @@
+# Time of Heroes ({1}{W}): each creature you control with a level counter on it gets +2/+2. Bot1's Student of Warfare has one level
+# counter (1/1 base, so 3/3). Bot1's Savannah Lions has none and stays 2/1. Bot2's Student of Warfare also has one level counter and
+# stays 1/1, because it is not Bot1's creature. Bot1 casts Time of Heroes on turn 5, and Savannah Lions is cast on turn 3.
+
+[Bot1 Deck]
+Student of Warfare
+Savannah Lions
+Time of Heroes
+Plains x20
+
+[Bot2 Deck]
+Student of Warfare
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Student of Warfare.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Student of Warfare.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Student of Warfare.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Student of Warfare.Counters.Level = 1
+? Bot1.Battlefield.Student of Warfare.Power = 1
+? Bot1.Battlefield.Savannah Lions.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Student of Warfare.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Student of Warfare.Counters.Level = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Time of Heroes.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Student of Warfare.Power = 3
+? Bot1.Battlefield.Student of Warfare.Toughness = 3
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Bot2.Battlefield.Student of Warfare.Power = 1
+? Bot2.Battlefield.Student of Warfare.Toughness = 1
