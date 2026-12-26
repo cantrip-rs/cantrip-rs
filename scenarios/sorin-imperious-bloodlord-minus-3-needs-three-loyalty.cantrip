@@ -1,0 +1,47 @@
+# The -3 is refused at 2 loyalty and paid with the last counter at exactly 3, and still resolves (CR 606.6, 113.7a). Show and Tell puts
+# Omniscience onto the battlefield, so spells from hand are free. He has two on turn 5 and three on turn 7; Child of Night got two counters.
+
+[Bot1 Deck]
+Child of Night
+Vampire Interloper
+Omniscience
+Black Lotus
+Show and Tell
+Sorin, Imperious Bloodlord
+Plains x1
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Sorin, Imperious Bloodlord.Cast(Ability: Without paying)
+Bot1.Battlefield.Sorin, Imperious Bloodlord.Activate(Ability: from your hand)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Child of Night)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sorin, Imperious Bloodlord.Activate(Bot1.Battlefield.Child of Night; Ability: deathtouch)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Sorin, Imperious Bloodlord.Activate(Ability: from your hand; Cost: short)
+Bot1.Battlefield.Sorin, Imperious Bloodlord.Activate(Bot1.Battlefield.Child of Night; Ability: deathtouch)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sorin, Imperious Bloodlord.Activate(Ability: from your hand)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Vampire Interloper)
+
+[Expect]
+Bot1.Battlefield.Vampire Interloper.Power = 2
+Bot1.Battlefield.Child of Night.Power = 4
+Bot1.Battlefield.Sorin, Imperious Bloodlord = (absent)
