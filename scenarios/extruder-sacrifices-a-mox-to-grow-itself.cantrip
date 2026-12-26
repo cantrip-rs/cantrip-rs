@@ -1,0 +1,43 @@
+# Extruder: "Sacrifice an artifact: Put a +1/+1 counter on target creature." The same turn-1 Extruder (Black Lotus and Mox Ruby) targets itself
+# and sacrifices Mox Jet (a Mountain, no artifact, is refused), so it becomes a 5/4. Graveyard: Black Lotus and Mox Jet.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Extruder
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Extruder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Extruder.Activate(Bot1.Battlefield.Extruder)
+! Bot1.Choose(Mountain)
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Extruder.Power = 5
+Bot1.Battlefield.Extruder.Toughness = 4
+Bot1.Graveyard.Count = 2
