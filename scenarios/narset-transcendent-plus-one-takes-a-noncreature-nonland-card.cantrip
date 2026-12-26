@@ -1,0 +1,53 @@
+# Narset Transcendent, "+1: Look at the top card of your library. If it's a noncreature, nonland card, you may reveal it
+# and put it into your hand." Lightning Bolt is taken on turn 1; Bot1 would take Grizzly Bears on turn 3 and Forest on
+# turn 5, but they stay where they are; Shock on turn 7 Bot1 leaves on top.
+
+[Bot1 Deck]
+Narset Transcendent
+Black Lotus x2
+Island x4
+Lightning Bolt
+Island
+Grizzly Bears
+Forest
+Shock
+Island x11
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narset Transcendent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Narset Transcendent.Activate(Ability: Look at the top)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Island; Island; Island; Island; Lightning Bolt
+[T3 Bot1.Main1]
+Bot1.Battlefield.Narset Transcendent.Activate(Ability: Look at the top)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Library = Grizzly Bears; Forest; Shock; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+[T5 Bot1.Main1]
+Bot1.Battlefield.Narset Transcendent.Activate(Ability: Look at the top)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Battlefield.Narset Transcendent.Activate(Ability: Look at the top)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Narset Transcendent.Counters.Loyalty = 10
+Bot1.Hand = Forest; Grizzly Bears; Island; Island; Island; Island; Island; Lightning Bolt
+Bot1.Library.Count = 12
+Stack.Count = 0

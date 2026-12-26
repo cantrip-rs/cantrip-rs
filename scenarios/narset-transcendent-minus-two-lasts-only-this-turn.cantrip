@@ -1,0 +1,36 @@
+# Narset Transcendent's "-2" is about "this turn": a Lightning Bolt cast on Bot1's next turn doesn't gain rebound.
+
+[Bot1 Deck]
+Narset Transcendent
+Black Lotus x2
+Lightning Bolt
+Mountain
+Island x18
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narset Transcendent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Narset Transcendent.Activate(Ability: When you next cast)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Narset Transcendent.Counters.Loyalty = 4
+Bot2.Life = 17
+Exile.Count = 0
+Bot1.Graveyard = Lightning Bolt; Black Lotus; Black Lotus
+Stack.Count = 0

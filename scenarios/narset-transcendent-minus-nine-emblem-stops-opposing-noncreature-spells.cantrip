@@ -1,0 +1,62 @@
+# Narset Transcendent, "-9: You get an emblem with 'Your opponents can't cast noncreature spells.'" Doubling Season
+# makes her enter with 12 loyalty, and Bot1's own Lightning Bolt then puts her into the graveyard: the emblem stays. Bot2
+# can't cast Mox Pearl but can cast Llanowar Elves; Bot1 still casts Sol Ring and the Bolt.
+
+[Bot1 Deck]
+Narset Transcendent
+Doubling Season
+Black Lotus x4
+Sol Ring
+Lightning Bolt
+Mountain
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Llanowar Elves
+Forest
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narset Transcendent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Narset Transcendent.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Narset Transcendent.Counters.Loyalty = 3
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Narset Transcendent)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Emblems.Count = 1
+Bot1.Battlefield = Doubling Season; Mountain; Sol Ring
+Bot2.Battlefield = Forest; Llanowar Elves
+Stack.Count = 0
