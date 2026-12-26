@@ -375,6 +375,13 @@ pub fn your_upkeep(q: &dyn Query, asker: &Asker) -> bool {
     q.state().turn.active == asker.controller && q.state().turn.step() == Step::Upkeep
 }
 
+/// "Only during an opponent's upkeep" (CR 601.3, 602.5b) as an ability's condition or a spell's: the active player is an opponent
+/// of its controller and the step is the upkeep. Festival (the spell) and Trade Caravan (its ability) print it.
+pub fn an_opponents_upkeep(q: &dyn Query, asker: &Asker) -> bool {
+    let turn = &q.state().turn;
+    turn.step() == Step::Upkeep && q.state().opponents(asker.controller).any(|opponent| opponent == turn.active)
+}
+
 /// A player chooses `count` cards of their hand (all of it if they have fewer) and discards them together
 /// (CR 701.9). Asked even when the choice is forced, except of an empty hand.
 pub fn discard_chosen(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: u32) -> Result<Vec<ObjectId>, Suspend> {
@@ -1095,7 +1102,7 @@ pub fn exile_and_return_targets(g: &mut dyn Game, item: &StackItem) -> Result<()
 
 /// "Exile [this permanent], then return it to the battlefield under your control" (CR 701.13, 400.7, 110.2a): `exile_and_return`,
 /// the new object entering under `player`, whoever owns it. Nothing if the permanent has left the battlefield already (CR 400.7),
-/// and a token does not return (CR 111.7). Deadeye Navigator and Ruin Ghost print it.
+/// and a token does not return (CR 111.7). Deadeye Navigator prints it of itself, and `exile_and_return_target_0_under_your_control` is it of a target.
 pub fn exile_and_return_under(g: &mut dyn Game, permanent: ObjectId, player: PlayerId) -> Result<(), Suspend> {
     let returning: Vec<(ObjectId, PlayerId)> = g
         .exile_all(&[permanent])
@@ -1105,6 +1112,14 @@ pub fn exile_and_return_under(g: &mut dyn Game, permanent: ObjectId, player: Pla
         .collect();
     g.put_all_onto_battlefield(&returning)?;
     Ok(())
+}
+
+/// "Exile target [permanent], then return it to the battlefield under your control" (CR 701.13, 400.7, 110.2a), as the whole
+/// effect of a spell or ability: `exile_and_return_under` its controller for the first target, whoever owns it. Nothing if no
+/// target was chosen or it is no longer legal (CR 608.2b). Cloudshift, Ruin Ghost and Thassa, Deep-Dwelling print it.
+pub fn exile_and_return_target_0_under_your_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
+    exile_and_return_under(g, permanent, item.controller)
 }
 
 /// Exiles the targeted card, if it is still a legal target.

@@ -993,6 +993,18 @@ pub fn all_creatures_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Ga
     Ok(())
 }
 
+/// "[Those] creatures lose [keywords] until end of turn" (CR 611.2a, 611.2c, 613.1f): every creature on the battlefield as it
+/// resolves, whoever controls it, that `which` says yes to, all in one instruction, and none that enters later. Whiteout (all
+/// creatures) and Thundercloud Elemental (all other creatures) print it for flying.
+pub fn creatures_where_lose_until_end_of_turn(g: &mut dyn Game, item: &StackItem, lost: Keywords, which: impl Fn(ObjectId) -> bool) {
+    let creatures = creatures_on_the_battlefield(&*g);
+    instruction(g, |g| {
+        for id in creatures.into_iter().filter(|&id| which(id)) {
+            g.add_effect(item.object, id, EffectKind::LoseKeywords(lost), Duration::EndOfTurn);
+        }
+    });
+}
+
 /// "Other creatures you control gain [keywords] until end of turn" (CR 611.2, 611.2c, 702): `creatures_you_control_gain` for the
 /// creatures `item`'s controller controls but its source, and no creature that enters later. Blood-Sport Champion's "if it was
 /// kicked, other creatures you control gain deathtouch until end of turn" prints it.
