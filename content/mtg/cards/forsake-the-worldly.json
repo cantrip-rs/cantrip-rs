@@ -1,0 +1,6 @@
+{
+  "name": "Forsake the Worldly",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target artifact or enchantment.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

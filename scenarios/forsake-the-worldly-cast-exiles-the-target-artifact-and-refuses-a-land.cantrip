@@ -1,0 +1,40 @@
+# Forsake the Worldly {2}{W}: "Exile target artifact or enchantment." Plains, Mox Sapphire and Mox Pearl pay {2}{W}; a Plains is refused as the target; Ornithopter (an artifact creature) is exiled.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Pearl
+Ornithopter
+Forsake the Worldly
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Forsake the Worldly.Cast(Bot1.Battlefield.Plains)
+Bot1.Hand.Forsake the Worldly.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Forsake the Worldly
+Exile = Ornithopter
+Bot1.Battlefield = Plains; Mox Sapphire; Mox Pearl
+Bot1.Hand.Count = 2

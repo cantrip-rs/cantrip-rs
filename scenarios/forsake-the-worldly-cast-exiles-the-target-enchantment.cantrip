@@ -1,0 +1,43 @@
+# Forsake the Worldly {2}{W}: "Exile target artifact or enchantment." Mox Emerald pays for Fastbond on turn one, which stays on the battlefield; on turn three Plains, Mox Sapphire and Mox Pearl pay {2}{W}; a Plains is refused as the target and Fastbond, an enchantment, is exiled.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Fastbond
+Forsake the Worldly
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Forsake the Worldly.Cast(Bot1.Battlefield.Plains)
+Bot1.Hand.Forsake the Worldly.Cast(Bot1.Battlefield.Fastbond)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Forsake the Worldly
+Exile = Fastbond
+Bot1.Battlefield = Plains; Mox Sapphire; Mox Pearl; Mox Emerald
+Bot1.Hand.Count = 2
