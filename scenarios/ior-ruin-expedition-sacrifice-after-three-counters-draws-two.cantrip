@@ -1,0 +1,48 @@
+# Ior Ruin Expedition: one Island per turn for three turns gives three quest counters; then the sacrifice ability draws two cards.
+# Opening hand: Mox Ruby, Mox Sapphire, Ior Ruin Expedition, four Islands. After the three land plays and two draws (turns 3 and 5), Bot1 holds 5 cards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Ior Ruin Expedition
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ior Ruin Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Ior Ruin Expedition.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Ior Ruin Expedition.Counters.Quest = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Ior Ruin Expedition.Counters.Quest = 3
+Bot1.Battlefield.Ior Ruin Expedition.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Ior Ruin Expedition
+Bot1.Hand.Count = 5

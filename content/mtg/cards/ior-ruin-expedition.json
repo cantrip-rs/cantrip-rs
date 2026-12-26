@@ -1,0 +1,6 @@
+{
+  "name": "Ior Ruin Expedition",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Landfall — Whenever a land you control enters, you may put a quest counter on this enchantment.\nRemove three quest counters from this enchantment and sacrifice it: Draw two cards."
+}

@@ -1,0 +1,22 @@
+# Ior Ruin Expedition: the landfall "may" declined; no quest counter.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Ior Ruin Expedition
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ior Ruin Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Decline
+? Bot1.Battlefield.Ior Ruin Expedition.Counters.Quest = (absent)
