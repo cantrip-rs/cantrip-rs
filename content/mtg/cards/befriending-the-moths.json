@@ -1,0 +1,19 @@
+{
+  "name": "Befriending the Moths",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI, II — Target creature you control gets +1/+1 and gains flying until end of turn.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+  "backFace": {
+    "name": "Imperial Moth",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment Creature — Insect",
+    "power": 2,
+    "toughness": 4,
+    "oracleText": "Flying",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

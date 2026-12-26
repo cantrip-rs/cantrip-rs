@@ -1,0 +1,65 @@
+# Befriending the Moths. Chapters I and II each give a creature its controller controls +1/+1 and flying until end
+# of turn, never an opponent's (CR 115.1). III returns it as Imperial Moth, a 2/4 with flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Befriending the Moths
+Memnite
+Phyrexian Walker
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Befriending the Moths.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Mox Pearl)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Imperial Moth.Power = 2
+Bot1.Battlefield.Imperial Moth.Toughness = 4
+Bot1.Battlefield.Imperial Moth.Keywords = Flying
+Bot1.Battlefield.Imperial Moth.Transformed = true
