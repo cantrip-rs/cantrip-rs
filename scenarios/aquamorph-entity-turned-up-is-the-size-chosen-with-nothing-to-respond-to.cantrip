@@ -1,0 +1,42 @@
+# Aquamorph Entity cast face down is a 2/2 with no choice made. Its morph cost {2}{U} can't be paid with Island and Mox
+# Jet alone, and is paid exactly with Mox Pearl too; "as this creature is turned face up" (CR 708.11) Bot1 chooses 5/1
+# at once: nothing is on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Aquamorph Entity
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Aquamorph Entity.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+[T3 Bot1.Main1]
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Modes(5/1)
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Aquamorph Entity.Power = 5
+Bot1.Battlefield.Aquamorph Entity.Toughness = 1
+Bot1.Battlefield.Aquamorph Entity.FaceDown = (absent)

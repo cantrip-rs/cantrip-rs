@@ -1,0 +1,42 @@
+# Clone enters as a copy of Bot1's 5/1 Aquamorph Entity: the copy enters too, so Bot2, who controls it, chooses for it
+# (the ruling; CR 707.5): 1/5. The original stays 5/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Aquamorph Entity
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Clone
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aquamorph Entity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(5/1)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Modes(1/5)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Aquamorph Entity.Power = 5
+Bot1.Battlefield.Aquamorph Entity.Toughness = 1
+Bot2.Battlefield.Aquamorph Entity.Power = 1
+Bot2.Battlefield.Aquamorph Entity.Toughness = 5

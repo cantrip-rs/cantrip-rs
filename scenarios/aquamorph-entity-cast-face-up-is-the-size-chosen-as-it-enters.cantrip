@@ -1,0 +1,31 @@
+# Aquamorph Entity cast face up for {2}{U}{U}: "As this creature enters ..., it becomes your choice of 5/1 or 1/5" (CR
+# 614.1c). Bot1 chooses 1/5 as it enters, with nothing on the stack to respond to, and next turn it is still a 1/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Aquamorph Entity
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aquamorph Entity.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1/5)
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Aquamorph Entity.Power = 1
+Bot1.Battlefield.Aquamorph Entity.Toughness = 5
+Bot1.Battlefield.Aquamorph Entity.Keywords = Morph

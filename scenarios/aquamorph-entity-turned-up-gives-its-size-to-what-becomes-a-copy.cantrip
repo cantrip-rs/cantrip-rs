@@ -1,0 +1,58 @@
+# Aquamorph Entity's size is part of its copiable values (CR 707.2): Grizzly Bears that Mirrorweave makes a copy of an
+# Entity turned up as 1/5 is a 1/5 with no choice of its own (the ruling), and is a 2/2 again the next turn while the
+# Entity is still 1/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Aquamorph Entity
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Mox Jet
+Mirrorweave
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Aquamorph Entity.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Modes(1/5)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mirrorweave.Cast(Aquamorph Entity)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes
+? Bot1.Battlefield.Aquamorph Entity#1.Power = 1
+? Bot1.Battlefield.Aquamorph Entity#2.Power = 1
+? Bot1.Battlefield.Aquamorph Entity#2.Toughness = 5
+? Bot1.Battlefield.Grizzly Bears = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Aquamorph Entity.Power = 1
+Bot1.Battlefield.Aquamorph Entity.Toughness = 5
