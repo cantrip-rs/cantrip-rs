@@ -1,0 +1,69 @@
+# Fated Return on turn 3 (seven mana: Swamp and two Black Lotuses) puts Memnite from Bot2's graveyard onto the battlefield under
+# Bot1's control. It is Bot1's turn, so Bot1 scries 2: Plains on top, Forest to the bottom. The indestructible has no duration: on
+# turn 4 Bot2's Shatter does not destroy it (ruling 2014-02-01, CR 702.12b).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Fated Return
+Mox Ruby
+Lightning Bolt
+Island
+Mountain
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Memnite
+Shatter
+Mountain
+Mox Ruby
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fated Return.Cast(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Forest)
+! Bot1.Arrange
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+? Bot1.Library.Top = Plains
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot2.Graveyard = Shatter
+Bot1.Battlefield.Memnite.Tapped = false

@@ -1,0 +1,49 @@
+# Fated Return on Bot2's turn 2 returns Memnite from Bot1's own graveyard; Lightning Bolt in the same graveyard is no creature
+# card and is refused as the target (CR 115.1). It is not Bot1's turn, so Bot1 does not scry.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Fated Return
+Mox Ruby
+Lightning Bolt
+Memnite
+Mountain
+Forest
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Fated Return.Cast(Lightning Bolt)
+Bot1.Hand.Fated Return.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot1.Library.Top = Mountain
