@@ -1,0 +1,35 @@
+# Raid Bombardment ({2}{R}) with Benalish Marshal (3/3): on turn 3 Bot1's Marshal, power 3, attacks Bot2. Raid Bombardment's trigger requires
+# power 2 or less, so it does not fire: Bot2 takes only the Marshal's 3 combat damage, 20 -> 17.
+
+[Bot1 Deck]
+Black Lotus x2
+Raid Bombardment
+Benalish Marshal
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raid Bombardment.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benalish Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Benalish Marshal > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
