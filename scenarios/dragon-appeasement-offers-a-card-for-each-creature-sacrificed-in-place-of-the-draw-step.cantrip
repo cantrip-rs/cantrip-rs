@@ -1,0 +1,63 @@
+# Dragon Appeasement: "Skip your draw step. Whenever you sacrifice a creature, you may draw a card." Bot1 has no card
+# in turn 3: no draw step. Carrion Feeder sacrifices Memnite (Bot1 draws Black Lotus) and Ornithopter (Bot1 declines).
+# The Lotus sacrificed for mana is no creature and triggers nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Dragon Appeasement
+Carrion Feeder
+Memnite
+Ornithopter
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Appeasement.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Black Lotus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Carrion Feeder.Counters.PlusOnePlusOne = 2

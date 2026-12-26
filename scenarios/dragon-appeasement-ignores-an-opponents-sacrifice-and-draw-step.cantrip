@@ -1,0 +1,43 @@
+# "You sacrifice a creature" and "your draw step": Bot2 draws for turn 2 and sacrifices its own Memnite to its own
+# Carrion Feeder. Bot1's Dragon Appeasement does not trigger, and Bot1's hand stays as it was.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Dragon Appeasement
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Carrion Feeder
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Appeasement.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Carrion Feeder.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Carrion Feeder.Activate
+Bot2.Choose(Memnite)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Carrion Feeder.Power = 2
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 3
