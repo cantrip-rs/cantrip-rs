@@ -1,0 +1,38 @@
+# Timbermare: "When this creature enters, tap all other creatures": Bot2's Memnite too, though not Bot2's Mox Jet, which is no creature. Cast on turn 3;
+# the untapped Timbermare then attacks with haste and nothing is left to block it: 20 to 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Timbermare
+Forest x17
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Timbermare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Timbermare.Tapped = false
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Timbermare > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 15

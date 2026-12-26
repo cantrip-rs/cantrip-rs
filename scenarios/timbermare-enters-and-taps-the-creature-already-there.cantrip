@@ -1,0 +1,34 @@
+# Timbermare: "Haste. Echo {5}{G}. When this creature enters, tap all other creatures." Memnite comes down on turn 1, then Timbermare for {3}{G}
+# (Black Lotus green plus Mox Ruby). Its enters trigger taps Memnite; Timbermare is a 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Timbermare
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Timbermare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Timbermare.Power = 5
