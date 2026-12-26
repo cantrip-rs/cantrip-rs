@@ -1,0 +1,9 @@
+{
+  "name": "Synth Infiltrator",
+  "manaCost": "{3}{U}{U}",
+  "type": "Artifact Creature — Synth",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nYou may have this creature enter as a copy of any creature on the battlefield, except it's a Synth artifact creature in addition to its other types.",
+  "improvise": true
+}

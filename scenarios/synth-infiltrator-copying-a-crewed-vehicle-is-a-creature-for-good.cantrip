@@ -1,0 +1,48 @@
+# Memnite crews Smuggler's Copter, and Synth Infiltrator enters as a copy of it. Crew isn't copied (CR 707.2), but the
+# exception makes the copy a creature, and a Synth, itself (CR 707.9b): on turn 3 it still is one, and Smuggler's Copter is
+# not.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Memnite
+Smuggler's Copter
+Synth Infiltrator
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Synth Infiltrator.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Smuggler's Copter)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Smuggler's Copter#1.Types = Artifact
+Bot1.Battlefield.Smuggler's Copter#2.Types = Artifact; Creature
+Bot1.Battlefield.Smuggler's Copter#2.Subtypes = Synth; Vehicle
+Bot1.Battlefield.Smuggler's Copter#2.Power = 3
