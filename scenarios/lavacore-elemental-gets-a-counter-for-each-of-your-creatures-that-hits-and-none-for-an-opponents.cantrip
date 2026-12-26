@@ -1,0 +1,41 @@
+# "Whenever a creature you control deals combat damage to a player" triggers for each of them (CR 603.2c): Bot1's two
+# Memnites hit Bot2 on turn 3 and Lavacore Elemental goes from one time counter to three. On turn 4 Bot2's Savannah Lions, no
+# creature of Bot1's, hits Bot1 and it stays at three.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Black Lotus
+Lavacore Elemental
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lavacore Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lavacore Elemental.Counters.Time = 1
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Lavacore Elemental.Counters.Time = 3
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Lavacore Elemental.Counters.Time = 3

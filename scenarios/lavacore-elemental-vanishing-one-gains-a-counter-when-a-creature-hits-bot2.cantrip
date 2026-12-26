@@ -1,0 +1,53 @@
+# Lavacore Elemental, vanishing 1 (CR 702.63a), and "Whenever a creature you control deals combat damage to a player, put a time counter
+# on this creature." Grizzly Bears (cast turn 1, 2/2) attacks Bot2 on turn 3 with Bot2 having no creature, so the Bears deal 2 combat damage
+# and Lavacore, cast in turn 3's first main phase, gets a second counter (1 -> 2). The counters then go 2 -> 1 (turn 5) -> sacrificed at the
+# turn-7 upkeep. Cast for {2}{R} from Black Lotus (red).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Lavacore Elemental
+Plains x2
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lavacore Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lavacore Elemental.Counters.Time = 1
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Lavacore Elemental.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Lavacore Elemental.Counters.Time = 1
+[T7 Bot1.Main1]
+
+? Bot1.Graveyard.Count = 2
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Mox Jet
+Bot1.Graveyard = Lavacore Elemental; Black Lotus
+Bot2.Life = 18

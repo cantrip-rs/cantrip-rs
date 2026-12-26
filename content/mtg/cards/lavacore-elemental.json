@@ -1,0 +1,8 @@
+{
+  "name": "Lavacore Elemental",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Vanishing 1 (This creature enters with a time counter on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhenever a creature you control deals combat damage to a player, put a time counter on this creature."
+}

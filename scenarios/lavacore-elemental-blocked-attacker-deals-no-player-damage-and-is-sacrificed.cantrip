@@ -1,0 +1,57 @@
+# Lavacore Elemental: "Whenever a creature you control deals combat damage to a player, put a time counter on this creature."
+# Bot2 blocks Grizzly Bears with Memnite (1/1) on turn 3, so the Bears deal their combat damage to the Memnite, not to a
+# player: no trigger, and Lavacore keeps its single counter. At the turn-5 upkeep the last counter is removed and Lavacore is
+# sacrificed (CR 702.63a). Bot2 stays at 20, and the blocking Memnite dies to the Bears' 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Lavacore Elemental
+Plains x2
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lavacore Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.Lavacore Elemental.Counters.Time = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Mox Jet
+Bot1.Graveyard = Lavacore Elemental; Black Lotus
+Bot2.Battlefield = Island
+Bot2.Graveyard = Memnite
+Bot2.Life = 20
