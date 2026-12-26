@@ -1,0 +1,32 @@
+# Spinebiter: "you may have this creature assign its combat damage as though it weren't blocked". Bot1 declines, so its 3
+# infect damage goes to the Kraken Hatchling blocking it (CR 510.1c) and Bot2 gets no poison.
+
+[Bot1 Deck]
+Black Lotus x2
+Spinebiter
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spinebiter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spinebiter > Bot2)
+Bot2.Block(Kraken Hatchling > Spinebiter)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 3
+Bot2.Poison = 0

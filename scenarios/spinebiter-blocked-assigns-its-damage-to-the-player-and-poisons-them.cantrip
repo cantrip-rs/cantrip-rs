@@ -1,0 +1,68 @@
+# Spinebiter (3/4 infect, {4}{G}{G}) is cast on turn 5 with three moxes and three Forests. On turn 7 it attacks and Bot2's Memnite (1/1)
+# blocks. Bot1 says yes to "assign its combat damage as though it weren't blocked" (CR 510.1c), so its 3 infect damage goes to Bot2 as
+# 3 poison counters. Bot2 stays at 20 life and the Memnite is not damaged, so it stays on the battlefield.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Forest
+Spinebiter
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Spinebiter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Spinebiter)
+Bot2.Block(Memnite > Spinebiter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 3
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Spinebiter.Power = 3
+Bot1.Battlefield.Spinebiter.Toughness = 4
