@@ -1,0 +1,8 @@
+{
+  "name": "Chlorophant",
+  "manaCost": "{G}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "At the beginning of your upkeep, you may put a +1/+1 counter on this creature.\nThreshold — As long as there are seven or more cards in your graveyard, this creature has \"At the beginning of your upkeep, you may put another +1/+1 counter on this creature.\""
+}

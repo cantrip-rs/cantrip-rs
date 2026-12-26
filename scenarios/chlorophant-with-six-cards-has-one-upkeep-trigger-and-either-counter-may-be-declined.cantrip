@@ -1,0 +1,87 @@
+# Chlorophant with six cards has only its printed upkeep trigger: one counter, 2/2. Opt then makes the seventh card. On turn 5
+# both abilities trigger (CR 603.2b), and each asks for itself: Bot1 declines one and accepts the other, so there is one more
+# counter, 3/3.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Chlorophant
+Opt
+Island x30
+
+[Bot2 Deck]
+Island
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Chlorophant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Bot1.Battlefield.Chlorophant.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Chlorophant.Power = 2
+[T5 Bot1.Upkeep]
+Bot1.Triggers(you may put another; you may put a +1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Chlorophant.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Chlorophant.Power = 3
+[T5 Bot1.Main1]
+? Turn = 5
+
+[Expect]
+Bot1.Battlefield.Chlorophant.Power = 3
+Bot1.Battlefield.Chlorophant.Toughness = 3
+Bot1.Battlefield.Chlorophant.Counters.PlusOnePlusOne = 2
