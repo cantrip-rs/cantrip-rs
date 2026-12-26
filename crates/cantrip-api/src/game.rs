@@ -1845,6 +1845,11 @@ pub trait Game: Query {
     /// An Aura that can't enchant that player (its enchant ability, protection from it, a player no longer in the game) stays where it
     /// is (CR 303.4i). The permanent, or None if it did not enter. Bitterheart Witch puts a Curse there.
     fn put_onto_battlefield_attached_to_player(&mut self, object: ObjectId, controller: PlayerId, player: PlayerId) -> Result<Option<ObjectId>, Suspend>;
+    /// `put_onto_battlefield_attached` with the card's back face up (CR 712.11a), `host` an object or a player: "return it to the
+    /// battlefield transformed under your control attached to target opponent". What enters is judged as that face, so an Aura on it
+    /// needs a host its own enchant ability allows and otherwise stays where it is (CR 303.4i), as does a card with no back face.
+    /// The permanent, or None if it did not enter. Accursed Witch, Radiant Grace and Vengeful Strangler return so.
+    fn put_onto_battlefield_transformed_attached(&mut self, object: ObjectId, controller: PlayerId, host: Target) -> Result<Option<ObjectId>, Suspend>;
     /// `put_onto_battlefield_attached` for several objects at once, each `(object, controller, host)`: they all enter together,
     /// one event (CR 101.4, 603.6a: a "one or more" ability sees them once), never one at a time. Each one's host is judged
     /// against the game as it is before any of them moves, so an Aura can't enchant another object entering with it, and what
