@@ -1,0 +1,52 @@
+# Termagant Swarm (X = 3, a 3/3, cost {3}{G}): Bot2's Lightning Bolt deals 3 and kills it. Death Frenzy makes as many 1/1 green Tyranid
+# tokens as its last known power, three. Forest (G), Mountain and Sol Ring (two) pay the four mana.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Termagant Swarm
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Termagant Swarm.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Termagant Swarm)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Termagant Swarm = (absent)
+Bot1.Battlefield.Tyranid Token#1.Power = 1
+Bot1.Battlefield.Tyranid Token#2.Power = 1
+Bot1.Battlefield.Tyranid Token#3.Power = 1
+Bot1.Battlefield.Tyranid Token#4 = (absent)
+Bot1.Battlefield.Tyranid Token#1.Tapped = false
+Bot1.Battlefield.Tyranid Token#3.Tapped = false
