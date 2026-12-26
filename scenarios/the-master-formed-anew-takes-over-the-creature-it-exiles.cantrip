@@ -1,0 +1,43 @@
+# Body Thief triggers as The Master is cast: Bot1 exiles Hill Giant and puts a takeover counter on it (CR 122.1). The Master
+# enters as a copy of that card (CR 614.1c, 707.2), and it stays in exile.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Hill Giant
+Memnite
+The Master, Formed Anew
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.The Master, Formed Anew.Cast
+Bot1.Accept
+Bot1.Choose(Bot1.Battlefield.Hill Giant)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Exile = Hill Giant
+Bot1.Exile.Hill Giant.Counters.Takeover = 1
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Memnite.Power = 1

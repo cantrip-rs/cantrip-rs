@@ -1,0 +1,8 @@
+{
+  "name": "The Master, Formed Anew",
+  "manaCost": "{U}{B}",
+  "type": "Legendary Creature — Time Lord Rogue",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Body Thief — When you cast this spell, you may exile a creature you control and put a takeover counter on it.\nYou may have The Master enter as a copy of a creature card in exile with a takeover counter on it."
+}

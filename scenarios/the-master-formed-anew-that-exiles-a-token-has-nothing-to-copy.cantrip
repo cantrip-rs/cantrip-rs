@@ -1,0 +1,49 @@
+# A token exiled ceases to exist (CR 111.7), and no card gets a takeover counter: The Master is itself, a 0/1. "You may"
+# again: a second Master exiles Memnite and Bot1 declines to be a copy of it, and by the legend rule keeps one (CR 704.5j).
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Dragon Fodder
+Memnite
+The Master, Formed Anew x2
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.The Master, Formed Anew.Cast
+Bot1.Accept
+Bot1.Choose(Bot1.Battlefield.Goblin Token#1)
+[Bot1.Main2]
+? Bot1.Battlefield.Goblin Token.Power = 1
+? Bot1.Battlefield.The Master, Formed Anew.Toughness = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.The Master, Formed Anew.Cast
+Bot1.Accept
+Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Decline
+Bot1.Choose(Bot1.Battlefield.The Master, Formed Anew#2)
+[Bot1.End]
+
+[Expect]
+Turn = 1
+Exile = Memnite
+Bot1.Battlefield.The Master, Formed Anew.Power = 0
+Bot1.Battlefield.Memnite = (absent)
