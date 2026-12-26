@@ -733,16 +733,20 @@ pub fn came_under_control_this_turn(history: History<'_>, permanent: ObjectId, p
             .any(|r| matches!(r.event, Event::ControlChanged { controller, .. } if controller == player))
 }
 
-/// `entered_this_turn` for a permanent's static ability that gives it something itself (Drownyard Behemoth). A permanent judged
-/// as it would exist on the battlefield (CR 614.12) has entered this turn too, though no event says so yet: it came under its
-/// controller's control this turn, and the history has no entry of it on any turn. One an opponent gained control of has one.
-pub fn itself_while_it_entered_this_turn(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+/// `entered_this_turn` for the condition of a permanent's static ability (Keldon Strike Team). A permanent judged as it would exist
+/// on the battlefield (CR 614.12) has entered this turn too, though no event says so yet: it came under its controller's control
+/// this turn, and the history has no entry of it on any turn. One an opponent gained control of has one.
+pub fn this_entered_this_turn(view: &dyn LayerQuery, source: ObjectId) -> bool {
     let ever_entered = || {
         let entries = EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield);
         view.history().select(entries).any(|r| matches!(r.event, Event::ZoneChange { new, .. } if new == source))
     };
-    source == affected
-        && (entered_this_turn(view.history(), source) || (view.state().obj(source).controlled_since == view.state().turn.number && !ever_entered()))
+    entered_this_turn(view.history(), source) || (view.state().obj(source).controlled_since == view.state().turn.number && !ever_entered())
+}
+
+/// `this_entered_this_turn` for a static ability that gives the permanent something itself (Drownyard Behemoth).
+pub fn itself_while_it_entered_this_turn(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    source == affected && this_entered_this_turn(view, source)
 }
 
 /// How many of `player`'s opponents have lost life this turn (spectacle's "an opponent lost life this turn", Drill
