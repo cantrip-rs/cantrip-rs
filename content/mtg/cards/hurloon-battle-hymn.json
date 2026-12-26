@@ -1,0 +1,6 @@
+{
+  "name": "Hurloon Battle Hymn",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Kicker {W} (You may pay an additional {W} as you cast this spell.)\nHurloon Battle Hymn deals 4 damage to target creature or planeswalker. If this spell was kicked, you gain 4 life."
+}

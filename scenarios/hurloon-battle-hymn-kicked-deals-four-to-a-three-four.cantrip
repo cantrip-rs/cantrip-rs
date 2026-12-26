@@ -1,0 +1,44 @@
+# Hurloon Battle Hymn kicked, four mana (Black Lotus for three red, Mox Pearl for white). Its 4 damage goes to Bot2's Vantress
+# Transmuter, a 3/4 that survives three damage and dies to four (CR 120.3, 704.5g), so this checks the damage is exactly four.
+# Bot1 gains 4 life (20 to 24). Bot2 casts the Transmuter on turn 2 with its own Black Lotus (three blue) and an Island (blue).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Hurloon Battle Hymn
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Vantress Transmuter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Vantress Transmuter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hurloon Battle Hymn.Cast(Kicked: 1; Bot2.Battlefield.Vantress Transmuter)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Graveyard = Vantress Transmuter; Black Lotus
+Bot1.Graveyard = Hurloon Battle Hymn; Black Lotus
