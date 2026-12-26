@@ -1965,13 +1965,13 @@ pub struct ManaCombinationEffect {
     pub colors: ColorSet,
 }
 
-/// Keyword families represented by triggered definitions rather than `Keywords` bits (CR 702.23, 702.24, 702.110): what Balduvian
-/// Shaman's "that doesn't have cumulative upkeep" and Rapid Fire's "if it doesn't have rampage" ask, and what tells an exploit
-/// ability from any other as it resolves ("exploits a creature", CR 702.110b). A family is semantic metadata supplied by its shared
-/// keyword implementation, never inferred from display text.
+/// Keyword families represented by triggered definitions rather than `Keywords` bits (CR 702.23, 702.24, 702.100, 702.110): what Balduvian
+/// Shaman's "that doesn't have cumulative upkeep" and Rapid Fire's "if it doesn't have rampage" ask, and what tells an exploit or
+/// an evolve ability from any other as it resolves ("exploits a creature", CR 702.110b; "evolves", CR 702.100b). A family is semantic
+/// metadata supplied by its shared keyword implementation, never inferred from display text.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum KeywordFamily { CumulativeUpkeep, Rampage, Exploit }
+pub enum KeywordFamily { CumulativeUpkeep, Rampage, Exploit, Evolve }
 
 /// A triggered ability (CR 603).
 #[derive(Clone, Copy)]

@@ -5,6 +5,7 @@
 //!
 //! A card with evolve lists `EVOLVE` among its `abilities`. A card that prints the same trigger and condition in words with another
 //! effect (Sharp-Eyed Rookie) builds on `greater_creature_you_control_enters` and `is_greater`.
+//! "Whenever this creature evolves, [effect]" (CR 702.100b) is `triggered(evolve::THIS_EVOLVES, effect, "...")`.
 //!
 //! The intervening "if" (CR 603.4) is about the creature that entered, which a `TriggerCondition` is not told of, so it is
 //! asked in both places by the same function: as the creature enters, by the trigger (compared with its power and toughness
@@ -68,4 +69,23 @@ pub const EVOLVE: AbilityDef = triggered(
     when_asked(EventMask::ZONE_CHANGE, greater_creature_you_control_enters),
     put_counter,
     "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)",
-);
+)
+.keyword_family(KeywordFamily::Evolve);
+
+/// "This creature evolves" (CR 702.100b): one or more +1/+1 counters are put on it as a result of its evolve ability resolving.
+/// The ability being carried out as they are put on it (`Query::instructing`) is an evolve ability of this very object, printed or
+/// given to it, so a counter anything else puts on it is no evolving, nor is an evolve ability that puts none because the "if" fails
+/// as it resolves. However many counters the resolution puts on it, replacement effects included, it evolves once.
+fn this_evolves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::CountersPut { object, kind: CounterKind::PlusOne, amount, .. } if *object == me.source && *amount > 0 => {
+            let resolving = q.instructing()?;
+            let evolve = q.triggered_ability(resolving.ability).is_some_and(|def| def.keyword_family == Some(KeywordFamily::Evolve));
+            if resolving.object == me.source && evolve { Fired::PLAIN } else { None }
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever this creature evolves" (CR 702.100b). Renegade Krasis and Watchful Radstag print it.
+pub const THIS_EVOLVES: Trigger = when_asked(EventMask::COUNTERS, this_evolves);
