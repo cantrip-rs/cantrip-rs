@@ -1,0 +1,45 @@
+# Hormagaunt Horde with X = 5 ({X}{G}, six mana: four Moxen and two Forests, one for G). Ravenous: it enters with five +1/+1 counters, so
+# it is a 6/6 (base 1/1), and its "if X is 5 or more" draw trigger draws a card (hand 1 to 2). Bot1 draws none on turn 1 (it is the
+# first player): its turn-3 draw is the Forest on top, and the Hormagaunt is cast with that Forest and the other one in hand.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Hormagaunt Horde
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hormagaunt Horde.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Hormagaunt Horde.Power = 6
+Bot1.Battlefield.Hormagaunt Horde.Toughness = 6
+Bot1.Battlefield.Hormagaunt Horde.Counters.PlusOnePlusOne = 5
+Bot1.Hand.Count = 2
