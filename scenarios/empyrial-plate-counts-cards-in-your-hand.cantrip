@@ -1,0 +1,56 @@
+# Empyrial Plate ({2}, Equip {2}) gives +1/+1 for each card in its controller's hand (CR 613.4c). Turn 1: two cards are left in hand
+# after Memnite, so Memnite is 3/3. Turn 3: the hand grows by a draw and shrinks by a land, then the Plate moves to Elvish Mystic.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Empyrial Plate
+Memnite
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Empyrial Plate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Empyrial Plate.Activate(Bot1.Battlefield.Memnite; Ability: Equip {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Empyrial Plate.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 2
+? Bot1.Battlefield.Elvish Mystic.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
