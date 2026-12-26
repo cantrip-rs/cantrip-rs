@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, exile_and_return_transformed, history, prevention, targets, triggers};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed_under_its_owners_control, history, prevention, targets, triggers};
 use cantrip_oracle as oracle;
 
 // --- Kytheon, Hero of Akros ----------------------------------------------------------------------------------------
@@ -20,13 +20,6 @@ fn he_and_two_others_attacked(q: &dyn Query, asker: &Asker) -> bool {
         }
     }
     him && others.len() >= 2
-}
-
-/// "Exile Kytheon, then return him to the battlefield transformed under his owner's control" (CR 712.11a): nothing if he
-/// has left the battlefield already (CR 400.7).
-fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
 }
 
 // --- Gideon, Battle-Forged -----------------------------------------------------------------------------------------
@@ -71,7 +64,7 @@ pub static BACK: CardDef = CardDef {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(triggers::END_OF_COMBAT, transform, "At end of combat, if Kytheon and at least two other creatures attacked this combat, exile Kytheon, then return him to the battlefield transformed under his owner's control.")
+        triggered(triggers::END_OF_COMBAT, exile_this_then_return_it_transformed_under_its_owners_control, "At end of combat, if Kytheon and at least two other creatures attacked this combat, exile Kytheon, then return him to the battlefield transformed under his owner's control.")
             .condition(he_and_two_others_attacked),
         ability(cost("{2}{W}"), effects::this_gains_indestructible, "{2}{W}: Kytheon gains indestructible until end of turn."),
     ],

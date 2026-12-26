@@ -1,14 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{effects, exile_and_return_transformed, exile_and_return_under, targets};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed_under_its_owners_control, exile_and_return_under, targets};
 use cantrip_oracle as oracle;
-
-/// "Exile Jill, then return it to the battlefield transformed under its owner's control" (CR 712.11a): the owner's, whoever
-/// controlled Jill; nothing if she has left the battlefield already, since the new object is not the one the ability means (CR 400.7).
-fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
-}
 
 /// "Tap all lands your opponents control. Exile Shiva, then return it to the battlefield (front face up)" (CR 701.26a, 712.11a):
 /// the lands are tapped as one event, then Shiva is exiled and returns as a new object, Jill (CR 400.7), under this
@@ -34,7 +27,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ENTERS, effects::return_first_target_to_hand, "When Jill enters, return up to one other target nonland permanent to its owner's hand.")
             .targets(&[up_to_one(targets::other_nonland_permanent_filter)]),
-        ability(cost("{3}{U}{U}, {T}"), transform, "{3}{U}{U}, {T}: Exile Jill, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.")
+        ability(cost("{3}{U}{U}, {T}"), exile_this_then_return_it_transformed_under_its_owners_control, "{3}{U}{U}, {T}: Exile Jill, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.")
             .sorcery_speed(),
     ],
     back: Some(&BACK),

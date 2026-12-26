@@ -2538,6 +2538,17 @@ pub fn may_sacrifice(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule:
     Ok(g.sacrifice(player, &chosen))
 }
 
+/// "You may sacrifice another creature. If you do, draw a card." (CR 701.21a, 608.2d) as an ability's whole effect: declining is the
+/// empty answer to an up-to-one choice, nobody is asked with no other creature, and the card is drawn only for a creature actually
+/// sacrificed. Sephiroth, Fabled SOLDIER and Echo of Death's Wail print it.
+pub fn may_sacrifice_another_creature_to_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let another_creature = crate::select::another_creature_permanents(crate::select::up_to(1));
+    if !may_sacrifice(g, item.controller, item.object, another_creature)?.is_empty() {
+        g.draw(item.controller, 1);
+    }
+    Ok(())
+}
+
 /// "You may sacrifice [a permanent of a type] or discard [a kind of] card" (CR 608.2c-d, 701.9, 701.21): the player chooses as
 /// the effect resolves which of the two to do, or neither; the sacrifice is one permanent of `sacrifice`'s type they control,
 /// the discard one card `discard` allows of their hand. The sacrifice is offered only with such a permanent (the battlefield
@@ -4608,6 +4619,31 @@ pub fn return_it_transformed(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     return_it_transformed_under_its_owners_control(g, item, false, &[])
 }
 
+/// "When this creature dies, return it to the battlefield transformed under your control" (CR 712.11a, 110.2a): as
+/// `return_it_transformed`, but under the ability's controller, whoever owns the card. Harvest Hand and Golden Guardian print it.
+pub fn return_it_transformed_under_your_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    for card in g.found_all_after_move(item.object) {
+        g.put_onto_battlefield_transformed(card, item.controller, false)?;
+    }
+    Ok(())
+}
+
+/// "Return [this card] to the battlefield transformed under your control attached to target [player or permanent]" (CR 712.11a,
+/// 303.4i): the card this permanent became as it left, if it is still there (CR 400.7), enters as the Aura on its back face,
+/// attached to the first target. Nothing if that target is no longer legal (CR 608.2b), and the card stays where it is if the
+/// Aura can't enchant the target. Accursed Witch and Vengeful Strangler print it.
+pub fn return_it_transformed_attached_to_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let host = match (crate::targets::object(g, item, 0), crate::targets::player(g, item, 0)) {
+        (Some(permanent), _) => Target::Object(permanent),
+        (None, Some(player)) => Target::Player(player),
+        (None, None) => return Ok(()),
+    };
+    for card in g.found_all_after_move(item.object) {
+        g.put_onto_battlefield_transformed_attached(card, item.controller, host)?;
+    }
+    Ok(())
+}
+
 fn return_it_transformed_under_its_owners_control(g: &mut dyn Game, item: &StackItem, tapped: bool, counters: &[(CounterKind, i32)]) -> Result<(), Suspend> {
     // Each card of a merged permanent (CR 731.3c), of which only a double-faced one returns (CR 712.11a).
     for card in g.found_all_after_move(item.object) {
@@ -4865,6 +4901,13 @@ pub fn tap_and_count(g: &mut dyn Game, permanents: &[ObjectId]) -> u32 {
     g.tap_together(permanents);
     let tapped = |r: &&Record| matches!(r.event, Event::Tapped { permanent, .. } if permanents.contains(&permanent));
     g.history().all()[before..].iter().filter(tapped).count() as u32
+}
+
+/// "You may play an additional land this turn." (CR 305.2) as a spell's or ability's whole effect: until end of turn, and
+/// cumulative with other effects that do the same. Plant Beans, Till and Tend and Azusa's Many Journeys print it.
+pub fn play_an_additional_land_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.additional_land_plays(item, 1);
+    Ok(())
 }
 
 /// "Untap all lands you control" (CR 701.26b): every land the ability's controller controls as it resolves, with no choice.

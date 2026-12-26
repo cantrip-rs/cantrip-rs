@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::{firebending, tokens};
-use cantrip_mechanics::{exile_and_return_transformed, library::exile_top_play_until_end_of_next_turn};
+use cantrip_mechanics::{exile_this_then_return_it_transformed, library::exile_top_play_until_end_of_next_turn};
 use cantrip_oracle as oracle;
 
 /// I: "Exile the top three cards of your library. Until the end of your next turn, you may play those cards." The
@@ -10,12 +10,6 @@ use cantrip_oracle as oracle;
 fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     exile_top_play_until_end_of_next_turn(g, item.controller, 3);
     Ok(())
-}
-
-/// III: "Exile this Saga, then return it to the battlefield transformed under your control": the ability's
-/// controller's, who need not own it.
-fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    exile_and_return_transformed(g, item.object, item.controller)
 }
 
 // --- Avatar Roku ------------------------------------------------------------------------------------------------
@@ -51,7 +45,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, chapter_one, "I \u{2014} Exile the top three cards of your library. Until the end of your next turn, you may play those cards."),
         chapter(2, cantrip_mechanics::effects::add_one_mana_of_any_color, "II \u{2014} Add one mana of any color.").produces_mana(),
-        chapter(3, chapter_three, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
+        chapter(3, exile_this_then_return_it_transformed, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
     ],
     back: Some(&BACK),
     ..oracle::THE_LEGEND_OF_ROKU

@@ -2,7 +2,7 @@ use cantrip_api::*;
 use cantrip_mechanics::choose;
 use cantrip_mechanics::targets;
 use cantrip_mechanics::tokens::{TREASURE, create_a_treasure};
-use cantrip_mechanics::exile_and_return_transformed;
+use cantrip_mechanics::exile_this_then_return_it_transformed;
 use cantrip_oracle as oracle;
 
 /// The 2/2 red Goblin Shaman token chapter I makes.
@@ -34,10 +34,6 @@ fn chapter_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    exile_and_return_transformed(g, item.object, item.controller)
-}
-
 // --- Reflection of Kiki-Jiki ------------------------------------------------------------------------------------
 
 /// "Another target nonlegendary creature you control."
@@ -66,7 +62,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, chapter_one, "I \u{2014} Create a 2/2 red Goblin Shaman creature token with \"Whenever this token attacks, create a Treasure token.\""),
         chapter(2, chapter_two, "II \u{2014} You may discard up to two cards. If you do, draw that many cards."),
-        chapter(3, chapter_three, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
+        chapter(3, exile_this_then_return_it_transformed, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
     ],
     back: Some(&BACK),
     ..oracle::FABLE_OF_THE_MIRROR_BREAKER

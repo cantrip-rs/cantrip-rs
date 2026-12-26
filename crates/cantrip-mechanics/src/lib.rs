@@ -1111,6 +1111,21 @@ pub fn exile_and_return_transformed(g: &mut dyn Game, permanent: ObjectId, under
     Ok(())
 }
 
+/// "Exile this Saga, then return it to the battlefield transformed under your control" as an ability's whole effect (CR 712.11a,
+/// 110.2a): `exile_and_return_transformed` under the ability's controller, who need not own the card. Fable of the
+/// Mirror-Breaker, The Legend of Kuruk, Azusa's Many Journeys and The Modern Age print it.
+pub fn exile_this_then_return_it_transformed(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    exile_and_return_transformed(g, item.object, item.controller)
+}
+
+/// "Exile [this permanent], then return it to the battlefield transformed under its owner's control" as an ability's whole effect
+/// (CR 712.11a, 110.2a): whoever controlled it. Huatli, Poet of Unity, Crystal Fragments, Jecht, Reluctant Guardian and
+/// Jin-Gitaxias print it.
+pub fn exile_this_then_return_it_transformed_under_its_owners_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let owner = g.obj(item.object).owner;
+    exile_and_return_transformed(g, item.object, owner)
+}
+
 /// "Exile [these permanents], then return them to the battlefield under their owner's control": all exiled at once (CR 608.2c,
 /// 101.4), then all returned at once, as new objects (CR 400.7). A token exiled this way ceases to exist and does not return
 /// (CR 111.7). Ephemerate, Displacer Kitten, Skycoach Conductor, The Mind Stone and Gone Fishing print it.

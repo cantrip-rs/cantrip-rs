@@ -1,22 +1,12 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects::target_player_loses_n_life_you_gain_n;
 use cantrip_mechanics::triggers::{ANOTHER_CREATURE_DIES, CREATURE_DIES, THIS_ATTACKS, THIS_ENTERS_OR_ATTACKS};
-use cantrip_mechanics::{choose, effects, select, targets, tokens};
+use cantrip_mechanics::{choose, effects, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// The creatures other than Sephiroth that `player` controls.
 fn other_creatures(g: &dyn Game, player: PlayerId, sephiroth: ObjectId) -> Vec<ObjectId> {
     g.permanents_of(player).into_iter().filter(|&id| id != sephiroth && g.chars(id).is(CardType::Creature)).collect()
-}
-
-/// "You may sacrifice another creature. If you do, draw a card." (CR 701.21, 608.2d): declining is the empty answer to an
-/// up-to-one choice, nobody is asked with no other creature, and the card is drawn only for a creature actually sacrificed.
-fn sacrifice_another_to_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    if !effects::may_sacrifice(g, you, item.object, select::another_creature_permanents(select::up_to(1)))?.is_empty() {
-        g.draw(you, 1);
-    }
-    Ok(())
 }
 
 /// "Target opponent loses 1 life and you gain 1 life. If this is the fourth time this ability has resolved this turn,
@@ -79,7 +69,7 @@ pub static BACK: CardDef = CardDef {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(THIS_ENTERS_OR_ATTACKS, sacrifice_another_to_draw, "Whenever Sephiroth enters or attacks, you may sacrifice another creature. If you do, draw a card."),
+        triggered(THIS_ENTERS_OR_ATTACKS, effects::may_sacrifice_another_creature_to_draw, "Whenever Sephiroth enters or attacks, you may sacrifice another creature. If you do, draw a card."),
         triggered(
             ANOTHER_CREATURE_DIES,
             drain_and_maybe_transform,

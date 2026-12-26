@@ -2,7 +2,7 @@ use cantrip_api::*;
 use cantrip_mechanics::select::{self, Selection};
 use cantrip_mechanics::statics::{has_delayed_ability, your_creatures};
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{effects, exile_and_return_transformed, lands, library, tokens};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed_under_its_owners_control, lands, library, tokens};
 use cantrip_oracle as oracle;
 
 /// "When Huatli enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle." (CR 701.23):
@@ -11,18 +11,10 @@ fn fetch_a_basic(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     lands::search_basic_land_to_hand(g, item.controller, item.object)
 }
 
-/// "Exile Huatli, then return her to the battlefield transformed under her owner's control" (CR 712.11a): the owner's, whoever
-/// controlled Huatli; nothing if she has left the battlefield already, since the new object is not the one the ability means
-/// (CR 400.7).
-fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ENTERS, fetch_a_basic, "When Huatli enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle."),
-        ability(cost("{3}{R/W}{R/W}"), transform, "{3}{R/W}{R/W}: Exile Huatli, then return her to the battlefield transformed under her owner's control. Activate only as a sorcery.")
+        ability(cost("{3}{R/W}{R/W}"), exile_this_then_return_it_transformed_under_its_owners_control, "{3}{R/W}{R/W}: Exile Huatli, then return her to the battlefield transformed under her owner's control. Activate only as a sorcery.")
             .sorcery_speed(),
     ],
     back: Some(&BACK),

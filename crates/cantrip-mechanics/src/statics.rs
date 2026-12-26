@@ -1186,6 +1186,24 @@ pub fn plus_per_aura_attached<const P: i32, const T: i32>(q: &dyn LayerQuery, so
     chars.toughness = chars.toughness.map(|v| v + n * T);
 }
 
+/// "Gets +1/+1 for each artifact and/or enchantment you control" (CR 613.4c, layer 7c): "you" is the controller of the source
+/// (CR 109.5), whoever controls the creature that gets it; a permanent that is both counts once, and the source counts itself if it
+/// is either. All That Glitters, Nettlecyst and Portrait of Michiko print it.
+pub fn plus_one_plus_one_per_artifact_and_or_enchantment_you_control(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let n = crate::lands::count_you_control(view, source, &|c| c.is(CardType::Artifact) || c.is(CardType::Enchantment));
+    chars.power = chars.power.map(|v| v + n);
+    chars.toughness = chars.toughness.map(|v| v + n);
+}
+
+/// "Gets +1/+1 for each land you control" (CR 613.4c, layer 7c): "you" is the controller of the source (CR 109.5), whoever controls
+/// the creature that gets it, and the lands are counted as the earlier layers made them. Blackblade Reforged and Branch of
+/// Boseiju print it.
+pub fn plus_one_plus_one_per_land_you_control(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let n = crate::lands::count_you_control(view, source, &|c| c.is(CardType::Land));
+    chars.power = chars.power.map(|v| v + n);
+    chars.toughness = chars.toughness.map(|v| v + n);
+}
+
 /// "Enchanted creature gets +1/+1 for each enchantment you control" (CR 613.4c, layer 7c): "you" is the controller of the source,
 /// the Aura (CR 109.5), counted as the earlier layers left every permanent, the Aura itself among them. Ethereal Armor and Tempest
 /// Technique print it.

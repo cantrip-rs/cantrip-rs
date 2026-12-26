@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{airbend_targets, choose, effects, exile_and_return_transformed, flurry, select, targets};
+use cantrip_mechanics::{airbend_targets, choose, effects, exile_this_then_return_it_transformed, flurry, select, targets};
 use cantrip_oracle as oracle;
 
 /// "Starting with you, each player chooses up to one permanent with mana value 3 or greater from among permanents your
@@ -52,10 +52,6 @@ fn chapter_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    exile_and_return_transformed(g, item.object, item.controller)
-}
-
 pub static BACK: CardDef = CardDef {
     abilities: &[flurry::trigger(
         "Whenever you cast your second spell each turn, airbend up to one other target nonland permanent. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)",
@@ -73,7 +69,7 @@ pub static CARD: CardDef = CardDef {
             "I \u{2014} Starting with you, each player chooses up to one permanent with mana value 3 or greater from among permanents your opponents control. Exile those permanents.",
         ),
         chapter(2, chapter_two, "II \u{2014} You may have target opponent draw three cards. If you do, draw three cards.").targets(&[targets::OPPONENT]),
-        chapter(3, chapter_three, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
+        chapter(3, exile_this_then_return_it_transformed, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
     ],
     back: Some(&BACK),
     ..oracle::THE_LEGEND_OF_YANGCHEN

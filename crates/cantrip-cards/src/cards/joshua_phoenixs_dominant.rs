@@ -1,19 +1,11 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{effects, exile_and_return_transformed, exile_and_return_under, hand, select, targets};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed_under_its_owners_control, exile_and_return_under, hand, select, targets};
 use cantrip_oracle as oracle;
 
 /// "Discard up to two cards, then draw that many cards."
 fn loot(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     hand::discard_up_to_then_draw(g, item.controller, item.object, 2)
-}
-
-/// "Exile Joshua, then return it to the battlefield transformed under its owner's control" (CR 712.11a): the new object is
-/// Phoenix, Warden of Fire, a Saga that enters with a lore counter (CR 715.3a). Nothing returns if Joshua has left the
-/// battlefield already (CR 400.7).
-fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
 }
 
 /// III: "Return any number of target creature cards with total mana value 6 or less from your graveyard to the battlefield.
@@ -45,7 +37,7 @@ pub static CARD: CardDef = CardDef {
         triggered(THIS_ENTERS, loot, "When Joshua enters, discard up to two cards, then draw that many cards."),
         ability(
             cost("{3}{R}{W}").and(TAP),
-            transform,
+            exile_this_then_return_it_transformed_under_its_owners_control,
             "{3}{R}{W}, {T}: Exile Joshua, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.",
         )
         .sorcery_speed(),

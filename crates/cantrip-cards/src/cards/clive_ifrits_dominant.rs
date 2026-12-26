@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{devotion::devotion, effects, fight, exile_and_return_transformed, exile_and_return_under, targets, triggers::THIS_ENTERS};
+use cantrip_mechanics::{devotion::devotion, effects, fight, exile_this_then_return_it_transformed_under_its_owners_control, exile_and_return_under, targets, triggers::THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 const DISCARD_HAND: Question = Question::new("DiscardHand", "discard your hand, then draw cards equal to your devotion to red?", "", "Discard and draw", "Keep your hand");
@@ -16,13 +16,6 @@ fn discard_hand_then_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     let n = devotion(g, item.controller, color);
     g.draw(item.controller, n);
     Ok(())
-}
-
-/// "Exile Clive, then return it to the battlefield transformed under its owner's control." (CR 712.11a): the cost already tapped
-/// him; only the object that activated is exiled, and nothing happens if it has left already (CR 400.7).
-fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
 }
 
 /// "Brimstone \u{2014} Add {R}{R}{R}{R}. If Ifrit has three or more lore counters on it, exile it, then return it to the battlefield
@@ -49,7 +42,7 @@ pub static BACK: CardDef = CardDef {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ENTERS, discard_hand_then_draw, "When Clive enters, you may discard your hand, then draw cards equal to your devotion to red."),
-        ability(cost("{4}{R}{R}, {T}"), transform, "{4}{R}{R}, {T}: Exile Clive, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.").sorcery_speed(),
+        ability(cost("{4}{R}{R}, {T}"), exile_this_then_return_it_transformed_under_its_owners_control, "{4}{R}{R}, {T}: Exile Clive, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.").sorcery_speed(),
     ],
     back: Some(&BACK),
     ..oracle::CLIVE_IFRITS_DOMINANT

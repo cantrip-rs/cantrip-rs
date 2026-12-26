@@ -1,16 +1,10 @@
 use cantrip_api::*;
 use cantrip_mechanics::tokens::{self, investigate};
-use cantrip_mechanics::{choose_color, exile_and_return_transformed, targets, weaken_attackers};
+use cantrip_mechanics::{choose_color, exile_this_then_return_it_transformed_under_its_owners_control, targets, weaken_attackers};
 use cantrip_oracle as oracle;
 
 fn investigate_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     investigate(g, item.controller)
-}
-
-/// "Exile Tamiyo, then return her to the battlefield transformed under her owner's control."
-fn transform_her(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
 }
 
 // --- Tamiyo, Seasoned Scholar -------------------------------------------------------------------------------------
@@ -64,7 +58,7 @@ pub static BACK: CardDef = CardDef {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(cantrip_mechanics::triggers::THIS_ATTACKS, investigate_effect, "Whenever Tamiyo attacks, investigate."),
-        triggered(cantrip_mechanics::triggers::YOU_DRAW_YOUR_THIRD_CARD, transform_her, "When you draw your third card in a turn, exile Tamiyo, then return her to the battlefield transformed under her owner's control."),
+        triggered(cantrip_mechanics::triggers::YOU_DRAW_YOUR_THIRD_CARD, exile_this_then_return_it_transformed_under_its_owners_control, "When you draw your third card in a turn, exile Tamiyo, then return her to the battlefield transformed under her owner's control."),
     ],
     back: Some(&BACK),
     ..oracle::TAMIYO_INQUISITIVE_STUDENT

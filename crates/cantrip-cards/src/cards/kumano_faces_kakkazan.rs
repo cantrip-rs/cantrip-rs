@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, exile_and_return_transformed, next_creature_counter};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed, next_creature_counter};
 use cantrip_oracle as oracle;
 
 /// I: "This Saga deals 1 damage to each opponent and each planeswalker they control." The Saga is the source (CR 120.2b); all of it is one
@@ -7,11 +7,6 @@ use cantrip_oracle as oracle;
 fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::damage_each_opponent_and_each_planeswalker_they_control(g, item, 1);
     Ok(())
-}
-
-/// III: "Exile this Saga, then return it to the battlefield transformed under your control."
-fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    exile_and_return_transformed(g, item.object, item.controller)
 }
 
 /// "If a creature dealt damage this turn by a source you controlled would die, exile it instead" (CR 614.1a, 700.4): a
@@ -42,7 +37,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, chapter_one, "I \u{2014} This Saga deals 1 damage to each opponent and each planeswalker they control."),
         chapter(2, next_creature_counter::chapter, "II \u{2014} When you next cast a creature spell this turn, that creature enters with an additional +1/+1 counter on it."),
-        chapter(3, chapter_three, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
+        chapter(3, exile_this_then_return_it_transformed, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
     ],
     delayed: &[next_creature_counter::DELAYED],
     granted_replacements: &[next_creature_counter::ENTERS_WITH_A_COUNTER.text("that creature enters with an additional +1/+1 counter on it.")],
