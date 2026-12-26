@@ -1,0 +1,38 @@
+# Empty the Pits {X}{X}{B}{B}{B}{B} with X = 1 costs six. Black Lotus is sacrificed for three black and Swamp adds one more, and the
+# Lotus in the graveyard is the only card delve can exile, for one {1}: five still to pay against four in the pool. The Island
+# stays in hand, so the payment cannot be finished (CR 601.2g-h, 702.66a) and the cast is taken back at the payment: no Zombie.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Island
+Empty the Pits
+Plains x2
+Plains x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Empty the Pits.Cast(X: 1)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Hand.Count = 6

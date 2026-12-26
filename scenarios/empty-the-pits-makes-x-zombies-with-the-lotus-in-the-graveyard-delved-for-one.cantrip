@@ -1,0 +1,40 @@
+# Empty the Pits {X}{X}{B}{B}{B}{B} (instant, delve): "Create X tapped 2/2 black Zombie creature tokens." (CR 111.1, 111.4, 107.3,
+# 702.66a). With X = 1 the cost is {1}{1}{B}{B}{B}{B}. Bot1 sacrifices Black Lotus for three black, which puts the Lotus in the
+# graveyard, and delves that one card (exiled) for one {1}. The Swamp pays the fourth black and the Island the last generic: exact.
+# One Zombie token is created.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Island
+Empty the Pits
+Plains x2
+Plains x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Empty the Pits.Cast(X: 1; Delve: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Island; Zombie Token
+Bot1.Graveyard.Count = 1
+Exile.Count = 1
