@@ -1,0 +1,43 @@
+# Boon of Safety on turn 1: Bot1's Memnite gets a shield counter and scry 1 sends Mountain to the bottom. On turn 2 Bot2's
+# Lightning Bolt would deal 3 damage to it: the damage is prevented and the shield counter is removed instead (CR 122.1c).
+
+[Bot1 Deck]
+Plains
+Boon of Safety
+Memnite
+Island x4
+Mountain
+Swamp
+Island x11
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boon of Safety.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+! Bot1.Arrange
+? Bot1.Battlefield.Memnite.Counters.Shield = 1
+? Bot1.Library.Top = Swamp
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Memnite.Counters.Shield = (absent)
+Bot2.Graveyard = Lightning Bolt
