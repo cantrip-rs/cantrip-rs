@@ -1,0 +1,38 @@
+# Exalted (CR 702.83a) does not apply when two creatures attack: on turn 5 Sighted-Caste Sorcerer (1/1) and Ornithopter (0/2) attack together,
+# so the Sorcerer stays 1/1 and deals 1, and Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Sighted-Caste Sorcerer
+Plains
+Plains
+Island x4
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Sighted-Caste Sorcerer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sighted-Caste Sorcerer > Bot2; Ornithopter > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Sighted-Caste Sorcerer.Power = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Life = 19

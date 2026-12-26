@@ -1,0 +1,32 @@
+# Exalted (CR 702.83a) on Sighted-Caste Sorcerer (1/1): on turn 5 it attacks alone and gets +1/+1, so it is 2/2 and Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Sighted-Caste Sorcerer
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Sighted-Caste Sorcerer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sighted-Caste Sorcerer > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Sighted-Caste Sorcerer.Power = 2
+? Bot1.Battlefield.Sighted-Caste Sorcerer.Toughness = 2
+
+[Expect]
+Bot2.Life = 18

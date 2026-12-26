@@ -1,0 +1,58 @@
+# Sighted-Caste Sorcerer: "{U}: This creature gains shroud until end of turn" (CR 702.18a, 611.2a). On turn 3 three white mana do not pay
+# it (Mox Sapphire has paid for a Steel Wall); on turn 5 a blue one does. That turn Bot2's Lightning Bolt may not target the Sorcerer,
+# though Memnite beside it is a legal target. On turn 6 the shroud has ended and the Bolt kills the Sorcerer.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Sighted-Caste Sorcerer
+Memnite
+Black Lotus
+Steel Wall
+Mox Emerald
+Island x30
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sighted-Caste Sorcerer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Sighted-Caste Sorcerer.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sighted-Caste Sorcerer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sighted-Caste Sorcerer.Keywords = Shroud
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sighted-Caste Sorcerer)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Sighted-Caste Sorcerer.Keywords = (absent)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sighted-Caste Sorcerer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Graveyard = Sighted-Caste Sorcerer; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
