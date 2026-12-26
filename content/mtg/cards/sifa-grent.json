@@ -1,0 +1,7 @@
+{
+  "name": "Sifa Grent",
+  "manaCost": "{3}{B}{R}",
+  "type": "Legendary Planeswalker — Sifa",
+  "loyalty": 4,
+  "oracleText": "Whenever a creature dies, target opponent loses 1 life and you gain 1 life.\n+1: Goad up to two target creatures.\n−6: Each opponent exiles the top two cards of their library. Until end of turn, you may play those cards without paying their mana costs.\nSifa Grent can be your commander."
+}
