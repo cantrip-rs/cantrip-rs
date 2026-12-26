@@ -1,0 +1,30 @@
+# -5 puts the Grizzly Bears milled from Bot2's library onto the battlefield under Bot1's control. The Shock beside it,
+# no creature card, is refused (CR 115.1).
+
+[Bot1 Deck]
+Black Lotus x2
+Ashiok, Sculptor of Fears
+Plains x44
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Shock
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashiok, Sculptor of Fears.Cast
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Ability: Draw a card)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Bot2.Graveyard.Shock; Ability: Put target creature card)
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Bot2.Graveyard.Grizzly Bears; Ability: Put target creature card)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Counters.Loyalty = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard.Grizzly Bears = (absent)

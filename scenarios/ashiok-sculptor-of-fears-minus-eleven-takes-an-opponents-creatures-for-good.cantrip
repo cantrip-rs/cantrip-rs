@@ -1,0 +1,60 @@
+# -11 is refused at 10 loyalty. At exactly 11 it is paid with the last counter and still resolves: Bot1 gains control of
+# Bot2's Memnite, Ornithopter and Prodigal Sorcerer but not of its Mox Ruby, no creature, and still controls them on turn
+# 12 (CR 606.4, 611.2a). A creature Bot2 casts afterwards stays Bot2's (CR 611.2c).
+
+[Bot1 Deck]
+Black Lotus x2
+Ashiok, Sculptor of Fears
+Plains x44
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Ruby
+Shield Sphere
+Black Lotus
+Prodigal Sorcerer
+Island x41
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashiok, Sculptor of Fears.Cast
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Ability: Draw a card)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Ability: Draw a card)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Ability: Draw a card)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Bot2; Ability: Gain control of all; Cost: short)
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Ability: Draw a card)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Ashiok, Sculptor of Fears)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Ashiok, Sculptor of Fears.Counters.Loyalty = 11
+! Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Bot1; Ability: Gain control of all)
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Bot2; Ability: Gain control of all)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Ashiok, Sculptor of Fears = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Prodigal Sorcerer.Power = 1
+? Bot2.Battlefield.Mox Ruby.Tapped = false
+[T10 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Shield Sphere.Toughness = 6

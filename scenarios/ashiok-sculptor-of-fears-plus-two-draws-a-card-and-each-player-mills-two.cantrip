@@ -1,0 +1,38 @@
+# +2: Bot1 draws the top card, Memnite, and then each of the three players mills two cards (CR 608.2c, 701.17a).
+
+[Bot1 Deck]
+Black Lotus x2
+Ashiok, Sculptor of Fears
+Island x3
+Plains x2
+Memnite
+Shock
+Plains x41
+
+[Bot2 Deck]
+Island x47
+
+[Bot3 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashiok, Sculptor of Fears.Cast
+? Bot1.Library.Top = Memnite
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Activate(Ability: Draw a card)
+[T1 Bot1.Main2]
+? Bot1.Graveyard.Count = 4
+? Bot1.Hand.Memnite.Power = 1
+? Bot2.Graveyard.Count = 2
+? Bot3.Graveyard.Count = 2
+
+[Expect]
+Bot1.Battlefield.Ashiok, Sculptor of Fears.Counters.Loyalty = 6
+Bot1.Hand.Memnite.Power = 1
+Bot1.Graveyard.Count = 4
+Bot1.Graveyard.Shock.Colors = Red
+Bot2.Graveyard.Count = 2
+Bot3.Graveyard.Count = 2

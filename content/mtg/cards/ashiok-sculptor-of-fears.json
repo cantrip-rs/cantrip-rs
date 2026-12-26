@@ -1,0 +1,7 @@
+{
+  "name": "Ashiok, Sculptor of Fears",
+  "manaCost": "{4}{U}{B}",
+  "type": "Legendary Planeswalker — Ashiok",
+  "loyalty": 4,
+  "oracleText": "+2: Draw a card. Each player mills two cards.\n−5: Put target creature card from a graveyard onto the battlefield under your control.\n−11: Gain control of all creatures target opponent controls."
+}
