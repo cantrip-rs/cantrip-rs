@@ -1,0 +1,40 @@
+# -X: X damage to target creature, X announced with the cost (CR 107.3a). Show and Tell puts Omniscience onto the battlefield, so spells
+# from hand are free. X is 4 at Serra Angel. On turn 3 X is 0, and deals nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra Nalaar
+Island x20
+
+[Bot2 Deck]
+Serra Angel
+Island
+Black Lotus
+Hill Giant
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Serra Angel)
+Bot1.Hand.Chandra Nalaar.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra Nalaar.Activate(Serra Angel; Ability: X damage; X: 4)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra Nalaar.Activate(Hill Giant; Ability: X damage; X: 0)
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Black Lotus; Serra Angel
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield.Chandra Nalaar.Counters.Loyalty = 2

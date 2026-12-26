@@ -1,0 +1,7 @@
+{
+  "name": "Chandra Nalaar",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Planeswalker — Chandra",
+  "loyalty": 6,
+  "oracleText": "+1: Chandra Nalaar deals 1 damage to target player or planeswalker.\n−X: Chandra Nalaar deals X damage to target creature.\n−8: Chandra Nalaar deals 10 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls."
+}
