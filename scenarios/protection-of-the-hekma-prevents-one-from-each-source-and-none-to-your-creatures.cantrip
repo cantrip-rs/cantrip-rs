@@ -1,0 +1,48 @@
+# Protection of the Hekma prevents 1 from each source an opponent controls, and only of the damage to its controller. Two Memnites
+# deal Bot1 nothing in one combat; then Bot2's Arc Trail deals 2 to Bot1, 1 of it prevented, and 1 to Bot1's Phyrexian Walker.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Protection of the Hekma
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Mox Ruby
+Mox Jet
+Arc Trail
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Protection of the Hekma.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Memnite#1.Tapped = true
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Arc Trail.Cast
+Bot2.Target(Bot1)
+Bot2.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Phyrexian Walker.Damage = 1
