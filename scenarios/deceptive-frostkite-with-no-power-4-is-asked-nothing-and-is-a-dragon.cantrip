@@ -1,0 +1,39 @@
+# Hill Giant's power is 3, so there is nothing to copy and nothing is asked: Deceptive Frostkite is itself, a 1/1 Dragon
+# with flying (the ruling). The control is deceptive-frostkite-copies-your-creature-with-power-4-or-greater.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Hill Giant
+Deceptive Frostkite
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Deceptive Frostkite.Cast
+Bot1.Pass
+! Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Deceptive Frostkite.Power = 1
+Bot1.Battlefield.Deceptive Frostkite.Subtypes = Dragon
+Bot1.Battlefield.Deceptive Frostkite.Keywords = Flying

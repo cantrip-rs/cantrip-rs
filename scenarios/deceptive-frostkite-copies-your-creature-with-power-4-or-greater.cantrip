@@ -1,0 +1,88 @@
+# The power is the creature's power now: Hill Giant, 3/3, may be chosen after Giant Growth, and the copy is a 3/3, for the
+# pump isn't copied (CR 707.2). Memnite's power is too low, and Craw Wurm is Bot2's. The copy is a Dragon in addition to its
+# other types and has flying (CR 707.9b), and a Clone of it is and has too.
+
+[Variant]
+Bot1: hand 17; maximum 30
+
+[Bot1 Deck]
+Gleemox x11
+Hill Giant
+Memnite
+Colossal Dreadmaw
+Deceptive Frostkite
+Giant Growth
+Clone
+Island x25
+
+[Bot2 Deck]
+Gleemox x6
+Craw Wurm
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Deceptive Frostkite.Cast
+Bot1.Accept
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Craw Wurm)
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+? Bot1.Battlefield.Hill Giant#2.Power = 3
+? Bot1.Battlefield.Hill Giant#2.Subtypes = Dragon; Giant
+? Bot1.Battlefield.Hill Giant#2.Keywords = Flying
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Hill Giant#2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Hill Giant#3.Subtypes = Dragon; Giant
+Bot1.Battlefield.Hill Giant#3.Keywords = Flying
+Bot1.Battlefield.Hill Giant#1.Keywords = (absent)
