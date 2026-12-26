@@ -1,0 +1,51 @@
+# Moonring Mirror: "Whenever you draw a card, exile the top card of your library face down. At the beginning of your upkeep,
+# you may exile all cards from your hand face down. If you do, put all other cards you own exiled with this artifact into your
+# hand." Bot1 declines on turn 3, and its draw exiles Memnite. On turn 5 it exiles its hand of five and gets Memnite. On turn 7
+# it exiles what it then holds and gets back everything else: the hand exiled on turn 5 and the card exiled on turn 5, not the
+# cards just exiled (the ruling).
+
+[Bot1 Deck]
+Moonring Mirror
+Black Lotus
+Black Lotus
+Hill Giant
+Island x3
+Swamp
+Memnite
+Forest
+Ornithopter
+Mountain
+Plains x8
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Moonring Mirror.Cast
+[T2 Bot2.Main1]
+? Exile.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+? Exile.FaceDown = Memnite
+? Bot1.Sees.Bot1.FaceDownExile =
+? Bot2.Sees.Bot1.FaceDownExile =
+? Bot1.Hand = Hill Giant; Island; Island; Island; Swamp
+[T5 Bot1.Upkeep]
+Bot1.Accept
+? Bot1.Hand = Memnite
+? Exile.FaceDown = Hill Giant; Island; Island; Island; Swamp
+[T5 Bot1.Main1]
+? Bot1.Hand = Forest; Memnite
+? Exile.FaceDown = Hill Giant; Island; Island; Island; Ornithopter; Swamp
+[T7 Bot1.Upkeep]
+Bot1.Accept
+
+[Expect]
+Turn = 7
+Bot1.Hand = Hill Giant; Island; Island; Island; Ornithopter; Swamp
+Exile.FaceDown = Forest; Memnite
