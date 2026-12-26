@@ -1,0 +1,37 @@
+# Citanul Woodreaders {2}{G} kicked for {2}{G}: its trigger draws two cards, the Serra Angel and the Craw Wurm on top of the
+# library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald x2
+Citanul Woodreaders
+Hill Giant
+Shock
+Serra Angel
+Craw Wurm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Citanul Woodreaders.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Craw Wurm; Hill Giant; Serra Angel; Shock
+Stack.Count = 0
