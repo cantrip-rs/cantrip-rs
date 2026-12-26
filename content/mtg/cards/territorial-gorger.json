@@ -1,0 +1,11 @@
+{
+  "name": "Territorial Gorger",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Gremlin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever you get one or more {E} (energy counters), this creature gets +2/+2 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

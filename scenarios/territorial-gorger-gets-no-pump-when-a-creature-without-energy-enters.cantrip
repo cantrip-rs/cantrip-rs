@@ -1,0 +1,49 @@
+# Territorial Gorger (2/2) on turn 1; on turn 3 Grizzly Bears enters and gives no energy, so the Gorger's "whenever you get one or more
+# {E}" trigger never fires and it stays 2/2 (CR 107.14: no energy gained means no event).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Territorial Gorger
+Grizzly Bears
+Forest
+Forest
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Territorial Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Territorial Gorger.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Energy = 0
+Bot1.Battlefield.Territorial Gorger.Power = 2
+Bot1.Battlefield.Territorial Gorger.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2

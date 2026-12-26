@@ -1,0 +1,62 @@
+# Territorial Gorger (2/2, trample) is cast on turn 1 with Black Lotus and Mox Ruby. On turn 3 Sage of Shaila's Claim enters and gives
+# three energy: one "whenever you get energy" trigger, so the Gorger is 4/4 (not 8/8) until end of turn. It attacks, Bot2's Memnite
+# blocks, and 3 damage tramples over (17). On turn 4 it is 2/2 again (CR 107.14, 611.2a, 702.19).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Territorial Gorger
+Sage of Shaila's Claim
+Forest
+Forest
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Territorial Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sage of Shaila's Claim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Territorial Gorger.Power = 4
+? Bot1.Battlefield.Territorial Gorger.Toughness = 4
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Territorial Gorger > Bot2)
+Bot2.Block(Memnite > Territorial Gorger)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Territorial Gorger.Power = 2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Energy = 3
+Bot1.Battlefield.Territorial Gorger.Power = 2
+Bot1.Battlefield.Territorial Gorger.Toughness = 2

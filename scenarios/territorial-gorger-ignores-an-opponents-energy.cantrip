@@ -1,0 +1,39 @@
+# Bot2 casts Sage of Shaila's Claim and gets three energy. Territorial Gorger's trigger is for energy its own controller gets
+# (CR 109.5, 603.2): nothing is put on the stack and it stays 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Territorial Gorger
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Sage of Shaila's Claim
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Territorial Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sage of Shaila's Claim.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Energy = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield.Territorial Gorger.Power = 2
