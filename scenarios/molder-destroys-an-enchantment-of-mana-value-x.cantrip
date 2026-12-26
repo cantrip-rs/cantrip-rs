@@ -1,0 +1,36 @@
+# Molder can target an enchantment (CR 115.1): Bot2's Font of Agonies (non-Aura enchantment, mana value 1) is X = 1, so it is destroyed
+# and Bot1 gains 1 life (20 -> 21). Bot1 pays {1}{G} with Black Lotus's green.
+
+[Bot1 Deck]
+Black Lotus
+Molder
+Island x18
+
+[Bot2 Deck]
+Swamp
+Font of Agonies
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Font of Agonies.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Molder.Cast(X: 1)
+Bot1.Target(Bot2.Battlefield.Font of Agonies)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Battlefield.Font of Agonies = (absent)

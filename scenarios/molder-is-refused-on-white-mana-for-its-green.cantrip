@@ -1,0 +1,32 @@
+# Molder's {G} is refused on Mox Pearl's white mana alone (X = 0): the cast is refused, Bot2's Memnite survives and Bot1 gains nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Molder
+Island x6
+
+[Bot2 Deck]
+Memnite
+Island x7
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Molder.Cast(X: 0; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard.Count = 0
+Bot1.Life = 20
