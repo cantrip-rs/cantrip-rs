@@ -1,0 +1,33 @@
+# -7 (Doubling Season lets Ral enter with 8 loyalty): Bot1 draws seven cards, Bot2's Darksteel Colossus, indestructible, is dealt 7 damage
+# and Bot1's Memnite none.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Ral, Caller of Storms
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Darksteel Colossus
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Darksteel Colossus)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Ral, Caller of Storms.Cast(Ability: Without paying)
+Bot1.Battlefield.Ral, Caller of Storms.Activate(Ability: Draw seven cards)
+
+[Expect]
+Bot1.Battlefield.Ral, Caller of Storms.Counters.Loyalty = 1
+Bot1.Hand.Count = 8
+Bot2.Battlefield.Darksteel Colossus.Damage = 7
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Damage = 0
