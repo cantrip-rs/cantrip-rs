@@ -1,0 +1,31 @@
+# Hagra Crocodile, {3}{B}, 3/1 that can't block: landfall gives it +2/+2 until end of turn (CR 611.2a, 509.1a). Bot1 casts it with Black Lotus and Mox Ruby, plays a Swamp, and it is 5/3 and still can't block.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Hagra Crocodile
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hagra Crocodile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hagra Crocodile.Power = 5
+Bot1.Battlefield.Hagra Crocodile.Toughness = 3
+Bot1.Battlefield.Hagra Crocodile.Keywords = CantBlock
