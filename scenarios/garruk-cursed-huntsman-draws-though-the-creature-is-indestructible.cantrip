@@ -1,0 +1,35 @@
+# -3 on the indestructible Darksteel Colossus: nothing is destroyed, and Bot1 draws the card all the same. Loyalty 5 -> 2.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Cursed Huntsman
+Island x20
+
+[Bot2 Deck]
+Darksteel Colossus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Darksteel Colossus)
+Bot1.Hand.Garruk, Cursed Huntsman.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Garruk, Cursed Huntsman.Activate(Bot2.Battlefield.Darksteel Colossus; Ability: Destroy target creature)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Battlefield.Darksteel Colossus.Power = 11
+Bot1.Battlefield.Garruk, Cursed Huntsman.Counters.Loyalty = 2
