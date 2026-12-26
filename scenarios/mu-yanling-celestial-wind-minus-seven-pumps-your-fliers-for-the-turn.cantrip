@@ -1,0 +1,66 @@
+# Mu Yanling, Celestial Wind, "-7: Creatures you control with flying get +5/+5 until end of turn." Doubling Season makes
+# her enter with 10 loyalty. Bot1's Storm Crow, 1/2 flying, becomes 6/7; its Llanowar Elves, Bot2's Storm Crow and the
+# Wind Drake that enters afterwards do not change, and the turn's end undoes it.
+
+[Bot1 Deck]
+Mu Yanling, Celestial Wind
+Doubling Season
+Black Lotus x4
+Storm Crow
+Black Lotus
+Forest
+Llanowar Elves
+Black Lotus
+Wind Drake
+Island x11
+
+[Bot2 Deck]
+Storm Crow
+Black Lotus
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mu Yanling, Celestial Wind.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Storm Crow.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mu Yanling, Celestial Wind.Activate(Ability: +5/+5)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wind Drake.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mu Yanling, Celestial Wind.Counters.Loyalty = 3
+? Bot1.Battlefield.Storm Crow.Power = 6
+? Bot1.Battlefield.Storm Crow.Toughness = 7
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Wind Drake.Power = 2
+? Bot2.Battlefield.Storm Crow.Power = 1
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Storm Crow.Power = 1
+Bot1.Battlefield.Storm Crow.Toughness = 2
+Stack.Count = 0

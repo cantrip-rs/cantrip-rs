@@ -1,0 +1,48 @@
+# Mu Yanling, Celestial Wind, "-3: Return up to two target creatures to their owners' hands." One of Bot1's own and one
+# of Bot2's go back; a third target is refused, and so is a land.
+
+[Bot1 Deck]
+Mu Yanling, Celestial Wind
+Runeclaw Bear
+Forest
+Black Lotus x3
+Island x17
+
+[Bot2 Deck]
+Grizzly Bears
+Hill Giant
+Black Lotus x2
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Hand.Mu Yanling, Celestial Wind.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mu Yanling, Celestial Wind.Activate(Ability: Return up to two)
+! Bot1.Target(Bot1.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.Runeclaw Bear; Bot2.Battlefield.Grizzly Bears; Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Runeclaw Bear; Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mu Yanling, Celestial Wind.Counters.Loyalty = 2
+Bot1.Battlefield = Forest; Mu Yanling, Celestial Wind
+Bot2.Battlefield = Grizzly Bears
+Bot1.Hand = Island; Island; Runeclaw Bear
+Bot2.Hand = Hill Giant; Island; Island; Island; Island
+Stack.Count = 0

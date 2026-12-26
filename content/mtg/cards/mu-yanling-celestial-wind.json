@@ -1,0 +1,7 @@
+{
+  "name": "Mu Yanling, Celestial Wind",
+  "manaCost": "{4}{U}{U}",
+  "type": "Legendary Planeswalker — Yanling",
+  "loyalty": 5,
+  "oracleText": "+1: Until your next turn, up to one target creature gets -5/-0.\n−3: Return up to two target creatures to their owners' hands.\n−7: Creatures you control with flying get +5/+5 until end of turn."
+}
