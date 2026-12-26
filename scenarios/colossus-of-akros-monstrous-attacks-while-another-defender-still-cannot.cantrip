@@ -1,0 +1,69 @@
+# Colossus of Akros, monstrous since turn 1, attacks on turn 3 as though it didn't have defender. Bot1's Wall of Wood (0/3,
+# defender) is no part of that: it is refused as an attacker beside the Memnite.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Colossus of Akros
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Emerald
+Wall of Wood
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Colossus of Akros.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Colossus of Akros.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+! Bot1.Attack(Wall of Wood > Bot2)
+Bot1.Attack(Colossus of Akros > Bot2; Memnite > Bot2)
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Wall of Wood.Tapped = false
+Bot1.Battlefield.Colossus of Akros.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true

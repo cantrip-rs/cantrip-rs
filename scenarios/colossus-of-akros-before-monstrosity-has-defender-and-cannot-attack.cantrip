@@ -1,0 +1,91 @@
+# Colossus of Akros ({8}, 10/10 artifact creature, defender and indestructible): Bot1 plays a Forest on turn 1 and casts five moxes
+# (Sapphire, Jet, Ruby, Pearl, Emerald). Bot1's Memnite is drawn on turn 3 and cast with Mox Sapphire, so it can attack later.
+# Forests on turns 5 and 7 make eight sources; the Colossus is cast on turn 7 and paid exactly, the pool checked empty. On turn 9 Bot1
+# has a legal attacker (the Memnite), so the declare-attackers step opens; the Colossus is refused as an attacker (defender, not yet
+# monstrous) while the Memnite attacks unblocked (20 -> 19).
+
+[Bot1 Deck]
+Colossus of Akros
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Forest
+Memnite
+Forest x2
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Colossus of Akros.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Colossus of Akros.Keywords = Defender; Indestructible
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Attack(Colossus of Akros > Bot2)
+Bot1.Attack(Memnite > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Colossus of Akros.Monstrous = (absent)
+? Bot1.Battlefield.Colossus of Akros.Tapped = false
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Colossus of Akros.Power = 10
+Bot1.Battlefield.Colossus of Akros.Toughness = 10
+Bot1.Battlefield.Colossus of Akros.Keywords = Defender; Indestructible
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Mana =

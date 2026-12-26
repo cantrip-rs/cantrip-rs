@@ -1,0 +1,110 @@
+# Colossus of Akros: on turn 3 two lands and five moxes are seven sources, one short of {8}, so the cast is refused. On turn 5 the
+# third Forest makes eight; the Colossus is cast and paid exactly. On turn 7 nine sources are one short of {10} monstrosity, refused.
+# On turn 9 a fifth Forest makes ten; monstrosity is paid exactly (pool empty): it gets ten +1/+1 counters, is a 20/20 and has trample
+# as well as defender. It attacks as though it had no defender, and Bot2's Memnite (1/1) blocks: 1 damage is assigned to the Memnite
+# and 19 tramples over (20 -> 1).
+
+[Bot1 Deck]
+Colossus of Akros
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Forest
+Forest x4
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Colossus of Akros.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Colossus of Akros.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Colossus of Akros.Keywords = Defender; Indestructible
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Colossus of Akros.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Colossus of Akros.Monstrous = (absent)
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Colossus of Akros.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Colossus of Akros.Monstrous = true
+? Bot1.Battlefield.Colossus of Akros.Keywords = Defender; Indestructible; Trample
+Bot1.Attack(Colossus of Akros > Bot2)
+Bot2.Block(Memnite > Colossus of Akros)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 1
+Bot1.Battlefield.Colossus of Akros.Counters.PlusOnePlusOne = 10
+Bot1.Battlefield.Colossus of Akros.Power = 20
+Bot1.Battlefield.Colossus of Akros.Toughness = 20
+Bot1.Battlefield.Colossus of Akros.Keywords = Defender; Indestructible; Trample
+Bot1.Mana =
