@@ -1,0 +1,44 @@
+# Anchor to the Aether targets a creature (CR 115.1): Bot2's Narset, Parter of Veils is refused as its target, while Bot2's
+# Ornithopter beside her is a legal one and goes on top of Bot2's library.
+
+[Bot1 Deck]
+Black Lotus
+Anchor to the Aether
+Island x5
+Lightning Bolt
+Ornithopter
+Forest
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Narset, Parter of Veils
+Ornithopter
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Anchor to the Aether.Cast(Narset, Parter of Veils)
+Bot1.Hand.Anchor to the Aether.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | )
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Library.Top = Ornithopter
+Bot2.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 5
+Bot1.Library.Top = Ornithopter
