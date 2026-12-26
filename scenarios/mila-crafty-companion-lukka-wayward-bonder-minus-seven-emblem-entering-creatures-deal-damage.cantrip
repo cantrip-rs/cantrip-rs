@@ -1,0 +1,58 @@
+# Lukka, Wayward Bonder, "-7: You get an emblem with 'Whenever a creature you control enters, it deals damage equal to
+# its power to any target.'" Doubling Season makes him enter with 10 loyalty. Trained Armodon deals 3 to Bot2; Bot2's
+# own Llanowar Elves trigger nothing.
+
+[Bot1 Deck]
+Mila, Crafty Companion
+Doubling Season
+Black Lotus x5
+Trained Armodon
+Island x15
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Island x21
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mila, Crafty Companion.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lukka, Wayward Bonder.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trained Armodon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Lukka, Wayward Bonder.Counters.Loyalty = 3
+Bot1.Emblems.Count = 1
+Bot1.Life = 20
+Bot2.Life = 17
+Stack.Count = 0

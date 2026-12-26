@@ -1,0 +1,65 @@
+# Mila, Crafty Companion, "Whenever an opponent attacks one or more planeswalkers you control, put a loyalty counter on
+# each planeswalker you control." On turn 4 two creatures attack two of Bot1's three planeswalkers: one trigger, one
+# counter on each of the three, and then the damage. Bot2's own planeswalker gets nothing.
+
+[Bot1 Deck]
+Mila, Crafty Companion
+Liliana of the Veil
+Chandra, Acolyte of Flame
+Ajani, Caller of the Pride
+Black Lotus x4
+Island x15
+
+[Bot2 Deck]
+Raging Goblin
+Grizzly Bears
+Liliana, the Last Hope
+Black Lotus x3
+Island x17
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mila, Crafty Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra, Acolyte of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Liliana, the Last Hope.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Raging Goblin > Liliana of the Veil; Grizzly Bears > Chandra, Acolyte of Flame)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+Bot1.Battlefield.Chandra, Acolyte of Flame.Counters.Loyalty = 3
+Bot1.Battlefield.Ajani, Caller of the Pride.Counters.Loyalty = 5
+Bot2.Battlefield.Liliana, the Last Hope.Counters.Loyalty = 3
+Stack.Count = 0
