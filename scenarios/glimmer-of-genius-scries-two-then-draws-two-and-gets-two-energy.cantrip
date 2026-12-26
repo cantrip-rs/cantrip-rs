@@ -1,0 +1,50 @@
+# Glimmer of Genius {3}{U}: "Scry 2, then draw two cards. You get {E}{E}." The top two cards after the three turn draws are
+# Lightning Bolt and Counterspell; Bot1 keeps Counterspell on top and puts Bolt on the bottom, so the two draws take
+# Counterspell and Giant Growth (CR 701.22, 608.2c). Without the scry the draws would take Bolt and Counterspell.
+# Bot1 ends with exactly two energy counters (CR 107.14).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Glimmer of Genius
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Lightning Bolt
+Counterspell
+Giant Growth
+Swamp x9
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glimmer of Genius.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Counterspell | Lightning Bolt)
+
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Energy = 2
+Bot1.Hand.Count = 7
+Bot1.Hand = Counterspell; Giant Growth; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Glimmer of Genius
