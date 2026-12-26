@@ -1,0 +1,8 @@
+{
+  "name": "Sealock Monster",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Octopus",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "This creature can't attack unless defending player controls an Island.\n{5}{U}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, target land becomes an Island in addition to its other types."
+}

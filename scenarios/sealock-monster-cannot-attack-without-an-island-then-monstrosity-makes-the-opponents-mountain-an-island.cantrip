@@ -1,0 +1,80 @@
+# Sealock Monster ({3}{U}{U}, 5/5): "This creature can't attack unless defending player controls an Island." Monstrosity 3 costs
+# {5}{U}{U}. Its trigger: "When this creature becomes monstrous, target land becomes an Island in addition to its other types."
+# Bot1 casts Sealock on turn 1 with four Moxen and an Island. Bot2 has only Mountains, so Sealock's attack is refused on turn 3.
+# On turn 5 Bot1 has seven sources (four Moxen, three Islands) and pays Monstrosity 3: Sealock is 8/8 and monstrous, and its
+# trigger targets Bot2's Mountain, which becomes an Island. On turn 7 Sealock attacks Bot2 for eight, so Bot2 goes to 12.
+# Bot1's Memnite (cast for free on turn 1) can attack, so the attack is on offer on turn 3 and the refusal has a prompt to refuse;
+# Memnite stays home on every turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Sealock Monster
+Island
+Memnite
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sealock Monster.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Attack(Sealock Monster > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Sealock Monster.Activate
+Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Sealock Monster.Monstrous = true
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Sealock Monster > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot1.Battlefield.Sealock Monster.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Sealock Monster.Monstrous = true
+Bot1.Battlefield.Sealock Monster.Power = 8
+Bot1.Battlefield.Sealock Monster.Toughness = 8
