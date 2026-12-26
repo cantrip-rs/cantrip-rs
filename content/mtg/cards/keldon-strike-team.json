@@ -1,0 +1,8 @@
+{
+  "name": "Keldon Strike Team",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Kicker {1}{W} (You may pay an additional {1}{W} as you cast this spell.)\nWhen this creature enters, if it was kicked, create two 1/1 white Soldier creature tokens.\nAs long as this creature entered this turn, creatures you control have haste."
+}

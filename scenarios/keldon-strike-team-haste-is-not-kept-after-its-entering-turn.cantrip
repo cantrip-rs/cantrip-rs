@@ -1,0 +1,38 @@
+# Keldon Strike Team cast on turn 3 (Black Lotus for three red). Its static gives haste to creatures Bot1 controls only while Keldon
+# entered this turn (CR 611.3a). On turn 5 Keldon is an older permanent, so a Phyrexian Walker cast that turn has no haste and may not
+# attack. Bot2 has no creatures.
+
+[Bot1 Deck]
+Black Lotus
+Keldon Strike Team
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Keldon Strike Team.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Phyrexian Walker > Bot2)
+Bot1.Attack()
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Black Lotus

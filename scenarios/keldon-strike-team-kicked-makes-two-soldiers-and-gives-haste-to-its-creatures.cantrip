@@ -1,0 +1,44 @@
+# Keldon Strike Team cast with its kicker {1}{W}, five mana in all. Its enters trigger makes two 1/1 white Soldier tokens.
+# The Team entered this turn, so Bot1's creatures have haste and Bot2's Phyrexian Walker doesn't: the 3/1 Team and both
+# tokens attack at once for 5. On turn 4 the haste is gone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Keldon Strike Team
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Keldon Strike Team.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+? Bot1.Battlefield.Soldier Token#2.Power = 1
+? Bot1.Battlefield.Soldier Token#2.Toughness = 1
+? Bot1.Battlefield.Soldier Token#2.Colors = White
+? Bot1.Battlefield.Soldier Token#2.Subtypes = Soldier
+? Bot1.Battlefield.Soldier Token#2.Keywords = Haste
+? Bot2.Battlefield.Phyrexian Walker.Keywords = (absent)
+Bot1.Attack(Keldon Strike Team > Bot2; Soldier Token#1 > Bot2; Soldier Token#2 > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Keldon Strike Team.Keywords = (absent)
+Bot1.Battlefield.Soldier Token#1.Keywords = (absent)
