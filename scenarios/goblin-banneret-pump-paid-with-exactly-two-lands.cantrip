@@ -1,0 +1,33 @@
+# "{1}{R}: This creature gets +2/+0 until end of turn" (CR 611.2a, 602.2): on turn 3 a Mountain ({R}) and a Plains ({1}) pay exactly {1}{R}, so the
+# Banneret (1/1) is 3/1 when it attacks and deals 3 (Bot2 20 to 17).
+
+[Bot1 Deck]
+Mountain
+Goblin Banneret
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Banneret.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Goblin Banneret.Activate(Ability: {1}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Banneret.Power = 3
+Bot1.Attack(Goblin Banneret > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

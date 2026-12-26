@@ -1,0 +1,27 @@
+# Mentor (CR 702.134a): Goblin Banneret (power 1) attacks with an Ornithopter (power 0), and its mentor trigger puts a +1/+1 counter on
+# the Ornithopter, so it deals 1; the Banneret deals 1. Bot2 takes 2.
+
+[Bot1 Deck]
+Mountain
+Goblin Banneret
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Banneret.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Banneret > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Goblin Banneret.Counters.PlusOnePlusOne = (absent)

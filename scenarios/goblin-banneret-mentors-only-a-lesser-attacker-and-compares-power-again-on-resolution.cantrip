@@ -1,0 +1,54 @@
+# Mentor (CR 702.134a): "put a +1/+1 counter on target attacking creature with lesser power." On turn 3 Goblin Banneret (1/1) attacks with
+# Memnite (1/1), Phyrexian Walker and Ornithopter (0/2). The Memnite has the same power, not a lesser one, and is refused as the target;
+# Phyrexian Walker is chosen. In response Giant Growth makes Phyrexian Walker a 3/6, whose power is not less than its attacker's, so the
+# target is illegal when the ability resolves (CR 608.2b) and Phyrexian Walker gets no counter. On turn 5 the two attack again, Phyrexian
+# Walker has its printed power, and it gets one.
+
+[Bot1 Deck]
+Mox Ruby
+Goblin Banneret
+Mox Emerald
+Memnite
+Ornithopter
+Phyrexian Walker
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Life]
+Bot2: 100
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Banneret.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Banneret > Bot2; Memnite > Bot2; Phyrexian Walker > Bot2; Ornithopter > Bot2)
+! Bot1.Target(Memnite)
+Bot1.Target(Phyrexian Walker)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Banneret > Bot2; Phyrexian Walker > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

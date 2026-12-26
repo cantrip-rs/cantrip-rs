@@ -1,0 +1,40 @@
+# Goblin Banneret: "{1}{R}: This creature gets +2/+0 until end of turn." On turn 3 three white mana do not pay it (Mox Ruby has paid for a
+# Steel Wall). On turn 5 a red and a green one do, and the Banneret is a 3/1.
+
+[Bot1 Deck]
+Mox Ruby
+Goblin Banneret
+Black Lotus
+Steel Wall
+Mox Emerald
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Banneret.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Goblin Banneret.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Goblin Banneret.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Banneret.Power = 3
+? Bot1.Battlefield.Goblin Banneret.Toughness = 1
+
+[Expect]
+Turn = 5

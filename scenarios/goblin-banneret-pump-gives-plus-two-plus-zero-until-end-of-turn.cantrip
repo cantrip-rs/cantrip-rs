@@ -1,0 +1,35 @@
+# "{1}{R}: This creature gets +2/+0 until end of turn" (CR 611.2a): on turn 3 Black Lotus pays the cost and the Banneret (1/1) is 3/1
+# once the ability resolves, and it is 1/1 again on turn 5. Bot2 takes 3.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Goblin Banneret
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Banneret.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Goblin Banneret.Activate(Ability: {1}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Banneret.Power = 3
+? Bot1.Battlefield.Goblin Banneret.Toughness = 1
+Bot1.Attack(Goblin Banneret > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Goblin Banneret.Power = 1
+
+[Expect]
+Bot2.Life = 17
