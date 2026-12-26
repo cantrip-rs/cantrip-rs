@@ -1,0 +1,66 @@
+# Mystic Familiar has protection from black only: Bot2's red Shock deals 2 to it, and it lives as a 2/3. When Bot2 exiles the
+# graveyard the toughness is 2 again, with 2 damage marked, and it dies (CR 704.5g).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Pearl
+Mox Pearl
+Mystic Familiar
+Island
+Island x30
+
+[Bot2 Deck]
+Mountain
+Tormod's Crypt
+Shock
+Island x4
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Mystic Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Mystic Familiar)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mystic Familiar.Damage = 2
+? Bot1.Battlefield.Mystic Familiar.Power = 2
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Mystic Familiar = (absent)
+Bot1.Graveyard = Mystic Familiar
