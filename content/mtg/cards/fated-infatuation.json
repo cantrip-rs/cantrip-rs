@@ -1,0 +1,6 @@
+{
+  "name": "Fated Infatuation",
+  "manaCost": "{U}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Create a token that's a copy of target creature you control. If it's your turn, scry 2."
+}
