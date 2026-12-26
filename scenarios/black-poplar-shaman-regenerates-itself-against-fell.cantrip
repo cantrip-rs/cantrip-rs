@@ -1,0 +1,51 @@
+# Black Poplar Shaman ({2}{B}: Regenerate target Treefolk; the Shaman is a Treefolk): Bot2's Fell destroys the Shaman on turn 8. Bot1 pays
+# {2}{B} from three of its four Swamps and targets the Shaman itself, so the shield saves it: tapped, with no damage.
+
+[Bot1 Deck]
+Black Poplar Shaman
+Swamp x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Poplar Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Black Poplar Shaman)
+? Stack.Count = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Poplar Shaman.Activate(Bot1.Battlefield.Black Poplar Shaman)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Black Poplar Shaman.Tapped = true
+Bot1.Battlefield.Black Poplar Shaman.Damage = 0

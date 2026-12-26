@@ -1,0 +1,8 @@
+{
+  "name": "Black Poplar Shaman",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Treefolk Shaman",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}{B}: Regenerate target Treefolk."
+}
