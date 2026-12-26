@@ -1,0 +1,58 @@
+# Artificial Evolution changes Huatli's word Dinosaur to Bear (CR 612.2): the Bear is a legal target of the +2 and the Dinosaur is refused, and
+# the -7 (8 loyalty from Doubling Season, 9 after the +2 on it) pumps the Bear alone.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Huatli, Dinosaur Knight
+Doubling Season
+Raptor Companion
+Grizzly Bears
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Huatli, Dinosaur Knight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raptor Companion.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Huatli, Dinosaur Knight; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Bear)
+! Bot1.Battlefield.Huatli, Dinosaur Knight.Activate(Bot1.Battlefield.Raptor Companion; Ability: Put two)
+Bot1.Battlefield.Huatli, Dinosaur Knight.Activate(Grizzly Bears; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 6
+[T5 Bot1.Main1]
+Bot1.Battlefield.Huatli, Dinosaur Knight.Activate(Ability: get +4/+4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 10
+Bot1.Battlefield.Raptor Companion.Power = 3
+Bot1.Battlefield.Huatli, Dinosaur Knight.Counters.Loyalty = 3
