@@ -1,0 +1,30 @@
+# Aminatou, a planeswalker, is Bot1's commander and is cast from the command zone (CR 903.3a).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Aminatou, the Fateshifter
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Command.Aminatou, the Fateshifter.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Aminatou, the Fateshifter.Counters.Loyalty = 3
+Bot1.Command =

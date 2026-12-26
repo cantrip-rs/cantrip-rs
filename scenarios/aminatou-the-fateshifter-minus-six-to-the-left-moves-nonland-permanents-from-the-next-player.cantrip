@@ -1,0 +1,68 @@
+# -6 is refused at 5 loyalty. At 7, with left chosen, each player gains control of the nonland permanents of the next
+# player in turn order: Bot1 gets Bot2's Ornithopter, Bot2 Bot3's Shield Sphere and Bot3 Bot1's Memnite. Aminatou and
+# the lands stay, and the change lasts into the next turns (CR 101.4, 611.2a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Aminatou, the Fateshifter
+Memnite
+Plains x42
+
+[Bot2 Deck]
+Ornithopter
+Island x46
+
+[Bot3 Deck]
+Shield Sphere
+Island x46
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aminatou, the Fateshifter.Cast
+Bot1.Battlefield.Aminatou, the Fateshifter.Activate(Ability: Draw a card)
+Bot1.Choose(Plains)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Shield Sphere.Cast
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Aminatou, the Fateshifter.Activate(Ability: Draw a card)
+Bot1.Choose(Plains)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Aminatou, the Fateshifter.Activate(Ability: Choose left or right; Cost: short)
+Bot1.Battlefield.Aminatou, the Fateshifter.Activate(Ability: Draw a card)
+Bot1.Choose(Plains)
+[T10 Bot1.Main1]
+Bot1.Battlefield.Aminatou, the Fateshifter.Activate(Ability: Draw a card)
+Bot1.Choose(Plains)
+[T13 Bot1.Main1]
+Bot1.Battlefield.Aminatou, the Fateshifter.Activate(Ability: Choose left or right)
+Bot1.Accept
+[T13 Bot1.Main2]
+? Bot1.Battlefield.Aminatou, the Fateshifter.Counters.Loyalty = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Shield Sphere.Toughness = 6
+? Bot3.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot3.Battlefield.Shield Sphere = (absent)
+[T15 Bot3.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Shield Sphere.Toughness = 6
+Bot3.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Plains.Tapped = false
+Bot2.Battlefield.Island.Tapped = false
+Bot3.Battlefield.Island.Tapped = false

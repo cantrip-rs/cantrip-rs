@@ -1,0 +1,37 @@
+# -1 on a Goblin token Bot1 owns: the token is exiled, ceases to exist and does not return (CR 111.7, 111.8). The other
+# token stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Dragon Fodder
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Aminatou, the Fateshifter
+Plains x40
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aminatou, the Fateshifter.Cast
+Bot1.Battlefield.Aminatou, the Fateshifter.Activate(Bot1.Battlefield.Goblin Token#1; Ability: Exile another target)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Aminatou, the Fateshifter.Counters.Loyalty = 2
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Goblin Token#2 = (absent)
+Exile.Count = 0
