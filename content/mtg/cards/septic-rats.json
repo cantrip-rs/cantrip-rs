@@ -1,0 +1,11 @@
+{
+  "name": "Septic Rats",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Phyrexian Rat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhenever this creature attacks, if defending player is poisoned, it gets +1/+1 until end of turn.",
+  "keywords": [
+    "Infect"
+  ]
+}
