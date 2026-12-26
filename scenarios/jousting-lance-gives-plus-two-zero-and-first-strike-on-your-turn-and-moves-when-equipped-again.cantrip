@@ -1,0 +1,81 @@
+# Jousting Lance ({2}, Equip {3}) gives the equipped creature +2/+0, and first strike as long as it's its controller's turn.
+# Turn 3: Lotus, Forest and Plains pay the cast and the equip exactly. Memnite is 3/1 and attacks; Bot2's Memnite blocks and
+# dies without striking back (CR 702.7b). Turn 5: Elvish Mystic takes the Lance. Turn 6, Bot2's turn: the Mystic blocks the
+# second Memnite without first strike, and both die.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Jousting Lance
+Memnite
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Jousting Lance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jousting Lance.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite#1 > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Memnite.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Jousting Lance.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Elvish Mystic.Power = 3
+? Bot1.Battlefield.Elvish Mystic.Toughness = 1
+? Bot1.Battlefield.Elvish Mystic.Keywords = FirstStrike
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Elvish Mystic.Power = 3
+? Bot1.Battlefield.Elvish Mystic.Keywords = (absent)
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Elvish Mystic > Memnite)
+[T6 Bot2.Main2]
+? Bot2.Graveyard = Memnite; Memnite
+? Bot1.Battlefield.Elvish Mystic = (absent)
