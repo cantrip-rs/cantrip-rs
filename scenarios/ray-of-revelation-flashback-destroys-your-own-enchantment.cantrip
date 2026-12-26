@@ -1,0 +1,31 @@
+# Ray of Revelation, flashback {G}: discarded to Lion's Eye Diamond on turn 1 and cast from the graveyard, it destroys Bot1's own Crusade,
+# an enchantment whoever controls it.
+
+[Bot1 Deck]
+Ray of Revelation
+Lion's Eye Diamond
+Plains
+Mox Pearl
+Crusade
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crusade.Cast
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Green)
+Bot1.Graveyard.Ray of Revelation.Cast(Bot1.Battlefield.Crusade; Ability: Flashback)
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Ray of Revelation
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield = Plains; Mox Pearl

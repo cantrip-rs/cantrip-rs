@@ -1,0 +1,44 @@
+# Ray of Revelation, {1}{W}, on turn 3: with Mox Ruby and Mox Emerald (no white) it is not offered against Bot2's Crusade (wrong colour, CR
+# 601.2f-h). Mox Pearl is cast then, and Ray of Revelation is still refused against Bot2's Mox Pearl, an artifact and not an enchantment
+# (target filter, CR 115.1). The Crusade beside it is then a legal target, and is destroyed.
+
+[Bot1 Deck]
+Ray of Revelation
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Crusade
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Crusade.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Ray of Revelation.Cast(Bot2.Battlefield.Crusade; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Ray of Revelation.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Hand.Ray of Revelation.Cast(Bot2.Battlefield.Crusade)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Plains
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Ray of Revelation
+Bot2.Graveyard = Crusade

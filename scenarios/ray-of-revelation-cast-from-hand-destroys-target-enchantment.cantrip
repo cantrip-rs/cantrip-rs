@@ -1,0 +1,36 @@
+# Ray of Revelation, {1}{W} instant: destroy target enchantment (CR 701.8a). Mox Pearl (white) and Mox Ruby pay {1}{W} on turn 3 and
+# destroy Bot2's Crusade, which Bot2 cast on turn 2 with Mox Pearl and a Plains. Ray of Revelation goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Ray of Revelation
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Crusade
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Crusade.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ray of Revelation.Cast(Bot2.Battlefield.Crusade)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Crusade
+Bot1.Graveyard = Ray of Revelation
