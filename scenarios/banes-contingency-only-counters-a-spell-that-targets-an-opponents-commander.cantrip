@@ -1,0 +1,50 @@
+# Bane's Contingency asks for a commander its caster controls: Bot2's Giant Growth targets Bot2's own commander Isamaru, Hound of
+# Konda, so it is only countered: no scry and no draw, and Isamaru stays 2/2.
+
+[Format]
+Commander
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Bane's Contingency
+Island x4
+Mountain
+Swamp
+Forest
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Forest
+Giant Growth
+Island x37
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Isamaru, Hound of Konda)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bane's Contingency.Cast(Stack.Giant Growth)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot2.Graveyard = Giant Growth
+Bot1.Hand.Count = 5
+Bot1.Library.Top = Mountain

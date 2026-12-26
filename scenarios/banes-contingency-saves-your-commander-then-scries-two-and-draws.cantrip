@@ -1,0 +1,50 @@
+# Bane's Contingency on turn 2: Bot2's Lightning Bolt targets Isamaru, Hound of Konda, the commander Bot1 controls. The Bolt is
+# countered, Bot1 scries 2 (Swamp on top, Mountain to the bottom), then draws Swamp (CR 701.6a, 701.22a, 121.1).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Bane's Contingency
+Island x4
+Mountain
+Swamp
+Forest
+Island x30
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x38
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bane's Contingency.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | Mountain)
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Isamaru, Hound of Konda.Damage = 0
+Bot2.Graveyard = Lightning Bolt
+Bot1.Hand = Island; Island; Island; Island; Swamp
+Bot1.Library.Top = Forest
