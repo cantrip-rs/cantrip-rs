@@ -1,0 +1,57 @@
+# Feasting Hobbit (2/2, no Food) "can't be blocked by creatures with power less than its power" (Oracle): Bot2's Memnite (1/1) is
+# refused as a blocker on turn 3, so 2 damage goes through (Bot2 20 to 18). On turn 5 Bot2's Grizzly Bears (2/2, equal power) may block:
+# the Hobbit and the Bears trade.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Feasting Hobbit
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Grizzly Bears
+Forest
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Feasting Hobbit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Feasting Hobbit > Bot2)
+! Bot2.Block(Memnite > Feasting Hobbit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Feasting Hobbit > Bot2)
+! Bot2.Block(Memnite > Feasting Hobbit)
+Bot2.Block(Grizzly Bears > Feasting Hobbit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Feasting Hobbit
+Bot2.Graveyard = Grizzly Bears
