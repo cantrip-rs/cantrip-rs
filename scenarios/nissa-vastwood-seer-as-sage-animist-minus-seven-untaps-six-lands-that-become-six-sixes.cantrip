@@ -1,0 +1,49 @@
+# Turn 5, the -7 at six of Bot1's seven lands, for it can't take all seven, the 4/4s Nissa, Worldwaker made: they untap and become 6/6
+# Elementals, with no duration. The seventh, the Swamp that was played, is still only a land.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Nissa, Worldwaker
+Nissa, Vastwood Seer
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Nissa, Worldwaker.Cast(Ability: Without paying)
+Bot1.Hand.Nissa, Vastwood Seer.Cast(Ability: Without paying)
+Bot1.Decline
+Bot1.Battlefield.Nissa, Worldwaker.Activate(Ability: Untap up to four)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nissa, Worldwaker.Activate(Ability: Search your library)
+Bot1.Search(Swamp; Swamp; Swamp; Swamp; Swamp; Swamp)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Nissa, Sage Animist.Activate(Ability: Reveal the top card)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Nissa, Sage Animist.Activate(Ability: Untap up to six)
+! Bot1.Target(Bot1.Battlefield.Swamp#1; Bot1.Battlefield.Swamp#2; Bot1.Battlefield.Swamp#3; Bot1.Battlefield.Swamp#4; Bot1.Battlefield.Swamp#5; Bot1.Battlefield.Swamp#6; Bot1.Battlefield.Swamp#7)
+Bot1.Target(Bot1.Battlefield.Swamp#1; Bot1.Battlefield.Swamp#2; Bot1.Battlefield.Swamp#3; Bot1.Battlefield.Swamp#4; Bot1.Battlefield.Swamp#5; Bot1.Battlefield.Swamp#6)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Swamp#1.Tapped = false
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Swamp#1.Power = 6
+Bot1.Battlefield.Swamp#1.Toughness = 6
+Bot1.Battlefield.Swamp#1.Tapped = false
+Bot1.Battlefield.Swamp#6.Power = 6
+Bot1.Battlefield.Swamp#6.Types = Land; Creature
+Bot1.Battlefield.Swamp#6.Subtypes = Elemental; Swamp
+Bot1.Battlefield.Swamp#7.Types = Land
+Bot1.Battlefield.Nissa, Sage Animist = (absent)

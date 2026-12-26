@@ -1,0 +1,43 @@
+# The -7 at two lands only: a Swamp, and Dryad Arbor, already a creature. It "becomes a 6/6 Elemental creature. It's still a land", so it
+# keeps the types it has (CR 205.1b) and is a Dryad Elemental. A Swamp that was no target stays the 4/4 it was.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Nissa, Worldwaker
+Nissa, Vastwood Seer
+Dryad Arbor
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Nissa, Worldwaker.Cast(Ability: Without paying)
+Bot1.Hand.Nissa, Vastwood Seer.Cast(Ability: Without paying)
+Bot1.Decline
+Bot1.Battlefield.Nissa, Worldwaker.Activate(Ability: Untap up to four)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nissa, Worldwaker.Activate(Ability: Search your library)
+Bot1.Search(Swamp; Swamp; Swamp; Swamp; Swamp; Swamp)
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Nissa, Sage Animist.Activate(Ability: Reveal the top card)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Nissa, Sage Animist.Activate(Ability: Untap up to six)
+Bot1.Target(Bot1.Battlefield.Swamp#1; Bot1.Battlefield.Dryad Arbor)
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Power = 6
+Bot1.Battlefield.Dryad Arbor.Toughness = 6
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Elemental; Forest
+Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
+Bot1.Battlefield.Swamp#1.Power = 6
+Bot1.Battlefield.Swamp#2.Power = 4
