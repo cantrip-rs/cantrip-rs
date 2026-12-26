@@ -1,0 +1,56 @@
+# Koth of the Hammer, "+1: Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still
+# a land." The Mountain tapped for Koth is untapped and attacks on turn 3 for 4; a Forest is no legal target, Bot2's
+# Mountain is one, and when the turn ends the Mountain is only a land again.
+
+[Bot1 Deck]
+Koth of the Hammer
+Black Lotus
+Mountain
+Forest
+Island x19
+
+[Bot2 Deck]
+Mountain
+Island x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Koth of the Hammer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Koth of the Hammer.Activate(Bot1.Battlefield.Mountain; Ability: Untap target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Koth of the Hammer.Counters.Loyalty = 4
+? Bot1.Battlefield.Mountain.Tapped = false
+? Bot1.Battlefield.Mountain.Power = 4
+? Bot1.Battlefield.Mountain.Toughness = 4
+? Bot1.Battlefield.Mountain.Colors = Red
+? Bot1.Battlefield.Mountain.Types = Land; Creature
+? Bot1.Battlefield.Mountain.Subtypes = Elemental; Mountain
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mountain.Types = Land
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Koth of the Hammer.Activate(Bot1.Battlefield.Forest; Ability: Untap target)
+Bot1.Battlefield.Koth of the Hammer.Activate(Bot1.Battlefield.Mountain; Ability: Untap target)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mountain > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+Bot1.Battlefield.Koth of the Hammer.Activate(Bot2.Battlefield.Mountain; Ability: Untap target)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mountain.Power = 4
+? Bot1.Battlefield.Mountain.Types = Land
+
+[Expect]
+Bot1.Battlefield.Koth of the Hammer.Counters.Loyalty = 6
+Stack.Count = 0
