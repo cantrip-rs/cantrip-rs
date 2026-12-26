@@ -1,0 +1,8 @@
+{
+  "name": "Telim'Tor",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)\nWhenever Telim'Tor attacks, all attacking creatures with flanking get +1/+1 until end of turn."
+}
