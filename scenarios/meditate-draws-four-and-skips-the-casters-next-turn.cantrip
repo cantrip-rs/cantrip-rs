@@ -1,0 +1,31 @@
+# Meditate: "Draw four cards. You skip your next turn." Bot1 casts it in Bot2's turn 2: five cards become nine. Bot1's
+# turn is skipped, so turn 3 is Bot2's as well, and Bot1 draws again only in turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Meditate
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Meditate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 9
+? Bot1.TurnsToSkip = 1
+[T3 Bot2.Main1]
+? Bot1.Hand.Count = 9
+? Bot1.TurnsToSkip = (absent)
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 10

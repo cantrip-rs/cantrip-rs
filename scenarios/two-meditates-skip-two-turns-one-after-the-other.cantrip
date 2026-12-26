@@ -1,0 +1,36 @@
+# Two skips of a turn are used one after the other (CR 614.10a): after two Meditates in turn 2, turns 3 and 4 are
+# Bot2's as well and turn 5 is Bot1's.
+
+[Bot1 Deck]
+Black Lotus x2
+Meditate x2
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Meditate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Meditate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.TurnsToSkip = 2
+[T3 Bot2.Main1]
+? Bot1.TurnsToSkip = 1
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot1

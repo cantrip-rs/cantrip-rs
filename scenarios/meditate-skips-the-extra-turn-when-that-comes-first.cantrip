@@ -1,0 +1,40 @@
+# "Your next turn" is the next one Bot1 would begin (CR 614.10a), here the extra turn of the Time Warp cast after
+# Meditate. That turn is skipped and used up the skip: with three players turns 2, 3 and 4 are Bot2's, Bot3's and
+# Bot1's.
+
+[Bot1 Deck]
+Black Lotus x3
+Meditate
+Time Warp
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Meditate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Time Warp.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.TurnsToSkip = 1
+[T2 Bot2.Main1]
+? Bot1.TurnsToSkip = (absent)
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot1

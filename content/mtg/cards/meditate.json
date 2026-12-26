@@ -1,0 +1,6 @@
+{
+  "name": "Meditate",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Draw four cards. You skip your next turn."
+}
