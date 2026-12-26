@@ -1,0 +1,58 @@
+# Fortune Thief face down protects nobody; turned face up for {R}{R} with Lightning Bolt on the stack at Bot1, who is at
+# 3 life (turning it up uses no stack, CR 116.2b), the Bolt leaves Bot1 at 1, and so does Skullcrack, whose damage can't
+# be prevented: this is no prevention (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Fortune Thief
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Mox Ruby
+Skullcrack
+Mountain
+Mountain x20
+
+[Life]
+Bot1: 3
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Fortune Thief.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Skullcrack.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 1
+Bot1.Status = (absent)
+Bot1.Battlefield.Fortune Thief.Power = 0
+Bot1.Battlefield.Fortune Thief.Toughness = 1
