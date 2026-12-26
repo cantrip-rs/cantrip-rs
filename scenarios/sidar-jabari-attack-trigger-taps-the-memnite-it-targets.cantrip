@@ -1,0 +1,59 @@
+# "Whenever Sidar Jabari attacks, tap target creature defending player controls" (CR 508.1, 603.2, 115.1). Sidar Jabari (2/2, flanking)
+# attacks on turn 3 with Balduvian Bears and a Memnite of Bot2 to choose from. The Memnite is chosen: it becomes tapped and the Bears stay untapped, so
+# neither the first nor the largest creature is taken for it. Sidar is not blocked and deals 2 (20 -> 18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Sidar Jabari
+Plains x14
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Memnite
+Balduvian Bears
+Forest x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sidar Jabari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sidar Jabari > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Balduvian Bears.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Life = 18
