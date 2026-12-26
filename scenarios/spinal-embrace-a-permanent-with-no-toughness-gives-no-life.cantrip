@@ -1,0 +1,40 @@
+# Bot1 turns the stolen Phyrexian Walker into a land with Imprisoned in the Moon. The end step's ability sacrifices it all the same, and a
+# permanent with no toughness gives no life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Spinal Embrace
+Imprisoned in the Moon
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spinal Embrace.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imprisoned in the Moon.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Toughness = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 0
+Bot2.Graveyard = Phyrexian Walker

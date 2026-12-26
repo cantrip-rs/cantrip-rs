@@ -1,0 +1,42 @@
+# Bot1 gives the stolen Phyrexian Walker back to Bot2 with Harmless Offering before the end step. Bot1 can't sacrifice what Bot2 controls
+# (CR 701.21a), so it stays and Bot1 gains no life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Spinal Embrace
+Harmless Offering
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spinal Embrace.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Phyrexian Walker
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Phyrexian Walker
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield = Phyrexian Walker

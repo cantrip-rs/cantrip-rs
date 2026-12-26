@@ -1,0 +1,41 @@
+# The control has no duration: with the end step's sacrifice countered by Stifle, Bot1 gains no life and still has Phyrexian Walker on the
+# turns after.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Spinal Embrace
+Stifle
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spinal Embrace.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Sapphire; Phyrexian Walker
+[T3 Bot1.End]
+? Stack = Spinal Embrace
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stifle.Cast(Stack.Spinal Embrace)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Mox Sapphire; Phyrexian Walker

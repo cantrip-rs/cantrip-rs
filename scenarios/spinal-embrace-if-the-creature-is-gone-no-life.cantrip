@@ -1,0 +1,47 @@
+# Bot2 returns the stolen Hill Giant to its owner's hand before the end step: there is nothing to sacrifice and "if you do" gains no life.
+# Mox Sapphire is no legal target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Spinal Embrace
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Hill Giant
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Spinal Embrace.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Hand.Spinal Embrace.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Hill Giant
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Mox Sapphire
+Bot2.Graveyard = Unsummon; Black Lotus
