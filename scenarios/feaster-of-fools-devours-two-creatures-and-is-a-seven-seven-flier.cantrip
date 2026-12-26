@@ -1,0 +1,65 @@
+# Feaster of Fools devour 2 (CR 702.82a): Bot1 sacrifices Llanowar Elves and Grizzly Bears, so it enters with four +1/+1 counters
+# (7/7). Paid with {4}{B}{B} from the pool: Black Lotus (BBB), Forest, Mox Emerald and Mox Ruby, six mana. Flying (CR 702.9): on turn 5
+# Bot2's Memnite, a ground creature, is refused as a blocker, so 7 damage goes through (Bot2 20 to 13).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Feaster of Fools
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Feaster of Fools.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Llanowar Elves; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Feaster of Fools > Bot2)
+! Bot2.Block(Memnite > Feaster of Fools)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Feaster of Fools.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Feaster of Fools.Power = 7
+Bot1.Battlefield.Feaster of Fools.Toughness = 7
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Life = 13

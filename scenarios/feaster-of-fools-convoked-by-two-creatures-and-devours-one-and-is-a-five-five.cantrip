@@ -1,0 +1,54 @@
+# Feaster of Fools with convoke (Oracle): Llanowar Elves and Grizzly Bears are tapped to pay {1} each, so the pool pays only {2}{B}{B}:
+# Black Lotus (BBB) and Forest (G). Both creatures convoked it, and Bot1 then devours only Grizzly Bears (the ruling of 2019-06-14 lets
+# it devour a creature that convoked it). It enters with two +1/+1 counters (5/5). Llanowar Elves stays on the battlefield, tapped.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Feaster of Fools
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Feaster of Fools.Cast(Convoke: Llanowar Elves, Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Feaster of Fools.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Feaster of Fools.Power = 5
+Bot1.Battlefield.Feaster of Fools.Toughness = 5
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Llanowar Elves.Tapped = true
