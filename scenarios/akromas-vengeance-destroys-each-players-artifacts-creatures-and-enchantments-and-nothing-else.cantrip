@@ -1,0 +1,70 @@
+# Akroma's Vengeance (CR 701.8a) destroys every artifact, creature and enchantment, its controller's included: Bot1 loses four
+# Gleemox and Memnite, Bot2 loses Glorious Anthem, Savannah Lions and four Gleemox. Both players' lands and Bot1's planeswalker
+# Teferi, Time Raveler stay.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Teferi, Time Raveler
+Akroma's Vengeance
+Plains
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Glorious Anthem
+Savannah Lions
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Teferi, Time Raveler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot2.Battlefield = Plains; Gleemox; Gleemox; Gleemox; Gleemox; Glorious Anthem; Savannah Lions
+Bot1.Hand.Akroma's Vengeance.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Plains; Teferi, Time Raveler
+Bot2.Battlefield = Plains
+Bot1.Graveyard.Count = 6
+Bot2.Graveyard.Count = 6
