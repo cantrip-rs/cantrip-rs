@@ -3138,6 +3138,16 @@ pub fn create_a_saproling(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
+/// A 1/1 green Tyranid creature token (CR 111.4, 205.3m). Termagant Swarm and Tervigon create this exact token; Old One Eye's
+/// own 5/5 Tyranid is a different token and stays in its card file.
+pub static TYRANID: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Creature]),
+    colors: Some(ColorSet(16)),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Tyranid)
+};
+
 /// A 1/1 white Citizen creature token (CR 111). Icatian Crier and Icatian Town create this exact token.
 pub static CITIZEN_1_1_WHITE: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Creature]),
