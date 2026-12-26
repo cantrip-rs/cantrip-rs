@@ -1,0 +1,35 @@
+# Desperate Ravings, {1}{R}: with Mox Sapphire, Island and a second Island on the battlefield there are three mana but no red, so the
+# cast is not offered (CR 601.2f-h). Mountain stays in hand, so no red source is on the battlefield. Desperate Ravings stays in hand.
+
+[Bot1 Deck]
+Desperate Ravings
+Mountain
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Desperate Ravings.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Desperate Ravings.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Island; Island
+Bot1.Graveyard.Count = 0

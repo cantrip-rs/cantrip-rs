@@ -1,0 +1,32 @@
+# Desperate Ravings, {1}{R} instant: cast from hand on turn 1 with Mox Sapphire and Mountain. It draws the Memnite and the Ornithopter, then
+# discards one of the six cards then in hand at random (CR 121.1, 701.9b): the die picks the sixth, the Ornithopter just drawn. All of it
+# happens as the spell resolves (its ruling of 2016-06-08). The spell itself goes to the graveyard, not to exile.
+
+[Bot1 Deck]
+Desperate Ravings
+Mountain
+Mox Sapphire
+Island x4
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+6
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Desperate Ravings.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Island; Island; Memnite
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard = Desperate Ravings; Ornithopter
