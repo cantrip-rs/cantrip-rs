@@ -1,0 +1,52 @@
+# Keldon Vandals: "Echo {2}{R}." Cast on turn 1 with Mountain, Mox Ruby and Mox Jet; its enters trigger destroys Mox Pearl (the target artifact).
+# At Bot1's turn 3 upkeep Mountain and Mox Jet (two mana) are refused; Mox Ruby makes the echo {2}{R} payable and the Vandals stay as a 4/1.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Keldon Vandals
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Keldon Vandals.Cast
+Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Keldon Vandals.Power = 4
+Bot1.Battlefield.Mox Pearl = (absent)
