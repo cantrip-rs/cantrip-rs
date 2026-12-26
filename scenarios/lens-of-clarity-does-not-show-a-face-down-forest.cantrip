@@ -1,0 +1,57 @@
+# Lens of Clarity: "face-down creatures you don't control". Bot2's Yedora, Grave Gardener returns the dead Memnite face down as a
+# Forest land. That is no creature, so Bot1 may not look at it, while Bot1 sees the face-down Spined Basher next to it.
+
+[Bot1 Deck]
+Lens of Clarity
+Mox Jet
+Mox Ruby
+Shock
+Swamp x16
+
+[Bot2 Deck]
+Yedora, Grave Gardener
+Memnite
+Spined Basher
+Black Lotus
+Black Lotus
+Black Lotus
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lens of Clarity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Yedora, Grave Gardener.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot2.Battlefield..FaceDownName = Memnite
+? Bot2.Battlefield..Types = Land
+? Bot1.Sees.Bot2.FaceDown =
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Spined Basher.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.#1.FaceDownName = Memnite
+Bot1.Sees.Bot2.FaceDown = Spined Basher

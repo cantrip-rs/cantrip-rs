@@ -1,0 +1,6 @@
+{
+  "name": "Lens of Clarity",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "You may look at the top card of your library and at face-down creatures you don't control any time."
+}
