@@ -1,0 +1,55 @@
+# Clay Golem with Barbarian Class: the roll in its cost is a roll like any other, so two d8 are rolled, 2 and 7, and the
+# lower is ignored (CR 706.6). X is 7: the Golem becomes an 11/11.
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Dice]
+2; 7
+
+[Bot1 Deck]
+Clay Golem
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Barbarian Class
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barbarian Class.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clay Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Clay Golem.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Barbarian Class)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Clay Golem.Counters.PlusOnePlusOne = 7
+Bot1.Battlefield.Clay Golem.Power = 11
+Bot1.Battlefield = Clay Golem; Mox Ruby; Mox Ruby

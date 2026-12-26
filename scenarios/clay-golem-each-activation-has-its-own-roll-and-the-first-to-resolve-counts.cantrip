@@ -1,0 +1,59 @@
+# Clay Golem's ability is activated twice: the first roll is 6, the second, in response, 2. The second resolves first and
+# puts two counters on the Golem; the first then does nothing (CR 701.37a), whatever its roll.
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Dice]
+6; 2
+
+[Bot1 Deck]
+Clay Golem
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clay Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Clay Golem.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Clay Golem.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clay Golem.Power = 6
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Clay Golem.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield = Clay Golem

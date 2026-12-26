@@ -1,0 +1,77 @@
+# Clay Golem (4/4, {6}, Roll a d8: Monstrosity X, where X is the result). Five mana are refused, one short;
+# six are paid and the d8 is rolled as part of the cost: 5. The Golem becomes a 9/9, and its trigger destroys the
+# permanent Bot1 chooses, Mox Jet. Activated again it wants its cost again, a roll too (3), but puts no counter on a
+# monstrous Golem, and nothing triggers.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Dice]
+5; 3
+
+[Bot1 Deck]
+Clay Golem
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clay Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Clay Golem.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Clay Golem.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.DiceRolled = d8: 5
+? Bot1.Battlefield.Clay Golem.Power = 9
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Clay Golem; Mox Ruby; Mox Pearl; Mox Emerald
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Clay Golem.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = d8: 5; d8: 3
+? Stack.Count = 0
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Clay Golem.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Clay Golem.Toughness = 9
+Bot1.Battlefield.Clay Golem.Monstrous = true
+Bot1.Battlefield = Clay Golem; Mox Ruby; Mox Pearl; Mox Emerald
