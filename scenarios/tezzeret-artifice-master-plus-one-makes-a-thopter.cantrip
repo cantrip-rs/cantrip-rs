@@ -1,0 +1,27 @@
+# "+1: Create a 1/1 colorless Thopter artifact creature token with flying." Tezzeret goes to 6 loyalty.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Artifice Master
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Artifice Master.Cast
+Bot1.Battlefield.Tezzeret, Artifice Master.Activate(Ability: Thopter)
+
+[Expect]
+Bot1.Battlefield.Tezzeret, Artifice Master.Counters.Loyalty = 6
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Thopter Token.Toughness = 1
+Bot1.Battlefield.Thopter Token.Types = Artifact; Creature
+Bot1.Battlefield.Thopter Token.Colors = (absent)
+Bot1.Battlefield.Thopter Token.Keywords = Flying

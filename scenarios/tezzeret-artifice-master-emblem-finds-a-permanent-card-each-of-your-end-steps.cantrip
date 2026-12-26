@@ -1,0 +1,58 @@
+# "−9: You get an emblem with "At the beginning of your end step, search your library for a permanent card, put it onto the battlefield, then
+# shuffle."" Refused at 8 loyalty on turn 7 (5, then three +1s); Teyo, Lightshield Expert's counter makes 9 and it is used at exactly its cost.
+# That end step Bot1 finds Howling Mine, not the instant. In Bot2's end step nothing triggers. On turn 9 Bot1 finds Grizzly Bears.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Tezzeret, Artifice Master
+Black Lotus
+Teyo, Lightshield Expert
+Island x5
+Lightning Bolt
+Grizzly Bears
+Howling Mine
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tezzeret, Artifice Master.Cast
+Bot1.Battlefield.Tezzeret, Artifice Master.Activate(Ability: Thopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tezzeret, Artifice Master.Activate(Ability: Thopter)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tezzeret, Artifice Master.Activate(Ability: Thopter)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Tezzeret, Artifice Master.Counters.Loyalty = 8
+! Bot1.Battlefield.Tezzeret, Artifice Master.Activate(Ability: emblem; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Tezzeret, Artifice Master)
+Bot1.Battlefield.Tezzeret, Artifice Master.Activate(Ability: emblem)
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Howling Mine)
+? Bot1.Battlefield.Howling Mine.Tapped = false
+? Bot1.Shuffles = 1
+[T8 Bot2.End]
+? Stack.Count = 0
+[T9 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Emblems.Count = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Searches = 2
+Bot1.Battlefield.Tezzeret, Artifice Master = (absent)

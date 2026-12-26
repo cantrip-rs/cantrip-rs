@@ -1,0 +1,7 @@
+{
+  "name": "Tezzeret, Artifice Master",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Planeswalker — Tezzeret",
+  "loyalty": 5,
+  "oracleText": "+1: Create a 1/1 colorless Thopter artifact creature token with flying.\n0: Draw a card. If you control three or more artifacts, draw two cards instead.\n−9: You get an emblem with \"At the beginning of your end step, search your library for a permanent card, put it onto the battlefield, then shuffle.\""
+}
