@@ -1,0 +1,5 @@
+{
+  "name": "Lonely Sandbar",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {U}.\nCycling {U} ({U}, Discard this card: Draw a card.)"
+}
