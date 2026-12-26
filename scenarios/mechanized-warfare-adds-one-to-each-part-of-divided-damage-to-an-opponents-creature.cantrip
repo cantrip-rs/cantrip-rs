@@ -1,0 +1,47 @@
+# Mechanized Warfare adds 1 for each opponent and each permanent an opponent controls: Arc Trail deals 2 to Bot2 and 1 to Bot2's
+# Phyrexian Walker (0/3), so 3 and 2. On turn 5 a second Arc Trail deals its 1 to Bot1's own Phyrexian Walker unchanged.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mechanized Warfare
+Arc Trail x2
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mechanized Warfare.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arc Trail.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot2.Battlefield.Phyrexian Walker.Damage = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arc Trail.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Phyrexian Walker.Damage = 1
