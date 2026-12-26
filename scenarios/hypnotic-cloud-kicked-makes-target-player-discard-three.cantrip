@@ -1,0 +1,40 @@
+# Hypnotic Cloud cast with its kicker {4}, six mana in all, with Bot2 as the target player. Bot2 played an Island on turn 2,
+# so it holds seven cards. It discards three of them, not one and not four, and keeps four.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Hypnotic Cloud
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hypnotic Cloud.Cast(Kicked: 1; Bot2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot2.Choose(Island; Island; Island)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Hypnotic Cloud; Black Lotus
+Bot2.Hand.Count = 4
+Bot2.Graveyard.Count = 3

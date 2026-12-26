@@ -1,0 +1,34 @@
+# Hypnotic Cloud {1}{B} with five mana, one short of its kicker {4}, so the kicked cast can't be paid. Cast unkicked from the
+# same pool with its caster as the target player: Bot1 discards one card, and Bot2 keeps its hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Hypnotic Cloud
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hypnotic Cloud.Cast(Kicked: 1; Bot1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Hypnotic Cloud.Cast(Bot1)
+Bot1.Pass
+? Bot1.Mana = {U}{U}{U}
+Bot2.Pass
+Bot1.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Hypnotic Cloud; Island; Black Lotus
+Bot2.Hand.Count = 7
