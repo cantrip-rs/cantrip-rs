@@ -1,0 +1,80 @@
+# Polukranos divides 3 damage: 2 to Hill Giant and 1 to Ancient Crab (1/5). Bot1 returns Hill Giant to hand with Unsummon in
+# response: its share is lost and isn't divided again (CR 608.2b), and only the Crab, dealt 1, strikes back.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 5; maximum 30
+
+[Bot1 Deck]
+Polukranos, World Eater
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Hill Giant
+Ancient Crab
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancient Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Polukranos, World Eater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Polukranos, World Eater.Activate(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide(Bot2.Battlefield.Hill Giant: 2; Bot2.Battlefield.Ancient Crab: 1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Battlefield.Hill Giant = (absent)
+Bot2.Battlefield.Ancient Crab.Damage = 1
+Bot1.Battlefield.Polukranos, World Eater.Damage = 1

@@ -1,0 +1,74 @@
+# Polukranos: with three Moxen, none green, X = 1 is refused for its colour. With a Mox Emerald X = 1 is paid, three mana.
+# Its one damage can't be divided between two creatures (each must be dealt at least 1, CR 601.2d). Hill Giant is dealt it
+# and deals 3 back; Memnite has no part in it.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Polukranos, World Eater
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Polukranos, World Eater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Polukranos, World Eater.Activate(X: 1; Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Polukranos, World Eater.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Divide(Bot2.Battlefield.Hill Giant: 1; Bot2.Battlefield.Memnite: 1)
+Bot1.Divide(Bot2.Battlefield.Hill Giant: 1)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 1
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Polukranos, World Eater.Damage = 3
+Bot1.Battlefield.Polukranos, World Eater.Counters.PlusOnePlusOne = 1

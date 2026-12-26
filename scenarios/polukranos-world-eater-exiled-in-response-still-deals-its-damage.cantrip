@@ -1,0 +1,75 @@
+# Polukranos is exiled with Swords to Plowshares in response to its trigger (Bot1 gains 8, its power). It still deals the 3
+# damage as it last was on the battlefield (CR 608.2h, 113.7a): Hill Giant is dealt 2 and Ornithopter 1. There is no
+# Polukranos for them to strike.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Polukranos, World Eater
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Polukranos, World Eater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Polukranos, World Eater.Activate(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide(Bot2.Battlefield.Hill Giant: 2; Bot2.Battlefield.Ornithopter: 1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Polukranos, World Eater)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Polukranos, World Eater = (absent)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Life = 28
+Bot2.Life = 20
+Bot2.Battlefield.Hill Giant.Damage = 2
+Bot2.Battlefield.Ornithopter.Damage = 1
