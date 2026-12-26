@@ -573,6 +573,21 @@ pub const ALL_COMBAT_DAMAGE_TO_THIS: PreventionDef = PreventionDef {
     then: None,
 };
 
+/// "Prevent all noncombat damage that would be dealt to other creatures you control" (CR 615.1, 604.1): whatever its source; damage to
+/// the permanent itself, to its controller and to others' creatures is not prevented. Crystal Barricade and Tajic, Legion's Edge print it.
+pub const ALL_NONCOMBAT_DAMAGE_TO_YOUR_OTHER_CREATURES: PreventionDef = PreventionDef {
+    hint: "prevents all noncombat damage that would be dealt to other creatures you control",
+    applies: noncombat_damage_to_your_other_creatures,
+    amount: PreventionAmount::All,
+    then: None,
+};
+
+fn noncombat_damage_to_your_other_creatures(q: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
+    !d.combat
+        && matches!(d.target, Target::Object(id)
+            if id != asker.source && q.is_on_battlefield(id) && q.controller(id) == asker.controller && q.chars(id).is(CardType::Creature))
+}
+
 /// "Prevent all damage that would be dealt to this creature": Cho-Manno, Revolutionary, Dawn Elemental, King T'Challa's Black Panther
 /// and The Girl in the Fireplace's Human Noble print it.
 pub const ALL_DAMAGE_TO_THIS: PreventionDef = PreventionDef {
