@@ -1,0 +1,44 @@
+# "Whenever Shisato deals combat damage to a player, that player skips their next untap step." Sakura-Tribe Elder, a
+# Snake Shaman, is sacrificed in turn 3 (Memnite can't be chosen) and Shisato hits Bot2. The Swamp Bot2 tapped in turn
+# 2 is still tapped in turn 4 and untaps in turn 6.
+
+[Bot1 Deck]
+Black Lotus x2
+Shisato, Whispering Hunter
+Sakura-Tribe Elder
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shisato, Whispering Hunter.Cast
+Bot1.Hand.Sakura-Tribe Elder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Sakura-Tribe Elder)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shisato, Whispering Hunter > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot2.UntapStepsToSkip = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Swamp.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Swamp.Tapped = false

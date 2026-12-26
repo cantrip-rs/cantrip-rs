@@ -1,0 +1,8 @@
+{
+  "name": "Shisato, Whispering Hunter",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Creature — Snake Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your upkeep, sacrifice a Snake.\nWhenever Shisato deals combat damage to a player, that player skips their next untap step."
+}

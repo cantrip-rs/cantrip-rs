@@ -1,0 +1,32 @@
+# Shisato, Whispering Hunter: "At the beginning of your upkeep, sacrifice a Snake." Memnite is no Snake, so Shisato is
+# the only permanent that can be sacrificed. Nothing happens in Bot2's upkeep of turn 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Shisato, Whispering Hunter
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shisato, Whispering Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 3
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Memnite; Mox Jet
+Bot1.Graveyard = Shisato, Whispering Hunter; Black Lotus

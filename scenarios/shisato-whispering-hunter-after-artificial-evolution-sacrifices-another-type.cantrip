@@ -1,0 +1,42 @@
+# Artificial Evolution changes "Snake" to "Construct" in Shisato's type line and rules text (CR 612.1). In turn 3 Bot1
+# must sacrifice a Construct: Memnite or Shisato itself. Sakura-Tribe Elder is still a Snake and can't be chosen.
+
+[Bot1 Deck]
+Black Lotus x2
+Shisato, Whispering Hunter
+Sakura-Tribe Elder
+Memnite
+Mox Sapphire
+Artificial Evolution
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shisato, Whispering Hunter.Cast
+Bot1.Hand.Sakura-Tribe Elder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Shisato, Whispering Hunter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Snake)
+Bot1.Modes(Construct)
+? Bot1.Battlefield.Shisato, Whispering Hunter.Subtypes = Construct; Warrior
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Sakura-Tribe Elder)
+Bot1.Choose(Memnite)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Sakura-Tribe Elder; Shisato, Whispering Hunter
