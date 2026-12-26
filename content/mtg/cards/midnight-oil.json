@@ -1,0 +1,6 @@
+{
+  "name": "Midnight Oil",
+  "manaCost": "{2}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "This enchantment enters with seven hour counters on it.\nAt the beginning of your draw step, draw an additional card and remove two hour counters from this enchantment.\nYour maximum hand size is equal to the number of hour counters on this enchantment.\nWhenever you discard a card, you lose 1 life."
+}

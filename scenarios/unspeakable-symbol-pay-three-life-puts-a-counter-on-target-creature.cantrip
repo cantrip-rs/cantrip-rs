@@ -1,0 +1,49 @@
+# Unspeakable Symbol: "Pay 3 life: Put a +1/+1 counter on target creature." (CR 118.3, 602.2, 122.1.) Bot1 casts Symbol on turn 1 for
+# {1}{B}{B} off Black Lotus (BBB). Bot2 casts Grizzly Bears on turn 2 (Mox Emerald and a Forest). On turn 3 Bot1 pays 3 life
+# (20 -> 17) and targets Bot2's Bears: the counter lands on it (3/3), and Bot1's life drops by exactly 3.
+
+[Bot1 Deck]
+Black Lotus
+Unspeakable Symbol
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Unspeakable Symbol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Unspeakable Symbol.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Unspeakable Symbol.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Unspeakable Symbol.Types = Enchantment
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Grizzly Bears.Power = 3
+Bot2.Battlefield.Grizzly Bears.Toughness = 3

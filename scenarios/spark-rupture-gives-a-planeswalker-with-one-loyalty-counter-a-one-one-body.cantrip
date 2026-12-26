@@ -1,0 +1,49 @@
+# Spark Rupture (CR 613): the "one or more loyalty counters" condition. Bot1 casts Ajani, Caller of the Pride on turn 1 with
+# Black Lotus (Ajani enters with 4 loyalty counters). On turn 3 Bot1 uses Ajani's -3 on Memnite (Ajani drops to 1, CR 606.4), then
+# casts Spark Rupture. Ajani is a planeswalker with exactly one loyalty counter, so it is a creature with power and toughness each
+# equal to 1 (CR 613.4b), and it is no longer a planeswalker (CR 205.1a). This kills a mutant that tests "> 1" instead of "> 0" on the loyalty count.
+# The deck is in order: the opening hand is its first seven cards. Plains#N is the Nth Plains (Plains#1 is the first one).
+
+[Bot1 Deck]
+Black Lotus
+Ajani, Caller of the Pride
+Memnite
+Spark Rupture
+Plains
+Plains
+Mox Pearl
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Bot1.Battlefield.Memnite; Ability: Target creature gains flying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani, Caller of the Pride.Counters.Loyalty = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Spark Rupture.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani, Caller of the Pride.Counters.Loyalty = 1
+? Bot1.Battlefield.Ajani, Caller of the Pride.Power = 1
+? Bot1.Battlefield.Ajani, Caller of the Pride.Toughness = 1
+? Bot1.Battlefield.Ajani, Caller of the Pride.Types = Creature
+? Bot1.Battlefield.Spark Rupture.Types = Enchantment

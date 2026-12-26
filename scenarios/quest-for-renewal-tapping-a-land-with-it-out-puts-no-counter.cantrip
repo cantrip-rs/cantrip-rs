@@ -1,0 +1,48 @@
+# Quest for Renewal: the trigger is for "a creature you control becomes tapped" only (CR 603.2, 701.26a). With the enchantment out on
+# turn 5, Bot1 taps a Forest for mana: a land is not a creature, so nothing triggers and no quest counter is put on it. Then
+# Bot1 plays an Island, which only works if no may-prompt is waiting.
+
+[Bot1 Deck]
+Forest
+Forest
+Quest for Renewal
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Quest for Renewal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Quest for Renewal.Counters.Quest = (absent)
+Bot1.Battlefield.Island.Types = Land

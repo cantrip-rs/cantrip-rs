@@ -1,0 +1,51 @@
+# At the beginning of Bot1's draw step on turn 5, Midnight Oil draws an additional card and removes two of its seven hour
+# counters (CR 603.2, 121.1). Bot1 has three cards in hand after turn 3 and draws two on turn 5, so five cards.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Midnight Oil
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Midnight Oil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Bot1.Hand.Count = 3
+[T5 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Midnight Oil.Counters.Hour = 5
+? Bot1.Hand.Count = 5
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Midnight Oil.Counters.Hour = 5
+Bot1.Hand.Count = 5

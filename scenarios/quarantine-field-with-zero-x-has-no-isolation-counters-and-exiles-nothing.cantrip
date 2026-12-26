@@ -1,0 +1,38 @@
+# Quarantine Field with X = 0 (cost {W}{W}) enters with no isolation counters, so the enters trigger, "for each isolation counter on
+# it", has no targets and exiles nothing: Bot2's Mox Emerald stays on the battlefield (CR 107.3, 603.3d).
+
+[Bot1 Deck]
+Quarantine Field
+Mox Pearl
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Quarantine Field.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Mox Emerald.Types = Artifact
+Bot1.Battlefield.Quarantine Field.Counters.Isolation = (absent)

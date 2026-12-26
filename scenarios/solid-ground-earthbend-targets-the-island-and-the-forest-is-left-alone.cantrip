@@ -1,0 +1,57 @@
+# Solid Ground's earthbend 3 is aimed at the Island Bot1 played on turn 3, with the Forest also a land Bot1 controls. The Island
+# becomes a 4/4 (three counters plus one from Solid Ground); the Forest, never a creature, gets no counters at all.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Solid Ground
+Island
+Island x11
+
+[Bot2 Deck]
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Solid Ground.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Solid Ground.Types = Enchantment
+Bot1.Battlefield.Island.Power = 4
+Bot1.Battlefield.Island.Toughness = 4
+Bot1.Battlefield.Island.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,6 @@
+{
+  "name": "Oath of the Ancient Wood",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever this enchantment or another enchantment you control enters, you may put a +1/+1 counter on target creature."
+}

@@ -1,0 +1,69 @@
+# Night Dealings, "a source you control deals damage to another player": Bot1's Lightning Bolt at Bot1 itself and Bot2's Lightning Bolt at
+# Bot1 or at Bot2 put no counter. Bot1's two Memnites deal combat damage to Bot2 at the same time, and each is its own source and its own
+# trigger (CR 603.2c), one counter each.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Night Dealings
+Mox Ruby
+Lightning Bolt
+Memnite
+Memnite
+Swamp x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Night Dealings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 14
+? Stack.Count = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+? Stack.Count = 0
+? Bot1.Battlefield.Night Dealings.Counters.Theft = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 15
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Night Dealings.Counters.Theft = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Night Dealings.Counters.Theft = 2

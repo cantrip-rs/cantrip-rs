@@ -1,0 +1,23 @@
+# Coral Reef enters with four polyp counters (CR 614.1c, 122.6). Bot1 plays Islands on Turns 1 and 3 and casts Coral Reef
+# with both on Turn 3 ({U}{U}); it enters with four polyp counters.
+
+[Bot1 Deck]
+Island
+Island
+Coral Reef
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coral Reef.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coral Reef.Types = Enchantment
+? Bot1.Battlefield.Coral Reef.Counters.Polyp = 4

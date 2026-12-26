@@ -1,0 +1,6 @@
+{
+  "name": "Tolarian Contempt",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, put a rejection counter on each creature your opponents control.\nAt the beginning of your end step, for each opponent, choose up to one target creature they control with a rejection counter on it. That creature's owner puts it on their choice of the top or bottom of their library."
+}

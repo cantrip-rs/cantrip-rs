@@ -1,0 +1,6 @@
+{
+  "name": "Time of Heroes",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Each creature you control with a level counter on it gets +2/+2."
+}

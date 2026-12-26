@@ -1,0 +1,62 @@
+# With Lattice Library on the battlefield (two study counters), the first spell with {X} in its cost Bot1 casts each turn
+# makes a Fractal with two +1/+1 counters, and the second one that turn makes none. Lattice Library's own enters trigger
+# made the first Fractal on turn 3, so the Fractal from the first Nyxborn Hydra (cast with X = 0 on turn 5, for {G}{G}; it
+# has {X} in its cost either way) is the second, and the second Hydra makes no third.
+
+[Bot1 Deck]
+Lattice Library
+Nyxborn Hydra x2
+Mox Emerald x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Lattice Library.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Nyxborn Hydra.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fractal Token#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Nyxborn Hydra.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Fractal Token#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Fractal Token#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Fractal Token#3 = (absent)

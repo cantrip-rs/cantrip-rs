@@ -1,0 +1,60 @@
+# Nature's Blessing: the ability costs {G}{W} and "Discard a card", so with an empty hand it cannot be activated even with
+# mana available (CR 602.1a, 118.3). On turn 3 the drawn Island is played and Nature's Blessing is cast, leaving the hand
+# empty; Mox Pearl#2 and Mox Emerald#2 stay untapped for {G}{W}, and the activation is refused for want of a card.
+
+[Bot1 Deck]
+Nature's Blessing
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nature's Blessing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nature's Blessing.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+? Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)

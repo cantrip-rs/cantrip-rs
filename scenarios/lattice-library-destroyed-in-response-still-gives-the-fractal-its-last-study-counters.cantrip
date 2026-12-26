@@ -1,0 +1,48 @@
+# Lattice Library enters with two study counters. With its enters trigger on the stack Bot2 destroys it with Disenchant. The Fractal gets
+# as many +1/+1 counters as the Library had study counters when it left the battlefield (CR 608.2h, the ruling): two.
+
+[Bot1 Deck]
+Lattice Library
+Mox Emerald x4
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Disenchant
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Lattice Library.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Lattice Library)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Lattice Library
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fractal Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Fractal Token.Power = 2

@@ -23,12 +23,6 @@ fn damage_chosen_player_unless_they_pay_per_vortex_counter(g: &mut dyn Game, ite
     Ok(())
 }
 
-/// "{X}: Put X vortex counters on this enchantment. Activate only during your upkeep." (CR 107.3, 122.1).
-fn put_x_vortex_counters_on_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_counters(item.object, CounterKind::Vortex, item.x as i32);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     enters: Some(choose::opponent_as_enters_to_take_upkeep_damage),
     abilities: &[
@@ -44,7 +38,7 @@ pub static CARD: CardDef = CardDef {
         ),
         ability(
             cost("{X}"),
-            put_x_vortex_counters_on_this,
+            effects::x_counters_on_self::<{ CounterKind::Vortex as usize }>,
             "{X}: Put X vortex counters on this enchantment. Activate only during your upkeep.",
         )
         .condition(your_upkeep),

@@ -1,0 +1,56 @@
+# Night Dealings with X = 0: no counter is removed, and the search is for a nonland card with mana value 0. A Swamp has mana value 0 but is
+# a land, so it cannot be found. Bot1 may find nothing even with Memnite in the library (CR 701.23b); the library is still shuffled. The
+# ability costs {2}{B}{B}: with only one black mana among four it cannot be activated.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Night Dealings
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Swamp
+Swamp
+Memnite
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Night Dealings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Night Dealings.Activate(X: 0; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Night Dealings.Activate(X: 0)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Search(Swamp)
+Bot1.Search()
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1

@@ -1,0 +1,72 @@
+# Quarantine Field's exile lasts "until this enchantment leaves the battlefield" (CR 610.3). Bot1 exiles Bot2's Mox Emerald on turn 3
+# with X = 1, then on the same turn destroys the Field with Nature's Claim, so the Mox Emerald returns to the battlefield under Bot2's
+# control (a new object, CR 400.7). Bot1 is the Field's controller and the Claim's caster; its controller gains 4 (here Bot1).
+
+[Bot1 Deck]
+Quarantine Field
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Nature's Claim
+Forest
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Quarantine Field.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Emerald = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nature's Claim.Cast(Bot1.Battlefield.Quarantine Field)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Mox Emerald.Types = Artifact
+Bot1.Graveyard = Nature's Claim; Quarantine Field
+Bot1.Battlefield.Quarantine Field = (absent)

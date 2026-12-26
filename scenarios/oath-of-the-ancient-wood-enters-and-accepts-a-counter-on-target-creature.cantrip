@@ -1,0 +1,61 @@
+# Oath of the Ancient Wood: "Whenever this enchantment ... enters, you may put a +1/+1 counter on target creature." (CR 603.2, 608.2d,
+# 122.1.) Bot1 casts Grizzly Bears on turn 1 (Mox Emerald and Forest) and Oath on turn 3 for {2}{G} (Mox Emerald, Mox Ruby and Forest).
+# Bot2's Llanowar Elves gives two creatures, so the target is asked; Bot1 targets its own Bears and accepts the "may": the Bears is 3/3.
+
+[Bot1 Deck]
+Oath of the Ancient Wood
+Grizzly Bears
+Mox Emerald
+Mox Ruby
+Forest
+Forest x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Oath of the Ancient Wood.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Oath of the Ancient Wood.Types = Enchantment
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)

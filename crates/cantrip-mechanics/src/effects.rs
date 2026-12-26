@@ -1389,8 +1389,7 @@ pub fn plus_one_counter_on_this_and_it_damages_each_opponent(g: &mut dyn Game, i
 /// now; a source that has left the battlefield is a new object (CR 400.7) and gets none. Stature, Size Shifter's power-up and
 /// Wildborn Preserver's reflexive ability print it.
 pub fn x_plus_one_counters_on_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_counters(item.object, CounterKind::PlusOne, item.x as i32);
-    Ok(())
+    x_counters_on_self::<{ CounterKind::PlusOne as usize }>(g, item)
 }
 
 /// "Put a +1/+1 counter on it", "it" the permanent the trigger is about (its subject, not a target): nothing if it is no longer
@@ -6606,6 +6605,16 @@ pub fn plus_one_counter_on_target(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
+/// "You may put a +1/+1 counter on target creature" (CR 608.2d, 122.1a): the choice is made as the ability resolves, and only while
+/// the target is still legal (CR 608.2b). Fungal Behemoth and Oath of the Ancient Wood print it.
+pub fn may_put_a_plus_one_counter_on_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if ask_may(g, item.controller, item.object, Purpose::PutCounters(CounterKind::PlusOne, 1))? {
+        g.add_counters(creature, CounterKind::PlusOne, 1);
+    }
+    Ok(())
+}
+
 /// "Move a +1/+1 counter from this [permanent] onto target [creature]" (CR 122.1: the counter comes off this one and goes onto
 /// the target): nothing moves if the target is no longer legal as it resolves (CR 608.2b), and no counter moves if this has
 /// none left (CR 400.7). Costume Closet and Explorer's Cache print it.
@@ -7163,6 +7172,14 @@ pub fn untap_other_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> 
 /// The engine handles a source that has left, placement replacements and counter restrictions.
 pub fn counters_on_self<const KIND: usize, const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_counters(item.object, CounterKind::ALL[KIND], N);
+    Ok(())
+}
+
+/// "Put X [kind] counters on this permanent" (CR 122.1, 107.3a): the X announced for the ability, on its source, where KIND is
+/// CounterKind::X as usize. Energy Vortex (vortex) and Helix Pinnacle (tower) print it; `x_plus_one_counters_on_this` is it with +1/+1
+/// counters.
+pub fn x_counters_on_self<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_counters(item.object, CounterKind::ALL[KIND], item.x as i32);
     Ok(())
 }
 

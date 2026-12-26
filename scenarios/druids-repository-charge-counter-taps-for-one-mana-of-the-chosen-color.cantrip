@@ -1,0 +1,62 @@
+# Druids' Repository: "Remove a charge counter from this enchantment: Add one mana of any color." (CR 605.1a, 605.3b, 122.1).
+# Same board as the attack scenario (Bears attacks on turn 3, Druids' Repository cast for {1}{G}{G}). On turn 5 Bot1 removes its one
+# charge counter for Color: Red: the pool holds exactly {R}, the counter is gone and the enchantment stays on the battlefield.
+
+[Bot1 Deck]
+Grizzly Bears
+Forest
+Mox Emerald
+Druids' Repository
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Druids' Repository.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Druids' Repository.Counters.Charge = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Druids' Repository.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Druids' Repository.Counters.Charge = (absent)
+
+[Expect]
+Bot1.Battlefield.Druids' Repository.Counters.Charge = (absent)
+Bot1.Battlefield.Druids' Repository.Types = Enchantment

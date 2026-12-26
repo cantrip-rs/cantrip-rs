@@ -17,15 +17,6 @@ fn power_and_toughness_are_plus_one_counters(q: &dyn LayerQuery, source: ObjectI
     chars.toughness = Some(counters);
 }
 
-/// "You may put a +1/+1 counter on target creature." (CR 608.2d, 122.1): asked only while the target is legal (CR 608.2b).
-fn may_put_a_plus_one_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    if effects::ask_may(g, item.controller, item.object, Purpose::PutCounters(CounterKind::PlusOne, 1))? {
-        g.add_counters(creature, CounterKind::PlusOne, 1);
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     statics: &[characteristic_defining(
         Layer::PtDefine,
@@ -37,7 +28,7 @@ pub static CARD: CardDef = CardDef {
         suspend::x_ability(mana("{X}{G}{G}"), "Suspend X\u{2014}{X}{G}{G}. X can't be 0."),
         triggered(
             triggers::TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE,
-            may_put_a_plus_one_counter,
+            effects::may_put_a_plus_one_counter_on_target,
             "Whenever a time counter is removed from this card while it's exiled, you may put a +1/+1 counter on target creature.",
         )
         .targets(&[targets::CREATURE]),
