@@ -8169,3 +8169,15 @@ pub fn exile_a_land_you_control(g: &mut dyn Game, item: &StackItem) -> Result<()
     }
     Ok(())
 }
+
+/// "It gains rebound" of the spell whose casting triggered the ability, its subject (CR 702.88a, 613.1f): the spell has rebound while
+/// it is on the stack, so as it resolves it is exiled instead of put into its owner's graveyard and may be cast again at the
+/// beginning of its controller's next upkeep. The trigger asks that it was cast from its controller's hand, rebound's own
+/// condition. A spell already gone gains nothing (CR 400.7), and one that has rebound already has a redundant second instance
+/// (CR 702.88c). Ojer Pakpatiq, Deepest Epoch and Narset Transcendent print it.
+pub fn the_cast_spell_gains_rebound(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(spell) = item.subject.object() {
+        g.add_effect(item.object, spell, EffectKind::AddKeywords(Keywords::of(&[Keyword::Rebound])), Duration::Indefinite);
+    }
+    Ok(())
+}
