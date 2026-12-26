@@ -1,0 +1,32 @@
+# Bot2 has only a Mox, so Bot1 chooses nothing; Bot2 still chooses Bot1's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Order of Succession
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Order of Succession.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Left)
+! Bot1.Choose
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire
+Bot2.Battlefield = Memnite; Mox Pearl

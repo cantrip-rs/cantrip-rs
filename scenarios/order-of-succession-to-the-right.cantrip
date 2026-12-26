@@ -1,0 +1,48 @@
+# Right is against turn order: Bot1 chooses among Bot3's creatures, then Bot3 among Bot2's, then Bot2 among Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Ornithopter
+Order of Succession
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Crimson Kobolds
+Island x20
+
+[Bot3 Deck]
+Crookshank Kobolds
+Kobolds of Kher Keep
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Crookshank Kobolds.Cast
+Bot3.Hand.Kobolds of Kher Keep.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Order of Succession.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Right)
+Bot1.Choose(Kobolds of Kher Keep)
+Bot3.Choose(Crimson Kobolds)
+Bot2.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Kobolds of Kher Keep; Mox Sapphire; Ornithopter
+Bot2.Battlefield = Memnite; Phyrexian Walker
+Bot3.Battlefield = Crimson Kobolds; Crookshank Kobolds
