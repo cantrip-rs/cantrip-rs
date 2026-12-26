@@ -1,0 +1,49 @@
+# Narset of the Ancient Way, "+1: You gain 2 life. Add {U}, {R}, or {W}. Spend this mana only to cast a noncreature
+# spell." The {R} can't pay for Raging Goblin, but pays for Lightning Bolt.
+
+[Bot1 Deck]
+Narset of the Ancient Way
+Black Lotus
+Mox Ruby
+Mox Pearl
+Raging Goblin
+Lightning Bolt
+Island x17
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Narset of the Ancient Way.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Narset of the Ancient Way.Activate(Ability: You gain 2 life)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Colors(Green)
+! Bot1.Colors(Black)
+Bot1.Colors(Red)
+? Bot1.Life = 22
+? Bot1.Mana = {U} {R} (NoncreatureSpells)
+! Bot1.Hand.Raging Goblin.Cast(Mana: short)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Narset of the Ancient Way.Activate(Ability: You gain 2 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+
+[Expect]
+Bot1.Battlefield.Narset of the Ancient Way.Counters.Loyalty = 6
+Bot1.Life = 24
+Bot1.Mana = {W} (NoncreatureSpells)
+Bot2.Life = 17
+Stack.Count = 0

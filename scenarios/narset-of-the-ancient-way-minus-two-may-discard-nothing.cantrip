@@ -1,0 +1,34 @@
+# Narset of the Ancient Way's "-2" draws a card, and Bot1 discards nothing: no damage.
+
+[Bot1 Deck]
+Narset of the Ancient Way
+Black Lotus
+Mox Ruby
+Mox Pearl
+Island x3
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Narset of the Ancient Way.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Narset of the Ancient Way.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island; Swamp)
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Narset of the Ancient Way.Counters.Loyalty = 2
+Bot1.Hand = Island; Island; Island; Swamp
+Stack.Count = 0

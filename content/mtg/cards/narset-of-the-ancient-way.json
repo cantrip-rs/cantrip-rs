@@ -1,0 +1,7 @@
+{
+  "name": "Narset of the Ancient Way",
+  "manaCost": "{1}{U}{R}{W}",
+  "type": "Legendary Planeswalker — Narset",
+  "loyalty": 4,
+  "oracleText": "+1: You gain 2 life. Add {U}, {R}, or {W}. Spend this mana only to cast a noncreature spell.\n−2: Draw a card, then you may discard a card. When you discard a nonland card this way, Narset deals damage equal to that card's mana value to target creature or planeswalker.\n−6: You get an emblem with \"Whenever you cast a noncreature spell, this emblem deals 2 damage to any target.\""
+}

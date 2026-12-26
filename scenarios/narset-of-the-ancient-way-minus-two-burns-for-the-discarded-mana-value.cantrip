@@ -1,0 +1,63 @@
+# Narset of the Ancient Way, "-2: Draw a card, then you may discard a card. When you discard a nonland card this way,
+# Narset deals damage equal to that card's mana value to target creature or planeswalker." Forest on turn 3 is a land:
+# no damage. On turn 5 the discarded Trained Armodon is 3 damage to Craw Wurm, though Narset is gone by then.
+
+[Bot1 Deck]
+Narset of the Ancient Way
+Black Lotus
+Mox Ruby
+Mox Pearl
+Forest
+Trained Armodon
+Island x17
+
+[Bot2 Deck]
+Craw Wurm
+Llanowar Elves
+Black Lotus x3
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Narset of the Ancient Way.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Narset of the Ancient Way.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Narset of the Ancient Way.Counters.Loyalty = 2
+? Bot1.Hand.Count = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Narset of the Ancient Way.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Trained Armodon)
+Bot1.Target(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Ruby
+Bot2.Battlefield.Craw Wurm.Damage = 3
+Bot2.Battlefield.Llanowar Elves.Damage = 0
+Stack.Count = 0
