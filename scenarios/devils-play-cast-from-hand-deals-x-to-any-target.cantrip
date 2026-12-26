@@ -1,0 +1,31 @@
+# Devil's Play, {X}{R} sorcery: cast from hand on turn 1 with X = 2 for exactly three mana, it deals 2 damage to Bot2 (CR 107.3a, 120.3a)
+# and goes to Bot1's graveyard, not to exile. A land is no target ("any target", CR 115.4).
+
+[Bot1 Deck]
+Devil's Play
+Mountain
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Devil's Play.Cast(Bot1.Battlefield.Mountain; X: 2)
+Bot1.Hand.Devil's Play.Cast(Bot2; X: 2)
+Bot1.Choose(Confirm X)
+? Stack = Devil's Play
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Devil's Play
