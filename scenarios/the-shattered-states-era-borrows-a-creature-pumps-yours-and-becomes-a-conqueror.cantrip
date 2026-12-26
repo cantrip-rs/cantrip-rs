@@ -1,0 +1,87 @@
+# The Shattered States Era. I takes a creature for the turn, untaps it and gives it haste: Bot2's Memnite, tapped
+# for Springleaf Drum, attacks its owner and is Bot2's again on turn 4. II: +1/+0 until end of turn for the
+# creatures its controller controls as it resolves (CR 611.2c), not an opponent's and not one cast later. III
+# returns it as Nameless Conqueror, a 3/3 with trample and haste that attacks at once, 2 of its damage going past a
+# 1/1 blocker.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+The Shattered States Era
+Ornithopter
+Memnite
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Springleaf Drum
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Springleaf Drum.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Springleaf Drum.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Shattered States Era.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+[T4 Bot2.Main1]
+? Bot2.Life = 19
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Nameless Conqueror = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nameless Conqueror.Power = 3
+? Bot1.Battlefield.Nameless Conqueror.Toughness = 3
+? Bot1.Battlefield.Nameless Conqueror.Keywords = Haste; Trample
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Nameless Conqueror)
+Bot2.Block(Memnite > Nameless Conqueror)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Nameless Conqueror.Transformed = true
