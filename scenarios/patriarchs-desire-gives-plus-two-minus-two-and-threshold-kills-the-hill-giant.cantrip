@@ -1,0 +1,89 @@
+# Patriarch's Desire {3}{B}, enchant creature: "Enchanted creature gets +2/-2. Threshold — Enchanted creature gets an additional
+# +2/-2 as long as there are seven or more cards in your graveyard." (CR 207.2c, 604.1, 613.4c). Both are layer 7c; the second is
+# gated on threshold. Turn 1: four Moxes cast, Hill Giant (3/3) cast on them. Turn 3: Thought Scour (3), Island, Patriarch's
+# Desire: Hill Giant 5/1 (3 cards). Turn 5: Thought Scour (6), then Opt (7): Hill Giant has toughness -1 and dies (state-based
+# action, CR 704.5f); Patriarch's Desire follows it to the graveyard, so the graveyard holds 9 cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Jet
+Thought Scour
+Hill Giant
+Patriarch's Desire
+Island
+Island
+Island
+Thought Scour
+Opt
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Bot1.Battlefield.Hill Giant.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Patriarch's Desire.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 5
+? Bot1.Battlefield.Hill Giant.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Hill Giant.Power = 5
+? Bot1.Battlefield.Hill Giant.Toughness = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 9
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 9

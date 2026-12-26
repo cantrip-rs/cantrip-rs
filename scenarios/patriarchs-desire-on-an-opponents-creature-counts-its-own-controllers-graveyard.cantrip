@@ -1,0 +1,84 @@
+# Patriarch's Desire on Bot2's Wall of Stone (0/8): "your graveyard" is the Aura's controller's (CR 109.5). Bot1 has seven cards
+# and Bot2 none, so the Wall gets +2/-2 twice: 4/4. The Aura enchants only a creature (CR 303.4a): Mox Sapphire is refused.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Jet
+Mox Jet
+Mox Jet
+Sol Ring
+Patriarch's Desire
+Island x30
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Wall of Stone
+Island x3
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+! Bot1.Hand.Patriarch's Desire.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Hand.Patriarch's Desire.Cast(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+? Bot2.Graveyard.Count = 0
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Power = 4
+Bot2.Battlefield.Wall of Stone.Toughness = 4
+Turn = 3
