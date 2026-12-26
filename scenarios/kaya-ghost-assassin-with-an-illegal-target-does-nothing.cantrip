@@ -1,0 +1,36 @@
+# The ruling for Kaya, Ghost Assassin's 0: Bot2 returns the targeted Memnite to its hand, so the ability doesn't resolve: Kaya stays and Bot1 loses
+# no life.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya, Ghost Assassin
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Unsummon
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Ghost Assassin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Ghost Assassin.Activate(Memnite; Ability: Exile Kaya)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Kaya, Ghost Assassin
+Exile.Count = 0

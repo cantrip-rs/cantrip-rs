@@ -1,0 +1,32 @@
+# The ruling for Kaya, Ghost Assassin's 0 without a target: Bot2 destroys her in response, so nothing is exiled or returned and Bot1 loses 2.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya, Ghost Assassin
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hero's Downfall
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Ghost Assassin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Ghost Assassin.Activate(Ability: Exile Kaya)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Hero's Downfall.Cast(Kaya, Ghost Assassin)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Kaya, Ghost Assassin; Black Lotus; Black Lotus
+Exile.Count = 0

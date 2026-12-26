@@ -1,0 +1,37 @@
+# Kaya, Ghost Assassin's 0 on turn 3 with Bot2's Memnite as its target: Bot1 chooses it as the ability resolves (never both), and it returns
+# under Bot2's control in Bot1's next upkeep, turn 5's, not on turn 4.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya, Ghost Assassin
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Ghost Assassin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Ghost Assassin.Activate(Memnite; Ability: Exile Kaya)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Kaya, Ghost Assassin; Memnite)
+Bot1.Choose(Memnite)
+[T4 Bot2.Main1]
+? Exile = Memnite
+? Bot1.Battlefield = Kaya, Ghost Assassin
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Kaya, Ghost Assassin.Counters.Loyalty = 5
+Bot2.Battlefield = Memnite; Ornithopter

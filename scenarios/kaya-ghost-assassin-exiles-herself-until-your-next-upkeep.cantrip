@@ -1,0 +1,33 @@
+# Kaya, Ghost Assassin's 0 with no target: she is exiled, Bot1 loses 2 life, and she is back on turn 3 with 5 loyalty, ready for her -1.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya, Ghost Assassin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Ghost Assassin.Cast
+Bot1.Battlefield.Kaya, Ghost Assassin.Activate(Ability: Exile Kaya)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kaya, Ghost Assassin)
+? Exile = Kaya, Ghost Assassin
+? Bot1.Life = 18
+[T2 Bot2.Main1]
+? Exile = Kaya, Ghost Assassin
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Kaya, Ghost Assassin.Counters.Loyalty = 5
+Bot1.Battlefield.Kaya, Ghost Assassin.Activate(Ability: Each opponent loses 2 life)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Kaya, Ghost Assassin.Counters.Loyalty = 4
