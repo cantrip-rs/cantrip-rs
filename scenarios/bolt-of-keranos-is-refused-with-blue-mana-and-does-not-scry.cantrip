@@ -1,0 +1,28 @@
+# Bolt of Keranos costs {1}{R}{R}: Black Lotus making blue (UUU) cannot pay it, so the cast is refused. Nothing is dealt and nothing
+# is scried, so Lightning Bolt is still on top of the library and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Bolt of Keranos
+Island x5
+Lightning Bolt
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Bolt of Keranos.Cast(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Hand = Bolt of Keranos; Island; Island; Island; Island
+Bot1.Library = Lightning Bolt; Plains; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
