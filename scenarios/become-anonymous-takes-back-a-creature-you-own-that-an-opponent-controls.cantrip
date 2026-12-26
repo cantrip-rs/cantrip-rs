@@ -1,0 +1,67 @@
+# "Target nontoken creature you own" may be controlled by an opponent: Bot1's Grizzly Bears, taken by Bot2's Control
+# Magic, is cloaked under Bot1's control. Bot1's own Goblin tokens and the Hill Giant Bot2 owns are no legal targets.
+# The Bears cloaked can be turned up for its mana cost {1}{G} (CR 701.58c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Dragon Fodder
+Black Lotus
+Mox Sapphire
+Become Anonymous
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Control Magic
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Become Anonymous.Cast(Bot1.Battlefield.Goblin Token#1)
+! Bot1.Hand.Become Anonymous.Cast(Hill Giant)
+Bot1.Hand.Become Anonymous.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.#1.FaceDown = true
+? Bot1.Battlefield.#2.FaceDown = true
+? Bot1.Battlefield.#3.FaceDown = true
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Control Magic; Black Lotus; Black Lotus
+Bot1.Battlefield.Goblin Token#2.Power = 1
