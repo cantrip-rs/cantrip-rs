@@ -89,3 +89,37 @@ pub const fn x_ability(cost: ManaCost, text: &'static str) -> AbilityDef {
 pub fn suspended_card(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if is_suspended(q, id))
 }
+
+/// "Target permanent or suspended card" (CR 115.1, 702.62b).
+fn permanent_or_suspended_card(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    t.object().is_some_and(|id| crate::targets::permanent(q, id)) || suspended_card(q, asker, t)
+}
+
+/// "Target permanent with a time counter on it or suspended card" (CR 115.1, 702.62b).
+fn permanent_with_a_time_counter_or_suspended_card(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    permanent_or_suspended_card(q, asker, t) && t.object().is_some_and(|id| q.obj(id).counters(CounterKind::Time) > 0)
+}
+
+/// "Remove two time counters from" the target (CR 122.1), as many as it has if it has fewer (CR 609.3).
+fn remove_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(id) = crate::targets::object(g, item, 0) {
+        g.remove_counters(id, CounterKind::Time, 2);
+    }
+    Ok(())
+}
+
+/// "Put two time counters on" the target (CR 122.1).
+fn put_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(id) = crate::targets::object(g, item, 0) {
+        g.add_counters(id, CounterKind::Time, 2);
+    }
+    Ok(())
+}
+
+/// "Choose one — Remove two time counters from target permanent or suspended card, or put two time counters on target permanent with a time
+/// counter on it or suspended card" (CR 700.2, 122.1), the modes of a triggered ability. Shivan Sand-Mage and Timebender print it.
+pub static REMOVE_OR_PUT_TWO_TIME_COUNTERS: ModalDef = modes(&[
+    mode(remove_two, "Remove two time counters from target permanent or suspended card.").targets(&[target(permanent_or_suspended_card)]),
+    mode(put_two, "Put two time counters on target permanent with a time counter on it or suspended card.")
+        .targets(&[target(permanent_with_a_time_counter_or_suspended_card)]),
+]);
