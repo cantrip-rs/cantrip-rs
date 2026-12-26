@@ -1,0 +1,53 @@
+# Quarantine Field with X = 1 (cost {1}{1}{W}{W}, paid with four Moxen on turn 3): its enters trigger has one slot, "up to one
+# target nonland permanent an opponent controls", so Bot1 may choose no target (CR 115.1, 603.3d). Bot1 chooses none, Bot2's Mox
+# Emerald is not exiled, and the enchantment keeps its one isolation counter. A slot that must take a target would refuse this.
+
+[Bot1 Deck]
+Quarantine Field
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Quarantine Field.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Mox Emerald.Types = Artifact
+Bot1.Battlefield.Quarantine Field.Counters.Isolation = 1
+Bot1.Battlefield.Quarantine Field.Types = Enchantment
