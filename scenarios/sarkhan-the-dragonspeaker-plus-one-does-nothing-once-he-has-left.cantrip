@@ -1,0 +1,39 @@
+# Bot1 destroys Sarkhan in response to his +1, and the ability has nothing to change: the card in the graveyard is no Dragon creature (CR
+# 400.7). Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Omniscience
+Black Lotus
+Show and Tell
+Sarkhan, the Dragonspeaker
+Hero's Downfall
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Sarkhan, the Dragonspeaker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Activate(Ability: becomes a legendary)
+Bot1.Hand.Hero's Downfall.Cast(Bot1.Battlefield.Sarkhan, the Dragonspeaker; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Sarkhan, the Dragonspeaker.Power = (absent)
+Bot1.Graveyard.Sarkhan, the Dragonspeaker.Colors = Red
+Bot1.Battlefield.Count = 1

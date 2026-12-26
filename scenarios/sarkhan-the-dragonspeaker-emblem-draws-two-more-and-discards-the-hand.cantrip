@@ -1,0 +1,56 @@
+# Sarkhan, the Dragonspeaker's -6, with the 8 loyalty Doubling Season gave him. His emblem empties Bot1's hand at the end of turn 1, draws two
+# additional cards in its draw step of turn 3, and empties it again at the end of that turn. Bot2's turn 2 is untouched: eight cards in hand
+# after its draw, and the three cards its Ancestral Recall gives Bot1 are still there after its end step.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Sarkhan, the Dragonspeaker
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x5
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarkhan, the Dragonspeaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+? Bot1.Hand.Count = 2
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 0
+? Bot2.Hand.Count = 8
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 3
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 12
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Counters.Loyalty = 2

@@ -1,0 +1,38 @@
+# Spark Double is a copy of Sarkhan that isn't legendary, with a loyalty counter more. Its +1 makes it a legendary Dragon creature, so the
+# legend rule (CR 704.5j) has Bot1 keep one of the two. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Omniscience
+Black Lotus
+Show and Tell
+Sarkhan, the Dragonspeaker
+Spark Double
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Sarkhan, the Dragonspeaker.Cast(Ability: Without paying)
+Bot1.Hand.Spark Double.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker#2.Counters.Loyalty = 5
+Bot1.Battlefield.Sarkhan, the Dragonspeaker#2.Activate(Ability: becomes a legendary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sarkhan, the Dragonspeaker#2)
+
+[Expect]
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Counters.Loyalty = 6
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Power = 4
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Sarkhan, the Dragonspeaker.Colors = Red
