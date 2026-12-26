@@ -1,0 +1,71 @@
+# Lashknife Barrier only changes damage dealt to a creature you control. Bot1 casts it on turn 5; on turn 8 Bot2's Lightning Bolt
+# is aimed at Bot1 itself, so the full 3 damage is dealt and Bot1 goes from 20 to 17.
+
+[Bot1 Deck]
+Plains
+Mountain
+Mountain
+Lashknife Barrier
+Wall of Stone
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lashknife Barrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+
+[Expect]
+Turn = 8
+Result = InProgress
+Bot1.Life = 17

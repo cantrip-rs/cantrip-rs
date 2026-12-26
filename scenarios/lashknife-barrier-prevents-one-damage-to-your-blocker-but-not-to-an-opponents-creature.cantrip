@@ -1,0 +1,66 @@
+# Lashknife Barrier: "If a source would deal damage to a creature you control, it deals that much damage minus 1 to that creature instead."
+# Bot1 casts it on turn 5. On turn 6 Bot2's Memnite attacks Bot1 and Bot1's Memnite blocks: Bot1's is dealt none and lives, while
+# Bot2's, not a creature Bot1 controls, is dealt 1 and dies.
+
+[Bot1 Deck]
+Plains
+Mountain
+Mountain
+Lashknife Barrier
+Memnite
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lashknife Barrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Memnite > Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Turn = 6
+Result = InProgress
+Bot1.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Damage = 0
