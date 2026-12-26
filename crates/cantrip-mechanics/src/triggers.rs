@@ -5120,7 +5120,12 @@ pub const TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE: Trigger =
 pub const LAST_TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE: Trigger =
     when(EventMask::COUNTERS, intrinsic::last_time_counter_removed).functions_in(ZoneKinds::of(&[ZoneKind::Exile]));
 
-/// Time counters came off the source (`TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE`).
+/// "Whenever one or more time counters are removed from this enchantment" (CR 122.1, 603.2): once for each removal event, however many
+/// time counters came off together, not once per counter. Vanishing's upkeep removal comes through here too. Regenerations Restored
+/// prints it.
+pub const TIME_COUNTERS_REMOVED_FROM_THIS: Trigger = when(EventMask::COUNTERS, time_counters_removed_from_this);
+
+/// Time counters came off the source (`TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE`, `TIME_COUNTERS_REMOVED_FROM_THIS`).
 fn time_counters_removed_from_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::CountersRemoved { object, kind: CounterKind::Time, .. } if *object == source => Fired::PLAIN,
