@@ -1,0 +1,80 @@
+# Three players. Wurmquake ({4}{G}{G}) makes one 6/6 Phyrexian Wurm with trample and toxic 1 while nobody has three poison
+# counters. After Glistener Elf and Giant Growth give Bot2 four, its flashback {8}{G}{G} makes two 10/10s, one of them for
+# Bot2; Bot3 has none.
+
+[Variant]
+Bot1: hand 13; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Glistener Elf
+Giant Growth
+Wurmquake
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wurmquake.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Phyrexian Wurm Token.Power = 6
+? Bot1.Battlefield.Phyrexian Wurm Token.Toughness = 6
+? Bot1.Battlefield.Phyrexian Wurm Token.Colors = Green
+? Bot1.Battlefield.Phyrexian Wurm Token.Keywords = Trample
+? Bot1.Battlefield.Phyrexian Wurm Token.Toxic = 1
+[T4 Bot1.Main1]
+Bot1.Attack(Glistener Elf > Bot2)
+[T4 Bot1.DeclareBlockers]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Glistener Elf)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+? Bot2.Poison = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Graveyard.Wurmquake.Cast(Ability: Flashback)
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Glistener Elf; Phyrexian Wurm Token; Phyrexian Wurm Token; Phyrexian Wurm Token
+Bot1.Battlefield.Phyrexian Wurm Token#1.Power = 6
+Bot1.Battlefield.Phyrexian Wurm Token#2.Power = 10
+Bot1.Battlefield.Phyrexian Wurm Token#3.Toughness = 10
+Exile = Wurmquake
