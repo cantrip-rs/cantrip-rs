@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, triggers};
+use cantrip_mechanics::{choose, lasting_rules, triggers};
 use cantrip_oracle as oracle;
 
 /// The coins are flipped at once. The way to cast given for five won is this turn's, and lasts though Yusri leaves (CR 611.2a).
@@ -19,17 +19,12 @@ fn flip_one_to_five_coins(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
-/// "Without paying their mana costs" (CR 118.9): any spell; a land is played, not cast (CR 305.1).
-fn nothing_for_a_spell(q: &dyn Query, _: &Asker, card: ObjectId, _: PlayerId) -> Option<Cost> {
-    (!q.chars(card).is(CardType::Land)).then_some(Cost::NONE)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(triggers::THIS_ATTACKS, flip_one_to_five_coins,
         "Whenever Yusri attacks, choose a number between 1 and 5. Flip that many coins. For each flip you win, draw a card. For each flip you lose, Yusri deals 2 damage to you. If you won five flips this way, you may cast spells from your hand this turn without paying their mana costs.")],
     lasting_ways: &[GrantedWay {
         text: "You may cast spells from your hand this turn without paying their mana costs.",
-        cost: nothing_for_a_spell,
+        cost: lasting_rules::nothing_for_a_spell,
         from: ZoneKind::Hand,
         ..GrantedWay::CAST
     }],

@@ -92,6 +92,12 @@ pub fn noncreature_spells(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> 
     !q.chars(id).is(CardType::Creature)
 }
 
+/// "You may cast spells from your hand [this turn] without paying their mana costs" as the `cost` of a `GrantedWay` (CR 118.9): nothing
+/// for any spell; a land is played, not cast (CR 305.1), so it has none. Yusri, Fortune's Flame and Chandra, Flame's Catalyst print it.
+pub fn nothing_for_a_spell(q: &dyn Query, _: &Asker, card: ObjectId, _: PlayerId) -> Option<Cost> {
+    (!q.chars(card).is(CardType::Land)).then_some(Cost::NONE)
+}
+
 /// "Each opponent can't cast [spells] during that player's next turn" (CR 101.2, 611.2a): the card's first `lasting_rules` entry, one
 /// rule for each opponent, about that player's own next turn. One made during an opponent's turn is about the turn they take
 /// after it, so the rule carries the number of the turn it was made in. Azor, the Lawbringer and Sphinx's Decree print it, the
