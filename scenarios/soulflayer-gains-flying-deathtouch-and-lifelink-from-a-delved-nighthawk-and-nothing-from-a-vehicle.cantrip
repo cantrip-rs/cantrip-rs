@@ -1,0 +1,40 @@
+# Soulflayer {4}{B}{B}, delve: "If a creature card with flying was exiled with this creature's delve ability, this creature has
+# flying. The same is true for ... deathtouch, ... lifelink ... and vigilance" (CR 607.2, 702.66a). The four cards of Bot1's
+# graveyard pay the {4}: Vampire Nighthawk (flying, deathtouch, lifelink), Dusk Legion Dreadnought (vigilance, but a Vehicle card, no
+# creature card), Thought Scour and Black Lotus. Soulflayer has the Nighthawk's three and no vigilance, so it is tapped by its attack
+# on turn 3, which costs Bot2 4 life and gains Bot1 4.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Soulflayer
+Swamp x3
+Vampire Nighthawk
+Dusk Legion Dreadnought
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 4
+Bot1.Hand.Soulflayer.Cast(Delve: 4)
+[T2 Bot2.Main1]
+? Exile = Vampire Nighthawk; Dusk Legion Dreadnought; Thought Scour; Black Lotus
+? Bot1.Battlefield.Soulflayer.Keywords = Deathtouch; Flying; Lifelink
+[T3 Bot1.Main1]
+Bot1.Attack(Soulflayer > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Soulflayer.Tapped = true
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16
+Bot1.Battlefield.Soulflayer.Power = 4
+Bot1.Battlefield.Soulflayer.Toughness = 4

@@ -1,0 +1,29 @@
+# "Creature cards that have abilities that grant the listed keyword abilities to themselves won't count" (the ruling): Bearer of Glory
+# ("During your turn, this creature has first strike") is in exile, where that ability doesn't function (CR 113.6). Soulflayer delves it
+# with Giant Spider (reach) and has reach only, on Bot1's own turn too.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Soulflayer
+Swamp x3
+Bearer of Glory
+Giant Spider
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Soulflayer.Cast(Delve: 4)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Soulflayer.Keywords = Reach
+
+[Expect]
+Exile = Bearer of Glory; Giant Spider; Thought Scour; Black Lotus

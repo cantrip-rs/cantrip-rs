@@ -1,0 +1,9 @@
+{
+  "name": "Soulflayer",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nIf a creature card with flying was exiled with this creature's delve ability, this creature has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, reach, trample, and vigilance.",
+  "delve": true
+}

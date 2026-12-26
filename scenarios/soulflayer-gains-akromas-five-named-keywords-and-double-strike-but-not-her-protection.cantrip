@@ -1,0 +1,32 @@
+# Soulflayer delves Akroma, Angel of Wrath (flying, first strike, vigilance, trample, haste, protection from black and from red) and
+# Fencing Ace (double strike). It has the five of Akroma's keywords its text names and double strike (CR 607.2, 613.1f); protection is not
+# named. With haste it attacks on turn 1, with vigilance it stays untapped, and with double strike it deals 4 twice.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Soulflayer
+Swamp x3
+Akroma, Angel of Wrath
+Fencing Ace
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Soulflayer.Cast(Delve: 4)
+Bot1.Attack(Soulflayer > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Soulflayer.Keywords = DoubleStrike; FirstStrike; Flying; Haste; Trample; Vigilance
+? Bot1.Battlefield.Soulflayer.ProtectionFrom = (absent)
+? Bot1.Battlefield.Soulflayer.Tapped = false
+
+[Expect]
+Bot2.Life = 12

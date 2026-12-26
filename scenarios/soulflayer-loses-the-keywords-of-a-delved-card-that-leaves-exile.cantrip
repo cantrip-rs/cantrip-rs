@@ -1,0 +1,43 @@
+# Soulflayer's delve ability exiled Vampire Nighthawk and Giant Spider. A card that is no longer in exile is a new object, not the one that
+# was exiled (CR 400.7, 607.2): when Bot2's Ruin Processor puts the Nighthawk from exile into Bot1's graveyard, Soulflayer keeps only reach.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Soulflayer
+Swamp x3
+Vampire Nighthawk
+Giant Spider
+Swamp x12
+
+[Bot2 Deck]
+Island
+Black Lotus
+Black Lotus
+Ruin Processor
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Soulflayer.Cast(Delve: 4)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Soulflayer.Keywords = Deathtouch; Flying; Lifelink; Reach
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ruin Processor.Cast
+Bot2.Choose(Vampire Nighthawk)
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Soulflayer.Keywords = Reach
+
+[Expect]
+Bot1.Graveyard = Vampire Nighthawk
+Exile = Giant Spider; Thought Scour; Black Lotus

@@ -1,0 +1,55 @@
+# Soulflayer's delve pays only its {4} (CR 702.66a, the ruling: "you can't exile more than four cards"): of the seven cards in Bot1's
+# graveyard the four oldest are exiled - Slippery Bogle (hexproof), Darksteel Myr (indestructible), Thought Scour and Giant Spider
+# (reach) - and then the payment offers no fifth. Vampire Nighthawk stays in the graveyard and gives nothing. Bot2 can't target the
+# hexproof Soulflayer with Go for the Throat, but can target Bog Rats with it.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Black Lotus
+Soulflayer
+Mox Jet
+Slippery Bogle
+Darksteel Myr
+Bog Rats
+Giant Spider
+Vampire Nighthawk
+Swamp x12
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Go for the Throat
+Swamp x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Soulflayer.Cast(Delve: 4)
+! Bot1.PayCost(Delve: 1)
+[T2 Bot2.Main1]
+? Exile = Slippery Bogle; Darksteel Myr; Thought Scour; Giant Spider
+? Bot1.Graveyard = Black Lotus; Thought Scour; Vampire Nighthawk
+? Bot1.Battlefield.Soulflayer.Keywords = Hexproof; Indestructible; Reach
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+! Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Soulflayer)
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Bog Rats)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Island; Soulflayer

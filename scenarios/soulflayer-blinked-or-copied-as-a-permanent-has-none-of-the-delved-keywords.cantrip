@@ -1,0 +1,48 @@
+# The delved cards are linked to the permanent the spell became (CR 400.7d, 607.2). Bot2's Clone enters as a copy of Soulflayer: nothing
+# was exiled with the Clone's delve ability, so it has no keyword while Bot1's Soulflayer has the Nighthawk's three. Then Ephemerate
+# returns Soulflayer as a new object (CR 400.7) that was never cast: it has none either, though the four cards are still in exile.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Soulflayer
+Ephemerate
+Mox Pearl
+Swamp
+Vampire Nighthawk
+Swamp x13
+
+[Bot2 Deck]
+Island
+Black Lotus
+Clone
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Soulflayer.Cast(Delve: 4)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Clone.Cast
+Bot2.Accept
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Soulflayer.Power = 4
+? Bot2.Battlefield.Soulflayer.Keywords = (absent)
+? Bot1.Battlefield.Soulflayer.Keywords = Deathtouch; Flying; Lifelink
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Soulflayer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Soulflayer.Keywords = (absent)
+Exile = Vampire Nighthawk; Swamp; Thought Scour; Black Lotus; Ephemerate
