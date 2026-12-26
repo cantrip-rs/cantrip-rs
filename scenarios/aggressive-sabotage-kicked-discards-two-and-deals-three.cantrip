@@ -1,0 +1,35 @@
+# Aggressive Sabotage cast with its kicker {R} (four mana: Black Lotus for three black, plus Mox Ruby for red; CR 702.33a). "Target
+# player discards two cards. If this spell was kicked, it deals 3 damage to that player." Bot2 chooses two Islands to discard and
+# then takes 3 damage (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Aggressive Sabotage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aggressive Sabotage.Cast(Kicked: 1; Bot2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Choose(Island; Island)
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2
