@@ -1,0 +1,11 @@
+{
+  "name": "Zoanthrope",
+  "manaCost": "{X}{U}{R}",
+  "type": "Creature — Tyranid",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)\nFlying, ward {2}\nWarp Blast — When this creature enters, it deals X damage to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,38 @@
+# Zoanthrope with X = 4 enters as a 4/4. Bot1 exiles its own Zoanthrope with Swords to Plowshares (4 life; ward asks nothing of its
+# controller) with Warp Blast on the stack, and Bot2 still takes X = 4 (CR 608.2h): 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Swords to Plowshares
+Zoanthrope
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Zoanthrope.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Zoanthrope)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zoanthrope = (absent)
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 16
