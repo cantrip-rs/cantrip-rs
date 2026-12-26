@@ -42,13 +42,6 @@ fn tap_any_number_of_artifacts_then_reflexive(g: &mut dyn Game, item: &StackItem
     Ok(())
 }
 
-/// The reflexive ability: "this Saga deals that much damage to target creature or planeswalker", that much being the number of
-/// artifacts tapped (`item.x`, the count `reflexive_trigger_counted` gave it). Nothing if the target is no longer legal.
-fn deal_that_much_damage_to_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    cantrip_mechanics::damage_target(g, item, 0, item.x);
-    Ok(())
-}
-
 /// III: "Up to one target artifact you control becomes an artifact creature with base power and toughness 4/4 until end of turn."
 /// (CR 205.1b, 613.4b): nothing with no target, or one no longer legal (CR 608.2b).
 fn becomes_4_4_artifact_creature_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -63,7 +56,8 @@ pub static CARD: CardDef = CardDef {
         chapter(3, becomes_4_4_artifact_creature_until_end_of_turn, "III \u{2014} Up to one target artifact you control becomes an artifact creature with base power and toughness 4/4 until end of turn.")
             .targets(&[targets::ARTIFACT_YOU_CONTROL.between(0, 1)]),
     ],
-    delayed: &[delayed_trigger(deal_that_much_damage_to_target, "When you do, this Saga deals that much damage to target creature or planeswalker.").targets(&[targets::CREATURE_OR_PLANESWALKER])],
+    // "That much" is the number of artifacts tapped, the count `reflexive_trigger_counted` gave the ability as its X.
+    delayed: &[delayed_trigger(effects::damage_first_target_x, "When you do, this Saga deals that much damage to target creature or planeswalker.").targets(&[targets::CREATURE_OR_PLANESWALKER])],
     ..oracle::YOTIA_DECLARES_WAR
 };
 
