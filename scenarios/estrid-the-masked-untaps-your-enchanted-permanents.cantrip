@@ -1,0 +1,62 @@
+# +2: Bot1's tapped Llanowar Elves enchanted by Bot2's Pacifism untaps; its Elves with no Aura and Bot2's own enchanted, tapped Elves stay tapped.
+# Loyalty 3 -> 5.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Estrid, the Masked
+Llanowar Elves
+Birds of Paradise
+Rancor
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Llanowar Elves
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Estrid, the Masked.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Birds of Paradise.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Birds of Paradise.Activate(Color: Green)
+Bot1.Hand.Rancor.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Estrid, the Masked.Activate(Ability: Untap each)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Birds of Paradise.Tapped = true
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Estrid, the Masked.Counters.Loyalty = 5
