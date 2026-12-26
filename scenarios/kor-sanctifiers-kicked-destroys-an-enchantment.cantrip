@@ -1,0 +1,48 @@
+# Kor Sanctifiers {2}{W} kicked for {W}: its trigger can target neither Bot2's Grizzly Bears nor its Plains, and destroys its
+# Glorious Anthem.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Sapphire x2
+Kor Sanctifiers
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Glorious Anthem
+Grizzly Bears
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Kor Sanctifiers.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Grizzly Bears; Plains
+Stack.Count = 0
