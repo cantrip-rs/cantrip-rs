@@ -88,26 +88,35 @@ pub fn control_of_this_and_target(g: &mut dyn Game, item: &StackItem) -> Result<
 
 const EXCHANGE: Question = Question::new("Exchange", "exchange control of those permanents?", "Chosen as the ability resolves", "Exchange", "Don't");
 
+/// Whether the controllers of two permanents could exchange control of them (CR 701.12a-b, `Game::exchange_control`): both on the
+/// battlefield, two players controlling them, and neither player kept from gaining control of the other's (CR 101.2). Asked before
+/// an exchange that may be made is offered, as an impossible one can't be chosen (CR 608.2d).
+fn could_exchange_control(g: &dyn Game, first: ObjectId, second: ObjectId) -> bool {
+    let there = |id: ObjectId| is_live(g, id) && g.is_on_battlefield(id);
+    if !there(first) || !there(second) {
+        return false;
+    }
+    let (a, b) = (g.controller(first), g.controller(second));
+    a != b && !g.cant_gain_control(b, first) && !g.cant_gain_control(a, second)
+}
+
 /// "You may exchange control of [target A] and [target B]" (CR 701.12a-b, 608.2d): `control_of_two_targets`, its controller choosing as the
-/// ability resolves. Nothing is asked with a target illegal or both controlled by one player, as no exchange could be made. Kitsune,
+/// ability resolves. Nothing is asked with a target illegal or no exchange possible (`could_exchange_control`). Kitsune,
 /// Dragon's Daughter, Chromeshell Crab, Daring Thief, Puca's Mischief, Spawnbroker and The Trickster-God's Heist print it.
 pub fn may_exchange_control_of_two_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (Some(first), Some(second)) = (crate::targets::object(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
-    if g.controller(first) != g.controller(second) && crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&EXCHANGE))? {
+    if could_exchange_control(g, first, second) && crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&EXCHANGE))? {
         g.exchange_control(item.object, first, second);
     }
     Ok(())
 }
 
 /// "You may exchange control of this [permanent] and target [permanent]" (CR 701.12a-b, 608.2d): `control_of_this_and_target`, its
-/// controller choosing as the ability resolves. Nothing is asked once the source has left the battlefield or the target is illegal.
+/// controller choosing as the ability resolves. Nothing is asked with the target illegal or no exchange possible (`could_exchange_control`).
 /// Conjured Currency prints it.
 pub fn may_exchange_control_of_this_and_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if is_live(g, item.object)
-        && g.is_on_battlefield(item.object)
-        && crate::targets::object(g, item, 0).is_some()
-        && crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&EXCHANGE))?
-    {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if could_exchange_control(g, item.object, target) && crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&EXCHANGE))? {
         this_for_target(g, item);
     }
     Ok(())

@@ -1,0 +1,60 @@
+# Conjured Currency's ability and Strionic Resonator's copy of it: the copy trades the Currency for the Memnite. As the first resolves
+# Bot2 controls both the Currency and its target, the Ornithopter, so no exchange can be made (CR 701.12b) and Bot1 isn't offered one (CR 608.2d).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Conjured Currency
+Strionic Resonator
+Island x14
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Strionic Resonator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Conjured Currency.Cast
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Conjured Currency)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield = Ornithopter; Conjured Currency
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Conjured Currency
+Bot1.Battlefield.Memnite.Power = 1
