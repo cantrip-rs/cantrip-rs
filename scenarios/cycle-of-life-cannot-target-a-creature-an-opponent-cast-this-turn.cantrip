@@ -1,0 +1,37 @@
+# Cycle of Life targets "a creature you cast this turn": the creature must be one Bot1 cast, not one Bot2 cast this turn. Bot1 casts
+# Cycle of Life on Turn 5 with three Forests. On Turn 6 Bot2 plays an Island and casts Merfolk Looter, which resolves, and then Bot1
+# holds priority with the Looter on the battlefield and tries to return the Cycle to hand to target it: refused.
+
+[Bot1 Deck]
+Cycle of Life
+Forest x30
+
+[Bot2 Deck]
+Merfolk Looter
+Island x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Cycle of Life.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cycle of Life.Types = Enchantment
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Merfolk Looter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Merfolk Looter.Types = Creature
+! Bot1.Battlefield.Cycle of Life.Activate(Bot2.Battlefield.Merfolk Looter)
+? Bot1.Battlefield.Cycle of Life.Types = Enchantment

@@ -1,0 +1,65 @@
+# Cycle of Life: "Return this enchantment to its owner's hand: Target creature you cast this turn has base power and toughness 0/1
+# until your next upkeep. At the beginning of your next upkeep, put a +1/+1 counter on that creature." Bot1 casts Grizzly Bears on
+# Turn 3 and Cycle of Life on Turn 5. On Turn 5 the Cycle cannot target the Bears, cast on an earlier turn (refused). On Turn 7 Bot1
+# casts a second Bears, and the Cycle returns to hand to give it base 0/1. It holds through the opponent's Turn 8 upkeep and ends at
+# Bot1's Turn 9 upkeep, where the counter goes on: 2/2 base plus the counter is 3/3.
+
+[Bot1 Deck]
+Forest
+Cycle of Life
+Forest
+Grizzly Bears
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Cycle of Life.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cycle of Life.Activate(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Hand.Count = 4
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cycle of Life.Activate(Bot1.Battlefield.Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears#2.Power = 0
+? Bot1.Battlefield.Grizzly Bears#2.Toughness = 1
+? Bot1.Hand.Count = 4
+[T8 Bot2.Upkeep]
+? Bot1.Battlefield.Grizzly Bears#2.Power = 0
+? Bot1.Battlefield.Grizzly Bears#2.Toughness = 1
+[T9 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#2.Power = 3
+? Bot1.Battlefield.Grizzly Bears#2.Toughness = 3
