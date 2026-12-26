@@ -1,0 +1,49 @@
+# -8 is refused at 7 loyalty. At 8, Bot2 loses 5 life (four discarded cards and a Black Lotus in its graveyard) and Bot3
+# loses 4 (four discarded cards), each after 8 life from four +1 abilities; Bot1 loses none (CR 119.3, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Angrath, the Flame-Chained
+Plains x43
+
+[Bot2 Deck]
+Island x2
+Black Lotus
+Island x44
+
+[Bot3 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Angrath, the Flame-Chained.Cast
+Bot1.Battlefield.Angrath, the Flame-Chained.Activate(Ability: discards a card)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Angrath, the Flame-Chained.Activate(Ability: discards a card)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Angrath, the Flame-Chained.Activate(Ability: discards a card)
+[T10 Bot1.Main1]
+! Bot1.Battlefield.Angrath, the Flame-Chained.Activate(Ability: loses life equal; Cost: short)
+Bot1.Battlefield.Angrath, the Flame-Chained.Activate(Ability: discards a card)
+[T13 Bot1.Main1]
+? Bot2.Graveyard.Count = 5
+? Bot3.Graveyard.Count = 4
+? Bot2.Life = 12
+Bot1.Battlefield.Angrath, the Flame-Chained.Activate(Ability: loses life equal)
+[T13 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Angrath, the Flame-Chained = (absent)
+Bot1.Life = 20
+Bot2.Life = 7
+Bot3.Life = 8

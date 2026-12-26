@@ -1,0 +1,29 @@
+# Bot2 has no card to discard and still loses 2 life (CR 101.3, 119.3).
+
+[Variant]
+Bot2: hand 0
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Angrath, the Flame-Chained
+Plains x43
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Angrath, the Flame-Chained.Cast
+Bot1.Battlefield.Angrath, the Flame-Chained.Activate(Ability: discards a card)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 0

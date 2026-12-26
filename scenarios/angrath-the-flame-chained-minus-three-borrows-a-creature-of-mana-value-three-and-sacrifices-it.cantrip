@@ -1,0 +1,42 @@
+# -3 on Bot2's Centaur Courser (mana value 3): Bot1 controls it with haste and hits Bot2 for 3, and at the beginning of
+# the end step sacrifices it (CR 603.7, 701.21a). It goes to its owner's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Angrath, the Flame-Chained
+Plains x43
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Island x45
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Angrath, the Flame-Chained.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Angrath, the Flame-Chained.Activate(Bot2.Battlefield.Centaur Courser; Ability: Gain control)
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Centaur Courser.Keywords = Haste
+Bot1.Attack(Bot1.Battlefield.Centaur Courser > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Centaur Courser.Power = 3
+? Bot2.Life = 17
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Angrath, the Flame-Chained.Counters.Loyalty = 1
+Bot1.Battlefield.Centaur Courser = (absent)
+Bot2.Battlefield.Centaur Courser = (absent)
+Bot2.Graveyard.Centaur Courser.Power = 3

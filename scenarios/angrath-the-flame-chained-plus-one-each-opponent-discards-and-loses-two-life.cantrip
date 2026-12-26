@@ -1,0 +1,39 @@
+# +1: Bot2 and Bot3 each discard the card they choose and lose 2 life; Bot1 does neither (CR 119.3, 701.9a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Angrath, the Flame-Chained
+Plains x43
+
+[Bot2 Deck]
+Memnite
+Island x46
+
+[Bot3 Deck]
+Ornithopter
+Island x46
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Angrath, the Flame-Chained.Cast
+Bot1.Battlefield.Angrath, the Flame-Chained.Activate(Ability: discards a card)
+Bot2.Choose(Memnite)
+Bot3.Choose(Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Angrath, the Flame-Chained.Counters.Loyalty = 5
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Ornithopter
+Bot2.Hand.Count = 6
+Bot1.Graveyard = Black Lotus
