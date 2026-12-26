@@ -1,0 +1,46 @@
+# Goblin Ruinblaster {2}{R} kicked for {R}: its trigger may target either player's nonbasic land, but neither Bot1's Mountain
+# nor a Mox, and destroys Bot2's Tolarian Academy. With haste it attacks for 2.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Mox Ruby x2
+Goblin Ruinblaster
+Mountain
+Mishra's Factory
+Island x20
+
+[Bot2 Deck]
+Tolarian Academy
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Tolarian Academy.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Goblin Ruinblaster.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mountain)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby#1)
+Bot1.Target(Bot2.Battlefield.Tolarian Academy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Goblin Ruinblaster > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Tolarian Academy
+Bot2.Life = 18
+Stack.Count = 0

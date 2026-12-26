@@ -1,0 +1,11 @@
+{
+  "name": "Goblin Ruinblaster",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\nHaste\nWhen this creature enters, if it was kicked, destroy target nonbasic land.",
+  "keywords": [
+    "Haste"
+  ]
+}
