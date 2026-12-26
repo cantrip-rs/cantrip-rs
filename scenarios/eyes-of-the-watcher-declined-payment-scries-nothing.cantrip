@@ -1,0 +1,45 @@
+# Eyes of the Watcher's trigger is optional: on turn 3 Bot1 declines to pay {1} for Lightning Bolt, so nothing is scried and Swamp stays where it is. Bolt still resolves for 3 (CR 603.2, 118.12).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Eyes of the Watcher
+Lightning Bolt
+Mountain
+Island
+Island
+Forest
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eyes of the Watcher.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Arrange
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Library.Top = Plains
