@@ -1,0 +1,8 @@
+{
+  "name": "Chaos Channeler",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Wild Magic Surge — Whenever this creature attacks, roll a d20.\n1—9 | Exile the top card of your library. You may play it this turn.\n10—19 | Exile the top two cards of your library. You may play them this turn.\n20 | Exile the top three cards of your library. You may play them this turn."
+}
