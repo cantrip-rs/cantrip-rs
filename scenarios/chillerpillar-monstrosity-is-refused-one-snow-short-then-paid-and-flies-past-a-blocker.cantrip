@@ -1,0 +1,78 @@
+# Chillerpillar ({3}{U}, 3/3 snow): on turn 1 Bot1 casts it with four Moxen (Mox Sapphire gives the blue). On turn 3 a Mox Emerald
+# makes six sources with the Snow-Covered Island, and the monstrosity ({4}{S}{S}) is still refused: the mana is enough, but only
+# one source is snow (CR 107.4h). The Snow-Covered Forest is played and it is paid with four Moxen and the two snow lands. The 5/5
+# has flying, so Bot2's Memnite can't block it, and 5 damage goes through (20 -> 15).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Chillerpillar
+Snow-Covered Island
+Snow-Covered Forest
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Chillerpillar.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chillerpillar.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Chillerpillar.Activate(Cost: short)
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Chillerpillar.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Chillerpillar.Monstrous = true
+? Bot1.Battlefield.Chillerpillar.Keywords = Flying
+Bot1.Attack(Chillerpillar > Bot2)
+! Bot2.Block(Memnite > Chillerpillar)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Chillerpillar.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Chillerpillar.Power = 5
+Bot1.Battlefield.Chillerpillar.Toughness = 5
+Bot1.Battlefield.Chillerpillar.Keywords = Flying
+Bot1.Mana =

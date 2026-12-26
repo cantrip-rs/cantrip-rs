@@ -1,0 +1,8 @@
+{
+  "name": "Chillerpillar",
+  "manaCost": "{3}{U}",
+  "type": "Snow Creature — Insect",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{4}{S}{S}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous. {S} can be paid with one mana from a snow source.)\nAs long as this creature is monstrous, it has flying."
+}

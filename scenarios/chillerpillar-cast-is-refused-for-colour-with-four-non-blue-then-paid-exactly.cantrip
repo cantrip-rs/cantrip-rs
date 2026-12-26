@@ -1,0 +1,48 @@
+# Chillerpillar ({3}{U}, 3/3). Turn 1: four moxes make four mana with no blue (Ruby, Pearl, Emerald, Jet), so the cast is refused for colour
+# (Cost: short), not for count. Turn 3: an Island comes in and the Chillerpillar is paid exactly with Island (blue) and Mox Ruby, Mox Pearl
+# and Mox Emerald; Mox Jet stays untapped and the pool is empty.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Chillerpillar
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Chillerpillar.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Chillerpillar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Chillerpillar.Power = 3
+Bot1.Battlefield.Chillerpillar.Toughness = 3
+Bot1.Mana =
