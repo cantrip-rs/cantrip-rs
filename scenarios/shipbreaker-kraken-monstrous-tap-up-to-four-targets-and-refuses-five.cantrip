@@ -1,0 +1,145 @@
+# Shipbreaker Kraken, monstrosity {6}{U}{U} paid exactly on turn 17 with eight lands (two Islands, six Plains), as in the monstrous-tap scenario.
+# Bot2 controls five Memnites. The monstrosity trigger says "up to four target creatures", so naming all five is refused and naming four is
+# accepted. Memnite#1 to #4 are tapped and stay tapped through Bot2's untap steps on turns 18 and 20 while Bot1 controls the Kraken; Memnite#5
+# is never targeted and stays untapped. (A mutant with up to five or up to three targets would be caught by the refusal or by the Memnite#4 or #5 result.)
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Island
+Shipbreaker Kraken
+Island x10
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Shipbreaker Kraken.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Main1]
+Bot1.Battlefield.Shipbreaker Kraken.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+! Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Memnite#3; Bot2.Battlefield.Memnite#4; Bot2.Battlefield.Memnite#5)
+Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Memnite#3; Bot2.Battlefield.Memnite#4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T18 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T19 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T20 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Shipbreaker Kraken.Monstrous = true
+Bot2.Battlefield.Memnite#1.Tapped = true
+Bot2.Battlefield.Memnite#2.Tapped = true
+Bot2.Battlefield.Memnite#3.Tapped = true
+Bot2.Battlefield.Memnite#4.Tapped = true
+Bot2.Battlefield.Memnite#5.Tapped = false
+Bot1.Mana =

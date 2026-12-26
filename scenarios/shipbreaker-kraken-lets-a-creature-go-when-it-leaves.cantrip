@@ -1,0 +1,70 @@
+# Shipbreaker Kraken's trigger chooses Memnite and not Ornithopter. Memnite stays tapped through Bot2's untap step on turn 4.
+# Bot1 then returns the Kraken to hand with Unsummon, which ends "for as long as you control this creature": Memnite untaps
+# on turn 6.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Shipbreaker Kraken
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shipbreaker Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Shipbreaker Kraken.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Shipbreaker Kraken)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false

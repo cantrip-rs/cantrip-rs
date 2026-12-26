@@ -1,0 +1,69 @@
+# Shipbreaker Kraken is returned to hand with Unsummon in response to its trigger. Memnite and Ornithopter are still tapped,
+# but Bot1 no longer controls the Kraken, so the second part never begins (CR 611.2b): both untap in Bot2's next untap step.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Shipbreaker Kraken
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shipbreaker Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Shipbreaker Kraken.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Shipbreaker Kraken)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Turn = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Shipbreaker Kraken = (absent)

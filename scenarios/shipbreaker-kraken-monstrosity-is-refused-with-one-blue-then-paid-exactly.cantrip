@@ -1,0 +1,104 @@
+# Shipbreaker Kraken ({4}{U}{U}, 6/6; monstrosity {6}{U}{U}). Turn 1: Plains and Sol Ring. Turn 3: Plains, and the Kraken is drawn. Turn 5: Island; the Kraken's cast ({4}{U}{U}) is refused for colour with one blue (two Plains, two Sol Rings and Island#1: seven mana, Cost: short);
+# Opt is drawn. Turn 7: second Island; the Kraken is cast and paid exactly with two Islands and two Sol Rings (six mana, pool empty). Turn 9: Plains;
+# Opt is cast with Island#2 (its only blue spent), so Island#2 is tapped. Then three Plains, two Sol Rings and Island#1 make eight mana with one
+# blue, so monstrosity is refused for colour (Cost: short). Turn 11: two Islands, two Sol Rings and two Plains pay {6}{U}{U} exactly; the Kraken
+# becomes monstrous with four counters and the pool is empty.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Island
+Island
+Sol Ring
+Sol Ring
+Shipbreaker Kraken
+Opt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Hand.Shipbreaker Kraken.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Shipbreaker Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Battlefield.Shipbreaker Kraken.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Shipbreaker Kraken.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Shipbreaker Kraken.Power = 10
+Bot1.Battlefield.Shipbreaker Kraken.Toughness = 10
+Bot1.Battlefield.Shipbreaker Kraken.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Shipbreaker Kraken.Monstrous = true
+Bot1.Mana =
