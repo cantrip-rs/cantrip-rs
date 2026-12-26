@@ -1,0 +1,39 @@
+# Frontline Sage: "{U}, {T}: Draw a card, then discard a card." On turn 3 a green mana does not pay it, and the Sage stays untapped; a
+# blue one does.
+
+[Bot1 Deck]
+Black Lotus
+Frontline Sage
+Mox Emerald
+Island
+Forest
+Forest
+Forest
+Forest
+Memnite
+Forest x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Frontline Sage.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Frontline Sage.Activate(Mana: short)
+? Bot1.Battlefield.Frontline Sage.Tapped = false
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Frontline Sage.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Graveyard = Memnite; Black Lotus
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest; Forest; Forest; Forest
+Bot1.Battlefield.Frontline Sage.Tapped = true
