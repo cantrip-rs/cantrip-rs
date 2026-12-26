@@ -1,0 +1,44 @@
+# Aven Riftwatcher, "When Aven Riftwatcher leaves the battlefield, you gain 2 life": it dies to Bot2's Lightning Bolt on turn 2
+# while it still has three time counters, so vanishing plays no part and only the leaves trigger gains (22 -> 24). Cast on turn 1
+# for {2}{W} from Black Lotus (three white); the entry trigger gains 2 first.
+
+[Bot1 Deck]
+Black Lotus
+Aven Riftwatcher
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Riftwatcher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+? Bot1.Life = 22
+? Bot1.Battlefield.Aven Riftwatcher.Counters.Time = 3
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Aven Riftwatcher)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield =
+Bot1.Graveyard = Aven Riftwatcher; Black Lotus

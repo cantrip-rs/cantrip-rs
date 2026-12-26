@@ -1,0 +1,11 @@
+{
+  "name": "Aven Riftwatcher",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird Rebel Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nVanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhen this creature enters or leaves the battlefield, you gain 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

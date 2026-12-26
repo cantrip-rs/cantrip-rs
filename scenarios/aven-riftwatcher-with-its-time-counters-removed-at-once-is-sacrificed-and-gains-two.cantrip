@@ -1,0 +1,43 @@
+# Vampire Hexmage takes all three time counters off Aven Riftwatcher: vanishing's sacrifice triggers once, for the last (CR
+# 702.63a), at once and not in an upkeep, and its leaving gains 2 life more (20 to 22 as it enters, 24 as it leaves).
+
+[Bot1 Deck]
+Black Lotus
+Aven Riftwatcher
+Mox Jet
+Swamp
+Vampire Hexmage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Riftwatcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Aven Riftwatcher)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Aven Riftwatcher; Vampire Hexmage; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 24

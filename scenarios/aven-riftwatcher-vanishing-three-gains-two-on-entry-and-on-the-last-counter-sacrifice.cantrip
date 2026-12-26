@@ -1,0 +1,41 @@
+# Aven Riftwatcher, vanishing 3 (CR 702.63a) and flying: "When Aven Riftwatcher enters the battlefield and when it leaves the
+# battlefield, you gain 2 life." Cast on turn 1 for {2}{W} from Black Lotus (three white). Entry gains 2 (20 -> 22). Its three
+# counters come off in Bot1's upkeeps on turns 3, 5 and 7, so it is sacrificed on turn 7 and the leaves trigger gains 2 more (24).
+
+[Bot1 Deck]
+Black Lotus
+Aven Riftwatcher
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Riftwatcher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+? Bot1.Life = 22
+? Bot1.Battlefield.Aven Riftwatcher.Counters.Time = 3
+? Bot1.Battlefield.Aven Riftwatcher.Keywords = Flying
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Aven Riftwatcher.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Aven Riftwatcher.Counters.Time = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield =
+Bot1.Graveyard = Aven Riftwatcher; Black Lotus

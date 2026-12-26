@@ -1,0 +1,24 @@
+# Aven Riftwatcher has flying (CR 702.9b): Bot2's Memnite cannot block it, and its 2 damage is dealt to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Aven Riftwatcher
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Riftwatcher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Aven Riftwatcher > Bot2)
+! Bot2.Block(Memnite > Aven Riftwatcher)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
