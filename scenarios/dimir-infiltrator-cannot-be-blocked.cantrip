@@ -1,0 +1,35 @@
+# Dimir Infiltrator "can't be blocked" (CR 509.1b): Bot2's Memnite may not block it on turn 3, so 1 damage goes through (20 to 19).
+
+[Bot1 Deck]
+Dimir Infiltrator
+Mox Jet
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dimir Infiltrator.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dimir Infiltrator > Bot2)
+! Bot2.Block(Memnite > Dimir Infiltrator)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
