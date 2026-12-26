@@ -1,0 +1,27 @@
+# Boon of the Wish-Giver cycling {1}: with no source on the battlefield it is refused (Mana: short); Island played and tapped pays exactly {1}. Boon goes to the graveyard and one card is drawn, not four. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Island
+Boon of the Wish-Giver
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Boon of the Wish-Giver.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Boon of the Wish-Giver.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Boon of the Wish-Giver
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Boon of the Wish-Giver
+Bot1.Hand.Count = 6

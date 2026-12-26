@@ -1,0 +1,36 @@
+# Boon of the Wish-Giver {4}{U}{U}: "Draw four cards." Five Moxen are tapped into the pool before Island is played, so five sources are the only ones and the cast is refused (Mana: short); then Island pays the sixth and Bot1 draws four.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Boon of the Wish-Giver
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Boon of the Wish-Giver.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Boon of the Wish-Giver.Cast
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Boon of the Wish-Giver
+Bot1.Hand.Count = 4
