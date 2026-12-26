@@ -1,0 +1,8 @@
+{
+  "name": "Cunning Geysermage",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)\nWhen this creature enters, if it was kicked, return up to one other target creature to its owner's hand."
+}

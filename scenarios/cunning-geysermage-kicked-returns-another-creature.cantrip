@@ -1,0 +1,46 @@
+# Cunning Geysermage {2}{U} kicked for {2}{U}: its trigger can target neither two creatures, nor itself, nor a Mox, and
+# returns Bot2's Memnite to Bot2's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire x2
+Cunning Geysermage
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Cunning Geysermage.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Cunning Geysermage)
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Stack.Count = 0
