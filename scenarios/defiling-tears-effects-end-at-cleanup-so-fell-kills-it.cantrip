@@ -1,0 +1,60 @@
+# Defiling Tears on turn 7 ends at cleanup: on turn 8 the Bears are a 2/2 green creature again, with no regeneration ability, so Bot2's Fell destroys
+# it into Bot1's graveyard.
+
+[Bot1 Deck]
+Grizzly Bears
+Forest
+Forest
+Swamp
+Swamp
+Defiling Tears
+Swamp x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Defiling Tears.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Colors = Green
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Graveyard = Grizzly Bears; Defiling Tears
