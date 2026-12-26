@@ -1,0 +1,84 @@
+# Butcher's Cleaver ({3}, Equip {3}): +3/+0, and lifelink while the equipped creature is a Human. Turn 3 it goes on Memnite (not a Human): 4/1, no
+# lifelink, Bot2 to 16. Turn 5 it moves to Repentant Blacksmith (a Human): 4/2 with lifelink, Bot2 to 12 and Bot1 gains 4 (20 -> 24).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plains
+Forest
+Butcher's Cleaver
+Repentant Blacksmith
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Butcher's Cleaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Repentant Blacksmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Butcher's Cleaver.Activate(Bot1.Battlefield.Memnite; Ability: Equip {3})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Butcher's Cleaver.Activate(Bot1.Battlefield.Repentant Blacksmith; Ability: Equip {3})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Repentant Blacksmith.Power = 4
+? Bot1.Battlefield.Repentant Blacksmith.Toughness = 2
+? Bot1.Battlefield.Repentant Blacksmith.Keywords = Lifelink
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Repentant Blacksmith > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+? Bot1.Life = 24
