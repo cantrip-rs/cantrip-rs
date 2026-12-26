@@ -1,0 +1,57 @@
+# Treasure Chest rolls 20 and searches for an Island: Memnite is the top card of the library before the search (position 10,
+# below the opening hand and the turn 3 and turn 5 draws), so an unshuffled library would still have Memnite on top. The search
+# shuffles (CR 701.23), and the Memnite top is then gone with 16 chances in 17 of an Island on top.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Black Lotus
+Treasure Chest
+Mountain
+Mountain
+Island
+Island
+Island
+Memnite
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Treasure Chest.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Treasure Chest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+? Stack.Count = 0
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Top = Island
+Stack.Count = 0

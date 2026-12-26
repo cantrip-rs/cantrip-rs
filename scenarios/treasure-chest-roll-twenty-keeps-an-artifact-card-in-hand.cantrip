@@ -1,0 +1,58 @@
+# Treasure Chest rolls 20 and finds an artifact card its controller does not put onto the battlefield: the card goes to hand (ruling of
+# 2021-07-23: "otherwise" is about whether it was put onto the battlefield, not whether it is an artifact card), and it is not revealed.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Black Lotus
+Treasure Chest
+Mountain
+Mountain
+Island x20
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Treasure Chest.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Treasure Chest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+Bot1.Decline
+? Bot2.Sees.Bot1.Hand.Count = 0
+? Stack.Count = 0
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Hand = Island; Island; Island; Memnite
+Bot1.Graveyard = Treasure Chest; Black Lotus
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mox Sapphire
+Stack.Count = 0
