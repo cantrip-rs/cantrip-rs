@@ -3329,6 +3329,12 @@ pub fn this_enters_or_your_upkeep(q: &dyn Query, me: &Asker, event: &Event) -> O
     this_enters(q, me.source, event).or_else(|| your_upkeep(q, me, event))
 }
 
+/// "When this enters and at the beginning of your first main phase" (CR 603.2, 603.6a): one ability with two events. Crack in Time and
+/// Võx, Child of the Collective print it.
+pub fn this_enters_or_your_first_main_phase(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    this_enters(q, me.source, event).or_else(|| your_first_main_phase(q, me, event))
+}
+
 /// "At the beginning of your draw step" (CR 504.1, 603.2). Mana Vault and Bandit's Talent print it.
 pub fn your_draw_step(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     your_step(q, me, event, Step::Draw)
@@ -5364,6 +5370,8 @@ pub const YOU_DRAW_YOUR_THIRD_CARD: Trigger = when_asked(EventMask::DREW, you_dr
 pub const CHOSEN_PLAYERS_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, chosen_players_upkeep);
 pub const YOUR_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_upkeep);
 pub const THIS_ENTERS_OR_YOUR_UPKEEP: Trigger = when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::STEP_BEGAN.0), this_enters_or_your_upkeep);
+pub const THIS_ENTERS_OR_YOUR_FIRST_MAIN_PHASE: Trigger =
+    when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::STEP_BEGAN.0), this_enters_or_your_first_main_phase);
 pub const YOUR_DRAW_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_draw_step);
 pub const EACH_OPPONENTS_DRAW_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, each_opponents_draw_step);
 pub const YOUR_FIRST_MAIN_PHASE: Trigger = when_asked(EventMask::STEP_BEGAN, your_first_main_phase);
