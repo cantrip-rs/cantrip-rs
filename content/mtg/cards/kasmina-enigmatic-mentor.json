@@ -1,0 +1,7 @@
+{
+  "name": "Kasmina, Enigmatic Mentor",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Planeswalker — Kasmina",
+  "loyalty": 5,
+  "oracleText": "Spells your opponents cast that target a creature or planeswalker you control cost {2} more to cast.\n−2: Create a 2/2 blue Wizard creature token. Draw a card, then discard a card."
+}
