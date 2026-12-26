@@ -1,0 +1,60 @@
+# Bearded Axe counts a permanent of two of its types once ("each Dwarf, Equipment, and/or Vehicle you control"). Turn 3: Maskwood
+# Nexus makes Bot1's creatures every creature type, so Memnite, a Dwarf, the Axe and Smuggler's Copter, a Vehicle, make Memnite
+# 4/4. Crewed, the Copter is a creature, so a Dwarf too, and Memnite is still 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Bearded Axe
+Smuggler's Copter
+Maskwood Nexus
+Memnite
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bearded Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Maskwood Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Bearded Axe.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4

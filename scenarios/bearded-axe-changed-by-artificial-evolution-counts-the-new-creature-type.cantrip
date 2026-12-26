@@ -1,0 +1,51 @@
+# Artificial Evolution changes Dwarf to Construct in Bearded Axe's text (CR 612.2). Memnite, a Construct, has +1/+1 for the Axe
+# itself, and then another +1/+1 for itself. Turn 3: Diviner of Victory, a Dwarf, no longer counts.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Island
+Bearded Axe
+Memnite
+Artificial Evolution
+Diviner of Victory
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bearded Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Bearded Axe.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Bearded Axe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+Bot1.Modes(Construct)
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Diviner of Victory.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
