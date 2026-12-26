@@ -4027,6 +4027,32 @@ pub fn destroy_first_target_no_regen(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// "Destroy target [thing]. It can't be regenerated. Draw a card." (CR 701.8, 701.19c, 121.1): the card is drawn whether or not
+/// the target was destroyed (indestructible, shielded); with its only target gone the spell does nothing (CR 608.2b).
+/// Execute and Annihilate print it.
+pub fn destroy_first_target_no_regen_then_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    destroy_first_target_no_regen(g, item)?;
+    draw_a_card(g, item)
+}
+
+/// "[It] deals N damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn,
+/// exile it instead." (CR 611.2a, 614.1a, 701.19c): the creature the damage was dealt to, if it is one and still legal as the
+/// spell resolves, gets both until end of turn. Disintegrate deals X; Carbonize deals 3.
+pub fn damage_any_target_no_regen_and_exile_creature_if_it_dies(g: &mut dyn Game, item: &StackItem, amount: u32) -> Result<(), Suspend> {
+    let target = g.state().target(item, 0);
+    crate::damage_target(g, item, 0, amount);
+    g.end_sentence();
+    if let Target::Object(creature) = target
+        && g.chars(creature).is(CardType::Creature)
+    {
+        instruction(g, |g| {
+            g.add_effect(item.object, creature, EffectKind::CantBeRegenerated, Duration::EndOfTurn);
+            crate::replacements::exile_if_it_would_die(g, item, 0, creature);
+        });
+    }
+    Ok(())
+}
+
 /// "Destroy target [thing]. You gain N life." (CR 701.8, 119.3, 608.2b): the life is gained whether or not the target was
 /// destroyed (indestructible, regenerated); with its only target illegal the spell does nothing at all, so no life is gained.
 /// Grapple with Death (one), Sephiroth's Intervention (two), Eriette's Lullaby (two) and Radiant Strike (three) print it.
