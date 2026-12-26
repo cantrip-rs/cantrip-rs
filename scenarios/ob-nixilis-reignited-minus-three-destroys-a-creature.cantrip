@@ -1,0 +1,25 @@
+# -3: Bot2's Hill Giant is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ob Nixilis Reignited
+Swamp x30
+
+[Bot2 Deck]
+Hill Giant
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Ob Nixilis Reignited.Cast(Ability: Without paying)
+Bot1.Battlefield.Ob Nixilis Reignited.Activate(Bot2.Battlefield.Hill Giant; Ability: Destroy target creature)
+
+[Expect]
+Bot1.Battlefield.Ob Nixilis Reignited.Counters.Loyalty = 2
+Bot2.Graveyard = Hill Giant
