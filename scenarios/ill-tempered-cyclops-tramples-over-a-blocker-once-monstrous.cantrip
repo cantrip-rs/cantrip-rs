@@ -1,0 +1,61 @@
+# Ill-Tempered Cyclops is made monstrous on turn 3 (6/6 with trample), then attacks Bot2. Bot2 blocks with Ornithopter (0/2).
+# The Cyclops assigns 2 to the Ornithopter and the other 4 trample over to Bot2: Bot2 goes from 20 to 16, and the Ornithopter
+# dies. Its power is 6, not 3, when it deals the damage, so 4 is the number that reaches Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Ill-Tempered Cyclops
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ill-Tempered Cyclops.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Ill-Tempered Cyclops.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ill-Tempered Cyclops.Power = 6
+Bot1.Attack(Ill-Tempered Cyclops > Bot2)
+Bot2.Block(Ornithopter > Ill-Tempered Cyclops)
+Bot1.AssignDamage(Ill-Tempered Cyclops > Ornithopter: 2; Ill-Tempered Cyclops > Bot2: 4)
+[T4 Bot2.Main1]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Ill-Tempered Cyclops.Monstrous = true
+Bot1.Battlefield.Ill-Tempered Cyclops.Power = 6
+Bot1.Battlefield.Ill-Tempered Cyclops.Counters.PlusOnePlusOne = 3

@@ -1,0 +1,59 @@
+# Ill-Tempered Cyclops ({3}{R}) is cast on turn 1 for Mox Ruby (red), Mox Jet, Mox Pearl and the Mountain; Mox Sapphire stays
+# untapped. On turn 3 its Monstrosity 3 ({5}{R}) is refused with the Island still in hand: five sources are one short. The
+# Island is then played, and the ability is paid exactly (the Mountain for the red). It puts three +1/+1 counters on the
+# Cyclops, which becomes monstrous (6/6, trample kept), and the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Ill-Tempered Cyclops
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ill-Tempered Cyclops.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ill-Tempered Cyclops.Power = 3
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ill-Tempered Cyclops.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Ill-Tempered Cyclops.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ill-Tempered Cyclops.Monstrous = true
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ill-Tempered Cyclops.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ill-Tempered Cyclops.Monstrous = true
+Bot1.Battlefield.Ill-Tempered Cyclops.Power = 6
+Bot1.Battlefield.Ill-Tempered Cyclops.Toughness = 6
+Bot1.Battlefield.Ill-Tempered Cyclops.Keywords = Trample
+Bot1.Mana =
