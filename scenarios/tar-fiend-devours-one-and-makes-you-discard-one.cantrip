@@ -1,0 +1,59 @@
+# Tar Fiend devour 2 with one creature (CR 702.82a): Bot1 sacrifices only Ornithopter, so it enters with two +1/+1 counters (6/6). Its
+# enters trigger targets Bot1 itself, and Bot1 discards one card (its drawn Island), since one creature was devoured. Bot2 is untouched at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Black Lotus
+Ornithopter
+Memnite
+Tar Fiend
+Island x8
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tar Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Ornithopter)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tar Fiend.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Tar Fiend.Power = 6
+Bot1.Battlefield.Tar Fiend.Toughness = 6
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 0
+Bot2.Life = 20

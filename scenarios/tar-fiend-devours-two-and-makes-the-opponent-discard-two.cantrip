@@ -1,0 +1,60 @@
+# Tar Fiend devour 2 (CR 702.82a): Bot1 sacrifices Ornithopter and Memnite, two creatures, so it enters with four +1/+1 counters (8/8).
+# Its enters trigger targets Bot2, and Bot2 discards a card for each creature it devoured: two (Ornithopter and Lightning Bolt, Bot2's
+# choice). Bot2 keeps the rest and stays at 20. Paid with {5}{B}: Black Lotus (BBB), Swamp (B), Mox Jet (B) and Mox Pearl (W).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Black Lotus
+Ornithopter
+Memnite
+Tar Fiend
+Island x8
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tar Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Ornithopter; Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter; Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Tar Fiend.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Tar Fiend.Power = 8
+Bot1.Battlefield.Tar Fiend.Toughness = 8
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Graveyard.Count = 2
+Bot2.Life = 20
