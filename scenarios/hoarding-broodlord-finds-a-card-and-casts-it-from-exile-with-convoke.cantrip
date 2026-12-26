@@ -1,0 +1,55 @@
+# Hoarding Broodlord: "Convoke. When this creature enters, search your library for a card, exile it face down, then shuffle.
+# For as long as that card remains exiled, you may play it. Spells you cast from exile have convoke" (CR 702.51a). Memnite
+# helps pay for the Broodlord ({5}{B}{B}{B}). Spined Basher ({2}{B}) is cast from exile by tapping the Broodlord, which entered
+# this turn, for {B}, and Ornithopter for {1}, with {R} from Mox Ruby. Bot2 may not look at the card.
+
+[Bot1 Deck]
+Hoarding Broodlord
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Ornithopter
+Forest x5
+Spined Basher
+Forest x7
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hoarding Broodlord.Cast(Convoke: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Spined Basher)
+? Exile = (face down)
+? Bot1.Shuffles = 1
+? Bot1.Sees.Bot1.FaceDownExile = Spined Basher
+? Bot2.Sees.Bot1.FaceDownExile =
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Spined Basher.Cast(Convoke: Hoarding Broodlord, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hoarding Broodlord.Tapped = true
+? Bot1.Mana =
+
+[Expect]
+Turn = 1
+Exile.Count = 0
+Bot1.Battlefield.Spined Basher.Power = 3
+Bot1.Battlefield.Hoarding Broodlord.Power = 7
+Bot1.Battlefield.Hoarding Broodlord.Keywords = Flying

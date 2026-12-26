@@ -1,0 +1,12 @@
+{
+  "name": "Hoarding Broodlord",
+  "manaCost": "{5}{B}{B}{B}",
+  "type": "Creature — Dragon",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "Convoke\nFlying\nWhen this creature enters, search your library for a card, exile it face down, then shuffle. For as long as that card remains exiled, you may play it.\nSpells you cast from exile have convoke.",
+  "keywords": [
+    "Flying"
+  ],
+  "convoke": true
+}

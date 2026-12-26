@@ -1,0 +1,64 @@
+# Hoarding Broodlord's rulings: when Bot2 gains control of it, Bot1 may still look at and play the exiled card, and Bot2 may
+# not. "Spells you cast from exile have convoke" is no longer Bot1's: Memnites can't be tapped for Grizzly Bears, which costs
+# Bot1 its full {1}{G}.
+
+[Bot1 Deck]
+Hoarding Broodlord
+Black Lotus
+Black Lotus
+Forest
+Memnite
+Memnite
+Mox Emerald
+Forest x6
+Grizzly Bears
+Forest x6
+
+[Bot2 Deck]
+Control Magic
+Black Lotus
+Mox Sapphire
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hoarding Broodlord.Cast(Convoke: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Hoarding Broodlord)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hoarding Broodlord.Power = 7
+? Bot2.Sees.Bot1.FaceDownExile =
+? Bot1.Sees.Bot1.FaceDownExile = Grizzly Bears
+! Bot2.Exile.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Exile.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
