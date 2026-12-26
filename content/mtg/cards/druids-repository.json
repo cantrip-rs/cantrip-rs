@@ -1,0 +1,6 @@
+{
+  "name": "Druids' Repository",
+  "manaCost": "{1}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control attacks, put a charge counter on this enchantment.\nRemove a charge counter from this enchantment: Add one mana of any color."
+}
