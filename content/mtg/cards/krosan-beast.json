@@ -1,0 +1,8 @@
+{
+  "name": "Krosan Beast",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Squirrel Beast",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Threshold — This creature gets +7/+7 as long as there are seven or more cards in your graveyard."
+}
