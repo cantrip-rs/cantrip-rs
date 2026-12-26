@@ -1,0 +1,51 @@
+# The ruling for Kasmina, Enigma Sage's -8: Karn, the Great Creator has no color, so neither Shock nor the Ornithopter is
+# found. The library is shuffled.
+
+[Bot1 Deck]
+Black Lotus x2
+Kasmina, Enigma Sage
+Karn, the Great Creator
+Mox Sapphire
+Island
+Island
+Island
+Island
+Shock
+Ornithopter
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kasmina, Enigma Sage.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Karn, the Great Creator.Cast
+Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: Scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+[T3 Bot1.Main1]
+Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: Scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+[T5 Bot1.Main1]
+Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Shock)
+Bot1.Search()
+[T5 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Shuffles = 1
+Bot1.Battlefield.Karn, the Great Creator.Counters.Loyalty = 1

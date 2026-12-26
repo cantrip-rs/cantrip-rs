@@ -1,0 +1,7 @@
+{
+  "name": "Kasmina, Enigma Sage",
+  "manaCost": "{1}{G}{U}",
+  "type": "Legendary Planeswalker — Kasmina",
+  "loyalty": 2,
+  "oracleText": "Each other planeswalker you control has the loyalty abilities of Kasmina.\n+2: Scry 1.\n−X: Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it.\n−8: Search your library for an instant or sorcery card that shares a color with this planeswalker, exile that card, then shuffle. You may cast that card without paying its mana cost."
+}

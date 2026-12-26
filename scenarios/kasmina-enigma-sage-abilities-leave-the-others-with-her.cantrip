@@ -1,0 +1,35 @@
+# Kasmina, Enigma Sage destroyed by Hero's Downfall: on turn 3 Jace Beleren has only his own abilities.
+
+[Bot1 Deck]
+Black Lotus x2
+Kasmina, Enigma Sage
+Jace Beleren
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hero's Downfall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kasmina, Enigma Sage.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Hero's Downfall.Cast(Kasmina, Enigma Sage)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Jace Beleren.Activate(Ability: Scry 1)
+Bot1.Battlefield.Jace Beleren.Activate(Bot2; Ability: Target player draws a card)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Jace Beleren; Mox Sapphire
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2

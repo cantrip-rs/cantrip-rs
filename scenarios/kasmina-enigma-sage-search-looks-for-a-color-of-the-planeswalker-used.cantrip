@@ -1,0 +1,63 @@
+# The ruling for Kasmina, Enigma Sage's -8: used by the blue Kasmina, Enigmatic Mentor it finds a blue instant or sorcery. Giant Growth,
+# green as Kasmina, Enigma Sage is, Shock and the blue creature Flying Men are refused. Of the two blue instants it finds one, Ancestral
+# Recall, and casts it without mana.
+
+[Bot1 Deck]
+Black Lotus x2
+Kasmina, Enigma Sage
+Kasmina, Enigmatic Mentor
+Mox Sapphire
+Island
+Island
+Island
+Island
+Giant Growth
+Shock
+Flying Men
+Ancestral Recall
+Unsummon
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kasmina, Enigma Sage.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kasmina, Enigmatic Mentor.Cast
+Bot1.Battlefield.Kasmina, Enigmatic Mentor.Activate(Ability: Scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kasmina, Enigmatic Mentor.Activate(Ability: Scry 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Kasmina, Enigmatic Mentor.Counters.Loyalty = 9
+? Bot1.Shuffles = 0
+Bot1.Battlefield.Kasmina, Enigmatic Mentor.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Giant Growth)
+! Bot1.Search(Shock)
+! Bot1.Search(Flying Men)
+! Bot1.Search(Ancestral Recall; Unsummon)
+Bot1.Search(Ancestral Recall)
+Bot1.Accept
+Bot1.Target(Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Hand.Count = 10
+Bot1.Graveyard = Ancestral Recall; Black Lotus; Black Lotus
+Bot1.Shuffles = 1
+Bot1.Battlefield.Kasmina, Enigmatic Mentor.Counters.Loyalty = 1
