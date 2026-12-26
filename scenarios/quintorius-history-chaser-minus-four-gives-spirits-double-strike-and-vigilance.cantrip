@@ -1,0 +1,38 @@
+# Turn 3, the -4: the Spirit made on turn 1 has double strike and vigilance, deals 6 damage and stays untapped. Memnite, no Spirit, gains
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Quintorius, History Chaser
+Tormod's Crypt
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Quintorius, History Chaser.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Quintorius, History Chaser.Activate(Ability: Spirits you control)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spirit Token)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Spirit Token.Keywords = DoubleStrike; Vigilance
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Spirit Token.Tapped = false
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Quintorius, History Chaser.Counters.Loyalty = 1
+Bot2.Life = 14
+Bot1.Battlefield.Spirit Token.Keywords = (absent)

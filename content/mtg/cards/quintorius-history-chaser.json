@@ -1,0 +1,7 @@
+{
+  "name": "Quintorius, History Chaser",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Planeswalker — Quintorius",
+  "loyalty": 5,
+  "oracleText": "Whenever one or more cards leave your graveyard, create a 3/2 red and white Spirit creature token.\n+1: You may discard a card. If you do, draw two cards, then mill a card.\n−4: Spirits you control gain double strike and vigilance until end of turn.\nQuintorius, History Chaser can be your commander."
+}
