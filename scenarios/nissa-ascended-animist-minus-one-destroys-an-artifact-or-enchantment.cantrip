@@ -1,0 +1,30 @@
+# -1: Hill Giant can't be the target; Bot2's Omniscience is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Ascended Animist
+Hill Giant
+Swamp x30
+
+[Bot2 Deck]
+Omniscience
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Hand.Nissa, Ascended Animist.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nissa, Ascended Animist.Activate(Bot1.Battlefield.Hill Giant; Ability: Destroy target artifact)
+Bot1.Battlefield.Nissa, Ascended Animist.Activate(Bot2.Battlefield.Omniscience; Ability: Destroy target artifact)
+
+[Expect]
+Bot1.Battlefield.Nissa, Ascended Animist.Counters.Loyalty = 6
+Bot2.Graveyard = Omniscience

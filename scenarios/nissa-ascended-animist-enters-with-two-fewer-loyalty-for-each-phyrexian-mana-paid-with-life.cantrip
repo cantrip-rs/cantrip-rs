@@ -1,0 +1,25 @@
+# Compleated (CR 702.150a): both {G/P} are paid with 2 life, so Nissa enters with 7 - 4 = 3 loyalty and Bot1 is at 16.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Nissa, Ascended Animist
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nissa, Ascended Animist.Cast
+Bot1.Modes(1; 2)
+
+[Expect]
+Bot1.Battlefield.Nissa, Ascended Animist.Counters.Loyalty = 3
+Bot1.Life = 16

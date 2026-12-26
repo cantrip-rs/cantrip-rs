@@ -1,0 +1,38 @@
+# Turn 3: Bot1 controls two Forests, so the -7 gives Memnite +2/+2 and trample until end of turn. Bot2's Ornithopter gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Ascended Animist
+Memnite
+Forest x2
+Swamp x30
+
+[Bot2 Deck]
+Ornithopter
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Nissa, Ascended Animist.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Nissa, Ascended Animist.Activate(Ability: Until end of turn, creatures you control)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Nissa, Ascended Animist = (absent)
