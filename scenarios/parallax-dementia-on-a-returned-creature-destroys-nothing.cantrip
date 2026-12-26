@@ -1,0 +1,42 @@
+# Parallax Dementia goes to the graveyard when the Ornithopter it enchants returns to hand (CR 704.5m). Its trigger resolves,
+# but the creature it enchanted is gone (CR 400.7), and Bot1's Memnite is not destroyed in its place.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Ornithopter
+Memnite
+Parallax Dementia
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Parallax Dementia.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Parallax Dementia = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Memnite
+Bot1.Hand = Ornithopter
+Bot1.Graveyard.Count = 2

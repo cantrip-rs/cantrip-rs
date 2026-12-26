@@ -1,0 +1,52 @@
+# Parallax Dementia: "Enchant creature" (CR 303.4a), fading 1 (CR 702.32a), and "Enchanted creature gets +3/+2." Bot1 casts it
+# on turn three with Mox Jet and a Swamp (one B each, {1}{B}); Mox Jet and the opponent's Forest are refused as targets and
+# Bot2's Llanowar Elves (1/1) becomes 4/3. It enters with one fade counter; the turn-five upkeep removes it, leaving none.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Parallax Dementia
+Island
+Paradoxical Outcome
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Yavimaya Hollow
+Forest x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Parallax Dementia.Cast(Mox Jet)
+! Bot1.Hand.Parallax Dementia.Cast(Forest)
+Bot1.Hand.Parallax Dementia.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 4
+? Bot2.Battlefield.Llanowar Elves.Toughness = 3
+? Bot1.Battlefield.Parallax Dementia.Counters.Fade = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Parallax Dementia.Counters.Fade = (absent)
+? Bot2.Battlefield.Llanowar Elves.Power = 4
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Parallax Dementia.Counters.Fade = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 4
+Bot2.Battlefield.Llanowar Elves.Toughness = 3
+Bot2.Battlefield = Forest; Llanowar Elves
