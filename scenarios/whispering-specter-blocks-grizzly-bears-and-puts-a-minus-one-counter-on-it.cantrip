@@ -1,0 +1,59 @@
+# Whispering Specter (1/1 flying infect) blocks Bot2's Grizzly Bears (2/2) on turn 6. The Specter's 1 infect damage puts one -1/-1
+# counter on the Bears, leaving them 1/1, and the Bears' 2 damage kills the Specter. No poison reaches Bot2.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Whispering Specter
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Whispering Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Whispering Specter > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Whispering Specter = (absent)
+Bot2.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot2.Poison = 0

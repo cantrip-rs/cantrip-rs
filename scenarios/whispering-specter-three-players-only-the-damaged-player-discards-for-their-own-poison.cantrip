@@ -1,0 +1,39 @@
+# Whispering Specter with three players: "that player" is the one it dealt damage to. Bot1's Blighted Agent gives Bot3 a
+# poison counter as the Specter gives Bot2 one. Bot2 discards one card, for its own counter and not for Bot3's too, and Bot3
+# discards nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Blighted Agent
+Whispering Specter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blighted Agent.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whispering Specter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Whispering Specter > Bot2; Blighted Agent > Bot3)
+Bot1.Accept
+Bot2.Choose(Island)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot3.Poison = 1
+Bot2.Graveyard = Island
+Bot3.Graveyard.Count = 0
+Bot1.Graveyard = Whispering Specter; Black Lotus; Black Lotus

@@ -1,0 +1,64 @@
+# Whispering Specter (1/1 flying infect) is cast on turn 5 and attacks on turn 7 with Bot1's Ichorclaw Myr (1/1 infect, cast on turn 3).
+# Neither attacker is blocked: the Specter's infect damage and the Myr's infect damage are two poison counters on Bot2, and the
+# Specter's trigger reads two poison. The may is accepted: the Specter is sacrificed (CR 701.21a), and Bot2 discards a card for each
+# poison counter, so it chooses twice. Bot2 is at 20 life: infect damage to a player is poison, not life loss.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Whispering Specter
+Ichorclaw Myr
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Ichorclaw Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Whispering Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Whispering Specter > Bot2; Ichorclaw Myr > Bot2)
+! Bot2.Block(Memnite > Whispering Specter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Choose(Forest; Forest)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 2
+Bot2.Life = 20
+Bot1.Graveyard = Whispering Specter

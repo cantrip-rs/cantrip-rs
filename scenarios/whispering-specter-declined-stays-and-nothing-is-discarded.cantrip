@@ -1,0 +1,25 @@
+# Whispering Specter: Bot1 declines "you may sacrifice it", so the Specter stays and Bot2, though poisoned, discards nothing.
+
+[Bot1 Deck]
+Black Lotus
+Whispering Specter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whispering Specter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Whispering Specter > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Whispering Specter.Power = 1
