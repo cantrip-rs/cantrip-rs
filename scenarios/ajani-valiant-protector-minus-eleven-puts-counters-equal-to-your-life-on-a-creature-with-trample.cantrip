@@ -1,0 +1,51 @@
+# -11 is refused at 10 loyalty. On turn 9, at exactly 11 and at 7 life, it is paid with the last counter and still
+# resolves: seven +1/+1 counters on Memnite, which gains trample until end of turn; the counters stay (CR 606.4, 608.2h,
+# 611.2a).
+
+[Life]
+Bot1: 7
+
+[Bot1 Deck]
+Black Lotus x2
+Ajani, Valiant Protector
+Memnite
+Plains x43
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x45
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Valiant Protector.Cast
+Bot1.Battlefield.Ajani, Valiant Protector.Activate(Ability: up to one target creature)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Valiant Protector.Activate(Ability: up to one target creature)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani, Valiant Protector.Activate(Ability: up to one target creature)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Ajani, Valiant Protector.Activate(Bot1.Battlefield.Memnite; Ability: your life total; Cost: short)
+Bot1.Battlefield.Ajani, Valiant Protector.Activate(Ability: up to one target creature)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Ajani, Valiant Protector)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Ajani, Valiant Protector.Counters.Loyalty = 11
+Bot1.Battlefield.Ajani, Valiant Protector.Activate(Bot1.Battlefield.Memnite; Ability: your life total)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Ajani, Valiant Protector = (absent)
+? Bot1.Battlefield.Memnite.Power = 8
+? Bot1.Battlefield.Memnite.Keywords = Trample
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 7
+Bot1.Battlefield.Memnite.Keywords = (absent)

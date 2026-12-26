@@ -1,0 +1,34 @@
+# +2 with no target only adds loyalty; on turn 3 it puts two +1/+1 counters on Bot2's Ornithopter. Ajani himself is
+# refused (CR 115.6, 122.1).
+
+[Bot1 Deck]
+Black Lotus x2
+Ajani, Valiant Protector
+Memnite
+Plains x43
+
+[Bot2 Deck]
+Ornithopter
+Island x46
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Valiant Protector.Cast
+Bot1.Battlefield.Ajani, Valiant Protector.Activate(Ability: up to one target creature)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ajani, Valiant Protector.Counters.Loyalty = 6
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ajani, Valiant Protector.Activate(Bot1.Battlefield.Ajani, Valiant Protector; Ability: up to one target creature)
+Bot1.Battlefield.Ajani, Valiant Protector.Activate(Bot2.Battlefield.Ornithopter; Ability: up to one target creature)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ajani, Valiant Protector.Counters.Loyalty = 8
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Ornithopter.Toughness = 4

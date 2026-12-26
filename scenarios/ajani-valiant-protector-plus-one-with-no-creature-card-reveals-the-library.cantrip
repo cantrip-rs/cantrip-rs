@@ -1,0 +1,27 @@
+# With no creature card in Bot1's library the +1 reveals all of it, puts nothing into Bot1's hand and leaves all three
+# cards in the library (CR 701.20a).
+
+[Bot1 Deck]
+Black Lotus x2
+Ajani, Valiant Protector
+Plains x4
+Forest
+Shock
+Swamp
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Valiant Protector.Cast
+Bot1.Battlefield.Ajani, Valiant Protector.Activate(Ability: until you reveal a creature card)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Revealed = Forest; Shock; Swamp
+Bot1.Library.Count = 3
+Bot1.Hand = Plains; Plains; Plains; Plains
