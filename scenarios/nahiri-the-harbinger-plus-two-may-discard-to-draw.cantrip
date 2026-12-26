@@ -1,0 +1,40 @@
+# Nahiri, the Harbinger, "+2: You may discard a card. If you do, draw a card." Bot1 trades Forest for Swamp on turn 1
+# and keeps its hand on turn 3.
+
+[Bot1 Deck]
+Nahiri, the Harbinger
+Black Lotus x2
+Forest
+Craw Wurm
+Island x2
+Swamp
+Mountain
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, the Harbinger.Activate(Ability: You may discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Hand = Craw Wurm; Island; Island; Swamp
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nahiri, the Harbinger.Activate(Ability: You may discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Nahiri, the Harbinger.Counters.Loyalty = 8
+Bot1.Hand = Craw Wurm; Island; Island; Mountain; Swamp
+Stack.Count = 0

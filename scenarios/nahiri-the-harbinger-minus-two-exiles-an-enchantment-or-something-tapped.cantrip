@@ -1,0 +1,56 @@
+# Nahiri, the Harbinger, "-2: Exile target enchantment, tapped artifact, or tapped creature." Bot2's Glorious Anthem
+# needn't be tapped; its untapped Sol Ring and Llanowar Elves are no targets on turn 3. Tapped for mana on Bot2's turn
+# 4, the Elves can be exiled on turn 5.
+
+[Bot1 Deck]
+Nahiri, the Harbinger
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Glorious Anthem
+Sol Ring
+Llanowar Elves
+Black Lotus x2
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Harbinger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Nahiri, the Harbinger.Activate(Bot2; Ability: Exile target)
+! Bot1.Battlefield.Nahiri, the Harbinger.Activate(Sol Ring; Ability: Exile target)
+! Bot1.Battlefield.Nahiri, the Harbinger.Activate(Llanowar Elves; Ability: Exile target)
+Bot1.Battlefield.Nahiri, the Harbinger.Activate(Glorious Anthem; Ability: Exile target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nahiri, the Harbinger.Counters.Loyalty = 2
+? Bot2.Battlefield = Llanowar Elves; Sol Ring
+[T4 Bot2.Main2]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Battlefield.Sol Ring.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Nahiri, the Harbinger.Activate(Llanowar Elves; Ability: Exile target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Sol Ring
+Exile = Llanowar Elves; Glorious Anthem
+Stack.Count = 0
