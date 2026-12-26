@@ -1,0 +1,20 @@
+# Desert of the True enters tapped (CR 614.1d): it cannot tap for mana on the turn it is played, and on the next turn it taps for {W} (CR 605.1a).
+
+[Bot1 Deck]
+Desert of the True
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Desert of the True.Play
+? Bot1.Battlefield.Desert of the True.Tapped = true
+! Bot1.Battlefield.Desert of the True.Activate(Ability: Add {W})
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Desert of the True.Activate(Ability: Add {W})
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Desert of the True.Tapped = true
