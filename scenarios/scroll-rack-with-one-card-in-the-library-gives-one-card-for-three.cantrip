@@ -1,0 +1,45 @@
+# Scroll Rack's ruling: with fewer cards in the library than were exiled, Bot1 gets as many as there are, here the one Swamp
+# for three cards, and doesn't lose. The three cards are then its library. Activated again on turn 3 with no card chosen it
+# does nothing.
+
+[Bot1 Deck]
+Scroll Rack
+Black Lotus
+Memnite
+Ornithopter
+Mountain
+Mox Jet
+Island
+Swamp
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scroll Rack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Scroll Rack.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Ornithopter; Mountain)
+Bot1.Arrange(Mountain; Memnite; Ornithopter)
+? Bot1.Hand = Island; Swamp
+? Bot1.Library.Count = 3
+? Result = InProgress
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Mountain; Swamp
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Scroll Rack.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Hand = Island; Mountain; Swamp
+Bot1.Library = Memnite; Ornithopter
