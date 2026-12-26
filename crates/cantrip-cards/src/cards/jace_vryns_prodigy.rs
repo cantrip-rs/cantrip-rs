@@ -16,16 +16,6 @@ fn loot(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 // --- Jace, Telepath Unbound ---------------------------------------------------------------------------------------
 
-/// "+1: Up to one target creature gets -2/-0 until your next turn."
-fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(creature) = targets::object(g, item, 0)
-        && g.is_on_battlefield(creature)
-    {
-        g.add_effect(item.object, creature, EffectKind::Pump(-2, 0), Duration::UntilNextTurnOf(item.controller));
-    }
-    Ok(())
-}
-
 fn mill_five(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.target_legal(item, 0)
         && let Some(player) = item.target(0).player()
@@ -51,7 +41,7 @@ fn emblem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static BACK: CardDef = CardDef {
     abilities: &[
-        ability(loyalty(1), plus_one, "+1: Up to one target creature gets -2/-0 until your next turn.")
+        ability(loyalty(1), effects::target_creature_gets_until_your_next_turn::<-2, 0>, "+1: Up to one target creature gets -2/-0 until your next turn.")
             .targets(&[targets::CREATURE.optional()]),
         ability(loyalty(-3), effects::may_cast_first_target_this_turn_then_exile, "\u{2212}3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead.")
             .targets(&[targets::INSTANT_OR_SORCERY_IN_YOUR_GRAVEYARD]),

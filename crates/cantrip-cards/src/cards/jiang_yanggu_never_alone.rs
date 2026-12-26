@@ -2,22 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// Mowu, the legendary 3/3 green Dog token Jiang Yanggu makes (CR 111.1, 205.4a).
-pub static MOWU: CardDef = CardDef {
-    name: "Mowu",
-    has_cost: false,
-    colors: Some(ColorSet::of(Color::Green)),
-    types: TypeSet::of(&[CardType::Creature]),
-    supertypes: Supertypes { basic: false, legendary: true, snow: false, world: false },
-    subtypes: SubtypeSet::of(&[Subtype::Dog]),
-    power: Some(3),
-    toughness: Some(3),
-    ..CardDef::BLANK
-};
-
 /// "When Jiang Yanggu enters, create Mowu, a legendary 3/3 green Dog creature token."
 fn make_mowu(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &MOWU, 1)?;
+    tokens::create(g, item.controller, &tokens::MOWU, 1)?;
     Ok(())
 }
 
@@ -37,4 +24,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::JIANG_YANGGU_NEVER_ALONE
 };
 
-pub static EXTRA: &[&CardDef] = &[&MOWU];
+pub static EXTRA: &[&CardDef] = &[&tokens::MOWU];

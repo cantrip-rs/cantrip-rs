@@ -1265,6 +1265,19 @@ pub fn look_at_top_two_take_one_other_on_bottom(g: &mut dyn Game, player: Player
     Ok(())
 }
 
+/// "Look at the top two cards of your library. Put one of them into your graveyard." (CR 701.20e, 608.2d): one must go, and the
+/// other was never moved, so it is still on top of the library (the cards' rulings). A library of one card shows that card, and it is
+/// the one put into the graveyard (CR 609.3). Celestus Sanctifier and Jace, the Living Guildpact print it.
+pub fn look_at_top_two_put_one_into_your_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let looked = top_of_library(g, item.controller, 2);
+    g.look_at(item.controller, &looked);
+    g.end_sentence();
+    let rule = crate::select::cards(crate::select::as_many_as_can(1));
+    let binned = crate::choose::select(g, item.controller, item.object, Purpose::PutIntoGraveyard, looked, rule)?;
+    g.put_into_graveyard(&binned);
+    Ok(())
+}
+
 /// "{1}: Look at the top card of your library." (CR 701.20e): the card is looked at, not revealed, and stays on top. An ability
 /// effect for `CardDef`, the way `look_at_target_players_top` is for a target player. Four Deceivers print it.
 pub fn look_at_your_top_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -2002,6 +2015,26 @@ pub fn reveal_until_to_hand_rest_exiled(g: &mut dyn Game, player: PlayerId, qual
     }
     let moves: Vec<(ObjectId, Zone)> = rest.into_iter().map(|card| (card, Zone::exile(player))).collect();
     g.move_together_revealed(&moves, MoveReason::Other);
+}
+
+/// "Exile target [permanent]. Reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that
+/// card onto the battlefield and the rest on the bottom of your library in a random order." With the target illegal as the ability
+/// resolves none of it happens (CR 608.2b). The exile and the reveal are separate steps (CR 608.2c): the card is found even when the
+/// permanent could not be exiled, and a library holding no such card is revealed whole and put back in a random order (CR 701.20,
+/// 401.4). Identity Echo and Jace, Multiverse Architect print it.
+pub fn exile_first_target_then_reveal_until_a_creature_or_planeswalker(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.exile(target);
+    let (found, rest) = reveal_until(g, you, &|q, card| {
+        let c = q.chars(card);
+        c.is(CardType::Creature) || c.is(CardType::Planeswalker)
+    });
+    if let Some(card) = found {
+        g.put_onto_battlefield(card, you, false)?;
+    }
+    g.bottom_in_random_order(you, &rest);
+    Ok(())
 }
 
 /// "Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal

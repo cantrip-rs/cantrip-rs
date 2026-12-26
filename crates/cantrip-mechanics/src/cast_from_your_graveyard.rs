@@ -62,6 +62,17 @@ pub fn card_of_type<const TYPE: u8>(q: &dyn Query, asker: &Asker, card: ObjectId
     def.has_cost.then(|| Cost::mana(def.cost))
 }
 
+/// "You may cast instant and sorcery spells from your graveyard" (CR 601.3, 604.1): [`card_of_type`] for either of the two types. A card
+/// that limits it further asks its own condition first. Jaya Ballard's emblem, Festival of Embers and Maestros Ascendancy (each during
+/// your turn) print it.
+pub fn instant_or_sorcery_card(q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> Option<Cost> {
+    if player != asker.controller || !crate::library::instant_or_sorcery_card(q, card) {
+        return None;
+    }
+    let def = q.card(q.chars(card).card);
+    def.has_cost.then(|| Cost::mana(def.cost))
+}
+
 /// "Until end of turn, you may cast [spells] from your graveyard ..." (CR 611.2a, 601.3): gives the ability's controller the first of
 /// its card's `lasting_ways` for the turn, whether or not the source stays. Osteomancer Adept and Bösium Strip print it.
 pub fn until_end_of_turn_by_the_first_lasting_way(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

@@ -132,8 +132,8 @@ pub fn plus_that_many(q: &dyn Query, me: &Asker, token: &'static CardDef, count:
 }
 
 /// "... twice that many of those tokens are created instead." Plain arithmetic: the core hands an effect no more tokens than a
-/// creation makes a player (`MOST_TOKENS_A_PLAYER_CONTROLS`, RX-11).
-fn twice_that_many_tokens(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+/// creation makes a player (`MOST_TOKENS_A_PLAYER_CONTROLS`, RX-11). Kaya, Geist Hunter applies it through an effect of its own.
+pub fn twice_that_many_tokens(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::TokenCreation(t) = proposal {
         t.count *= 2;
     }
@@ -342,6 +342,15 @@ pub fn card_or_token_to_your_graveyard(q: &dyn Query, asker: &Asker, proposal: &
         if z.to.is(ZoneKind::Graveyard) && z.to.player == asker.controller && (z.is_card || q.obj(z.object).token))
 }
 
+/// "If a spell cast this way would be put into your graveyard" (CR 614.1a): the condition of a replacement effect about the spell a
+/// permission cast (`GrantedWay::spell_replacement`), so only that spell's move from the stack (CR 400.7) into the graveyard of the
+/// permission's controller ("your graveyard") is changed. Another card put into the graveyard meanwhile, such as a creature
+/// sacrificed as an additional cost, is not. It is made as the spell is put on the stack (CR 601.2a), so it applies though the
+/// permission's source has left. Maestros Ascendancy and Jaya Ballard's emblem print it.
+pub fn cast_spell_would_go_to_your_graveyard(_: &dyn Query, asker: &Asker, affected: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.object == affected && z.is_card && z.from.is(ZoneKind::Stack) && z.to == Zone::graveyard(asker.controller))
+}
+
 /// "If a nontoken creature an opponent controls would die" (CR 614.1a, 700.4, 111.1): `opponents_creature_would_die`, of a
 /// creature that is not a token. Kalitas, Traitor of Ghet, The Darkness Crystal, Draugr Necromancer and Valentin, Dean of the
 /// Vein print it.
@@ -402,6 +411,16 @@ pub const CREATURE_EXILED_INSTEAD_OF_DYING: GrantedReplacementDef =
 /// end of turn. It names the object, so it does not follow the creature if it leaves and returns as a new object (CR 400.7).
 pub fn exile_if_it_would_die(g: &mut dyn Game, item: &StackItem, index: u8, creature: ObjectId) {
     g.add_effect(item.object, creature, EffectKind::Replacement { card: item.ability.card, index, to: Target::None, into: Target::None, value: 0 }, Duration::EndOfTurn);
+}
+
+/// "Until end of turn, if [something would happen], ..." or "The next time [it] would happen this turn, ..." (CR 611.2a, 614.1a):
+/// makes the first of the card's `granted_replacements` for the ability's controller, about no one object, until end of turn. It
+/// outlasts its source, and each resolution makes one more. Aegis of Honor, Blood of the Martyr, Deep Water, Prairie Dog and Words
+/// of Worship print it.
+pub fn make_replacement_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let rule = EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None };
+    g.add_player_effect(item.controller, item.object, rule, Duration::EndOfTurn);
+    Ok(())
 }
 
 /// Which permanents `opponents_enter_tapped` taps: a bit set of these.
@@ -711,6 +730,14 @@ pub fn double_that_damage(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
 pub fn damage_is_not_dealt(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::Damage(d) = proposal {
         d.amount = 0;
+    }
+}
+
+/// "... it deals triple that damage instead." (CR 614.1a): the damage about to be dealt is three times as much. Each such effect
+/// applies once (CR 614.5), so two make nine times the damage.
+pub fn triple_that_damage(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.amount = d.amount * 3;
     }
 }
 

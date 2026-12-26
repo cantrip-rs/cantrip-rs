@@ -2987,6 +2987,14 @@ pub static FRACTAL: CardDef = CardDef {
     ..token!(Fractal)
 };
 
+/// "Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it" (CR 111.1, 122.1, 107.3), X being the one announced:
+/// the counters are put on after the token is made, so with X of 0 it dies as a state-based action (CR 704.5f). Berta, Wise
+/// Extrapolator and Kasmina, Enigma Sage print it.
+pub fn create_a_fractal_with_x_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create_with_counters(g, item.controller, &FRACTAL, item.x as i32)?;
+    Ok(())
+}
+
 /// The 1/1 red Elemental creature token. Seasoned Pyromancer and Chandra, Acolyte of Flame make it.
 pub static ELEMENTAL_1_1_RED: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
@@ -3154,6 +3162,19 @@ pub static DOG: CardDef = CardDef {
     power: Some(1),
     toughness: Some(1),
     ..token!(Dog)
+};
+
+/// Mowu, the legendary 3/3 green Dog creature token (CR 111.1, 111.4, 205.4a). Jiang Yanggu and Jiang Yanggu, Never Alone make him.
+pub static MOWU: CardDef = CardDef {
+    name: "Mowu",
+    has_cost: false,
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    supertypes: Supertypes { basic: false, legendary: true, snow: false, world: false },
+    subtypes: SubtypeSet::of(&[Subtype::Dog]),
+    power: Some(3),
+    toughness: Some(3),
+    ..CardDef::BLANK
 };
 
 /// The 2/2 white and blue Detective creature token. Museum Nightwatch, Unyielding Gatekeeper and Inside Source make it.

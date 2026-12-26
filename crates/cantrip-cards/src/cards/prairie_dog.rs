@@ -1,17 +1,9 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::{plus_one_counters_apply, plus_one_counters_applies};
+use cantrip_mechanics::replacements::{self, plus_one_counters_applies, plus_one_counters_apply};
 use cantrip_mechanics::triggers::YOUR_END_STEP;
 use cantrip_mechanics::effects;
 use cantrip_mechanics::history;
 use cantrip_oracle as oracle;
-
-/// "{4}{W}: Until end of turn, if you would put one or more +1/+1 counters on a creature you control, put that many plus one +1/+1
-/// counters on it instead" (CR 614.1a, 611.2c): each resolution gives its controller a replacement effect about the game, so it
-/// outlasts Prairie Dog; each applies once (CR 614.5), so two resolutions add two.
-fn until_end_of_turn_one_more_plus_one_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_player_effect(item.controller, item.object, EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None }, Duration::EndOfTurn);
-    Ok(())
-}
 
 fn counters_on_your_creature(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
     // "If you would put": the creature is yours (the shared test) and so is the putter, whoever it is (CR 122.6, 614.1a).
@@ -33,7 +25,7 @@ pub static CARD: CardDef = CardDef {
         .condition(history::you_havent_cast_a_spell_from_your_hand),
         ability(
             cost("{4}{W}"),
-            until_end_of_turn_one_more_plus_one_counter,
+            replacements::make_replacement_this_turn,
             "{4}{W}: Until end of turn, if you would put one or more +1/+1 counters on a creature you control, put that many plus one +1/+1 counters on it instead.",
         ),
     ],

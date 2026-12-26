@@ -34,6 +34,13 @@ pub fn creatures_that_player_controls(q: &dyn Query, _: &Asker, about: Target, i
     q.chars(id).is(CardType::Creature) && about.player() == Some(q.controller(id))
 }
 
+/// "Creatures you control" as the set of a lasting rule (CR 611.2c): whatever is a creature under the control of the rule's
+/// controller each time the rule is read, one that entered or became a creature after it was made included. Joraga Invocation
+/// ("must be blocked"), Keeper of Keys and Jace, Arcane Strategist ("can't be blocked") print it.
+pub fn creatures_you_control(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature) && q.controller(id) == asker.controller
+}
+
 /// The card's first `lasting_rules` entry about the first target, a player, until the turn ends (CR 611.2a). Nothing if the target
 /// is no longer legal (CR 608.2b). Instigator ("creatures target player controls attack this turn if able") and Pardic Miner
 /// ("target player can't play lands this turn") print it.

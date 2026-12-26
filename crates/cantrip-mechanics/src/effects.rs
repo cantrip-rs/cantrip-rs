@@ -393,6 +393,19 @@ pub fn target_creature_gets_plus_x_x_for_lands_you_control(g: &mut dyn Game, ite
     Ok(())
 }
 
+/// "Until end of turn, target creature gains trample and gets +X/+X, where X is the number of lands you control" (CR 611.2c, 608.2h):
+/// X is the lands the ability's controller controls as it resolves, counted once, not again as the lands change; nothing happens
+/// if the first target is no longer legal (CR 608.2b). Summon: Titan and Jiang Yanggu print it.
+pub fn first_target_gains_trample_and_grows_by_your_lands(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let x = crate::lands_you_control(g, item.controller) as i32;
+    instruction(g, |g| {
+        crate::trample_until_end_of_turn(g, item.object, creature);
+        crate::pump(g, item.object, creature, x, x);
+    });
+    Ok(())
+}
+
 /// "Until end of turn, target creature gets +`P`/+`T` and gains 'When this creature dies, …'" (CR 611.2a, 613.1f): both are continuous
 /// effects of the resolving spell or ability on its first target, one instruction (CR 608.2b: nothing if it is no longer a legal
 /// target), the granted ability being the card's delayed ability `N`. Fake Your Own Death, Perigee Beckoner and Presumed Dead print it.
@@ -1644,6 +1657,29 @@ pub fn first_target_cant_attack_or_block_this_turn(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "[Up to one] target creature can't attack or block until your next turn" (CR 508.1c, 509.1b, 611.2a): both restrictions
+/// start together and end as the ability's controller's next turn begins. Nothing happens if the first target is no longer legal
+/// (CR 608.2b). Spara's Adjudicators and Kaito, Dancing Shadow print it.
+pub fn first_target_cant_attack_or_block_until_your_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let until = Duration::UntilNextTurnOf(item.controller);
+    instruction(g, |g| {
+        g.add_effect(item.object, creature, EffectKind::CantAttack, until);
+        g.add_effect(item.object, creature, EffectKind::CantBlock, until);
+    });
+    Ok(())
+}
+
+/// "[Up to one] target creature gets +P/+T until your next turn" (CR 611.2a): the effect lasts until the next turn of the ability's
+/// controller begins, whether or not its source stays, and there is none if no creature was chosen or the target is no longer legal
+/// (CR 608.2b). Garruk, Veiled Butcher, Jace, Telepath Unbound, Oko, Lorwyn Liege, Wasp, Shrinking Savior, Liliana, the Last Hope,
+/// Mu Yanling, Celestial Wind and the Fungi Cavern of Lost Mine of Phandelver print it.
+pub fn target_creature_gets_until_your_next_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.add_effect(item.object, creature, EffectKind::Pump(P, T), Duration::UntilNextTurnOf(item.controller));
+    Ok(())
+}
+
 /// "Target creature can't attack this turn" (CR 508.1c, 611.2a): the resolving object's first target, if it is still legal (CR
 /// 608.2b), can't attack until end of turn - an effect on the creature, not an ability it gains. A creature already declared as
 /// an attacker stays in the combat (CR 506.4a). Netter en-Dal and Martyred Rusalka print it.
@@ -1849,6 +1885,18 @@ pub fn put_cards_from_hand_on_top(g: &mut dyn Game, player: PlayerId, source: Ob
     Ok(())
 }
 
+/// "Draw two cards, then put `N` cards from your hand on the bottom of your library" (CR 121.1, 401.4): the controller draws two, then
+/// chooses `N` cards of the hand (fewer if the hand has fewer) to put on the bottom, in the order chosen. Sawtooth Loon (two) and Jace,
+/// Multiverse Architect (one) print it.
+pub fn draw_two_then_put_on_the_bottom<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.draw(item.controller, 2);
+    let hand = g.state().zone(Zone::hand(item.controller)).to_vec();
+    let rule = crate::select::cards(crate::select::as_many_as_can(N));
+    let chosen = crate::choose::select(g, item.controller, item.object, Purpose::PutOnBottom, hand, rule)?;
+    g.put_into_library(&chosen, LibraryPlace::Bottom);
+    Ok(())
+}
+
 /// "Put [up to one] target ... card from your graveyard on top of your library" (CR 401.4): the first target, to the top of its
 /// owner's library; nothing when it is no longer a legal target (CR 608.2b) or none was chosen. Academy Ruins, Volrath's
 /// Stronghold, The Unicomplex, Paramecia Coloniex, Monastery Messenger and Mend the Wilds print it.
@@ -1903,6 +1951,17 @@ pub fn target_player_draws_and_loses_life<const CARDS: u32, const LIFE: i32>(g: 
     if let Some(player) = crate::targets::player(g, item, 0) {
         g.draw(player, CARDS);
         g.lose_life(player, LIFE);
+    }
+    Ok(())
+}
+
+/// "[Some] target players each draw `N` cards" (CR 121.1, 115.3): the targets still legal as it resolves draw, in turn order from the
+/// active player (CR 121.2c). Gleaming Splendor (two players, a card) and Jace, Memory Adept (any number, twenty) print it.
+pub fn target_players_each_draw<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let players = crate::targets::legal_players(g, item);
+    let ordered: Vec<PlayerId> = g.state().apnap().filter(|p| players.contains(p)).collect();
+    for player in ordered {
+        g.draw(player, N);
     }
     Ok(())
 }
@@ -2003,6 +2062,20 @@ pub fn discard_any_number_then_draw(g: &mut dyn Game, player: PlayerId, source: 
     }
     let discarded = g.discard_together(&cards);
     g.draw(player, discarded.len() as u32);
+    Ok(())
+}
+
+/// "Discard up to `N` cards, then draw that many cards." The cards are discarded together (CR 701.9) and as many are drawn as were
+/// discarded, so choosing none draws none. Daretti, Scrap Savant (two) and Jaya Ballard (three) print it.
+pub fn discard_up_to_then_draw_that_many<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let hand = g.state().zone(Zone::hand(item.controller)).to_vec();
+    let rule = crate::select::cards(crate::select::up_to(N));
+    let chosen = crate::choose::select(g, item.controller, item.object, Purpose::Discard, hand, rule)?;
+    if chosen.is_empty() {
+        return Ok(());
+    }
+    let discarded = g.discard_together(&chosen);
+    g.draw(item.controller, discarded.len() as u32);
     Ok(())
 }
 
@@ -3422,6 +3495,14 @@ pub fn damage_first_target_that_much(g: &mut dyn Game, item: &StackItem) -> Resu
 /// player) and Leyline Tyrant ("that much damage to any target") print it.
 pub fn damage_first_target_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::damage_target(g, item, 0, u32::from(item.x));
+    Ok(())
+}
+
+/// "[This] deals X damage to each of up to [N] targets" (CR 120.3, 601.2c): X is the value announced as the spell or ability was put on
+/// the stack, the same for each target. Each target still legal as it resolves takes it, all dealt together (CR 608.2b, 120.2); a
+/// target that has become illegal is left out. Fall of the Titans and Jeska, Thrice Reborn print it.
+pub fn x_damage_to_each_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::damage_each_target(g, item, u32::from(item.x));
     Ok(())
 }
 
@@ -6905,6 +6986,19 @@ pub fn this_base_pt_and_gains_until_end_of_turn<const P: i32, const T: i32, cons
         g.add_effect(item.object, item.object, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
         Ok(())
     })
+}
+
+/// "[For a duration], target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana
+/// value" (CR 205.1b, 608.2h, 611.2a): the mana value is read once, as this resolves, and the artifact keeps its other types,
+/// colors and abilities. Nothing happens if the first target is no longer legal (CR 608.2b). Xenic Poltergeist (until your next
+/// upkeep) and Karn, the Great Creator (until your next turn) print it.
+pub fn first_target_becomes_a_creature_the_size_of_its_mana_value(g: &mut dyn Game, item: &StackItem, duration: Duration) {
+    let Some(artifact) = crate::targets::object(g, item, 0) else { return };
+    let value = g.mana_value(artifact) as i32;
+    instruction(g, |g| {
+        g.add_effect(item.object, artifact, EffectKind::AddTypes(TypeSet::of(&[CardType::Artifact, CardType::Creature])), duration);
+        g.add_effect(item.object, artifact, EffectKind::SetPt(value, value), duration);
+    });
 }
 
 /// "Until end of turn, target artifact or creature becomes an artifact creature with base power and toughness P/T" (CR 205.1b,

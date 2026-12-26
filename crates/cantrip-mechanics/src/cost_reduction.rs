@@ -252,3 +252,17 @@ pub fn second_spell_you_cast_each_turn_costs_less<const N: u8>(q: &dyn Query, so
     }
     if q.history().casts_by(player).count() == 1 { CostDelta::less(N as u32) } else { CostDelta::NONE }
 }
+
+/// "[What] your opponents [cast or activate] that target a [`counts`] you control cost {`N`} more" (CR 601.2f, 602.2b): {`N`} once,
+/// however many of them are among the targets, for an opponent of `source`'s controller. `counts` is asked of a permanent that player
+/// controls, `source` itself included; a spell or a card elsewhere is not one (CR 109.2). Which costs it is about is the caller's to
+/// ask first. Kopala, Warden of Waves (a Merfolk) and Kasmina, Enigmatic Mentor (a creature or planeswalker) print it.
+pub fn more_if_an_opponent_targets_your<const N: u32>(q: &dyn Query, source: ObjectId, player: PlayerId, targets: &[Target], counts: fn(&dyn Query, ObjectId, &Chars) -> bool) -> CostDelta {
+    let you = q.controller(source);
+    let yours = |id: ObjectId| q.is_on_battlefield(id) && q.controller(id) == you && counts(q, source, &q.chars(id));
+    if q.state().opponents(you).any(|p| p == player) && targets.iter().filter_map(|t| t.object()).any(yours) {
+        CostDelta::more(N)
+    } else {
+        CostDelta::NONE
+    }
+}

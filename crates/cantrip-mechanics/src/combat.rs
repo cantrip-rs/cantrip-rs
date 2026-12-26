@@ -709,9 +709,10 @@ pub fn compel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// The creatures of the player whose turn it is, as the `applies` of a `CantAttackYou` rule: "they can't attack you" about that
+/// The creatures of the player whose turn it is, as the `applies` of a `CantAttackYou` or `CantAttackYourPermanentsOfType` rule: "they can't attack you" about that
 /// player (CR 508.1c), whose attack it is, so a rule that ends with their combat or their turn is about nobody else.
-/// Champions of Minas Tirith, Unstable Glyphbridge's Sandswirl Wanderglyph and Willie Lumpkin, Postman print it.
+/// Champions of Minas Tirith, Unstable Glyphbridge's Sandswirl Wanderglyph and Willie Lumpkin, Postman print it, and Jace, Multiverse
+/// Architect does about Jaces.
 pub fn creature_of_the_active_player(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature) && q.controller(id) == q.state().turn.active
 }

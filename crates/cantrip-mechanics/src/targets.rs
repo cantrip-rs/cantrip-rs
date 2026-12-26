@@ -155,6 +155,13 @@ pub fn creature_token_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// "Target creature token" (CR 115.1, 111.1). Hivespine Wolverine and Conduct Electricity print it.
 pub const CREATURE_TOKEN: TargetSpec = target(creature_token_filter);
 
+fn creature_token_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_token_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Target creature token you control" (CR 115.1, 109.5, 111.1). Temmet, Vizier of Naktamun and Kaya, Geist Hunter print it.
+pub const CREATURE_TOKEN_YOU_CONTROL: TargetSpec = target(creature_token_you_control_filter);
+
 fn creature_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && !q.chosen_targets().contains(&t)
 }
@@ -468,6 +475,14 @@ fn another_creature_or_planeswalker_filter(q: &dyn Query, asker: &Asker, t: Targ
 /// "Another target creature or planeswalker" (CR 115.1): one on the battlefield other than the ability's source. Ertai Resurrected
 /// prints it.
 pub const ANOTHER_CREATURE_OR_PLANESWALKER: TargetSpec = target(another_creature_or_planeswalker_filter);
+
+fn another_creature_or_planeswalker_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    another_creature_or_planeswalker_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Another target creature or planeswalker you control" (CR 115.1, 109.5). Liliana, the Faultless and Jace, Multiverse Architect
+/// print it.
+pub const ANOTHER_CREATURE_OR_PLANESWALKER_YOU_CONTROL: TargetSpec = target(another_creature_or_planeswalker_you_control_filter);
 
 /// "Target artifact, creature, or planeswalker" (CR 115.1, 205.2a): a permanent that is any of the three types. Bedevil and
 /// Underdark Rift print it.
