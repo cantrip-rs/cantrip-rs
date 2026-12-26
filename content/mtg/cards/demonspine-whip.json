@@ -1,0 +1,6 @@
+{
+  "name": "Demonspine Whip",
+  "manaCost": "{B}{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "{X}: Equipped creature gets +X/+0 until end of turn.\nEquip {1}"
+}
