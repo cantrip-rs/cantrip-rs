@@ -1,0 +1,58 @@
+# Tale of Katara and Toph: a creature gets a +1/+1 counter the first time it becomes tapped during each of your turns, so a second tap
+# on the same turn gets none (CR 603.2, 701.26). Llanowar Elves taps for mana on turn 5 (its first tap: one counter), Quirion Ranger
+# untaps it by returning a Forest to hand, and it taps for mana again: the second tap puts no counter on it.
+
+[Bot1 Deck]
+Llanowar Elves
+Quirion Ranger
+Tale of Katara and Toph
+Forest
+Forest
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Quirion Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Tale of Katara and Toph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Quirion Ranger.Activate(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Tapped = true

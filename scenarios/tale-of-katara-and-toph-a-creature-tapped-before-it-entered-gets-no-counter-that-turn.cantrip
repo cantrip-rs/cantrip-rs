@@ -1,0 +1,44 @@
+# Tale of Katara and Toph: "for the first time during each of your turns" is about the turn, not about how long the creature has had the
+# ability. Llanowar Elves taps for mana that pays for the Tale, Quirion Ranger untaps it, and it taps again with the Tale on the
+# battlefield: that is its second time this turn, so nothing triggers.
+
+[Bot1 Deck]
+Llanowar Elves
+Quirion Ranger
+Tale of Katara and Toph
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Quirion Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Tale of Katara and Toph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Quirion Ranger.Activate(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Activate
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Tale of Katara and Toph.Types = Enchantment
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
