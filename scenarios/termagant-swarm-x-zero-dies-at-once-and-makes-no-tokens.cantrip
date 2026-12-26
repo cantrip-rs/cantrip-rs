@@ -1,0 +1,26 @@
+# Termagant Swarm with X = 0 (cost {G}) is a 0/0: it dies as soon as it enters. Death Frenzy's token count is its last known power, 0,
+# so no Tyranid token is created.
+
+[Bot1 Deck]
+Forest
+Termagant Swarm
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Termagant Swarm.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Termagant Swarm
+Bot1.Battlefield.Termagant Swarm = (absent)
+Bot1.Battlefield.Tyranid Token = (absent)

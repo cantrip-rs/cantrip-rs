@@ -1,0 +1,39 @@
+# Termagant Swarm with X = 5 (cost {5}{G}: Black Lotus for three green, Sol Ring for two, a Forest for one more). Ravenous's draw is a
+# trigger (CR 702.156a): it waits on the stack while the 5/5 is already on the battlefield, then draws a card. The Swarm has not
+# died, so there is no token.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Termagant Swarm
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Termagant Swarm.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Termagant Swarm.Power = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Termagant Swarm.Power = 5
+Bot1.Battlefield.Termagant Swarm.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Tyranid Token = (absent)
+Bot1.Hand.Count = 4
