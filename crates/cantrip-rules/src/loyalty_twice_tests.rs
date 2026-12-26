@@ -24,9 +24,20 @@ static WALKER: CardDef = CardDef {
 /// A permanent with a loyalty ability that is no planeswalker (Kaito, Bane of Nightmares on his controller's turn).
 static NO_WALKER: CardDef = CardDef { name: "Loyalty twice creature", types: TypeSet::of(&[CardType::Creature]), toughness: Some(4), ..WALKER };
 
+/// "You may activate loyalty abilities of this permanent twice this turn rather than only once" (Kaito, Dancing Shadow).
+static OF_ITSELF: CardDef = CardDef {
+    name: "Loyalty twice of itself",
+    lasting_rules: &[LastingRule {
+        text: "You may activate loyalty abilities of this permanent twice this turn rather than only once.",
+        rule: LastingRuleKind::LoyaltyAbilitiesTwice,
+        applies: |_, _, about, id| about == Target::Object(id),
+    }],
+    ..WALKER
+};
+
 fn board() -> RulesGame {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    let cards = TABLE.get_or_init(|| CardTable::new([&WALKER, &NO_WALKER]));
+    let cards = TABLE.get_or_init(|| CardTable::new([&WALKER, &NO_WALKER, &OF_ITSELF]));
     let mut g = RulesGame::new(cards, &crate::Setup { decks: vec![vec![cards.id_of(&WALKER); 20]; 2], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -133,4 +144,25 @@ fn additional_activations_are_counted_on_top_of_the_two() {
     grant(&mut g, YOU, id);
     cantrip_api::Game::allow_extra_loyalty_activations(&mut cx(&mut g), id, 2);
     assert_eq!(activations(&mut g, id), 4);
+}
+
+/// `LastingRuleKind::LoyaltyAbilitiesTwice`: of the one permanent it names, for the player whose effect it is, and twice at most
+/// beside `EffectKind::LoyaltyTwice`.
+#[test]
+fn a_rule_about_one_permanent_allows_two_of_it_alone() {
+    let mut g = board();
+    let (named, other) = (permanent(&mut g, &OF_ITSELF), permanent(&mut g, &OF_ITSELF));
+    let kind = EffectKind::LastingRule { card: g.cards.id_of(&OF_ITSELF), index: 0, about: Target::Object(named), value: 0 };
+    cantrip_api::Game::add_player_effect(&mut cx(&mut g), YOU, named, kind, Duration::EndOfTurn);
+    assert_eq!(activations(&mut g, other), 1);
+    assert_eq!(activations(&mut g, named), 2);
+    let mut g = board();
+    let named = permanent(&mut g, &OF_ITSELF);
+    cantrip_api::Game::add_player_effect(&mut cx(&mut g), YOU, named, kind, Duration::EndOfTurn);
+    grant(&mut g, YOU, named);
+    assert_eq!(activations(&mut g, named), 2, "twice, not four times");
+    let mut g = board();
+    let named = permanent(&mut g, &OF_ITSELF);
+    cantrip_api::Game::add_player_effect(&mut cx(&mut g), THEM, named, kind, Duration::EndOfTurn);
+    assert_eq!(activations(&mut g, named), 1, "an opponent's");
 }

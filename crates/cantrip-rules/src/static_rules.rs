@@ -1214,9 +1214,11 @@ pub fn instant_loyalty(cx: &Cx, player: PlayerId, planeswalker: ObjectId) -> boo
 
 /// Whether an effect lets `player` activate the loyalty abilities of `permanent`, which they control, twice this turn rather than
 /// only once (`EffectKind::LoyaltyTwice`, CR 606.3, 611.2c): of a planeswalker, not of another permanent with a loyalty ability
-/// (Kaito, Bane of Nightmares while he is a creature that's not a planeswalker). However many such effects there are, it is twice.
+/// (Kaito, Bane of Nightmares while he is a creature that's not a planeswalker). A rule about that one permanent says it whatever
+/// its types (`LastingRuleKind::LoyaltyAbilitiesTwice`). However many such effects there are, it is twice.
 pub fn loyalty_twice(cx: &Cx, player: PlayerId, permanent: ObjectId) -> bool {
-    cx.s().effects.iter().any(|e| e.controller == player && matches!(e.kind, EffectKind::LoyaltyTwice)) && cx.chars(permanent).is(CardType::Planeswalker)
+    (cx.s().effects.iter().any(|e| e.controller == player && matches!(e.kind, EffectKind::LoyaltyTwice)) && cx.chars(permanent).is(CardType::Planeswalker))
+        || lasting_rules_on(cx, cx.cards(), permanent, LastingRuleKind::LoyaltyAbilitiesTwice).any(|e| e.controller == player)
 }
 
 /// The permanents whose cards forbid activating abilities (CR 602.5): found from the board, not the card table, and empty
