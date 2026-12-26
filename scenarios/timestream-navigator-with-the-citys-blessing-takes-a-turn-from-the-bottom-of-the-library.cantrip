@@ -1,0 +1,59 @@
+# Timestream Navigator: "Ascend. {2}{U}{U}, {T}, Put this creature on the bottom of its owner's library: Take an extra
+# turn after this one. Activate only if you have the city's blessing." With three permanents the ability is refused
+# though nine mana is there. Eight Warriors make more than ten permanents, and Bot1 has the blessing. In turn 5 the
+# Navigator goes under the eight cards of the library, and turn 6 is Bot1's.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Timestream Navigator
+Black Lotus x3
+Secure the Wastes
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Timestream Navigator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.CitysBlessing = (absent)
+! Bot1.Battlefield.Timestream Navigator.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Secure the Wastes.Cast(X: 8)
+Bot1.Pass
+Bot2.Pass
+? Bot1.CitysBlessing = true
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Timestream Navigator.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Timestream Navigator.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Timestream Navigator = (absent)
+? Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Timestream Navigator
+? Bot1.Graveyard = Secure the Wastes; Black Lotus; Black Lotus; Black Lotus
+[T6 Bot1.Main1]
+? Bot1.Hand = Island
+[T7 Bot2.Main1]
+
+[Expect]
+Turn = 7

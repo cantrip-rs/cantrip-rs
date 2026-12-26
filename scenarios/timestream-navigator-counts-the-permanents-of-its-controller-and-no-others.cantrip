@@ -1,0 +1,61 @@
+# Ascend counts the permanents Bot1 controls (CR 702.131b): in turn 7 Bot1 has nine and Bot2 five, there is no city's
+# blessing, and the ability is refused with {U}{U}{U}{U} in the pool. A tenth permanent, Memnite, gives the blessing
+# at once and the same mana pays.
+
+[Bot1 Deck]
+Mox Sapphire x3
+Timestream Navigator
+Memnite x3
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite x4
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Timestream Navigator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Count = 9
+? Bot1.CitysBlessing = (absent)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Battlefield.Timestream Navigator.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.CitysBlessing = true
+Bot1.Battlefield.Timestream Navigator.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot1.Main1]
+
+[Expect]
+Turn = 8
+ActivePlayer = Bot1
