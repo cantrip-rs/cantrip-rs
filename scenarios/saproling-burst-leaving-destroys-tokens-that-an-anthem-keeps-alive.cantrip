@@ -1,0 +1,75 @@
+# Saproling Burst is cast on turn 3 and makes two tokens, each sized by the fade counters on the Burst (5, so 5/5 before the turn-5 upkeep).
+# Bot1's turn-5 upkeep removes one counter (5 to 4), so the tokens are 4/4. Bot1 then casts Gaea's Anthem (+1/+1 to its creatures), making
+# them 5/5. On turn 6 Bot2 Naturalizes the Burst. Once the Burst is gone it has no fade counters, so each token's characteristic-defining
+# power and toughness is 0/0 and the Anthem makes it 1/1: a token survives on its own. Only the Burst's leave trigger destroys them, so the
+# battlefield keeps the three Forests and the Anthem and no Saproling.
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Saproling Burst
+Gaea's Anthem
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Naturalize
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Saproling Burst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Burst.Counters.Fade = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Gaea's Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token#2.Power = 5
+? Bot1.Battlefield.Saproling Token#2.Toughness = 5
+[T6 Bot2.Main1]
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Saproling Burst)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Forest; Gaea's Anthem
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Naturalize

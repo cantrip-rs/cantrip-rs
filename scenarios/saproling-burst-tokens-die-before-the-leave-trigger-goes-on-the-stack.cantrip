@@ -1,0 +1,55 @@
+# Bot1 makes two Saproling tokens from Saproling Burst on turn 3, each 5/5 (as in the sizing scenario). On turn 4 Bot2 casts Naturalize on
+# the Burst. When Naturalize resolves the Burst leaves the battlefield. Its tokens are then 0/0 (the Burst has no fade counters once it
+# is gone, CR 704.5f), and state-based actions are checked before any triggered ability is put on the stack (CR 704.3, 603.3). So the
+# tokens are already dead when the Burst's leave trigger is on the stack: the probes below look at that moment. The Burst's own leave
+# trigger is then left to resolve, and it finds nothing to destroy.
+
+[Bot1 Deck]
+Forest x2
+Black Lotus
+Saproling Burst
+Forest x20
+
+[Bot2 Deck]
+Forest x2
+Naturalize
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Saproling Burst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token#2.Power = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Saproling Burst)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Saproling Token = (absent)
+? Bot1.Battlefield.Saproling Burst = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Forest
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Naturalize

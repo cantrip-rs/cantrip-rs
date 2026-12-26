@@ -1,0 +1,77 @@
+# Saproling Burst: "destroy all tokens created with this enchantment" (CR 607.2c). On turn 3 Full Flowering populates (CR
+# 701.36a): the second Saproling is a copy of the Burst's token, with the ability that counts the Burst's fade counters (4),
+# but Full Flowering created it. Gaea's Anthem (turn 5) keeps both alive without the Burst's counters. Bot2 Naturalizes the
+# Burst on turn 6: the Burst's own token is destroyed, and the copy stays, a 1/1.
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Saproling Burst
+Full Flowering
+Gaea's Anthem
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Naturalize
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Saproling Burst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Full Flowering.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Burst.Counters.Fade = 5
+? Bot1.Battlefield.Saproling Token#2.Power = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Gaea's Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token#1.Power = 5
+? Bot1.Battlefield.Saproling Token#2.Power = 5
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Saproling Burst)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Gaea's Anthem; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Saproling Token
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Toughness = 1

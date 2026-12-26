@@ -1,0 +1,34 @@
+# Saproling Burst makes green Saproling creature tokens (CR 111.4). Bot1 makes two on turn 3 with Black Lotus and two Forests, and
+# both tokens are green. The colour is checked on the tokens themselves, so a Burst that made white tokens would fail.
+
+[Bot1 Deck]
+Forest x2
+Black Lotus
+Saproling Burst
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Saproling Burst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Saproling Token#1.Colors = Green
+Bot1.Battlefield.Saproling Token#2.Colors = Green

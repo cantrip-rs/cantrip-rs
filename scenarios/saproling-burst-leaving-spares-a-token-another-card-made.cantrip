@@ -1,0 +1,63 @@
+# Saproling Burst's leave trigger destroys only the tokens that Burst itself made (CR 603.2, 111.1, 701.8a). On turn 3 Bot1 makes one
+# Saproling token from the Burst. On turn 5 Retrofitter Foundry ({1} to cast, then {2},{T} for a 1/1 Servo artifact creature token)
+# makes a Servo, which Burst did not make. On turn 6 Bot2 casts Naturalize on the Burst: the Saproling token is destroyed and the
+# Servo stays on the battlefield with its power of 1.
+
+[Bot1 Deck]
+Forest x2
+Black Lotus
+Saproling Burst
+Retrofitter Foundry
+Forest x20
+
+[Bot2 Deck]
+Forest x2
+Naturalize
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Saproling Burst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Retrofitter Foundry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Retrofitter Foundry.Activate(Ability: Servo artifact creature token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Servo Token.Power = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Saproling Burst)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Saproling Token = (absent)
+Bot1.Battlefield.Saproling Burst = (absent)
+Bot2.Graveyard = Naturalize

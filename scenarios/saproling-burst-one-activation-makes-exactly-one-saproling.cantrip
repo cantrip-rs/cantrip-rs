@@ -1,0 +1,35 @@
+# Saproling Burst's ability is "Remove a fade counter from this enchantment: Create a green Saproling creature token" (CR 111.1,
+# 602.2, 118.3). One activation on turn 3 makes exactly one token, and the Burst goes from seven fade counters to six. The
+# token's power is the six counters on the Burst (CR 604.3, 613.4a), and no second token appears.
+
+[Bot1 Deck]
+Forest x2
+Black Lotus
+Saproling Burst
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Saproling Burst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token#2 = (absent)
+? Bot1.Battlefield.Saproling Burst.Counters.Fade = 6
+
+[Expect]
+Bot1.Battlefield.Saproling Burst.Counters.Fade = 6
+Bot1.Battlefield.Saproling Token.Power = 6
+Bot1.Battlefield.Saproling Token#2 = (absent)

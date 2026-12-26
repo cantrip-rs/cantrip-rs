@@ -1,0 +1,51 @@
+# Saproling Burst enters with seven fade counters. On turn 3 Bot1 activates it seven times; each activation pays one counter (CR 602.2,
+# 118.3), so all seven are paid before any resolves. The Burst then has no fade counters, so every token made is 0/0 and dies (CR 704.5f),
+# and the Burst itself stays on the battlefield. An eighth activation is offered by the engine but cannot be paid, so it is refused.
+
+[Bot1 Deck]
+Forest x2
+Black Lotus
+Saproling Burst
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Saproling Burst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Battlefield.Saproling Burst.Activate
+Bot1.Battlefield.Saproling Burst.Activate
+! Bot1.Battlefield.Saproling Burst.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Saproling Burst
+Bot1.Battlefield.Saproling Burst.Counters.Fade = (absent)
