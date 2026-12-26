@@ -1,0 +1,35 @@
+# Glimmer of Genius costs {3}{U}, four mana, so three untapped Islands cannot pay for it: the cast is refused with the mana
+# short, and nothing is scried, drawn, or gained. A card whose cost were one mana short would let this cast through.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Glimmer of Genius
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Lightning Bolt
+Counterspell
+Giant Growth
+Swamp x9
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Glimmer of Genius.Cast(Mana: short)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Energy = 0
+Bot1.Hand.Count = 6
