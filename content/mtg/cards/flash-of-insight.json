@@ -1,0 +1,6 @@
+{
+  "name": "Flash of Insight",
+  "manaCost": "{X}{1}{U}",
+  "type": "Instant",
+  "oracleText": "Look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.\nFlashback—{1}{U}, Exile X blue cards from your graveyard. (You may cast this card from your graveyard for its flashback cost, then exile it. You can't exile Flash of Insight to pay for its own flashback cost.)"
+}
