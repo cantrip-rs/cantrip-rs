@@ -1,0 +1,64 @@
+# Quarantine Field with X = 2 (cost {2}{2}{W}{W}, six Moxen on turn 3) enters with two isolation counters, so its enters trigger
+# has two targets: both of Bot2's Mox Emeralds are exiled together (CR 603.3d, 115.1, 610.3).
+
+[Bot1 Deck]
+Quarantine Field
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Quarantine Field.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Emerald#1; Mox Emerald#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Mox Emerald = (absent)
+Bot1.Battlefield.Quarantine Field.Counters.Isolation = 2
