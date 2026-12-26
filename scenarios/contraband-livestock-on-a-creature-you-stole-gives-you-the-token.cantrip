@@ -1,0 +1,46 @@
+# Contraband Livestock on Bot2's Memnite while Bot1 controls it (Act of Treason): the card is exiled, and "its controller", Bot1, gets the Ox
+# for a roll of 9; Bot2, its owner, gets nothing.
+
+[Bot1 Deck]
+Contraband Livestock
+Act of Treason
+Mox Pearl
+Mox Jet
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Dice]
+9
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Pearl; Mox Jet; Memnite
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contraband Livestock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield = Mox Pearl; Mox Jet; Ox Token
+Bot2.Battlefield.Count = 0
+Bot1.DiceRolled = d20: 9
+Stack.Count = 0
