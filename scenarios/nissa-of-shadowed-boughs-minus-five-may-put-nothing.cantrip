@@ -1,0 +1,32 @@
+# "You may": Bot1 chooses no card for the -5, though Memnite, mana value 0, is in hand. The loyalty is paid all the same: Nissa's landfall
+# made it 5.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa of Shadowed Boughs
+Forest
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa of Shadowed Boughs.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Nissa of Shadowed Boughs.Activate(Ability: You may put a creature card)
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Hand = Memnite; Swamp
+Bot1.Battlefield.Nissa of Shadowed Boughs = (absent)
+Bot1.Graveyard = Nissa of Shadowed Boughs; Show and Tell; Black Lotus
