@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::{self, YOUR_END_STEP};
+use cantrip_mechanics::triggers::{YOUR_END_STEP, YOU_PLAY_A_LAND_OR_CAST_A_SPELL};
 use cantrip_oracle as oracle;
-
-/// "Whenever you play a land or cast a spell" (CR 305.1, 601.2a, 603.2): a land its controller played (`triggers::land_played_by`),
-/// or a spell they cast (a copy that is not cast does not count).
-fn you_play_a_land_or_cast_a_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    triggers::you_play_a_land(q, me, event).or_else(|| triggers::you_cast_a_spell(q, me, event))
-}
 
 fn draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.draw(item.controller, 1);
@@ -23,7 +17,7 @@ fn halve_to_starting_half(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::LAND_PLAYED.0), you_play_a_land_or_cast_a_spell),
+            YOU_PLAY_A_LAND_OR_CAST_A_SPELL,
             draw,
             "Whenever you play a land or cast a spell, draw a card.",
         ),

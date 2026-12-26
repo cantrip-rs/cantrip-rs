@@ -1829,6 +1829,14 @@ pub fn may_pay_to_draw(g: &mut dyn Game, item: &StackItem, payment: Cost) -> Res
     Ok(())
 }
 
+/// "If you have fewer than N cards in hand, draw cards equal to the difference" (CR 121.1, 608.2h): N less the cards in hand as the ability
+/// resolves, none once the hand has reached N. The "if" is `crate::fewer_than_cards_in_hand`. Krang, Master Mind (four), Kozilek, the Great
+/// Distortion, Damia, Sage of Stone (seven), Doctor Octopus, Master Planner (eight) and The Ten Rings (ten) print it.
+pub fn draw_up_to_cards_in_hand<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let held = crate::cards_in_hand(g, item.controller) as u32;
+    draw(g, item, N.saturating_sub(held))
+}
+
 /// "That player draws an additional card" (CR 121.1, 504.1, 603.2): the player the trigger's event is about - the one whose draw step began -
 /// draws one card, if still in the game. Howling Mine and Dictate of Kruphix print it, and Norn's Decree "the attacking player draws a
 /// card".
@@ -3224,6 +3232,48 @@ pub fn target_player_skips_their_next_combat_phase(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "Target player takes N extra turns after this one" (CR 500.7) as a spell's whole effect or its first instruction, the player being its
+/// first target; one that has become illegal takes none (CR 608.2b). Time Warp, Walk the Aeons (one) and Time Stretch (two) print it.
+pub fn target_player_takes_extra_turns<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.add_extra_turns(player, N);
+    }
+    Ok(())
+}
+
+/// "That player skips their next [step or phase]" (CR 500.11, 614.10) for the player the trigger is about: each such effect is a skip of
+/// its own, so a second before the first is used up skips the one after it as well (CR 614.10a). Blinding Angel (combat phase) and Shisato,
+/// Whispering Hunter (untap step) print it.
+pub fn that_player_skips_their_next(g: &mut dyn Game, item: &StackItem, part: SkippedPart) -> Result<(), Suspend> {
+    if let Target::Player(player) = item.subject {
+        g.skip_next(item, player, part);
+    }
+    Ok(())
+}
+
+/// "This creature gets +3/+3 until end of turn. You skip your next turn" (CR 608.2c, 614.10): two sentences, followed in order; the turn
+/// is skipped even if the creature has left the battlefield by then. Chronatog and Chronatog Totem print it.
+pub fn this_gets_three_and_you_skip_your_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gets::<3, 3>(g, item)?;
+    g.end_sentence();
+    you_skip_your_next_turns::<1>(g, item)
+}
+
+/// "There is an additional beginning phase after this phase" (CR 500.8): a whole beginning phase (untap, upkeep and draw steps, CR
+/// 501-504) put directly after the phase under way. It is the current turn's, so effects "until your next turn" do not expire at it (the
+/// 2020-11-10 ruling). Sphinx of the Second Sun and Shadow of the Second Sun print it.
+pub fn an_additional_beginning_phase(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    g.add_phases(PhaseAnchor::Current, &[PhaseSpec::Whole(Phase::Beginning)]);
+    Ok(())
+}
+
+/// "[That player gets] an additional upkeep step after this step" (CR 500.9): in the turn under way, after the step the ability resolves
+/// in. The Ninth Doctor and Paradox Haze print it.
+pub fn an_additional_upkeep_step(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    g.add_upkeep_step();
+    Ok(())
+}
+
 /// "You skip your next N turns" (CR 614.10, 614.10a) as an ability's whole effect: each skip waits for a turn of the controller's that
 /// would begin, so two of them skip two turns. Eater of Days (two) and Wormfang Manta (one) print it.
 pub fn you_skip_your_next_turns<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -4362,6 +4412,12 @@ pub fn sacrifice_this_unless_pay(g: &mut dyn Game, item: &StackItem, payment: Co
 /// and Territorial Dispute print it.
 pub fn sacrifice_this_unless_you_sacrifice_a_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     sacrifice_this_unless_pay(g, item, sacrifice(1, crate::targets::filters::land))
+}
+
+/// "Sacrifice this [permanent] unless you discard a card" (CR 118.12a, 701.21a): `sacrifice_this_unless_pay` with any card of the hand. A
+/// player with no card in hand is not asked, and the permanent goes. Masticore and Solitary Confinement print it.
+pub fn sacrifice_this_unless_you_discard_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    sacrifice_this_unless_pay(g, item, discard_cards(1))
 }
 
 /// "You may pay {X}. When you do, ..." (CR 107.3f, 118.12, 603.12): the ability's controller chooses X as they pay it, 0 included;
@@ -6274,6 +6330,12 @@ pub fn becomes_subtype_until_end_of_turn(g: &mut dyn Game, source: ObjectId, tar
 /// Opal and Veiled enchantments of Urza's block, Lurking Jackals and Lurking Skirge print it.
 pub fn this_is_an_enchantment(q: &dyn Query, asker: &Asker) -> bool {
     q.chars(asker.source).is(CardType::Enchantment)
+}
+
+/// "If this permanent is a creature" (CR 603.4, 602.5b), as a triggered ability's condition or an activation restriction: as it is now, or
+/// as it last was on the battlefield once it has left (CR 608.2h). Hidden Stag and Chronatog Totem print it.
+pub fn this_is_a_creature(q: &dyn Query, asker: &Asker) -> bool {
+    q.chars(asker.source).is(CardType::Creature)
 }
 
 /// "This enchantment becomes a [power]/[toughness] [creature type] creature with [keywords and protection from colors]" (CR 205.1a,

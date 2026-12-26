@@ -363,6 +363,13 @@ pub fn you_have_delirium(q: &dyn Query, asker: &Asker) -> bool {
     delirium(q, asker.controller)
 }
 
+/// "If you have the city's blessing" (CR 702.131, 603.4, 602.5b), as a triggered ability's condition or an activation restriction: the asking
+/// ability's controller has it, for the rest of the game once ascend has given it (CR 702.131c). Twilight Prophet and Timestream
+/// Navigator print it.
+pub fn you_have_the_citys_blessing(q: &dyn Query, asker: &Asker) -> bool {
+    q.state().player(asker.controller).citys_blessing
+}
+
 /// "This creature has a +1/+1 counter on it" (CR 122.1, 602.5b, 603.4) as an ability's condition, whatever put the counter there.
 /// Skarrgan Hellkite may activate only then, and Ingenious Prodigy's upkeep trigger and graft's trigger ask it.
 pub fn this_has_a_plus_one_counter(q: &dyn Query, asker: &Asker) -> bool {
@@ -1363,6 +1370,20 @@ pub fn cards_in_hand(q: &dyn Query, player: PlayerId) -> usize {
 /// Priest, Case of the Crimson Pulse, Captain James T. Kirk and Gibbering Descent print it.
 pub fn you_have_no_cards_in_hand(q: &dyn Query, asker: &Asker) -> bool {
     cards_in_hand(q, asker.controller) == 0
+}
+
+/// "If you have fewer than N cards in hand" (CR 402.1, 109.5), as a condition: an intervening "if" is asked as the ability triggers and again
+/// as it resolves (CR 603.4). Krang, Master Mind, Kozilek, the Great Distortion, Damia, Sage of Stone, Doctor Octopus, Master Planner and
+/// The Ten Rings print it.
+pub fn fewer_than_cards_in_hand<const N: u32>(q: &dyn Query, asker: &Asker) -> bool {
+    (cards_in_hand(q, asker.controller) as u32) < N
+}
+
+/// "Half [a player's] life, rounded up" as a cost (CR 107.1a, 119.4), read as it is to be paid: 0 for a player with 0 or less life. Garza's
+/// Assassin and Temporal Extortion print it.
+pub fn half_life_rounded_up(q: &dyn Query, player: PlayerId) -> Cost {
+    let life = q.state().player(player).life;
+    Cost::pay_life(((life + 1) / 2).max(0) as u32)
 }
 
 /// The zone a spell is cast from while its cost is worked out (CR 601.2f): the zone the card is in before it is cast,

@@ -1317,6 +1317,11 @@ pub const OPPONENTS_SKIP_EXTRA_TURNS: TurnBeginRule = TurnBeginRule {
     hint: "you skip this extra turn",
 };
 
+/// "If a player would begin an extra turn, that player skips that turn instead" (CR 614.10, 500.7) as a `CardDef::turn_begin` entry: a turn
+/// an effect created, anyone's, as it would begin. The turn never begins, and nothing is used up. Ugin's Nexus and Gerrard's Hourglass
+/// Pendant print it.
+pub const PLAYERS_SKIP_EXTRA_TURNS: TurnBeginRule = TurnBeginRule { applies: |_, _, turn| turn.extra, ..OPPONENTS_SKIP_EXTRA_TURNS };
+
 /// "Players can't gain life" (CR 119.7) as a `CardDef::cant_gain_life` entry: every player, its controller included, while
 /// the permanent is on the battlefield. Sunspine Lynx, Giant Cindermaw, Rampaging Ferocidon, Leyline of Punishment, Everlasting
 /// Torment and Havoc Festival print it.
@@ -1376,6 +1381,12 @@ pub fn your_opponents_cant_win_the_game(_: &dyn Query, asker: &Asker, player: Pl
 /// Yawgmoth's Bargain, Symbiotic Deployment, Colfenor's Plans and Wild Wasteland print it exactly.
 pub fn skip_your_draw_step(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
     player == asker.controller
+}
+
+/// "Players skip their [untap / upkeep] steps" (CR 614.10) as a `CardDef::skip_steps` entry: every player, in every turn; the step does not
+/// begin, so nothing triggers at it. Stasis, Sands of Time (untap) and Eon Hub (upkeep) print it.
+pub fn each_player_skips_the_step(_: &dyn Query, _: &Asker, _: PlayerId) -> bool {
+    true
 }
 
 /// "Creatures you control can't have -1/-1 counters put on them" (CR 122.6, 101.2) as a `CardDef::counter_bans` entry: by damage

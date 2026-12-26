@@ -15,14 +15,7 @@ fn put_a_counter_of_a_chosen_kind(g: &mut dyn Game, item: &StackItem) -> Result<
             }
         }
     }
-    let kind = match kinds[..] {
-        [] => return Ok(()),
-        [only] => only,
-        _ => {
-            let labels: Vec<Label> = kinds.iter().map(|&kind| Label::Counter(kind)).collect();
-            kinds[choose::one_of(g, item.controller, item.object, labels)? as usize]
-        }
-    };
+    let Some(kind) = choose::counter_kind(g, item, &kinds)? else { return Ok(()) };
     if g.obj(target).counters(kind) <= 0 {
         g.add_counters(target, kind, 1);
     }

@@ -616,6 +616,14 @@ pub fn cards_left_graveyard_this_turn(q: &dyn Query, player: PlayerId) -> usize 
         .count()
 }
 
+/// "If an opponent cast a blue spell this turn" (CR 601.2i, 105.2): a spell an opponent of the asking spell's controller cast this turn that
+/// was blue as it became cast, wherever it is now, countered or not. "Blue" is a word of the asking spell's text (CR 612). Ricochet
+/// Trap and Seedtime print it.
+pub fn an_opponent_cast_a_blue_spell_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    let blue = q.words(asker.source).color(Color::Blue);
+    q.state().opponents_ever(asker.controller).any(|opponent| q.history().casts_by(opponent).any(|cast| cast.chars(q).colors.has(blue)))
+}
+
 /// The number of permanents put into a graveyard from the battlefield this turn (CR 702.69a): any player's and into any player's
 /// graveyard, a token too (CR 111.7), and a merged permanent once, however many cards it was (CR 731.3); not a card that went
 /// there from another zone. Gravestorm (Bitter Ordeal, Follow the Bodies, Ominous Harvest) copies its spell that many times, and
@@ -642,6 +650,15 @@ pub fn was_put_there_from_battlefield_this_turn(q: &dyn Query, t: Target) -> boo
 /// Sunrise, No Rest for the Wicked): the graveyard objects those moves made, in the order they arrived.
 pub fn put_into_graveyard_from_battlefield_this_turn(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
     put_into_graveyard_from_this_turn(q, owner, Zone::BATTLEFIELD)
+}
+
+/// "All artifact, creature, enchantment, and land cards in [owner]'s graveyard that were put there from the battlefield this turn" (CR
+/// 400.7): what each card is in the graveyard counts, not what it was on the battlefield. Second Sunrise and Gerrard's Hourglass Pendant
+/// print it.
+pub fn artifacts_creatures_enchantments_and_lands_put_into_graveyard_from_battlefield_this_turn(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
+    let mut cards = put_into_graveyard_from_battlefield_this_turn(q, owner);
+    cards.retain(|&card| [CardType::Artifact, CardType::Creature, CardType::Enchantment, CardType::Land].iter().any(|&kind| q.chars(card).is(kind)));
+    cards
 }
 
 /// The cards moved from `zone` to `owner`'s graveyard this turn that are still there, for the two functions above.

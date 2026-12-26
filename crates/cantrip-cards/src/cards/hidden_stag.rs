@@ -1,12 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::{becomes_an_enchantment, becomes_creature_for_good, CreatureForm, this_is_an_enchantment};
+use cantrip_mechanics::effects::{becomes_an_enchantment, becomes_creature_for_good, CreatureForm, this_is_a_creature, this_is_an_enchantment};
 use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
-
-/// "If this permanent is a creature" (CR 603.4).
-fn this_is_a_creature(q: &dyn Query, asker: &Asker) -> bool {
-    q.chars(asker.source).is(CardType::Creature)
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[

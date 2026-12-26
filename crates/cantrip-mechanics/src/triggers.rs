@@ -3432,6 +3432,13 @@ pub fn enchanted_players_step(q: &dyn Query, source: ObjectId, event: &Event, st
 pub const ENCHANTED_PLAYERS_UPKEEP: Trigger =
     when(EventMask::STEP_BEGAN, |q, source, event| enchanted_players_step(q, source, event, Step::Upkeep));
 
+/// "Whenever enchanted player draws a card" (CR 121.2, 603.2c): each card the player this Aura is attached to draws, that player the
+/// trigger's subject. Curse of Fool's Wisdom and Psychic Possession ("enchanted opponent") print it.
+pub const ENCHANTED_PLAYER_DRAWS_A_CARD: Trigger = when_asked(EventMask::DREW, |q, me, event| match event {
+    Event::Drew { player, .. } if q.obj(me.source).attached_player == Some(*player) => Fired::about(Target::Player(*player)),
+    _ => None,
+});
+
 /// "Whenever a [kind] enchanted player controls enters" (CR 603.6a, 303.4): a permanent of the card type `kind` entered under the
 /// control of the player this Aura is attached to, who is the ability's subject ("that player"). Curse of the Restless Dead (a land)
 /// and Trespasser's Curse (a creature) print it.
@@ -5376,6 +5383,12 @@ pub const INSTANT_OR_SORCERY_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAS
 pub const YOU_CAST_A_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_a_spell);
 pub const YOU_PLAY_A_LAND: Trigger = when_asked(EventMask::LAND_PLAYED, you_play_a_land);
 pub const YOU_PLAY_A_CARD: Trigger = when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::LAND_PLAYED.0), you_play_a_card);
+
+/// "Whenever you play a land or cast a spell" (CR 305.1, 601.2a, 603.2): a land its controller played, or a spell they cast (a copy that is
+/// not cast does not count). The Endstone and Infernal Sovereign print it.
+pub const YOU_PLAY_A_LAND_OR_CAST_A_SPELL: Trigger =
+    when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::LAND_PLAYED.0), |q, me, event| you_play_a_land(q, me, event).or_else(|| you_cast_a_spell(q, me, event)));
+
 pub const AN_OPPONENT_PLAYS_A_LAND: Trigger = when_asked(EventMask::LAND_PLAYED, an_opponent_plays_a_land);
 pub const A_PLAYER_PLAYS_A_LAND: Trigger = when_asked(EventMask::LAND_PLAYED, a_player_plays_a_land);
 

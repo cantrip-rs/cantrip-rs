@@ -597,6 +597,15 @@ pub const ALL_DAMAGE_TO_THIS: PreventionDef = PreventionDef {
     then: None,
 };
 
+/// "Prevent all damage that would be dealt to you" (CR 615.1) as a `CardDef::preventions` entry: the damage dealt to the permanent's
+/// controller, from any source, combat damage or not. Glacial Chasm and Solitary Confinement print it.
+pub const ALL_DAMAGE_TO_YOU: PreventionDef = PreventionDef {
+    hint: "prevents all damage that would be dealt to you",
+    applies: |_, asker, damage| damage.target == Target::Player(asker.controller),
+    amount: PreventionAmount::All,
+    then: None,
+};
+
 /// An attacking creature (CR 508.1k) that the ability's controller controls: "attacking creatures you control" (CR 109.5), asked as
 /// the damage is dealt. Iroas, God of Victory and Losheel, Clockwork Scholar print it.
 pub fn attacking_creature_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {

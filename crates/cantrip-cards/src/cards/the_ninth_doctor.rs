@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::effects;
 use cantrip_oracle as oracle;
 
 /// "Whenever The Ninth Doctor becomes untapped during your untap step" (CR 502.3, 701.26b): in the untap step of a turn of its
@@ -11,17 +12,12 @@ fn becomes_untapped_during_your_untap_step(q: &dyn Query, me: &Asker, event: &Ev
     }
 }
 
-/// "You get an additional upkeep step after this step" (CR 500.9): nobody has priority in the untap step, so the ability goes on the
-/// stack in the step after it and "this step" is the one it resolves in, usually the upkeep step (the ruling).
-fn an_additional_upkeep_step(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    g.add_upkeep_step();
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask::UNTAPPED, becomes_untapped_during_your_untap_step),
-        an_additional_upkeep_step,
+        // Nobody has priority in the untap step, so the ability goes on the stack in the step after it and "this step" is the one it
+        // resolves in, usually the upkeep step (CR 500.9, the ruling).
+        effects::an_additional_upkeep_step,
         "Into the TARDIS \u{2014} Whenever The Ninth Doctor becomes untapped during your untap step, you get an additional upkeep step after this step.",
     )],
     ..oracle::THE_NINTH_DOCTOR

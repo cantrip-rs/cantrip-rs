@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::history::put_into_graveyard_from_battlefield_this_turn;
+use cantrip_mechanics::history;
 use cantrip_oracle as oracle;
 
 /// Each player returns to the battlefield all artifact, creature, enchantment, and land cards in their graveyard that
@@ -8,12 +8,8 @@ fn effect(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
     let mut back: Vec<(ObjectId, PlayerId)> = Vec::new();
     let players: Vec<PlayerId> = g.state().apnap().collect();
     for player in players {
-        for id in put_into_graveyard_from_battlefield_this_turn(g, player) {
-            let c = g.chars(id);
-            if [CardType::Artifact, CardType::Creature, CardType::Enchantment, CardType::Land].iter().any(|&t| c.is(t)) {
-                back.push((id, player));
-            }
-        }
+        let cards = history::artifacts_creatures_enchantments_and_lands_put_into_graveyard_from_battlefield_this_turn(g, player);
+        back.extend(cards.into_iter().map(|card| (card, player)));
     }
     if !back.is_empty() {
         g.put_all_onto_battlefield_by(&back.into_iter().map(|(card, player)| (card, player, false, player)).collect::<Vec<_>>(), &[])?;

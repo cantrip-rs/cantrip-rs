@@ -341,6 +341,18 @@ pub fn one_of(g: &mut dyn Game, player: PlayerId, source: ObjectId, mut modes: V
     one_of_captured(g, player, source, modes)
 }
 
+/// "Choose a counter on [a permanent]" (CR 122.1, 608.2d) as the ability resolves: one of `kinds`, chosen by the ability's controller; not
+/// asked when there is only one, and none when there is no counter to choose. Aven Courier and Ichormoon Gauntlet print it.
+pub fn counter_kind(g: &mut dyn Game, item: &StackItem, kinds: &[CounterKind]) -> Result<Option<CounterKind>, Suspend> {
+    match kinds {
+        [] | [_] => Ok(kinds.first().copied()),
+        _ => {
+            let labels: Vec<Label> = kinds.iter().map(|&kind| Label::Counter(kind)).collect();
+            Ok(Some(kinds[one_of(g, item.controller, item.object, labels)? as usize]))
+        }
+    }
+}
+
 /// The labels already carry the text offering them. In particular an entry
 /// whose new text is printed must not recapture its underlying object's words.
 fn one_of_captured(g: &mut dyn Game, player: PlayerId, source: ObjectId, modes: Vec<Label>) -> Result<u8, Suspend> {

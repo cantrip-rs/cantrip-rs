@@ -32,6 +32,25 @@ pub fn on_this<const KIND: usize>(q: &dyn Query, asker: &Asker) -> u32 {
     q.obj(asker.source).counters(CounterKind::ALL[KIND]).max(0) as u32
 }
 
+/// "Remove all [kind] counters from this [permanent]" as a cost (CR 118.3, 122.1), `KIND` being `CounterKind::X as usize`: every one there is,
+/// with no number to announce; with none on it the cost removes none, and is paid. `words` says it with the kind. How many were removed is
+/// `on_this` as the ability's `counted_by`. Essence Bottle (elixir) and Sage of Hours (+1/+1) print it.
+pub const fn remove_all_from_this<const KIND: usize>(words: fn(&dyn Query, &pay::Payment) -> String) -> pay::PayRule {
+    pay::PayRule {
+        does: pay::Does::new(pay::Act::RemoveCounters, pay::Zones::NONE, pay::Zones::NONE).to(pay::What::Source),
+        takes: |q, p| pay::Take::given(Some(p.asker.source).filter(|&permanent| is_live(q, permanent))),
+        pay: |g, _, given| {
+            for &permanent in given {
+                let all = g.obj(permanent).counters(CounterKind::ALL[KIND]);
+                g.remove_counters(permanent, CounterKind::ALL[KIND], all);
+            }
+            Ok(Some(given.to_vec()))
+        },
+        words,
+        ..pay::PayRule::NOTHING
+    }
+}
+
 /// "Unless that player puts a counter on a creature they control" (Thelon's Chant and Tourach's Chant, CR 118.12a).
 /// The caller supplies the printed population; this recipe asks whether to pay and which one receives the counters.
 /// Unlike an effect, a cost cannot choose an object forbidden from receiving its counters (CR 118.3). The original

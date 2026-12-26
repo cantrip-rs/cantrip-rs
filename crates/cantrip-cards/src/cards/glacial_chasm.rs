@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{cumulative_upkeep, sacrifice_chosen, triggers};
+use cantrip_mechanics::{cumulative_upkeep, prevention, sacrifice_chosen, triggers};
 use cantrip_oracle as oracle;
 
 /// "When this land enters, sacrifice a land." (CR 701.21a).
@@ -20,21 +20,6 @@ fn cumulative_upkeep_pay_2_life_rule(
         && controller == q.controller(attacker)))
 }
 
-/// "Prevent all damage that would be dealt to you." (CR 615.1).
-fn cumulative_upkeep_pay_2_life_applies(
-    _: &dyn Query,
-    asker: &Asker,
-    e: &DamageEvent,
-) -> bool {
-    {
-        let target = &e.target;
-        if matches!(* target, Target::Player(p) if asker.controller == p) {
-            return true;
-        }
-    }
-    false
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         cumulative_upkeep!(
@@ -46,14 +31,7 @@ pub static CARD: CardDef = CardDef {
             "When this land enters, sacrifice a land.",
         ),
     ],
-    preventions: &[
-        PreventionDef {
-            hint: "prevents all damage that would be dealt to you",
-            applies: cumulative_upkeep_pay_2_life_applies,
-            amount: PreventionAmount::All,
-            then: None,
-        },
-    ],
+    preventions: &[prevention::ALL_DAMAGE_TO_YOU],
     attack_rules: &[cumulative_upkeep_pay_2_life_rule],
     ..oracle::GLACIAL_CHASM
 };
