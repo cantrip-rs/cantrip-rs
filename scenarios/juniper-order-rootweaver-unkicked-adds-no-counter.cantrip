@@ -1,0 +1,36 @@
+# Juniper Order Rootweaver {1}{W} with three mana but no green for its kicker {G}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, nothing triggers and no counter is put on a creature.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire x2
+Juniper Order Rootweaver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Juniper Order Rootweaver.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Juniper Order Rootweaver.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Juniper Order Rootweaver.Power = 2
+Bot1.Battlefield.Juniper Order Rootweaver.Toughness = 2
+Bot1.Battlefield.Juniper Order Rootweaver.Keywords = (absent)
