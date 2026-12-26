@@ -1,0 +1,31 @@
+# Mu Yanling, "-3: Draw two cards." From loyalty 5 to 2, and the top two cards of the library go to Bot1's hand.
+
+[Bot1 Deck]
+Mu Yanling
+Black Lotus x2
+Island x4
+Runeclaw Bear
+Grizzly Bears
+Hill Giant
+Island x13
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mu Yanling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mu Yanling.Activate(Ability: Draw two)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mu Yanling.Counters.Loyalty = 2
+Bot1.Hand = Grizzly Bears; Island; Island; Island; Island; Runeclaw Bear
+Bot1.Library.Count = 14
+Stack.Count = 0

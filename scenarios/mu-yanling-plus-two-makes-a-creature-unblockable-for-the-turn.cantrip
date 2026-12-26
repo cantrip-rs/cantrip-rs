@@ -1,0 +1,50 @@
+# Mu Yanling, "+2: Target creature can't be blocked this turn." On turn 3 Bot2's Grizzly Bears can't block the Runeclaw
+# Bear; on turn 5, without the ability, it can, and the bears trade. A planeswalker is not a legal target.
+
+[Bot1 Deck]
+Mu Yanling
+Runeclaw Bear
+Black Lotus x3
+Island x18
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Hand.Mu Yanling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Mu Yanling.Activate(Bot1.Battlefield.Mu Yanling; Ability: can't be blocked)
+Bot1.Battlefield.Mu Yanling.Activate(Bot1.Battlefield.Runeclaw Bear; Ability: can't be blocked)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mu Yanling.Counters.Loyalty = 7
+Bot1.Attack(Runeclaw Bear > Bot2)
+! Bot2.Block(Grizzly Bears > Runeclaw Bear)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Runeclaw Bear > Bot2)
+Bot2.Block(Grizzly Bears > Runeclaw Bear)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mu Yanling.Counters.Loyalty = 7
+Bot2.Life = 18
+Bot1.Graveyard = Runeclaw Bear; Black Lotus; Black Lotus; Black Lotus
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Stack.Count = 0
