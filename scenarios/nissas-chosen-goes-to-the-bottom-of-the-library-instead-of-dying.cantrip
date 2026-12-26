@@ -1,0 +1,40 @@
+# Lightning Bolt would destroy Nissa's Chosen, a 2/3: it goes under the two cards left in Bot1's library. Bot1 draws one of them on turn 3,
+# and the other and Nissa's Chosen with Divination.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa's Chosen
+Lightning Bolt
+Divination
+Swamp x2
+Memnite
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa's Chosen.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nissa's Chosen.Power = 2
+? Bot1.Battlefield.Nissa's Chosen.Toughness = 3
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nissa's Chosen; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Omniscience
+? Bot1.Graveyard = Lightning Bolt; Show and Tell; Black Lotus
+? Bot1.Library.Count = 3
+[T3 Bot1.Main1]
+? Bot1.Hand = Divination; Swamp; Swamp
+Bot1.Hand.Divination.Cast(Ability: Without paying)
+
+[Expect]
+Bot1.Hand = Swamp; Swamp; Memnite; Nissa's Chosen
+Bot1.Library.Count = 0
+Bot1.Shuffles = 0

@@ -1,0 +1,26 @@
+# Exile isn't dying (CR 700.4): Swords to Plowshares exiles Nissa's Chosen, and Bot1 gains 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa's Chosen
+Swords to Plowshares
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa's Chosen.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Nissa's Chosen; Ability: Without paying)
+
+[Expect]
+Exile = Nissa's Chosen
+Bot1.Life = 22
