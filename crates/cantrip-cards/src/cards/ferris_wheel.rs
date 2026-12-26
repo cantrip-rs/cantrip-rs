@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{attractions, targets};
+use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
 /// "Target creature that hasn't been phased out with this Attraction": one that no ability of this Attraction has phased out
@@ -22,8 +22,16 @@ fn phases_out_until_a_low_visit_roll(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// The visit ability's event (`attractions::THIS_IS_VISITED`), carrying the history's head as it triggers: a low roll after that,
+/// before the ability resolves, keeps the creature in (CR 610.4c, `Game::phase_out_until_visit_roll`).
+fn this_is_visited(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    matches!(event, Event::AttractionVisited { permanent, .. } if *permanent == source)
+        .then(|| Fired { data: [q.history().head(), 0], ..Fired::default() })
+}
+
 pub static CARD: CardDef = CardDef {
-    abilities: &[attractions::visit(
+    abilities: &[triggered(
+        when(EventMask::ATTRACTION_VISITED, this_is_visited),
         phases_out_until_a_low_visit_roll,
         "Visit — Choose target creature that hasn't been phased out with this Attraction. That creature phases out until you roll a 3 or less while rolling to visit your Attractions.",
     )

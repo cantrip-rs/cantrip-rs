@@ -1,0 +1,82 @@
+# Two visits of one Ferris Wheel on the stack. The visit of turn 3's roll, a 4, chooses Bot2's Memnite. In response Line Cutter is
+# blinked twice, and rolls to visit each time: a 3, which is the roll that ability would wait for, and a 5, a new visit that chooses
+# Bot2's Ornithopter. The Ornithopter phases out until the next low roll; the Memnite doesn't phase out at all, for the 3 came after
+# its ability triggered (CR 610.4c), however often the Wheel is visited since.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Deadbeat Attendant
+Line Cutter
+Cloudshift
+Cloudshift
+Ferris Wheel
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Dice]
+1; 4; 3; 5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Line Cutter.Cast
+[T2 Bot2.Main1]
+? Bot1.DiceRolled = d6: 1
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Cloudshift.Cast(Line Cutter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = d6: 3; d6: 4; d6: 1
+? Stack = Ferris Wheel
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Cloudshift.Cast(Line Cutter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack = Ferris Wheel; Ferris Wheel
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Ornithopter
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.PhasedOut = Ornithopter
+Bot2.Battlefield = Memnite

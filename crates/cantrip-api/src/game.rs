@@ -3177,8 +3177,8 @@ pub trait Game: Query {
     fn roll_to_visit_attractions(&mut self, player: PlayerId);
     /// `permanent` phases out until the controller of `item` rolls a 3 or less while rolling to visit their Attractions (CR
     /// 610.4): it phases in immediately after such a roll and in no untap step (CR 610.4a), whatever became of the Attraction
-    /// that phased it out. Nothing happens if they have rolled one since `item`'s source was last visited (CR 610.4c). Ferris
-    /// Wheel.
+    /// that phased it out. Nothing happens if they have rolled one since the visit `item` triggered on (CR 610.4c): the first of its
+    /// source from the serial in `item`'s first `data` on, which its trigger sets to the history's head as it triggered. Ferris Wheel.
     fn phase_out_until_visit_roll(&mut self, permanent: ObjectId, item: &StackItem);
     /// `player` has claimed the prize of `attraction` (CR 702.159b), the actions it lists done: `Event::PrizeClaimed`.
     /// `cantrip_mechanics::attractions::claim_the_prize` does them and calls it.

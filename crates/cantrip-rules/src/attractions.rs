@@ -71,14 +71,10 @@ const LOW_ROLL: i32 = 3;
 /// `Game::phase_out_until_visit_roll`: the roll it waits for may have come between the visit and the ability resolving (another
 /// effect's roll to visit), and then the permanent doesn't phase out (CR 610.4c).
 pub fn phase_out_until_visit_roll(cx: &mut Cx, permanent: ObjectId, item: &StackItem) {
-    let mut rolled = false;
-    for r in cx.history().all() {
-        match r.event {
-            Event::AttractionVisited { permanent, .. } if permanent == item.object => rolled = false,
-            Event::RolledToVisit { player, result } if player == item.controller && result <= LOW_ROLL => rolled = true,
-            _ => {}
-        }
-    }
+    // From the visit it triggered on, not a later one of the same Attraction, whose ability is another.
+    let mut since = cx.history().all().iter().skip(item.data[0] as usize);
+    since.find(|r| matches!(r.event, Event::AttractionVisited { permanent, .. } if permanent == item.object));
+    let rolled = since.any(|r| matches!(r.event, Event::RolledToVisit { player, result } if player == item.controller && result <= LOW_ROLL));
     if !rolled {
         phasing::phase_out_until_visit_roll(cx, permanent, item.controller);
     }
