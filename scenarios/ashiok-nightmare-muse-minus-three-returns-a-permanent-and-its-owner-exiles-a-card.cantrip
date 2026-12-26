@@ -1,0 +1,38 @@
+# -3 returns Bot2's Memnite to its hand, and Bot2 exiles the card it chooses from its hand, here Centaur Courser and not
+# the Memnite. A land is refused as target (CR 115.1, 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ashiok, Nightmare Muse
+Plains x43
+
+[Bot2 Deck]
+Memnite
+Centaur Courser
+Island x45
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashiok, Nightmare Muse.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ashiok, Nightmare Muse.Activate(Bot2.Battlefield.Island; Ability: Return target nonland)
+Bot1.Battlefield.Ashiok, Nightmare Muse.Activate(Bot2.Battlefield.Memnite; Ability: Return target nonland)
+Bot2.Choose(Centaur Courser)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ashiok, Nightmare Muse.Counters.Loyalty = 2
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Hand.Memnite.Power = 1
+Exile = Centaur Courser
+Bot2.Hand.Count = 6

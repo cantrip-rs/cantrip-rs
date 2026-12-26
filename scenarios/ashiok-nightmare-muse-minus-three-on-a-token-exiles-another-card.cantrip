@@ -1,0 +1,38 @@
+# -3 returns Bot2's Goblin token to its owner's hand, where it ceases to exist: Bot2 can't exile it and exiles a card of
+# its own, here Shock (CR 111.7, 608.2d, 704.5d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ashiok, Nightmare Muse
+Plains x43
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Shock
+Island x44
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashiok, Nightmare Muse.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Nightmare Muse.Activate(Bot2.Battlefield.Goblin Token#1; Ability: Return target nonland)
+! Bot2.Choose(Goblin Token)
+Bot2.Choose(Shock)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Exile = Shock
+Bot2.Hand.Count = 5

@@ -1,0 +1,43 @@
+# +1 creates one 2/3 blue and black Nightmare. When it attacks on turn 4, Bot2 and Bot3 each exile the top two cards of
+# their library (CR 508.3a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ashiok, Nightmare Muse
+Plains x43
+
+[Bot2 Deck]
+Island x8
+Memnite
+Ornithopter
+Island x40
+
+[Bot3 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashiok, Nightmare Muse.Cast
+Bot1.Battlefield.Ashiok, Nightmare Muse.Activate(Ability: Create a 2/3)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Ashiok, Nightmare Muse.Counters.Loyalty = 6
+? Bot1.Battlefield.Nightmare Token.Power = 2
+? Bot1.Battlefield.Nightmare Token.Toughness = 3
+? Bot1.Battlefield.Nightmare Token.Colors = Black; Blue
+? Bot1.Battlefield.Nightmare Token.Subtypes = Nightmare
+? Bot1.Battlefield.Nightmare Token#2 = (absent)
+? Exile.Count = 0
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Nightmare Token > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Exile = Island; Island; Memnite; Ornithopter
+Bot2.Life = 18

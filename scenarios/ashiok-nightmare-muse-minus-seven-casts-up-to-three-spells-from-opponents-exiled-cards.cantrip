@@ -1,0 +1,52 @@
+# -7 is refused at 6 loyalty. At 7, after two Nightmares have attacked, Bot1 casts Memnite, Grizzly Bears and Centaur
+# Courser from Bot2's exiled cards without paying; Hill Giant, a fourth spell, stays in exile with the Island and the
+# Ornithopter (CR 118.9, 608.2g).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ashiok, Nightmare Muse
+Plains x43
+
+[Bot2 Deck]
+Island x8
+Memnite
+Ornithopter
+Island
+Grizzly Bears
+Centaur Courser
+Island
+Hill Giant
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashiok, Nightmare Muse.Cast
+Bot1.Battlefield.Ashiok, Nightmare Muse.Activate(Ability: Create a 2/3)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ashiok, Nightmare Muse.Activate(Ability: cast up to three; Cost: short)
+Bot1.Battlefield.Ashiok, Nightmare Muse.Activate(Ability: Create a 2/3)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Nightmare Token > Bot2)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Nightmare Token#1 > Bot2; Bot1.Battlefield.Nightmare Token#2 > Bot2)
+[T5 Bot1.Main2]
+? Exile = Centaur Courser; Grizzly Bears; Hill Giant; Island; Memnite; Ornithopter
+Bot1.Battlefield.Ashiok, Nightmare Muse.Activate(Ability: cast up to three)
+Bot1.Choose(Memnite)
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Centaur Courser)
+[T5 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Ashiok, Nightmare Muse = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Centaur Courser.Power = 3
+Exile = Hill Giant; Island; Ornithopter

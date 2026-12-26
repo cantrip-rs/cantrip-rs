@@ -1,0 +1,31 @@
+# -3 returns Bot2's Memnite, and Bot2 may exile that same card from its hand (CR 608.2c, 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ashiok, Nightmare Muse
+Plains x43
+
+[Bot2 Deck]
+Memnite
+Island x46
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashiok, Nightmare Muse.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ashiok, Nightmare Muse.Activate(Bot2.Battlefield.Memnite; Ability: Return target nonland)
+Bot2.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Memnite
+Bot2.Hand.Count = 7
