@@ -1,0 +1,6 @@
+{
+  "name": "Seer's Sundial",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Landfall — Whenever a land you control enters, you may pay {2}. If you do, draw a card."
+}
