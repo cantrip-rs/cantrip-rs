@@ -1,0 +1,58 @@
+# Exterminator Magmarch: in a game of two players no other opponent has a permanent the Bolt could target, so nothing triggers.
+# "{1}{B}: Regenerate this creature": Bot2's Lightning Bolt would destroy the 5/3, and it is tapped and healed instead (CR
+# 701.19a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Exterminator Magmarch
+Lightning Bolt
+Mox Jet
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Exterminator Magmarch.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Exterminator Magmarch.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Exterminator Magmarch.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Exterminator Magmarch)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Exterminator Magmarch.Tapped = true
+Bot1.Battlefield.Exterminator Magmarch.Damage = 0
+Bot2.Battlefield.Ornithopter.Damage = 0
