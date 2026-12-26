@@ -1,0 +1,61 @@
+# Hundred-Handed One before any monstrosity: it has vigilance only (Keywords = Vigilance) and can block one creature. Bot2 attacks on turn 4 with
+# Memnite and Phyrexian Walker (both cost nothing, both on the ground). Hundred-Handed One blocks Memnite, and a second block of Phyrexian Walker is
+# refused because its block capacity is one. Bot1 stays at 20; the Walker has no power; Memnite dies to the 3 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Hundred-Handed One
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Hundred-Handed One.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Phyrexian Walker > Bot1)
+Bot1.Block(Hundred-Handed One > Memnite)
+! Bot1.Block(Hundred-Handed One > Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Hundred-Handed One.Keywords = Vigilance
+Bot1.Battlefield.Hundred-Handed One.Monstrous = (absent)
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Phyrexian Walker

@@ -1,0 +1,106 @@
+# Hundred-Handed One, made monstrous on turn 5 with the same payment as the monstrous-blocks scenario. Bot2 holds Black Lotus and Ajani, Caller of
+# the Pride, and starts at 101 life. Ajani gains loyalty on turns 2, 4, 6 and 8 (to 8), then on turn 10 its -8 makes 101 Cats, one for each of Bot2's 101 life.
+# On turn 12 all 101 Cats attack Bot1. Hundred-Handed One may block up to 100 of them (base 1 plus 99 while monstrous): a declaration of 100 blocks is accepted and
+# the 101st is refused. The 101st Cat is unblocked and deals 2, so Bot1 goes from 20 to 18. (A capacity of 98 would refuse the 99th block; a capacity
+# of 100 would accept the 101st.)
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Hundred-Handed One
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Ajani, Caller of the Pride
+Island x20
+
+[Life]
+Bot2: 101
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani, Caller of the Pride.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Put a +1/+1 counter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Hundred-Handed One.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Put a +1/+1 counter)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hundred-Handed One.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Put a +1/+1 counter)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Put a +1/+1 counter)
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Create X 2/2)
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+? Bot1.Battlefield.Hundred-Handed One.Monstrous = true
+Bot2.Attack(Cat Token#1 > Bot1; Cat Token#2 > Bot1; Cat Token#3 > Bot1; Cat Token#4 > Bot1; Cat Token#5 > Bot1; Cat Token#6 > Bot1; Cat Token#7 > Bot1; Cat Token#8 > Bot1; Cat Token#9 > Bot1; Cat Token#10 > Bot1; Cat Token#11 > Bot1; Cat Token#12 > Bot1; Cat Token#13 > Bot1; Cat Token#14 > Bot1; Cat Token#15 > Bot1; Cat Token#16 > Bot1; Cat Token#17 > Bot1; Cat Token#18 > Bot1; Cat Token#19 > Bot1; Cat Token#20 > Bot1; Cat Token#21 > Bot1; Cat Token#22 > Bot1; Cat Token#23 > Bot1; Cat Token#24 > Bot1; Cat Token#25 > Bot1; Cat Token#26 > Bot1; Cat Token#27 > Bot1; Cat Token#28 > Bot1; Cat Token#29 > Bot1; Cat Token#30 > Bot1; Cat Token#31 > Bot1; Cat Token#32 > Bot1; Cat Token#33 > Bot1; Cat Token#34 > Bot1; Cat Token#35 > Bot1; Cat Token#36 > Bot1; Cat Token#37 > Bot1; Cat Token#38 > Bot1; Cat Token#39 > Bot1; Cat Token#40 > Bot1; Cat Token#41 > Bot1; Cat Token#42 > Bot1; Cat Token#43 > Bot1; Cat Token#44 > Bot1; Cat Token#45 > Bot1; Cat Token#46 > Bot1; Cat Token#47 > Bot1; Cat Token#48 > Bot1; Cat Token#49 > Bot1; Cat Token#50 > Bot1; Cat Token#51 > Bot1; Cat Token#52 > Bot1; Cat Token#53 > Bot1; Cat Token#54 > Bot1; Cat Token#55 > Bot1; Cat Token#56 > Bot1; Cat Token#57 > Bot1; Cat Token#58 > Bot1; Cat Token#59 > Bot1; Cat Token#60 > Bot1; Cat Token#61 > Bot1; Cat Token#62 > Bot1; Cat Token#63 > Bot1; Cat Token#64 > Bot1; Cat Token#65 > Bot1; Cat Token#66 > Bot1; Cat Token#67 > Bot1; Cat Token#68 > Bot1; Cat Token#69 > Bot1; Cat Token#70 > Bot1; Cat Token#71 > Bot1; Cat Token#72 > Bot1; Cat Token#73 > Bot1; Cat Token#74 > Bot1; Cat Token#75 > Bot1; Cat Token#76 > Bot1; Cat Token#77 > Bot1; Cat Token#78 > Bot1; Cat Token#79 > Bot1; Cat Token#80 > Bot1; Cat Token#81 > Bot1; Cat Token#82 > Bot1; Cat Token#83 > Bot1; Cat Token#84 > Bot1; Cat Token#85 > Bot1; Cat Token#86 > Bot1; Cat Token#87 > Bot1; Cat Token#88 > Bot1; Cat Token#89 > Bot1; Cat Token#90 > Bot1; Cat Token#91 > Bot1; Cat Token#92 > Bot1; Cat Token#93 > Bot1; Cat Token#94 > Bot1; Cat Token#95 > Bot1; Cat Token#96 > Bot1; Cat Token#97 > Bot1; Cat Token#98 > Bot1; Cat Token#99 > Bot1; Cat Token#100 > Bot1; Cat Token#101 > Bot1)
+! Bot1.Block(Hundred-Handed One > Cat Token#1; Hundred-Handed One > Cat Token#2; Hundred-Handed One > Cat Token#3; Hundred-Handed One > Cat Token#4; Hundred-Handed One > Cat Token#5; Hundred-Handed One > Cat Token#6; Hundred-Handed One > Cat Token#7; Hundred-Handed One > Cat Token#8; Hundred-Handed One > Cat Token#9; Hundred-Handed One > Cat Token#10; Hundred-Handed One > Cat Token#11; Hundred-Handed One > Cat Token#12; Hundred-Handed One > Cat Token#13; Hundred-Handed One > Cat Token#14; Hundred-Handed One > Cat Token#15; Hundred-Handed One > Cat Token#16; Hundred-Handed One > Cat Token#17; Hundred-Handed One > Cat Token#18; Hundred-Handed One > Cat Token#19; Hundred-Handed One > Cat Token#20; Hundred-Handed One > Cat Token#21; Hundred-Handed One > Cat Token#22; Hundred-Handed One > Cat Token#23; Hundred-Handed One > Cat Token#24; Hundred-Handed One > Cat Token#25; Hundred-Handed One > Cat Token#26; Hundred-Handed One > Cat Token#27; Hundred-Handed One > Cat Token#28; Hundred-Handed One > Cat Token#29; Hundred-Handed One > Cat Token#30; Hundred-Handed One > Cat Token#31; Hundred-Handed One > Cat Token#32; Hundred-Handed One > Cat Token#33; Hundred-Handed One > Cat Token#34; Hundred-Handed One > Cat Token#35; Hundred-Handed One > Cat Token#36; Hundred-Handed One > Cat Token#37; Hundred-Handed One > Cat Token#38; Hundred-Handed One > Cat Token#39; Hundred-Handed One > Cat Token#40; Hundred-Handed One > Cat Token#41; Hundred-Handed One > Cat Token#42; Hundred-Handed One > Cat Token#43; Hundred-Handed One > Cat Token#44; Hundred-Handed One > Cat Token#45; Hundred-Handed One > Cat Token#46; Hundred-Handed One > Cat Token#47; Hundred-Handed One > Cat Token#48; Hundred-Handed One > Cat Token#49; Hundred-Handed One > Cat Token#50; Hundred-Handed One > Cat Token#51; Hundred-Handed One > Cat Token#52; Hundred-Handed One > Cat Token#53; Hundred-Handed One > Cat Token#54; Hundred-Handed One > Cat Token#55; Hundred-Handed One > Cat Token#56; Hundred-Handed One > Cat Token#57; Hundred-Handed One > Cat Token#58; Hundred-Handed One > Cat Token#59; Hundred-Handed One > Cat Token#60; Hundred-Handed One > Cat Token#61; Hundred-Handed One > Cat Token#62; Hundred-Handed One > Cat Token#63; Hundred-Handed One > Cat Token#64; Hundred-Handed One > Cat Token#65; Hundred-Handed One > Cat Token#66; Hundred-Handed One > Cat Token#67; Hundred-Handed One > Cat Token#68; Hundred-Handed One > Cat Token#69; Hundred-Handed One > Cat Token#70; Hundred-Handed One > Cat Token#71; Hundred-Handed One > Cat Token#72; Hundred-Handed One > Cat Token#73; Hundred-Handed One > Cat Token#74; Hundred-Handed One > Cat Token#75; Hundred-Handed One > Cat Token#76; Hundred-Handed One > Cat Token#77; Hundred-Handed One > Cat Token#78; Hundred-Handed One > Cat Token#79; Hundred-Handed One > Cat Token#80; Hundred-Handed One > Cat Token#81; Hundred-Handed One > Cat Token#82; Hundred-Handed One > Cat Token#83; Hundred-Handed One > Cat Token#84; Hundred-Handed One > Cat Token#85; Hundred-Handed One > Cat Token#86; Hundred-Handed One > Cat Token#87; Hundred-Handed One > Cat Token#88; Hundred-Handed One > Cat Token#89; Hundred-Handed One > Cat Token#90; Hundred-Handed One > Cat Token#91; Hundred-Handed One > Cat Token#92; Hundred-Handed One > Cat Token#93; Hundred-Handed One > Cat Token#94; Hundred-Handed One > Cat Token#95; Hundred-Handed One > Cat Token#96; Hundred-Handed One > Cat Token#97; Hundred-Handed One > Cat Token#98; Hundred-Handed One > Cat Token#99; Hundred-Handed One > Cat Token#100; Hundred-Handed One > Cat Token#101)
+Bot1.Block(Hundred-Handed One > Cat Token#1; Hundred-Handed One > Cat Token#2; Hundred-Handed One > Cat Token#3; Hundred-Handed One > Cat Token#4; Hundred-Handed One > Cat Token#5; Hundred-Handed One > Cat Token#6; Hundred-Handed One > Cat Token#7; Hundred-Handed One > Cat Token#8; Hundred-Handed One > Cat Token#9; Hundred-Handed One > Cat Token#10; Hundred-Handed One > Cat Token#11; Hundred-Handed One > Cat Token#12; Hundred-Handed One > Cat Token#13; Hundred-Handed One > Cat Token#14; Hundred-Handed One > Cat Token#15; Hundred-Handed One > Cat Token#16; Hundred-Handed One > Cat Token#17; Hundred-Handed One > Cat Token#18; Hundred-Handed One > Cat Token#19; Hundred-Handed One > Cat Token#20; Hundred-Handed One > Cat Token#21; Hundred-Handed One > Cat Token#22; Hundred-Handed One > Cat Token#23; Hundred-Handed One > Cat Token#24; Hundred-Handed One > Cat Token#25; Hundred-Handed One > Cat Token#26; Hundred-Handed One > Cat Token#27; Hundred-Handed One > Cat Token#28; Hundred-Handed One > Cat Token#29; Hundred-Handed One > Cat Token#30; Hundred-Handed One > Cat Token#31; Hundred-Handed One > Cat Token#32; Hundred-Handed One > Cat Token#33; Hundred-Handed One > Cat Token#34; Hundred-Handed One > Cat Token#35; Hundred-Handed One > Cat Token#36; Hundred-Handed One > Cat Token#37; Hundred-Handed One > Cat Token#38; Hundred-Handed One > Cat Token#39; Hundred-Handed One > Cat Token#40; Hundred-Handed One > Cat Token#41; Hundred-Handed One > Cat Token#42; Hundred-Handed One > Cat Token#43; Hundred-Handed One > Cat Token#44; Hundred-Handed One > Cat Token#45; Hundred-Handed One > Cat Token#46; Hundred-Handed One > Cat Token#47; Hundred-Handed One > Cat Token#48; Hundred-Handed One > Cat Token#49; Hundred-Handed One > Cat Token#50; Hundred-Handed One > Cat Token#51; Hundred-Handed One > Cat Token#52; Hundred-Handed One > Cat Token#53; Hundred-Handed One > Cat Token#54; Hundred-Handed One > Cat Token#55; Hundred-Handed One > Cat Token#56; Hundred-Handed One > Cat Token#57; Hundred-Handed One > Cat Token#58; Hundred-Handed One > Cat Token#59; Hundred-Handed One > Cat Token#60; Hundred-Handed One > Cat Token#61; Hundred-Handed One > Cat Token#62; Hundred-Handed One > Cat Token#63; Hundred-Handed One > Cat Token#64; Hundred-Handed One > Cat Token#65; Hundred-Handed One > Cat Token#66; Hundred-Handed One > Cat Token#67; Hundred-Handed One > Cat Token#68; Hundred-Handed One > Cat Token#69; Hundred-Handed One > Cat Token#70; Hundred-Handed One > Cat Token#71; Hundred-Handed One > Cat Token#72; Hundred-Handed One > Cat Token#73; Hundred-Handed One > Cat Token#74; Hundred-Handed One > Cat Token#75; Hundred-Handed One > Cat Token#76; Hundred-Handed One > Cat Token#77; Hundred-Handed One > Cat Token#78; Hundred-Handed One > Cat Token#79; Hundred-Handed One > Cat Token#80; Hundred-Handed One > Cat Token#81; Hundred-Handed One > Cat Token#82; Hundred-Handed One > Cat Token#83; Hundred-Handed One > Cat Token#84; Hundred-Handed One > Cat Token#85; Hundred-Handed One > Cat Token#86; Hundred-Handed One > Cat Token#87; Hundred-Handed One > Cat Token#88; Hundred-Handed One > Cat Token#89; Hundred-Handed One > Cat Token#90; Hundred-Handed One > Cat Token#91; Hundred-Handed One > Cat Token#92; Hundred-Handed One > Cat Token#93; Hundred-Handed One > Cat Token#94; Hundred-Handed One > Cat Token#95; Hundred-Handed One > Cat Token#96; Hundred-Handed One > Cat Token#97; Hundred-Handed One > Cat Token#98; Hundred-Handed One > Cat Token#99; Hundred-Handed One > Cat Token#100)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 101

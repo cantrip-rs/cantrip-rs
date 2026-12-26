@@ -1,0 +1,71 @@
+# Hundred-Handed One ({2}{W}{W}, 3/5, vigilance): turn 1 Bot1 plays Plains and casts Mox Jet, Mox Ruby and Mox Emerald, keeping Mox Pearl in hand.
+# Turn 3 the second Plains lets Hundred-Handed One be cast for {2}{W}{W} with two Plains (W, W), Mox Jet and Mox Ruby; Mox Emerald stays untapped.
+# Turn 5 Bot1 plays an Island. The six untapped sources make only two white, and Mox Pearl is still in hand, so monstrosity ({3}{W}{W}{W}) is refused
+# for colour (Cost: short). Mox Pearl is then cast (it costs nothing) and monstrosity is paid exactly with Plains, Plains, Mox Pearl, Mox Jet, Mox Ruby
+# and Mox Emerald; the Island stays untapped and the pool is empty afterwards. The creature is monstrous: a 6/8 with three counters and reach.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Hundred-Handed One
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Hundred-Handed One.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Hundred-Handed One.Activate(Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hundred-Handed One.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Hundred-Handed One.Power = 6
+Bot1.Battlefield.Hundred-Handed One.Toughness = 8
+Bot1.Battlefield.Hundred-Handed One.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Hundred-Handed One.Monstrous = true
+Bot1.Battlefield.Hundred-Handed One.Keywords = Reach; Vigilance
+Bot1.Mana =

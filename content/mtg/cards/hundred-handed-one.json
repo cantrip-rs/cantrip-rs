@@ -1,0 +1,11 @@
+{
+  "name": "Hundred-Handed One",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Giant",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Vigilance\n{3}{W}{W}{W}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has reach and can block an additional ninety-nine creatures each combat.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

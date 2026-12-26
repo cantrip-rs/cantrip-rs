@@ -1,0 +1,76 @@
+# Hundred-Handed One after monstrosity can block an additional ninety-nine creatures each combat. Turn 3 it is cast; turn 5 monstrosity is paid exactly
+# (Mox Pearl cast first, then Plains, Plains, Mox Pearl, Mox Jet, Mox Ruby, Mox Emerald). On turn 6 Bot2 attacks with Memnite and Phyrexian Walker, and
+# Hundred-Handed One (6/8) blocks both; the second block, refused before monstrosity, is accepted. Both attackers die; Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Hundred-Handed One
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Hundred-Handed One.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hundred-Handed One.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Phyrexian Walker > Bot1)
+Bot1.Block(Hundred-Handed One > Memnite; Hundred-Handed One > Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Hundred-Handed One.Monstrous = true
+Bot2.Graveyard = Phyrexian Walker; Memnite
