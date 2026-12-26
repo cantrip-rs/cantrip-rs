@@ -1,0 +1,7 @@
+{
+  "name": "Chandra, Flame's Fury",
+  "manaCost": "{4}{R}{R}",
+  "type": "Legendary Planeswalker — Chandra",
+  "loyalty": 4,
+  "oracleText": "+1: Chandra deals 2 damage to any target.\n−2: Chandra deals 4 damage to target creature and 2 damage to that creature's controller.\n−8: Chandra deals 10 damage to target player and each creature that player controls."
+}
