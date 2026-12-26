@@ -1,0 +1,12 @@
+{
+  "name": "Bontu the Glorified",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — God",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Menace, indestructible\nBontu can't attack or block unless a creature died under your control this turn.\n{1}{B}, Sacrifice another creature: Scry 1. Each opponent loses 1 life and you gain 1 life.",
+  "keywords": [
+    "Menace",
+    "Indestructible"
+  ]
+}

@@ -1,0 +1,51 @@
+# Bontu the Glorified on turn 4: Bot1's Lightning Bolt kills one of Bot2's two Memnites. No creature died under Bot1's control this
+# turn, so Bontu can't block the other (CR 509.1b, 700.4), and that Memnite deals 1.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Bontu the Glorified
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island
+Mountain
+Forest
+Island x11
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bontu the Glorified.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Bontu the Glorified > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Damage = 0
