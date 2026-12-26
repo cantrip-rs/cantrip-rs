@@ -1,0 +1,35 @@
+# Sivitri's -3: a Dragon card from the library, revealed, into the hand. Hill Giant is refused; Shivan Dragon is found and the library shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sivitri, Dragon Master
+Plains x4
+Hill Giant
+Shivan Dragon
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sivitri, Dragon Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sivitri, Dragon Master.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Hill Giant)
+Bot1.Search(Shivan Dragon)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Shivan Dragon.Power = 5
+Bot1.Shuffles = 1
+Bot1.Battlefield.Sivitri, Dragon Master.Counters.Loyalty = 1

@@ -1,0 +1,51 @@
+# Sivitri's +1: until Bot1's next turn a creature attacking Bot1 or a planeswalker it controls costs its controller 2 life. On turn 2 Bot2, at 5
+# life, can't send three Raging Goblins that way (CR 119.4); two, one at Bot1 and one at Sivitri, cost 4, and the third attacks Bot3 free.
+
+[Life]
+Bot2: 5
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sivitri, Dragon Master
+Plains x4
+Plains x41
+
+[Bot2 Deck]
+Black Lotus
+Raging Goblin x3
+Island x3
+Island x40
+
+[Bot3 Deck]
+Swamp x7
+Swamp x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sivitri, Dragon Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Sivitri, Dragon Master.Activate(Ability: Until your next turn)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1; Raging Goblin#3 > Bot1.Battlefield.Sivitri, Dragon Master)
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1.Battlefield.Sivitri, Dragon Master; Raging Goblin#3 > Bot3)
+? Bot2.Life = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 19
+Bot2.Life = 1
+Bot3.Life = 19
+Bot1.Battlefield.Sivitri, Dragon Master.Counters.Loyalty = 4

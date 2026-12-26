@@ -1,0 +1,61 @@
+# Sivitri's -7, with the 8 loyalty Doubling Season gave her: Memnite and Hill Giant die, whoever controls them; Shivan Dragon and Dragon Hatchling stay, and so
+# does Sol Ring.
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Black Lotus x5
+Doubling Season
+Mox Jet
+Sivitri, Dragon Master
+Memnite
+Shivan Dragon
+Plains x40
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Ruby
+Hill Giant
+Dragon Hatchling
+Island x2
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sivitri, Dragon Master.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shivan Dragon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sivitri, Dragon Master.Activate(Ability: Destroy all)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Shivan Dragon.Power = 5
+Bot2.Battlefield.Hill Giant = (absent)
+Bot2.Battlefield.Dragon Hatchling.Toughness = 1
+Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Sivitri, Dragon Master.Counters.Loyalty = 1
