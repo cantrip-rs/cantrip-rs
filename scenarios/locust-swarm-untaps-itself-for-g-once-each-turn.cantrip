@@ -1,0 +1,60 @@
+# Locust Swarm: "{G}: Untap this creature. Activate only once each turn." Flying is pinned too.
+# Cast on T1 for {3}{G} from four Moxes. On T3 it attacks (so it is tapped), then the {G} from a Forest untaps it; the pool is empty after paying exactly.
+# A second activation the same turn is refused with another {G} in the pool (CR 602.5b). On T5 it attacks and untaps again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Locust Swarm
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Locust Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Locust Swarm > Bot2)
+? Bot1.Battlefield.Locust Swarm.Keywords = Flying
+? Bot1.Battlefield.Locust Swarm.Tapped = true
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Locust Swarm.Activate(Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Locust Swarm.Tapped = false
+? Bot1.Mana =
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Locust Swarm.Activate(Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Locust Swarm > Bot2)
+? Bot1.Battlefield.Locust Swarm.Tapped = true
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Locust Swarm.Activate(Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Locust Swarm.Tapped = false

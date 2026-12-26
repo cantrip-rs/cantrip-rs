@@ -1,0 +1,48 @@
+# Locust Swarm: "{G}: Regenerate this creature. {G}: Untap this creature." Tapped from attacking on turn 3, with blue mana in the pool, both
+# abilities are refused (CR 107.4a). With {G} from a Forest added the second untaps it, and the {U} stays in the pool.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Locust Swarm
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Locust Swarm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Locust Swarm > Bot2)
+? Bot1.Battlefield.Locust Swarm.Tapped = true
+[T3 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Locust Swarm.Activate(Ability: Regenerate; Mana: short)
+! Bot1.Battlefield.Locust Swarm.Activate(Ability: Untap; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Locust Swarm.Activate(Ability: Untap)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Locust Swarm.Tapped = false
