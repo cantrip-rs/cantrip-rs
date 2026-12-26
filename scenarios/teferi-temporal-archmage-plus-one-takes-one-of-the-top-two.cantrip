@@ -1,0 +1,35 @@
+# Teferi, Temporal Archmage's +1: look at the top two cards, one into the hand, the other on the bottom. Bot1 takes Shock; on turn 3 it draws the third
+# card, Memnite, not Divination.
+
+[Bot1 Deck]
+Black Lotus x2
+Teferi, Temporal Archmage
+Plains x4
+Divination
+Shock
+Memnite
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi, Temporal Archmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Teferi, Temporal Archmage.Activate(Ability: Look at the top two)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock | Divination)
+? Bot1.Hand.Shock.Colors = Red
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Hand.Shock.Colors = Red
+Bot1.Battlefield.Teferi, Temporal Archmage.Counters.Loyalty = 6

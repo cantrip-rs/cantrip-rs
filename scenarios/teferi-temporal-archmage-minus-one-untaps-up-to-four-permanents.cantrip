@@ -1,0 +1,45 @@
+# Teferi, Temporal Archmage's -1: untap up to four target permanents. Of five tapped Moxen four untap; five targets are refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Teferi, Temporal Archmage
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Teferi, Temporal Archmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Teferi, Temporal Archmage.Activate(Ability: Untap up to four)
+! Bot1.Target(Bot1.Battlefield.Mox Pearl; Bot1.Battlefield.Mox Sapphire; Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Mox Ruby; Bot1.Battlefield.Mox Emerald)
+Bot1.Target(Bot1.Battlefield.Mox Pearl; Bot1.Battlefield.Mox Sapphire; Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Teferi, Temporal Archmage.Counters.Loyalty = 4
