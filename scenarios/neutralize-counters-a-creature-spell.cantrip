@@ -1,0 +1,36 @@
+# Neutralize {1}{U}{U}: "Counter target spell." The word is spell with nothing more, so a creature spell is a legal target too. Bot1 has an Island and two Mox Sapphires. On turn two Bot2 casts Grizzly Bears from a Forest and a Mox Emerald; Neutralize counters it, and the Bears go to the graveyard and never reach the battlefield.
+
+[Bot1 Deck]
+Island
+Mox Sapphire x2
+Neutralize
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Stack = Grizzly Bears
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Neutralize.Cast(Grizzly Bears)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Neutralize
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield = Forest; Mox Emerald

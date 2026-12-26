@@ -1,0 +1,35 @@
+# Neutralize {1}{U}{U}: "Counter target spell." Bot1 casts two Mox Sapphires on turn one and keeps the third in hand, a noncreature card that Duress would take. On turn two Bot2 casts Duress; with Duress on the stack Bot1 taps all three blue sources, Neutralize is refused for an Island target (not a spell), then Neutralize counters Duress, so Bot1 keeps the Mox.
+
+[Bot1 Deck]
+Island
+Mox Sapphire x3
+Neutralize
+Island x20
+
+[Bot2 Deck]
+Swamp
+Duress
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+? Stack = Duress
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Neutralize.Cast(Bot1.Battlefield.Island)
+Bot1.Hand.Neutralize.Cast(Duress)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Neutralize
+Bot2.Graveyard = Duress
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 3

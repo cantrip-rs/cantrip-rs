@@ -1,0 +1,6 @@
+{
+  "name": "Neutralize",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
