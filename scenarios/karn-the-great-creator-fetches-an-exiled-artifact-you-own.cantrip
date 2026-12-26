@@ -1,0 +1,53 @@
+# Karn, the Great Creator's -2: of the three creatures Bot1 exiled on turn 3 it may take its own Memnite; Bot2's Ornithopter and its own Kobolds
+# of Kher Keep, no artifact, are refused.
+
+[Bot1 Deck]
+Black Lotus x3
+Swords to Plowshares
+Swords to Plowshares
+Kobolds of Kher Keep
+Memnite
+Path to Exile
+Karn, the Great Creator
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Kobolds of Kher Keep.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Kobolds of Kher Keep)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Path to Exile.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Exile.Count = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Karn, the Great Creator.Cast
+Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: You may reveal an artifact)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+! Bot1.Choose(Kobolds of Kher Keep)
+Bot1.Choose(Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Kobolds of Kher Keep; Ornithopter
+Bot1.Hand = Memnite

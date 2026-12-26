@@ -1,0 +1,42 @@
+# The ruling for Karn, the Great Creator's -2: the Memnite that Necropotence exiled face down is refused. Bot1 takes nothing.
+
+[Bot1 Deck]
+Black Lotus x3
+Karn, the Great Creator
+Necropotence
+Island
+Island
+Memnite
+Island x20
+
+[Bot1 Sideboard]
+Ornithopter
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necropotence.Cast
+Bot1.Battlefield.Necropotence.Activate()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Karn, the Great Creator.Cast
+Bot1.Battlefield.Karn, the Great Creator.Activate(Ability: You may reveal an artifact)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose()
+? Bot1.Hand = Island; Island
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Sideboard = Ornithopter; Shock
+Exile.Count = 1
