@@ -1,0 +1,8 @@
+{
+  "name": "Metamorphic Wurm",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Elephant Wurm",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Threshold — This creature gets +4/+4 as long as there are seven or more cards in your graveyard."
+}
