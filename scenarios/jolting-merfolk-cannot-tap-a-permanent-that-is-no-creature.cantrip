@@ -1,0 +1,38 @@
+# "Tap target creature": Bot2's Mox Pearl is refused, and the refused activation costs no fade counter; the Memnite beside it
+# is a legal target, and so is Jolting Merfolk itself.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jolting Merfolk
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jolting Merfolk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Jolting Merfolk.Activate(Bot2.Battlefield.Mox Pearl)
+? Bot1.Battlefield.Jolting Merfolk.Counters.Fade = 3
+Bot1.Battlefield.Jolting Merfolk.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jolting Merfolk.Activate(Bot1.Battlefield.Jolting Merfolk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Jolting Merfolk.Tapped = true
+Bot1.Battlefield.Jolting Merfolk.Counters.Fade = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Jolting Merfolk",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Merfolk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Fading 4 (This creature enters with four fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\nRemove a fade counter from this creature: Tap target creature."
+}

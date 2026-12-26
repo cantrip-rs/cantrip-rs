@@ -1,0 +1,44 @@
+# Jolting Merfolk, fading 4 (CR 702.32a): removals come from the upkeep and from the ability's cost. Cast on turn 1 for {2}{U}{U} from
+# Black Lotus and Mox Sapphire. Counters: 4 at entry, 3 at the turn-3 upkeep, 2 after one activation on turn 3, 1 at turn 5, absent at
+# turn 7. At the turn-9 upkeep none can be removed, so the Merfolk is sacrificed (CR 701.21a). Bot1 plays a Plains on turns 3, 5 and 7.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jolting Merfolk
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jolting Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Jolting Merfolk.Activate(Jolting Merfolk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jolting Merfolk.Counters.Fade = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Jolting Merfolk.Counters.Fade = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Jolting Merfolk.Counters.Fade = (absent)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Count = 4
+? Bot1.Graveyard.Count = 2
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Plains; Plains; Plains
+Bot1.Graveyard = Jolting Merfolk; Black Lotus

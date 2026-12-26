@@ -1,0 +1,44 @@
+# Jolting Merfolk, fading 4 (CR 702.32a), and "Remove a fade counter from this creature: Tap target creature." Cast on turn 1 for {2}{U}{U}
+# from Black Lotus (three blue) and Mox Sapphire. On turn 3 Bot1 removes a fade counter (4 -> 3 at the upkeep, 3 -> 2 as the cost) and taps
+# Bot2's Memnite in its main phase. The Memnite is shown tapped, so it cannot block on Bot1's turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jolting Merfolk
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jolting Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Jolting Merfolk.Counters.Fade = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Jolting Merfolk.Counters.Fade = 3
+Bot1.Battlefield.Jolting Merfolk.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jolting Merfolk.Counters.Fade = 2
+? Bot2.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Bot1.Battlefield = Jolting Merfolk; Mox Sapphire
+Bot1.Graveyard = Black Lotus
+Bot2.Battlefield = Memnite
