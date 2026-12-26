@@ -1,0 +1,9 @@
+{
+  "name": "Obliterate",
+  "manaCost": "{6}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "This spell can't be countered.\nDestroy all artifacts, creatures, and lands. They can't be regenerated.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
