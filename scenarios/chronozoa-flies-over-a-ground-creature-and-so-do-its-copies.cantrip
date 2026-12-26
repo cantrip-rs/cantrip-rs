@@ -1,0 +1,53 @@
+# Chronozoa has flying (CR 702.9b), and so do the two tokens that are copies of it. On turn 3 Vampire Hexmage takes the two time
+# counters it still has off, so it dies with none and two copies are made, each with three time counters of its own (CR 707.2).
+# On turn 5 one attacks: Bot2's Memnite cannot block it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Swamp
+Chronozoa
+Vampire Hexmage
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chronozoa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Chronozoa.Counters.Time = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Chronozoa)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronozoa#1.Token = true
+? Bot1.Battlefield.Chronozoa#2.Counters.Time = 3
+[T5 Bot1.Main1]
+Bot1.Attack(Chronozoa#1 > Bot2)
+! Bot2.Block(Memnite > Chronozoa#1)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Chronozoa#2.Counters.Time = 2

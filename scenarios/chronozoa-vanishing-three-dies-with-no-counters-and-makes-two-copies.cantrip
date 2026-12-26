@@ -1,0 +1,50 @@
+# Chronozoa, vanishing 3 (CR 702.63a) and flying: "When Chronozoa dies, if it had no time counters on it, create two tokens that
+# are copies of it." Cast on turn 1 for {3}{U} from Black Lotus (three blue) and Mox Sapphire (blue). Its counters come off in
+# Bot1's upkeeps on turns 3, 5 and 7, so it is sacrificed on turn 7 with no counters, and the dies trigger makes two copies. Each
+# copy enters with its own three time counters (vanishing applies to copies), so the copies are Chronozoa#1 and Chronozoa#2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Chronozoa
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chronozoa.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Chronozoa.Counters.Time = 3
+? Bot1.Battlefield.Chronozoa.Keywords = Flying
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Chronozoa.Counters.Time = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Chronozoa.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Chronozoa.Counters.Time = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Chronozoa#1.Token = true
+? Bot1.Battlefield.Chronozoa#2.Token = true
+? Bot1.Battlefield.Chronozoa#1.Counters.Time = 3
+? Bot1.Battlefield.Chronozoa#2.Counters.Time = 3
+? Bot1.Battlefield.Chronozoa#1.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield = Chronozoa; Chronozoa; Mox Sapphire
+Bot1.Graveyard = Chronozoa; Black Lotus

@@ -1,0 +1,50 @@
+# "When this creature dies": Vampire Hexmage takes Chronozoa's last time counters off, and with vanishing's sacrifice still on
+# the stack Bot1 returns it to hand with Unsummon. It had no time counters but did not go to the graveyard (CR 700.4), so no
+# copies are made, and the sacrifice then does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Swamp
+Chronozoa
+Vampire Hexmage
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chronozoa.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Chronozoa)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Chronozoa.Counters.Time = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Chronozoa)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Swamp
+Bot1.Hand = Chronozoa; Island
+Bot1.Graveyard = Unsummon; Vampire Hexmage; Black Lotus
