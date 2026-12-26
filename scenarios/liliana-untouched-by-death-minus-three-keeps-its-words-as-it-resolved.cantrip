@@ -1,0 +1,64 @@
+# Liliana, Untouched by Death, "-3: You may cast Zombie spells from your graveyard this turn." Artificial Evolution changes
+# "Zombie" to "Elf" in her text after the ability has resolved. What it did is not changed (CR 611.2a, 612.2): Walking
+# Corpse, a Zombie, can still be cast from the graveyard, and Llanowar Elves can't, though its {G} is there.
+
+[Bot1 Deck]
+Liliana, Untouched by Death
+Black Lotus x3
+Entomb x2
+Artificial Evolution
+Mox Jet
+Mox Emerald
+Swamp
+Walking Corpse
+Llanowar Elves
+Island x15
+
+[Bot2 Deck]
+Island x23
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Untouched by Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Llanowar Elves)
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Liliana, Untouched by Death)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+? Step = Main1
+! Bot1.Graveyard.Llanowar Elves.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Liliana, Untouched by Death; Mox Emerald; Mox Jet; Swamp; Walking Corpse
+Bot1.Graveyard.Count = 7
+Stack.Count = 0

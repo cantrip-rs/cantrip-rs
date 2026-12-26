@@ -1,0 +1,48 @@
+# Liliana, Untouched by Death's "-3" is a permission, not a way to pay (CR 118.9): Bot1 casts Walking Corpse from its
+# graveyard for the {E} that Primal Prayers asks instead of its mana cost.
+
+[Bot1 Deck]
+Liliana, Untouched by Death
+Black Lotus x4
+Primal Prayers
+Entomb
+Island
+Walking Corpse
+Island x14
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primal Prayers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Untouched by Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse)
+Bot1.Graveyard.Walking Corpse.Cast(Ability: Pay {E})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Battlefield = Liliana, Untouched by Death; Primal Prayers; Walking Corpse
+Stack.Count = 0
