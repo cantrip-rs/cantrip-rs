@@ -5,8 +5,7 @@ use cantrip_oracle as oracle;
 /// "Gets +2/+0 for each Equipment attached to him" (CR 613.4c, layer 7c; CR 301.5a): the Equipment as the earlier layers made
 /// them, whoever controls them, attached to the source.
 fn plus_two_power_per_equipment_attached(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let state = view.state();
-    let n = state.battlefield().iter().filter(|&&id| state.obj(id).attached_to == Some(source) && view.chars(id).has_subtype(Subtype::Equipment)).count() as i32;
+    let n = attach::equipment_count_attached_to(view, source) as i32;
     chars.power = chars.power.map(|v| v + 2 * n);
 }
 

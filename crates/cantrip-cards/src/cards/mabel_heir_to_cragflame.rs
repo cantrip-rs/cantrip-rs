@@ -1,13 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::{attached_object, equip};
-use cantrip_mechanics::statics::{other_creatures_of_subtype_you_control, plus_pt};
+use cantrip_mechanics::statics::{have_vigilance_trample_and_haste, other_creatures_of_subtype_you_control, plus_pt};
 use cantrip_mechanics::{lands, tokens, triggers};
 use cantrip_oracle as oracle;
-
-/// "... has vigilance, trample, and haste" (CR 702.20, 702.19, 702.10, layer 6): all three in the one layer-6 effect.
-fn have_vigilance_trample_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Trample).with(Keyword::Haste);
-}
 
 /// Cragflame, a legendary colorless Equipment artifact token with "Equipped creature gets +1/+1 and has vigilance, trample, and haste" and
 /// equip {2} (CR 111.4, 301.5, 205.4a: the token is named by the text that makes it).
