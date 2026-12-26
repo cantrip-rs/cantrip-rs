@@ -1,0 +1,32 @@
+# Attune with Aether {G}: Bot1 searches its library for a basic land card, which goes to its hand, and gets {E}{E} (CR 701.23,
+# 107.14). The library holds only Forests, so the card found is a Forest: the hand goes from five Islands to six cards.
+
+[Bot1 Deck]
+Forest
+Attune with Aether
+Island
+Island
+Island
+Island
+Island
+Forest x13
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Attune with Aether.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+? Stack.Count = 0
+
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Energy = 2
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Attune with Aether

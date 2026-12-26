@@ -1,0 +1,31 @@
+# Attune with Aether {G} with no basic land card in its library: the search finds nothing (CR 701.23b), the library is
+# shuffled anyway, and Bot1 still gets {E}{E} (CR 107.14). The hand is five Islands, and no land is added.
+
+[Bot1 Deck]
+Forest
+Attune with Aether
+Island
+Island
+Island
+Island
+Island
+Counterspell x13
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Attune with Aether.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+? Stack.Count = 0
+
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Energy = 2
+Bot1.Hand.Count = 5
