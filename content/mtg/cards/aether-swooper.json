@@ -1,0 +1,11 @@
+{
+  "name": "Aether Swooper",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Vedalken Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.",
+  "keywords": [
+    "Flying"
+  ]
+}

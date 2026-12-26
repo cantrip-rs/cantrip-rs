@@ -1,0 +1,56 @@
+# Aether Swooper enters with two energy, and Bot1 casts Decoction Module on turn 3. Aether Swooper attacks and Bot1 pays
+# {E}{E}: the Servo is a 1/1 colorless artifact creature that enters untapped and not attacking, and it is a creature entering
+# under Bot1's control, so the Module gives {E}. On turn 5 that one energy is too little for {E}{E}: the payment is not
+# offered and there is no second Servo (CR 111.1, 118.3, 118.12). Bot2 takes 1 from each attack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Aether Swooper
+Decoction Module
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aether Swooper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Decoction Module.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aether Swooper)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Energy = 1
+? Bot1.Battlefield.Servo Token.Tapped = false
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aether Swooper)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Energy = 1
+Bot1.Battlefield = Aether Swooper; Decoction Module; Mox Jet; Mox Pearl; Servo Token
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Servo Token.Toughness = 1
+Bot1.Battlefield.Servo Token.Colors = (absent)
+Bot1.Battlefield.Servo Token.Types = Artifact; Creature
+Bot1.Battlefield.Servo Token.Subtypes = Servo
