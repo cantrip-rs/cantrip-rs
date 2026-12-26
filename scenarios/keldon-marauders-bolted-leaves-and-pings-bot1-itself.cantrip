@@ -1,0 +1,46 @@
+# Keldon Marauders: "When this creature enters or leaves the battlefield, it deals 1 damage to target player or planeswalker." Bot1's
+# entry trigger hits Bot2 (20 -> 19). On turn 2 Bot2's Lightning Bolt kills the Marauders (3/3) while it still has counters, so the
+# leaves-the-battlefield trigger targets Bot1 itself (20 -> 19). Both players are legal targets, so Bot1 makes a real choice. Cast on turn 1
+# for {1}{R} from Black Lotus (red).
+
+[Bot1 Deck]
+Black Lotus
+Keldon Marauders
+Plains x5
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Keldon Marauders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Keldon Marauders)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Count = 0
+? Bot1.Graveyard.Count = 2
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard = Keldon Marauders; Black Lotus
+Bot1.Life = 19
+Bot2.Life = 19

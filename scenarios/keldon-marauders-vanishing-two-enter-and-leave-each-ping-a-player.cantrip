@@ -1,0 +1,42 @@
+# Keldon Marauders, vanishing 2 (CR 702.63a), and "When this creature enters or leaves the battlefield, it deals 1 damage to target
+# player or planeswalker." Cast on turn 1 for {1}{R} from Black Lotus (three red). Bot1 targets Bot2 on entry (20 -> 19). The counters go
+# 2 -> 1 at the turn-3 upkeep and the last is removed at the turn-5 upkeep, so the Marauders is sacrificed then; the leaves-the-battlefield
+# trigger targets Bot2 again (19 -> 18). Both triggers need a target choice, since both players are legal.
+
+[Bot1 Deck]
+Black Lotus
+Keldon Marauders
+Plains x5
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Keldon Marauders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Keldon Marauders.Counters.Time = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Keldon Marauders.Counters.Time = 1
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Life = 18
+
+? Bot1.Battlefield.Count = 0
+? Bot1.Graveyard.Count = 2
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard = Keldon Marauders; Black Lotus
+Bot2.Life = 18
