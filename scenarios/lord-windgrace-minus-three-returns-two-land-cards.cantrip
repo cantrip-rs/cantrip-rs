@@ -1,0 +1,52 @@
+# Lord Windgrace, "-3: Return up to two target land cards from your graveyard to the battlefield." Three are too many,
+# and Entomb is no land card.
+
+[Bot1 Deck]
+Lord Windgrace
+Black Lotus x2
+Mox Emerald
+Entomb x2
+Swamp
+Island
+Forest
+Bayou
+Island x13
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bayou)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lord Windgrace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lord Windgrace.Activate(Ability: Discard a card)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lord Windgrace.Activate(Ability: Return up to two)
+! Bot1.Target(Bot1.Graveyard.Entomb#1)
+! Bot1.Target(Bot1.Graveyard.Forest; Bot1.Graveyard.Bayou; Bot1.Graveyard.Swamp)
+Bot1.Target(Bot1.Graveyard.Forest; Bot1.Graveyard.Bayou)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lord Windgrace.Counters.Loyalty = 4
+Bot1.Battlefield = Bayou; Forest; Lord Windgrace; Mox Emerald
+Bot1.Battlefield.Bayou.Tapped = false
+Bot1.Graveyard = Swamp; Black Lotus; Entomb; Entomb; Black Lotus
+Stack.Count = 0

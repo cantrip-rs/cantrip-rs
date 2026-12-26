@@ -1,0 +1,45 @@
+# Lord Windgrace, "+2: Discard a card, then draw a card. If a land card is discarded this way, draw an additional card."
+# Craw Wurm makes it one card, Forest two.
+
+[Bot1 Deck]
+Lord Windgrace
+Black Lotus
+Mox Ruby
+Mox Emerald
+Craw Wurm
+Forest
+Island
+Swamp
+Island
+Mountain
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lord Windgrace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lord Windgrace.Activate(Ability: Discard a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Craw Wurm)
+? Bot1.Hand = Forest; Island; Swamp
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lord Windgrace.Activate(Ability: Discard a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Lord Windgrace.Counters.Loyalty = 9
+Bot1.Hand = Island; Island; Mountain; Plains; Swamp
+Stack.Count = 0

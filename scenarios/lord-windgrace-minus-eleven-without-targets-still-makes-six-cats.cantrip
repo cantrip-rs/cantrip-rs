@@ -1,0 +1,50 @@
+# Lord Windgrace's "-11" makes six Cat Warriors however many permanents it destroys (the ruling): with no target, too,
+# and Bot2's Mox Pearl stays.
+
+[Bot1 Deck]
+Lord Windgrace
+Black Lotus
+Mox Ruby
+Mox Emerald
+Island x19
+
+[Bot2 Deck]
+Mox Pearl
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lord Windgrace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lord Windgrace.Activate(Ability: Discard a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lord Windgrace.Activate(Ability: Discard a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Lord Windgrace.Activate(Ability: Discard a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Lord Windgrace.Activate(Ability: Destroy up to six)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Pearl
+Bot1.Battlefield.Count = 8
+Stack.Count = 0
