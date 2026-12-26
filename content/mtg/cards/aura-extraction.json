@@ -1,0 +1,6 @@
+{
+  "name": "Aura Extraction",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Put target enchantment on top of its owner's library.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

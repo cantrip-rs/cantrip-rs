@@ -1,0 +1,53 @@
+# Aura Extraction: "its owner's library" (CR 108.3, 400.3). Bot1 gives its own Glorious Anthem to Bot2 with Harmless Offering,
+# then extracts it: it goes on top of Bot1's library, not Bot2's, so Bot1 draws it on turn 7. Bot2's Memnite, an artifact
+# creature, is refused as a target.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Glorious Anthem
+Harmless Offering
+Aura Extraction
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite; Glorious Anthem
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Aura Extraction.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Aura Extraction.Cast(Bot2.Battlefield.Glorious Anthem)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Glorious Anthem
+Bot1.Graveyard = Aura Extraction; Harmless Offering
