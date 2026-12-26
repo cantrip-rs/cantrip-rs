@@ -1,0 +1,45 @@
+# Oath of Ajani: "Planeswalker spells you cast cost {1} less to cast." (CR 601.2f, 118.7a.) Bot1 casts Oath on turn 1 for {G}{W}
+# (Mox Emerald and Plains). On turn 3 Ajani Resolute ({1}{W}) costs {W}: Plains alone pays it, and the pool is empty afterward.
+# Without the reduction the spell would need two mana and only one source is tapped, so the cast would be refused.
+
+[Bot1 Deck]
+Oath of Ajani
+Ajani Resolute
+Mox Emerald
+Plains
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Oath of Ajani.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oath of Ajani.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani Resolute.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani Resolute.Types = Planeswalker
+
+[Expect]
+Bot1.Battlefield.Ajani Resolute.Types = Planeswalker
+Bot1.Battlefield.Oath of Ajani.Types = Enchantment
