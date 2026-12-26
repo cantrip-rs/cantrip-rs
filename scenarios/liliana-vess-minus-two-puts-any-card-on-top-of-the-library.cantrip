@@ -1,0 +1,41 @@
+# Liliana Vess, "-2: Search your library for a card, then shuffle and put that card on top." A land card can be found as
+# well as any other; it is the card Bot1 draws on turn 3. On turn 3 the search finds the creature card.
+
+[Bot1 Deck]
+Liliana Vess
+Black Lotus x2
+Island x4
+Runeclaw Bear
+Grizzly Bears
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana Vess.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana Vess.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+? Bot1.Battlefield.Liliana Vess.Counters.Loyalty = 3
+[T3 Bot1.Main1]
+? Bot1.Hand = Forest; Island; Island; Island; Island
+Bot1.Battlefield.Liliana Vess.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Liliana Vess.Counters.Loyalty = 1
+Bot1.Revealed = (absent)
+Bot1.Hand = Forest; Grizzly Bears; Island; Island; Island; Island
+Stack.Count = 0
