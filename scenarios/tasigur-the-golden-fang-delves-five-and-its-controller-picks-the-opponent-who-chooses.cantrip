@@ -1,0 +1,65 @@
+# Tasigur, the Golden Fang {5}{B}: five delved cards pay the {5} (CR 702.66a) and Mox Jet the {B}. In a three-player game "a nonland card of
+# an opponent's choice": Bot1 picks Bot3, and Bot3 may name any nonland card of Bot1's graveyard, the Thought Scour and the Black Lotus put
+# there earlier as well as the Lightning Bolt just milled, but not the Swamp milled with it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Jet
+Tasigur, the Golden Fang
+Black Lotus
+Swamp
+Island
+Memnite
+Island
+Divination
+Island
+Island
+Lightning Bolt
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest x27
+
+[Bot3 Deck]
+Forest x27
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tasigur, the Golden Fang.Cast(Delve: 5)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 5
+? Bot1.Graveyard = Thought Scour
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Tasigur, the Golden Fang.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+! Bot3.Choose(Swamp)
+Bot3.Choose(Black Lotus)
+[T1 Bot1.Main2]
+? Bot1.Graveyard = Swamp; Lightning Bolt; Thought Scour
+? Bot1.Hand.Black Lotus.Colors.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 3
