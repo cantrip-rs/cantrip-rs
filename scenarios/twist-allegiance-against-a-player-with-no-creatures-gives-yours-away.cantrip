@@ -1,0 +1,31 @@
+# It is no exchange (CR 701.12): Bot2 has no creature to give, and gains control of Bot1's Memnite all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Twist Allegiance
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Twist Allegiance.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite
+? Bot1.Battlefield.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite
+Bot2.Battlefield.Count = 0
