@@ -1,0 +1,28 @@
+# Devil's Play, flashback {X}{R}{R}{R}: Lion's Eye Diamond discards it on turn 1, and the pool holds five mana with two red of the three it
+# needs. The flashback cost is refused (CR 118.3a, 601.2f-h), and the card stays in the graveyard.
+
+[Bot1 Deck]
+Devil's Play
+Lion's Eye Diamond
+Mountain
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Green)
+? Bot1.Mana = {R}{R}{G}{G}{G}
+! Bot1.Graveyard.Devil's Play.Cast(Bot2; Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 5
+Exile.Count = 0

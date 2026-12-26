@@ -1,0 +1,32 @@
+# Devil's Play, flashback {X}{R}{R}{R}: discarded to Lion's Eye Diamond on turn 1 and cast from the graveyard with X = 1 for exactly four
+# mana (X is chosen for the flashback cost, CR 107.3a, 702.34a). It deals 1 damage to Bot1's own Ornithopter, which survives as a 0/2, and
+# is exiled.
+
+[Bot1 Deck]
+Devil's Play
+Lion's Eye Diamond
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Graveyard.Devil's Play.Cast(Bot1.Battlefield.Ornithopter; X: 1; Ability: Flashback)
+Bot1.Choose(Confirm X)
+? Stack = Devil's Play
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Devil's Play
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Life = 20
+Bot2.Life = 20
