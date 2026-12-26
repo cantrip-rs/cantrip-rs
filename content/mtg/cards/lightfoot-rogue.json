@@ -1,0 +1,8 @@
+{
+  "name": "Lightfoot Rogue",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Halfling Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Sneak Attack — Whenever this creature attacks, roll a d20.\n1—9 | This creature gains deathtouch until end of turn.\n10—19 | It gets +1/+0 and gains deathtouch until end of turn.\n20 | It gets +3/+0 and gains first strike and deathtouch until end of turn."
+}

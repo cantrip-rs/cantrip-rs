@@ -1,0 +1,58 @@
+# Lightfoot Rogue attacks and rolls 20 into a Wall of Stone block: deathtouch kills the 0/8 wall that 5 power alone would not.
+
+[Bot1 Deck]
+Lightfoot Rogue
+Mox Jet
+Mox Pearl
+Mountain
+Mountain
+Grizzly Bears
+Forest
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Wall of Stone
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightfoot Rogue.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lightfoot Rogue > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Wall of Stone > Lightfoot Rogue)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Wall of Stone; Black Lotus
+Bot1.Battlefield.Lightfoot Rogue.Power = 2
+Bot1.Battlefield.Lightfoot Rogue.Toughness = 1
+Bot1.DiceRolled = d20: 20
+Stack.Count = 0
