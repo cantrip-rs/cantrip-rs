@@ -1,0 +1,6 @@
+{
+  "name": "Sphere of Truth",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "If a white source would deal damage to you, prevent 2 of that damage."
+}

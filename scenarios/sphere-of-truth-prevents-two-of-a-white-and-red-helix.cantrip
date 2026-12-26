@@ -1,0 +1,38 @@
+# Sphere of Truth (white source: prevent 2) against Bot2's Lightning Helix, a red and white spell: it is a white source, so
+# 2 of its 3 damage is prevented and Bot1 goes from 20 to 19. Life 19 pins the amount exactly.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sphere of Truth
+Plains x30
+
+[Bot2 Deck]
+Mountain
+Lightning Helix
+Plains
+Mountain x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sphere of Truth.Cast
+Bot1.Battlefield.Plains.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Plains; Sphere of Truth

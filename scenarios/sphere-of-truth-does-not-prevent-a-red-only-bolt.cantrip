@@ -1,0 +1,31 @@
+# Sphere of Truth prevents only white sources: Bot2's Lightning Bolt is red alone, so all 3 damage reaches Bot1 (20 to 17).
+# Wrong-colour control for the Sphere of Truth scenario beside it.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sphere of Truth
+Plains x30
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sphere of Truth.Cast
+Bot1.Battlefield.Plains.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+
+[Expect]
+Bot1.Life = 17
