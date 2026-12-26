@@ -1,0 +1,7 @@
+{
+  "name": "Nissa Revane",
+  "manaCost": "{2}{G}{G}",
+  "type": "Legendary Planeswalker — Nissa",
+  "loyalty": 2,
+  "oracleText": "+1: Search your library for a card named Nissa's Chosen, put it onto the battlefield, then shuffle.\n+1: You gain 2 life for each Elf you control.\n−7: Search your library for any number of Elf creature cards, put them onto the battlefield, then shuffle."
+}

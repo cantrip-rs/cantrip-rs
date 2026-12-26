@@ -1,0 +1,27 @@
+# Bot1's library has no card named Nissa's Chosen: Llanowar Elves can't be found, nothing enters, and the library is shuffled (CR 701.23b).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa Revane
+Swamp x4
+Llanowar Elves
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa Revane.Cast(Ability: Without paying)
+Bot1.Battlefield.Nissa Revane.Activate(Ability: Search your library for a card named)
+! Bot1.Search(Llanowar Elves)
+
+[Expect]
+Bot1.Battlefield.Nissa Revane.Counters.Loyalty = 3
+Bot1.Shuffles = 1
+Bot1.Battlefield = Omniscience; Nissa Revane

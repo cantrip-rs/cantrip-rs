@@ -1,0 +1,37 @@
+# Bot1 controls three Elves: two creatures and Morcant's Eyes, a kindred enchantment (CR 109.2): 6 life. Grizzly Bears and Bot2's Cylian Elf
+# count for nothing.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa Revane
+Llanowar Elves
+Elvish Mystic
+Morcant's Eyes
+Grizzly Bears
+Swamp x30
+
+[Bot2 Deck]
+Cylian Elf
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Cylian Elf)
+Bot1.Hand.Nissa Revane.Cast(Ability: Without paying)
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Hand.Elvish Mystic.Cast(Ability: Without paying)
+Bot1.Hand.Morcant's Eyes.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Battlefield.Nissa Revane.Activate(Ability: You gain 2 life for each Elf)
+
+[Expect]
+Bot1.Battlefield.Nissa Revane.Counters.Loyalty = 3
+Bot1.Life = 26

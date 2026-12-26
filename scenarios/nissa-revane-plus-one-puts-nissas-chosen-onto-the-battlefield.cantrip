@@ -1,0 +1,31 @@
+# The first +1: of Llanowar Elves and Nissa's Chosen in the library only the card of that name can be found, and it enters untapped under
+# Bot1's control.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa Revane
+Swamp x4
+Llanowar Elves
+Nissa's Chosen
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa Revane.Cast(Ability: Without paying)
+Bot1.Battlefield.Nissa Revane.Activate(Ability: Search your library for a card named)
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Nissa's Chosen)
+
+[Expect]
+Bot1.Battlefield.Nissa Revane.Counters.Loyalty = 3
+Bot1.Battlefield = Omniscience; Nissa Revane; Nissa's Chosen
+Bot1.Battlefield.Nissa's Chosen.Tapped = false
+Bot1.Shuffles = 1

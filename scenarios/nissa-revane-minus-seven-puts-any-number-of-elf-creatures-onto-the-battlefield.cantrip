@@ -1,0 +1,42 @@
+# Doubling Season lets Nissa enter with 4 loyalty, and three +1s make it 7. Turn 7, the -7: Bot1 puts both Elf creature cards of the library
+# onto the battlefield. Grizzly Bears is no Elf and Morcant's Eyes no creature card: neither can be chosen.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Nissa Revane
+Swamp x8
+Llanowar Elves
+Grizzly Bears
+Elvish Mystic
+Morcant's Eyes
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Nissa Revane.Cast(Ability: Without paying)
+Bot1.Battlefield.Nissa Revane.Activate(Ability: You gain 2 life for each Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nissa Revane.Activate(Ability: You gain 2 life for each Elf)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Nissa Revane.Activate(Ability: You gain 2 life for each Elf)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Nissa Revane.Activate(Ability: any number of Elf creature)
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Morcant's Eyes)
+Bot1.Search(Llanowar Elves; Elvish Mystic)
+
+[Expect]
+Bot1.Battlefield = Omniscience; Doubling Season; Llanowar Elves; Elvish Mystic
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Shuffles = 1
+Bot1.Life = 20
