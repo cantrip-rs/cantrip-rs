@@ -1,0 +1,66 @@
+# "+2: Exile target permanent you own." Bot2 controls Bot1's Hill Giant through Control Magic, and it is a legal target; Bot2's Island is
+# not. Two Lightning Bolts then put Venser in the graveyard, and Hill Giant still comes back at the next end step, to Bot1.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Black Lotus
+Black Lotus
+Venser, the Sojourner
+Island x14
+
+[Bot2 Deck]
+Island
+Black Lotus
+Control Magic
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Venser, the Sojourner.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Venser, the Sojourner.Activate(Bot2.Battlefield.Island; Ability: Exile target permanent you own)
+Bot1.Battlefield.Venser, the Sojourner.Activate(Bot2.Battlefield.Hill Giant; Ability: Exile target permanent you own)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Venser, the Sojourner.Counters.Loyalty = 5
+? Bot1.Exile.Hill Giant.Power = 3
+? Bot2.Graveyard = Control Magic; Black Lotus
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Venser, the Sojourner)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Venser, the Sojourner)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Venser, the Sojourner = (absent)
+? Bot1.Battlefield.Hill Giant = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3

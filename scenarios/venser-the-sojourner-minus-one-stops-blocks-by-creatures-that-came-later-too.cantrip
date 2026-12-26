@@ -1,0 +1,55 @@
+# "−1: Creatures can't be blocked this turn." It is a rule for the turn: Raging Goblin, cast after the ability resolved, can't be blocked
+# either (CR 611.2c). On turn 5 Hill Giant may block it.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Venser, the Sojourner
+Memnite
+Raging Goblin
+Island x14
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Venser, the Sojourner.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Venser, the Sojourner.Activate(Ability: be blocked)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Venser, the Sojourner.Counters.Loyalty = 2
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite; Raging Goblin)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Hill Giant > Memnite)
+! Bot2.Block(Hill Giant > Raging Goblin)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Hill Giant > Raging Goblin)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Raging Goblin = (absent)

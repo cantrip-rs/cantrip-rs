@@ -1,0 +1,82 @@
+# "−8: You get an emblem with "Whenever you cast a spell, exile target permanent."" Doubling Season lets each Venser enter with 6 loyalty, and +2
+# makes 8. With one emblem the second Venser's spell exiles Island; with two, Ornithopter's sets off both (CR 603.2), each with a target of its own.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Doubling Season
+Venser, the Sojourner
+Venser, the Sojourner
+Black Lotus
+Black Lotus
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island
+Swamp
+Mountain
+Forest x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Venser, the Sojourner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Venser, the Sojourner.Activate(Bot1.Battlefield.Doubling Season; Ability: Exile target permanent you own)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Venser, the Sojourner.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Venser, the Sojourner.Cast
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Swamp
+Bot1.Battlefield.Venser, the Sojourner.Activate(Bot1.Battlefield.Doubling Season; Ability: Exile target permanent you own)
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Venser, the Sojourner.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 2
+Bot1.Hand.Ornithopter.Cast
+Bot1.Target(Bot2.Battlefield.Swamp)
+Bot1.Target(Bot2.Battlefield.Mountain)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+
+[Expect]
+Bot2.Battlefield =
+Exile = Island; Swamp; Mountain

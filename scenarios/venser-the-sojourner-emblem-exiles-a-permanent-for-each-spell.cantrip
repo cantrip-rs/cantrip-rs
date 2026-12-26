@@ -1,0 +1,75 @@
+# "−8: You get an emblem ..." Refused at 7 loyalty; Teyo, Lightshield Expert's counter makes it exactly 8. The emblem has no color, so its
+# ability can target Black Knight, which has protection from white. It resolves before the spell that set it off, and each spell
+# sets it off again.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+Venser, the Sojourner
+Black Lotus
+Teyo, Lightshield Expert
+Ornithopter
+Memnite
+Island x12
+
+[Bot2 Deck]
+Swamp
+Swamp
+Black Lotus
+Black Knight
+Grizzly Bears
+Mox Emerald
+Mox Jet
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Venser, the Sojourner.Cast
+Bot1.Battlefield.Venser, the Sojourner.Activate(Bot1.Battlefield.Plains; Ability: Exile target permanent you own)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Plains.ManaValue = 0
+Bot1.Battlefield.Venser, the Sojourner.Activate(Bot1.Battlefield.Plains; Ability: Exile target permanent you own)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Venser, the Sojourner.Counters.Loyalty = 7
+! Bot1.Battlefield.Venser, the Sojourner.Activate(Ability: You get an emblem; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Venser, the Sojourner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Venser, the Sojourner.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Venser, the Sojourner = (absent)
+? Bot1.Emblems.Count = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Target(Bot2.Battlefield.Black Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mox Emerald; Mox Jet
+? Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Emerald
+Bot1.Battlefield.Memnite.Power = 1
