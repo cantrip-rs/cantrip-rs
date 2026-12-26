@@ -1,0 +1,8 @@
+{
+  "name": "Courser of Kruphix",
+  "manaCost": "{1}{G}{G}",
+  "type": "Enchantment Creature — Centaur",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Play with the top card of your library revealed.\nYou may play lands from the top of your library.\nLandfall — Whenever a land you control enters, you gain 1 life."
+}

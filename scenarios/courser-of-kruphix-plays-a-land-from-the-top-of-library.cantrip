@@ -1,0 +1,22 @@
+# Courser of Kruphix: the top card of Bot1's library is a Forest, revealed and playable from the library; its landfall gains 1 life (20 to 21).
+[Bot1 Deck]
+Black Lotus
+Courser of Kruphix
+Island x5
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Courser of Kruphix.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Forest
+Bot1.Library.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21

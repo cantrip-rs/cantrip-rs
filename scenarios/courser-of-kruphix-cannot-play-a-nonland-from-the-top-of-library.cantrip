@@ -1,0 +1,22 @@
+# Courser of Kruphix: Lightning Bolt is the top card of the library and is revealed, but it is not a land, so Bot1 cannot play it from there; Bot1 stays at 20 life.
+[Bot1 Deck]
+Black Lotus
+Courser of Kruphix
+Island x5
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Courser of Kruphix.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Lightning Bolt
+! Bot1.Library.Lightning Bolt.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
