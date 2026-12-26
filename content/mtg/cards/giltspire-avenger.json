@@ -1,0 +1,8 @@
+{
+  "name": "Giltspire Avenger",
+  "manaCost": "{G}{W}{U}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\n{T}: Destroy target creature that dealt damage to you this turn."
+}
