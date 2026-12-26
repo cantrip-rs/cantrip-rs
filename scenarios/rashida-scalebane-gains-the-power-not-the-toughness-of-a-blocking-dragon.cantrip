@@ -1,0 +1,72 @@
+# Rashida Scalebane gains life equal to the destroyed Dragon's power (CR 608.2h). Bot2's Dragon Whelp is 2/3: power 2 gives Bot1 22 life,
+# not 23 (the toughness). Rashida is cast on T5 with three Plains and two Moxen; on T7 Bot2's Dragon Whelp blocks Bot1's Memnite.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Mox Jet
+Mox Ruby
+Rashida Scalebane
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Dragon Whelp
+Mox Ruby
+Mountain x3
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rashida Scalebane.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Whelp.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Rashida Scalebane.Activate(Bot2.Battlefield.Dragon Whelp)
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Dragon Whelp > Memnite)
+Bot1.Battlefield.Rashida Scalebane.Activate(Bot2.Battlefield.Dragon Whelp)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Dragon Whelp = (absent)
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Rashida Scalebane.Tapped = true

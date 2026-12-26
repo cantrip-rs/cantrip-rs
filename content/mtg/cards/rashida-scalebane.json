@@ -1,0 +1,8 @@
+{
+  "name": "Rashida Scalebane",
+  "manaCost": "{3}{W}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{T}: Destroy target attacking or blocking Dragon. It can't be regenerated. You gain life equal to its power."
+}

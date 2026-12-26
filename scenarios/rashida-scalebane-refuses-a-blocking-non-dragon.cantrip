@@ -1,0 +1,68 @@
+# Rashida Scalebane ({3}{W}{W}, 3/4): its {T} ability is refused on a blocking creature that is not a Dragon. Bot2's Aegis Turtle (0/5, not a Dragon)
+# blocks Bot1's Memnite on T7. Rashida is refused on the Turtle, so nothing is destroyed and Bot1 stays at 20. Turtle takes 1 damage and survives.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Mox Jet
+Mox Ruby
+Rashida Scalebane
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rashida Scalebane.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Aegis Turtle > Memnite)
+! Bot1.Battlefield.Rashida Scalebane.Activate(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Battlefield.Aegis Turtle.Damage = 1
+? Bot2.Battlefield.Aegis Turtle.Toughness = 5
+? Bot1.Battlefield.Rashida Scalebane.Tapped = false
+? Bot1.Life = 20
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Toughness = 5
+Bot1.Life = 20
+Bot1.Battlefield.Rashida Scalebane.Tapped = false
