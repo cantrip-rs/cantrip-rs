@@ -1,0 +1,43 @@
+# Llanowar Druid: "{T}, Sacrifice this creature: Untap all Forests." It is refused on turn 1, when it has just come in (CR 302.6). On turn 3 it is
+# sacrificed as the cost, and Bot1's Forest and Bot2's Taiga, a Mountain Forest, untap. Bot1's Island and Mox Emerald stay tapped.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Llanowar Druid
+Island x20
+
+[Bot2 Deck]
+Taiga
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Druid.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Llanowar Druid.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Taiga.Play
+Bot2.Battlefield.Taiga.Activate(Ability: #1)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot2.Battlefield.Taiga.Tapped = true
+Bot1.Battlefield.Llanowar Druid.Activate
+? Bot1.Graveyard = Llanowar Druid
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Taiga.Tapped = false
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = true

@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Druid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}, Sacrifice this creature: Untap all Forests."
+}

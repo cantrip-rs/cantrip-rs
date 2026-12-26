@@ -1,0 +1,47 @@
+# "Forests" in Llanowar Druid's ability is a word of its text (CR 612.2). Magical Hack changes it to "Islands" on turn 3, so the ability untaps
+# Bot1's and Bot2's Islands, and Bot1's Forest stays tapped.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Llanowar Druid
+Magical Hack
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Llanowar Druid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Llanowar Druid.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Island.Tapped = false
+Bot2.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Forest.Tapped = true
