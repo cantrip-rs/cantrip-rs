@@ -1795,6 +1795,27 @@ pub fn exile_top_face_down_may_look_and_play(g: &mut dyn Game, from: PlayerId, c
     exile_face_down_may_look_and_play(g, &top, who, grant)
 }
 
+/// "Exile the top card of your library face down. (You can't look at it.)" as a resolving ability's whole effect (CR 406.3): exiled with the
+/// ability's source (CR 607.2a), and nobody may look at it. An empty library exiles nothing. Connecting the Dots, Knowledge Vault, Bomat
+/// Courier, Kyren Archive and Moonring Mirror print it.
+pub fn exile_top_card_face_down_unseen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards = top_of_library(g, item.controller, 1);
+    g.exile_face_down(&cards, Some(g.linked(item)));
+    Ok(())
+}
+
+/// "Look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled, and
+/// mana of any type can be spent to cast that spell" as a resolving ability's whole effect (CR 406.3, 601.3, 609.4b): that player is the
+/// trigger's subject, and a land is played under the ordinary land-play rules (CR 305.1). Klaw, Master of Sound, Gonti, Canny Acquisitor,
+/// Dream-Thief's Bandana and Blightwing Bandit print it.
+pub fn exile_that_players_top_card_face_down_may_play_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Player(player) = item.subject {
+        let grant = PlayGrant { lands: true, any_type: true, ..PlayGrant::CAST };
+        exile_top_face_down_may_look_and_play(g, player, 1, item.controller, grant);
+    }
+    Ok(())
+}
+
 /// "Exile the top `count` cards of `from`'s library face down", exiled with the ability's source, whose text says "You may look at cards
 /// exiled with this [permanent]" (CR 406.3, 607.2a): whoever controls the source may look at them, and one who once could still may.
 /// Colfenor's Plans and Grimoire Thief print it.
@@ -1816,6 +1837,17 @@ pub fn exile_face_down_may_look_and_play(g: &mut dyn Game, cards: &[ObjectId], w
         g.allow_play(card, who, grant);
     }
     exiled
+}
+
+/// "Search [`owner`'s] library for a card and exile it face down, then [`owner`] shuffles. You may play that card for as long as it remains
+/// exiled" (CR 701.23a, 406.3, 601.3): `you` search and may look at the card from then on, a land is played under the ordinary land-play
+/// rules (CR 305.1), and the owner of the library shuffles it whatever was found (CR 701.23f). The search names no quality, so a card is
+/// found whenever there is one (CR 701.23b, 701.23d). Praetor's Grasp (an opponent's library) and Hoarding Broodlord (your own) print it.
+pub fn search_exile_face_down_may_play(g: &mut dyn Game, you: PlayerId, owner: PlayerId, source: ObjectId) -> Result<(), Suspend> {
+    let found = search(g, you, owner, source, SearchDestination::ExileFaceDown, crate::select::CARD)?;
+    exile_face_down_may_look_and_play(g, &found, you, PlayGrant { lands: true, ..PlayGrant::CAST });
+    g.shuffle(owner);
+    Ok(())
 }
 
 /// "Exile the top `count` cards of your library. Until the end of your next turn, you may play [it / those cards]"
