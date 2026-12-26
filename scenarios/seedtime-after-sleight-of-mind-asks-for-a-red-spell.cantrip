@@ -1,0 +1,45 @@
+# Sleight of Mind changes "blue" in Seedtime to "red" (CR 612.1). Bot2 has cast Force of Will, a blue spell, and no
+# red one: no extra turn.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Memnite
+Seedtime
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Force of Will
+Counterspell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Memnite; Ability: exile a blue card)
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Seedtime.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Seedtime)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Seedtime; Sleight of Mind; Memnite
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+ActivePlayer = Bot2

@@ -1,0 +1,34 @@
+# Seedtime: "Cast this spell only during your turn. Take an extra turn after this one if an opponent cast a blue spell
+# this turn." Bot2 counters Memnite with Force of Will, a blue spell. Turn 2 is Bot1's.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Memnite
+Seedtime
+Island x20
+
+[Bot2 Deck]
+Force of Will
+Counterspell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Memnite; Ability: exile a blue card)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seedtime.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+[T3 Bot2.Main1]
+
+[Expect]
+Turn = 3

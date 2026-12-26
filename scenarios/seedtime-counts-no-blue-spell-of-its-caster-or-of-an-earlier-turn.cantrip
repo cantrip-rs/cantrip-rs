@@ -1,0 +1,47 @@
+# "An opponent cast a blue spell this turn." Bot2 casts Ancestral Recall in its own turn 2, when Bot1 can't cast
+# Seedtime ("only during your turn"). In turn 3 Bot1 casts an Ancestral Recall of its own and then Seedtime: no extra
+# turn, turn 4 is Bot2's.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Ancestral Recall
+Seedtime
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Seedtime.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seedtime.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Seedtime; Ancestral Recall
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot2
