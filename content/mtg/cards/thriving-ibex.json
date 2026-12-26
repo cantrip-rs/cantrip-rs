@@ -1,0 +1,8 @@
+{
+  "name": "Thriving Ibex",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Goat",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it."
+}
