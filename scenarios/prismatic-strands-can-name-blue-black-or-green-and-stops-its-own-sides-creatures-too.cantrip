@@ -1,0 +1,73 @@
+# The other three colors: one after another, copies in Bot1's hand name green, blue and black, and the flashback can't be
+# paid without a white creature. Bot1's green Llanowar Elves, blue Merfolk of the Pearl Trident and black Muck Rats then
+# attack and deal Bot2 nothing, while its red Zurgo Bellstriker deals 2: the sources may be anyone's.
+
+[Variant]
+Bot1: hand 14; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Prismatic Strands
+Prismatic Strands
+Prismatic Strands
+Llanowar Elves
+Merfolk of the Pearl Trident
+Muck Rats
+Zurgo Bellstriker
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Muck Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zurgo Bellstriker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Prismatic Strands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+! Bot1.Graveyard.Prismatic Strands.Cast(Ability: Flashback; Cost: short)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Prismatic Strands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Prismatic Strands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Attack(Llanowar Elves > Bot2; Merfolk of the Pearl Trident > Bot2; Muck Rats > Bot2; Zurgo Bellstriker > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

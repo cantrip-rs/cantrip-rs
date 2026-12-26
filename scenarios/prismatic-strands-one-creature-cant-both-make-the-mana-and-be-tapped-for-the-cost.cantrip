@@ -1,0 +1,64 @@
+# With Sphere of Resistance out the flashback costs {1} and an untapped white creature to tap. Steward of Valeron, green
+# and white, can make that mana or be tapped for the cost, not both: while Savannah Lions are tapped from attacking the
+# flashback can't be paid. On turn 5 the Lions are tapped for the cost and the Steward makes the mana.
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Steward of Valeron
+Savannah Lions
+Sphere of Resistance
+Prismatic Strands
+Memnite
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Steward of Valeron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Prismatic Strands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sphere of Resistance.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Savannah Lions.Tapped = true
+? Bot1.Battlefield.Steward of Valeron.Tapped = false
+! Bot1.Graveyard.Prismatic Strands.Cast(Ability: Flashback; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Graveyard.Prismatic Strands.Cast(Ability: Flashback)
+Bot1.Battlefield.Steward of Valeron.Activate
+Bot1.Choose(Savannah Lions)
+? Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Bot1.Battlefield.Steward of Valeron.Tapped = true
+
+[Expect]
+Turn = 5
+Exile = Prismatic Strands
