@@ -1,0 +1,64 @@
+# Quicksilver Gargantuan is a copy of Tarmogoyf, except it's 7/7 (CR 707.9b, 707.9d): the ability that defines Tarmogoyf's
+# power and toughness isn't copied, and with an artifact in a graveyard it is no 1/2. The 7/7 is copiable: so is a Clone of
+# it.
+
+[Variant]
+Bot1: hand 17; maximum 30
+
+[Bot1 Deck]
+Gleemox x13
+Tarmogoyf
+Quicksilver Gargantuan
+Clone
+Lotus Petal
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+[Bot1.Main2]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Tarmogoyf.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Quicksilver Gargantuan.Cast
+Bot1.Accept
+? Bot1.Battlefield.Tarmogoyf#1.Power = 1
+? Bot1.Battlefield.Tarmogoyf#2.Power = 7
+? Bot1.Battlefield.Tarmogoyf#2.Toughness = 7
+? Bot1.Battlefield.Tarmogoyf#2.Colors = Green
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Tarmogoyf#2)
+[Bot1.End]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Tarmogoyf#3.Power = 7
+Bot1.Battlefield.Tarmogoyf#3.Toughness = 7
