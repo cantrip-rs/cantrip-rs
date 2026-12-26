@@ -1,0 +1,47 @@
+# Defender en-Vec, fading 4 (CR 702.32a) and "Remove a fade counter from this creature: Prevent the next 2 damage that would be dealt to
+# any target this turn" (CR 615.7). Cast on turn 1 for {3}{W} from Black Lotus (three white) and Mox Pearl. On turn 2 Bot2's Lightning
+# Bolt targets Bot1; Bot1 responds by removing a fade counter, so the shield prevents 2 of the 3 damage and Bot1 goes 20 -> 19. The
+# activation removes a counter as a cost (4 -> 3), and the turn-3 upkeep removes another (3 -> 2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Defender en-Vec
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Defender en-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Defender en-Vec.Counters.Fade = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Defender en-Vec.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Defender en-Vec.Counters.Fade = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Defender en-Vec.Counters.Fade = 2
+
+[Expect]
+Bot1.Battlefield = Defender en-Vec; Mox Pearl
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 19
+Bot2.Life = 20

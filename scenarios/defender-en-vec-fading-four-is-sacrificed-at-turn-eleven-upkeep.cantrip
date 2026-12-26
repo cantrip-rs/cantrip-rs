@@ -1,0 +1,45 @@
+# Defender en-Vec, fading 4 (CR 702.32a): it enters with four fade counters, and at each of Bot1's upkeeps one is removed. Cast on turn 1
+# for {3}{W} from Black Lotus and Mox Pearl, and the shield is never used, so the counters go 4 -> 3 (turn 3) -> 2 (turn 5) -> 1 (turn 7)
+# -> absent (turn 9). At the turn-11 upkeep none can be removed, so it is sacrificed (CR 701.21a). Bot1 plays a Plains on each of its turns
+# 3, 5, 7 and 9, so its hand never exceeds five cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Defender en-Vec
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Defender en-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Defender en-Vec.Counters.Fade = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Defender en-Vec.Counters.Fade = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Defender en-Vec.Counters.Fade = 1
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Defender en-Vec.Counters.Fade = (absent)
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Count = 5
+? Bot1.Graveyard.Count = 2
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains; Plains; Plains; Plains
+Bot1.Graveyard = Defender en-Vec; Black Lotus

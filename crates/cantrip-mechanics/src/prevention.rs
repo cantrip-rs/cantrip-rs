@@ -230,7 +230,7 @@ pub fn next_damage_to_target(g: &mut dyn Game, item: &StackItem, slot: usize, in
 
 /// "Prevent the next `N` damage that would be dealt to any target this turn" as a spell's, a mode's or an ability's whole effect (CR
 /// 615.7): `next_damage_to_target` for its first target, under the card's granted prevention 0. Healing Salve, Candles' Glow and
-/// Dawnfluke (3) print it.
+/// Dawnfluke (3) and Defender en-Vec (2) print it.
 pub fn prevent_the_next_damage_to_first_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     next_damage_to_target(g, item, 0, 0, N);
     Ok(())
