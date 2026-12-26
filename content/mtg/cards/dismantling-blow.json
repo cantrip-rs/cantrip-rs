@@ -1,0 +1,6 @@
+{
+  "name": "Dismantling Blow",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)\nDestroy target artifact or enchantment. If this spell was kicked, draw two cards."
+}
