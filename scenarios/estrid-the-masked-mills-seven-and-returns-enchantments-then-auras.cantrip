@@ -1,0 +1,55 @@
+# -7 from 7 loyalty: Cyclops of Eternal Fury and Doubling Season, milled, return first, then Pacifism, an Aura,
+# which enchants the Cyclops, the only creature and one of those just returned. The other milled cards stay.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Estrid, the Masked
+Island
+Island
+Island
+Island
+Island
+Cyclops of Eternal Fury
+Doubling Season
+Pacifism
+Shock
+Opt
+Forest
+Forest
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Estrid, the Masked.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Estrid, the Masked.Activate(Ability: Untap each)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Estrid, the Masked.Activate(Ability: Untap each)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Estrid, the Masked.Activate(Ability: Mill seven)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cyclops of Eternal Fury.Types = Enchantment; Creature
+Bot1.Battlefield.Doubling Season.Types = Enchantment
+Bot1.Battlefield.Pacifism.AttachedTo = Cyclops of Eternal Fury
+Bot1.Battlefield.Estrid, the Masked = (absent)
+Bot1.Library.Count = 5

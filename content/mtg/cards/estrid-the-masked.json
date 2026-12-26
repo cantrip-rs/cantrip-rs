@@ -1,0 +1,7 @@
+{
+  "name": "Estrid, the Masked",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Legendary Planeswalker — Estrid",
+  "loyalty": 3,
+  "oracleText": "+2: Untap each enchanted permanent you control.\n−1: Create a white Aura enchantment token named Mask attached to another target permanent. The token has enchant permanent and umbra armor.\n−7: Mill seven cards. Return all non-Aura enchantment cards from your graveyard to the battlefield, then do the same for Aura cards.\nEstrid, the Masked can be your commander."
+}

@@ -1,0 +1,45 @@
+# -1: a white Aura token named Mask enters attached to another target permanent, Bot1's Hill Giant; Estrid herself is refused. Its umbra armor saves
+# the Giant from Murder and the Mask is destroyed instead. Loyalty 3 -> 2.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Estrid, the Masked
+Hill Giant
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Estrid, the Masked.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Estrid, the Masked.Activate(Bot1.Battlefield.Estrid, the Masked; Ability: Create a white Aura)
+Bot1.Battlefield.Estrid, the Masked.Activate(Bot1.Battlefield.Hill Giant; Ability: Create a white Aura)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mask.Types = Enchantment
+? Bot1.Battlefield.Mask.Subtypes = Aura
+? Bot1.Battlefield.Mask.Colors = White
+? Bot1.Battlefield.Mask.AttachedTo = Hill Giant
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Estrid, the Masked; Hill Giant; Omniscience
+Bot1.Battlefield.Estrid, the Masked.Counters.Loyalty = 2
