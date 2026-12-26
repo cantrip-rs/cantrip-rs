@@ -1,0 +1,68 @@
+# Artificial Evolution makes Sorin, Imperious Bloodlord's text say Goblin for Vampire (CR 612.1): turn 1 Raging Goblin gets the +1/+1 counter; turn 3 Vampire
+# Interloper can't be sacrificed and Raging Goblin can; turn 5 Mons's Goblin Raiders may come from the hand and Child of Night may not.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Child of Night
+Mons's Goblin Raiders
+Mox Ruby
+Raging Goblin
+Black Lotus x3
+Mox Jet
+Vampire Interloper
+Sorin, Imperious Bloodlord
+Artificial Evolution
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Interloper.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin, Imperious Bloodlord.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sorin, Imperious Bloodlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Sorin, Imperious Bloodlord.Activate(Bot1.Battlefield.Raging Goblin; Ability: deathtouch)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sorin, Imperious Bloodlord.Activate(Ability: You may sacrifice)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Vampire Interloper)
+Bot1.Choose(Raging Goblin)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sorin, Imperious Bloodlord.Activate(Ability: from your hand)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Child of Night)
+Bot1.Choose(Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+Bot1.Hand.Child of Night.Power = 2
+Bot1.Battlefield.Vampire Interloper.Power = 2

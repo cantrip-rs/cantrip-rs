@@ -1,0 +1,36 @@
+# Sorin, Imperious Bloodlord's -3: a Vampire creature card from hand onto the battlefield, Child of Night; Memnite is refused, and so is Nameless
+# Inversion, a Vampire by changeling but no creature card. Loyalty 4 - 3 = 1.
+
+[Bot1 Deck]
+Child of Night
+Memnite
+Nameless Inversion
+Black Lotus
+Sorin, Imperious Bloodlord
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin, Imperious Bloodlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Imperious Bloodlord.Activate(Ability: from your hand)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Nameless Inversion)
+Bot1.Choose(Child of Night)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Child of Night.Power = 2
+Bot1.Battlefield.Child of Night.Tapped = false
+Bot1.Hand.Memnite.Power = 1
+Bot1.Battlefield.Sorin, Imperious Bloodlord.Counters.Loyalty = 1
