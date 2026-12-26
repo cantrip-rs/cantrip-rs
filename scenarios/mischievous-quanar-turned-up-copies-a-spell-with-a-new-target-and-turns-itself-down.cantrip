@@ -1,0 +1,76 @@
+# Mischievous Quanar turned face up for {1}{U}{U} copies Bot2's Lightning Bolt, and Bot1 chooses Bot2 as the copy's
+# target: both lose 3. On turn 3 {3}{U}{U} turns the Quanar face down again, and it can be turned up again, with only a
+# creature spell, Memnite, on the stack, which is no target.
+
+[Bot1 Deck]
+Black Lotus
+Mischievous Quanar
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mischievous Quanar.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mischievous Quanar.Activate(Ability: Turn)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Mischievous Quanar
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mischievous Quanar.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite#2 = (absent)
