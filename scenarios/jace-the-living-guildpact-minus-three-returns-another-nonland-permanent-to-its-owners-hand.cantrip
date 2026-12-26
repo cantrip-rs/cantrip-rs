@@ -1,0 +1,35 @@
+# Jace, the Living Guildpact's -3: Bot2's Phyrexian Walker goes to Bot2's hand. Its Island (a land) and Jace himself are no targets.
+
+[Bot1 Deck]
+Black Lotus x2
+Jace, the Living Guildpact
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, the Living Guildpact.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Jace, the Living Guildpact.Activate(Bot2.Battlefield.Island; Ability: Return another)
+! Bot1.Battlefield.Jace, the Living Guildpact.Activate(Jace, the Living Guildpact; Ability: Return another)
+Bot1.Battlefield.Jace, the Living Guildpact.Activate(Phyrexian Walker; Ability: Return another)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Jace, the Living Guildpact; Memnite
+Bot1.Battlefield.Jace, the Living Guildpact.Counters.Loyalty = 2
+Bot2.Battlefield = Island
+Bot2.Hand.Phyrexian Walker.Power = 0
