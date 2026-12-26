@@ -1,0 +1,25 @@
+# Skull Fracture, flashback {3}{B}: Lion's Eye Diamond discards it on turn 1, and the pool holds four mana with no black. The flashback cost
+# is refused (CR 118.3a, 601.2f-h), and the card stays in the graveyard.
+
+[Bot1 Deck]
+Skull Fracture
+Lion's Eye Diamond
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}{R}
+! Bot1.Graveyard.Skull Fracture.Cast(Bot2; Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 6
+Exile.Count = 0

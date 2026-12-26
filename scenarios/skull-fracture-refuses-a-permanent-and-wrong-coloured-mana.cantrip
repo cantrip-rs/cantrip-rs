@@ -1,0 +1,35 @@
+# Skull Fracture, {B}: with only Mox Ruby (red, Mox Jet still in hand) it is not offered against Bot2 (wrong colour, CR 601.2f-h). Mox Jet
+# is then cast and tapped, and Skull Fracture is still refused against Bot2's Island, which is a permanent and not a player (target filter,
+# CR 115.1). Bot1 itself is a legal target, and discards an Island.
+
+[Bot1 Deck]
+Skull Fracture
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Skull Fracture.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Skull Fracture.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Skull Fracture.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Skull Fracture; Island
+Bot2.Hand.Count = 7
