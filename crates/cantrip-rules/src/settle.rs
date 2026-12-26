@@ -668,7 +668,7 @@ fn choose_trigger_targets_after(
             // slot has a legal choice for, and its filter asks about them, as for a spell (`targets::opponent_choosing`).
             let slot_player = if spec.opponent_chooses {
                 let decided = crate::targets::decide_opponent_choosing(cx, &asker, *opponent, false, "chooses its targets", &|cx, p| {
-                    let own = crate::resolve::Given { q: cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
+                    let own = crate::resolve::Given { q: cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
                     let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates_for(cx, Some(p)));
                     crate::targets::enough_together(&own, &asker, &together, &candidates, spec.bounds(counted).0)
                 })?;
@@ -695,7 +695,7 @@ fn choose_trigger_targets_after(
                     })
                 });
             }
-            let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
+            let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
             let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates);
             let (least, most) = spec.bounds(counted);
             if !crate::targets::enough_together(&own, &asker, &together, &candidates, least) {
@@ -1879,6 +1879,10 @@ impl Query for BoardThen<'_> {
         self.q.delayed_chosen()
     }
 
+    fn event_members(&self) -> &[ObjectId] {
+        self.q.event_members()
+    }
+
     fn slot_opponent(&self) -> Option<PlayerId> {
         self.q.slot_opponent()
     }
@@ -2101,7 +2105,7 @@ fn that_mana_spent(cx: &Cx, rider: u32, event: &Event) -> u32 {
 pub(crate) fn delayed_fires(q: &dyn Query, d: &cantrip_state::Delayed, t: &TriggeredDef, asker: &Asker, event: &Event) -> Option<Fired> {
     let about = if d.when == DelayedWhen::ThisTurn || d.watched_player().is_some() { d.subject } else { Target::None };
     let own = crate::resolve::Given { q, earlier: &[], subject: about, slot_player: None, gift: false, x: None, data: [u32::MAX; 2],
-        text: d.words.map(|w| (d.watched(), w)), chosen: d.chosen };
+        text: d.words.map(|w| (d.watched(), w)), chosen: d.chosen, members: d.members };
     if d.when.watching() {
         let source_asker = Asker { source: d.source, ..*asker };
         let source_text = crate::resolve::Given { text: d.words.map(|w| (d.source, w)), ..own };
@@ -2240,6 +2244,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                         data: [u32::MAX; 2],
                         text: d.words.map(|w| (d.source, w)),
                         chosen: d.chosen,
+                        members: d.members,
                     };
                     // One that looks back is asked of the game as it was just before the events (CR 603.10a, `BoardThen`).
                     let group_leaves = d.when == DelayedWhen::AnyOfObjectsLeaves;
@@ -2705,7 +2710,7 @@ fn delayed_step_triggers(cx: &Cx, d: &cantrip_state::Delayed) -> bool {
     let AbilityDef::Triggered(TriggeredDef { condition: Some(condition), .. }) = cx.cards().ability(d.ability) else { return true };
     let asker = Asker { asks: Asking::Ability(AbilityInstance::new(d.ability, d.acquired)), source: d.source, controller: d.controller, by: delayed_link(cx, d) };
     let worded = crate::resolve::Given::worded(cx, d.words.map(|w| (d.source, w)));
-    condition(&crate::resolve::Given { subject: d.subject, chosen: d.chosen, ..worded }, &asker)
+    condition(&crate::resolve::Given { subject: d.subject, chosen: d.chosen, members: d.members, ..worded }, &asker)
 }
 
 pub fn step_began(cx: &mut Cx, step: Step) {

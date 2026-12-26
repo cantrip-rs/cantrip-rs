@@ -1,0 +1,55 @@
+# "This ability will continue to trigger as long as ... the exiled card remains exiled" (the ruling of 2022-10-07): Bot2 puts the
+# Lightning Bolt from exile into the graveyard on turn 4, and on turn 5 the visit of the midway Drop Tower triggers only the
+# Tower's own ability.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Myra the Magnificent
+Lightning Bolt
+Drop Tower
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Pull from Eternity
+Island x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myra the Magnificent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Drop Tower.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Myra the Magnificent.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Drop Tower)
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Pull from Eternity.Cast(Lightning Bolt)
+[T5 Bot1.Main1]
+? Exile.Count = 0
+? Bot1.DiceRolled = d6: 2; d6: 1
+? Stack = Drop Tower
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Lightning Bolt; Black Lotus

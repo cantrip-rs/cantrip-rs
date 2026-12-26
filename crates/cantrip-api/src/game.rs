@@ -904,6 +904,13 @@ pub trait Query {
         Target::None
     }
 
+    /// For the intervening "if" of a delayed triggered ability ("if any of those cards remain exiled", CR 603.4, 603.7c), the objects
+    /// the ability carries (`Game::delayed_trigger_about`), as it would trigger and as it resolves, where `Game::event_objects` of its
+    /// item gives them to its effect. Empty elsewhere.
+    fn event_members(&self) -> &[ObjectId] {
+        &[]
+    }
+
     /// What the event a triggered ability triggered on carried (`Fired::data`, `StackItem::data`), for the filter of its targets:
     /// "destroy up to one target artifact or enchantment with mana value X" on "when you cycle this card", where X is the X of
     /// the cycling cost paid (CR 702.29c, 107.3a). For an activated ability on the stack, whose targets are judged again or changed

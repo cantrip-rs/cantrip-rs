@@ -451,6 +451,10 @@ impl Query for AsText<'_> {
         self.q.delayed_chosen()
     }
 
+    fn event_members(&self) -> &[ObjectId] {
+        self.q.event_members()
+    }
+
     fn slot_opponent(&self) -> Option<PlayerId> {
         self.q.slot_opponent()
     }

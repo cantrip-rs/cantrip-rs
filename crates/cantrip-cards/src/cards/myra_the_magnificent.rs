@@ -44,6 +44,11 @@ fn you_visit_it(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     }
 }
 
+/// The ability triggers only while "the exiled card remains exiled" (the ruling of 2022-10-07).
+fn the_card_remains_exiled(q: &dyn Query, _: &Asker) -> bool {
+    !library::still_exiled(q, q.event_members()).is_empty()
+}
+
 /// "Copy the exiled card. You may cast the copy without paying its mana cost." (CR 707.12) A card no longer in exile is not copied.
 fn copy_the_exiled_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     for card in library::still_exiled(g, g.event_objects(item)) {
@@ -71,6 +76,7 @@ pub static CARD: CardDef = CardDef {
         when_asked(EventMask::ATTRACTION_VISITED, you_visit_it),
         copy_the_exiled_card,
         "whenever you visit it, copy the exiled card. You may cast the copy without paying its mana cost.",
-    )],
+    )
+    .condition(the_card_remains_exiled)],
     ..oracle::MYRA_THE_MAGNIFICENT
 };

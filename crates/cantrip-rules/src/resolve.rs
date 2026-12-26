@@ -365,7 +365,7 @@ fn legal_alone(cards: &'static CardTable, state: &GameState, events: &[Record], 
     let earlier = if item.target_count > 1 { &targets[..slot] } else { &[][..] };
     // An ability's targets are judged by its own text, as it was put on the stack (CR 113.7a, `StackItem::words`).
     let text = item_text(item);
-    let given = Given { q: &q, earlier, subject: item.subject, slot_player, gift: false, x: announced_x(item), data: judged_data(state, events, item), text, chosen: item.chosen };
+    let given = Given { q: &q, earlier, subject: item.subject, slot_player, gift: false, x: announced_x(item), data: judged_data(state, events, item), text, chosen: item.chosen, members: item.members };
     ((spec.filter)(&given, &asker, target) && layers::can_target(cards, state, events, &asker, target)).then_some(spec)
 }
 
@@ -397,7 +397,7 @@ pub fn item_text(item: &StackItem) -> Option<(ObjectId, Words)> {
 /// `q` reading `item`'s source's words as `item`'s own text has them (`item_text`): what the rule of its targets together is
 /// judged with as they are changed or chosen anew (CR 115.7, 601.2c).
 pub fn as_item<'a>(q: &'a dyn Query, item: &StackItem) -> Given<'a> {
-    Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text: item_text(item), chosen: item.chosen }
+    Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text: item_text(item), chosen: item.chosen, members: item.members }
 }
 
 /// What `item` carried, as its targets are judged (`Query::event_data`): a triggered ability's event's (`StackItem::data`); for
@@ -447,12 +447,14 @@ pub struct Given<'a> {
     pub text: Option<(ObjectId, Words)>,
     /// For a delayed triggered ability, the value it carries (`Delayed::chosen`, `Query::delayed_chosen`). None otherwise.
     pub chosen: Option<ChosenValue>,
+    /// The objects a delayed triggered ability carries (`Delayed::members`, `Query::event_members`). Empty otherwise.
+    pub members: cantrip_state::Span,
 }
 
 impl<'a> Given<'a> {
     /// `q`, reading `text`'s words of its source (`Given::text`), and saying nothing else.
     pub(crate) fn worded(q: &'a dyn Query, text: Option<(ObjectId, Words)>) -> Given<'a> {
-        Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None }
+        Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() }
     }
 }
 
@@ -595,6 +597,10 @@ impl Query for Given<'_> {
 
     fn delayed_chosen(&self) -> Option<ChosenValue> {
         self.chosen
+    }
+
+    fn event_members(&self) -> &[ObjectId] {
+        self.q.state().members(self.members)
     }
 
     fn slot_opponent(&self) -> Option<PlayerId> {

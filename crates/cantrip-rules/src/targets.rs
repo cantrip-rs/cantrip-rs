@@ -140,7 +140,7 @@ fn each_candidate(
         return true;
     }
     let s = q.state();
-    let cx = &crate::resolve::Given { q, earlier, subject, slot_player, gift, x, data, text, chosen: None };
+    let cx = &crate::resolve::Given { q, earlier, subject, slot_player, gift, x, data, text, chosen: None, members: cantrip_state::Span::default() };
     for p in s.seats() {
         let t = Target::Player(p);
         if (spec.filter)(cx, asker, t) && cx.can_target(asker, t) && !visit(t) {
