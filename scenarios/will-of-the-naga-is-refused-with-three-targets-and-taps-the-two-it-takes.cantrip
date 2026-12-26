@@ -1,0 +1,58 @@
+# Will of the Naga: "Tap up to two target creatures and keep them tapped" (CR 115.1). With three Ornithopters on Bot2's side, the choice
+# of all three is refused; the choice of Ornithopter#1 and Ornithopter#2 is accepted, so Ornithopter#3 stays untapped (CR 502.2).
+# Delve 4 pays the generic and two Mox Sapphires pay {U}{U}, as in the scenario that taps two creatures.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thought Scour
+Thought Scour
+Will of the Naga
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Will of the Naga.Cast(Delve: 4)
+! Bot1.Target(Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2; Bot2.Battlefield.Ornithopter#3)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter#1.Tapped = true
+? Bot2.Battlefield.Ornithopter#2.Tapped = true
+? Bot2.Battlefield.Ornithopter#3.Tapped = false
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Ornithopter; Ornithopter
+Bot1.Graveyard.Count = 3
+Exile.Count = 4

@@ -1,0 +1,9 @@
+{
+  "name": "Sibsig Muckdraggers",
+  "manaCost": "{8}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nWhen this creature enters, return target creature card from your graveyard to your hand.",
+  "delve": true
+}

@@ -1,0 +1,55 @@
+# Death Rattle: {5}{B} (CR 118.3). With ten cards in Bot1's graveyard and only an Island in play, the cast is refused for want of
+# {B} even though delve covers the generic mana; once the Swamp is played the same cast is accepted and destroys Bot2's Bog Rats.
+
+[Bot1 Deck]
+Island
+Swamp
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Death Rattle
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Death Rattle.Cast(Bog Rats; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death Rattle.Cast(Bog Rats; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Bog Rats
+? Exile.Count = 5
+
+[Expect]
+Bot1.Battlefield = Island; Swamp
+Bot2.Battlefield = Swamp
+Bot2.Graveyard = Bog Rats
+Exile.Count = 5

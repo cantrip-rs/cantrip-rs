@@ -1,0 +1,62 @@
+# Magmatic Sinkhole: "deals 5 damage to target creature or planeswalker" (CR 120.3). Bot2's Liliana of the Veil is a planeswalker with
+# loyalty 3 and is a legal target; five damage removes all its loyalty, so it is put into Bot2's graveyard (CR 704.5i). Turn 1 Bot1
+# casts Black Lotus and three Thought Scours (ten cards in its graveyard); turn 3 the Mountain pays {R} and five delved cards pay the {5}.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Magmatic Sinkhole
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Liliana of the Veil
+Swamp x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Magmatic Sinkhole.Cast(Bot2.Battlefield.Liliana of the Veil; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Liliana of the Veil
+? Exile.Count = 5
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot2.Battlefield = Swamp; Mox Jet; Mox Ruby
+Bot2.Graveyard = Liliana of the Veil
+Exile.Count = 5

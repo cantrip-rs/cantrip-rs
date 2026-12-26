@@ -3077,6 +3077,14 @@ pub fn take_an_extra_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
+/// "Take an extra turn after this one. Exile [this spell]" (CR 500.7, 608.2n): the exile is the spell's own last instruction, so its card is
+/// put into exile as it resolves and not into its owner's graveyard. Temporal Mastery, Temporal Trespass and Twice Upon a Time print it,
+/// and Part the Waterveil before its awaken.
+pub fn take_an_extra_turn_and_exile_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    take_an_extra_turn(g, item)?;
+    exile_this(g, item)
+}
+
 /// "Target player skips their next combat phase" (CR 500.11, 614.10) as an ability's whole effect, the player being its first target: the
 /// next one that would begin for them, this turn's if it is still to come; two such effects skip two (CR 614.10a). "Target opponent" is
 /// the slot's to say. Stonehorn Dignitary and Revenant Patriarch print it.
@@ -3266,6 +3274,14 @@ pub fn target_player_discards_at_random<const N: usize>(g: &mut dyn Game, item: 
 pub fn each_opponent_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
     crate::each_discards_a_card(g, &opponents, item.object)?;
+    Ok(())
+}
+
+/// "Each opponent discards N cards" (CR 701.9, 101.4): `each_opponent_discards_a_card` for more than one; an opponent with fewer in hand
+/// discards them all. Tasigur's Cruelty, Let's Play a Game, Bite of the Black Rose and Junji, the Midnight Sky print it of two.
+pub fn each_opponent_discards_cards<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
+    crate::each_discards_cards(g, &opponents, item.object, N)?;
     Ok(())
 }
 
@@ -3585,6 +3601,13 @@ pub fn damage_first_target_equal_to_the_spells_mana_value(g: &mut dyn Game, item
 /// Pierce ({2}) print it.
 pub fn counter_first_target_unless_pays<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::counter_unless_pays(g, item, 0, generic(N as u32))?;
+    Ok(())
+}
+
+/// "Counter target spell unless its controller pays {X}" (CR 107.3, 118.12a, 701.6): X as it was announced for this spell or ability, asked
+/// even when it is 0 (`counter_unless_pays_x`). Logic Knot, Spectral Denial and Martyr of Frost print it.
+pub fn counter_first_target_unless_pays_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::counter_unless_pays_x(g, item, 0, item.x)?;
     Ok(())
 }
 

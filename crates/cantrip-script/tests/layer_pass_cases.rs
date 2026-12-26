@@ -484,6 +484,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the land cards in its controller's graveyard, and the synthetic graveyards hold only creature cards; a scenario of the card shows the +1/+1 for each",
     ),
     (
+        "Soulflayer",
+        "its effect gives the listed keywords of the creature cards its delve exiled, a link no synthetic state makes; its scenarios show the keywords of one and of several exiled cards, a card that leaves exile, and none for a noncreature card or a permanent that was not cast",
+    ),
+    (
         "Takeno, Samurai General",
         "its effect counts the bushido of the creature it applies to, and no creature the check tries has any; its scenarios show +2/+2 for a Samurai with bushido 2 and +1/+1 for one with bushido 1",
     ),

@@ -1,0 +1,49 @@
+# Logic Knot costs {X}{U}{U} (CR 118.3): Delve pays only the generic mana, so with X = 1 and one Delve card the {U}{U} still needs two
+# blue sources. On turn 3 Bot2 has one Island, tapped into the pool: one {U} short, so the cast is refused. Mox Jet resolves.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Logic Knot
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 10
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Logic Knot.Cast(Stack.Mox Jet; X: 1; Delve: 1; Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Mox Jet

@@ -1,12 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::awaken;
+use cantrip_mechanics::{awaken, effects};
 use cantrip_oracle as oracle;
 
 /// "Take an extra turn after this one. Exile Part the Waterveil." (CR 500.7, 608.2n), then awaken 6 (CR 702.113a): the spell goes on
 /// resolving from exile, so the land is still awakened.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_extra_turns(item.controller, 1);
-    g.exile(item.object);
+    effects::take_an_extra_turn_and_exile_this(g, item)?;
     awaken::awaken(g, item, 6)
 }
 

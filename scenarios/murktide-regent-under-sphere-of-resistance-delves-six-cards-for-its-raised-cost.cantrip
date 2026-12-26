@@ -1,0 +1,51 @@
+# Delve pays the generic mana of the total cost (CR 702.66a, 601.2f): "you can't exile more than five cards ... unless an effect has
+# increased its cost" (the ruling). Under Bot2's Sphere of Resistance Murktide Regent costs {6}{U}{U}, so six of the seven cards in the
+# graveyard are exiled, and then no seventh is offered. Five of the six are instants or sorceries: five counters.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Black Lotus
+Murktide Regent
+Swamp
+Lightning Bolt
+Divination
+Swamp
+Grizzly Bears
+Lightning Bolt
+Swamp x12
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Sphere of Resistance
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sphere of Resistance.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Murktide Regent.Cast(Delve: 6)
+! Bot1.PayCost(Delve: 1)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Murktide Regent.Counters.PlusOnePlusOne = 5
+
+[Expect]
+Bot1.Battlefield.Murktide Regent.Power = 8
+Exile.Count = 6
+Bot1.Graveyard = Black Lotus

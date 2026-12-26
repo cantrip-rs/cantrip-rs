@@ -1,0 +1,58 @@
+# Necropolis Fiend {7}{B}{B}, delve (CR 702.66a): seven cards pay the {7}. "{X}, {T}, Exile X cards from your graveyard: Target creature gets
+# -X/-X until end of turn" (CR 107.3a, 602.2b): one X for the mana and the cards. On turn 3 Bot1 has five mana and four cards in its
+# graveyard, so X = 5 is refused; X = 3 takes {3} and three of the cards, and Bot2's Hill Giant (3/3) dies.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Black Lotus
+Necropolis Fiend
+Thought Scour
+Swamp x2
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Mountain x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necropolis Fiend.Cast(Delve: 7)
+[T2 Bot2.Main1]
+? Bot1.Graveyard.Count = 0
+? Exile.Count = 7
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Necropolis Fiend.Activate(X: 3; Bot2.Battlefield.Hill Giant)
+! Bot1.Battlefield.Necropolis Fiend.Activate(X: 5; Bot2.Battlefield.Hill Giant)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Hill Giant; Black Lotus
+? Bot1.Battlefield.Necropolis Fiend.Tapped = true
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Exile.Count = 10

@@ -1,0 +1,7 @@
+{
+  "name": "Death Rattle",
+  "manaCost": "{5}{B}",
+  "type": "Instant",
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDestroy target nongreen creature. It can't be regenerated.",
+  "delve": true
+}

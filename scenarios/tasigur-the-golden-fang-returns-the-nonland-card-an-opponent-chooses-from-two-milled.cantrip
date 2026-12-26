@@ -1,0 +1,71 @@
+# Tasigur, the Golden Fang {5}{B} is cast on turn 3 for six mana from five Moxen and a Swamp (no delve, no graveyard needed).
+# Its ability {2}{G/U}{G/U} on turn 5 is paid by Mox Sapphire (U) and Mox Emerald (G) for the hybrid symbols, with Mox Ruby and Mox Pearl
+# for the generic part. It mills Memnite and Thought Scour, both nonland, and Bot2 (the opponent) chooses Memnite to return to Bot1's hand
+# (CR 608.2d): Thought Scour stays in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Tasigur, the Golden Fang
+Island
+Plains
+Memnite
+Thought Scour
+Plains x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tasigur, the Golden Fang.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tasigur, the Golden Fang.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Thought Scour
+Bot1.Battlefield = Swamp; Mox Jet; Mox Sapphire; Mox Ruby; Mox Emerald; Mox Pearl; Island; Tasigur, the Golden Fang

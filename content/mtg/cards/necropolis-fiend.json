@@ -1,0 +1,12 @@
+{
+  "name": "Necropolis Fiend",
+  "manaCost": "{7}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nFlying\n{X}, {T}, Exile X cards from your graveyard: Target creature gets -X/-X until end of turn.",
+  "keywords": [
+    "Flying"
+  ],
+  "delve": true
+}

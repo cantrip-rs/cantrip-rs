@@ -1,0 +1,52 @@
+# "Each opponent discards two cards" with three players (CR 101.4): Bot2 and Bot3 each keep five of seven cards; Bot1, who cast the
+# spell, discards nothing. Bot1 is the starting player, and in a game with more than two players no player skips the draw step of
+# its first turn (CR 103.8c), so it draws an Island; with its two Thought Scour draws that leaves three Islands in its hand after
+# the spell. Delve five and Mox Jet pay for the spell.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Thought Scour
+Thought Scour
+Tasigur's Cruelty
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tasigur's Cruelty.Cast(Delve: 5)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Island; Island)
+Bot3.Choose(Island; Island)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot3.Graveyard.Count = 2
+Bot1.Life = 20

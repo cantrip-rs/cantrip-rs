@@ -1,0 +1,43 @@
+# "If that spell would be put into a graveyard, exile it instead" holds for a countered spell as well (CR 614.1a, 701.6a). Bot1 casts
+# Lightning Bolt from Bot2's graveyard at Bot2; Bot2 counters it with Counterspell, and the Bolt is exiled, not returned to the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Black Lotus
+Sorcerous Squall
+Swamp x24
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x6
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sorcerous Squall.Cast(Bot2; Delve: 6)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Exile = Thought Scour; Swamp; Swamp; Swamp; Swamp; Thought Scour; Lightning Bolt
+
+[Expect]
+Bot2.Graveyard = Counterspell; Black Lotus; Island; Island; Island; Island; Island; Island; Island; Island

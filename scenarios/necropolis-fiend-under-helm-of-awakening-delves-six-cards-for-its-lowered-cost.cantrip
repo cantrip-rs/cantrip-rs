@@ -1,0 +1,39 @@
+# Delve pays the generic mana of the total cost, after reductions (CR 601.2f, 702.66a). With Helm of Awakening on the battlefield
+# Necropolis Fiend costs {6}{B}{B}: six of the eight cards in Bot1's graveyard are exiled, and then no seventh is offered.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Black Lotus
+Necropolis Fiend
+Helm of Awakening
+Swamp x2
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Helm of Awakening.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 8
+Bot1.Hand.Necropolis Fiend.Cast(Delve: 6)
+! Bot1.PayCost(Delve: 1)
+[T1 Bot1.Main2]
+? Exile.Count = 6
+
+[Expect]
+Bot1.Battlefield.Necropolis Fiend.Power = 4
+Bot1.Graveyard.Count = 2

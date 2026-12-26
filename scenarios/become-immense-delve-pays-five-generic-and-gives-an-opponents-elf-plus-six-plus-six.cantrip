@@ -1,0 +1,58 @@
+# Become Immense: "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)" and "Target creature gets
+# +6/+6 until end of turn." (CR 702.66a). Turn 1 Bot1 casts Black Lotus and three Thought Scours: ten cards are in its graveyard.
+# Turn 3 Bot1 plays a Forest and casts the spell with Delve: 5: five delved cards pay the {5}, the Forest pays the {G}.
+# Bot2's Llanowar Elves (1/1) becomes 7/7 on turn 3 and is 1/1 again on Bot2's turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Plains
+Forest
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Become Immense
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Become Immense.Cast(Llanowar Elves; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 7
+? Bot2.Battlefield.Llanowar Elves.Toughness = 7
+? Exile.Count = 5
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+
+[Expect]
+Bot2.Battlefield = Forest; Llanowar Elves
+Exile.Count = 5

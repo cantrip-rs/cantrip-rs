@@ -1,0 +1,7 @@
+{
+  "name": "Logic Knot",
+  "manaCost": "{X}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nCounter target spell unless its controller pays {X}.",
+  "delve": true
+}
