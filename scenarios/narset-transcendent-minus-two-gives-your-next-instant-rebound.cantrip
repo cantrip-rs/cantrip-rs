@@ -1,0 +1,56 @@
+# Narset Transcendent, "-2: When you next cast an instant or sorcery spell from your hand this turn, it gains rebound."
+# The first Lightning Bolt is exiled and cast again for nothing in Bot1's next upkeep; Raging Goblin before it isn't an
+# instant or sorcery, and the second Bolt gains nothing.
+
+[Bot1 Deck]
+Narset Transcendent
+Black Lotus x3
+Lightning Bolt x2
+Raging Goblin
+Island x16
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narset Transcendent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Narset Transcendent.Activate(Ability: When you next cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Exile = Lightning Bolt
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Graveyard = Lightning Bolt; Black Lotus; Black Lotus; Black Lotus
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Narset Transcendent.Counters.Loyalty = 4
+Bot2.Life = 11
+Exile.Count = 0
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Black Lotus; Black Lotus; Black Lotus
+Stack.Count = 0

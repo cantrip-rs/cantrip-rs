@@ -1,0 +1,7 @@
+{
+  "name": "Narset Transcendent",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Planeswalker — Narset",
+  "loyalty": 6,
+  "oracleText": "+1: Look at the top card of your library. If it's a noncreature, nonland card, you may reveal it and put it into your hand.\n−2: When you next cast an instant or sorcery spell from your hand this turn, it gains rebound. (Exile the spell as it resolves. At the beginning of your next upkeep, you may cast that card from exile without paying its mana cost.)\n−9: You get an emblem with \"Your opponents can't cast noncreature spells.\""
+}
