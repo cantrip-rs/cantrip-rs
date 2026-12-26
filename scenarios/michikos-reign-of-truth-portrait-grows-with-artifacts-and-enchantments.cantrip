@@ -1,0 +1,51 @@
+# Portrait of Michiko, a 0/0 that gets +1/+1 for each artifact and/or enchantment you control: it is an enchantment
+# itself, so alone it is a 1/1. It grows as artifacts enter, not as an opponent's do (CR 613.4c).
+
+[Bot1 Deck]
+Black Lotus
+Michiko's Reign of Truth
+Memnite
+Mox Pearl
+Grizzly Bears
+Mox Ruby
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Michiko's Reign of Truth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Portrait of Michiko
+? Bot1.Battlefield.Portrait of Michiko.Power = 1
+? Bot1.Battlefield.Portrait of Michiko.Toughness = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Portrait of Michiko.Power = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Portrait of Michiko.Power = 4
+Bot1.Battlefield.Portrait of Michiko.Toughness = 4
+Bot1.Battlefield.Portrait of Michiko.Transformed = true

@@ -1,0 +1,16 @@
+{
+  "name": "Michiko's Reign of Truth",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI, II — Target creature gets +1/+1 until end of turn for each artifact and/or enchantment you control.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+  "backFace": {
+    "name": "Portrait of Michiko",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment Creature — Human Noble",
+    "power": 0,
+    "toughness": 0,
+    "oracleText": "This creature gets +1/+1 for each artifact and/or enchantment you control."
+  }
+}
