@@ -1,0 +1,50 @@
+# Kyren Archive returned to hand with Boomerang and cast again is a new object (CR 400.7, 607.2a): sacrificing it gives back
+# nothing, and the Memnite the old one exiled stays in exile face down. The hand may be empty when it is discarded.
+
+[Bot1 Deck]
+Kyren Archive
+Boomerang
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Mox Jet
+Island x11
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kyren Archive.Cast
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Kyren Archive)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kyren Archive.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Kyren Archive.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = (face down)
+Exile.FaceDown = Memnite
+Bot1.Hand.Count = 0

@@ -1,0 +1,56 @@
+# Kyren Archive: "At the beginning of your upkeep, you may exile the top card of your library face down. {5}, Discard your
+# hand, Sacrifice this artifact: Put all cards exiled with this artifact into their owner's hand." Bot1 exiles Memnite on turn
+# 3, declines on turn 5, exiles Ornithopter on turn 7, and no player may look at them. Then it discards its hand, sacrifices
+# the Archive and has the two cards.
+
+[Bot1 Deck]
+Kyren Archive
+Black Lotus
+Black Lotus
+Black Lotus
+Island x3
+Memnite
+Forest
+Forest
+Ornithopter
+Forest
+Island x8
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kyren Archive.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Accept
+? Exile = (face down)
+? Exile.FaceDown = Memnite
+? Bot1.Sees.Bot1.FaceDownExile =
+? Bot2.Sees.Bot1.FaceDownExile =
+[T5 Bot1.Upkeep]
+Bot1.Decline
+? Exile.Count = 1
+[T7 Bot1.Upkeep]
+Bot1.Accept
+? Exile.FaceDown = Memnite; Ornithopter
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Kyren Archive.Activate
+? Bot1.Hand.Count = 0
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Exile.Count = 0
+Bot1.Hand = Memnite; Ornithopter
+Bot1.Graveyard.Count = 10

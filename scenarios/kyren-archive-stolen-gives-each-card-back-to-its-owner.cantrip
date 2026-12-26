@@ -1,0 +1,56 @@
+# Kyren Archive: "into their owner's hand" (CR 607.2a). Bot1 exiles Memnite on turn 3. Bot2 takes the Archive with Steal
+# Artifact on turn 4: Bot1 is not asked in its upkeep on turn 5, Bot2 exiles its own Hill Giant on turn 6 and sacrifices the
+# Archive. Memnite goes to Bot1's hand and Hill Giant to Bot2's, whose hand was discarded.
+
+[Bot1 Deck]
+Kyren Archive
+Black Lotus
+Island x5
+Memnite
+Island x12
+
+[Bot2 Deck]
+Steal Artifact
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Plains x4
+Hill Giant
+Plains x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kyren Archive.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Upkeep]
+Bot1.Accept
+? Exile.FaceDown = Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Kyren Archive)
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T6 Bot2.Upkeep]
+Bot2.Accept
+? Exile.FaceDown = Hill Giant; Memnite
+? Bot2.Sees.Bot1.FaceDownExile =
+[T6 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Kyren Archive.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Exile.Count = 0
+Bot2.Hand = Hill Giant
+Bot1.Hand.Memnite.Power = 1
+Bot1.Graveyard = Kyren Archive; Black Lotus
