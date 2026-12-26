@@ -1,0 +1,96 @@
+# Possessed Barbarian {2}{R}{R}, 3/3, first strike: "Threshold — As long as there are seven or more cards in your graveyard,
+# this creature gets +1/+1, is black, and has "{2}{B}, {T}: Destroy target red creature."" (CR 207.2c, 604.1, 613.4c, 613.1e,
+# 613.1f, 105.3). Turn 1: Thought Scour (3) draws the Mountain. Turn 3: cast at 3 cards (3/3 red, first strike). Turn 5: Thought
+# Scour (6) and Opt (7): 4/4 black; the granted {2}{B}, {T} ability destroys Bot2's Crazed Goblin (red).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Thought Scour
+Thought Scour
+Opt
+Possessed Barbarian
+Island
+Island
+Mountain
+Island
+Island
+Island x20
+Mountain x20
+
+[Bot2 Deck]
+Crazed Goblin
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Crazed Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Possessed Barbarian.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Possessed Barbarian.Power = 3
+? Bot1.Battlefield.Possessed Barbarian.Toughness = 3
+? Bot1.Battlefield.Possessed Barbarian.Colors = Red
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Possessed Barbarian.Colors = Red
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Possessed Barbarian.Power = 4
+? Bot1.Battlefield.Possessed Barbarian.Toughness = 4
+? Bot1.Battlefield.Possessed Barbarian.Colors = Black
+? Bot1.Battlefield.Possessed Barbarian.Keywords = FirstStrike
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Possessed Barbarian.Activate(Bot2.Battlefield.Crazed Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 1
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Possessed Barbarian.Power = 4
+Bot1.Battlefield.Possessed Barbarian.Toughness = 4
+Bot1.Battlefield.Possessed Barbarian.Colors = Black
+Bot2.Graveyard.Count = 1
