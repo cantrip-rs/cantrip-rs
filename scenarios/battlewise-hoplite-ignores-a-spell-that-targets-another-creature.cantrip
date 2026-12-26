@@ -1,0 +1,52 @@
+# Heroic is only for a spell that targets Battlewise Hoplite. Giant Growth on Bot2's Grizzly Bears makes no counter and no scry: Hoplite stays 2/2 and the Bears is 5/5 until end of turn (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Battlewise Hoplite
+Forest
+Giant Growth
+Island
+Island
+Plains
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Battlewise Hoplite.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Battlewise Hoplite.Power = 2
+Bot1.Battlefield.Battlewise Hoplite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 5
+Bot1.Library.Top = Mountain

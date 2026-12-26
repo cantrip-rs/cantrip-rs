@@ -1,0 +1,8 @@
+{
+  "name": "Battlewise Hoplite",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature, then scry 1. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)"
+}
