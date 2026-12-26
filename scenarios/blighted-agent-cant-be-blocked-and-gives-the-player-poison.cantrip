@@ -1,0 +1,38 @@
+# Blighted Agent, 1/1 infect, "This creature can't be blocked." Turn 3: the Agent attacks Bot2, who has an Ornithopter that
+# could block it. The block is refused (CR 509.1b), so the damage is dealt to Bot2 as infect: one poison counter, and no life
+# lost (CR 702.90b). Bot1 gets no poison: infect gives it to the player dealt the damage (CR 120.3b).
+
+[Bot1 Deck]
+Mox Sapphire
+Blighted Agent
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blighted Agent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Blighted Agent > Bot2)
+! Bot2.Block(Ornithopter > Blighted Agent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Poison = 1
+Bot1.Poison = 0
+Bot1.Life = 20

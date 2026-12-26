@@ -1,0 +1,53 @@
+# Blighted Agent blocks Bot2's Grizzly Bears (2/2). Its 1 damage is infect damage to a creature (CR 702.90c): one -1/-1 counter
+# on the Bears, which becomes 1/1, and no damage is marked on it. The Bears' 2 combat damage kills the 1/1 Agent. No poison.
+
+[Bot1 Deck]
+Mox Sapphire
+Blighted Agent
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blighted Agent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears)
+Bot1.Block(Blighted Agent > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot2.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Blighted Agent = (absent)
+Bot1.Life = 20
+Bot1.Poison = 0
+Bot2.Poison = 0
