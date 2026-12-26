@@ -1,0 +1,11 @@
+{
+  "name": "Blastoderm",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Shroud (This creature can't be the target of spells or abilities.)\nFading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)",
+  "keywords": [
+    "Shroud"
+  ]
+}

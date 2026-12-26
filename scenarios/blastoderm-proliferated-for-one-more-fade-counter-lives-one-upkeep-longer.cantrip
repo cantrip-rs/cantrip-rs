@@ -1,0 +1,53 @@
+# Tezzeret's Gambit proliferates on turn 3 and Bot1 chooses Blastoderm, which shroud does not stop, as proliferate targets
+# nothing (CR 701.34a, 702.18a): it goes from two fade counters to three. The upkeeps of turns 5, 7 and 9 remove those, and
+# the one of turn 11, two turns later than with fading 3 alone, sacrifices it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Blastoderm
+Mox Sapphire
+Mox Jet
+Tezzeret's Gambit
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blastoderm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Blastoderm.Counters.Fade = 2
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tezzeret's Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Blastoderm)
+? Bot1.Battlefield.Blastoderm.Counters.Fade = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Blastoderm.Counters.Fade = 1
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Blastoderm.Counters.Fade = (absent)
+? Bot1.Battlefield.Blastoderm.Power = 5
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Blastoderm = (absent)
+Bot1.Graveyard = Blastoderm; Tezzeret's Gambit; Black Lotus
