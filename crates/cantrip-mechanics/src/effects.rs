@@ -2820,6 +2820,16 @@ pub fn each_opponent_loses_2_life(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
+/// "Reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value."
+/// (CR 701.20, 119.3): the value is the card's as it was revealed (CR 608.2h), 0 for a land and for X in a library (CR 107.3g);
+/// nothing happens from an empty library. Yuriko, the Tiger's Shadow and Sorin, Grim Nemesis print it.
+pub fn reveal_top_to_hand_and_each_opponent_loses_its_mana_value(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(value) = crate::library::reveal_top_to_hand(g, item.controller) {
+        g.each_opponent_loses_life(item.controller, value as i32);
+    }
+    Ok(())
+}
+
 /// "Target player loses `n` life and you gain `n` life" (CR 119.3), and "target opponent ...": the first target, a player,
 /// whichever its slot allows. A target no longer legal loses nothing (CR 608.2b), while the gain, which does not use it, is
 /// still made when the resolution goes on without it (a mode of a modal spell whose other target is legal); an ability with that
@@ -6931,6 +6941,31 @@ fn becomes_creature_with_protection(g: &mut dyn Game, item: &StackItem, form: &C
             g.add_effect(me, me, EffectKind::AddAbility(ability), Duration::Indefinite);
         }
         g.add_effect(me, me, EffectKind::SetPt(form.power, form.toughness), Duration::Indefinite);
+    });
+}
+
+/// "Until end of turn, [these permanents] become 4/4 red Dragon creatures" with `keywords`, and nothing about being "still" what they
+/// were (CR 205.1a, 611.2a, 613.1d-f): Creature replaces their card types, so a planeswalker is none until the turn ends, its
+/// planeswalker types go with the type, their creature types give way to Dragon, and red replaces their colors; names, supertypes,
+/// abilities and counters stay, so loyalty abilities can still be activated and damage removes no loyalty. "Dragon" and "red" are read
+/// through the source's words (CR 612.2). One instruction. Sarkhan, the Dragonspeaker and Sarkhan the Masterless print it.
+pub fn become_only_red_dragon_creatures_4_4_until_end_of_turn(g: &mut dyn Game, item: &StackItem, permanents: &[ObjectId], keywords: Keywords) {
+    let words = g.words(item.object);
+    let colors = ColorSet::of(words.color(Color::Red));
+    let dragon = words.subtype(Subtype::Dragon);
+    instruction(g, |g| {
+        for &permanent in permanents {
+            for kind in [
+                EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])),
+                EffectKind::LoseAllCreatureTypes,
+                EffectKind::AddSubtype(dragon),
+                EffectKind::SetColors(colors),
+                EffectKind::AddKeywords(keywords),
+                EffectKind::SetPt(4, 4),
+            ] {
+                g.add_effect(item.object, permanent, kind, Duration::EndOfTurn);
+            }
+        }
     });
 }
 
