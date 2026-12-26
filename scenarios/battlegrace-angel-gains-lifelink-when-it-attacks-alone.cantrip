@@ -1,0 +1,38 @@
+# Flying, exalted and "whenever a creature you control attacks alone, it gains lifelink until end of turn" (CR 702.15a): Battlegrace
+# Angel (4/4) attacks alone as a 5/5 lifelink flyer, so Bot2 takes 5 (20 to 15) and Bot1 gains 5 (20 to 25). Plains, Black Lotus (white)
+# and Mox Pearl pay {3}{W}{W}.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Battlegrace Angel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlegrace Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Battlegrace Angel > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Battlegrace Angel.Power = 5
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 15

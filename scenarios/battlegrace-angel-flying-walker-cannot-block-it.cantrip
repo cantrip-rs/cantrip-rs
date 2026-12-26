@@ -1,0 +1,46 @@
+# Flying (CR 702.9b): Battlegrace Angel attacks alone on turn 3 as a 5/5 lifelink flyer (exalted, and "whenever a creature you control attacks
+# alone, it gains lifelink"). Bot2's Phyrexian Walker (0/3, no flying) cannot block it, so the block is refused and Bot2 takes 5 (20 to 15)
+# while Bot1 gains 5 (20 to 25). Plains, Black Lotus (white) and Mox Pearl pay {3}{W}{W}.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Battlegrace Angel
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlegrace Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Battlegrace Angel > Bot2)
+! Bot2.Block(Phyrexian Walker > Battlegrace Angel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Battlegrace Angel.Power = 5
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 15
