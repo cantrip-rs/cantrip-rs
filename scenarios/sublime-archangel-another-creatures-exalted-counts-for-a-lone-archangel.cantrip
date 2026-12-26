@@ -1,0 +1,51 @@
+# "Exalted" (CR 702.83a, 506.5) and "Other creatures you control have exalted" (CR 613.1f): Sublime Archangel is cast on turn 1 with Black Lotus
+# (white) and a Plains. On turn 3 Grizzly Bears (granted exalted) enters, then the Archangel attacks alone. Its own exalted and the Bears' each
+# trigger, so it gets +2/+2 and is 6/5, and Bot2 goes from 20 to 14.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sublime Archangel
+Grizzly Bears
+Forest
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sublime Archangel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sublime Archangel.Power = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sublime Archangel > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Sublime Archangel.Power = 6
+? Bot1.Battlefield.Sublime Archangel.Toughness = 5
+
+[Expect]
+Bot2.Life = 14

@@ -1,0 +1,47 @@
+# "Exalted" (CR 702.83a, 506.5): exalted only triggers when a creature attacks alone. Sublime Archangel (4/3) and Grizzly Bears (2/2) attack
+# together on turn 5, so no exalted triggers and the Archangel stays 4/3. Bot2 takes 6, from 20 to 14.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sublime Archangel
+Grizzly Bears
+Forest
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sublime Archangel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sublime Archangel > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Sublime Archangel.Power = 4
+? Bot1.Battlefield.Sublime Archangel.Toughness = 3
+
+[Expect]
+Bot2.Life = 14
