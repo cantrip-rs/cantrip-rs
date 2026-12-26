@@ -1,0 +1,38 @@
+# Coral Reef's second ability: {U}, tap an untapped blue creature you control, remove a polyp counter: put a +0/+1 counter on
+# target creature. Bot1 casts Merfolk Looter (blue, summoning sick, but its cost taps it without {T}) on Turn 5 and taps it to
+# put a +0/+1 counter on it: toughness 1 becomes 2, and one polyp counter is removed from Coral Reef (four to three).
+
+[Bot1 Deck]
+Island
+Island
+Coral Reef
+Merfolk Looter
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coral Reef.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merfolk Looter.Types = Creature
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Coral Reef.Activate(Bot1.Battlefield.Merfolk Looter; Ability: {U})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merfolk Looter.Toughness = 2
+? Bot1.Battlefield.Merfolk Looter.Counters.Plus0Plus1 = 1
+? Bot1.Battlefield.Coral Reef.Counters.Polyp = 3
