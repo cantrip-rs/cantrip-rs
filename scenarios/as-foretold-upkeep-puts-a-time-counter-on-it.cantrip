@@ -1,0 +1,52 @@
+# As Foretold: "At the beginning of your upkeep, put a time counter on this enchantment" (CR 122.1, 603.2). As Foretold is cast on
+# turn 3 with three Moxen; the first upkeep after it (turn 5) puts one time counter on it, and the trigger has resolved before the
+# main phase. Turn 3's draw is Llanowar Elves, so nothing else changes the count.
+
+[Bot1 Deck]
+As Foretold
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Island
+Forest
+Llanowar Elves
+Llanowar Elves
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.As Foretold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.As Foretold.Counters.Time = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.As Foretold.Counters.Time = 1
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.As Foretold.Counters.Time = 1
+Bot1.Battlefield.As Foretold.Types = Enchantment
