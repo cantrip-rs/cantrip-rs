@@ -1,0 +1,32 @@
+# Might of Murasa cast with its kicker {2}{G}, five mana in all, on Bot1's Phyrexian Walker 0/3: it gets +5/+5, not +3/+3 and
+# +5/+5, and is a 5/8. On turn 2 it is 0/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Might of Murasa
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Might of Murasa.Cast(Kicked: 1; Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = 5
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 8
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
