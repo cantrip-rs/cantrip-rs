@@ -1,0 +1,12 @@
+{
+  "name": "Caprichrome",
+  "manaCost": "{3}{W}",
+  "type": "Artifact Creature — Goat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nVigilance\nDevour artifact 1 (As this creature enters, you may sacrifice any number of artifacts. It enters with that many +1/+1 counters on it.)",
+  "keywords": [
+    "Flash",
+    "Vigilance"
+  ]
+}
