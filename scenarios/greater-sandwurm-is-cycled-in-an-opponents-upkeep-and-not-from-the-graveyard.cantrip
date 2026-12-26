@@ -1,0 +1,39 @@
+# Cycling (CR 702.29a) is an activated ability: Greater Sandwurm, a creature card, is cycled for {2} in Bot2's upkeep. The
+# discard is a cost, so the card is in the graveyard with the ability still on the stack, and from the graveyard cycling is
+# refused.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Greater Sandwurm
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Greater Sandwurm.Activate
+? Turn = 2
+? Step = Upkeep
+? Stack.Count = 1
+? Bot1.Mana =
+? Bot1.Graveyard = Greater Sandwurm
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Graveyard.Greater Sandwurm.Activate(Ability: Cycling)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Greater Sandwurm

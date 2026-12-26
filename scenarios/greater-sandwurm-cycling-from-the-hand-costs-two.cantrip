@@ -1,0 +1,25 @@
+# Greater Sandwurm's cycling {2} (CR 702.29a): one Forest is refused on turn 1; two Forests pay it on turn 3, and one card is drawn.
+[Bot1 Deck]
+Forest
+Greater Sandwurm
+Forest x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Greater Sandwurm.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Greater Sandwurm.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Greater Sandwurm
+Bot1.Hand.Count = 6
