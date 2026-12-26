@@ -1,0 +1,61 @@
+# 0 makes two 2/2 black and green Wolves. When one dies a loyalty counter goes on each Garruk Bot1 controls: 5 -> 6, and 3 -> 4 on Garruk
+# Wildspeaker; Gideon Jura keeps his 6 and Bot2's Garruk Wildspeaker his 3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Cursed Huntsman
+Garruk Wildspeaker
+Gideon Jura
+Shock
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Garruk Wildspeaker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Garruk, Cursed Huntsman.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Garruk Wildspeaker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gideon Jura.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk, Cursed Huntsman.Activate(Ability: Create two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Garruk, Cursed Huntsman.Counters.Loyalty = 5
+? Bot1.Battlefield.Wolf Token#3 = (absent)
+? Bot1.Battlefield.Wolf Token#1.Power = 2
+? Bot1.Battlefield.Wolf Token#1.Toughness = 2
+? Bot1.Battlefield.Wolf Token#2.Colors = Black; Green
+[T2 Bot2.Main1]
+Bot2.Hand.Garruk Wildspeaker.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Wolf Token#1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon Jura.Counters.Loyalty = 6
+? Bot2.Battlefield.Garruk Wildspeaker.Counters.Loyalty = 3
+
+[Expect]
+Bot1.Battlefield.Garruk, Cursed Huntsman.Counters.Loyalty = 6
+Bot1.Battlefield.Garruk Wildspeaker.Counters.Loyalty = 4
