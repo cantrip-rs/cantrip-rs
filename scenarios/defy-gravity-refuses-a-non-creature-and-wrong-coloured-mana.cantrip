@@ -1,0 +1,40 @@
+# Defy Gravity, {U}: with only Mox Ruby (no blue) it is not offered against Bot2's Memnite (wrong colour, CR 601.2f-h). Mox Sapphire is cast
+# then, and Defy Gravity is still refused against Bot2's Island, which is not a creature (target filter, CR 115.1). Bot1's own Memnite is a
+# legal target: it gains flying, and Bot2's doesn't.
+
+[Bot1 Deck]
+Defy Gravity
+Mox Sapphire
+Mox Ruby
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Defy Gravity.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Defy Gravity.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Defy Gravity.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite; Island
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Defy Gravity
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot2.Battlefield.Memnite.Keywords = (absent)
