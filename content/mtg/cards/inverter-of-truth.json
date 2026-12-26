@@ -1,0 +1,11 @@
+{
+  "name": "Inverter of Truth",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Eldrazi",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Devoid (This card has no color.)\nFlying\nWhen this creature enters, exile all cards from your library face down, then shuffle all cards from your graveyard into your library.",
+  "keywords": [
+    "Flying"
+  ]
+}
