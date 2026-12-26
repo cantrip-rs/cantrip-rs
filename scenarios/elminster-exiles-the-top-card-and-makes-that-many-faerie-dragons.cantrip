@@ -1,0 +1,40 @@
+# -3: Hill Giant, mana value 4, is exiled from the top of the library, and Bot1 gets four 1/1 blue Faerie Dragons with flying. Loyalty 5 -> 2.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elminster
+Island
+Island
+Island
+Hill Giant
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Elminster.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elminster.Activate(Ability: Exile the top card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Hill Giant
+Bot1.Battlefield = Elminster; Faerie Dragon Token; Faerie Dragon Token; Faerie Dragon Token; Faerie Dragon Token; Omniscience
+Bot1.Battlefield.Faerie Dragon Token#1.Power = 1
+Bot1.Battlefield.Faerie Dragon Token#1.Toughness = 1
+Bot1.Battlefield.Faerie Dragon Token#4.Colors = Blue
+Bot1.Battlefield.Faerie Dragon Token#4.Keywords = Flying
+Bot1.Battlefield.Elminster.Counters.Loyalty = 2

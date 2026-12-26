@@ -1,0 +1,55 @@
+# +2 on turn 3 scries 2, and no instant or sorcery spell is cast that turn. On turn 5 Divination ({2}{U}) costs its whole price again and is refused
+# with one Island's mana.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elminster
+Oblivion Ring
+Divination
+Island
+Forest
+Forest
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Elminster.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Oblivion Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Omniscience)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Elminster.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest; Forest)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Divination.Cast(Mana: short)
+
+[Expect]
+Bot1.Mana = {U}
+Bot1.Battlefield.Elminster.Counters.Loyalty = 7

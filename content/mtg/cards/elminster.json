@@ -1,0 +1,7 @@
+{
+  "name": "Elminster",
+  "manaCost": "{3}{W}{U}",
+  "type": "Legendary Planeswalker — Elminster",
+  "loyalty": 5,
+  "oracleText": "Whenever you scry, the next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of cards looked at while scrying this way.\n+2: Draw a card, then scry 2.\n−3: Exile the top card of your library. Create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to that card's mana value.\nElminster can be your commander."
+}
