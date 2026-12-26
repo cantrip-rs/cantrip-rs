@@ -1,0 +1,86 @@
+# Ember Swallower ({2}{R}{R}) is cast on turn 1 for Mox Ruby (red), Mountain (red), Mox Jet and Mox Pearl. On turn 7 its
+# Monstrosity 3 ({5}{R}{R}) is paid exactly with Mox Ruby and the Mountain for the red and four more sources, leaving
+# Island#3 untapped. The Swallower gets three +1/+1 counters and becomes monstrous (7/8). Its trigger, "each player sacrifices
+# three lands of their choice" (CR 701.21a, 101.4): Bot1, the active player, keeps the Mountain and sacrifices Island#1 to
+# Island#3. Bot2 controls exactly three lands, so it sacrifices all of them and is not asked to choose.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Ember Swallower
+Mountain
+Island x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ember Swallower.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ember Swallower.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Ember Swallower.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ember Swallower.Monstrous = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1; Island#2; Island#3)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Ember Swallower.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ember Swallower.Monstrous = true
+Bot1.Battlefield.Ember Swallower.Power = 7
+Bot1.Battlefield.Ember Swallower.Toughness = 8
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield = Ember Swallower; Mox Ruby; Mox Jet; Mox Pearl; Mox Sapphire; Mountain
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Ember Swallower",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "{5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, each player sacrifices three lands of their choice."
+}

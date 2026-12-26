@@ -4805,7 +4805,8 @@ pub fn choose_to_discard_a_card_or_lose_life(
 }
 
 /// "Each player sacrifices `N` land[s] of their choice" (CR 701.21a, 101.4): as `each_player_sacrifices_creatures`, for lands. Akki
-/// Blizzard-Herder and Hurloon Shaman print it, on dying. A player with fewer than `N` lands sacrifices them all.
+/// Blizzard-Herder and Hurloon Shaman print it, on dying, and Ember Swallower as it becomes monstrous. A player with fewer than `N`
+/// lands sacrifices them all.
 pub fn each_player_sacrifices_lands<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::each_player_sacrifices(g, item.object, u32::from(N), |q, id| q.chars(id).is(CardType::Land))?;
     Ok(())
