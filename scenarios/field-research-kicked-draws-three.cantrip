@@ -1,0 +1,54 @@
+# Field Research cast with its kicker {2}{U}, six mana in all. Bot1 draws Phyrexian Walker, Memnite and Plains, three cards
+# and not two or five, so an Island is on top of its library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Field Research
+Island
+Island
+Ornithopter
+Phyrexian Walker
+Memnite
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Wall of Ice
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wall of Ice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Field Research.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Field Research; Black Lotus
+Bot1.Hand.Count = 6
+Bot1.Library.Top = Island

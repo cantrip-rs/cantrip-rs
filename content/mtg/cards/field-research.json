@@ -1,0 +1,6 @@
+{
+  "name": "Field Research",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)\nDraw two cards. If this spell was kicked, draw three cards instead."
+}

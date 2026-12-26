@@ -1,0 +1,38 @@
+# Field Research {2}{U} with six mana but one blue, and its kicker is {2}{U}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, Bot1 draws the Phyrexian Walker and the Memnite, and the Plains stays on top of the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet x2
+Mox Sapphire
+Field Research
+Island x2
+Phyrexian Walker
+Memnite
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Field Research.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Field Research.Cast
+Bot1.Pass
+? Bot1.Mana = {B}{B}{B}
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Island; Island; Memnite; Phyrexian Walker
+Bot1.Library.Top = Plains
