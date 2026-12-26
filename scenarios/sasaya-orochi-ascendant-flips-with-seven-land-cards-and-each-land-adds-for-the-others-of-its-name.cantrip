@@ -1,0 +1,69 @@
+# "Reveal your hand: If you have seven or more land cards in your hand, flip Sasaya": with six lands and Memnite, seven cards, it
+# stays on turn 5, and with seven lands on turn 7 it flips (CR 608.2c). Sasaya's Essence, a legendary enchantment, green with mana value 3
+# (CR 710.1b-c), is a triggered mana ability (CR 605.1b): with one Forest beside Bot2's a tapped Forest makes only {G}; with two it makes
+# {G}{G} with nothing on the stack (CR 605.4a), and an Island of another name only {U}. Bot2's Forests add nothing for
+# either player.
+
+[Bot1 Deck]
+Black Lotus
+Sasaya, Orochi Ascendant
+Forest x3
+Island
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sasaya, Orochi Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Sasaya, Orochi Ascendant.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+? Bot1.Battlefield.Sasaya, Orochi Ascendant.Flipped = (absent)
+? Bot1.Battlefield.Sasaya, Orochi Ascendant.Power = 2
+Bot1.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Sasaya, Orochi Ascendant.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 7
+? Bot1.Battlefield.Sasaya's Essence.Flipped = true
+? Bot1.Battlefield.Sasaya's Essence.Types = Enchantment
+? Bot1.Battlefield.Sasaya's Essence.Supertypes = Legendary
+? Bot1.Battlefield.Sasaya's Essence.Colors = Green
+? Bot1.Battlefield.Sasaya's Essence.ManaValue = 3
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}
+? Stack.Count = 0
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {G}
+? Bot1.Mana = {G}{G}
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {U}{G}{G}
+
+[Expect]
+Bot1.Battlefield.Sasaya's Essence.Flipped = true

@@ -1,0 +1,56 @@
+# Akki Lavarunner flips on T7 (Bot2 to 19). On T8 Bot2 has a Mountain for {R} and tries to Lightning Bolt Tok-Tok, Volcano Born,
+# which has protection from red (CR 702.16a, 702.16b): it cannot be the target of a red spell, so the cast is refused.
+
+[Bot1 Deck]
+Akki Lavarunner
+Mountain x12
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akki Lavarunner.Cast
+Bot1.Attack(Akki Lavarunner > Bot2)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tok-Tok, Volcano Born)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Tok-Tok, Volcano Born.Flipped = true

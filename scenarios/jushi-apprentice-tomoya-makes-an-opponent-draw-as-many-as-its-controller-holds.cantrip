@@ -1,0 +1,64 @@
+# Two Ancestral Recalls bring Bot1 to eight cards on turn 3, and Jushi Apprentice's draw makes nine: it flips into Tomoya. On turn 5 Bot1 holds
+# seven cards and has Tomoya's ability target Bot2, who also holds seven: X is the number in Bot1's hand (CR 109.5), and Bot2 draws.
+
+[Bot1 Deck]
+Black Lotus x2
+Jushi Apprentice
+Ancestral Recall x2
+Mox Sapphire
+Island x9
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jushi Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Jushi Apprentice.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 9
+? Bot1.Battlefield.Tomoya the Revealer.Flipped = true
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Hand.Count = 7
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Tomoya the Revealer.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 14

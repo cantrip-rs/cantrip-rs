@@ -263,7 +263,7 @@ pub fn rules_words(card: &CardDef, cards: &CardTable) -> WordSet {
 
 /// The names in `card`'s text that a text-changing effect never changes (CR 612.2, which changes words used as color words,
 /// basic land types or creature types, and the 2004-10-04 Sleight of Mind ruling: "You can't Sleight proper nouns"): the
-/// name of the card and of each of its faces (a back face, an adventure, an omen, a prepare spell, split halves), each
+/// name of the card and of each of its faces (a back face, a flipped half, an adventure, an omen, a prepare spell, split halves), each
 /// with its short form before a comma ("Hades" for Hades, Sorcerer of Eld), and every name its faces' text gives - a card
 /// or token "named [name]", a token made by name ("create Scion of the Deep, a legendary 8/8 ... token"), and a Role
 /// token by its Role (CR 111.10j-r: "a Young Hero Role token", "a Sorcerer Role token", where "Sorcerer" is the Role's
@@ -271,7 +271,7 @@ pub fn rules_words(card: &CardDef, cards: &CardTable) -> WordSet {
 /// names is a card or a token the game has. Read only where a text change is in effect, never on a printed text.
 pub fn names(card: &CardDef, cards: &CardTable) -> Vec<String> {
     let mut faces = vec![card];
-    faces.extend(card.back.into_iter().chain(card.adventure).chain(card.omen).chain(card.prepare));
+    faces.extend(card.back.into_iter().chain(card.flip).chain(card.adventure).chain(card.omen).chain(card.prepare));
     if let Some((left, right)) = card.split {
         faces.extend([left, right]);
     }

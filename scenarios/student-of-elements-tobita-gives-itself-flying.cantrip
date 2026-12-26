@@ -1,0 +1,55 @@
+# Student of Elements gets flying from Fleeting Flight on T5 (until end of turn) and flips into Tobita, Master of Winds, carrying its
+# +1/+1 counter (4/4). On T7, after Fleeting Flight has ended, Tobita still has flying from its own static ("Creatures you control
+# have flying", CR 613.1f, 702.9), so Keywords shows Flying (CR 613.1f).
+
+
+[Bot1 Deck]
+Student of Elements
+Fleeting Flight
+Plains
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Student of Elements.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fleeting Flight.Cast(Bot1.Battlefield.Student of Elements)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tobita, Master of Winds.Flipped = true
+Bot1.Battlefield.Tobita, Master of Winds.Power = 4
+Bot1.Battlefield.Tobita, Master of Winds.Keywords = Flying

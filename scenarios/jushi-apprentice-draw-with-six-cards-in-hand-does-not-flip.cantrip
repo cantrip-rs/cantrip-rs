@@ -1,0 +1,36 @@
+# Jushi Apprentice: "{2}{U}, {T}: Draw a card. If you have nine or more cards in hand, flip this creature." With six cards in hand after
+# the draw, the creature taps and draws but stays a 1/2 (CR 710.4).
+
+[Bot1 Deck]
+Jushi Apprentice
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jushi Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Jushi Apprentice.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Jushi Apprentice.Tapped = true
+Bot1.Battlefield.Jushi Apprentice.Power = 1
+Bot1.Battlefield.Jushi Apprentice.Toughness = 2

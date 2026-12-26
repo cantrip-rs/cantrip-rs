@@ -1,0 +1,75 @@
+# Kuon flips at the end step when three creatures died this turn; then each player's upkeep sacrifices a creature.
+[Bot1 Deck]
+Black Lotus
+Kuon, Ogre Ascendant
+Mountain x3
+Lightning Bolt x2
+Lightning Bolt
+Ornithopter
+Mountain x20
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x4
+Island
+Merfolk Looter
+Island x19
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kuon, Ogre Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk Looter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Kuon's Essence.Flipped = true
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Merfolk Looter = (absent)
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Phyrexian Walker = (absent)

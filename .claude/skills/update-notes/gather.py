@@ -26,7 +26,7 @@ def git(*args: str) -> str:
 
 def card_names(rev: str, path: str) -> list[str]:
     card = json.loads(git("show", f"{rev}:{path}"))
-    back = card.get("backFace", {}).get("name")
+    back = (card.get("backFace") or card.get("flip") or {}).get("name")
     return [f"{card['name']} // {back}" if back else card["name"]]
 
 

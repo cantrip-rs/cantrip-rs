@@ -1,0 +1,126 @@
+# Shidako, Broodmistress (flipped Orochi Eggwatcher): "{G}, Sacrifice a creature: Target creature gets +3/+3 until end of turn." (CR 602.2b, 701.21, 710.1b)
+# The same timeline as orochi-eggwatcher-flips-at-the-tenth-creature: nine Snakes by T23 and the flip. On T25 Bot1 pays {G} and sacrifices one
+# Snake to pump Shidako, which is 3/3 + 3/3 = 6/6 until the end of the turn. It pays
+# again for Bot2's Ornithopter, 3/5: the target is any creature.
+
+[Bot1 Deck]
+Orochi Eggwatcher
+Forest x30
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Orochi Eggwatcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T21 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T23 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T25 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Shidako, Broodmistress.Activate(Bot1.Battlefield.Shidako, Broodmistress; Sacrifice: Snake Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shidako, Broodmistress.Flipped = true
+? Bot1.Battlefield.Shidako, Broodmistress.Power = 6
+? Bot1.Battlefield.Shidako, Broodmistress.Toughness = 6
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Shidako, Broodmistress.Activate(Bot2.Battlefield.Ornithopter; Sacrifice: Snake Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 3
+? Bot2.Battlefield.Ornithopter.Toughness = 5
+[T26 Bot2.Main1]
+
+[Expect]
+Turn = 26
+Bot1.Battlefield.Shidako, Broodmistress.Power = 3
+Bot1.Battlefield.Shidako, Broodmistress.Toughness = 3
+Bot2.Battlefield.Ornithopter.Power = 0

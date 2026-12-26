@@ -576,7 +576,7 @@ pub fn printed(def: &CardDef) -> ObjectView {
         produces_mana: def.abilities.iter().any(|a| matches!(a, AbilityDef::Activated(d) if d.is_mana_ability())),
         starting_counter: def.loyalty.map(i32::from),
         station_pt: cantrip_oracle::station_pt(def.name).unwrap_or_default().to_string(),
-        other_face: def.back.map(|back| Box::new(printed(back))),
+        other_face: def.back.or(def.flip).map(|back| Box::new(printed(back))),
         halves: def.split.map_or_else(Vec::new, |(left, right)| vec![printed(left), printed(right)]),
         inset_spell: inset_spell(def),
         prepare_spell: prepare_spell(def),
@@ -1912,7 +1912,7 @@ impl<'a> Projector<'a> {
             }) } || obj.card_copy,
             // A copy's exception may state its loyalty (CR 707.9b: "has starting loyalty X").
             starting_counter: if on_battlefield { None } else { obj.copiable().and_then(|c| c.stated_loyalty()).or(def.loyalty).map(i32::from) },
-            other_face: def.back.map(|back| Box::new(printed(back))),
+            other_face: def.back.or(def.flip).map(|back| Box::new(printed(back))),
             // A split card as it is printed, its halves side by side (CR 709.1). On the stack a half cast alone is that half
             // only, whose definition has no halves (CR 709.3b), and a fused split spell is both (CR 702.102b).
             halves: def.split.map_or_else(Vec::new, |(left, right)| vec![printed(left), printed(right)]),

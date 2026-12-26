@@ -75,6 +75,9 @@ pub const TAP_GIVER: Cost = part(&crate::pay::given::TAP_GIVER, 1);
 /// "Discard your hand" (CR 701.9): a part of its own (`pay::chosen::DISCARD_HAND`).
 pub const DISCARD_HAND: Cost = part(&crate::pay::chosen::DISCARD_HAND, 1);
 
+/// "Reveal your hand" (CR 701.20a): a part of its own (`pay::chosen::REVEAL_HAND`). Sasaya, Orochi Ascendant's.
+pub const REVEAL_HAND: Cost = part(&crate::pay::chosen::REVEAL_HAND, 1);
+
 /// "Remove a counter from this permanent", of any kind: a part of its own (`pay::source::REMOVE_A_COUNTER`).
 pub const REMOVE_A_COUNTER: Cost = part(&crate::pay::source::REMOVE_A_COUNTER, 1);
 

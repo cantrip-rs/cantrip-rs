@@ -1,0 +1,67 @@
+# Jushi Apprentice draws to nine cards in hand on T11 and flips to Tomoya the Revealer (2/3). Bot1 discards to seven at the end of T11
+# (CR 514.1). On T15 Tomoya's "{3}{U}{U}, {T}" taps five Islands and draws X cards, X being the seven cards in Bot1's hand as it
+# resolves (CR 710.4, 608.2h). The creature is tapped on T11 and untaps on T13.
+
+[Bot1 Deck]
+Jushi Apprentice
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jushi Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Jushi Apprentice.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 9
+? Bot1.Battlefield.Tomoya the Revealer.Flipped = true
+[T13 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Hand.Count = 7
+? Bot1.Battlefield.Tomoya the Revealer.Tapped = false
+Bot1.Battlefield.Tomoya the Revealer.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tomoya the Revealer.Flipped = true
+Bot1.Battlefield.Tomoya the Revealer.Power = 2
+Bot1.Battlefield.Tomoya the Revealer.Toughness = 3
+Bot1.Battlefield.Tomoya the Revealer.Tapped = true
+Bot1.Hand.Count = 14

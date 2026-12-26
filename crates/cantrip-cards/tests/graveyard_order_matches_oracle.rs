@@ -48,7 +48,7 @@ fn reads_order(sentence: &str) -> bool {
 
 fn texts(card: &CardDef) -> Vec<&'static str> {
     let mut all = vec![card.text];
-    for face in [card.back, card.adventure, card.omen, card.split.map(|(l, _)| l), card.split.map(|(_, r)| r)].into_iter().flatten() {
+    for face in [card.back, card.flip, card.adventure, card.omen, card.split.map(|(l, _)| l), card.split.map(|(_, r)| r)].into_iter().flatten() {
         all.push(face.text);
     }
     all

@@ -42,6 +42,7 @@ const KEYWORD_TOKENS: [(&str, &str); 5] = [
 fn texts(card: &'static CardDef, extras: &[&'static CardDef]) -> String {
     let mut all: Vec<&str> = vec![card.text];
     all.extend(card.back.map(|b| b.text));
+    all.extend(card.flip.map(|b| b.text));
     all.extend(card.adventure.map(|a| a.text));
     all.extend(card.omen.map(|o| o.text));
     all.extend(card.prepare.map(|p| p.text));

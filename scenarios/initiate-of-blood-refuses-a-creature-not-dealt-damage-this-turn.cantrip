@@ -1,0 +1,46 @@
+# Initiate of Blood's ability targets only a creature that was dealt damage this turn, so activating it on an undamaged Phyrexian
+# Walker is refused and Initiate stays untapped and face up.
+
+[Bot1 Deck]
+Initiate of Blood
+Mountain x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Initiate of Blood.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Initiate of Blood.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 0
+Bot1.Battlefield.Initiate of Blood.Flipped = (absent)
+Bot1.Battlefield.Initiate of Blood.Power = 2

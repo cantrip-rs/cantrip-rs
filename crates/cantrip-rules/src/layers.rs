@@ -925,7 +925,7 @@ impl ObjCtx<'_> {
             chars.colors = colors;
         }
         if !self.sources.is_empty() {
-            merged_abilities(cards, self.sources, self.copy.map_or(CdaExclusions::NONE, Copiable::merged_excluded_cdas), &mut chars);
+            merged_abilities(cards, self.sources, self.obj.flipped, self.copy.map_or(CdaExclusions::NONE, Copiable::merged_excluded_cdas), &mut chars);
         }
         chars
     }
@@ -949,11 +949,12 @@ fn aura_judged(cards: &CardTable, obj: &Obj, judged_as: Option<CardId>) -> Optio
 /// and every ability of each of its other components, `sources` - each instance its own (CR 113.2c), as many as an object
 /// holds (`MAX_ABILITIES`): the abilities its text lists, its keywords (toxic adding up, CR 702.164c), its protections and
 /// hexproofs from qualities. A characteristic-defining ability among them defines what it defines (CR 604.3, 613.3: the
-/// release notes' Boneyard Mycodrax), as a static ability of the permanent's (`texts`); changeling is applied again.
-fn merged_abilities(cards: &CardTable, sources: &[Copiable], excluded: CdaExclusions, chars: &mut Chars) {
+/// release notes' Boneyard Mycodrax), as a static ability of the permanent's (`texts`); changeling is applied again. A flip card
+/// among them gives its flipped half's while the permanent is flipped (CR 731.2h).
+fn merged_abilities(cards: &CardTable, sources: &[Copiable], flipped: bool, excluded: CdaExclusions, chars: &mut Chars) {
     let mut n = chars.abilities.iter().take_while(|a| a.is_some()).count();
     for values in sources {
-        let mut other = initial(cards, values.card, Some(values));
+        let mut other = initial(cards, cards.half_up(values.card, flipped), Some(values));
         if excluded.contains(CdaExclusions::TYPES) {
             other.keywords.0 &= !Keywords::of(&[Keyword::Changeling]).0;
         }
@@ -999,6 +1000,8 @@ fn object<'a>(cards: &CardTable, state: &'a GameState, id: ObjectId) -> Object<'
         (None, None, Some(c)) if !obj.own_faces(c) => c.card,
         (None, None, _) => cards.face(obj.card, obj.transformed),
     };
+    // Of a flip card, the half that is up (CR 710.1b-c): never for a card judged as the spell it would be, which is not flipped.
+    let card = cards.half_up(card, obj.flipped && judged_as.is_none());
     let def = cards.get(card);
     // A Room on the battlefield (CR 709.5): the name, mana cost and abilities of its unlocked doors alone, which no
     // card-only cache can hold, as they are the object's. In every other zone the card has both halves (CR 709.4).
@@ -1028,7 +1031,7 @@ fn object<'a>(cards: &CardTable, state: &'a GameState, id: ObjectId) -> Object<'
     // P/T counters also modify creature cards in other zones (CR 122.1a). A hypothetical spell is a new object, not
     // the card whose counters these are; departed objects use their last-known characteristics above.
     let has_counters = judged_as.is_none() && obj.became.is_none() && obj.has_counters();
-    let has_own = !def.statics.is_empty() || sources.iter().any(|v| !cards.get(v.card).statics.is_empty());
+    let has_own = !def.statics.is_empty() || sources.iter().any(|v| !cards.get(cards.half_up(v.card, obj.flipped)).statics.is_empty());
     // `statics_seen` is set by hone counters as well (CR 122.1j), which need no card with a static ability.
     let (any_sources, has_hone) = if state.statics_seen {
         let found = static_sources(cards, state);
@@ -1751,6 +1754,7 @@ fn values_colors(cards: &CardTable, state: &GameState, id: ObjectId, values: Opt
         Some(c) if !obj.own_faces(c) => c.card,
         _ => cards.face(obj.card, obj.transformed),
     };
+    let card = cards.half_up(card, obj.flipped);
     let mut chars = initial(cards, card, values);
     if cards.get(card).is_room() && obj.zone.is(ZoneKind::Battlefield) {
         doors(cards, card, obj.marks.doors, values, &mut chars);

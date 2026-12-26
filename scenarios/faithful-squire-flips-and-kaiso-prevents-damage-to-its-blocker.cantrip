@@ -1,0 +1,75 @@
+# Two Spirit spells of Bot1's put two ki counters on Faithful Squire, and at Bot1's end step it flips into Kaiso, Memory of Loyalty, a
+# 3/4 flier with the counters still on it (CR 710.1b). On turn 4 Bot2's Wandering Ones attacks and Kaiso blocks it; Bot1 removes a ki
+# counter to prevent all damage that would be dealt to Kaiso this turn (CR 615.1), so Kaiso takes no damage and the 1/1 dies to it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Faithful Squire
+Wandering Ones
+Will-o'-the-Wisp
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Wandering Ones
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Faithful Squire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faithful Squire.Counters.Ki = 2
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Kaiso, Memory of Loyalty.Flipped = true
+? Bot1.Battlefield.Kaiso, Memory of Loyalty.Power = 3
+? Bot1.Battlefield.Kaiso, Memory of Loyalty.Toughness = 4
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wandering Ones > Bot1)
+Bot1.Block(Kaiso, Memory of Loyalty > Wandering Ones)
+Bot1.Battlefield.Kaiso, Memory of Loyalty.Activate(Bot1.Battlefield.Kaiso, Memory of Loyalty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Kaiso, Memory of Loyalty.Damage = 0
+? Bot1.Battlefield.Kaiso, Memory of Loyalty.Counters.Ki = 1
+
+[Expect]
+Bot1.Battlefield.Kaiso, Memory of Loyalty.Flipped = true
+Bot1.Battlefield.Kaiso, Memory of Loyalty.Counters.Ki = 1
+Bot2.Graveyard = Wandering Ones

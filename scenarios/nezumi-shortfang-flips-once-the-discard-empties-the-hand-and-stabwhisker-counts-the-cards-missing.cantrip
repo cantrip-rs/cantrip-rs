@@ -1,0 +1,86 @@
+# Nezumi Shortfang's "Then if that player has no cards in hand, flip this creature" (CR 608.2c, 710.4): Bot2, who emptied
+# their hand on turn 2, draws one card on turn 4 and discards it to the ability on turn 5, so the Shortfang flips. It is
+# Stabwhisker the Odious from then on (CR 710.1b-c): the other name, a legendary 3/3 Rat Shaman, still black with mana value
+# 2, still tapped, and without the Shortfang's ability. At Bot2's upkeeps it takes 1 life for each card fewer than three: 3
+# with none in hand, 2 with one, 1 with two and nothing with three or four. Bot1's own upkeeps with few cards cost nothing.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Nezumi Shortfang
+One with Nothing
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nezumi Shortfang.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nezumi Shortfang.Power = 1
+? Bot1.Battlefield.Nezumi Shortfang.Supertypes = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Nezumi Shortfang.Activate(Bot2; Mana: short)
+[T5 Bot1.Main1]
+? Bot2.Hand.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nezumi Shortfang.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Turn = 5
+? Bot2.Hand.Count = 0
+? Bot1.Battlefield.Nezumi Shortfang = (absent)
+? Bot1.Battlefield.Stabwhisker the Odious.Flipped = true
+? Bot1.Battlefield.Stabwhisker the Odious.Power = 3
+? Bot1.Battlefield.Stabwhisker the Odious.Toughness = 3
+? Bot1.Battlefield.Stabwhisker the Odious.Supertypes = Legendary
+? Bot1.Battlefield.Stabwhisker the Odious.Subtypes = Rat; Shaman
+? Bot1.Battlefield.Stabwhisker the Odious.Colors = Black
+? Bot1.Battlefield.Stabwhisker the Odious.ManaValue = 2
+? Bot1.Battlefield.Stabwhisker the Odious.Tapped = true
+[T6 Bot2.Draw]
+? Bot2.Life = 17
+[T7 Bot1.Upkeep]
+Bot1.Hand.One with Nothing.Cast
+Bot1.Battlefield.Mox Jet.Activate
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 1
+! Bot1.Battlefield.Stabwhisker the Odious.Activate
+[T8 Bot2.Draw]
+? Bot2.Life = 15
+[T9 Bot1.Main1]
+? Bot1.Hand.Count = 2
+? Bot1.Life = 20
+[T10 Bot2.Draw]
+? Bot2.Life = 14
+[T14 Bot2.Main1]
+? Turn = 14
+? Bot2.Hand.Count = 5
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20

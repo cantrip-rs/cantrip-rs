@@ -1,0 +1,70 @@
+# Nezumi Graverobber's ability is on the stack twice. The second one resolves first, empties Bot3's graveyard and flips it. The first ability exists
+# apart from its source (CR 113.7a): it still exiles Bot2's Black Lotus, and its "flip" does nothing to Nighteyes, flipped already (CR 710.4).
+
+[Bot1 Deck]
+Black Lotus
+Nezumi Graverobber
+Mox Jet
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nezumi Graverobber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nezumi Graverobber.Activate(Bot2.Graveyard.Black Lotus)
+Bot1.Battlefield.Nezumi Graverobber.Activate(Bot3.Graveyard.Black Lotus)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Nighteyes the Desecrator.Flipped = true
+? Bot2.Graveyard = Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Nighteyes the Desecrator.Flipped = true
+Bot2.Graveyard =
+Bot3.Graveyard =
+Exile.Count = 2

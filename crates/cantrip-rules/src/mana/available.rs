@@ -2467,6 +2467,11 @@ fn triggered_mana(cx: &Cx, waiting: &[WaitingManaTrigger], statics: &std::cell::
             TriggeredMana::One(mana) => extra[mana as usize] += times,
             TriggeredMana::Several(mana, n) => extra[mana as usize] += times * u32::from(n),
             TriggeredMana::OneOfProduced => *produced += times,
+            TriggeredMana::CountOfProduced(count) => {
+                let given_text = crate::resolve::Given::worded(cx, cx.s().text_changed.then(|| (*source, words.words())));
+                let own: &dyn Query = if given_text.text.is_some() { &given_text } else { cx };
+                *produced += times * count(own, asker, event);
+            }
             TriggeredMana::ChosenColor => {
                 if let Some(color) = cx.s().chosen_color(cx.linked_to(asker)) {
                     extra[color.mana() as usize] += times;

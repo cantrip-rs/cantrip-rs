@@ -1,0 +1,67 @@
+# Cunning Bandit with two ki counters at Bot1's first end step: Bot1 may flip it and declines, so it stays the 2/2 Bandit with
+# both counters. The question comes again at the next end step, of Bot1's turn 5, and Bot1 accepts it then (CR 608.2d, 710.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Cunning Bandit
+Wandering Ones
+Will-o'-the-Wisp
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Wandering Ones
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cunning Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cunning Bandit.Counters.Ki = 2
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Cunning Bandit.Flipped = (absent)
+? Bot1.Battlefield.Cunning Bandit.Counters.Ki = 2
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Azamuki, Treachery Incarnate.Flipped = true
+? Bot1.Battlefield.Azamuki, Treachery Incarnate.Counters.Ki = 2
+
+[Expect]
+Bot1.Battlefield.Azamuki, Treachery Incarnate.Flipped = true
+Bot1.Battlefield.Azamuki, Treachery Incarnate.Counters.Ki = 2

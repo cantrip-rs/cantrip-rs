@@ -1,0 +1,48 @@
+# Jushi Apprentice: "{2}{U}, {T}: Draw a card. If you have nine or more cards in hand, flip this creature." Bot1 has seven cards before
+# the draw on T11 (one more Island is played on T7 than in the nine-card scenario), so the draw makes eight: that is not nine or more,
+# the creature taps and draws but stays a 1/2 (CR 710.4, 608.2c). This is the boundary between the six-card and nine-card scenarios.
+
+[Bot1 Deck]
+Jushi Apprentice
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jushi Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Jushi Apprentice.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Battlefield.Jushi Apprentice.Flipped = (absent)
+Bot1.Battlefield.Jushi Apprentice.Tapped = true
+Bot1.Battlefield.Jushi Apprentice.Power = 1
+Bot1.Battlefield.Jushi Apprentice.Toughness = 2

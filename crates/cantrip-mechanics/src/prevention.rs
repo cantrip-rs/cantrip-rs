@@ -41,6 +41,13 @@ pub fn damage_by_a_creature(q: &dyn Query, d: &DamageEvent) -> bool {
     (zone.is(ZoneKind::Battlefield) || zone.is(ZoneKind::PhasedOut)) && q.chars(d.source).is(CardType::Creature)
 }
 
+/// "Damage that would be dealt to creatures you control" (CR 615.1, 604.1), as a static ability's `PreventionDef::applies`: damage
+/// of any kind and from any source to a permanent that is a creature under the ability's controller's control as it would be dealt.
+/// Rune-Tail's Essence prints it.
+pub fn damage_to_creatures_you_control(q: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
+    matches!(d.target, Target::Object(id) if q.is_on_battlefield(id) && q.chars(id).is(CardType::Creature) && q.controller(id) == asker.controller)
+}
+
 fn dealt_by(_: &dyn Query, _: &Asker, source: ObjectId, d: &DamageEvent) -> bool {
     d.source == source
 }

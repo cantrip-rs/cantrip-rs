@@ -1,0 +1,54 @@
+# Rune-Tail, Kitsune Ascendant attacks with Holy Strength on it and flips when Bot1 goes from 27 life to exactly 30 before blocks. Rune-Tail's
+# Essence is no creature (CR 710.1b), so it is removed from combat (CR 506.4) and deals no damage, and Holy Strength, which can
+# enchant only a creature, goes to the graveyard (CR 704.5m). It is the same permanent: still tapped from attacking. Memnite, which
+# attacked beside it, still deals its 1.
+
+[Life]
+Bot1: 27
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Rune-Tail, Kitsune Ascendant
+Holy Strength
+Healing Salve
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rune-Tail, Kitsune Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Rune-Tail, Kitsune Ascendant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rune-Tail, Kitsune Ascendant.Power = 3
+Bot1.Attack(Rune-Tail, Kitsune Ascendant > Bot2; Memnite > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = Attackers
+? Bot1.Life = 30
+? Bot1.Battlefield.Rune-Tail's Essence.Tapped = true
+? Bot1.Battlefield.Holy Strength = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Rune-Tail's Essence.Flipped = true
+Bot1.Graveyard = Holy Strength; Healing Salve; Black Lotus

@@ -1,0 +1,42 @@
+# Flight on Student of Elements flips it into Tobita, whose "Creatures you control have flying" reaches Bot1's Memnite and not Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Student of Elements
+Flight
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Student of Elements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Flight.Cast(Bot1.Battlefield.Student of Elements)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Tobita, Master of Winds.Flipped = true
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot2.Battlefield.Memnite.Keywords = (absent)

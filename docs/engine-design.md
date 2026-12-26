@@ -1459,6 +1459,19 @@ A later occurrence of the step within that selected turn still counts. This diff
 the next actual occurrence even if it is in the current turn. The host includes both waits in the controller's
 visible pending effects until they trigger or expire, using their source and ability text.
 
+Flipping a flip card (CR 710) is `ops::flip`, which sets the status `Obj::flipped` (CR 110.5) and records `Event::Flipped`; it
+never turns a permanent back (CR 710.4). `CardDef::flip` is the flipped half, a `CardDef` registered in the card table with
+its card, as a back face is: a name found for either is the one card's (`CardTable::fronts`), and the half carries the card's own mana
+cost and colors (CR 710.1c), which cantrip-oracle writes into it. `CardTable::half_up(card, flipped)` is the one place that says
+which half an object has: the layers, the ability lists, the words of its text and what it enters as all ask it, so a flipped
+permanent's base values are the flipped half's, as a back face's are a transformed one's. It is another thing than a face: a flip card
+is no double-faced card (`Query::double_faced`), nothing gets a new timestamp (CR 613.7g is of transforming and converting
+alone), and any permanent may be flipped (CR 110.5b-c), with nothing to show for it until it has a flip card's text. What the
+half gives up, the state-based actions find: an essence is no creature, so it leaves combat (CR 506.4) and an Aura that
+enchants a creature falls off (CR 704.5m). "Return it to the battlefield flipped" is `Game::put_onto_battlefield_flipped`
+(`Entering::flipped`), whose entry is judged on the flipped half and which never flipped (no event). A permanent that leaves
+is a new, unflipped object (CR 400.7, 710.2). `cantrip-rules/src/flip_tests.rs` proves it over test cards.
+
 An instruction to transform (CR 701.27) is `ops::transform`, which turns a double-faced permanent over and records
 `Event::Transformed`. An activated or triggered ability of a permanent that tries to transform that permanent does so only
 if it hasn't transformed since the ability was put onto the stack, and a delayed triggered ability of it only if it
@@ -3703,6 +3716,10 @@ still, but for what bestow makes of it (below). A copy effect is over both faces
 Mirrorweave made a copy of another is a copy of its own front face. `ops::token_faces` makes the token from them, and the copy of
 a double-faced spell too (CR 707.10g), whose token is double-faced with the face up that the spell had.
 
+Which half of a flip card is up is no copiable value either (CR 110.5, 707.2): `Obj::flipped` stays with the object, and copiable
+values name the whole flip card (`CardTable::unflipped`). A copy of a flipped permanent is then unflipped with both halves, and a
+flipped permanent that becomes a copy of a flip card has that card's flipped half (CR 707.3).
+
 What bestow makes of an object is no copiable value either: effects on it make it an Aura enchantment with "enchant creature"
 until it ceases to be bestowed (CR 702.103b). It is `Obj::bestowed`, set as the spell is cast (`ops::put_as_face`), handed on to
 the permanent, the copy of the spell (CR 702.103c) and that copy's token, and cleared when its target is illegal (CR 702.103e),
@@ -4255,7 +4272,8 @@ each mana of its rider spent to cast that spell, when its own matcher accepts th
 gone; once none of its mana is left in a pool (spent, or lost as a step ends) it is dropped (`drop_spent_mana_riders`).
 
 Every triggered mana ability states what it adds (`TriggeredDef::mana_yield`, a `TriggeredMana`: one mana of a type, several of it,
-one of a type the permanent produced, one of its source's chosen color, one of any color, several in any combination of
+one of a type the permanent produced, a count of them read from the game as the tap happens (`CountOfProduced`: Sasaya's
+Essence), one of its source's chosen color, one of any color, several in any combination of
 colors), since its effect is code. The advice of what a player can pay (`mana::available::available_without`) counts it: while some permanent's or delayed triggered mana ability waits
 (`waiting_mana_triggers`, empty and unallocated otherwise), each mana source the player could tap is asked whether its
 tap would trigger it (`tap_triggers`, the ability's own matcher on a `TappedForMana` of that source), and each permanent a
@@ -5258,7 +5276,7 @@ cards alone would send them (CR 731.3e). Into a library, the owner orders them, 
 `merge::arrange_in_library`); into a graveyard, with the other cards arriving (CR 404.3); face down, each is revealed (CR 708.9).
 The move returns every new object, the components' after the moves asked for, and `Query::became_all` / `found_all_after_move`
 find them all from the permanent (CR 731.3c), read from the history. Not built, as nothing the engine has can reach them: turning
-a permanent face down (CR 731.2f, 731.2j: no card does), flip cards (CR 731.2h), and the relative timestamp order of exiled
+a permanent face down (CR 731.2f, 731.2j: no card does), and the relative timestamp order of exiled
 components (CR 731.3b), which nothing in exile reads.
 
 Meld (CR 701.42, 713.1) is built on the same merge. A meld card's `CardDef::meld` names its counterpart and the pair's combined back face, a `CardDef` registered in the card table by itself so it can be named (CR 201.4e), and never a back face (`back`): a meld card is no double-faced card (CR 713.1), so neither it nor the melded permanent is one to what asks (`Query::double_faced`), nor is a token copy of either, and it can't transform or convert (CR 713.1c). `Game::meld` (`ops::meld`) checks that the two objects are the two cards of one pair - no token, no copy of a card (CR 701.42b-c) - and puts the first onto the battlefield entering as the combined face (`Entering::copy`, so its own "enters" replacements are that face's, CR 614.12) with `Entering::melded` naming the second. As the first arrives (CR 713.6) `merge::meld_with` makes the second a `MergedPart` with `melded` set - no object any more, followed to the permanent by `became` (CR 400.7) - and gives the permanent a `Merge` whose own face is the combined face, recorded as `Event::Melded` after the one zone change. The permanent has only that face's characteristics (CR 713.5c), and its mana value is the sum of its two cards' front faces' (`mana_value_of`), while it has them - and as it is judged before it enters, too. Leaving, it is a merged permanent leaving: one permanent, two cards (CR 713.8). The host shows the meld card, not either card, while nothing is placed over it. `Game::meld_attacking` is the same meld, the permanent entering tapped and attacking what its controller chose (CR 508.4): Mishra, Claimed by Gix.

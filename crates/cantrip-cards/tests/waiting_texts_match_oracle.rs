@@ -28,7 +28,7 @@ fn faces(card: &'static CardDef, into: &mut Vec<&'static CardDef>) {
         return;
     }
     into.push(card);
-    for face in [card.back, card.adventure, card.omen, card.bestow, card.prepare].into_iter().flatten() {
+    for face in [card.back, card.flip, card.adventure, card.omen, card.bestow, card.prepare].into_iter().flatten() {
         faces(face, into);
     }
     if let Some((left, right)) = card.split {

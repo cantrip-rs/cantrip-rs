@@ -1,0 +1,53 @@
+# Once flipped on T7 (Akki's 1 combat damage to Bot2: 20 to 19), Tok-Tok, Volcano Born's controller casts Blisterstick Shaman (a red
+# source) on T9: its enters trigger deals 1 damage to Bot2, and the replacement makes that 2, so Bot2 goes from 19 to 17 (CR 614.1,
+# 120.3). A replacement that needs more than one damage would leave it at 18.
+
+[Bot1 Deck]
+Akki Lavarunner
+Blisterstick Shaman
+Mountain x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akki Lavarunner.Cast
+Bot1.Attack(Akki Lavarunner > Bot2)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blisterstick Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Tok-Tok, Volcano Born.Flipped = true

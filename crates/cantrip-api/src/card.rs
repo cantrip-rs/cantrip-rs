@@ -151,6 +151,9 @@ pub struct Entering {
     pub x: u32,
     /// It enters with its back face up (CR 712.11a): its entering replacements and loyalty are the back face's.
     pub transformed: bool,
+    /// It enters flipped (CR 110.5b, 710.2): "return it to the battlefield flipped" (Homura, Human Ascendant). Its entering
+    /// replacements are those of the text it has flipped, its card's or that of what it enters as a copy of.
+    pub flipped: bool,
     /// The player chosen to protect a battle as it enters (CR 310.9a, 310.12a), by `prepare_entry`.
     pub protector: Option<PlayerId>,
     /// The number a Saga with read ahead chose as it enters (CR 702.155b, 715.3b), by `prepare_entry`: it enters with that
@@ -211,6 +214,7 @@ impl Entering {
             attach_player: None,
             x: 0,
             transformed: false,
+            flipped: false,
             protector: None,
             read_ahead: None,
             riot_haste: false,
@@ -1840,7 +1844,7 @@ impl TriggeredDef {
 /// What a triggered mana ability (CR 605.1b) adds each time it triggers on what a mana ability's activation does - a
 /// permanent tapped for mana, a permanent sacrificed to pay its cost (Crime Novelist's) - to the player who activated it:
 /// stated so the advice of what a player can pay counts it before anything is tapped (CR 601.2g), as the effect itself is code.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, Debug)]
 pub enum TriggeredMana {
     /// Not stated: the advice counts nothing for it. Only for mana no cost the advice judges could be paid with (Snowfall's,
     /// spent only on cumulative upkeep, which is paid as an ability resolves and offered whatever the advice says).
@@ -1851,6 +1855,9 @@ pub enum TriggeredMana {
     Several(Mana, u8),
     /// One mana of any type that permanent produced (Mana Flare, Lavaleaper).
     OneOfProduced,
+    /// As many mana as this answers of the ability and of the event it triggers on, each of any type that permanent produced: "one
+    /// mana of any type that land produced for each ..." (Sasaya's Essence).
+    CountOfProduced(fn(&dyn Query, &Asker, &Event) -> u32),
     /// One mana of the color its source chose as it entered (Utopia Sprawl).
     ChosenColor,
     /// One mana of any color (CR 106.1a), chosen as it resolves: "add an additional one mana of any color" (Regal Behemoth,
@@ -4780,6 +4787,11 @@ pub struct CardDef {
     /// Its back face (CR 711): the characteristics of the object when it is transformed. A double-faced card's
     /// back face is not a card of its own: nothing can be drawn or cast as it.
     pub back: Option<&'static CardDef>,
+    /// A flip card's alternative characteristics (CR 710.1b), the lower half of its frame: the name, type line, rules text and
+    /// power and toughness its permanent has while it is flipped, in place of its own (CR 710.2; `CardTable::half_up`). Its
+    /// color and mana cost don't change if the permanent is flipped (CR 710.1c), so this definition has the card's own of
+    /// both. In every other zone, and while it is not flipped, the card has only its normal characteristics.
+    pub flip: Option<&'static CardDef>,
     /// Its back face is a land that may be played from where the card could be played as a land (CR 712.9, 305.1): a
     /// modal double-faced card. The land enters as the back face (CR 712.11a).
     pub back_land: bool,
@@ -5229,6 +5241,7 @@ impl CardDef {
         opening_reveal: None,
         companion: None,
         back: None,
+        flip: None,
         back_land: false,
         basic_land_types: &[],
         text: "",
@@ -6019,18 +6032,21 @@ pub struct CardTable {
     pub halves: Vec<Option<(CardId, CardId)>>,
     /// A double-faced card's back face, by the front's id (CR 711).
     pub backs: Vec<Option<CardId>>,
-    /// The front face of a back face, by the back's id: a decklist may name either face.
+    /// A flip card's flipped half, by the card's id (CR 710.1b, `CardDef::flip`).
+    pub flips: Vec<Option<CardId>>,
+    /// The front face of a back face, by the back's id, and the flip card a flipped half is on, by the half's: a decklist may
+    /// name either.
     pub fronts: Vec<Option<CardId>>,
     /// The card a face's abilities are printed on as linked abilities know it (CR 607.1b), by the face's id: a transforming
-    /// double-faced card's back face is that card, and so is a Room's door. None for a card that is its own.
+    /// double-faced card's back face is that card, and so are a Room's door and a flip card's flipped half. None for a card that is its own.
     pub wholes: Vec<Option<CardId>>,
     /// The Aura a card with bestow is cast as bestowed (`CardDef::bestow`, CR 702.103b), by the card's id.
     pub auras: Vec<Option<CardId>>,
     /// The card a definition is printed on as a part of it, by the part's id, for a part that is no card by itself: a split
     /// card's half or a Room's door (CR 709.1, 709.5), an adventurer card's Adventure (CR 716.2c), an omen card's Omen (CR
     /// 721.2c), a preparation card's prepare spell (CR 723.2c), a bestowed Aura face (CR 702.103), and a meld pair's combined
-    /// back face (CR 713.1b: the first card of the pair in the table). None for a card, a double-faced card's back face
-    /// (`fronts`), a token and an emblem. What a decklist's name deals reads it (`cantrip_engine::decklist_card`).
+    /// back face (CR 713.1b: the first card of the pair in the table). None for a card, a double-faced card's back face or a
+    /// flip card's flipped half (`fronts`), a token and an emblem. What a decklist's name deals reads it (`cantrip_engine::decklist_card`).
     pub part_of: Vec<Option<CardId>>,
     /// The Undercity dungeon card, which the initiative ventures into (CR 727.2), if the game has it.
     pub undercity: Option<CardId>,
@@ -6520,13 +6536,13 @@ fn could_hold_mana_back(card: &CardDef) -> bool {
         })
 }
 
-/// A card and every face it brings (`CardDef::back`, `split`, `adventure`, `omen`, `bestow`, `prepare`).
+/// A card and every face it brings (`CardDef::back`, `flip`, `split`, `adventure`, `omen`, `bestow`, `prepare`).
 fn faces(card: &'static CardDef, into: &mut Vec<&'static CardDef>) {
     if into.iter().any(|f| std::ptr::eq(*f, card)) {
         return;
     }
     into.push(card);
-    for face in [card.back, card.adventure, card.omen, card.bestow, card.prepare].into_iter().flatten() {
+    for face in [card.back, card.flip, card.adventure, card.omen, card.bestow, card.prepare].into_iter().flatten() {
         faces(face, into);
     }
     if let Some((left, right)) = card.split {
@@ -6547,6 +6563,9 @@ impl CardTable {
         // A back face is registered with its front (the first of a name wins, as for every card).
         let backs: Vec<&'static CardDef> = cards.iter().filter_map(|c| c.back).collect();
         cards.extend(backs);
+        // A flip card's flipped half (CR 710.1b), registered with its card as a back face is.
+        let flips: Vec<&'static CardDef> = cards.iter().filter_map(|c| c.flip).collect();
+        cards.extend(flips);
         // A meld pair's combined back face (CR 713.1a), which each card of the pair names: once, as the same definition.
         let melded: Vec<&'static CardDef> = cards.iter().filter_map(|c| c.meld.map(|m| m.into)).collect();
         cards.extend(melded);
@@ -7038,6 +7057,7 @@ impl CardTable {
             undercity,
             dungeons,
             backs: Vec::new(),
+            flips: Vec::new(),
             halves: Vec::new(),
             fronts: Vec::new(),
             wholes: Vec::new(),
@@ -7052,6 +7072,7 @@ impl CardTable {
         table.printed = (0..count).map(|_| [std::sync::OnceLock::new(), std::sync::OnceLock::new()]).collect();
         table.rules_words = (0..count).map(|_| std::sync::OnceLock::new()).collect();
         table.backs = vec![None; count];
+        table.flips = vec![None; count];
         table.halves = vec![None; count];
         table.fronts = vec![None; count];
         table.wholes = vec![None; count];
@@ -7065,6 +7086,13 @@ impl CardTable {
                 if !table.cards[front].modal_double_faced() {
                     table.wholes[back.0 as usize] = Some(CardId(front as u16));
                 }
+            }
+            // A flip card is one card with one set of abilities printed on it, whichever half its permanent has (CR 607.1, 710.1).
+            if let Some(flip) = table.cards[front].flip {
+                let half = table.find(flip.name).expect("a flipped half is in the table");
+                table.flips[front] = Some(half);
+                table.fronts[half.0 as usize] = Some(CardId(front as u16));
+                table.wholes[half.0 as usize] = Some(CardId(front as u16));
             }
             // A Room's doors (CR 709.5): an unlocked one's text is the permanent's (`texts`). What the walk can't give a
             // door is refused (`CardDef::door_unsupported`): never quietly absent.
@@ -7223,10 +7251,37 @@ impl CardTable {
     }
 
     /// The definition an object currently has: a face-down permanent's face-down values, a copy's, else the face showing
-    /// (CR 707.2, 708.2a, 712.6d). The printed card of a transformed permanent is its front. What effects make of it is the layers'
-    /// to say, the Aura enchantment bestow makes of it among them (CR 702.103b).
+    /// (CR 707.2, 708.2a, 712.6d), and of that the half that is up where it is a flip card's (CR 710.1b-c, `half_up`). The printed
+    /// card of a transformed permanent is its front. What effects make of it is the layers' to say, the Aura enchantment
+    /// bestow makes of it among them (CR 702.103b).
     pub fn current(&self, obj: &Obj) -> CardId {
-        obj.copied_card().unwrap_or_else(|| self.face(obj.card, obj.transformed))
+        self.half_up(obj.copied_card().unwrap_or_else(|| self.face(obj.card, obj.transformed)), obj.flipped)
+    }
+
+    /// The half of the flip card `card` an object that has its text has: the flipped one while it is a `flipped` permanent, its
+    /// normal one otherwise (CR 710.1b-c, 710.2). Any other card is itself: being flipped means nothing to it. Asked of the card
+    /// copiable values name too, which is always the whole flip card: flipped is a status (CR 110.5), no copiable value (CR
+    /// 707.2), so a copy effect over a flipped permanent gives it the flipped half of a flip card, and a permanent that is not
+    /// flipped has the normal half of whatever it copies (CR 110.5c, 707.3).
+    #[inline]
+    pub fn half_up(&self, card: CardId, flipped: bool) -> CardId {
+        if flipped { self.flips.get(card.0 as usize).copied().flatten().unwrap_or(card) } else { card }
+    }
+
+    /// The whole flip card `card` is the flipped half of, or `card` itself: what the copiable values of an object that has
+    /// `card`'s text name (`half_up`).
+    pub fn unflipped(&self, card: CardId) -> CardId {
+        match self.fronts.get(card.0 as usize).copied().flatten() {
+            Some(whole) if self.flips[whole.0 as usize] == Some(card) => whole,
+            _ => card,
+        }
+    }
+
+    /// The text a merged permanent has of the text `card`, `component` being the component it is found on (`texts_with_exclusions`):
+    /// "If a merged permanent contains a flip card, that component's alternative characteristics are used instead of its normal
+    /// characteristics if the merged permanent is flipped" (CR 731.2h). A text an exception adds is no flip card.
+    fn component_text(&self, obj: &Obj, card: CardId, component: Option<CardId>) -> CardId {
+        if component == Some(card) { self.half_up(card, obj.flipped) } else { card }
     }
 
     /// The definition the spell `obj` was cast as: what it costs and what it targets. The one it has (`current`), but for a bestowed
@@ -7298,7 +7353,8 @@ impl CardTable {
     pub fn text_words(&self, s: &GameState, obj: &Obj, card: CardId, copy: Option<&Copiable>) -> WordSet {
         let base = copy.map_or(Words::NONE, |c| c.words);
         let doors = self.unlocked_door_ids(obj, card);
-        let rules = Self::texts_with_exclusions(s, card, doors, copy).fold(WordSet::NONE, |set, (text, _, _)| set.union(self.rules_words(text)));
+        let rules = Self::texts_with_exclusions(s, card, doors, copy)
+            .fold(WordSet::NONE, |set, (text, component, _)| set.union(self.rules_words(self.component_text(obj, text, component))));
         WordSet { subtypes: crate::copiable_subtypes(self.get(card), copy), ..WordSet::NONE }.union(rules.read(&base))
     }
 
@@ -7314,13 +7370,22 @@ impl CardTable {
     /// The same text walk when the current definition is already known, preserving component and CDA exclusions.
     #[inline]
     pub fn texts_of<'a>(&self, s: &'a GameState, obj: &'a Obj, card: CardId) -> impl Iterator<Item = CardId> + use<'a> {
-        Self::texts_with_doors(s, obj, card, self.unlocked_door_ids(obj, card))
+        let doors = self.unlocked_door_ids(obj, card);
+        // A flipped merged permanent, rarest of all, is read through each component's flipped half (CR 731.2h).
+        if obj.flipped && obj.marks.face_down_as.is_none() && obj.copy.as_ref().is_some_and(|c| c.merged != 0) {
+            let all: Vec<CardId> =
+                Self::texts_with_exclusions(s, card, doors, obj.copy.as_ref()).map(|(text, component, _)| self.component_text(obj, text, component)).collect();
+            let all: Box<dyn Iterator<Item = CardId> + 'a> = Box::new(all.into_iter());
+            return Texts::Excepted(all);
+        }
+        Self::texts_with_doors(s, obj, card, doors)
     }
 
-    /// `texts_of` with the Room's unlocked doors given (`unlocked_door_ids`), for a reader with no card table to find
-    /// them in, which passes none (`[None, None]`) and so reads no door's rules.
+    /// `texts_of` with the Room's unlocked doors given (`unlocked_door_ids`), of a permanent that is not both flipped and merged.
     #[inline]
-    pub fn texts_with_doors<'a>(s: &'a GameState, obj: &'a Obj, card: CardId, doors: [Option<CardId>; 2]) -> impl Iterator<Item = CardId> + use<'a> {
+    fn texts_with_doors<'a>(
+        s: &'a GameState, obj: &'a Obj, card: CardId, doors: [Option<CardId>; 2],
+    ) -> Texts<impl Iterator<Item = CardId> + use<'a>, Box<dyn Iterator<Item = CardId> + 'a>> {
         let copy = obj.copy.as_ref().filter(|_| obj.marks.face_down_as.is_none());
         let sources = copy.filter(|c| c.merged != 0).map_or(&[][..], |c| s.merged_sources(c));
         // A Room with an unlocked door is rare, and takes the full walk, so the plain one stays as small as it was.
@@ -7363,7 +7428,7 @@ impl CardTable {
         let sources = copy.filter(|c| c.merged != 0).map_or(&[][..], |c| s.merged_sources(c));
         let card = self.current(obj);
         if no_exception_texts(copy, sources) && obj.marks.doors == 0 {
-            Texts::Own(std::iter::once((card, None)).chain(sources.iter().map(move |v| (v.card, Some(self.component_link(s, id, v.card))))))
+            Texts::Own(std::iter::once((card, None)).chain(sources.iter().map(move |v| (self.half_up(v.card, obj.flipped), Some(self.component_link(s, id, v.card))))))
         } else {
             let all: Box<dyn Iterator<Item = (CardId, Option<Linked>)> + 'a> =
                 Box::new(self.texts_linked_with_exclusions_of(s, id, card, copy).map(|(card, link, _)| (card, link)));
@@ -7382,8 +7447,9 @@ impl CardTable {
     /// The same walk for the values the layers are judging, including a face-down permanent as it would be face up
     /// (CR 708.8). This changes no row: the layers supply the effective primary card and copy values they already use.
     pub fn texts_linked_with_exclusions_of<'a>(&'a self, s: &'a GameState, id: ObjectId, card: CardId, copy: Option<&'a Copiable>) -> impl Iterator<Item = (CardId, Option<Linked>, CdaExclusions)> + use<'a> {
-        Self::texts_with_exclusions(s, card, self.unlocked_door_ids(s.obj(id), card), copy).map(move |(card, component, excluded)| {
-            (card, component.map(|c| self.component_link(s, id, c)), excluded)
+        let obj = s.obj(id);
+        Self::texts_with_exclusions(s, card, self.unlocked_door_ids(obj, card), copy).map(move |(card, component, excluded)| {
+            (self.component_text(obj, card, component), component.map(|c| self.component_link(s, id, c)), excluded)
         })
     }
 
@@ -7408,7 +7474,7 @@ impl CardTable {
     }
 
     /// The card a face's abilities are printed on, as linked abilities know it (CR 607.1, 607.1b): a transforming
-    /// double-faced card for either face, a Room for either door, any other card itself.
+    /// double-faced card for either face, a Room for either door, a flip card for either half, any other card itself.
     pub fn linked_card(&self, id: CardId) -> CardId {
         self.wholes.get(id.0 as usize).copied().flatten().unwrap_or(id)
     }

@@ -439,6 +439,22 @@ fn a_card_that_waits_to_be_moved_is_gone_for_the_parts_after() {
     assert_eq!(paid(1, 2), Ok(()), "revealed first, then exiled");
 }
 
+/// "Reveal your hand" (CR 701.20a) shows every card of it, asks nothing and moves none; an empty hand pays it too (CR 118.5).
+#[test]
+fn the_hand_revealed_as_a_cost_stays_where_it_is() {
+    let mut b = board(&BLANK, &[], &[], &[&ONE, &THREE]);
+    let hand = b.hand.clone();
+    let mut later = b.pay(&REVEAL_HAND).expect("nothing is asked");
+    commit(&mut cx(&mut b.g), &mut later).expect("committed");
+    let shown: Vec<ObjectId> = b.g.log.iter().filter_map(|r| if let Event::Revealed { card, .. } = r.event { Some(card) } else { None }).collect();
+    assert_eq!(shown, hand);
+    assert_eq!(b.g.state.zone(Zone::hand(YOU)).to_vec(), hand);
+    let mut b = board(&BLANK, &[], &[], &[]);
+    let mut later = b.pay(&REVEAL_HAND).expect("an empty hand is revealed");
+    commit(&mut cx(&mut b.g), &mut later).expect("committed");
+    assert!(!b.g.log.iter().any(|r| matches!(r.event, Event::Revealed { .. })));
+}
+
 /// Where the order can't matter, what taps is paid before what is listed before it, as for every other cost.
 #[test]
 fn a_part_that_taps_is_paid_first() {

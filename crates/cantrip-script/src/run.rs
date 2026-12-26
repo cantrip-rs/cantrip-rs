@@ -4466,7 +4466,7 @@ fn modes_the_source_could_offer(game: &Game, source: ObjectId) -> Vec<String> {
     }
     out.extend(def.inset_faces().map(|(_, f)| f.name.to_string()));
     out.extend(def.back.map(|b| b.name.to_string()));
-    let faces = std::iter::once(def).chain(def.split.into_iter().flat_map(|(l, r)| [l, r])).chain(def.inset_faces().map(|(_, f)| f)).chain(def.back);
+    let faces = std::iter::once(def).chain(def.split.into_iter().flat_map(|(l, r)| [l, r])).chain(def.inset_faces().map(|(_, f)| f)).chain(def.back).chain(def.flip);
     for face in faces {
         out.extend(face.modal.iter().flat_map(|m| m.modes.iter().map(|mode| mode.text.to_string())));
         out.extend(face.ways.iter().map(|w| w.text.to_string()));

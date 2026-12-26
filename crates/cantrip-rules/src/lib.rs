@@ -61,6 +61,8 @@ mod dilemma_tests;
 #[cfg(test)]
 mod token_faces_tests;
 #[cfg(test)]
+mod flip_tests;
+#[cfg(test)]
 mod copied_subtypes_tests;
 #[cfg(test)]
 mod intrinsic_counters_tests;
@@ -4422,6 +4424,14 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn meld_attacking(&mut self, first: ObjectId, second: ObjectId, controller: PlayerId, defender: Target) -> Result<Option<ObjectId>, Suspend> {
         ops::meld_attacking(self, first, second, controller, defender).map_err(|_| Suspend)
+    }
+
+    fn flip(&mut self, permanent: ObjectId) {
+        ops::flip(self, permanent);
+    }
+
+    fn put_onto_battlefield_flipped(&mut self, object: ObjectId, controller: PlayerId) -> Result<ObjectId, Suspend> {
+        ops::put_onto_battlefield_flipped(self, object, controller).map_err(|_| Suspend)
     }
 
     fn transform(&mut self, permanent: ObjectId) -> Result<(), Suspend> {

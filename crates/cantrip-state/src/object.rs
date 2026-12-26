@@ -168,6 +168,10 @@ pub struct ObjRow {
     pub marks: Marks,
     /// A double-faced permanent or spell with its back face up (CR 712.6b, 712.6d-e): its characteristics are the back face's.
     pub transformed: bool,
+    /// Flipped (CR 110.5, 710.2): a permanent's status, one way and never a copiable value, so kept while it is phased out, face
+    /// down or a copy of something that is no flip card (CR 110.5c), and read through `CardTable::half_up`. A new object is
+    /// unflipped (CR 110.5b, 710.4).
+    pub flipped: bool,
     /// For a card in exile: the permanent whose ability exiled it, which a linked ability finds it by (CR 607.2a).
     /// A new object (CR 400.7) has none.
     pub exiled: Option<ExileLink>,
@@ -913,6 +917,7 @@ impl Obj {
             x: _,
             marks,
             transformed: _,
+            flipped: _,
             exiled,
             face_down: _,
             seen_by: _,
@@ -996,6 +1001,7 @@ impl Obj {
             x: 0,
             marks: Marks::default(),
             transformed: false,
+            flipped: false,
             exiled: None,
             face_down: false,
             seen_by: 0,
