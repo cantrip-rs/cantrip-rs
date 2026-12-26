@@ -2313,6 +2313,18 @@ pub static BEAST_4_4_TRAMPLE: CardDef = CardDef {
     ..token!(Beast)
 };
 
+/// The 4/4 red and green Beast creature token with trample (CR 111.1, 111.4). Threat (Thrash // Threat) and the emblem of Domri,
+/// Chaos Bringer make it.
+pub static BEAST_4_4_RED_GREEN_TRAMPLE: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::Green).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(4),
+    keywords: Keywords::of(&[Keyword::Trample]),
+    text: "Trample",
+    ..token!(Beast)
+};
+
 /// A 1/1 white Rabbit creature token. Jacked Rabbit and Hop to It make it.
 pub static RABBIT: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
@@ -3084,6 +3096,17 @@ pub static ELEMENTAL_1_1_RED: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),
+    ..token!(Elemental)
+};
+
+/// The 3/1 red Elemental creature token with haste (CR 111.1, 111.4). Lightning Coils and Chandra, Flamecaller make it.
+pub static ELEMENTAL_3_1_RED_HASTE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Haste]),
+    text: "Haste",
     ..token!(Elemental)
 };
 

@@ -10,19 +10,9 @@ pub static THRASH: CardDef = CardDef {
     ..oracle::THRASH
 };
 
-/// The 4/4 red and green Beast creature token with trample (CR 111.1, 702.19a) Threat makes.
-static BEAST: CardDef = CardDef {
-    colors: Some(ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::Green).0)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(4),
-    toughness: Some(4),
-    keywords: Keywords::of(&[Keyword::Trample]),
-    ..token!(Beast)
-};
-
 /// "Create a 4/4 red and green Beast creature token with trample." (CR 111.1): one Beast under the controller of the resolving spell.
 fn create_a_beast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &BEAST, 1)?;
+    tokens::create(g, item.controller, &tokens::BEAST_4_4_RED_GREEN_TRAMPLE, 1)?;
     Ok(())
 }
 
@@ -30,4 +20,4 @@ pub static THREAT: CardDef = CardDef { spell: spell(&[], create_a_beast), ..orac
 
 pub static CARD: CardDef = CardDef { split: Some((&THRASH, &THREAT)), ..oracle::THRASH_THREAT };
 
-pub static EXTRA: &[&CardDef] = &[&THRASH, &THREAT, &BEAST];
+pub static EXTRA: &[&CardDef] = &[&THRASH, &THREAT, &tokens::BEAST_4_4_RED_GREEN_TRAMPLE];
