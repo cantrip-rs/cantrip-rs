@@ -1,0 +1,63 @@
+# Printlifter Ooze turned face up for its disguise cost {3}{G} it triggers itself: the Ooze token has a +1/+1 counter
+# for each other creature Bot1 controls - Printlifter Ooze, Memnite and the face-down Zombie Cutthroat, 3. Then the
+# Cutthroat is turned up: an Ooze with 4. Bot2's creatures are not counted.
+
+[Bot1 Deck]
+Black Lotus
+Printlifter Ooze
+Memnite
+Mox Emerald
+Mox Jet
+Mox Ruby
+Zombie Cutthroat
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Printlifter Ooze.Cast(Ability: Disguise)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: disguise cost)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ooze Token.Power = 3
+? Bot1.Battlefield.Ooze Token.Toughness = 3
+? Bot1.Battlefield.Ooze Token.Tapped = false
+? Bot1.Battlefield.Ooze Token.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Ooze Token.Keywords = Trample
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ooze Token#1.Power = 3
+Bot1.Battlefield.Ooze Token#2.Power = 4
+Bot1.Battlefield.Ooze Token#2.Colors = Green
+Bot1.Battlefield.Printlifter Ooze.Keywords = Deathtouch; Disguise
