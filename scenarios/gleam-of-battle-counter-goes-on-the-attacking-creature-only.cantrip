@@ -1,0 +1,90 @@
+# Gleam of Battle: "Whenever a creature you control attacks, put a +1/+1 counter on it." (CR 508.3a, 122.1.) Bot1 casts Gleam on
+# turn 1 for exactly {4}{R}{W}: Black Lotus (three red), Mox Pearl (white), Mox Ruby (red) and Mox Emerald (green) pay six mana.
+# Bot2 casts its own Grizzly Bears on turn 2 (Mox Emerald and a Forest). Bot1 casts two Grizzly Bears on turn 3 (four mana).
+# Turn 4 Bot2 attacks with its Bears: that is an opponent's creature, so Gleam does nothing. Turn 5 Bot1 attacks with ONE of
+# its Bears: that one gets the counter (3/3) and the other, which stays home, gets none.
+
+[Bot1 Deck]
+Gleam of Battle
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Forest
+Grizzly Bears
+Grizzly Bears
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gleam of Battle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gleam of Battle.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#1.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Grizzly Bears#2.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#1.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears#2.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Gleam of Battle.Types = Enchantment
+Bot1.Battlefield.Grizzly Bears#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears#1.Power = 3
+Bot1.Battlefield.Grizzly Bears#1.Toughness = 3
+Bot1.Battlefield.Grizzly Bears#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Grizzly Bears#2.Power = 2
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2
