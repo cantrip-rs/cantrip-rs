@@ -1,0 +1,77 @@
+# Eddytrail Hawk, one Memnite and Ornithopter attack while a second Memnite stays home. The trigger may target neither
+# Eddytrail Hawk itself nor the Memnite at home (CR 603.3d). Bot1 pays {E} and the attacking Memnite is flying, still 1/1; on
+# turn 4 it is not (CR 514.2). Turn 5 takes the second {E}. On turn 7 a target is chosen but no payment is offered with no
+# energy (CR 118.3, 118.12), so Bot2's Memnite blocks the target and both die.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Eddytrail Hawk
+Memnite x2
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eddytrail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Eddytrail Hawk > Bot2; Memnite#1 > Bot2; Ornithopter > Bot2)
+! Bot1.Target(Bot1.Battlefield.Eddytrail Hawk)
+! Bot1.Target(Bot1.Battlefield.Memnite#2)
+Bot1.Target(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite#1.Keywords = Flying
+? Bot1.Battlefield.Memnite#1.Power = 1
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite#1.Keywords = (absent)
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Eddytrail Hawk > Bot2; Memnite#1 > Bot2; Ornithopter > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Energy = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Attack(Eddytrail Hawk > Bot2; Memnite#1 > Bot2; Ornithopter > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+Bot2.Block(Memnite > Memnite#1)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Energy = 0
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Graveyard = Memnite

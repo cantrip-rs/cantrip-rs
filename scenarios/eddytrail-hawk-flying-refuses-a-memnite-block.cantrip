@@ -1,0 +1,37 @@
+# Eddytrail Hawk (1/2 flying) enters with two energy. On turn 3 it attacks alone and Bot2's Memnite (no flying) is refused as a blocker, so
+# the Hawk's 1 flying damage goes to Bot2 (19) and energy stays at two (CR 509.1b, 702.9).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Eddytrail Hawk
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Eddytrail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Eddytrail Hawk > Bot2)
+! Bot2.Block(Memnite > Eddytrail Hawk)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Energy = 2
+Bot2.Battlefield = Memnite
