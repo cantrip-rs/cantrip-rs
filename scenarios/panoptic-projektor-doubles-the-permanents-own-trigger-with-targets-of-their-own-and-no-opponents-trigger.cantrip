@@ -1,0 +1,71 @@
+# Panoptic Projektor's rulings: a permanent's own "when this creature is turned face up" triggers an additional time, each with
+# its own target: Vengeful Creeper destroys Bot2's Mox Jet and its Secret Plans. Bot2's triggers are untouched ("a permanent
+# you control"): when Bot2 turned Zombie Cutthroat up, its Secret Plans triggered once.
+
+[Bot1 Deck]
+Panoptic Projektor
+Vengeful Creeper
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest x14
+
+[Bot2 Deck]
+Secret Plans
+Zombie Cutthroat
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Swamp x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Panoptic Projektor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Panoptic Projektor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vengeful Creeper.Cast(Ability: Disguise)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Secret Plans.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.#1.Activate(Ability: disguise cost)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Secret Plans)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Mox Jet; Secret Plans; Black Lotus

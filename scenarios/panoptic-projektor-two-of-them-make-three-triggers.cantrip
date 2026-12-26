@@ -1,0 +1,60 @@
+# Panoptic Projektor's ruling: with two of them a trigger from a face-down permanent turning face up happens three times, not
+# four (CR 603.2d). Bot1 turns Zombie Cutthroat up with Secret Plans on the battlefield and draws three cards.
+
+[Bot1 Deck]
+Panoptic Projektor
+Panoptic Projektor
+Secret Plans
+Zombie Cutthroat
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Island x11
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Panoptic Projektor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Panoptic Projektor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Secret Plans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Panoptic Projektor#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 11
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Triggers(Secret Plans; Secret Plans; Secret Plans)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Library.Count = 8
