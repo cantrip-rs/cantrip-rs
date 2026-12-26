@@ -1,0 +1,66 @@
+# Goblin Turncoat's cost is "Sacrifice a Goblin", any Goblin permanent: Bot1's Memnite is refused, and Boggart
+# Mischief, a Kindred Goblin enchantment, pays for the shield that saves the Turncoat from Bot2's Fell.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Boggart Mischief
+Black Lotus
+Goblin Turncoat
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Fell
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boggart Mischief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Goblin Turncoat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Goblin Turncoat)
+Bot1.Battlefield.Goblin Turncoat.Activate
+! Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Choose(Bot1.Battlefield.Boggart Mischief)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Goblin Turncoat.Tapped = true
+Bot1.Battlefield.Goblin Turncoat.Damage = 0
+Bot1.Graveyard = Boggart Mischief; Black Lotus

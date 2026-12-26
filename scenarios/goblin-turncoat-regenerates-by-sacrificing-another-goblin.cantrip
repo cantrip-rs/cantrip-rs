@@ -1,0 +1,54 @@
+# Goblin Turncoat ({1}{B} 2/1, "Sacrifice a Goblin: Regenerate this creature."): Bot1 has two Turncoats; on turn 6 Bot2's Murder targets the
+# first, and Bot1 sacrifices the second Goblin in response, so the first survives tapped with no damage and the second is in the graveyard.
+
+[Bot1 Deck]
+Goblin Turncoat
+Goblin Turncoat
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Murder
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goblin Turncoat.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goblin Turncoat.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Goblin Turncoat#1)
+? Stack.Count = 1
+Bot1.Battlefield.Goblin Turncoat#1.Activate(Sacrifice: Goblin Turncoat#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Goblin Turncoat.Tapped = true
+Bot1.Battlefield.Goblin Turncoat.Damage = 0
+Bot1.Graveyard = Goblin Turncoat
+Bot2.Graveyard = Murder

@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Turncoat",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Goblin Mercenary",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Sacrifice a Goblin: Regenerate this creature."
+}
