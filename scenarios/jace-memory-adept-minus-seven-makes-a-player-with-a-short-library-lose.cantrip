@@ -1,0 +1,30 @@
+# The ruling for Jace, Memory Adept's -7: a player told to draw more cards than the library holds loses the game. Bot2 has 13 cards left.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Jace, Memory Adept
+Island x40
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Memory Adept.Cast
+Bot1.Battlefield.Jace, Memory Adept.Activate(Ability: each draw twenty)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Bot2.LostTo = EmptyLibrary

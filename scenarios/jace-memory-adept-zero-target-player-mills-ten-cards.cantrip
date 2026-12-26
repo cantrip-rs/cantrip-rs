@@ -1,0 +1,27 @@
+# Jace, Memory Adept's 0 aimed at Bot2: ten cards from the top of Bot2's library, and Jace stays at 4.
+
+[Bot1 Deck]
+Black Lotus x2
+Jace, Memory Adept
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Memory Adept.Cast
+Bot1.Battlefield.Jace, Memory Adept.Activate(Bot2; Ability: mills ten)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 10
+Bot2.Library.Count = 3
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Jace, Memory Adept.Counters.Loyalty = 4
