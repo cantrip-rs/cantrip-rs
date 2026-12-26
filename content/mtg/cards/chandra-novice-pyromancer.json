@@ -1,0 +1,7 @@
+{
+  "name": "Chandra, Novice Pyromancer",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Planeswalker — Chandra",
+  "loyalty": 5,
+  "oracleText": "+1: Elementals you control get +2/+0 until end of turn.\n−1: Add {R}{R}.\n−2: Chandra deals 2 damage to any target."
+}

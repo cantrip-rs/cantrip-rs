@@ -1,0 +1,24 @@
+# -2: 2 damage to any target. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Novice Pyromancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Novice Pyromancer.Cast(Ability: Without paying)
+Bot1.Battlefield.Chandra, Novice Pyromancer.Activate(Bot2; Ability: 2 damage)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Chandra, Novice Pyromancer.Counters.Loyalty = 3
