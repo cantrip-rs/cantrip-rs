@@ -1,0 +1,62 @@
+# -4 is refused at loyalty 3. After a +1 it is paid from 4 (CR 606.6): Bot1's creature gets +3/+3 and trample, Bot2's nothing, nor
+# one Bot1 casts afterwards (CR 611.2c); it ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk Wildspeaker
+Grizzly Bears
+Forest
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Garruk Wildspeaker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Garruk Wildspeaker.Activate(Ability: Creatures you control get; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Garruk Wildspeaker.Activate(Ability: Untap two)
+Bot1.Target(Bot1.Battlefield.Forest; Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Garruk Wildspeaker.Activate(Ability: Creatures you control get)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Garruk Wildspeaker = (absent)
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Hill Giant.Power = 3
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
