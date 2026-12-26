@@ -1,0 +1,29 @@
+# Castle Vantress enters tapped unless you control an Island (CR 614.1c): Bot1 has an Island on turn 1, so Castle Vantress played on turn 3 enters untapped.
+
+[Bot1 Deck]
+Island
+Castle Vantress
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Castle Vantress.Play
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Castle Vantress.Tapped = false
