@@ -1,0 +1,60 @@
+# Maelstrom Djinn turned face down by Master of the Veil keeps its time counters, and vanishing too, which the trigger
+# gave the permanent (the ruling): one goes at the upkeep of turn 5. Turned up again it gets two more and vanishing once
+# more, so at the upkeep of turn 7 two are removed.
+
+[Bot1 Deck]
+Black Lotus
+Maelstrom Djinn
+Black Lotus
+Master of the Veil
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Maelstrom Djinn.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Master of the Veil.Cast(Ability: Morph)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maelstrom Djinn.Counters.Time = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Target(Maelstrom Djinn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield..FaceDownName = Maelstrom Djinn
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield..Counters.Time = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maelstrom Djinn.Counters.Time = 3
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Maelstrom Djinn.Counters.Time = 1
