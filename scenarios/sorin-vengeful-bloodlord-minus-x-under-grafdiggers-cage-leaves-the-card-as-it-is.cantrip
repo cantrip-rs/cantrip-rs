@@ -1,0 +1,39 @@
+# Under Grafdigger's Cage Sorin's -2 leaves Grizzly Bears in the graveyard: the card can't enter the battlefield, and "that creature is a
+# Vampire" makes nothing of it, which stays a Bear (CR 101.2).
+
+[Bot1 Deck]
+Grizzly Bears
+Black Lotus x2
+Mox Jet
+Sorin, Vengeful Bloodlord
+Grafdigger's Cage
+One with Nothing
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin, Vengeful Bloodlord.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Activate(Ability: Return target creature card; X: 2)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard.Grizzly Bears.Subtypes = Bear
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Counters.Loyalty = 2
