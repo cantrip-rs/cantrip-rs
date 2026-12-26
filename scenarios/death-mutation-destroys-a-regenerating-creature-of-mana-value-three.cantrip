@@ -1,0 +1,51 @@
+# Death Mutation: "It can't be regenerated" (CR 701.19c). Bot2 answers with Death Ward, which gives Gray Ogre a regeneration
+# shield; the Ogre is destroyed all the same. Its mana value is 3, so Bot1 creates three Saprolings (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Mox Ruby
+Death Mutation
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gray Ogre
+Mox Pearl
+Death Ward
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Death Mutation.Cast(Bot2.Battlefield.Gray Ogre)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Death Ward.Cast(Bot2.Battlefield.Gray Ogre)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Gray Ogre; Death Ward; Black Lotus
+Bot1.Battlefield = Mox Jet; Mox Ruby; Saproling Token; Saproling Token; Saproling Token

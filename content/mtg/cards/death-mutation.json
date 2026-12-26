@@ -1,0 +1,6 @@
+{
+  "name": "Death Mutation",
+  "manaCost": "{6}{B}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target nonblack creature. It can't be regenerated. Create X 1/1 green Saproling creature tokens, where X is that creature's mana value."
+}
