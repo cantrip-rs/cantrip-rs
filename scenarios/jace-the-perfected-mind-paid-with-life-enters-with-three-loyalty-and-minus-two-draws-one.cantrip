@@ -1,0 +1,31 @@
+# Jace, the Perfected Mind with {U/P} paid by 2 life enters with 5 - 2 = 3 loyalty. His -2 mills three cards of Bot2; no graveyard has twenty
+# cards, so Bot1 draws one.
+
+[Bot1 Deck]
+Black Lotus
+Jace, the Perfected Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, the Perfected Mind.Cast
+Bot1.Modes(Pay 2 life for {U/P})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Battlefield.Jace, the Perfected Mind.Counters.Loyalty = 3
+? Bot1.Battlefield.Jace, the Perfected Mind.ManaValue = 4
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Jace, the Perfected Mind.Activate(Bot2; Ability: mills three cards.)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jace, the Perfected Mind.Counters.Loyalty = 1
+Bot2.Graveyard.Count = 3
+Bot1.Hand.Count = 6

@@ -1,0 +1,39 @@
+# The ruling for Jace, the Perfected Mind's -2: any player's graveyard counts. Bot2, the target, has 3 cards in its graveyard, but Bot1, twice
+# glimpsing itself, has more than twenty, so Bot1 draws three.
+
+[Bot1 Deck]
+Black Lotus x2
+Jace, the Perfected Mind
+Glimpse the Unthinkable x2
+Mox Jet
+Lotus Petal
+Island x60
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, the Perfected Mind.Cast
+Bot1.Modes()
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot1)
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 25
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Jace, the Perfected Mind.Activate(Bot2; Ability: mills three cards.)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot1.Hand.Count = 3
