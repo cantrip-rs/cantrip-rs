@@ -1,0 +1,71 @@
+# Copper Carapace ({1}, Equip {3}) gives the equipped creature +2/+2 and "can't block" (CR 509.1b). Turn 3: Memnite is 3/3. Turn
+# 4: Bot2's Memnite attacks, Bot1's equipped Memnite is refused as a blocker, and Bot1 goes 20 to 19. Turn 5: the Carapace moves
+# to Elvish Mystic. Turn 6: now the Mystic is refused, and Memnite, a plain 1/1 again, may block.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Copper Carapace
+Memnite
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Copper Carapace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Copper Carapace.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Memnite > Memnite)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Copper Carapace.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Elvish Mystic.Power = 3
+? Bot1.Battlefield.Elvish Mystic.Toughness = 3
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Elvish Mystic > Memnite)
+Bot1.Block(Memnite > Memnite)
+[T6 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Graveyard = Memnite
