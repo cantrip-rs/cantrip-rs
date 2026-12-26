@@ -1,0 +1,55 @@
+# Sibsig Muckdraggers with Memnite among the first seven graveyard cards: delve exiles Memnite, so the enters trigger has no creature
+# card in Bot1's graveyard to return (CR 603.3d) and Bot1's hand stays at its three Islands.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thought Scour
+Thought Scour
+Thought Scour
+Mox Jet
+Island x6
+Memnite
+Island x2
+Sibsig Muckdraggers
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 9
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Sibsig Muckdraggers.Cast(Delve: 7)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sibsig Muckdraggers.Power = 3
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 2
+Exile.Count = 7
