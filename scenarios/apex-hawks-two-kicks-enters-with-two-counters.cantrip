@@ -1,0 +1,29 @@
+# Apex Hawks {2}{W} kicked twice, {1}{W} each (CR 702.33c), all seven mana: it enters with a +1/+1 counter for each kick.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Apex Hawks
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Apex Hawks.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Apex Hawks.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Apex Hawks.Power = 4
+Bot1.Battlefield.Apex Hawks.Toughness = 4
+Bot1.Battlefield.Apex Hawks.Keywords = Flying
