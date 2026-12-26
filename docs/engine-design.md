@@ -716,8 +716,9 @@ searches only the values those players have. An activated ability's defined X is
   judged as the spell it would be on the stack. Boards with no such permanent pay a table lookup a permanent. A resolved
   effect's protection of a player is an `EffectKind` about them: `PlayerProtectionFromEverything`, or
   `PlayerProtectionFromPlayer`, from all that one player controls (702.16k, Eon Frolicker).
-- **The order of a permanent's entering replacements (CR 616.1c-e)**: a replacement that has it enter as a copy applies
-  first, then one that has it enter back face up (daybound at night, judged on the copy, `ops::enters_by_daybound`), then
+- **The order of a permanent's entering replacements (CR 616.1b-e)**: a replacement that has it enter under another player's
+  control applies first (`CardDef::enters_under`, Captive Audience), then one that has it enter as a copy, whose new text may have
+  one of the first kind to apply before the next, then one that has it enter back face up (daybound at night, judged on the copy, `ops::enters_by_daybound`), then
   the rest. A card's own copy replacement is its typed `CardDef::enters_as_copy` (built with
   `cantrip_mechanics::copy::enter_as_copy*`), which `ops::prepare_entry` runs first; a plain `CardDef::enters` that makes it a
   copy stops a verifying run (`ops::enters_tier_fault`), so the engine, not a card, decides what is a copy
@@ -797,7 +798,9 @@ searches only the values those players have. An activated ability's defined X is
   `CardDef::face_down`, never by comparing card ids, and the special action that turns either face up is each one's ability
   `intrinsic::TURN_FACE_UP` (`CardTable::turns_face_up`, `CardTable::turn_up`), paid with its card's mana cost (701.40b, 701.58b). Ward {N}
   (`intrinsic::ward`) is defined with them, since a cloaked permanent has it by the rules; cards reach it as
-  `cantrip_mechanics::triggers::ward`, and cloak itself as `cantrip_mechanics::cloak`.
+  `cantrip_mechanics::triggers::ward`, and cloak itself as `cantrip_mechanics::cloak`. An effect that turns a face-up
+  permanent face down (`Game::turn_face_down`, Obscuring Aether) gives it the plain 2/2's values (708.2a) in the same place,
+  with a new timestamp (613.7f); a face-down one, a double-faced one and a meld card stay as they are (708.2b, 712.13, 713.7).
 - **Morph, megamorph and disguise cast a card face down (702.37c, 702.168b, 708.4)**: a card's way of `WayKind::Morph`,
   `Megamorph` or `Disguise` (`cantrip_api::face_down_way`, made by the keyword modules `cantrip_mechanics::morph`,
   `megamorph`, `disguise`) costs {3} and casts the face `intrinsic::MORPHED` or `intrinsic::DISGUISED` (`cast::as_cast::cast_face`),
@@ -1442,7 +1445,7 @@ constructor accepts step variants only; event-delayed subject/list retention rem
 existing subject-only and list-only constructors keep their previous behavior.
 
 `Game::delayed_trigger_carrying` gives a delayed ability a value the resolution that created it chose for it to refer to
-(`Delayed::chosen`, a `ChosenValue`: a card name, a color, a number or a subtype; CR 607.2d, 603.7): The Clone Saga's "Choose a card
+(`Delayed::chosen`, a `ChosenValue`: a card name, a color, a number, a subtype or a word its text offers; CR 607.2d, 607.2f, 603.7): The Clone Saga's "Choose a card
 name. Whenever a creature with the chosen name deals combat damage to a player this turn". The value is the delayed
 ability's, not its source's: the ability exists apart from the source (CR 113.7a), so a source that has left or chosen
 again changes nothing, and a copy of the creating ability makes its own choice and its own delayed ability (CR 707.10).
@@ -4444,7 +4447,11 @@ per "attacks [that player or permanent] if able" (`EffectKind::MustAttackAt`: Ur
 `Duration::DuringControllersNextTurn`, in force only during the first turn its controller then begins after both the effect
 and their gaining the creature (`controlled_since`) -
 asked of the history's `TurnBegan` records, `turn::in_force` - spent with that turn once attackers are declared or its
-cleanup comes, whoever controls the creature afterwards, `turn::spend_next_turn_effects`). An aim that is not among what may be attacked (the planeswalker gone) obeys nothing. The declaration must
+cleanup comes, whoever controls the creature afterwards, `turn::spend_next_turn_effects`). An aim that is not among what may be attacked (the planeswalker gone) obeys nothing. War's Toll's
+"if a creature an opponent controls attacks, all creatures that opponent controls attack if able"
+(`CardDef::attack_requirements_if_any`) makes requirements of a declaration with an attacker in it and none of the empty one:
+`AttackRules::if_any`, counted with the others, under a most of their own (`if_any_most`), once an attack is declared
+(`AttackRules::with_an_attacker`). The declaration must
 obey as many as any declaration can attacking for free (a cost is never a requirement): a goaded creature told to attack its
 goader may attack the goader or another player, each obeying two of three. `AttackRules::judge` (`cantrip_state::attacks`) is
 the one validator - complete, issue, addable, cost - that the core, the scenario harness and the host (`CheckAttacks`) use,
@@ -4590,7 +4597,8 @@ made and announced, and the unblocked attackers named (CR 509.1g-h), exactly as 
 
 Another player making the declaration (CR 509.1, 101.1: Melee's "you choose which creatures block this combat and how those
 creatures block"; Master Warcraft, Berserker's Frenzy and Odric, Master Tactician print it) is `EffectKind::ChoosesBlocks`, a
-player effect about no object: while it lasts, `turn::declare_blocks_of` asks the ordinary `DeclareBlockers` question - the
+player effect about no object, and "the attacking player chooses how each creature blocks each combat" (Invasion Plans) is
+`CardDef::attacking_player_chooses_blocks`, about the active player: while either holds, `turn::declare_blocks_of` asks the ordinary `DeclareBlockers` question - the
 same eligible creatures, allowed blocks, restrictions and requirements - of the effect's controller instead of each defending
 player (`turn::blocks_chosen_by`; of several, the one created last, as with control of a player, CR 724.1a). Brutal Hordechief's
 "creatures your opponents control ... you choose how those creatures block" is the same effect with `opponents_only`: it is asked
@@ -4661,7 +4669,10 @@ two "blocks this turn if able" on a creature two): a blocker and an attacker it 
 must block whichever attacker it blocks; or an attacker with no blocker, which must be blocked by any creature ("must be
 blocked if able", obeyed once however many block it). Lure's "all creatures able to block enchanted creature do so" is a
 `CardDef::block_requirements` entry (`BlockRequirement`), asked of each block the restrictions allow with the permanent as its
-source (`static_rules::block_requirements`, only while a permanent with one is on the battlefield with its abilities); "this creature
+source (`static_rules::block_requirements`, only while a permanent with one is on the battlefield with its abilities); "all
+creatures block each combat if able" (Grand Melee) and "enchanted creature blocks each combat if able" (Spirespine) are
+`CardDef::blocks_each_combat` entries (`BlocksEachCombat`), asked of each creature that may block something, true making one
+requirement with no attacker, so a creature able to block two attackers need block only one; "this creature
 must be blocked if able" is a `CardDef::must_be_blocked` entry (`MustBeBlocked`), asked of each attacker some block is allowed for,
 true making one requirement with no blocker (Raphael, Ninja Destroyer); "must be blocked by exactly one creature if able" is a
 `CardDef::must_be_blocked_by_exactly_one` entry, asked alike, whose requirement (`RequiredBlock::exactly_one`) a second blocker

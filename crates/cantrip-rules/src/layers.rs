@@ -2158,6 +2158,7 @@ fn part_rank(kind: &EffectKind) -> u8 {
         | EffectKind::LoseAllAbilities
         | EffectKind::LoseKeywords(_)
         | EffectKind::LoseBandsWithOthers
+        | EffectKind::LoseFlanking
         | EffectKind::LoseEnchant(_)
         | EffectKind::SetColors(_) => 1,
         EffectKind::AddTypes(_) | EffectKind::AddSupertypes(_) => 2,
@@ -4041,6 +4042,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::Suspected
         | EffectKind::LoseKeywords(_)
         | EffectKind::LoseBandsWithOthers
+        | EffectKind::LoseFlanking
         | EffectKind::AddAbility(_)
         | EffectKind::Enchant(_)
         | EffectKind::LoseEnchant(_)
@@ -4091,6 +4093,15 @@ fn granted_to_others(cx: &Ctx, holder: ObjectId, layer: Layer) -> Vec<(u32, Obje
 fn lose_bands_with_others(cards: &CardTable, chars: &mut Chars) {
     for slot in &mut chars.abilities {
         if slot.is_some_and(|a| matches!(cards.ability(a), AbilityDef::BandsWithOthers(_))) {
+            *slot = None;
+        }
+    }
+}
+
+/// CR 702.25b: every instance of flanking it has at this timestamp, printed or granted, goes.
+fn lose_flanking(cards: &CardTable, chars: &mut Chars) {
+    for slot in &mut chars.abilities {
+        if slot.is_some_and(|a| matches!(cards.ability(a), AbilityDef::Triggered(t) if t.flanking)) {
             *slot = None;
         }
     }
@@ -4203,6 +4214,9 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             }
             (Layer::Ability, EffectKind::LoseBandsWithOthers) => {
                 lose_bands_with_others(cards, chars);
+            }
+            (Layer::Ability, EffectKind::LoseFlanking) => {
+                lose_flanking(cards, chars);
             }
             (Layer::Ability, EffectKind::AddAbility(ability)) => {
                 if let Some(slot) = chars.abilities.iter().position(|a| a.is_none()) {

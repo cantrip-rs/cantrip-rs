@@ -1,0 +1,54 @@
+# War's Toll and Trove of Temptation together (CR 508.1d). Bot1 controls both. On turn 5 Bot2 must attack Bot1 with at least one creature
+# (Trove of Temptation), so it may not stay home; and with one creature attacking, all of them must (War's Toll), so Memnite alone is refused, and so
+# are both at Bot3. Memnite at Bot1 with Ornithopter at Bot3 obeys both.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Trove of Temptation
+War's Toll
+Island x14
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trove of Temptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.War's Toll.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Memnite > Bot1; Alone: yes)
+! Bot2.Attack(Memnite > Bot3; Ornithopter > Bot3)
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot3)
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot3.Life = 20
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = true

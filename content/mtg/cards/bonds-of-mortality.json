@@ -1,0 +1,6 @@
+{
+  "name": "Bonds of Mortality",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, draw a card.\n{G}: Creatures your opponents control lose hexproof and indestructible until end of turn."
+}

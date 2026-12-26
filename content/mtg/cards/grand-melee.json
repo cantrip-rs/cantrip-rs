@@ -1,0 +1,6 @@
+{
+  "name": "Grand Melee",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "All creatures attack each combat if able.\nAll creatures block each combat if able."
+}

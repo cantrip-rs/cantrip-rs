@@ -1249,12 +1249,14 @@ static RULES: CardDef = CardDef {
     block_capacities: &[|q, source, _| hear(q, source, "block capacity", None)],
     blocker_limits: &[|q, source, _| hear(q, source, "blocker limit", None)],
     block_requirements: &[|q, source, _, _| hear(q, source, "block requirement", false)],
+    blocks_each_combat: &[|q, source, _| hear(q, source, "blocks each combat", false)],
     must_be_blocked: &[|q, source, _| hear(q, source, "must be blocked", false)],
     must_be_blocked_by_exactly_one: &[|q, source, _| hear(q, source, "must be blocked by exactly one", false)],
     block_costs: &[|q, me, _, _| hear(q, me.source, "block cost", None)],
     attack_rules: &[|q, me, _, _| hear(q, me.source, "attack", true)],
     attack_requirements: &[|q, me, _| hear(q, me.source, "attack requirement", false)],
     attack_demands: &[|q, me, _, _| hear(q, me.source, "attack demand", false)],
+    attack_requirements_if_any: &[|q, me, _| hear(q, me.source, "attack requirement if any", false)],
     attack_costs: &[|q, me, _, _| hear(q, me.source, "attack cost", None)],
     attack_cost_rules: &[AttackPayment { applies: |q, me, _, _| hear(q, me.source, "attack sacrifice", false), cost: sacrifice(1, a_goblin), grouped: false, one: "", many: "" }],
     attack_limits: &[|q, me, _| hear(q, me.source, "attack limit", None)],
@@ -1262,6 +1264,7 @@ static RULES: CardDef = CardDef {
     combat_groups: &[CombatGroupRule { role: CombatRole::Attacker, about: Some(|q, me, _| hear(q, me.source, "combat group", false)), at_least: 0, at_most: 9 }],
     goads: &[|q, me, _| hear(q, me.source, "goad", false)],
     unpreventable_damage: &[|q, me, _, _, _| hear(q, me.source, "unpreventable", false)],
+    wither_damage: &[|q, me| hear(q, me.source, "wither damage", false)],
     unredirectable_damage: &[|q, me, _, _, _| hear(q, me.source, "unredirectable", false)],
     uncounterable_abilities: &[|q, me, _| hear(q, me.source, "uncounterable", false)],
     mana_kept: &[|q, me, _, _| hear(q, me.source, "mana kept", false)],
@@ -1385,6 +1388,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::ability_cant_be_countered(cx, &item);
         rules::mana_kept(cx);
         rules::mana_lost_becomes(cx);
+        rules::damage_as_though_wither(cx, cards);
         rules::cant_gain_life(cx, cards, YOU);
         rules::cant_lose_life(cx, cards, YOU);
         rules::cant_draw(cx, cards, YOU, 1);
@@ -1412,7 +1416,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 67, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 70, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.

@@ -342,6 +342,13 @@ pub fn your_turn(q: &dyn Query, asker: &Asker) -> bool {
     q.state().turn.active == asker.controller
 }
 
+/// "If it's not your turn" (CR 118.9 for an alternative cost, CR 603.4 for an intervening "if"): the ability's or spell's
+/// controller is not the active player. Force of Negation, Force of Vigor and Force of Virtue print it on an alternative cost;
+/// Lighthouse Chronologist prints it as an intervening "if" on each end step.
+pub fn not_your_turn(q: &dyn Query, asker: &Asker) -> bool {
+    !your_turn(q, asker)
+}
+
 /// "If there are four or more card types among cards in your graveyard" (delirium, an ability word, CR 207.2c) as an intervening "if"
 /// (CR 603.4), asked as the ability would trigger and again as it resolves, or as an activation restriction (CR 602.5b), asked only as
 /// the ability is activated: the ability's controller has delirium (`delirium`). Fear of Missing Out and Omnivorous Flytrap (triggered),
@@ -378,6 +385,16 @@ pub fn exile_chosen_from_hand(g: &mut dyn Game, player: PlayerId, source: Object
     let chosen = choose::cards(g, player, source, Purpose::Exile, hand, count, false)?;
     g.exile_all(&chosen);
     Ok(chosen)
+}
+
+/// "Target opponent exiles `N` cards from their hand" for the first target, a player (CR 608.2d): the player chooses them
+/// (`exile_chosen_from_hand`), and nothing happens if they are no longer a legal target as it resolves (CR 608.2b). Perfect
+/// Intimidation and Vessel of Malignity print it for two cards, Skullcap Snail and Unscrupulous Agent for one.
+pub fn first_target_exiles_from_hand<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = targets::player(g, item, 0) {
+        exile_chosen_from_hand(g, player, item.object, N)?;
+    }
+    Ok(())
 }
 
 /// "Each opponent exiles a card from their hand" (CR 101.4, 608.2d): each opponent of `controller` still in the game, in turn

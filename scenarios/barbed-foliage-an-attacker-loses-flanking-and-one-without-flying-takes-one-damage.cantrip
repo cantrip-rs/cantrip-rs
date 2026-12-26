@@ -1,0 +1,47 @@
+# Barbed Foliage: "Whenever a creature attacks you, it loses flanking until end of turn" and "Whenever a creature without flying attacks
+# you, this enchantment deals 1 damage to it" (CR 508.3a, 702.25a). Bot2 attacks with Knight of Sursi (2/2, flying and flanking) and
+# Mtenda Herder (1/1 flanking). The Knight takes no damage; the Herder takes 1 and dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Barbed Foliage
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Knight of Sursi
+Mtenda Herder
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Barbed Foliage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Knight of Sursi.Cast(Ability: #1)
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Mtenda Herder.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Knight of Sursi > Bot1; Mtenda Herder > Bot1)
+[T4 Bot2.DeclareBlockers]
+? Bot2.Battlefield.Knight of Sursi.Damage = 0
+? Bot2.Graveyard = Mtenda Herder; Black Lotus
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18

@@ -1,0 +1,59 @@
+# Darkest Hour: "All creatures are black." (CR 613.1e, layer 5). Bot2's green Llanowar Elves, already on the battlefield, becomes black.
+# A colorless Ornithopter cast by Bot1 after Darkest Hour is black too (both players' creatures). Rancor, a green enchantment, keeps its color.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Darkest Hour
+Ornithopter
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Rancor
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Colors = Green
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Darkest Hour.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Colors = Black
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Colors = Black
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Rancor.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Rancor.Colors = Green
+? Bot2.Battlefield.Llanowar Elves.Colors = Black
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Colors = Black
+Bot1.Battlefield.Ornithopter.Colors = Black
+Bot2.Battlefield.Rancor.Colors = Green
+Bot1.Battlefield.Darkest Hour.Types = Enchantment

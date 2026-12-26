@@ -1,0 +1,55 @@
+# Advancing the Spirit: "you may pay {0} rather than pay the power-up cost of the first power-up ability you activate during each of your turns". On turn 3, Bot1's,
+# Bot2 may not power up its Brave Brawler for nothing, and Bot1 may not use Fountain of Youth ({2}, {T}: You gain 1 life) for nothing, which is no
+# power-up ability; Bot1's own Brave Brawler is free.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Advancing the Spirit
+Fountain of Youth
+Brave Brawler
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Brave Brawler
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Fountain of Youth.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Advancing the Spirit.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Brave Brawler.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brave Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Fountain of Youth.Activate(Ability: Advancing the Spirit)
+! Bot1.Battlefield.Fountain of Youth.Activate(Mana: short)
+Bot1.Pass
+! Bot2.Battlefield.Brave Brawler.Activate(Ability: Advancing the Spirit)
+! Bot2.Battlefield.Brave Brawler.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Brave Brawler.Activate(Ability: Advancing the Spirit)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Brave Brawler.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Brave Brawler.Counters.PlusOnePlusOne = (absent)
+Bot1.Life = 20

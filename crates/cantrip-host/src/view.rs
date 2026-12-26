@@ -1783,6 +1783,10 @@ impl<'a> Projector<'a> {
                 choices.push(ChoiceView { key: format!("{ordinal} {}", crate::text::subtype_kind(sub)), value: sub.name().to_string(), ..Default::default() });
             }
         }
+        // Two players chosen as it entered (CR 614.12a), as the one player chosen is below.
+        for (key, p) in s.chosen_player_pair(text).into_iter().flat_map(|[first, second]| [("first player", first), ("second player", second)]) {
+            choices.push(ChoiceView { key: key.into(), value: seat(p).to_string(), ..Default::default() });
+        }
         // A type chosen in secret is shown only to the player who chose it, until it is revealed as a cost (CR 607.2d): then it is
         // the announced type of the ability on the stack, below.
         if let Some((sub, chooser)) = s.secret_subtype(text)

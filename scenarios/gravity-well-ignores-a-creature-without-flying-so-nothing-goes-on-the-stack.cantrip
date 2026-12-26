@@ -1,0 +1,56 @@
+# Gravity Well, the other half of its trigger (CR 603.2): "Whenever a creature with flying attacks" is not triggered by a creature without flying.
+# Bot2's Llanowar Elves (no flying) attacks alone on turn 4: the stack is empty straight after the declaration, and it deals its 1 damage.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Jet
+Gravity Well
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gravity Well.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareBlockers]
+Bot1.Block()
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Gravity Well.Types = Enchantment

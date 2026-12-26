@@ -4152,6 +4152,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::turn_face_up(self, permanent, player);
     }
 
+    fn turn_face_down(&mut self, permanent: ObjectId) {
+        ops::turn_face_down(self, permanent);
+    }
+
     fn turn_face_up_as(&mut self, permanent: ObjectId, player: PlayerId, megamorph: bool) {
         ops::turn_face_up_as(self, permanent, player, megamorph);
     }
@@ -4190,6 +4194,7 @@ impl cantrip_api::Game for Cx<'_> {
             ChosenValue::Number(number) => cantrip_state::Kept::Number(number),
             ChosenValue::Name(name) => cantrip_state::Kept::Name(name),
             ChosenValue::Subtype(subtype) => cantrip_state::Kept::Subtype(subtype),
+            ChosenValue::Option(option) => cantrip_state::Kept::Option(option),
         };
         ops::remember_chosen(self, by, value);
     }

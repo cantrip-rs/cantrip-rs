@@ -1,0 +1,42 @@
+# Force of Virtue: "If it's not your turn, you may exile a white card from your hand rather than pay this spell's mana cost"
+# (CR 118.9), and "Creatures you control get +1/+1". Bot2 casts it on Bot1's turn for its alternative cost, exiling
+# Savannah Lions (a white card) and no mana. Bot2's Llanowar Elves becomes 2/2; Bot1's Llanowar Elves stays 1/1 (CR 613.4c).
+
+[Bot1 Deck]
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Force of Virtue
+Savannah Lions
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Hand.Force of Virtue.Cast(Ability: white card)
+Bot2.Choose(Savannah Lions)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Forest; Llanowar Elves; Force of Virtue
+Bot2.Battlefield.Llanowar Elves.Power = 2
+Bot2.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Exile = Savannah Lions

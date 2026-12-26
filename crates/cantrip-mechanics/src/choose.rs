@@ -282,6 +282,17 @@ pub fn opponent_as_enters_to_take_upkeep_damage(g: &mut dyn Game, entering: &mut
     Ok(())
 }
 
+/// "This permanent enters under the control of an opponent of your choice" (CR 614.12a, 616.1b) as `CardDef::enters_under`: the
+/// player it would enter under chooses, before every other choice of how it enters. With no opponent left it enters under them.
+/// Captive Audience, Pendant of Prosperity and Xantcha, Sleeper Agent print it.
+pub fn enters_under_an_opponent(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let candidates = g.state().opponents(entering.controller).collect();
+    if let Some(chosen) = player(g, entering.controller, entering.object, candidates, "controls it", 0)? {
+        entering.controller = chosen;
+    }
+    Ok(())
+}
+
 /// One of the labelled options `modes`, by index (a pile, a mode, "tap or untap"), asked even when the choice is forced.
 pub fn one_of(g: &mut dyn Game, player: PlayerId, source: ObjectId, mut modes: Vec<Label>) -> Result<u8, Suspend> {
     if modes.iter().any(|label| matches!(label, Label::Card(..) | Label::Option(..))) {

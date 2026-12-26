@@ -1,0 +1,87 @@
+# Purgatory, "At the beginning of your upkeep, you may pay {4} and 2 life. If you do, return a card exiled with this enchantment to the
+# battlefield." Bot1 casts Purgatory on turn 3, and on turn 4 Bot2 Shocks Bot1's Ornithopter: Purgatory exiles it. On turn 5 Bot1 casts
+# Harmless Offering and gives Purgatory to Bot2. On turn 6 Bot2 controls Purgatory, so Bot2 is asked in its upkeep, pays {4} and 2 life,
+# and the Ornithopter returns to the battlefield under the control of Bot2, whose ability it is (CR 110.2a), though Bot1 owns it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Ornithopter
+Purgatory
+Swamp
+Harmless Offering
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mountain
+Shock
+Mountain
+Mountain
+Mountain
+Mountain x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Purgatory.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ornithopter
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Purgatory)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.PayCost
+Bot2.Choose(Ornithopter)
+[T6 Bot2.Main1]
+? Exile.Count = 0
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Life = 20
+? Bot2.Life = 18
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Life = 20
+Bot2.Life = 18

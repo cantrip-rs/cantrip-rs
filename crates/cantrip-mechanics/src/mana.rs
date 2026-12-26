@@ -368,6 +368,14 @@ pub fn a_player_taps_a_land_for_mana(q: &dyn Query, _: ObjectId, event: &Event) 
     that_land_produced(land, player, produced)
 }
 
+/// "Whenever an opponent taps a land for mana" (CR 106.12, 106.12a): a land tapped for mana, producing some, by a player who is an
+/// opponent of the source's controller and still in the game. About the land, with that player in `data[0]`. Vorinclex, Voice of
+/// Hunger and War's Toll print it.
+pub fn an_opponent_taps_a_land_for_mana(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let (land, player, produced) = land_tapped_for_mana(q, event)?;
+    if q.state().opponents(q.controller(source)).any(|o| o == player) { that_land_produced(land, player, produced) } else { None }
+}
+
 /// "Whenever you tap a [land type] for mana" (CR 106.12, 605.1b): a permanent of that land type (`TYPE`, `lands::sub(..)`),
 /// read through the words of the ability's source (CR 612.2) and through the layers - a nonbasic land with the type counts,
 /// a land named for it without the type doesn't - tapped for mana by the ability's controller. A delayed ability's

@@ -1,0 +1,6 @@
+{
+  "name": "City of Solitude",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Players can cast spells and activate abilities only during their own turns."
+}

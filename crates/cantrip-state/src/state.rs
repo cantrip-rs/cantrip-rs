@@ -1328,6 +1328,11 @@ impl GameState {
         self.obj(by.object).marks.choices.subtype_pair(by)
     }
 
+    /// Two players chosen for this object by its linked text (CR 607.2d).
+    pub fn chosen_player_pair(&self, by: Linked) -> Option<[PlayerId; 2]> {
+        self.obj(by.object).marks.choices.player_pair(by)
+    }
+
     /// The creature type chosen in secret for `by`'s object, to `by`, and who chose it: the only player who may reveal it.
     pub fn secret_subtype(&self, by: Linked) -> Option<(Subtype, PlayerId)> {
         self.obj(by.object).marks.choices.secret_subtype(by)

@@ -113,6 +113,8 @@ pub struct Entering {
     pub chosen_subtype: Option<Subtype>,
     /// Two ordered subtypes chosen as it enters (CR 614.12a, 607.2d).
     pub chosen_subtype_pair: Option<[Subtype; 2]>,
+    /// Two players chosen as it enters (CR 614.12a, 607.2d): Bitter Feud.
+    pub chosen_player_pair: Option<[PlayerId; 2]>,
     /// The player chosen as it enters (CR 614.12a): True-Name Nemesis.
     pub chosen_player: Option<PlayerId>,
     /// The player chosen in secret as it enters (CR 614.12a), by the player it enters under: Guardian Archon
@@ -198,6 +200,7 @@ impl Entering {
             chosen_color: None,
             chosen_subtype: None,
             chosen_subtype_pair: None,
+            chosen_player_pair: None,
             chosen_player: None,
             secret_player: None,
             chosen_card: None,
@@ -3330,6 +3333,11 @@ pub type BlockCapacityRule = fn(&dyn Query, ObjectId, ObjectId) -> Option<BlockC
 /// declaration must obey as many requirements as any declaration that obeys every restriction could (CR 509.1c).
 pub type BlockRequirement = fn(&dyn Query, ObjectId, ObjectId, ObjectId) -> bool;
 
+/// A static ability that has a creature block each combat if able (CR 509.1c): asked, while the object that has it is on the
+/// battlefield with its abilities, of each creature that may block some attacker - the object as `source`, then that creature;
+/// true is one requirement on it, obeyed by blocking any one attacker, however many it could block.
+pub type BlocksEachCombat = fn(&dyn Query, ObjectId, ObjectId) -> bool;
+
 /// A static ability that requires an attacker to be blocked if able (CR 509.1c): asked, while the object that has it is on the
 /// battlefield with its abilities, of each attacker some block is allowed for - the object as `source`, then the attacker; true
 /// makes one requirement on that attacker, obeyed once by any creature blocking it, however many do. "This creature must be
@@ -3869,6 +3877,10 @@ pub type WinRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 /// A static ability under which damage dealt to `player` is dealt as though its source had infect (CR 702.90b): true for
 /// that player now. Phyrexian Unlife.
 pub type InfectDamageRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
+
+/// A static ability under which all damage is dealt as though its source had wither (CR 702.80a): true while it says so.
+/// Everlasting Torment.
+pub type WitherDamageRule = fn(&dyn Query, &Asker) -> bool;
 
 /// A static ability under which a source is colorless as a source of damage, without being colorless (CR 604.1, 609.7,
 /// 702.16e): true for a source whose own colors are `colors` and which is, or last was, in the zone `zone` -
@@ -4588,9 +4600,15 @@ pub struct CardDef {
     /// Its own entering replacements, applied as it enters from anywhere (CR 614.12), ordered by its controller with the other
     /// replacements of its entry as ones any of which may be chosen (CR 616.1e). So none of them may make it a copy (that is
     /// `enters_as_copy`, CR 616.1c), change under whose control it enters (CR 616.1b) or the face it enters with (CR 616.1d):
-    /// each of those is chosen before the others, and a card that prints one needs a hook of that tier, as `enters_as_copy`
-    /// is for copies. A verifying run stops on any of the three.
+    /// each of those is chosen before the others: the first two have hooks of their tiers, `enters_as_copy` and `enters_under`,
+    /// and a card that prints the third needs one. A verifying run stops on any of the three.
     pub enters: Option<Enters>,
+    /// Its replacement that has it enter under another player's control (CR 614.12, 616.1b): "this enchantment enters under the
+    /// control of an opponent of your choice" (Captive Audience, `cantrip_mechanics::choose::enters_under_an_opponent`). It sets
+    /// `Entering::controller` alone, asking the player it would enter under so far (CR 614.12a). Applied before every other
+    /// replacement of how it enters, a copy replacement included; that of what it becomes a copy of is applied next (CR 616.1f).
+    /// Everything after it is that new controller's: the order of the others, their choices, its triggers.
+    pub enters_under: Option<Enters>,
     /// Its replacement that has it enter as a copy (CR 707.9): "you may have this creature enter as a copy of ..." (Clone,
     /// Glasspool Mimic; built with `cantrip_mechanics::copy::enter_as_copy*`). Applied before every other replacement of how
     /// it enters, a back face up included, which is then judged on the copy (CR 616.1c, 616.1d, 702.145b). The one of what it
@@ -4853,6 +4871,16 @@ pub struct CardDef {
     pub block_capacities: &'static [BlockCapacityRule],
     /// Its static abilities that require creatures to block (CR 509.1c), while it is on the battlefield.
     pub block_requirements: &'static [BlockRequirement],
+    /// Its static abilities that have creatures block each combat if able (CR 509.1c), while it is on the battlefield: "all
+    /// creatures block each combat if able" (Grand Melee, Invasion Plans), "enchanted creature blocks each combat if able"
+    /// (Spirespine). One requirement per creature, where `block_requirements` makes one of each block.
+    pub blocks_each_combat: &'static [BlocksEachCombat],
+    /// "The attacking player chooses how each creature blocks each combat" (CR 509.1, 101.1), while it is on the battlefield with
+    /// its abilities: the active player (CR 506.2) makes each declaration of blockers in the defending player's place, under the
+    /// same restrictions and requirements (CR 509.1a-c); the defending player still pays what blocking costs (CR 509.1d-f).
+    /// Beside effects that give the choice to a player (`EffectKind::ChoosesBlocks`), the one with the latest timestamp decides.
+    /// Invasion Plans.
+    pub attacking_player_chooses_blocks: bool,
     /// Its static abilities that require an attacker to be blocked (CR 509.1c), while it is on the battlefield.
     pub must_be_blocked: &'static [MustBeBlocked],
     /// Its static abilities that require an attacker to be blocked by exactly one creature (CR 509.1c), while it is on the
@@ -4872,6 +4900,10 @@ pub struct CardDef {
     /// Its static abilities that require a player to attack with at least one creature (CR 508.1d), while it is on the
     /// battlefield with its abilities (`AttackDemand`).
     pub attack_demands: &'static [AttackDemand],
+    /// Its static abilities that require creatures to attack where some creature does (CR 508.1d), while it is on the
+    /// battlefield with its abilities: "if a creature an opponent controls attacks, all creatures that opponent controls attack
+    /// if able" (War's Toll). One requirement on each creature it is true of, binding only a declaration with an attacker in it.
+    pub attack_requirements_if_any: &'static [AttackRequirement],
     /// Count restrictions on complete attack/block declarations.
     pub combat_groups: &'static [CombatGroupRule],
     /// Its static abilities that make attacking cost something (CR 508.1d, 508.1h), while it is on the battlefield. An {X}
@@ -4948,6 +4980,10 @@ pub struct CardDef {
     /// Its static abilities that make damage dealt to a player be dealt as though its source had infect (CR 702.90b, 120.3b),
     /// while it is on the battlefield with its abilities: Phyrexian Unlife's "as long as you have 0 or less life".
     pub infect_damage_to: &'static [InfectDamageRule],
+    /// Its static abilities that make all damage be dealt as though its source had wither (CR 702.80a, 120.3d), whatever the
+    /// source is and wherever it is, while it is on the battlefield with its abilities: Everlasting Torment. The source has no
+    /// wither for it.
+    pub wither_damage: &'static [WitherDamageRule],
     /// Its static abilities that make sources colorless as sources of damage (CR 609.7, 702.16e), while it is on the
     /// battlefield with its abilities: Ghostly Flame's "Black and/or red permanents and spells are colorless sources of
     /// damage". The objects keep their colors (the rulings); what looks at a source of damage sees none.
@@ -5174,6 +5210,7 @@ impl CardDef {
         additional_cost: None,
         additional_choice: &[],
         enters: None,
+        enters_under: None,
         enters_as_copy: None,
         as_transforms: None,
         as_turned_face_up: None,
@@ -5252,12 +5289,15 @@ impl CardDef {
         blocker_limits: &[],
         block_capacities: &[],
         block_requirements: &[],
+        blocks_each_combat: &[],
+        attacking_player_chooses_blocks: false,
         must_be_blocked: &[],
         must_be_blocked_by_exactly_one: &[],
         block_costs: &[],
         attack_rules: &[],
         attack_requirements: &[],
         attack_demands: &[],
+        attack_requirements_if_any: &[],
         combat_groups: &[],
         attack_costs: &[],
         attack_cost_rules: &[],
@@ -5283,6 +5323,7 @@ impl CardDef {
         loss_rules: &[],
         win_rules: &[],
         infect_damage_to: &[],
+        wither_damage: &[],
         colorless_damage_sources: &[],
         dice_rules: &[],
         counter_bans: &[],
@@ -5390,7 +5431,7 @@ impl CardDef {
             (self.statics.iter().any(|s| s.own || s.loses_all || s.sets_land_subtypes), "a characteristic-defining, ability-removing or land-type-setting static ability"),
             (self.replacements.iter().any(|r| r.kind != ReplacementKind::Damage), "replacement effects other than of damage"),
             (!self.preventions.is_empty(), "prevention effects"),
-            (self.enters.is_some() || self.enters_as_copy.is_some(), "an enters rule"),
+            (self.enters.is_some() || self.enters_as_copy.is_some() || self.enters_under.is_some(), "an enters rule"),
             (self.keywords != Keywords::NONE, "keywords"),
             (self.abilities.iter().any(|a| matches!(a, AbilityDef::Triggered(t) if t.functions != crate::ability::ON_THE_BATTLEFIELD)), "a triggered ability that functions outside the battlefield"),
             (self.abilities.iter().any(|a| matches!(a, AbilityDef::Static(_))), "a static ability in its abilities"),
@@ -5729,9 +5770,9 @@ rule_lists! {
         SpellGains => |d| d.spell_gains.len(),
         AbilityAlternatives => |d| d.ability_alternatives.len(),
         InstantActivation => |d| d.instant_activation.len(),
-        BlockRequirements => |d| d.block_requirements.len(),
-        // The demands counted after the requirements.
-        AttackRequirements => |d| d.attack_requirements.len() + d.attack_demands.len(),
+        BlockRequirements => |d| d.block_requirements.len() + d.blocks_each_combat.len(),
+        // The demands counted after the requirements, then those that bind only a declaration with an attacker.
+        AttackRequirements => |d| d.attack_requirements.len() + d.attack_demands.len() + d.attack_requirements_if_any.len(),
         MustBeBlocked => |d| d.must_be_blocked.len(),
         MustBeBlockedByExactlyOne => |d| d.must_be_blocked_by_exactly_one.len(),
         SkipSteps => |d| d.skip_steps.len(),
@@ -5795,6 +5836,8 @@ rule_lists! {
         ManaCostSpendRules => |d| d.mana_cost_spend_rules.len(),
         Companion => |d| usize::from(d.companion.is_some()),
         CostChanges => |d| d.cost_changes.len(),
+        WitherDamage => |d| d.wither_damage.len(),
+        AttackingPlayerChoosesBlocks => |d| usize::from(d.attacking_player_chooses_blocks),
     }
 }
 
@@ -5937,6 +5980,8 @@ pub struct CardTable {
     pub attack_rules: Vec<bool>,
     /// Which cards goad creatures with a static ability (CR 701.15a).
     pub goads: Vec<bool>,
+    /// Which cards make all damage be dealt as though its source had wither (CR 702.80a).
+    pub wither_damage: Vec<bool>,
     /// Per card: it has a targeting rule. Read to find the few battlefield sources of one, never to ask the table.
     pub targeting_rules: Vec<bool>,
     /// Per card: the kinds of rules it lists beside its abilities (`RuleList::of`), a bit each. Read to find the few
@@ -6853,6 +6898,7 @@ impl CardTable {
             cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocker_limits.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
         let attack_rules: Vec<bool> = cards.iter().map(|c| !c.attack_rules.is_empty()).collect();
         let goads: Vec<bool> = cards.iter().map(|c| !c.goads.is_empty()).collect();
+        let wither_damage: Vec<bool> = cards.iter().map(|c| !c.wither_damage.is_empty()).collect();
         let targeting_rules: Vec<bool> = cards.iter().map(|c| !c.targeting_rules.is_empty()).collect();
         let rule_lists: Vec<u64> = cards.iter().map(|c| RuleList::of(c)).collect();
         // Each card's rules beside its abilities, numbered through the kinds in order (`CardTable::rule`); the kinds with a
@@ -7008,6 +7054,7 @@ impl CardTable {
             block_rules,
             attack_rules,
             goads,
+            wither_damage,
             targeting_rules,
             rule_lists,
             rule_base,

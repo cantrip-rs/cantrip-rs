@@ -1,0 +1,42 @@
+# Mystic Barrier: "each player may attack only the nearest opponent in the last chosen direction". Bot2 counters the enters trigger with Stifle, so no direction
+# has been chosen, and on turn 4 Bot2's Memnite may attack Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mystic Barrier
+Plains x20
+
+[Bot2 Deck]
+Island
+Memnite
+Stifle
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mystic Barrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Stifle.Cast(Stack.Mystic Barrier)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Mystic Barrier.ChosenOption = (absent)
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

@@ -285,7 +285,7 @@ pub struct Marks {
     pub phased: Option<Phased>,
     /// The face-down values of a face-down permanent (CR 708.2a; a cloaked one's ward {2}, CR 701.58a): the intrinsic card
     /// whose values its face-down status gives it in layer 1b, over its copy effects (CR 613.2b). Set as it enters face
-    /// down, gone as it is turned face up.
+    /// down or is turned face down, gone as it is turned face up.
     pub face_down_as: Option<CardId>,
 }
 
@@ -305,7 +305,11 @@ pub enum Kept {
     Names([CardId; 3]),
     /// Two ordered subtype choices made by one text as it entered (CR 607.2d).
     SubtypePair([Subtype; 2]),
+    /// Two players chosen by one text as it entered (CR 607.2d).
+    PlayerPair([PlayerId; 2]),
     Color(Color),
+    /// One of the words an ability offered as it resolved (CR 607.2f), not as the permanent entered (`Choices::option`).
+    Option(ChosenOption),
     /// A subtype chosen as an ability resolved (CR 607.2d), not as the permanent entered (`Choices::subtype`).
     Subtype(Subtype),
     Number(u32),
@@ -395,6 +399,8 @@ pub struct Entered {
     pub color: Option<Color>,
     pub subtype: Option<Subtype>,
     pub subtype_pair: Option<[Subtype; 2]>,
+    /// The two players chosen as it entered (`Kept::PlayerPair`).
+    pub player_pair: Option<[PlayerId; 2]>,
     pub player: Option<PlayerId>,
     /// The player chosen in secret, and the player who chose them (`Kept::SecretPlayer`).
     pub secret_player: Option<(PlayerId, PlayerId)>,
@@ -439,6 +445,7 @@ impl ChoiceRecord for Choices {
         let values = [
             made.card.map(Kept::Name),
             made.subtype_pair.map(Kept::SubtypePair),
+            made.player_pair.map(Kept::PlayerPair),
             made.secret_player.map(|(player, chooser)| Kept::SecretPlayer(player, chooser)),
         ];
         debug_assert!(values.iter().flatten().count() <= CHOSEN_KEPT, "one text chose more as it entered than is kept");
@@ -501,7 +508,11 @@ impl ChoiceRecord for Choices {
             Kept::SecretPlayer(player, chooser) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some((player, chooser)),
             _ => None,
         });
-        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
+        let player_pair = self.kept.iter().flatten().find_map(|c| match c.value {
+            Kept::PlayerPair(pair) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some(pair),
+            _ => None,
+        });
+        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player_pair, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
     }
 
     fn objects_raw(&self) -> [Option<ObjectId>; 1 + CHOSEN_KEPT] {
@@ -557,6 +568,11 @@ impl Choices {
         self.kept_to(by, |k| match k { Kept::SubtypePair(pair) => Some(pair), _ => None })
     }
 
+    /// Two players chosen by the linked text (CR 607.2d).
+    pub fn player_pair(&self, by: Linked) -> Option<[PlayerId; 2]> {
+        self.kept_to(by, |k| match k { Kept::PlayerPair(pair) => Some(pair), _ => None })
+    }
+
     /// The player chosen, to `by`: as the permanent entered, or by `by` as it resolved or as the permanent transformed.
     pub fn player(&self, by: Linked) -> Option<PlayerId> {
         self.entered_to(by).and_then(|c| c.player).or_else(|| {
@@ -597,9 +613,10 @@ impl Choices {
         self.kept_to(by, |k| match k { Kept::SecretPlayer(player, chooser) => Some((player, chooser)), _ => None })
     }
 
-    /// The word chosen, to `by`.
+    /// The word chosen, to `by`: as the permanent entered, or by `by` as it resolved, the last one it chose.
     pub fn option(&self, by: Linked) -> Option<ChosenOption> {
-        self.entered_to(by)?.option
+        self.entered_to(by).and_then(|c| c.option)
+            .or_else(|| self.kept_to(by, |k| match k { Kept::Option(option) => Some(option), _ => None }))
     }
 
     /// The number chosen as this permanent entered or reselected by its linked ability.
@@ -1023,8 +1040,8 @@ impl Obj {
         }
     }
 
-    /// The face-down values a face-down permanent has in layer 1b (`Marks::face_down_as`): set only as a permanent enters
-    /// face down and cleared as it is turned face up, and a new object starts with none, so a card exiled face down
+    /// The face-down values a face-down permanent has in layer 1b (`Marks::face_down_as`): set as a permanent enters face
+    /// down or is turned face down, cleared as it is turned face up, and a new object starts with none, so a card exiled face down
     /// (which has no characteristics at all) never has them.
     pub fn face_down_values(&self) -> Option<CardId> {
         self.marks.face_down_as
@@ -1995,6 +2012,10 @@ pub enum EffectKind {
     /// kept: Shelkin Brownie's "target creature loses all 'bands with other' abilities until end of turn". What is granted
     /// after it is kept.
     LoseBandsWithOthers,
+    /// Loses every flanking ability (CR 702.25a, 613.1f), layer 6, at the effect's timestamp: "it loses flanking until end of
+    /// turn" (Barbed Foliage). Flanking is a triggered ability, each instance its own (CR 702.25b), so no keyword of
+    /// `LoseKeywords`. What is granted after it is kept.
+    LoseFlanking,
     /// Gains this ability (activated, triggered or a supported static rule), layer 6.
     AddAbility(AbilityRef),
     /// Protection from a player (CR 702.16a): their spells and abilities can't target it, their creatures can't block
@@ -3060,7 +3081,8 @@ impl Playable {
     }
 }
 
-/// A value chosen as a spell or ability resolved (CR 607.2d): a card name (CR 201.3), a color, a number or a subtype. A permanent's
+/// A value chosen as a spell or ability resolved (CR 607.2d, 607.2f): a card name (CR 201.3), a color, a number, a subtype or one
+/// of the words its text offers ("choose left or right": Mystic Barrier). A permanent's
 /// resolving ability remembers it on the permanent with the ability that chose it (`Game::remember_chosen`, kept as a
 /// `Kept`), for that permanent's linked abilities; a delayed triggered ability the same resolution creates carries the one
 /// that resolution chose with it (`Delayed::chosen`, `Game::delayed_trigger_carrying`), being no ability of the permanent
@@ -3073,6 +3095,7 @@ pub enum ChosenValue {
     Number(u32),
     Name(CardId),
     Subtype(Subtype),
+    Option(ChosenOption),
 }
 
 impl ChosenValue {
@@ -5004,6 +5027,35 @@ mod tests {
         assert_eq!(choices.subtype_pair(Linked { text: CardId(5), ..own }), None);
         let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
         assert_eq!(choices.subtype_pair(Linked { acquired: copy, ..own }), None);
+    }
+
+    #[test]
+    fn two_players_chosen_as_it_entered_are_linked_to_their_text() {
+        let text = CardId(4);
+        let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
+        let pair = [PlayerId(2), PlayerId(0)];
+        let choices = Choices::entered(text, Entered { player_pair: Some(pair), card: Some(CardId(9)), ..Default::default() });
+        assert_eq!((choices.player_pair(own), choices.card(own)), (Some(pair), Some(CardId(9))));
+        assert_eq!((choices.player(own), choices.subtype_pair(own)), (None, None));
+        assert_eq!(choices.entered_raw().1.player_pair, Some(pair));
+        assert_eq!(choices.player_pair(Linked { text: CardId(5), ..own }), None);
+        let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
+        assert_eq!(choices.player_pair(Linked { acquired: copy, ..own }), None);
+    }
+
+    #[test]
+    fn a_word_chosen_as_an_ability_resolves_is_that_abilitys_and_its_last_one() {
+        let text = CardId(4);
+        let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
+        let granted = Linked { acquired: Acquired { by: AcquiredBy::Grant, stamp: 7, part: 1, ..Acquired::OWN }, ..own };
+        let (left, right) = (ChosenOption { card: text, index: 0 }, ChosenOption { card: text, index: 1 });
+        let mut choices = Choices::default();
+        assert!(choices.keep(own, Kept::Option(left)));
+        assert_eq!((choices.option(own), choices.option(granted)), (Some(left), None));
+        assert!(choices.keep(granted, Kept::Option(left)), "another ability's choice has a place of its own");
+        assert!(choices.keep(own, Kept::Option(right)), "a later choice takes the earlier one's place");
+        assert_eq!((choices.option(own), choices.option(granted)), (Some(right), Some(left)));
+        assert_eq!(choices.option(Linked { text: CardId(5), ..own }), None);
     }
 
     #[test]

@@ -1538,6 +1538,33 @@ pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: b
     cx.emit(Event::TurnedFaceUp { permanent: id, player });
 }
 
+/// A face-up permanent is turned face down by an effect that lists no characteristics for it (CR 708.2a): the face-down
+/// values lie over its copiable values in layer 1b (CR 613.2b), so its own static abilities stop with its text. It is the same
+/// object, and keeps its status, its counters and what is attached to it. Nothing happens to a face-down permanent (CR
+/// 708.2b), a double-faced one (CR 712.13), a meld card or a melded permanent (CR 713.7), or a merged permanent with a
+/// double-faced component (CR 731.2j).
+pub fn turn_face_down(cx: &mut Cx, id: ObjectId) {
+    if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) || cx.s().obj(id).face_down {
+        return;
+    }
+    let two_faced = |card: CardId| cx.cards().get(card).double_faced() || cx.cards().get(card).meld.is_some();
+    let stays_up = match cx.s().merge_of(id) {
+        Some(merge) => two_faced(cx.s().obj(id).card) || merge.parts.iter().any(|p| two_faced(p.card)),
+        // A token that is a copy of a meld card is no card.
+        None => cx.double_faced(id) || (!cx.s().obj(id).token && cx.cards().get(cx.s().obj(id).card).meld.is_some()),
+    };
+    if stays_up {
+        return;
+    }
+    let values = cx.cards().face_down_values(FaceDown::Bare);
+    cx.st().update_obj(id, |o| {
+        o.face_down = true;
+        o.marks.face_down_as = Some(values);
+    });
+    cx.st().give_new_timestamp(id);
+    note_statics(cx, id);
+}
+
 /// CR 406.3a: a card exiled face down that is played is turned face up just before the player announces it (CR 601.2) or
 /// plays it as a land (CR 305.1), so the spell or land it becomes is the card it is. (A card cast face down from exile
 /// would be the exception, CR 708.4; nothing casts one face down from there.)
@@ -1780,6 +1807,20 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // already copied: what has had its one opportunity (CR 614.5) is gone with the text it was part of. It ends with the one that
     // makes no copy - declined, with nothing to copy, or not a copy effect at all (Primal Clay's).
     let face = cx.cards().face(cx.s().obj(entering.object).card, entering.transformed);
+    // CR 616.1b: before them, the one that has it enter under another player's control: that of the text it would have now, and
+    // then that of each thing it becomes a copy of (CR 616.1f).
+    let enters_under = |cx: &mut Cx, entering: &mut Entering| -> R<()> {
+        match cx.cards().get(entering_card(cx, entering)).enters_under {
+            Some(under) if !lost(cx, entering) => apply_entering_under(cx, entering, under),
+            _ => Ok(()),
+        }
+    };
+    let under = entering.controller;
+    enters_under(cx, entering)?;
+    // Judged again under that player (CR 614.17d).
+    if entering.controller != under && entry_forbidden(cx, entering) {
+        return Ok(());
+    }
     while let Some(enters_as_copy) = cx.cards().get(entering_card(cx, entering)).enters_as_copy
         && !lost(cx, entering)
     {
@@ -1790,6 +1831,7 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
         if let Some(before) = before {
             entering_keeps_colors(cx, entering, before, face);
         }
+        enters_under(cx, entering)?;
         // Judged again on what it has become a copy of (CR 614.17d: a Clone entering as a copy of Dryad Arbor under Worms of
         // the Earth), which may have a copy replacement of its own still to come.
         if entry_forbidden(cx, entering) {
@@ -1820,6 +1862,17 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // Read ahead's choice is judged on what it now enters as: its face, or the copy it enters as. Riot's is not made here:
     // its replacement is ordered with the others that modify how it enters (`entry_replacements`, `apply_riot`).
     choose_read_ahead(cx, entering, may_lose)
+}
+
+/// Applies a replacement of whose control it enters under to the entry (CR 616.1b, `CardDef::enters_under`): under whom, and
+/// nothing else, is its to change.
+fn apply_entering_under(cx: &mut Cx, entering: &mut Entering, enters_under: Enters) -> R<()> {
+    let before = *entering;
+    enters_under(cx, entering)?;
+    if layers::verifying() && (Entering { controller: before.controller, ..*entering }) != before {
+        panic!("{}'s `CardDef::enters_under` changed more than whose control it enters under", cx.cards().get(entering_card(cx, &before)).name);
+    }
+    Ok(())
 }
 
 /// Applies a copy replacement to the entry (CR 616.1c, `CardDef::enters_as_copy`), noting the counters it gives it
@@ -2079,6 +2132,7 @@ fn keep_chosen(cx: &Cx, entering: &Entering) -> Choices {
         color: entering.chosen_color,
         subtype: entering.chosen_subtype,
         subtype_pair: entering.chosen_subtype_pair,
+        player_pair: entering.chosen_player_pair,
         player: entering.chosen_player,
         secret_player: entering.secret_player.map(|chosen| (chosen, entering.controller)),
         card: entering.chosen_card,
@@ -2222,13 +2276,13 @@ fn entering_keeps_colors(cx: &Cx, entering: &mut Entering, before: Copiable, fac
 /// under another player's control (CR 616.1b), as a copy (616.1c) or with its back face up (616.1d) is a replacement of an
 /// earlier tier out of its place: its controller could choose another effect before it, which the rules don't allow. The
 /// engine, not the card, decides which tier a replacement is in, so a verifying run stops on one (`apply_own_entering`): a
-/// copy replacement is `CardDef::enters_as_copy`, and the others need a hook of their own tier, as it is. What `enters`
-/// did out of its tier, from the entry before it to the entry after, if anything.
+/// copy replacement is `CardDef::enters_as_copy`, one of control `CardDef::enters_under`, and the third needs a hook of its own
+/// tier. What `enters` did out of its tier, from the entry before it to the entry after, if anything.
 pub(crate) fn enters_tier_fault(before: &Entering, after: &Entering) -> Option<&'static str> {
     if after.copy != before.copy {
         Some("made it enter as a copy, or as another: a copy replacement is `CardDef::enters_as_copy`, applied before the others (CR 616.1c)")
     } else if after.controller != before.controller {
-        Some("changed under whose control it enters: such a replacement is chosen before the others (CR 616.1b), and needs a hook of that tier")
+        Some("changed under whose control it enters: such a replacement is `CardDef::enters_under`, applied before the others (CR 616.1b)")
     } else if after.transformed != before.transformed {
         Some("changed the face it enters with: such a replacement is chosen before the others (CR 616.1d), and needs a hook of that tier")
     } else {
@@ -2359,6 +2413,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         chosen_color: _,
         chosen_subtype: _,
         chosen_subtype_pair: _,
+        chosen_player_pair: _,
         chosen_player: _,
         secret_player: _,
         chosen_card: _,
@@ -5806,6 +5861,9 @@ pub struct DamageBatch {
     /// long as you have 0 or less life"): judged once, as the event begins for that player, since all of it is dealt at once
     /// (CR 120.2, 510.2) - a life total the event itself takes to 0 makes none of it poison.
     as_infect: Vec<(PlayerId, bool)>,
+    /// Whether its damage is dealt as though every source had wither (Everlasting Torment), judged once, as the event begins, the
+    /// first time a creature is dealt damage in it: all of it is dealt at once (CR 120.2, 510.2).
+    as_wither: Option<bool>,
     /// The permanent and player counters damage produces (CR 120.3b, 120.3d, 120.3g): what one player puts on one recipient,
     /// one placement however many sources' damage it is of (`counters::Batch::push`).
     /// The shared counter batch prepares them alongside this damage's life results and applies them only afterward.
@@ -5898,6 +5956,12 @@ impl DamageBatch {
         let infect = crate::static_rules::damage_as_though_infect(cx, cx.cards(), player);
         self.as_infect.push((player, infect));
         infect
+    }
+
+    /// Whether this event's damage is dealt as though its source had wither (CR 702.80a): asked of the static abilities the first
+    /// time the event deals a creature damage from a source without infect or wither, before anything of the event is done.
+    fn as_though_wither(&mut self, cx: &Cx) -> bool {
+        *self.as_wither.get_or_insert_with(|| crate::static_rules::damage_as_though_wither(cx, cx.cards()))
     }
 
     /// Finish and announce one damage event. First finalize the actual damage and collect its triggers (CR 120.4b),
@@ -6097,7 +6161,7 @@ fn apply_damage_with(cx: &mut Cx, event: DamageEvent, view: Option<DamageView>, 
             // CR 120.4a: any damage beyond 1 dealt to a creature by a source with deathtouch is excess, combat or not.
             batch.dealt[at].deathtouch |= deathtouch;
             if target_chars.is(CardType::Creature) {
-                if source_chars.has(Keyword::Infect) || source_chars.has(Keyword::Wither) {
+                if source_chars.has(Keyword::Infect) || source_chars.has(Keyword::Wither) || batch.as_though_wither(cx) {
                     // Damage from a source with infect or wither is dealt to a creature as that many -1/-1 counters (CR
                     // 702.90c, 702.80a, 120.3d), which "that source's controller" puts on it, whoever's turn or spell it is; it is still
                     // damage dealt, so deathtouch counts (CR 702.2b). Put as an effect's: infect and wither are static abilities (CR

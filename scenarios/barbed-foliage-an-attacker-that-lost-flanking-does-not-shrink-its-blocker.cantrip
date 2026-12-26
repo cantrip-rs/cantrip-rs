@@ -1,0 +1,52 @@
+# Barbed Foliage with three players: Bot2's Benalish Cavalry (2/2 flanking) attacks Bot1 on turn 5, takes 1 damage and has lost flanking when Bot1's Shield
+# Sphere (0/6) blocks, so the Sphere has only its own -0/-1 counter (CR 702.25a). On turn 8 the Cavalry attacks Bot3: it doesn't attack "you", so it takes
+# nothing, and the flanking it lost until the end of turn 5 is back and shrinks Bot3's Sphere.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Barbed Foliage
+Shield Sphere
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Benalish Cavalry
+Plains x20
+
+[Bot3 Deck]
+Shield Sphere
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Barbed Foliage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Benalish Cavalry.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Shield Sphere.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Benalish Cavalry > Bot1)
+Bot1.Block(Shield Sphere > Benalish Cavalry)
+[T5 Bot2.CombatDamage]
+? Bot2.Battlefield.Benalish Cavalry.Damage = 1
+? Bot1.Battlefield.Shield Sphere.Power = 0
+? Bot1.Battlefield.Shield Sphere.Toughness = 5
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Benalish Cavalry > Bot3)
+Bot3.Block(Shield Sphere > Benalish Cavalry)
+[T8 Bot2.CombatDamage]
+
+[Expect]
+Bot2.Battlefield.Benalish Cavalry.Damage = 0
+Bot3.Battlefield.Shield Sphere.Power = -1
+Bot3.Battlefield.Shield Sphere.Toughness = 4

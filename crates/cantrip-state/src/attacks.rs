@@ -48,6 +48,12 @@ pub struct AttackRules {
     /// or a planeswalker you control with at least one creature each combat if able"), each the players, planeswalkers and
     /// battles any one attack on which obeys it, once however many attack them. Empty in ordinary games.
     pub demanded: Vec<Vec<Target>>,
+    /// The requirements that bind only a declaration with an attacker in it (CR 508.1d): "if a creature an opponent controls
+    /// attacks, all creatures that opponent controls attack if able" (War's Toll). Declaring no attackers leaves them out.
+    pub if_any: Vec<RequiredAttack>,
+    /// The most of `if_any` and the other requirements together any declaration that obeys every restriction obeys without
+    /// paying a cost, as `most` is of the others alone: what a declaration with an attacker must obey (`with_an_attacker`). 0 where `if_any` is empty.
+    pub if_any_most: u32,
     /// The attacks of an eligible creature at a player, planeswalker or battle it may otherwise attack that a restriction
     /// forbids (CR 508.1c): "creatures with flying can't attack you" (Storm, Windrider) bars a flier's attack on that player
     /// and no other. A creature forbidden every attack is not eligible at all.
@@ -150,6 +156,14 @@ pub struct AttackIssue {
 }
 
 impl AttackRules {
+    /// These rules as a declaration with an attacker in it answers to them: those that bind only such a one among the others.
+    pub fn with_an_attacker(&self) -> AttackRules {
+        let mut rules = self.clone();
+        rules.required.append(&mut rules.if_any);
+        rules.most = std::mem::take(&mut rules.if_any_most);
+        rules
+    }
+
     /// Whether a restriction forbids `attacker` to attack `at` (CR 508.1c).
     pub fn bars(&self, attacker: ObjectId, at: Target) -> bool {
         self.barred.contains(&(attacker, at))
@@ -600,6 +614,21 @@ impl AttackRules {
     /// `judge`, with what the verdict says of the permanents attacks cost - its `nonmana` and why a declaration can't be
     /// paid - named as `read` has them (`SacrificeWords`): as the text asking reads them now, where a client is shown it.
     pub fn judge_in(&self, eligible: &[ObjectId], targets: &[Target], costs: &[AttackCost], attacks: &[(ObjectId, Target)], addable: bool, read: SacrificeWords) -> AttackVerdict {
+        if !self.if_any.is_empty() {
+            // CR 508.1d: what binds only a declaration with an attacker is among the requirements of any but the empty one, and
+            // of any attack that may be added to that.
+            let some = self.with_an_attacker();
+            if !attacks.is_empty() {
+                return some.judge_in(eligible, targets, costs, attacks, addable, read);
+            }
+            let none = AttackRules { if_any: Vec::new(), ..self.clone() };
+            let mut verdict = none.judge_in(eligible, targets, costs, attacks, false, read);
+            verdict.free = false;
+            if addable {
+                verdict.addable = some.judge_in(eligible, targets, costs, attacks, true, read).addable;
+            }
+            return verdict;
+        }
         if !self.groups.is_empty() || !self.demanded.is_empty() {
             return self.judge_whole(eligible, targets, costs, attacks, addable, read);
         }
@@ -1059,6 +1088,7 @@ mod tests {
 
     const U: ObjectId = ObjectId(5);
     const V: ObjectId = ObjectId(6);
+    const Y: ObjectId = ObjectId(8);
     const P2: PlayerId = PlayerId(1);
     const P3: PlayerId = PlayerId(2);
     /// A planeswalker of P2 that one creature at most may attack (Tomik, Orzhov Lawmage).
@@ -1314,6 +1344,55 @@ mod tests {
         assert_eq!(r.suggested.iter().filter(|x| x.1 == Target::Player(P2)).count(), 1);
         assert_eq!(r.most, 3);
         assert!(r.judge(&[U, V], &targets, &[], &r.suggested, false).complete);
+    }
+
+    /// "If a creature an opponent controls attacks, all creatures that opponent controls attack if able" (War's Toll, CR 508.1d):
+    /// attacking with nothing is legal, attacking with some is not, whichever they are, until all that can for free do; one that
+    /// must pay to attack need not, and counts when it does. An attack may be added to the empty declaration.
+    #[test]
+    fn a_requirement_that_binds_only_a_declaration_with_an_attacker_leaves_the_empty_one_legal() {
+        let at = Target::Player(P2);
+        let all = |creatures: &[ObjectId]| creatures.iter().map(|&attacker| RequiredAttack { attacker, aim: AttackAim::Anything }).collect::<Vec<_>>();
+        let eligible = [U, V, Y];
+        let mut r = AttackRules { if_any: all(&eligible), ..Default::default() };
+        r.if_any_most = r.with_an_attacker().solve(&eligible, &[at], &[]).0;
+        assert_eq!(r.if_any_most, 3);
+        let empty = r.judge(&eligible, &[at], &[], &[], true);
+        assert!(empty.complete && !empty.free);
+        assert_eq!(empty.addable, [(U, at), (V, at), (Y, at)]);
+        let two = r.judge(&eligible, &[at], &[], &[(U, at), (Y, at)], true);
+        assert!(!two.complete);
+        assert_eq!(two.issue.map(|i| (i.creature, i.rule)), Some((V, "508.1d")));
+        assert_eq!(two.addable, [(V, at)]);
+        assert!(r.judge(&eligible, &[at], &[], &[(U, at), (V, at), (Y, at)], false).complete);
+        assert_eq!(r.free_attackers(&eligible, &[at], &[]), eligible);
+
+        // One of them must attack anyway, so nothing is no longer enough, and neither is that one alone.
+        let mut one_must = AttackRules { required: all(&[V]), most: 1, ..r.clone() };
+        one_must.if_any_most = one_must.with_an_attacker().solve(&eligible, &[at], &[]).0;
+        assert_eq!(one_must.if_any_most, 4);
+        assert!(!one_must.judge(&eligible, &[at], &[], &[], false).complete);
+        assert!(!one_must.judge(&eligible, &[at], &[], &[(V, at)], false).complete);
+        assert!(one_must.judge(&eligible, &[at], &[], &[(U, at), (V, at), (Y, at)], false).complete);
+
+        // No more than one may attack that player: any one of them is as many as can.
+        let mut one_may = AttackRules { limits: vec![(at, 1)], ..r.clone() };
+        one_may.if_any_most = one_may.with_an_attacker().solve(&eligible, &[at], &[]).0;
+        assert_eq!(one_may.if_any_most, 1);
+        assert!(one_may.judge(&eligible, &[at], &[], &[(Y, at)], false).complete);
+
+        // The player must also attack P2 with at least one creature (`demanded`): nothing is no longer enough, nor are all
+        // three where none of them attacks P2; all three with one of them there are.
+        let elsewhere = Target::Player(P3);
+        let targets = [at, elsewhere];
+        let mut demanded = AttackRules { demanded: vec![vec![at]], ..r.clone() };
+        demanded.most = demanded.solve(&eligible, &targets, &[]).0;
+        demanded.if_any_most = demanded.with_an_attacker().solve(&eligible, &targets, &[]).0;
+        assert_eq!((demanded.most, demanded.if_any_most), (1, 4));
+        assert!(!demanded.judge(&eligible, &targets, &[], &[], false).complete);
+        assert!(!demanded.judge(&eligible, &targets, &[], &[(U, at)], false).complete);
+        assert!(!demanded.judge(&eligible, &targets, &[], &[(U, elsewhere), (V, elsewhere), (Y, elsewhere)], false).complete);
+        assert!(demanded.judge(&eligible, &targets, &[], &[(U, at), (V, elsewhere), (Y, elsewhere)], false).complete);
     }
 
     /// Every declaration of `creatures` among `targets`: each creature attacking one of them or nothing.

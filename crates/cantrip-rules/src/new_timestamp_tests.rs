@@ -1,5 +1,5 @@
 //! A permanent already on the battlefield given a new timestamp (CR 613.7e-g, `GameState::give_new_timestamp`), over test
-//! cards: one turned face up (CR 613.7f) or transformed (CR 613.7g) has a timestamp later than every effect created before,
+//! cards: one turned face up or face down (CR 613.7f) or transformed (CR 613.7g) has a timestamp later than every effect created before,
 //! and so do the effects of its static abilities (CR 613.7a) - its "other creatures you control have flying" gives a Bear
 //! flying over an earlier "loses flying", and a later one still takes it. Keyword counters it entered with keep their own
 //! (CR 613.7c). One that phases in gets none (CR 702.26d).
@@ -197,4 +197,50 @@ fn a_new_timestamp_is_undone_with_the_rest() {
     cx.st().rollback(mark);
     assert_eq!(cx.s().obj(dfc).timestamp, was);
     assert_eq!(cx.s().counter_stamps, stamps);
+}
+
+/// CR 708.2a, 613.7f: the Giver turned face down is the same object, a 2/2 creature with no text, name, mana cost or colors, with a
+/// new timestamp; its grant stops with its text, and its counters stay. Turned face up it is the Giver again. Turning a
+/// face-down permanent face down does nothing (CR 708.2b): it keeps the timestamp it had.
+#[test]
+fn a_permanent_turned_face_down_is_a_plain_two_two_with_a_new_timestamp() {
+    let mut game = game();
+    let mut cx = cx(&mut game);
+    let bear = onto_battlefield(&mut cx, &BEAR, &[]);
+    let giver = onto_battlefield(&mut cx, &GIVER, &[(CounterKind::PlusOne, 1)]);
+    assert!(flies(&cx, bear));
+    let was = cx.s().obj(giver).timestamp;
+    let mark = cx.s().mark();
+    ops::turn_face_down(&mut cx, giver);
+    let c = cx.chars(giver);
+    assert_eq!((c.name, c.power, c.toughness, cx.cards().get(c.card).has_cost), ("", Some(3), Some(3), false));
+    assert!(c.is(CardType::Creature) && cx.cards().get(c.card).text.is_empty());
+    assert!(!flies(&cx, bear), "its text is gone, and the grant with it");
+    let down = cx.s().obj(giver).timestamp;
+    assert!(cx.s().obj(giver).face_down && down > was);
+    ops::turn_face_down(&mut cx, giver);
+    assert_eq!(cx.s().obj(giver).timestamp, down, "nothing happens to a face-down permanent");
+    ops::turn_face_up(&mut cx, giver, YOU);
+    assert!(!cx.s().obj(giver).face_down && cx.chars(giver).name == "Timestamp Test Giver");
+    assert!(flies(&cx, bear));
+    cx.st().rollback(mark);
+    assert!(!cx.s().obj(giver).face_down && cx.s().obj(giver).timestamp == was, "it is undone with the rest");
+}
+
+/// CR 712.13: a double-faced permanent can't be turned face down, whichever face is up. Nor is a card that is not on the
+/// battlefield.
+#[test]
+fn a_double_faced_permanent_is_not_turned_face_down() {
+    let mut game = game();
+    let mut cx = cx(&mut game);
+    let dfc = onto_battlefield(&mut cx, &FRONT, &[]);
+    let was = cx.s().obj(dfc).timestamp;
+    ops::turn_face_down(&mut cx, dfc);
+    assert!(!cx.s().obj(dfc).face_down && cx.s().obj(dfc).timestamp == was);
+    ops::transform(&mut cx, dfc, None).expect("nothing is asked");
+    ops::turn_face_down(&mut cx, dfc);
+    assert!(!cx.s().obj(dfc).face_down);
+    let card = in_hand(&mut cx, &GIVER);
+    ops::turn_face_down(&mut cx, card);
+    assert!(!cx.s().obj(card).face_down);
 }

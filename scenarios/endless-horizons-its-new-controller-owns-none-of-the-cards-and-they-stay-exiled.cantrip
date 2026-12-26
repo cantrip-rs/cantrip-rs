@@ -1,0 +1,67 @@
+# Endless Horizons: "you may put a card you own exiled with this enchantment into your hand." On turn 3 Bot1 is offered one card and not two, and declines; it then
+# gives the enchantment to Bot2 with Harmless Offering. Bot2 owns neither Plains, so its upkeep offers it nothing (the ruling), and once Bot2 has
+# destroyed the enchantment with Disenchant both cards stay exiled (the ruling).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Endless Horizons
+Harmless Offering
+Island
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Endless Horizons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains; Plains)
+[T3 Bot1.Upkeep]
+! Bot1.Choose(Plains; Plains)
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Endless Horizons)
+[T4 Bot2.Upkeep]
+? Bot2.Battlefield = Endless Horizons
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose
+[T4 Bot2.Main1]
+? Exile = Plains; Plains
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Endless Horizons)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Mox Pearl
+Bot1.Graveyard.Count = 2
+Exile = Plains; Plains

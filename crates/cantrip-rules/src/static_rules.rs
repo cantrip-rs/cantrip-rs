@@ -1340,10 +1340,11 @@ pub fn goaders(q: &dyn Query, cards: &CardTable, creature: ObjectId) -> Vec<Play
 
 /// The requirements to attack that the static abilities of the permanents on the battlefield with their abilities (CR 613.1f)
 /// put on `eligible` (CR 508.1d, `CardDef::attack_requirements`: "enchanted creature ... attacks each combat if able"): one for
-/// each such ability and each creature it is about, so two on a creature make two. A board with no such permanent, nearly every
+/// each such ability and each creature it is about, so two on a creature make two. With them, those that bind only a
+/// declaration with an attacker in it (`CardDef::attack_requirements_if_any`). A board with no such permanent, nearly every
 /// board, makes none.
-pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> Vec<RequiredAttack> {
-    let mut required = Vec::new();
+pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> (Vec<RequiredAttack>, Vec<RequiredAttack>) {
+    let (mut required, mut if_any) = (Vec::new(), Vec::new());
     for t in sources(cx, &[RuleList::AttackRequirements]) {
         for (k, rule) in t.def.attack_requirements.iter().enumerate() {
             for &attacker in eligible {
@@ -1352,8 +1353,12 @@ pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> Vec<RequiredAttack
                 }
             }
         }
+        for (k, rule) in t.def.attack_requirements_if_any.iter().enumerate() {
+            let asker = t.asker(cx, RuleList::AttackRequirements, t.def.attack_requirements.len() + t.def.attack_demands.len() + k);
+            if_any.extend(eligible.iter().filter(|&&id| rule(cx, &asker, id)).map(|&attacker| RequiredAttack { attacker, aim: AttackAim::Anything }));
+        }
     }
-    required
+    (required, if_any)
 }
 
 /// The requirements that a player attack something with at least one creature which the static abilities of the permanents on the
@@ -1491,6 +1496,19 @@ pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<Requ
         for &(blocker, attacker) in allowed {
             if t.def.block_requirements.iter().any(|rule| rule(cx, t.id, blocker, attacker)) {
                 required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker), exactly_one: false });
+            }
+        }
+        // "Blocks each combat if able" (`CardDef::blocks_each_combat`): one requirement on a creature that may block something,
+        // however many attackers it may block.
+        if !t.def.blocks_each_combat.is_empty() {
+            let mut blockers: Vec<ObjectId> = Vec::new();
+            for &(blocker, _) in allowed {
+                if !blockers.contains(&blocker) {
+                    blockers.push(blocker);
+                    if t.def.blocks_each_combat.iter().any(|rule| rule(cx, t.id, blocker)) {
+                        required.push(RequiredBlock { blocker: Some(blocker), attacker: None, exactly_one: false });
+                    }
+                }
             }
         }
         // "Must be blocked if able" (`CardDef::must_be_blocked`): one requirement on an attacker some block is allowed for,
@@ -1635,6 +1653,20 @@ pub fn cant_win(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> b
 /// (`CardDef::infect_damage_to`).
 pub fn damage_as_though_infect(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
     any_static(q, cards, RuleList::InfectDamageTo, |d| d.infect_damage_to, |rule, asker| rule(q, asker, player))
+}
+
+/// Whether damage dealt now is dealt as though its source had wither (CR 702.80a): Everlasting Torment's
+/// (`CardDef::wither_damage`), of a permanent with its abilities (CR 613.1f).
+pub fn damage_as_though_wither(q: &dyn Query, cards: &'static CardTable) -> bool {
+    let s = q.state();
+    s.battlefield().iter().any(|&id| {
+        cards.texts_linked(s, id).any(|(card, by)| {
+            cards.wither_damage[card.0 as usize] && !q.lost_all_abilities(id) && {
+                let t = RuleText::of(q, id, card, by);
+                t.def.wither_damage.iter().enumerate().any(|(k, rule)| rule(q, &t.asker(q, RuleList::WitherDamage, k)))
+            }
+        })
+    })
 }
 
 /// How many more dice `player`, about to roll one or more, rolls, ignoring that many of the lowest rolls (CR 706.6): one for each
