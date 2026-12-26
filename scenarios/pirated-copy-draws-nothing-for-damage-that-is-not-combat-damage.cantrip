@@ -1,0 +1,44 @@
+# "Deals combat damage": Pirated Copy, a copy of Prodigal Sorcerer, deals 1 damage to Bot2 with the copied ability, and Bot1
+# draws nothing. The control is pirated-copy-draws-for-itself-and-for-each-namesake.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Prodigal Sorcerer
+Pirated Copy
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Pirated Copy.Cast
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer#2.Activate(Bot2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Prodigal Sorcerer#2.Tapped = true
+Bot1.Hand.Count = 1

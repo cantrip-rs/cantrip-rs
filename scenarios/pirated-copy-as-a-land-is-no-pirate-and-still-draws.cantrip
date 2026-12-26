@@ -1,0 +1,51 @@
+# A copy of an animated Mutavault enters as a land, so it isn't a Pirate (CR 205.3d; the ruling), and has the ability: when
+# the first Mutavault, a creature again on turn 3, hits Bot2, Bot1 draws a card.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Mutavault
+Pirated Copy
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mutavault.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Pirated Copy.Cast
+Bot1.Accept
+[Bot1.Main2]
+? Bot1.Battlefield.Mutavault#2.Types = Land
+? Bot1.Battlefield.Mutavault#2.Subtypes = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Mutavault#1.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[Bot1.DeclareAttackers]
+Bot1.Attack(Mutavault#1 > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Hand.Count = 2
