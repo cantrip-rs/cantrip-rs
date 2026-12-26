@@ -472,7 +472,8 @@ pub fn block_this_creature_this_turn_if_able(g: &mut dyn Game, source: ObjectId,
 
 /// "Target creature blocks this creature this turn if able" (CR 509.1c, 611.2a): the first target must block the ability's source
 /// until the turn ends; nothing if it is no longer a legal target as the ability resolves (CR 608.2b). Torchling, Matsu-Tribe Decoy,
-/// Rampant Elephant, Trumpeting Armodon, Sisters of Stone Death and, of an artifact creature, Auriok Siege Sled print it.
+/// Rampant Elephant, Trumpeting Armodon, Sisters of Stone Death, Burning-Tree Bloodscale, Tangle Angler and, of an artifact creature,
+/// Auriok Siege Sled print it.
 pub fn target_creature_blocks_this_creature_this_turn_if_able(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(creature) = crate::targets::object(g, item, 0) {
         block_this_creature_this_turn_if_able(g, item.object, creature);
@@ -6420,9 +6421,15 @@ pub fn this_gains_deathtouch(g: &mut dyn Game, item: &StackItem) -> Result<(), S
 }
 
 /// "This creature gains haste until end of turn" (CR 702.10b): `this_gains_until_end_of_turn` for haste. Thermopod and Goblin
-/// Rimerunner ({S}) and Thunder Brute print it.
+/// Rimerunner ({S}), Skithiryx, the Blight Dragon ({B}) and Thunder Brute print it.
 pub fn this_gains_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     this_gains_until_end_of_turn(g, item, Keyword::Haste)
+}
+
+/// "This creature gains infect until end of turn" (CR 702.90a): `this_gains_until_end_of_turn` for infect. Pestilent Souleater
+/// ({B/P}) and Vector Asp ({B}) print it.
+pub fn this_gains_infect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gains_until_end_of_turn(g, item, Keyword::Infect)
 }
 
 /// "This creature gains reach until end of turn" (CR 702.17b): `this_gains_until_end_of_turn` for reach. Death-Hood Cobra
@@ -6918,6 +6925,17 @@ pub fn target_becomes_4_4_elemental_with_haste_that_must_be_blocked(g: &mut dyn 
 pub fn minus_one_counters_on_target<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.add_counters(creature, CounterKind::MinusOne, N);
+    Ok(())
+}
+
+/// "You may put a -1/-1 counter on target creature" (CR 603.3d, 608.2d): the target is chosen as the trigger goes on the stack, and
+/// its controller chooses whether to put the counter as it resolves. Nothing is asked if the target is no longer legal (CR 608.2b).
+/// Festering Mummy and Necropede print it.
+pub fn may_put_a_minus_one_counter_on_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if ask_may(g, item.controller, item.object, Purpose::PutCounters(CounterKind::MinusOne, 1))? {
+        g.add_counters(creature, CounterKind::MinusOne, 1);
+    }
     Ok(())
 }
 

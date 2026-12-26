@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::prevention::put_that_many_counters_on_this;
 use cantrip_mechanics::triggers::YOUR_UPKEEP;
 use cantrip_oracle as oracle;
 
@@ -16,14 +17,6 @@ fn damage_is_not_dealt(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::Damage(d) = proposal {
         d.amount = 0;
     }
-}
-
-/// "... put that many delay counters on this enchantment instead": as many delay counters on this enchantment as the damage was,
-/// all of the damage dealt to you at one time, from however many sources, put at once (CR 614.1a, 122.1). Counters on the
-/// enchantment, not on the player.
-fn put_that_many_delay_counters_on_this(_: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
-    let count = damage.iter().map(|r| if let Proposal::Damage(d) = r.before { d.amount } else { 0 }).sum();
-    vec![Together::PutCounters { on: asker.source, kind: CounterKind::Delay, count }]
 }
 
 /// "At the beginning of your upkeep, remove all delay counters from this enchantment. For each delay counter removed this way, you
@@ -54,6 +47,6 @@ pub static CARD: CardDef = CardDef {
         damage_is_not_dealt,
         "puts that many delay counters on this enchantment instead",
     )
-    .then(put_that_many_delay_counters_on_this)],
+    .then(put_that_many_counters_on_this::<{ CounterKind::Delay as usize }>)],
     ..oracle::DELAYING_SHIELD
 };

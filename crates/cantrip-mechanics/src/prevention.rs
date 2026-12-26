@@ -497,14 +497,28 @@ pub fn that_much(damage: &[Replaced]) -> u32 {
     damage.iter().map(|r| if let Proposal::Damage(d) = r.before { d.amount } else { 0 }).sum()
 }
 
+/// "The damage prevented this way" (CR 615.5) for the `then` of a `PreventionDef`: what the effect took from all the damage of the
+/// event - nothing of damage that can't be prevented, which is dealt all the same (CR 615.12), and nothing of what other effects had
+/// taken before it (CR 616.1f). Purity gains that much life; Phyrexian Hydra gets that many -1/-1 counters.
+pub fn prevented_this_way(damage: &[Replaced]) -> u32 {
+    let amount_of = |p: Proposal| if let Proposal::Damage(d) = p { d.amount } else { 0 };
+    damage.iter().map(|r| amount_of(r.before) - amount_of(r.after)).sum()
+}
+
+/// "... put that many [kind] counters on this enchantment instead" (CR 614.1a, 122.1), the `then` of a damage replacement: as many
+/// counters on the ability's source as the damage was (`that_much`), all of one event's put on at once. KIND is `CounterKind::X as
+/// usize`. Delaying Shield (delay) and Force Bubble (depletion) print it.
+pub fn put_that_many_counters_on_this<const KIND: usize>(_: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
+    vec![Together::PutCounters { on: asker.source, kind: CounterKind::ALL[KIND], count: that_much(damage) }]
+}
+
 /// "... prevent that damage and put that many +1/+1 counters on it" (CR 615.5, 122.1), a `PreventionDef`'s `then`: as many counters
 /// on the ability's source as the damage was, as the effects applied before it have left it (CR 616.1f) - all the damage dealt to it
 /// at one time, from however many sources, which the effect is applied to once (CR 615.13; Phantom Nomad's ruling). Damage that
 /// can't be prevented is still dealt, but the counters are still put on it (CR 615.12). Anti-Venom, Horrifying Healer and Jared
 /// Carthalion, True Heir print it.
 pub fn put_that_many_plus_one_counters_on_this(_: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
-    let count = that_much(damage);
-    vec![Together::PutCounters { on: asker.source, kind: CounterKind::PlusOne, count }]
+    vec![Together::PutCounters { on: asker.source, kind: CounterKind::PlusOne, count: that_much(damage) }]
 }
 
 /// "Prevent N of that damage" (CR 615.1, 615.10): a specific allowance for each damage event, the same whatever its amount

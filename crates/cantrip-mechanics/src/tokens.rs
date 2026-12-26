@@ -24,6 +24,25 @@ pub fn create_a_thopter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
+/// The 1/1 green Phyrexian Insect creature token with infect (CR 111.1, 702.90a). Carrion Call, Phyrexian Swarmlord and Trigon of
+/// Infestation make it; the card file lists it in its `EXTRA`.
+pub static PHYREXIAN_INSECT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Infect]),
+    text: "Infect",
+    ..token!(Phyrexian Insect)
+};
+
+/// "Create `N` 1/1 green Phyrexian Insect creature tokens with infect" (CR 111.1): `PHYREXIAN_INSECT`s under `item`'s controller, all
+/// at once. Trigon of Infestation (one) and Carrion Call (two) print it.
+pub fn create_phyrexian_insects<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &PHYREXIAN_INSECT, N)?;
+    Ok(())
+}
+
 /// The 1/1 colorless Sliver creature token (CR 111). Thrumming Hivepool, Sliver Queen, Hive Stirrings and Rukarumel, Biologist
 /// make it; the card file lists it in its `EXTRA`.
 pub static SLIVER: CardDef = CardDef {

@@ -12,6 +12,15 @@ pub fn give<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
+/// "Target player gets N poison counters" (CR 122.1f): the first target, and nothing if it is no longer legal as this resolves
+/// (CR 608.2b). Hand of the Praetors (one) and, of an opponent, Persuasive Interrogators (two) print it.
+pub fn target_player_gets<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.give_poison(player, N);
+    }
+    Ok(())
+}
+
 /// "Whenever this creature deals damage to a player, that player gets N poison
 /// counters" (CR 603.2, 608.2c). Pit Scorpion and Serpent Generator's Snake print
 /// this with one counter. It is not targeted and does not require combat damage.

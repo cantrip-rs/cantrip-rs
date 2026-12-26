@@ -1592,6 +1592,19 @@ pub fn this_becomes_attached_to_a_creature(q: &dyn Query, source: ObjectId, even
 /// `this_becomes_attached_to_a_creature` as a trigger condition: `triggered(THIS_BECOMES_ATTACHED_TO_A_CREATURE, ..)`.
 pub const THIS_BECOMES_ATTACHED_TO_A_CREATURE: Trigger = when(EventMask::ATTACHED, this_becomes_attached_to_a_creature);
 
+/// "Whenever this Equipment becomes unattached from a permanent" (CR 701.3d): any way it ends, judged looking back in time
+/// (CR 603.10c), so the Equipment leaving the battlefield triggers it. The permanent it was attached to is the trigger's subject
+/// ("that permanent"). Grafted Exoskeleton and Grafted Wargear print it.
+pub fn this_becomes_unattached(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Unattached { attachment, from, .. } if *attachment == source => Fired::about(Target::Object(*from)),
+        _ => None,
+    }
+}
+
+/// `this_becomes_unattached` as a trigger condition: `triggered(THIS_BECOMES_UNATTACHED, ..)`.
+pub const THIS_BECOMES_UNATTACHED: Trigger = when(EventMask::UNATTACHED, this_becomes_unattached);
+
 /// "Whenever enchanted player is attacked" (CR 508.1m, 303.4): a creature attacks the player this Curse is attached to,
 /// directly. The attacking creature is the trigger's subject. Curse of Opulence and Curse of Predation print it.
 pub fn enchanted_player_attacked(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
