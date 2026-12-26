@@ -1,0 +1,50 @@
+# Aberrant (X = 1, a 1/1 trample) blocked by Bot2's 0/2 Ornithopter: all of its damage must go to the Ornithopter, which has toughness
+# 2, so no damage tramples through, Bot2 stays at 20, and Heavy Power Hammer does not fire. Bot2's Sol Ring is still on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Aberrant
+Mountain x20
+
+[Bot2 Deck]
+Sol Ring
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aberrant.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aberrant > Bot2)
+Bot2.Block(Ornithopter > Aberrant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Graveyard.Count = 0
