@@ -1,0 +1,27 @@
+# Live Fast costs {2}{B}, so two untapped lands cannot pay for it: the cast is refused with the mana short, and nothing
+# is drawn, lost, or gained. This pins the three-mana cost: a card that charged {2} would let this cast through.
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Live Fast
+Swamp
+Swamp
+Swamp
+Swamp x14
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Live Fast.Cast(Mana: short)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Energy = 0
+Bot1.Hand.Count = 6
