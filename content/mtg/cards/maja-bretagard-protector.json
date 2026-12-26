@@ -1,0 +1,8 @@
+{
+  "name": "Maja, Bretagard Protector",
+  "manaCost": "{2}{G}{W}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Other creatures you control get +1/+1.\nLandfall — Whenever a land you control enters, create a 1/1 white Human Warrior creature token."
+}
