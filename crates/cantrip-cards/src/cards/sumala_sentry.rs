@@ -1,17 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{targets, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever a face-down permanent you control is turned face up" (CR 708.2, 708.8, 603.2): the permanent that was turned up,
-/// whoever turned it, while this creature's controller controls it; it is the trigger's subject ("it"). This creature itself
-/// counts if it was face down (a cloaked or disguised Sumala Sentry has no abilities until it is face up, so it sees only its own
-/// turning up).
-fn face_down_permanent_you_control_turned_face_up(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match *event {
-        Event::TurnedFaceUp { permanent, .. } if q.controller(permanent) == me.controller => Fired::about(Target::Object(permanent)),
-        _ => None,
-    }
-}
 
 /// "Put a +1/+1 counter on it and a +1/+1 counter on this creature" (CR 122.1): both placed together, on the permanent that was
 /// turned up and on the source; either one that has left the battlefield by now is a new object (CR 400.7, 608.2b) and gets
@@ -28,9 +17,10 @@ fn counter_on_it_and_on_this(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     Ok(())
 }
 
+/// A permanent that is turned face up was face down, so the shared trigger asks no more. This creature itself counts if it was face down.
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when_asked(EventMask::TURNED_FACE_UP, face_down_permanent_you_control_turned_face_up),
+        when_asked(EventMask::TURNED_FACE_UP, triggers::permanent_you_control_turned_face_up),
         counter_on_it_and_on_this,
         "Whenever a face-down permanent you control is turned face up, put a +1/+1 counter on it and a +1/+1 counter on this creature.",
     )],
