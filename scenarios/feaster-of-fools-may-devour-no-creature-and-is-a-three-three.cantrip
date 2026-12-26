@@ -1,0 +1,56 @@
+# Feaster of Fools devour 2, declined (CR 702.82a): Bot1 sacrifices no creature, so it enters with no counters as a 3/3. Llanowar
+# Elves (1/1) and Grizzly Bears (2/2) stay on the battlefield. Paid with {4}{B}{B} from the pool: Black Lotus, Forest, Mox Emerald
+# and Mox Ruby.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Feaster of Fools
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Feaster of Fools.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Feaster of Fools.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Feaster of Fools.Power = 3
+Bot1.Battlefield.Feaster of Fools.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
