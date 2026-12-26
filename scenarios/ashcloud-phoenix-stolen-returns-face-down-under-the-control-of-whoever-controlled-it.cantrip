@@ -1,0 +1,43 @@
+# "Return it to the battlefield face down under your control": Bot2 takes Ashcloud Phoenix with Control Magic, and when
+# Bot1's Lightning Bolt kills it the trigger is Bot2's, so the card comes back face down on Bot2's side (CR 603.3a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ashcloud Phoenix
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashcloud Phoenix.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Ashcloud Phoenix)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ashcloud Phoenix)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield..FaceDown = true
+Bot2.Battlefield..FaceDownName = Ashcloud Phoenix
+Bot1.Battlefield = Mox Ruby
+Bot1.Graveyard = Lightning Bolt; Black Lotus
