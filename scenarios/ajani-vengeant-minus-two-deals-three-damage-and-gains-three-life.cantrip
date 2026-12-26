@@ -1,0 +1,24 @@
+# -2 deals 3 damage to Bot2 and Bot1 gains 3 life (CR 120.3, 119.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Vengeant
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Vengeant.Cast
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot2; Ability: 3 damage)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Battlefield.Ajani Vengeant.Counters.Loyalty = 1

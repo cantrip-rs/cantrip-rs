@@ -1,0 +1,36 @@
+# "Target player" may be Bot1: the -7 destroys Bot1's own Plains, and Bot2's Forest stays (CR 115.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Vengeant
+Plains x44
+
+[Bot2 Deck]
+Forest
+Island x46
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Vengeant.Cast
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot1.Battlefield.Plains; Ability: untap step)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot1.Battlefield.Plains; Ability: untap step)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot1.Battlefield.Plains; Ability: untap step)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot1.Battlefield.Plains; Ability: untap step)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot1; Ability: Destroy all lands)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ajani Vengeant = (absent)
+Bot1.Battlefield.Plains = (absent)
+Bot2.Battlefield.Forest.Types = Land

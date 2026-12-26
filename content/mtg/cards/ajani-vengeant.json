@@ -1,0 +1,7 @@
+{
+  "name": "Ajani Vengeant",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Planeswalker — Ajani",
+  "loyalty": 3,
+  "oracleText": "+1: Target permanent doesn't untap during its controller's next untap step.\n−2: Ajani deals 3 damage to any target and you gain 3 life.\n−7: Destroy all lands target player controls."
+}

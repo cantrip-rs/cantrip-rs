@@ -1,0 +1,35 @@
+# +1 on Bot2's tapped Forest: it stays tapped in Bot2's next untap step, turn 4, while the Mox Jet tapped beside it
+# untaps; on turn 6 the Forest untaps too (CR 502.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Vengeant
+Plains x44
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Island x45
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Vengeant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot2.Battlefield.Forest; Ability: untap step)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ajani Vengeant.Counters.Loyalty = 4
+? Bot2.Battlefield.Forest.Tapped = true
+? Bot2.Battlefield.Mox Jet.Tapped = false
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Forest.Tapped = false

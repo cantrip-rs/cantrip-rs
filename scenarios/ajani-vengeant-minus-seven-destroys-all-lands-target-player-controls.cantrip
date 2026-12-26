@@ -1,0 +1,42 @@
+# -7 is refused at 6 loyalty. At 7 on turn 9 it destroys both of Bot2's lands; Bot2's Mox Jet and Bot1's Plains stay (CR
+# 701.8a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani Vengeant
+Plains x44
+
+[Bot2 Deck]
+Mox Jet
+Forest
+Island x45
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Vengeant.Cast
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot1.Battlefield.Plains; Ability: untap step)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot1.Battlefield.Plains; Ability: untap step)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot1.Battlefield.Plains; Ability: untap step)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Ajani Vengeant.Activate(Bot2; Ability: Destroy all lands; Cost: short)
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot1.Battlefield.Plains; Ability: untap step)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Ajani Vengeant.Activate(Bot2; Ability: Destroy all lands)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Jet
+Bot1.Battlefield.Plains.Types = Land
+Bot1.Battlefield.Ajani Vengeant = (absent)
