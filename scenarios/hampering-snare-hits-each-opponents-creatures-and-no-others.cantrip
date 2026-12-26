@@ -1,0 +1,50 @@
+# Hampering Snare in a game of three: Bot2's and Bot3's Memnites are -1/1, Bot1's own stays 1/1, and the Ornithopter that Bot2
+# casts later in the same turn stays 0/2, since the set of creatures is fixed as the spell resolves (CR 611.2c).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Memnite
+Hampering Snare
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x20
+
+[Bot3 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T5 Bot2.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Hampering Snare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.Power = -1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot3.Battlefield.Memnite.Power = -1
+? Bot3.Battlefield.Memnite.Toughness = 1
+[T5 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Turn = 5
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
