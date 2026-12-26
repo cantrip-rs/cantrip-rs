@@ -1,0 +1,77 @@
+# "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card. Destroy up to one
+# target Attraction that player controls." Bot2 opens Kiddie Coaster on turn 2 with Deadbeat Attendant. On turn 3 Bot1 casts
+# Down for Repairs at Bot2 and Kiddie Coaster: Bot1 may not choose an Island from Bot2's hand (a land), chooses Ornithopter,
+# and the Kiddie Coaster goes to Bot2's junkyard while Bot2's Mox Jet, Mox Ruby and Deadbeat Attendant stay on the
+# battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Down for Repairs
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Kiddie Coaster
+Ornithopter
+Memnite
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Deadbeat Attendant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Down for Repairs.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Kiddie Coaster)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant
+Bot2.Graveyard = Ornithopter
+Bot2.Junkyard = Kiddie Coaster

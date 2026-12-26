@@ -1,0 +1,95 @@
+# Casting Lightning Bolt from hand opens Drop Tower, and Shock on turn 3 opens Information Booth. With X = 1 Myra exiles the
+# Bolt - the Unsummon of Bot2's graveyard is not hers and Black Lotus is no instant or sorcery - and Bot1 puts the midway
+# counter on Drop Tower. A 3 on turn 5 visits Drop Tower alone: Bot1 casts a copy of the Bolt for nothing, the card staying
+# in exile, and as the copy is not cast from a hand it opens no Attraction. The 3 of turn 7 does it once more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Myra the Magnificent
+Lightning Bolt
+Shock
+Mountain
+Drop Tower
+Information Booth
+Concession Stand
+Mountain x20
+
+[Bot2 Deck]
+Island
+Memnite
+Unsummon
+Island x20
+
+[Dice]
+1; 3; 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myra the Magnificent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Drop Tower.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Bot1.AttractionDeck = Concession Stand
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Myra the Magnificent.Activate(X: 1)
+! Bot1.Target(Bot2.Graveyard.Unsummon)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot1.Battlefield.Drop Tower)
+? Bot1.Battlefield.Drop Tower.Counters.Midway = 1
+? Exile = Lightning Bolt
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1; d6: 3
+Bot1.Triggers(Drop Tower; Myra the Magnificent)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+? Exile = Lightning Bolt
+? Bot1.AttractionDeck = Concession Stand
+[T7 Bot1.Main1]
+Bot1.Triggers(Drop Tower; Myra the Magnificent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 9
+Exile = Lightning Bolt
+Bot1.Graveyard = Shock; Black Lotus

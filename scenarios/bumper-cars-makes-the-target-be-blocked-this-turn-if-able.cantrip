@@ -1,0 +1,49 @@
+# "Visit - Target creature must be blocked this turn if able" (CR 509.1c). Turn 3: the 3 visits Bumper Cars, which targets
+# the Attendant (not the Cars, no creature). Attacking with it, Bot2 may not decline to block with its Ornithopter. Turn 5:
+# a 1, no visit, and Bot2 declines.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Bumper Cars
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Dice]
+3; 1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Bumper Cars)
+Bot1.Target(Bot1.Battlefield.Deadbeat Attendant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Deadbeat Attendant)
+! Bot2.Block(Count: 0)
+Bot2.Block(Ornithopter > Deadbeat Attendant)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+? Stack.Count = 0
+Bot1.Attack(Deadbeat Attendant)
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19

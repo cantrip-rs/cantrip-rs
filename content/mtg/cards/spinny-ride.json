@@ -1,0 +1,10 @@
+{
+  "name": "Spinny Ride",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    3,
+    6
+  ],
+  "oracleText": "Visit — Tap target creature an opponent controls."
+}

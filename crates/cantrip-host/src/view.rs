@@ -43,7 +43,8 @@ pub fn zone_kind_view(kind: ZoneKind) -> ZoneKindView {
         ZoneKind::Exile => ZoneKindView::Exile,
         ZoneKind::Battlefield => ZoneKindView::Battlefield,
         ZoneKind::Stack => ZoneKindView::Stack,
-        ZoneKind::Command => ZoneKindView::Command,
+        // An Attraction deck is in the command zone (CR 718.2).
+        ZoneKind::Command | ZoneKind::AttractionDeck => ZoneKindView::Command,
         ZoneKind::Sideboard => ZoneKindView::Sideboard,
         // Where a token that left, or an object that never was, would be: the closest thing the wire has.
         ZoneKind::Gone => ZoneKindView::Exile,
@@ -56,7 +57,7 @@ pub fn zone_kind_view(kind: ZoneKind) -> ZoneKindView {
 /// Seat owning a zone, or zero for a shared one.
 pub fn zone_owner(zone: Zone) -> i32 {
     match zone.kind() {
-        ZoneKind::Library | ZoneKind::Hand | ZoneKind::Graveyard | ZoneKind::Sideboard | ZoneKind::Command => seat(zone.player),
+        ZoneKind::Library | ZoneKind::Hand | ZoneKind::Graveyard | ZoneKind::Sideboard | ZoneKind::Command | ZoneKind::AttractionDeck => seat(zone.player),
         _ => 0,
     }
 }
@@ -1056,6 +1057,7 @@ impl<'a> Projector<'a> {
                         | DelayedWhen::NextTurnStep { .. }
                         | DelayedWhen::WhenEvent
                         | DelayedWhen::AnyOfObjectsLeaves
+                        | DelayedWhen::WatchingOnBattlefield
                         | DelayedWhen::ThatMana(_)
                 )
         }) {
@@ -1321,6 +1323,7 @@ impl<'a> Projector<'a> {
     fn until_text(&self, duration: Duration) -> String {
         match duration {
             Duration::EndOfTurn => " this turn".to_string(),
+            Duration::EndOfTurnOrRolled(n) => format!(" this turn, or until a player rolls a {n}"),
             Duration::EndOfCombat => " this combat".to_string(),
             Duration::EndOfStep => " until this step ends".to_string(),
             Duration::UntilNextStepOf { step, player } | Duration::UntilEndOfNextStepOf { step, player } => {
@@ -1358,7 +1361,7 @@ impl<'a> Projector<'a> {
             ZoneKind::Exile => s.seats().flat_map(|p| s.zone(Zone::exile(p)).to_vec()).collect(),
             ZoneKind::Command => s.zone(Zone::COMMAND).iter().copied().filter(|&id| s.obj(id).owner == owner).collect(),
             ZoneKind::Sideboard => s.zone(Zone::sideboard(owner)).to_vec(),
-            ZoneKind::Gone | ZoneKind::PhasedOut => Vec::new(),
+            ZoneKind::Gone | ZoneKind::PhasedOut | ZoneKind::AttractionDeck => Vec::new(),
         };
         let count = contents.len() as i32;
         let zone = Zone::new(kind, owner);

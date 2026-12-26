@@ -1,0 +1,6 @@
+{
+  "name": "Down for Repairs",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card. Destroy up to one target Attraction that player controls. (It's put into their junkyard.)"
+}

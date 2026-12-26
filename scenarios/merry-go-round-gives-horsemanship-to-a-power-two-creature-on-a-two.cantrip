@@ -1,0 +1,57 @@
+# "Visit — Creatures you control with power 2 or less gain horsemanship until end of turn" (CR 611.2c, 702.31a): the threshold is
+# inclusive. On a 2, a lit number, Bot1's Grizzly Bears (power 2, cast on turn 3 after that turn's roll) gains horsemanship, and so
+# does Deadbeat Attendant (power 1). Turn 3 rolls an unlit 1. Power 3 is left out by the sibling scenario, which has a Hill Giant.
+# The horsemanship ends with the turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Grizzly Bears
+Forest
+Mountain
+Mountain
+Merry-Go-Round
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1; d6: 2
+? Stack = Merry-Go-Round
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Horsemanship
+? Bot1.Battlefield.Deadbeat Attendant.Keywords = Horsemanship
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Deadbeat Attendant.Keywords = (absent)

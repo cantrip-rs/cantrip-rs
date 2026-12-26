@@ -699,6 +699,10 @@ pub struct Phased {
     /// It phased out "until [that permanent] leaves the battlefield" (CR 610.4): it phases in once that object has left,
     /// and not in an untap step (CR 610.4a).
     pub until_leaves: Option<ObjectId>,
+    /// It phased out until this player, a bit by seat, rolls a 3 or less while rolling to visit their Attractions (CR 610.4,
+    /// Ferris Wheel): it phases in immediately after such a roll, and not in an untap step (CR 610.4a). 0 for no such end. A
+    /// byte and not an `Option<PlayerId>`, which would make every object larger.
+    pub until_visit_roll: u8,
     /// "Tap that creature as it phases in this way" (Oubliette): it phases in tapped by that second one-shot effect
     /// (CR 610.4), which is no tapping event.
     pub tapped_as_it_returns: bool,
@@ -2641,6 +2645,9 @@ pub enum ControlWindow {
 pub enum Duration {
     /// Until the cleanup step (CR 514.2).
     EndOfTurn,
+    /// "Until end of turn, or until any player rolls a [number], whichever comes first" (CR 611.2a, 514.2): it ends as a die whose
+    /// result is that number is rolled, before anything else happens. Drop Tower.
+    EndOfTurnOrRolled(u8),
     /// "This combat" (CR 506.1, 511.3): until the combat phase it began in ends - so an additional combat phase that turn
     /// (CR 500.8, Aurelia, the Warleader) begins without it; one made outside combat ends with the turn's cleanup at the
     /// latest. Ursine Monstrosity's "attacks that player this combat if able".
@@ -3302,6 +3309,10 @@ pub enum DelayedWhen {
     /// departures have the same outcome. Stangg uses this for its created Twins; Mechtitan Core (not yet implemented)
     /// prints the same "when that token leaves the battlefield".
     AnyOfObjectsLeaves,
+    /// "For as long as [that object] is on the battlefield, whenever [it] [event]" (CR 603.7b, 611.2b): as `WatchingThisTurn`,
+    /// with no end but that: once the object it watches, its `subject`, has left the battlefield or phased out (CR 702.26f) it
+    /// is over, and what comes back is not watched. Myra the Magnificent's "whenever you visit it".
+    WatchingOnBattlefield,
 }
 
 impl DelayedWhen {
@@ -3320,15 +3331,17 @@ impl DelayedWhen {
                 | DelayedWhen::WhenEvent
                 | DelayedWhen::ThatMana(_)
                 | DelayedWhen::AnyOfObjectsLeaves
+                | DelayedWhen::WatchingOnBattlefield
         )
     }
 
     /// Whether it triggers on every event of the object it watches for as long as it lasts (CR 603.7b-c): "whenever [that
-    /// object] [event] this turn" or "until your next turn" (`WatchingThisTurn`, `WatchingUntilNextTurnOf`). Its `matches`
+    /// object] [event] this turn" or "until your next turn" (`WatchingThisTurn`, `WatchingUntilNextTurnOf`), or for as long as it is
+    /// on the battlefield (`WatchingOnBattlefield`). Its `matches`
     /// is asked of that object and its conditions of its source, and its trigger is about that object unless its event says
     /// otherwise.
     pub fn watching(self) -> bool {
-        matches!(self, DelayedWhen::WatchingThisTurn | DelayedWhen::WatchingUntilNextTurnOf(_))
+        matches!(self, DelayedWhen::WatchingThisTurn | DelayedWhen::WatchingUntilNextTurnOf(_) | DelayedWhen::WatchingOnBattlefield)
     }
 
     /// The player whose next turn beginning ends it, for one that lasts "until your next turn" (CR 611.2a, 603.7b).

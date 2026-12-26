@@ -1,0 +1,51 @@
+# An Attraction that would leave the battlefield for anywhere but exile or the command zone goes to its owner's junkyard,
+# face up in the command zone (CR 718.6, 718.6a). Ride Guide opens Concession Stand, an artifact, and Shatter destroys it:
+# the junkyard has it, not the graveyard and not the Attraction deck. With no Attraction left no die is rolled on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Ride Guide
+Black Lotus
+Shatter
+Concession Stand
+Kiddie Coaster
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ride Guide.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Pearl; Mox Jet; Ride Guide; Concession Stand
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Concession Stand)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Junkyard = Concession Stand
+? Bot1.Graveyard.Count = 3
+? Bot1.Battlefield = Mox Pearl; Mox Jet; Ride Guide
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Junkyard = Concession Stand
+Bot1.AttractionDeck = Kiddie Coaster

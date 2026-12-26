@@ -1,0 +1,11 @@
+{
+  "name": "Petting Zookeeper",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Employee",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Reach\nWhen this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)",
+  "keywords": [
+    "Reach"
+  ]
+}

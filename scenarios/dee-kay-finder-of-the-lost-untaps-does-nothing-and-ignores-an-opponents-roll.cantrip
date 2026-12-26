@@ -1,0 +1,62 @@
+# "Whenever you roll a 4, you may tap or untap target artifact or creature" (CR 706.2, 701.26): Bot2's roll of a 4 on turn 4 is no
+# roll of Bot1's, so Bot1's Dee Kay does not trigger. On its own 4 of turn 5 Bot1 targets its Mox Jet, taps it for mana in
+# response, and chooses Untap. On its 4 of turn 7 it targets the untapped Mox again and does nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Island
+Swamp
+Dee Kay, Finder of the Lost
+Haunted House
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Haunted House
+Island x20
+
+[Dice]
+4; 4; 1; 4
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Deadbeat Attendant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dee Kay, Finder of the Lost.Cast
+[T4 Bot2.Main1]
+? Bot2.DiceRolled = d6: 4
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 4
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Mox Jet.Tapped = false
+[T7 Bot1.Main1]
+? Bot1.DiceRolled = d6: 4; d6: 4
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Bot1.Battlefield.Mox Jet.Tapped = false
+
+[Expect]
+Turn = 7
+Stack.Count = 0

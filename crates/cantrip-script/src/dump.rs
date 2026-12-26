@@ -694,6 +694,16 @@ impl StateDump {
             d.set(format!("{b}.Companion"), s.player(p).companion.map_or("", |companion| game.known_name(companion)));
             // The cards the player owns outside the game (CR 400.11a), in the order the sideboard lists them.
             d.list(&format!("{b}.Sideboard"), names(s.zone(Zone::sideboard(p))), true);
+            // The player's Attraction deck, top first (CR 718.2), and their junkyard (CR 718.6a), each written only while there is
+            // a card in it.
+            let attractions = names(s.zone(Zone::attraction_deck(p)));
+            if !attractions.is_empty() {
+                d.list(&format!("{b}.AttractionDeck"), attractions, true);
+            }
+            let junkyard: Vec<ObjectId> = s.zone(Zone::COMMAND).iter().copied().filter(|&id| s.obj(id).owner == p && game.cards.get(s.obj(id).card).attraction_lights != 0).collect();
+            if !junkyard.is_empty() {
+                d.list(&format!("{b}.Junkyard"), names(&junkyard), true);
+            }
             let mut graveyard = names(s.zone(Zone::graveyard(p)));
             graveyard.reverse();
             d.list(&format!("{b}.Graveyard"), graveyard, true);
@@ -1304,7 +1314,7 @@ const GAME_KEYS: &[&str] = &[
 
 /// The keys the dump writes of a player, after `BotN.`.
 const PLAYER_KEYS: &[&str] = &[
-    "Life", "Poison", "Energy", "Experience", "Rad", "Contract", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing",
+    "Life", "Poison", "Energy", "Experience", "Rad", "Contract", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing", "AttractionDeck", "Junkyard",
     "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "RingTempted", "TurnsToSkip", "SkipsCombat", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "DiceRolled", "Shuffles", "Searches",
     "Sees", "Hand", "Revealed", "UntapStepsToSkip", "DrawStepsToSkip", "CombatPhasesToSkip", "Crimes", "Chose", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
 ];

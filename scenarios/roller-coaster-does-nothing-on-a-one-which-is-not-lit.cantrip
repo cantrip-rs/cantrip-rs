@@ -1,0 +1,46 @@
+# Roller Coaster is lit on 2 and 6 only (CR 702.159a): on a 1 its visit ability is not on the stack, so no creature is pumped.
+# The die is rolled at the start of Bot1's main phase, the visit (if any) would be on the stack there; pass first, then check.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Memnite
+Roller Coaster
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = d6: 1
+? Stack.Count = 0
+? Bot1.Battlefield.Deadbeat Attendant.Power = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Deadbeat Attendant.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1

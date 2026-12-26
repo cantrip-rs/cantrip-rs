@@ -353,13 +353,8 @@ pub fn add_phases(cx: &mut Cx, after: PhaseAnchor, phases: &[PhaseSpec]) -> Vec<
     let anchor = match after {
         PhaseAnchor::Current => Some(0),
         PhaseAnchor::Id(id) => schedule.iter().position(|p| p.id == id),
-        PhaseAnchor::Main(n) => {
-            let occurred = cx.history().this_turn().iter().filter(|r| matches!(r.event, Event::StepBegan { step } if step.is_main())).count();
-            let mut ordinal = occurred.saturating_sub(usize::from(turn.step().is_main()));
-            schedule.iter().position(|p| {
-                if p.spec.phase() == Phase::Main { ordinal += 1; ordinal == n as usize } else { false }
-            })
-        }
+        PhaseAnchor::Main(n) => numbered(cx, &schedule, Phase::Main, n),
+        PhaseAnchor::Combat(n) => numbered(cx, &schedule, Phase::Combat, n),
     };
     let Some(anchor) = anchor else { return Vec::new() };
     let added: Vec<_> = phases.iter().map(|&spec| cantrip_state::ScheduledPhase { id: cx.st().timestamp(), spec, additional: true }).collect();
@@ -372,6 +367,18 @@ pub fn add_phases(cx: &mut Cx, after: PhaseAnchor, phases: &[PhaseSpec]) -> Vec<
     });
     cx.st().set_phase_schedule(schedule);
     ids
+}
+
+/// Where in `schedule`, the current phase and those to come, the `n`th main or combat phase of this turn is (CR 500.8, 505.1b):
+/// those that have begun are counted from the history, by the step each begins with. None once it is over.
+fn numbered(cx: &Cx, schedule: &[cantrip_state::ScheduledPhase], phase: Phase, n: u32) -> Option<usize> {
+    let begins_one = |step: Step| if phase == Phase::Main { step.is_main() } else { step == Step::BeginCombat };
+    let begun = cx.history().this_turn().iter().filter(|r| matches!(r.event, Event::StepBegan { step } if begins_one(step))).count();
+    let mut ordinal = begun.saturating_sub(usize::from(cx.s().turn.step().phase() == phase));
+    schedule.iter().position(|p| {
+        ordinal += usize::from(p.spec.phase() == phase);
+        p.spec.phase() == phase && ordinal == n as usize
+    })
 }
 
 fn first_step(spec: PhaseSpec, main_seen: bool) -> Step {
@@ -457,6 +464,7 @@ pub(crate) fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
             Some(p) => s.player(p).lost,
             None => s.obj(d.watched()).became.is_some(),
         },
+        DelayedWhen::WatchingOnBattlefield => s.obj(d.watched()).became.is_some(),
         // These exact identities cannot leave again once all have changed zones. A phased-out object retains its
         // identity and remains watched (CR 702.26d); the creating source is independent of the watched group.
         DelayedWhen::AnyOfObjectsLeaves => s.members(d.members).iter().all(|&id| s.obj(id).became.is_some()),
@@ -805,7 +813,10 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             return Ok(Flow::Done);
         }
         Step::Draw => ops::draw_cards(cx, active, 1),
-        Step::PrecombatMain => ops::add_lore_counters(cx),
+        Step::PrecombatMain => {
+            ops::add_lore_counters(cx);
+            crate::attractions::as_main_phase_begins(cx);
+        }
         Step::DeclareAttackers => declare_attackers(cx)?,
         Step::DeclareBlockers => declare_blockers(cx)?,
         Step::CombatDamage => combat_damage(cx)?,
@@ -2992,10 +3003,11 @@ pub(crate) fn cleanup(cx: &mut Cx) -> R<()> {
     // change of control before then moves it to the new controller's next turn, so no earlier moment says it never comes.
     // Its creature leaving ends it with the creature (CR 400.7).
     spend_next_turn_effects(cx);
-    if cx.s().effects.iter().any(|e| e.duration == Duration::EndOfTurn) {
+    let turn = |e: &ContinuousEffect| matches!(e.duration, Duration::EndOfTurn | Duration::EndOfTurnOrRolled(_));
+    if cx.s().effects.iter().any(turn) {
         // A permanent that was only a copy until end of turn is what it was again (CR 707.2, 611.2b), as far as the copy
         // effects that are left say: the state undoes a copy effect as it removes it (`GameState::effect_remove`).
-        cx.st().effects_retain(|e| e.duration != Duration::EndOfTurn);
+        cx.st().effects_retain(|e| !turn(e));
         // Control is settled for every permanent: an effect that ended may have decided another's controller too (a copy
         // effect that made a permanent an Aura that gives control), before anything reads it (the untap step's "untap all
         // permanents you control").

@@ -1,0 +1,9 @@
+{
+  "name": "Roller Coaster",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    6
+  ],
+  "oracleText": "Visit — Creatures you control get +2/+0 until end of turn."
+}

@@ -1,0 +1,63 @@
+# Exile is one of the two zones the junkyard rule leaves alone (CR 718.6). Seasoned Buttoneer opens Concession Stand;
+# Ghostly Flicker exiles it with the Buttoneer and returns both: the Stand comes back, a new object, and the Buttoneer's
+# trigger opens Kiddie Coaster. Anguished Unmaking then exiles the Coaster, which stays in exile. The junkyard is empty all along.
+
+[Bot1 Deck]
+Black Lotus
+Seasoned Buttoneer
+Black Lotus
+Ghostly Flicker
+Black Lotus
+Mox Jet
+Anguished Unmaking
+Concession Stand
+Kiddie Coaster
+Balloon Stand
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Seasoned Buttoneer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.AttractionDeck = Kiddie Coaster; Balloon Stand
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ghostly Flicker.Cast
+Bot1.Target(Bot1.Battlefield.Seasoned Buttoneer; Bot1.Battlefield.Concession Stand)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Seasoned Buttoneer; Concession Stand
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Seasoned Buttoneer; Concession Stand; Kiddie Coaster
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Anguished Unmaking.Cast(Bot1.Battlefield.Kiddie Coaster)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Seasoned Buttoneer; Concession Stand; Mox Jet
+Bot1.AttractionDeck = Balloon Stand
+Bot1.Junkyard = (absent)
+Exile = Kiddie Coaster

@@ -1,0 +1,61 @@
+# Boomerang on an Attraction: it would go to its owner's hand, and goes to their junkyard in the command zone instead (CR
+# 718.6). It is not in the hand to be cast, and is not opened again: the next Attraction opened is the next card of the
+# Attraction deck.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Ride Guide
+Black Lotus
+Boomerang
+Black Lotus
+Ride Guide
+Concession Stand
+Kiddie Coaster
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ride Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Concession Stand)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Junkyard = Concession Stand
+? Bot1.Hand.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ride Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Pearl; Mox Jet; Ride Guide; Ride Guide; Kiddie Coaster
+Bot1.Junkyard = Concession Stand
+Bot1.AttractionDeck = (absent)

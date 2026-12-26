@@ -49,6 +49,10 @@ pub(crate) enum Origin {
     Unearth,
     /// Finality counters' "if this permanent would be put into a graveyard from the battlefield, exile it instead" (CR 122.1h).
     Finality,
+    /// The Astrotorium card back's "if [it] would be put into a zone other than the battlefield, exile, or the command zone from
+    /// anywhere, instead its owner puts it into the command zone" (CR 718.6): the junkyard (CR 718.6a). It "may apply more than
+    /// once to the same event", an exception to CR 614.5.
+    Astrotorium,
     /// A regeneration shield (CR 701.19a, 614.8): of a permanent that would be destroyed (`ZoneChange::destroy`).
     Regeneration,
     /// Shield counters' replacement of a destruction and prevention of damage (CR 122.1c): of the permanent they are on.
@@ -140,6 +144,7 @@ const OMEN_HINT: &str = "shuffle it into its owner's library, as an Omen";
 const REBOUND_HINT: &str = "exile it with rebound, to be cast again at the next upkeep";
 const UNEARTH_HINT: &str = "exile it instead of putting it anywhere else";
 const FINALITY_HINT: &str = "exile it, as it has a finality counter";
+const ASTROTORIUM_HINT: &str = "put it into the junkyard instead, as it has an Astrotorium card back";
 const REGENERATION_HINT: &str = "regenerate it instead of destroying it";
 const SHIELD_DESTROY_HINT: &str = "remove a shield counter from it instead of destroying it";
 const SHIELD_DAMAGE_HINT: &str = "prevent the damage and remove a shield counter from it";
@@ -210,6 +215,7 @@ pub(crate) fn zone_change_possible(cx: &Cx, change: &ZoneChange) -> bool {
         || countered_to_applies(change)
         || resolving_applies(change)
         || leaving_applies(cx, change)
+        || astrotorium_applies(cx, change)
 }
 
 /// `change` sent to `instead` by the entering permanent's own replacement (`Entering::instead`, CR 614.12): no entry any more,
@@ -312,6 +318,13 @@ fn unearth_applies(cx: &Cx, z: &ZoneChange) -> bool {
 /// CR 122.1h: a permanent with a finality counter that would be put into a graveyard from the battlefield.
 fn finality_applies(cx: &Cx, z: &ZoneChange) -> bool {
     z.from.is(ZoneKind::Battlefield) && z.to.is(ZoneKind::Graveyard) && cx.s().obj(z.object).counters(CounterKind::Finality) > 0
+}
+
+/// CR 718.6: a card with an Astrotorium card back (`CardDef::attraction_lights`) that would be put into a hand, a library or a
+/// graveyard, from anywhere. A card is what it is whatever the permanent has become (a copy of something else), and a token
+/// that is a copy of one has no card back.
+fn astrotorium_applies(cx: &Cx, z: &ZoneChange) -> bool {
+    matches!(z.to.kind(), ZoneKind::Hand | ZoneKind::Library | ZoneKind::Graveyard) && crate::attractions::card_back(cx, z.object)
 }
 
 /// CR 701.19a, 614.8: "the next time [it] would be destroyed", a permanent with a regeneration shield that would be destroyed
@@ -1041,6 +1054,10 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
                 found.insert(0, Candidate { source: z.object, index: 0, origin });
             }
         }
+        // As often as the event would still put the card where it can't be (CR 718.6, an exception to CR 614.5).
+        if astrotorium_applies(cx, z) {
+            found.insert(0, Candidate { source: z.object, index: 0, origin: Origin::Astrotorium });
+        }
     }
     // A permission's "each land played this way enters tapped" (CR 614.1d), ordered with the rest (CR 616.1): it is of the
     // land itself, which is what the player ordering them is shown.
@@ -1185,6 +1202,7 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
         Origin::Rebound => REBOUND_HINT,
         Origin::Unearth => UNEARTH_HINT,
         Origin::Finality => FINALITY_HINT,
+        Origin::Astrotorium => ASTROTORIUM_HINT,
         Origin::Regeneration => REGENERATION_HINT,
         Origin::ShieldCounter if matches!(proposal, Proposal::Damage(_)) => SHIELD_DAMAGE_HINT,
         Origin::ShieldCounter => SHIELD_DESTROY_HINT,
@@ -1960,6 +1978,14 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                         CounterTo::Exile => Zone::exile(owner),
                     };
                     z.bottom = to == CounterTo::LibraryBottom;
+                }
+            }
+            // CR 718.6, 718.6a: into its owner's junkyard, a pile without an order in the command zone.
+            Origin::Astrotorium => {
+                if let Proposal::ZoneChange(z) = proposal {
+                    z.to = Zone::COMMAND;
+                    z.bottom = false;
+                    z.shuffle = false;
                 }
             }
             // CR 702.34a, 614.1a: exiled instead, in its owner's exile (CR 400.3).

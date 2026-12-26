@@ -3852,6 +3852,17 @@ pub type CoinFlipRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 /// and ignore one".
 pub type CoinDoubler = fn(&dyn Query, &Asker, PlayerId) -> bool;
 
+/// A static ability that lets a player reroll a die they rolled (CR 706.2b, 706.6), always "once each turn": Monitor Monitor's "once
+/// each turn, you may pay {1} to reroll one or more dice you rolled". It is asked of each die as it is rolled, before anything
+/// modifies the result and before the roll is recorded, so an ability that triggers on a roll sees only the last one.
+#[derive(Clone, Copy)]
+pub struct RerollRule {
+    /// Whether it lets the player reroll now: "you" is the ability's controller.
+    pub applies: fn(&dyn Game, &Asker, PlayerId) -> bool,
+    /// Asks the player whether to pay the cost, given what the die shows: `Ok(true)` once they have, and the die is rolled
+    /// again.
+    pub pay: fn(&mut dyn Game, &Asker, u32) -> Result<bool, Suspend>,
+}
 
 /// A static ability that says a player can't lose life (CR 119.8): true for `player`. Platinum Emperion's "your life total
 /// can't change" is this and a `LifeGainRule` together.
@@ -4517,6 +4528,12 @@ pub struct CardDef {
     pub loyalty: Option<i32>,
     /// A battle's printed defense (CR 310.4a): it enters with that many defense counters (CR 310.4b).
     pub defense: Option<i32>,
+    /// An Attraction's lit-up numbers (CR 718.1), those a roll to visit is compared with (CR 702.159a): bit n - 1 for the
+    /// number n, 1 to 6. 0 for a card without an Astrotorium card back: every Attraction has a number lit, and no other card
+    /// has one, so a card with any is one that starts in an Attraction deck (CR 718.2) and goes to the junkyard (CR 718.6).
+    /// Attractions of one name are printed with different numbers lit; this is one of the versions, the one its content file
+    /// holds (`attractionLights`).
+    pub attraction_lights: u8,
     pub keywords: Keywords,
     /// Its printed toxic N (CR 702.164a), 0 for none: a keyword ability, part of its copiable values and lost as keywords
     /// are. What the layers grant is added to it (`Chars::toxic`, its total toxic value, CR 702.164b).
@@ -4938,6 +4955,8 @@ pub struct CardDef {
     pub coin_flip_rules: &'static [CoinFlipRule],
     /// Its static abilities that have a player flip two coins for each one, and ignore one (CR 614.1a). See `CoinDoubler`.
     pub coin_doublers: &'static [CoinDoubler],
+    /// Its static abilities that let a player reroll a die they rolled. See `RerollRule`.
+    pub rerolls: &'static [RerollRule],
     /// Its static abilities that keep a player from losing the game (CR 104.3, 704.5a-c), while it is on the battlefield with
     /// its abilities: "you can't lose the game" (Platinum Angel), "you don't lose the game for having 0 or less life"
     /// (Phyrexian Unlife). A concession still loses (CR 104.3a), and nothing stops a draw (CR 104.4).
@@ -5150,6 +5169,7 @@ impl CardDef {
         toughness: None,
         loyalty: None,
         defense: None,
+        attraction_lights: 0,
         keywords: Keywords::NONE,
         toxic: 0,
         riot: false,
@@ -5280,6 +5300,7 @@ impl CardDef {
         cant_venture: &[],
         coin_flip_rules: &[],
         coin_doublers: &[],
+        rerolls: &[],
         loss_rules: &[],
         win_rules: &[],
         infect_damage_to: &[],
@@ -5745,6 +5766,7 @@ rule_lists! {
         CantVenture => |d| d.cant_venture.len(),
         CoinFlipRules => |d| d.coin_flip_rules.len(),
         CoinDoublers => |d| d.coin_doublers.len(),
+        Rerolls => |d| d.rerolls.len(),
         WinRules => |d| d.win_rules.len(),
         InfectDamageTo => |d| d.infect_damage_to.len(),
         ColorlessDamageSources => |d| d.colorless_damage_sources.len(),
@@ -5798,18 +5820,18 @@ rule_lists! {
     }
 }
 
-// A set of the kinds the layers' sources keep is a `u64`, a bit each; every kind's place is a `u8`.
-const _: () = assert!(RuleList::SOURCED.len() <= 64 && RuleList::ALL.len() <= 256);
+// A set of the kinds the layers' sources keep is a `u128`, a bit each; every kind's place is a `u8`.
+const _: () = assert!(RuleList::SOURCED.len() <= 128 && RuleList::ALL.len() <= 256);
 
 impl RuleList {
     /// Its bit in a set of kinds (`RuleList::set`, `CardTable::rule_lists`): one of `SOURCED`.
-    pub const fn bit(self) -> u64 {
+    pub const fn bit(self) -> u128 {
         assert!((self as usize) < RuleList::SOURCED.len(), "only a kind the layers' sources keep has a bit");
         1 << self as u8
     }
 
     /// The set of these kinds, a bit each.
-    pub fn set(kinds: &[RuleList]) -> u64 {
+    pub fn set(kinds: &[RuleList]) -> u128 {
         kinds.iter().fold(0, |set, k| set | k.bit())
     }
 
@@ -5820,7 +5842,7 @@ impl RuleList {
     }
 
     /// The kinds the layers' sources keep (`SOURCED`) that `d` lists rules of, a bit each.
-    pub fn of(d: &CardDef) -> u64 {
+    pub fn of(d: &CardDef) -> u128 {
         RuleList::SOURCED.iter().filter(|k| k.present(d)).fold(0, |set, k| set | k.bit())
     }
 }
@@ -5942,7 +5964,7 @@ pub struct CardTable {
     /// Per card: the kinds of rules it lists beside its abilities (`RuleList::of`), a bit each. Read to find the few
     /// battlefield and emblem sources of each kind as the layers' sources for a position are found (`StaticSources::rules`),
     /// never to ask the table.
-    pub rule_lists: Vec<u64>,
+    pub rule_lists: Vec<u128>,
     /// Per card: where its rules' places start in `rule_places` (`CardTable::rule`), or `u32::MAX` for a card that lists
     /// none counted in `AbilityRef::RULE`'s band.
     rule_base: Vec<u32>,
@@ -6854,7 +6876,7 @@ impl CardTable {
         let attack_rules: Vec<bool> = cards.iter().map(|c| !c.attack_rules.is_empty()).collect();
         let goads: Vec<bool> = cards.iter().map(|c| !c.goads.is_empty()).collect();
         let targeting_rules: Vec<bool> = cards.iter().map(|c| !c.targeting_rules.is_empty()).collect();
-        let rule_lists: Vec<u64> = cards.iter().map(|c| RuleList::of(c)).collect();
+        let rule_lists: Vec<u128> = cards.iter().map(|c| RuleList::of(c)).collect();
         // Each card's rules beside its abilities, numbered through the kinds in order (`CardTable::rule`); the kinds with a
         // band of their own are named there.
         let (mut rule_base, mut rule_places) = (Vec::with_capacity(cards.len()), Vec::new());

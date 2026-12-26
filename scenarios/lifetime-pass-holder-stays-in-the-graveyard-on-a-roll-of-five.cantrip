@@ -1,0 +1,43 @@
+# "if you roll a 6" (CR 701.52a): a roll of 5 is no roll of 6, so the may never comes up and the Pass Holder stays in Bot1's
+# graveyard, while the Kiddie Coaster it opened stays on the battlefield.
+
+[Bot1 Deck]
+"Lifetime" Pass Holder
+Swamp x20
+Kiddie Coaster
+Swinging Ship
+Concession Stand
+
+[Bot2 Deck]
+Shock
+Mountain x20
+
+[Dice]
+5
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand."Lifetime" Pass Holder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield."Lifetime" Pass Holder)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 5
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Swamp; Kiddie Coaster
+Bot1.Graveyard = "Lifetime" Pass Holder

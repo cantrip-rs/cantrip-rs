@@ -1,0 +1,10 @@
+{
+  "name": "Bumper Cars",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    3,
+    6
+  ],
+  "oracleText": "Visit — Target creature must be blocked this turn if able."
+}

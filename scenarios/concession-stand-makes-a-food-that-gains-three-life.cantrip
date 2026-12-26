@@ -1,0 +1,44 @@
+# "Visit - Create a Food token" (CR 111.10b): the 6 is lit up on Concession Stand, the 3 is not. The Food is sacrificed for
+# {2} to gain 3 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Concession Stand
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3; 6
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 3
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Stack = Concession Stand
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Concession Stand; Food Token
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 23
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Concession Stand

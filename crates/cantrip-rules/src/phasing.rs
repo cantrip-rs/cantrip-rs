@@ -96,6 +96,13 @@ fn phase_out_event(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<Ob
             cx.state_changed();
         }
     }
+    // The same of a delayed ability that lasts for as long as one of them is on the battlefield.
+    for at in (0..cx.s().delayed.len()).rev() {
+        let d = cx.s().delayed[at];
+        if d.when == DelayedWhen::WatchingOnBattlefield && leaving(d.watched()) {
+            cx.st().delayed_remove(at);
+        }
+    }
     let mut events = Vec::with_capacity(all.len());
     for (id, indirect, snapshot) in snapshots {
         // CR 723.3c, 702.26f: the old prepare copy's "for as long as" exemption ends for good. The permanent keeps
@@ -106,9 +113,9 @@ fn phase_out_event(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<Ob
         let controller = cx.s().obj(id).controller;
         let last_known = cx.st().last_known_push(snapshot);
         let phased = if indirect {
-            Phased { last_known, under: controller, indirect, until_leaves: None, tapped_as_it_returns: false }
+            Phased { last_known, under: controller, indirect, until_leaves: None, until_visit_roll: 0, tapped_as_it_returns: false }
         } else {
-            Phased { last_known, under: controller, indirect, until_leaves, tapped_as_it_returns }
+            Phased { last_known, under: controller, indirect, until_leaves, until_visit_roll: 0, tapped_as_it_returns }
         };
         cx.st().zone_remove(Zone::BATTLEFIELD, id);
         cx.st().zone_push(Zone::PHASED_OUT, id);
@@ -221,7 +228,7 @@ pub fn untap_step(cx: &mut Cx, active: PlayerId) {
         .iter()
         .copied()
         .filter(|&id| {
-            s.obj(id).marks.phased.is_some_and(|p| !p.indirect && p.until_leaves.is_none() && (p.under == active || would_have_begun(p.under)))
+            s.obj(id).marks.phased.is_some_and(|p| !p.indirect && p.until_leaves.is_none() && p.until_visit_roll == 0 && (p.under == active || would_have_begun(p.under)))
         })
         .collect();
     // Phasing in and out are simultaneous turn-based actions (CR 502.1).
@@ -268,6 +275,29 @@ pub fn phase_in_returning(cx: &mut Cx) -> bool {
     // that board again (CR 603.8, 610.4).
     as_one_event(cx, false, |cx| phase_in(cx, &due));
     true
+}
+
+/// Phases `permanent` out, with what is attached to it, until `player` rolls a 3 or less while rolling to visit their
+/// Attractions (CR 610.4).
+pub fn phase_out_until_visit_roll(cx: &mut Cx, permanent: ObjectId, player: PlayerId) {
+    if !(live(cx.s(), permanent) && cx.s().obj(permanent).zone.is(ZoneKind::Battlefield)) {
+        return;
+    }
+    phase_out(cx, &[permanent], None, false);
+    if let Some(phased) = cx.s().obj(permanent).marks.phased {
+        cx.st().update_obj(permanent, |o| o.marks.phased = Some(Phased { until_visit_roll: 1 << player.0, ..phased }));
+    }
+}
+
+/// `player` rolled a 3 or less to visit their Attractions: what phased out until then phases in, all at once (CR 610.4,
+/// 610.4d).
+pub fn phase_in_on_visit_roll(cx: &mut Cx, player: PlayerId) {
+    let s = cx.s();
+    let due: Vec<ObjectId> =
+        s.zone(Zone::PHASED_OUT).iter().copied().filter(|&id| s.obj(id).marks.phased.is_some_and(|p| p.until_visit_roll == 1 << player.0)).collect();
+    if !due.is_empty() {
+        as_one_event(cx, false, |cx| phase_in(cx, &due));
+    }
 }
 
 #[cfg(test)]

@@ -1,0 +1,43 @@
+# Clown Extruder is lit on 2 and 6 only (CR 702.159a): on a 4 its visit ability is not on the stack and no Clown Robot Token
+# is made.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Island
+Island
+Island
+Island
+Clown Extruder
+Forest
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+4
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = d6: 4
+? Stack.Count = 0
+? Bot1.Battlefield.Clown Robot Token = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Clown Robot Token = (absent)

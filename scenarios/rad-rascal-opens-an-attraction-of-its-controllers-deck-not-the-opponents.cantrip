@@ -1,0 +1,64 @@
+# Both players have an Attraction deck (CR 718.2). Rad Rascal opens the top card of its controller's; Bot2's stays whole,
+# and Bot2's own Rascal then opens Bot2's. Each player rolls in their own main phase alone (CR 718.4) and visits only the
+# Attractions they control: Bot1's 6 on turn 3 is lit up on both, but only Bot1's Concession Stand is visited.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Rad Rascal
+Concession Stand
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Rad Rascal
+Balloon Stand
+Concession Stand
+Island x20
+
+[Dice]
+6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rad Rascal.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.AttractionDeck = (absent)
+? Bot2.AttractionDeck = Balloon Stand; Concession Stand
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Rad Rascal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Ruby; Rad Rascal; Balloon Stand
+? Bot2.AttractionDeck = Concession Stand
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 6
+? Bot2.DiceRolled = (absent)
+? Stack = Concession Stand
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Ruby; Rad Rascal; Concession Stand; Food Token
+Bot2.Battlefield.Count = 3

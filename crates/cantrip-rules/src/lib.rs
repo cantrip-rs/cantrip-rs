@@ -87,6 +87,9 @@ mod tap_by_tests;
 #[cfg(test)]
 mod attacking_tokens_tests;
 mod attach;
+mod attractions;
+#[cfg(test)]
+mod attractions_tests;
 #[cfg(test)]
 mod aura_identity_tests;
 mod counters;
@@ -998,13 +1001,17 @@ impl Game {
             let p = PlayerId(seat as u8);
             // A shuffled library is dealt in its shuffled order, so that an object's id says nothing of where its card
             // was in the decklist. The generator draws as shuffling the dealt library would.
-            let mut deck = deck.clone();
+            // The cards with an Astrotorium card back are no part of it: they are the player's Attraction deck, which begins the
+            // game in the command zone, shuffled as well (CR 718.2, 103.3a).
+            let (mut attractions, mut deck): (Vec<CardId>, Vec<CardId>) = deck.iter().copied().partition(|&card| cards.get(card).attraction_lights != 0);
             if setup.shuffle {
                 turn::permute(&mut state, &mut deck);
+                turn::permute(&mut state, &mut attractions);
             }
             let library = deck.iter().map(|&card| (card, Zone::library(p)));
+            let attractions = attractions.iter().map(|&card| (card, Zone::attraction_deck(p)));
             let sideboard = setup.sideboards.get(seat).into_iter().flatten().chain(&setup.basic_lands_outside).map(|&card| (card, Zone::sideboard(p)));
-            for (card, zone) in library.chain(sideboard).collect::<Vec<_>>() {
+            for (card, zone) in library.chain(sideboard).chain(attractions).collect::<Vec<_>>() {
                 let id = state.push_obj(Obj::new(card, p, zone));
                 state.zone_push(zone, id);
             }
@@ -2996,6 +3003,33 @@ impl<'a> Cx<'a> {
         start
     }
 
+    /// Whether `player` has the die they just rolled, which shows `natural`, rolled again (`CardDef::rerolls`): "once each turn, you
+    /// may pay [cost] to reroll one or more dice you rolled". Each such ability not yet used this turn asks once, in timestamp
+    /// order, before any modifier and before the roll is recorded, so what triggers on a roll sees only the last one. With a
+    /// question unanswered the die stands, and the run is replayed with the answer (see `ask_core`).
+    fn rerolls(&mut self, player: PlayerId, natural: u32) -> bool {
+        for (rule, by) in static_rules::rerolls(self, self.cards(), player) {
+            if let Ok(true) = (rule.pay)(self, &by, natural) {
+                if let Some(this) = by.instance() {
+                    self.record_by(Event::Done { source: by.source, ability: this.ability, player }, this.acquisition);
+                }
+                return true;
+            }
+        }
+        false
+    }
+
+    /// Ends the effects that last "until any player rolls" `result` (`Duration::EndOfTurnOrRolled`), as that is rolled.
+    fn end_effects_until_rolled(&mut self, result: i32) {
+        let over = |e: &ContinuousEffect| matches!(e.duration, Duration::EndOfTurnOrRolled(n) if i32::from(n) == result);
+        if self.s().effects.iter().any(over) {
+            self.st().effects_retain(|e| !over(e));
+            ops::settle_lasting_and_control(self);
+            // An effect that ends changes the game with no event (CR 603.8).
+            self.state_changed();
+        }
+    }
+
     /// Records an event in the history without looking for triggers: the records no ability triggers on, or an event
     /// whose triggers are collected separately at the time the rules require.
     /// Random choices in a hypothetical resolution branch over every possible outcome (CR 106.7, 705, 706).
@@ -4509,7 +4543,7 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn delayed_trigger_with(&mut self, when: DelayedWhen, source: ObjectId, controller: PlayerId, ability: AbilityRef, subject: Target, objects: &[ObjectId]) {
-        assert!(!when.is_event(), "combined delayed captures require a step trigger");
+        assert!(!when.is_event() || when.watching(), "combined delayed captures require a step trigger, or one watching its subject");
         let members = self.g.state.members_push(objects);
         let since = self.g.log.len() as u32;
         let acquired = self.resolving_acquired(source);
@@ -4540,9 +4574,14 @@ impl cantrip_api::Game for Cx<'_> {
     fn roll_die_modified(&mut self, player: PlayerId, sides: u32, modifier: i32) -> Roll {
         // An ignored roll never happened (CR 706.6): only the die that counts is recorded, and only it can trigger anything.
         let extra = static_rules::extra_dice(self, self.cards(), player);
-        let natural = (0..=extra).map(|_| self.roll_face(sides)).max().expect("one die at least is rolled");
+        let mut natural = (0..=extra).map(|_| self.roll_face(sides)).max().expect("one die at least is rolled");
+        // A die rolled again was not rolled before (CR 706.2b, 706.6): nothing sees the first result.
+        while self.rerolls(player, natural) {
+            natural = self.roll_face(sides);
+        }
         let result = natural as i32 + modifier;
         self.emit(Event::DieRolled { player, sides: sides as u8, natural: natural as u8, result: result as i32 });
+        self.end_effects_until_rolled(result);
         Roll { natural, result }
     }
 
@@ -5377,6 +5416,22 @@ impl cantrip_api::Game for Cx<'_> {
         designations::venture_into_the_dungeon(self, player).map_err(|_| Suspend)
     }
 
+    fn open_attraction(&mut self, player: PlayerId) -> Result<Option<ObjectId>, Suspend> {
+        attractions::open(self, player).map_err(|_| Suspend)
+    }
+
+    fn roll_to_visit_attractions(&mut self, player: PlayerId) {
+        attractions::roll_to_visit(self, player);
+    }
+
+    fn phase_out_until_visit_roll(&mut self, permanent: ObjectId, item: &StackItem) {
+        attractions::phase_out_until_visit_roll(self, permanent, item);
+    }
+
+    fn prize_claimed(&mut self, player: PlayerId, attraction: ObjectId) {
+        self.emit(Event::PrizeClaimed { player, permanent: attraction });
+    }
+
     fn increase_speed(&mut self, player: PlayerId, amount: u8) {
         speed::increase(self, player, amount);
     }
@@ -5435,12 +5490,12 @@ pub use cantrip_state::ContinuousEffect;
 #[allow(dead_code)]
 fn _assert_rng_is_state(_: Rng) {}
 
-/// Whether `player` may not see what `id` is: a card in a library, in another player's hand or sideboard, or face down
+/// Whether `player` may not see what `id` is: a card in a library or an Attraction deck, in another player's hand or sideboard, or face down
 /// where they have not seen it (CR 401.2, 402.3, 406.3, 708.5).
 fn hidden_from(state: &GameState, player: PlayerId, id: ObjectId) -> bool {
     let obj = state.obj(id);
     match obj.zone.kind() {
-        ZoneKind::Library => true,
+        ZoneKind::Library | ZoneKind::AttractionDeck => true,
         ZoneKind::Hand | ZoneKind::Sideboard => obj.zone.player != player,
         // A face-down permanent or spell: its controller may look at it (CR 708.5).
         ZoneKind::Battlefield | ZoneKind::PhasedOut | ZoneKind::Stack => obj.face_down && obj.controller != player,

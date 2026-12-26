@@ -1,0 +1,58 @@
+# "When this creature enters, open an Attraction" (CR 701.51b): the Attraction cards of the deck list are no part of the
+# library or the opening hand but Bot1's Attraction deck (CR 718.2), and the top one goes onto the battlefield, the other
+# staying there. As Bot1's first main phase begins on turn 3 a die is rolled (CR 718.4): the 2 is lit up on Concession
+# Stand, whose visit ability makes a Food. Nothing is rolled on turn 1, before there was an Attraction, on Bot2's turn 2, or
+# in the second main phase; on turn 5 the 1 is lit up on no Attraction and visits none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Concession Stand
+Kiddie Coaster
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 1
+
+[Actions]
+? Bot1.AttractionDeck = Concession Stand; Kiddie Coaster
+? Bot1.Hand.Count = 7
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.AttractionDeck.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.AttractionDeck = Kiddie Coaster
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Concession Stand
+? Bot1.Battlefield.Concession Stand.Types = Artifact
+[T2 Bot2.Main1]
+? Stack.Count = 0
+? Bot1.DiceRolled = (absent)
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 2
+? Stack.Count = 1
+? Bot1.Battlefield.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Concession Stand; Food Token
+[T3 Bot1.Main2]
+? Bot1.DiceRolled.Count = 1
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 2; d6: 1
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 5
+Bot1.AttractionDeck = Kiddie Coaster

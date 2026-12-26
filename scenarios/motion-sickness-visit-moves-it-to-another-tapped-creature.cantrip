@@ -1,0 +1,98 @@
+# "Whenever you visit an Attraction, you may attach this Aura to target tapped creature." Motion Sickness starts on Bot2's Memnite,
+# tapped by its enters trigger on turn 3. Bot2's Ornithopter attacks on turn 4 and stays tapped. On turn 5 Bot1 rolls a 2 and visits
+# Kiddie Coaster: the untapped Deadbeat Attendant is no legal target, and of the two tapped creatures Bot1 chooses the Ornithopter
+# and moves the Aura there. On turn 6 Memnite untaps and the Ornithopter does not.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Mox Sapphire
+Mox Pearl
+Motion Sickness
+Kiddie Coaster
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Motion Sickness.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1; d6: 2
+! Bot1.Target(Bot1.Battlefield.Deadbeat Attendant)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Ornithopter.Tapped = true
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = true

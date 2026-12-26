@@ -2519,6 +2519,7 @@ impl<'s> Run<'s> {
             ZoneKind::Command => s.zone(Zone::COMMAND).to_vec(),
             ZoneKind::Sideboard => s.seats().flat_map(|p| s.zone(Zone::sideboard(p)).to_vec()).collect(),
             ZoneKind::PhasedOut => s.zone(Zone::PHASED_OUT).to_vec(),
+            ZoneKind::AttractionDeck => s.seats().flat_map(|p| s.zone(Zone::attraction_deck(p)).to_vec()).collect(),
             ZoneKind::Gone => Vec::new(),
         };
         ids.retain(|&id| live(s, id));

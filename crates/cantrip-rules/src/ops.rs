@@ -846,11 +846,17 @@ fn move_together_entering_moves(
                 // What the effects made of the permanent's move, or of its card components', they made of this one's (CR 731.3d-e):
                 // where it goes, what it is exiled with and the counters it arrives with.
                 let its = card_move.as_ref().filter(|_| !c.token).unwrap_or(&change);
-                let (mut to_c, sent_by) = if its.to.is(ZoneKind::Command) && (requested_to.is(ZoneKind::Hand) || requested_to.is(ZoneKind::Library)) {
+                // One that went to the command zone, as a commander (CR 903.9b) or for its Astrotorium card back (CR 718.6), went
+                // there alone.
+                let (mut to_c, sent_by) = if its.to.is(ZoneKind::Command) && matches!(requested_to.kind(), ZoneKind::Hand | ZoneKind::Library | ZoneKind::Graveyard) {
                     (requested_to, ObjectId::NONE)
                 } else {
                     (its.to, its.sent_by)
                 };
+                // A component with an Astrotorium card back goes to the junkyard whatever the topmost is (CR 718.6, 731.3).
+                if !c.token && cx.card(c.card).attraction_lights != 0 && matches!(to_c.kind(), ZoneKind::Hand | ZoneKind::Library | ZoneKind::Graveyard) {
+                    to_c = Zone::COMMAND;
+                }
                 if c.commander_id.is_some_and(|identity| change.commander_components.contains(&identity)) {
                     to_c = Zone::COMMAND;
                 }

@@ -1,0 +1,8 @@
+{
+  "name": "\"Lifetime\" Pass Holder",
+  "manaCost": "{B}",
+  "type": "Creature — Zombie Guest",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature enters tapped.\nWhen this creature dies, open an Attraction.\nWhenever you roll to visit your Attractions, if you roll a 6, you may return this card from your graveyard to the battlefield."
+}

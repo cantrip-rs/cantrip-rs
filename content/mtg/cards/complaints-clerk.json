@@ -1,0 +1,8 @@
+{
+  "name": "Complaints Clerk",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Sloth Beast Employee",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)\nWhenever you roll a 1, create a 1/1 white Clown Robot artifact creature token."
+}

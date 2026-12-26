@@ -290,6 +290,9 @@ def _face(face, names, index, core):
     for key in ("power", "toughness", "loyalty", "defense"):
         if face.get(key) and not (station and key in ("power", "toughness")):
             out[key] = _stat(face[key])
+    # An Attraction's lit-up numbers (CR 718.1), of the one printing Scryfall's Oracle file gives.
+    if face.get("attraction_lights"):
+        out["attractionLights"] = face["attraction_lights"]
     out["oracleText"] = face["oracle_text"]
     # A station card's keywords printed in a striation, and every line after it, are its bands' (CR 722.2a-b): the
     # permanent has them only with the counters, granted by the card's file, never as core keywords. Hearthhull was

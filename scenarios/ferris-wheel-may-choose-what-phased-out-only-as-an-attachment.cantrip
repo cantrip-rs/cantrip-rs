@@ -1,0 +1,59 @@
+# Lizard Blades, reconfigured onto Bot1's Deadbeat Attendant, phases out with it on turn 5 (CR 702.26g) and back in attached
+# to it on the 1 of turn 7. Ferris Wheel chose the Attendant alone, so once unattached the Blades, a creature again, are the
+# one creature that a 4 on turn 9 can still phase out.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Lizard Blades
+Ferris Wheel
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 4; 1; 4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lizard Blades.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Lizard Blades.Activate(Bot1.Battlefield.Deadbeat Attendant; Ability: Attach)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Deadbeat Attendant; Lizard Blades
+[T7 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+? Bot1.Battlefield.Lizard Blades.AttachedTo = Deadbeat Attendant
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Lizard Blades.Activate(Ability: Unattach)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Stack = Ferris Wheel
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.PhasedOut = Lizard Blades
+Bot1.Battlefield.Deadbeat Attendant.Power = 1

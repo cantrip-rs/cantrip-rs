@@ -1,0 +1,64 @@
+# "Visit - After the first combat phase this turn, there's an additional combat phase. At the beginning of that combat,
+# untap all creatures that attacked this turn" (CR 500.8, 603.7). Visited in the first main phase, before the turn's combat:
+# the added combat follows that one directly, with no main phase between. The Attendant attacks, untaps as the second combat
+# begins, and attacks again; the Mox Jet, tapped for mana, stays tapped, and nothing untaps for the turn's first combat.
+# After it comes the second main phase, and no third combat.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Swinging Ship
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deadbeat Attendant)
+? Bot1.Battlefield.Deadbeat Attendant.Tapped = true
+[T3 Bot1.EndCombat]
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+? Bot1.Battlefield.Deadbeat Attendant.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deadbeat Attendant.Tapped = false
+? Bot1.Battlefield.Mox Jet.Tapped = true
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deadbeat Attendant)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+Bot1.Pass
+Bot2.Pass
+? Step = End
+
+[Expect]
+Turn = 3
+Bot2.Life = 18

@@ -28,6 +28,10 @@ Bot2.Hand.Duress.Cast(Bot1)
 Bot1.Graveyard = Counterspell
 ```
 
+An Attraction card (CR 718) is listed in `[BotN Deck]` like any other, and is no card of the library or the opening hand: as
+the game is dealt every Attraction of the list is set apart as BotN's Attraction deck, in the order listed, the top one
+first ("Attractions" below).
+
 Bot1 goes first and libraries are not shuffled, unless the script has an `[Opening]` section (below).
 
 A line answers for the player it names, as the rules ask that player: while another player controls them (CR 724:
@@ -217,6 +221,16 @@ choice made at random (CR 701.9c): one of N things is a die of N sides (up to 20
 a graveyard, the first opponent in turn order). Every roll, flip and random choice goes through the game (`roll_die`, `flip_coin`,
 `choose_at_random`) and is recorded as `DieRolled`, `CoinFlipped` or `ChosenAtRandom` in the event history, where triggers
 ("whenever you flip a coin", "win a flip", "roll a die") see it.
+
+## Attractions
+
+`[Bot1 Deck]` lists the Attraction cards beside the library's (CR 718.2), wherever in the list: they count neither among the
+first seven nor in the library, and `BotN.AttractionDeck` has them, the next to be opened first, unshuffled as a library is.
+The deck sizes of CR 718.2a-b are not checked. From the first main phase of a turn that begins with an Attraction under the
+active player's control, that player rolls a die each turn (CR 718.4), so `[Dice]` gives a face for each such turn, before the
+faces that turn's other rolls take. `BotN.DiceRolled` shows them, and the visit abilities of the Attractions with that number
+lit up are on the stack at `[T3 Bot1.Main1]`. An Attraction that left the battlefield for its owner's hand, library or
+graveyard is in `BotN.Junkyard` (CR 718.6a).
 
 ## Shuffles: `[Shuffles]`
 
@@ -829,6 +843,9 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Sideboard` (with `.Count`): the cards the player owns outside the game (CR 400.11a), in the order the sideboard lists
   them - what `[BotN Sideboard]` and `[Basic Lands Outside]` gave them, less what has been brought into the game - and
   `BotN.Sideboard.<Name>.Colors` for each (CR 400.11c: nothing but its own characteristic-defining abilities changes them)
+- `BotN.AttractionDeck` (with `.Count`): the cards of the player's Attraction deck, the top one first (CR 718.2), and
+  `BotN.Junkyard` (with `.Count`): the Attraction cards they own face up in the command zone (CR 718.6a). Each is absent while
+  it has no card
 - `BotN.Hand.<Name>.Power`, `.Toughness` and `.Subtypes` (absent with none), and the same for `BotN.Graveyard.<Name>` and `BotN.Library.<Name>`, for a creature card there (CR 604.3: a characteristic-defining ability such as Sandman's works in every zone; a static ability that works in every zone, Arcane Adaptation's chosen type, too); a name held twice there is `Name#1`, `Name#2` in zone order: a library's top first, a hand's and a graveyard's first arrived first (so a graveyard's bottom first, though the `Graveyard` list is top first)
 - `BotN.Hand.<Name>.Colors`, `BotN.Graveyard.<Name>.Colors` and `BotN.Library.<Name>.Colors` (computed, sorted, empty when colorless), for every card there: an effect that works in every zone may change them (Mycosynth Lattice)
 - `BotN.Exile.<Name>`, the cards BotN owns in exile, by what each is (face down too), with the same keys as a card in a hand:

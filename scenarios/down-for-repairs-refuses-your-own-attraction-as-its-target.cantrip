@@ -1,0 +1,79 @@
+# "Destroy up to one target Attraction that player controls": the target player is Bot2, so Bot1's own Swinging Ship is no legal
+# target even though it is an Attraction (the filter is the target player's, not any player's). Bot1's Deadbeat Attendant opens the
+# Swinging Ship on turn 1; Bot2's Deadbeat Attendant opens a Kiddie Coaster on turn 2. Down for Repairs on turn 3 refuses the
+# Swinging Ship and destroys Bot2's Kiddie Coaster, after Bot2 discards the Ornithopter Bot1 chooses.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Down for Repairs
+Deadbeat Attendant
+Mountain
+Swinging Ship
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Kiddie Coaster
+Ornithopter
+Memnite
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast(Spend: B, R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Deadbeat Attendant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Down for Repairs.Cast(Spend: B, R, U)
+Bot1.Target(Bot2)
+! Bot1.Target(Bot1.Battlefield.Swinging Ship)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Kiddie Coaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire; Deadbeat Attendant; Swinging Ship
+Bot2.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant
+Bot2.Graveyard = Ornithopter
+Bot2.Junkyard = Kiddie Coaster

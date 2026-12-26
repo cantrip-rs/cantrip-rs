@@ -3063,9 +3063,10 @@ impl PhaseSpec {
     }
 }
 
-/// The phase after which an effect inserts phases. Main ordinals count this turn only (CR 505.1b).
+/// The phase after which an effect inserts phases. `Main` and `Combat` are the main or combat phase of that number this turn
+/// (CR 500.8, 505.1b): "after the second main phase this turn", "after the first combat phase this turn".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum PhaseAnchor { Current, Main(u32), Id(u32) }
+pub enum PhaseAnchor { Current, Main(u32), Combat(u32), Id(u32) }
 
 /// The steps of a turn (CR 500), in order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -3151,7 +3152,7 @@ pub enum ZoneKind {
     /// Not a zone: a token that has left the battlefield has ceased to exist (CR 111.7), and an object that has
     /// changed zones is a new object; the old row is kept here as last-known information.
     Gone = 6,
-    /// The command zone (CR 114, 408): where emblems are, and nothing leaves it.
+    /// The command zone (CR 114, 408): where emblems, dungeons, commanders and junkyards (CR 718.6a) are.
     Command = 7,
     /// Not a zone: the cards a player owns outside the game (CR 400.11), which in a match are their sideboard (CR 100.4,
     /// 400.11a, 108.3b). Nothing affects them but what brings them into the game (CR 400.11c), and only their owner may
@@ -3162,11 +3163,16 @@ pub enum ZoneKind {
     /// permanent here is the same object it was, with its counters, status and attachments, and a token here goes on
     /// existing.
     PhasedOut = 9,
+    /// Not a zone of its own: the part of the command zone where a player's Attraction deck is kept, top first (CR 718.2),
+    /// apart from the command zone's list because its cards are face down and in an order nobody may look at, unlike whatever
+    /// else is there. An Attraction that comes back to the command zone goes to its owner's junkyard, a face-up pile (CR
+    /// 718.6a), which is among `Command`'s objects.
+    AttractionDeck = 10,
 }
 
 impl ZoneKind {
     pub fn is_hidden(self) -> bool {
-        matches!(self, ZoneKind::Library | ZoneKind::Hand | ZoneKind::Sideboard)
+        matches!(self, ZoneKind::Library | ZoneKind::Hand | ZoneKind::Sideboard | ZoneKind::AttractionDeck)
     }
 
     pub fn name(self) -> &'static str {
@@ -3181,6 +3187,7 @@ impl ZoneKind {
             ZoneKind::Command => "Command",
             ZoneKind::Sideboard => "Sideboard",
             ZoneKind::PhasedOut => "PhasedOut",
+            ZoneKind::AttractionDeck => "AttractionDeck",
         }
     }
 }
@@ -3283,6 +3290,10 @@ impl Zone {
     pub fn sideboard(p: PlayerId) -> Zone {
         Zone::new(ZoneKind::Sideboard, p)
     }
+    /// `p`'s Attraction deck (CR 718.2), top first: a part of the command zone, though the state keeps it as one of its own.
+    pub fn attraction_deck(p: PlayerId) -> Zone {
+        Zone::new(ZoneKind::AttractionDeck, p)
+    }
 
     pub fn kind(self) -> ZoneKind {
         match self.kind_raw {
@@ -3295,6 +3306,7 @@ impl Zone {
             7 => ZoneKind::Command,
             8 => ZoneKind::Sideboard,
             9 => ZoneKind::PhasedOut,
+            10 => ZoneKind::AttractionDeck,
             _ => ZoneKind::Gone,
         }
     }
@@ -3304,11 +3316,11 @@ impl Zone {
     }
 
     /// Whether this is one of `p`'s own zones (CR 400.1: "each player has their own library, hand, and graveyard"; the
-    /// others are shared), or the cards `p` owns outside the game. A card in such a zone is in its owner's (CR 400.3), so
+    /// others are shared), the cards `p` owns outside the game, or their Attraction deck. A card in such a zone is in its owner's (CR 400.3), so
     /// "your hand" is the hand of the player "you" is and no other: a card another player casts from `p`'s hand is cast from
     /// `p`'s hand, not from the caster's. Exile is shared, though the state keeps it by owner.
     pub fn is_own(self, p: PlayerId) -> bool {
-        self.player == p && matches!(self.kind(), ZoneKind::Library | ZoneKind::Hand | ZoneKind::Graveyard | ZoneKind::Sideboard)
+        self.player == p && matches!(self.kind(), ZoneKind::Library | ZoneKind::Hand | ZoneKind::Graveyard | ZoneKind::Sideboard | ZoneKind::AttractionDeck)
     }
 
     /// The zone's slot in the state's zone lists.
@@ -3320,12 +3332,13 @@ impl Zone {
             ZoneKind::Command => 4 * players + 3,
             ZoneKind::Sideboard => 4 * players + 4 + self.player.index(),
             ZoneKind::PhasedOut => 5 * players + 4,
+            ZoneKind::AttractionDeck => 5 * players + 5 + self.player.index(),
             k => (k as usize) * players + self.player.index(),
         }
     }
 
     pub fn slots(players: usize) -> usize {
-        5 * players + 5
+        6 * players + 5
     }
 }
 

@@ -1962,10 +1962,11 @@ pub trait Game: Query {
     /// stack item): every Warrior a mobilize ability created, which it sacrifices together (CR 603.7c).
     /// `AnyOfObjectsLeaves` watches these exact objects for one battlefield departure (CR 603.7b, 603.10a).
     fn delayed_trigger_about(&mut self, when: DelayedWhen, source: ObjectId, controller: PlayerId, ability: AbilityRef, objects: &[ObjectId]);
-    /// Creates a step-delayed triggered ability (CR 603.7c-e), retaining both an independent singular `subject` and
-    /// the real objects its instructions refer to (`event_objects`). Infinite Authority carries its first creature
+    /// Creates a delayed triggered ability of a step, or one watching its `subject` (CR 603.7c-e), retaining both an
+    /// independent singular `subject` and the real objects its instructions refer to (`event_objects`). Infinite Authority carries its first creature
     /// separately from the opposing creature; Gift of Immortality and Next of Kin carry a host and an Aura card.
-    /// `when` must be a step variant, not an event variant. Event-delayed capture follows its existing separate rules.
+    /// `when` must be a step variant or one that watches the subject (`DelayedWhen::watching`: Myra the Magnificent's Attraction
+    /// and the exiled card), not another event variant. Event-delayed capture follows its existing separate rules.
     fn delayed_trigger_with(&mut self, when: DelayedWhen, source: ObjectId, controller: PlayerId, ability: AbilityRef, subject: Target, objects: &[ObjectId]);
     /// `delayed_trigger`, with an effect that lets `payer` stop it from triggering by taking an action at a later time (CR
     /// 116.2c, 603.7): "[effect] at the beginning of their next draw step unless they pay {1} before that draw step". The
@@ -3043,6 +3044,23 @@ pub trait Game: Query {
     /// 309.4c). The one who ventures out of the bottommost room completes the dungeon (CR 701.49c, 309.7) and enters one they
     /// choose. Nothing happens to one who can't venture (`CardDef::cant_venture`).
     fn venture_into_the_dungeon(&mut self, player: PlayerId) -> Result<(), Suspend>;
+    /// `player` opens an Attraction (CR 701.51b): the top card of their Attraction deck is turned face up and put onto the
+    /// battlefield under their control. The permanent, or none where nothing was opened: a player without an Attraction deck,
+    /// or with none left in it, opens nothing (CR 701.51a, 609.3). "Whenever you open an Attraction" listens for the card put
+    /// onto the battlefield from there (`Event::ZoneChange` from `ZoneKind::AttractionDeck`, CR 701.51c).
+    fn open_attraction(&mut self, player: PlayerId) -> Result<Option<ObjectId>, Suspend>;
+    /// `player` rolls to visit their Attractions (CR 701.52a): a six-sided die, `Event::RolledToVisit` with its result, and an
+    /// `Event::AttractionVisited` for each Attraction they control with that number lit up, whose visit abilities trigger. They
+    /// roll with no Attraction too.
+    fn roll_to_visit_attractions(&mut self, player: PlayerId);
+    /// `permanent` phases out until the controller of `item` rolls a 3 or less while rolling to visit their Attractions (CR
+    /// 610.4): it phases in immediately after such a roll and in no untap step (CR 610.4a), whatever became of the Attraction
+    /// that phased it out. Nothing happens if they have rolled one since `item`'s source was last visited (CR 610.4c). Ferris
+    /// Wheel.
+    fn phase_out_until_visit_roll(&mut self, permanent: ObjectId, item: &StackItem);
+    /// `player` has claimed the prize of `attraction` (CR 702.159b), the actions it lists done: `Event::PrizeClaimed`.
+    /// `cantrip_mechanics::attractions::claim_the_prize` does them and calls it.
+    fn prize_claimed(&mut self, player: PlayerId, attraction: ObjectId);
     /// `player`'s speed increases by `amount` (CR 702.179): from none it becomes `amount` (CR 702.179c), and it goes no
     /// higher than 4, the max speed (CR 702.179e; the Aetherdrift release notes: "can't increase it any higher").
     fn increase_speed(&mut self, player: PlayerId, amount: u8);

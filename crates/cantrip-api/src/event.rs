@@ -690,6 +690,17 @@ pub enum Event {
     /// batch, so an ability about one creature sees its own and a "one or more" ability both together (CR 603.2c). A creature
     /// that fights itself fought once (CR 701.14c), and an instruction to fight that did nothing (CR 701.14b) is not recorded.
     Fought { creature: ObjectId, other: ObjectId },
+    /// `player` rolled to visit their Attractions (CR 701.52a) and `result` is the die's: recorded after its `DieRolled`, with no
+    /// Attraction under their control too (an effect's roll to visit). In one batch with the visits it makes.
+    RolledToVisit { player: PlayerId, result: i32 },
+    /// `player` visited `permanent`, an Attraction they control with the number they rolled lit up (CR 701.52a): what its visit
+    /// ability triggers on (CR 702.159a), and what "whenever you visit an Attraction" and "you've visited this turn" ask for.
+    /// One for each, in one batch.
+    AttractionVisited { player: PlayerId, permanent: ObjectId },
+    /// `player` claimed the prize of `permanent`, the Attraction whose visit ability told them to (CR 702.159b): recorded once the
+    /// actions its text lists after "Prize" are done, the Attraction gone by then or not. "Whenever you claim the prize of an
+    /// Attraction" listens for it.
+    PrizeClaimed { player: PlayerId, permanent: ObjectId },
     /// `player` bent (CR 701.67c, 701.65b, 701.66b, 702.189b): paid a waterbend cost, however it was paid; exiled one or more
     /// objects as an airbend; earthbent, once the earthbend's actions are done even if some were impossible; or had a
     /// firebending ability resolve. Recorded as each is done, for "whenever you waterbend, earthbend, firebend, or airbend" and
@@ -950,6 +961,9 @@ impl Event {
             | Event::TurnedFaceUp { player, .. }
             | Event::CoinFlipped { player, .. }
             | Event::DieRolled { player, .. }
+            | Event::RolledToVisit { player, .. }
+            | Event::AttractionVisited { player, .. }
+            | Event::PrizeClaimed { player, .. }
             | Event::Done { player, .. }
             | Event::TurnEnded { player }
             | Event::TurnBegan { player, .. }
@@ -1036,6 +1050,8 @@ impl Event {
             | Event::Transformed { object: o }
             | Event::Converted { object: o } => o == object,
             Event::Tapped { permanent, .. }
+            | Event::AttractionVisited { permanent, .. }
+            | Event::PrizeClaimed { permanent, .. }
             | Event::Untapped { permanent }
             | Event::Exerted { permanent, .. }
             | Event::TappedForMana { permanent, .. }
@@ -1063,7 +1079,7 @@ impl Event {
             Event::CumulativeUpkeep { permanent, .. } => permanent == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
+            Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
         }
     }
 }
@@ -1213,6 +1229,12 @@ impl EventMask {
     pub const WOULD_HAVE_DRAWN: EventMask = EventMask(1 << 93);
     /// A creature fought (CR 701.14a).
     pub const FOUGHT: EventMask = EventMask(1 << 89);
+    /// A player rolled to visit their Attractions (CR 701.52a).
+    pub const ROLLED_TO_VISIT: EventMask = EventMask(1 << 94);
+    /// An Attraction was visited (CR 701.52a, 702.159a).
+    pub const ATTRACTION_VISITED: EventMask = EventMask(1 << 95);
+    /// A player claimed the prize of an Attraction (CR 702.159b).
+    pub const PRIZE_CLAIMED: EventMask = EventMask(1 << 96);
     /// A choice made as a spell or ability resolved (CR 101.4b, `Event::Chose`): recorded only, for what the players know.
     pub const CHOSE: EventMask = EventMask(1 << 83);
     /// Day became night or night became day (CR 732.1a).
@@ -1364,6 +1386,9 @@ impl EventMask {
             Event::Clashed { .. } => EventMask::CLASHED,
             Event::Proliferated { .. } => EventMask::PROLIFERATED,
             Event::Fought { .. } => EventMask::FOUGHT,
+            Event::RolledToVisit { .. } => EventMask::ROLLED_TO_VISIT,
+            Event::AttractionVisited { .. } => EventMask::ATTRACTION_VISITED,
+            Event::PrizeClaimed { .. } => EventMask::PRIZE_CLAIMED,
             Event::Bent { .. } => EventMask::BENT,
             Event::Foraged { .. } => EventMask::FORAGED,
             Event::CollectedEvidence { .. } => EventMask::COLLECTED_EVIDENCE,

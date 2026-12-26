@@ -1,0 +1,63 @@
+# "Visit — Creatures you control with power 2 or less gain horsemanship until end of turn" (CR 611.2c, 702.31a): on a 2, a lit
+# number. Bot1's Deadbeat Attendant and Memnite (power 1) gain horsemanship and Bot1's Hill Giant (power 3, cast on turn 3)
+# does not; Bot2's Memnite gains nothing. Turn 3 rolls an unlit 1. The horsemanship ends with the turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Deadbeat Attendant
+Memnite
+Hill Giant
+Mountain
+Merry-Go-Round
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1; d6: 2
+? Stack = Merry-Go-Round
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deadbeat Attendant.Keywords = Horsemanship
+? Bot1.Battlefield.Memnite.Keywords = Horsemanship
+? Bot1.Battlefield.Hill Giant.Keywords = (absent)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Deadbeat Attendant.Keywords = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)

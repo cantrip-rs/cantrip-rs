@@ -1354,7 +1354,8 @@ fn at(cx: &Ctx, o: &ObjCtx, stage: &Stage, watch: bool) -> std::rc::Rc<Snap> {
 /// Applies the entries of `stage` from step `from` on, and its extra entry, to the object.
 fn apply_steps(cx: &Ctx, o: &ObjCtx, stage: &Stage, from: usize, snap: &mut Snap, watch: bool) {
     // A card outside the game is affected by nothing but its own characteristic-defining abilities (CR 400.11c).
-    if o.obj.zone.is(ZoneKind::Sideboard) {
+    // Nor does anything reach the face-down cards of an Attraction deck (CR 718.2), which have no characteristic to read.
+    if o.obj.zone.is(ZoneKind::Sideboard) || o.obj.zone.is(ZoneKind::AttractionDeck) {
         return;
     }
     let noting = cx.state.statics_seen && static_sources(cx.cards, cx.state).continuing;
@@ -1591,9 +1592,9 @@ pub(crate) fn ability_grants_present(cards: &CardTable, state: &GameState) -> bo
 /// those zones for such rules would find them on, and no other, whatever abilities each has lost - which the asker judges
 /// as it asks. Found with the layers' sources for the position, so once per position; empty, so unallocated, while none has
 /// them.
-pub(crate) fn rule_sources(cards: &CardTable, state: &GameState, kinds: u64, emblems: bool) -> Vec<ObjectId> {
+pub(crate) fn rule_sources(cards: &CardTable, state: &GameState, kinds: u128, emblems: bool) -> Vec<ObjectId> {
     let made = static_sources(cards, state);
-    let on = |list: &[(ObjectId, u64)]| list.iter().filter(|&&(_, k)| k & kinds != 0).map(|&(id, _)| id).collect::<Vec<_>>();
+    let on = |list: &[(ObjectId, u128)]| list.iter().filter(|&&(_, k)| k & kinds != 0).map(|&(id, _)| id).collect::<Vec<_>>();
     let mut found = on(&made.rules);
     if emblems && !made.emblem_rules.is_empty() {
         found.extend(on(&made.emblem_rules));
@@ -1627,7 +1628,7 @@ fn static_sources<'a>(cards: &CardTable, state: &'a GameState) -> std::cell::Ref
         made.emblem_rules.clear();
         // The kinds of rules beside its abilities every text of an object lists (`RuleList`), as `static_rules` and the casts
         // walk them (`CardTable::texts_linked`).
-        let rule_kinds = |source: ObjectId| cards.texts_linked(state, source).fold(0u64, |set, (c, _)| set | cards.rule_lists[c.0 as usize]);
+        let rule_kinds = |source: ObjectId| cards.texts_linked(state, source).fold(0u128, |set, (c, _)| set | cards.rule_lists[c.0 as usize]);
         // A permanent that has lost all its abilities to an effect keeps the effects its static abilities had applied in
         // layers 1 to 5 by the time layer 6 took them (CR 613.6, Humility with Magus of the Moon); from layer 6 on it has
         // none (CR 613.1f, 613.8a).
@@ -2782,7 +2783,7 @@ fn candidates(cx: &Ctx, entry: &GEntry) -> Vec<ObjectId> {
             .copied()
             .filter(|&id| {
                 let obj = state.obj(id);
-                !obj.zone.is(ZoneKind::Sideboard) && !obj.zone.is(ZoneKind::PhasedOut) && obj.became.is_none()
+                !obj.zone.is(ZoneKind::Sideboard) && !obj.zone.is(ZoneKind::PhasedOut) && !obj.zone.is(ZoneKind::AttractionDeck) && obj.became.is_none()
             })
             .collect(),
         GKind::Static { .. } | GKind::Given { .. } | GKind::Retained { .. } => state.battlefield().to_vec(),

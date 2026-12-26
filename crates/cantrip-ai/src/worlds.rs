@@ -100,11 +100,12 @@ impl Prior {
     }
 }
 
-/// Where a card began the game: its owner's library, or outside the game (a sideboard).
+/// Where a card began the game: its owner's library, outside the game (a sideboard), or its owner's Attraction deck.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 enum Origin {
     Library,
     Sideboard,
+    AttractionDeck,
 }
 
 /// Match constrained hidden rows to distinct cards. An augmenting path can move an
@@ -298,6 +299,7 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
         let origin = match s.obj(root).zone.kind() {
             ZoneKind::Library => Origin::Library,
             ZoneKind::Sideboard => Origin::Sideboard,
+            ZoneKind::AttractionDeck => Origin::AttractionDeck,
             _ => continue,
         };
         let library = o.zone.is(ZoneKind::Library);
@@ -363,7 +365,7 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
     // What each owner's unseen cards are dealt from: the deck as dealt less what is accounted for.
     let mut pools: BTreeMap<(PlayerId, Origin), Vec<CardId>> = BTreeMap::new();
     for p in s.seats() {
-        for origin in [Origin::Library, Origin::Sideboard] {
+        for origin in [Origin::Library, Origin::Sideboard, Origin::AttractionDeck] {
             let count = unknown.iter().filter(|u| u.owner == p && u.origin == origin).count();
             if count == 0 {
                 continue;
@@ -371,9 +373,12 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
             let zone = match origin {
                 Origin::Library => Zone::library(p),
                 Origin::Sideboard => Zone::sideboard(p),
+                Origin::AttractionDeck => Zone::attraction_deck(p),
             };
             let dealt: Vec<CardId> = roots(s, zone, &parts).map(|id| front(game, s.obj(id).card)).collect();
-            let mut list = if p == seat || mode == InfoMode::Decklist {
+            // An opponent's Attraction deck has no prior to be dealt from, so its cards are its own, in an order nobody knows.
+            let exact = p == seat || mode == InfoMode::Decklist || origin == Origin::AttractionDeck;
+            let mut list = if exact {
                 dealt
             } else if origin == Origin::Library && !prior.is_empty() {
                 let seen: BTreeMap<CardId, u16> = k.seen(p).collect();
@@ -383,7 +388,6 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
                 continue;
             };
             list.sort();
-            let exact = p == seat || mode == InfoMode::Decklist;
             for card in accounted.get(&(p, origin)).into_iter().flatten() {
                 if let Some(i) = list.iter().position(|c| c == card) {
                     list.remove(i);

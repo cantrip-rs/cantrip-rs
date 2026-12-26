@@ -491,6 +491,14 @@ shapes have an example:
   with Undercity (`cards/undercity.rs`) as the one dungeon to enter. The rules complete a dungeon (CR 704.5t, 701.49c):
   `history::completed_a_dungeon` and `completed_the_dungeon` read it, and `triggers::YOU_COMPLETE_A_DUNGEON` triggers on it. Each
   venture is recorded (`EventMask::VENTURED`), and a static ability that stops one is `cant_venture`.
+- **Attractions** (CR 718): `cantrip_mechanics::attractions`. "Open an Attraction" is `open_an_attraction`, and "When this
+  creature enters, open an Attraction" the whole ability `THIS_CREATURE_ENTERS_OPEN_AN_ATTRACTION`; "roll to visit your
+  Attractions" is `roll_to_visit_your_attractions`. An Attraction's "Visit — [Effect]" is `visit(effect, text)`, with `.targets`
+  as any triggered ability, or `modal_triggered(THIS_IS_VISITED, ..)`. `visited_this_turn(history, p)` counts the Attractions
+  visited this turn, `you_control_three_or_more` is the condition. The lit-up numbers are `attractionLights` in the content JSON,
+  which `new-card.py` writes. Triggers can listen to `EventMask::ROLLED_TO_VISIT` and `ATTRACTION_VISITED`, and to
+  `PRIZE_CLAIMED`; "claim the prize!" is `claim_the_prize`. In a scenario the
+  Attraction cards stand in the deck list (`scenarios/README.md`, "Attractions").
 - **Cases** (CR 720): `cantrip_mechanics::solved`. A Case's file lists `solved::to_solve(condition, text)` with its own
   condition (an intervening "if" asked of the Case and its controller) and its "Solved" ability as `solved::triggered(trigger,
   effect, text)`, `solved::ability(cost, effect, text)` or, for play rules, `play_rules: &[solved::play_rules(&[..])]`. Solved

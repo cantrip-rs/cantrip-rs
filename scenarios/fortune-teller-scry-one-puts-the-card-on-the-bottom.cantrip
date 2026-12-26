@@ -1,0 +1,43 @@
+# "Visit — Scry 1" (CR 701.22a): on a 6, the other lit number, Bot1 looks at the Swamp and puts it on the bottom of the library,
+# so the Mountain is the top card afterwards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Island
+Island
+Island
+Island
+Fortune Teller
+Forest
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+6
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 6
+? Stack = Fortune Teller
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Swamp)
+? Bot1.Library.Top = Mountain
+
+[Expect]
+Turn = 3
+Bot1.Library.Top = Mountain

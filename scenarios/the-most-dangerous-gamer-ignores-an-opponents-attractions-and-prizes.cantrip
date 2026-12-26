@@ -1,0 +1,43 @@
+# "Whenever YOU open an Attraction" and "whenever YOU claim the prize": Bot1 has no Attraction deck, so entering opens
+# nothing. Bot2 opens Pick-a-Beeble on turn 2 and on turn 4 claims its prize with a 6, opening Information Booth: the Gamer
+# stays 2/2 and destroys nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+The Most Dangerous Gamer
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Pick-a-Beeble
+Information Booth
+Island x20
+
+[Dice]
+2; 6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Most Dangerous Gamer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Deadbeat Attendant.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Junkyard = Pick-a-Beeble
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.The Most Dangerous Gamer.Power = 2
+Bot2.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Treasure Token; Treasure Token; Treasure Token; Information Booth
