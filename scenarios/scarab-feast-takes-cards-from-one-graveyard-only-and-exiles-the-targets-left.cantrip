@@ -1,0 +1,47 @@
+# Scarab Feast: "from a single graveyard" (CR 404.1). A card of Bot1's and one of Bot2's together are refused; two of Bot1's
+# own are taken. In response a second Scarab Feast exiles one of the two, and the first still exiles the other (CR 608.2b).
+# Bot2's Lightning Bolt stays.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Shock
+Scarab Feast
+Scarab Feast
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Scarab Feast.Cast
+! Bot1.Target(Bot1.Graveyard.Shock; Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Shock; Bot1.Graveyard.Black Lotus)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Scarab Feast.Cast
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Exile = Black Lotus
+? Bot1.Graveyard = Scarab Feast; Shock
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Black Lotus; Shock
+Bot1.Graveyard = Scarab Feast; Scarab Feast
+Bot2.Graveyard = Lightning Bolt
