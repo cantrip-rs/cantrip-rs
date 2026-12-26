@@ -1,0 +1,122 @@
+# Crashing Centaur {4}{G}{G}, 3/4: "{G}, Discard a card: This creature gains trample until end of turn" (CR 602.2, 611.2a).
+# Threshold (CR 207.2c) makes it 5/6 on turn 7. On turn 9 Bot1 pays {G} and discards the newest card; the Centaur attacks, Bot2's
+# Llanowar Elves (1/1) blocks, and the 4 damage left over tramples through (CR 702.19b): Bot2 goes 20 -> 16.
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Opt
+Crashing Centaur
+Forest
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Island
+Forest
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Crashing Centaur.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crashing Centaur.Power = 5
+? Bot1.Battlefield.Crashing Centaur.Toughness = 6
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Crashing Centaur.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 8
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Crashing Centaur > Bot2)
+Bot2.Block(Llanowar Elves > Crashing Centaur)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16

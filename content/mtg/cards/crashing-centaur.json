@@ -1,0 +1,8 @@
+{
+  "name": "Crashing Centaur",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Centaur",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{G}, Discard a card: This creature gains trample until end of turn.\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and has shroud. (It can't be the target of spells or abilities.)"
+}
