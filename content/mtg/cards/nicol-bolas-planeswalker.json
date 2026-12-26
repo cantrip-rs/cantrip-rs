@@ -1,0 +1,7 @@
+{
+  "name": "Nicol Bolas, Planeswalker",
+  "manaCost": "{4}{U}{B}{B}{R}",
+  "type": "Legendary Planeswalker — Bolas",
+  "loyalty": 5,
+  "oracleText": "+3: Destroy target noncreature permanent.\n−2: Gain control of target creature.\n−9: Nicol Bolas deals 7 damage to target player or planeswalker. That player or that planeswalker's controller discards seven cards, then sacrifices seven permanents of their choice."
+}

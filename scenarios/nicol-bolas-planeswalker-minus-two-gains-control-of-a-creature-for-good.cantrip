@@ -1,0 +1,30 @@
+# -2 on turn 1: Bot1 gains control of Bot2's Hill Giant with no duration (CR 611.2a), and attacks with it on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nicol Bolas, Planeswalker
+Swamp x30
+
+[Bot2 Deck]
+Hill Giant
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Nicol Bolas, Planeswalker.Cast(Ability: Without paying)
+Bot1.Battlefield.Nicol Bolas, Planeswalker.Activate(Bot2.Battlefield.Hill Giant; Ability: Gain control)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Nicol Bolas, Planeswalker.Counters.Loyalty = 3
+Bot2.Life = 17
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant = (absent)
