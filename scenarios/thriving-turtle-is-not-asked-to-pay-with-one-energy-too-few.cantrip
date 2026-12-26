@@ -1,0 +1,58 @@
+# Thriving Turtle (0/3) enters with two energy, and on turn 3 Decoction Module gives one more for Memnite (3). It attacks and
+# Bot1 pays {E}{E}: the +1/+1 counter makes it 1/4, and energy is 1. The counter is still there on turn 5, when it attacks
+# again: 1 energy is one too few, so the payment is not offered, there is no second counter, and the energy is kept (CR 118.3,
+# 118.12). Bot2 takes 1 twice.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Thriving Turtle
+Decoction Module
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thriving Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Decoction Module.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thriving Turtle)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Energy = 1
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Thriving Turtle.Power = 1
+Bot1.Attack(Thriving Turtle)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Energy = 1
+Bot1.Battlefield.Thriving Turtle.Power = 1
+Bot1.Battlefield.Thriving Turtle.Toughness = 4
