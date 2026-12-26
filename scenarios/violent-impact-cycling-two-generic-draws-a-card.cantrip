@@ -1,0 +1,31 @@
+# Violent Impact cycling {2}: Mountain alone is short (Mox Ruby still in hand); Mox Ruby pays the second mana and Violent Impact is discarded for one card. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Violent Impact
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Violent Impact.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Violent Impact.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Violent Impact
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Violent Impact
+Bot1.Battlefield = Mountain; Mox Ruby
+Bot1.Hand.Count = 5

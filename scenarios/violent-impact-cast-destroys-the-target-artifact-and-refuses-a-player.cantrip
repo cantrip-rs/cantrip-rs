@@ -1,0 +1,32 @@
+# Violent Impact {3}{R}: "Destroy target artifact or land." Mountain and three Moxen pay the four mana; a player is refused as the target; Mox Sapphire, an artifact, is destroyed.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Violent Impact
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Violent Impact.Cast(Bot2)
+Bot1.Hand.Violent Impact.Cast(Bot1.Battlefield.Mox Sapphire)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Violent Impact; Mox Sapphire
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Pearl
+Bot1.Hand.Count = 2

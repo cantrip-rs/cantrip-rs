@@ -1,0 +1,6 @@
+{
+  "name": "Violent Impact",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact or land.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
