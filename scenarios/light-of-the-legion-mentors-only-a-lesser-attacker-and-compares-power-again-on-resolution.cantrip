@@ -1,0 +1,69 @@
+# Mentor (CR 702.134a): "put a +1/+1 counter on target attacking creature with lesser power." On turn 9 Light of the Legion (5/5) attacks
+# with Phyrexian Hulk (5/4), Memnite and Ornithopter (0/2). The Phyrexian Hulk has the same power, not a lesser one, and is refused as the
+# target; Memnite is chosen. In response Colossal Might makes Memnite a 5/3, whose power is not less than its attacker's, so the target is
+# illegal when the ability resolves (CR 608.2b) and Memnite gets no counter. On turn 11 the two attack again, Memnite has its printed
+# power, and it gets one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Light of the Legion
+Phyrexian Hulk
+Mox Emerald
+Memnite
+Ornithopter
+Mox Ruby
+Colossal Might
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Life]
+Bot2: 100
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Light of the Legion.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Hulk.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Light of the Legion > Bot2; Phyrexian Hulk > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+! Bot1.Target(Phyrexian Hulk)
+Bot1.Target(Memnite)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Colossal Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+? Stack.Count = 0
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Light of the Legion > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Phyrexian Hulk.Counters.PlusOnePlusOne = (absent)

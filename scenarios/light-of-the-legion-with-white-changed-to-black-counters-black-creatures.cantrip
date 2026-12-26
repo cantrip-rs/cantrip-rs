@@ -1,0 +1,56 @@
+# Light of the Legion: "white" is a color word in its text (CR 612.2). Sleight of Mind makes it "each black creature you control" on turn
+# 5, and Murder kills the Light on turn 9. Bot1's Vampire Hexmage, a black creature, gets the counter and its white Savannah Lions gets
+# none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Light of the Legion
+Black Lotus
+Vampire Hexmage
+Mox Pearl
+Savannah Lions
+Mox Sapphire
+Sleight of Mind
+Black Lotus
+Murder
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Light of the Legion.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Light of the Legion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Black)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Light of the Legion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Hexmage.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Turn = 9
