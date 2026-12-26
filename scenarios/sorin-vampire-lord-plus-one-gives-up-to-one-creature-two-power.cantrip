@@ -1,0 +1,38 @@
+# Sorin, Vampire Lord's +1: up to one target creature gets +2/+0 until end of turn. Turn 1 no target; turn 3 Memnite is a 3/1, turn 4 a 1/1 again.
+
+[Bot1 Deck]
+Black Lotus x2
+Sorin, Vampire Lord
+Memnite
+Plains x3
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin, Vampire Lord.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Vampire Lord.Activate(Ability: Up to one target creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Sorin, Vampire Lord.Counters.Loyalty = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sorin, Vampire Lord.Activate(Bot1.Battlefield.Memnite; Ability: Up to one target creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Sorin, Vampire Lord.Counters.Loyalty = 6
