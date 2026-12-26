@@ -1,0 +1,8 @@
+{
+  "name": "Thriving Turtle",
+  "manaCost": "{U}",
+  "type": "Creature — Turtle",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it."
+}
