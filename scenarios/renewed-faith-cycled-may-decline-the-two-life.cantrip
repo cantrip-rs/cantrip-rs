@@ -1,0 +1,30 @@
+# Renewed Faith: "you may gain 2 life" as it is cycled. Bot1 declines, stays at 20, and still draws from the cycling ability.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Renewed Faith
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Renewed Faith.Activate
+? Bot1.Hand.Count = 4
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Renewed Faith
