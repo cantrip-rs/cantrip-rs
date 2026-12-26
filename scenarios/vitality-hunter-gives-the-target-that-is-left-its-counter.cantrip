@@ -1,0 +1,59 @@
+# Vitality Hunter's trigger (X = 2) chooses Memnite and Ornithopter. Memnite is returned to hand with Unsummon in response,
+# and is cast again: it is another object and gets no counter, and Ornithopter gets its one (CR 608.2b, 400.7).
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Vitality Hunter
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Memnite
+Ornithopter
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vitality Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Vitality Hunter.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.Lifelink = (absent)
+Bot1.Battlefield.Ornithopter.Counters.Lifelink = 1
