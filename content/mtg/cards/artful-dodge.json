@@ -1,0 +1,6 @@
+{
+  "name": "Artful Dodge",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Target creature can't be blocked this turn.\nFlashback {U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
