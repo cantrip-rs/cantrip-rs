@@ -1,0 +1,23 @@
+# Dragon's Eye Savants with only a red card and lands in hand: the cost of revealing a blue card can't be paid.
+
+[Bot1 Deck]
+Black Lotus
+Dragon's Eye Savants
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Dragon's Eye Savants.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Cost: short)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..FaceDownName = Dragon's Eye Savants
