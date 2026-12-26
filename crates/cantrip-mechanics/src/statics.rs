@@ -808,6 +808,23 @@ pub fn power_and_toughness_are_cards_in_your_hand(q: &dyn LayerQuery, source: Ob
     chars.toughness = Some(cards);
 }
 
+/// "This token's power and toughness are each equal to the number of [kind] counters on [the permanent that made it]" (CR 604.3, 613.4a),
+/// `KIND` being the counter's place in `CounterKind::ALL`: on the permanent that made this token, or the token this is a copy of, and on
+/// no other (CR 201.5a), counted as it stands. A merged permanent has this ability from whichever component is that token (CR 702.140e),
+/// whose values say the name. Once that permanent has left the battlefield it has no counters (the rulings on both). The Ooze of Gutter
+/// Grime (slime) and the Saproling of Saproling Burst (fade) print it.
+pub fn power_and_toughness_are_the_counters_on_the_one_that_made_it<const KIND: usize>(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let state = q.state();
+    let counters = state
+        .obj(source)
+        .copy
+        .and_then(|values| values.source_named().or_else(|| state.merged_sources(&values).iter().find_map(|below| below.source_named())))
+        .filter(|maker| state.battlefield().contains(maker))
+        .map_or(0, |maker| state.obj(maker).counters(CounterKind::ALL[KIND]) as i32);
+    chars.power = Some(counters);
+    chars.toughness = Some(counters);
+}
+
 /// "... has flying" (CR 702.9, layer 6) as a static ability's `StaticDef::apply`. Dragon's Rage Channeler's delirium and Iron
 /// Man Armor's equipped creature print it.
 pub fn have_flying(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {

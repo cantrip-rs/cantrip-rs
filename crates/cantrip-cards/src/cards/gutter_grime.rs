@@ -1,22 +1,7 @@
 use cantrip_api::*;
+use cantrip_mechanics::statics::power_and_toughness_are_the_counters_on_the_one_that_made_it;
 use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
-
-/// "This token's power and toughness are each equal to the number of slime counters on Gutter Grime." (CR 604.3, 613.4a): on the Gutter
-/// Grime that made this token, or the token this is a copy of, and on no other (CR 201.5a), counted as it stands. A merged permanent
-/// has this ability from whichever component is the Ooze (CR 702.140e), whose values say the name. Once that one has
-/// left the battlefield it has no counters (the 2011-09-22 ruling).
-fn power_and_toughness_are_the_slime_counters_on_gutter_grime(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let state = q.state();
-    let slime = state
-        .obj(source)
-        .copy
-        .and_then(|values| values.source_named().or_else(|| state.merged_sources(&values).iter().find_map(|below| below.source_named())))
-        .filter(|grime| state.battlefield().contains(grime))
-        .map_or(0, |grime| state.obj(grime).counters(CounterKind::Slime) as i32);
-    chars.power = Some(slime);
-    chars.toughness = Some(slime);
-}
 
 /// The green Ooze creature token (CR 111.4), its power and toughness counted on the Gutter Grime that makes it.
 pub static OOZE: CardDef = CardDef {
@@ -26,7 +11,7 @@ pub static OOZE: CardDef = CardDef {
     toughness: Some(0),
     statics: &[characteristic_defining(
         Layer::PtDefine,
-        power_and_toughness_are_the_slime_counters_on_gutter_grime,
+        power_and_toughness_are_the_counters_on_the_one_that_made_it::<{ CounterKind::Slime as usize }>,
         "This token's power and toughness are each equal to the number of slime counters on Gutter Grime.",
     )
     .lost_pt(0, 0)],
