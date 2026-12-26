@@ -1,0 +1,56 @@
+# Lashknife Barrier: "When this enchantment enters, draw a card." Bot1 casts it on turn 5 with three lands. Its hand is
+# 5 after the cast; the enters trigger draws the Island on top of its library, so the hand is 6 once the trigger resolves.
+
+[Bot1 Deck]
+Plains
+Mountain
+Mountain
+Lashknife Barrier
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lashknife Barrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+
+[Expect]
+Turn = 5
+Result = InProgress
+Bot1.Life = 20
+Bot1.Hand.Count = 6
