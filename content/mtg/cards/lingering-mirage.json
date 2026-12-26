@@ -1,0 +1,6 @@
+{
+  "name": "Lingering Mirage",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land is an Island.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

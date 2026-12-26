@@ -1,0 +1,33 @@
+# Lingering Mirage's "Enchanted land is an Island" (CR 305.7, 613.1d) makes Bot1's Forest an Island, so it taps for {U} and not {G}.
+# The Aura draws no card (compare Spreading Seas), so the hand is one card smaller than with a draw.
+
+[Bot1 Deck]
+Island
+Forest
+Lingering Mirage
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lingering Mirage.Cast(Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Subtypes = Island
+! Bot1.Battlefield.Forest.Activate(Ability: Add {G})
+Bot1.Battlefield.Forest.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Lingering Mirage.AttachedTo = Forest
+Bot1.Battlefield.Forest.Subtypes = Island
