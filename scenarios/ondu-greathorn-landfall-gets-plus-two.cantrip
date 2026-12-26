@@ -1,0 +1,31 @@
+# Ondu Greathorn, {3}{W}, 2/3 with first strike: landfall gives it +2/+2 until end of turn (CR 611.2a, 702.7). Bot1 casts it with Black Lotus for white and Mox Ruby, plays a Plains, and it is 4/5 with first strike.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Ondu Greathorn
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ondu Greathorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ondu Greathorn.Power = 4
+Bot1.Battlefield.Ondu Greathorn.Toughness = 5
+Bot1.Battlefield.Ondu Greathorn.Keywords = FirstStrike

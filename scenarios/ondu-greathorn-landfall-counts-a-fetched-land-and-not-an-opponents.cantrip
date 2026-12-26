@@ -1,0 +1,45 @@
+# Ondu Greathorn: a land you control entering for any reason triggers landfall, played or put onto the battlefield by an effect
+# (CR 603.2). Turn 1: Bot1 plays Evolving Wilds and then fetches a basic Island with it. The bonus adds up and is gone on turn
+# 2 (CR 514.2). Bot2's own Island on turn 2 puts nothing on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ondu Greathorn
+Evolving Wilds
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ondu Greathorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ondu Greathorn.Power = 4
+? Bot1.Battlefield.Ondu Greathorn.Toughness = 5
+? Bot1.Battlefield.Ondu Greathorn.Keywords = FirstStrike
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ondu Greathorn.Power = 6
+? Bot1.Battlefield.Ondu Greathorn.Toughness = 7
+? Bot1.Battlefield.Ondu Greathorn.Keywords = FirstStrike
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ondu Greathorn.Power = 2
+? Bot1.Battlefield.Ondu Greathorn.Toughness = 3
+? Bot1.Battlefield.Ondu Greathorn.Keywords = FirstStrike
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Ondu Greathorn.Power = 2
+? Bot1.Battlefield.Ondu Greathorn.Toughness = 3
+? Bot1.Battlefield.Ondu Greathorn.Keywords = FirstStrike
