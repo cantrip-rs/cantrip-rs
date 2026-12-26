@@ -1,0 +1,27 @@
+# Ancient Grudge, {1}{R}, flashback {G}: with one green mana it can't be cast from hand, where only the mana cost pays for it (CR 702.34a).
+# Lion's Eye Diamond then discards it, and the same green mana casts it from the graveyard: Bot1's own Mox Emerald is destroyed, and the
+# three black mana are left.
+
+[Bot1 Deck]
+Ancient Grudge
+Lion's Eye Diamond
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Ancient Grudge.Cast(Bot1.Battlefield.Mox Emerald; Mana: short)
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Black)
+Bot1.Graveyard.Ancient Grudge.Cast(Bot1.Battlefield.Mox Emerald; Ability: Flashback)
+? Bot1.Mana = {B}{B}{B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Ancient Grudge
+Bot1.Battlefield.Count = 0
