@@ -1,0 +1,51 @@
+# Sarkhan, the Dragonspeaker's +1: until end of turn he is a legendary 4/4 red Dragon creature with flying, indestructible and haste and no
+# planeswalker (CR 205.1a), so Lightning Bolt marks 3 damage and takes no loyalty. He attacks Bot2 for 4 at once. On turn 2 he is a
+# planeswalker again, with 5 loyalty.
+
+[Bot1 Deck]
+Black Lotus x2
+Sarkhan, the Dragonspeaker
+Mox Ruby
+Lightning Bolt
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarkhan, the Dragonspeaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Activate(Ability: becomes a legendary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sarkhan, the Dragonspeaker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker.Damage = 3
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker.Counters.Loyalty = 5
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker.Types = Creature
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker.Supertypes = Legendary
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker.Subtypes = Dragon
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker.Colors = Red
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker.Power = 4
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker.Toughness = 4
+? Bot1.Battlefield.Sarkhan, the Dragonspeaker.Keywords = Flying; Haste; Indestructible
+Bot1.Attack(Sarkhan, the Dragonspeaker > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Types = Planeswalker
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Subtypes = Sarkhan
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Keywords = (absent)
+Bot1.Battlefield.Sarkhan, the Dragonspeaker.Counters.Loyalty = 5
