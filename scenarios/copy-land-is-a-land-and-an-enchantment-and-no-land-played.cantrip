@@ -1,0 +1,52 @@
+# Copy Land enters as a copy of Bot2's Seat of the Synod, except it's an enchantment in addition to its other types (CR
+# 707.9b): Bot1 has played a land this turn and has the new one all the same, and it taps for {U}. The exception is
+# copiable: Copy Enchantment may enter as a copy of it, and is a land too.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Memnite
+Copy Land
+Copy Enchantment
+Forest
+Island x25
+
+[Bot2 Deck]
+Seat of the Synod
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Seat of the Synod.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Copy Land.Cast
+Bot1.Accept
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Seat of the Synod)
+? Bot1.Battlefield.Seat of the Synod.Types = Artifact; Land; Enchantment
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Copy Enchantment.Cast
+Bot1.Accept
+? Bot1.Battlefield.Seat of the Synod#2.Types = Artifact; Land; Enchantment
+Bot1.Battlefield.Seat of the Synod#1.Activate
+
+[Expect]
+Turn = 3
+Bot1.Mana = {U}
+Bot1.Battlefield.Count = 10

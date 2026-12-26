@@ -1,0 +1,52 @@
+# As a copy of Bot1's own Forest, Copy Land has the basic land type and so the ability to add {G} (CR 305.6), and is basic
+# and an enchantment. "Enters with" abilities of what is copied work too, as Temple of Mystery's "enters tapped" shows for
+# the second Copy Land (the ruling).
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Forest
+Copy Land x2
+Island x25
+
+[Bot2 Deck]
+Temple of Mystery
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Temple of Mystery.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Copy Land.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Forest)
+? Bot1.Battlefield.Forest#2.Types = Land; Enchantment
+? Bot1.Battlefield.Forest#2.Supertypes = Basic
+? Bot1.Battlefield.Forest#2.Tapped = false
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Copy Land.Cast
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Temple of Mystery)
+[Bot1.Main2]
+? Bot1.Battlefield.Temple of Mystery.Types = Land; Enchantment
+? Bot1.Battlefield.Temple of Mystery.Tapped = true
+Bot1.Battlefield.Forest#2.Activate
+
+[Expect]
+Turn = 3
+Bot1.Mana = {G}
