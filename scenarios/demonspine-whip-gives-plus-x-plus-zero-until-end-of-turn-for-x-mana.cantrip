@@ -1,0 +1,67 @@
+# Demonspine Whip ({B}{R}, Equip {1}, {X}: equipped creature gets +X/+0 until end of turn). Turn 1: with nothing equipped, X=1
+# does nothing, also after the Whip is attached to Memnite. Then X=2 makes Memnite 3/1. Turn 3: the pump is over (CR 514.2), and
+# Memnite is 1/1 again. Bot2 then destroys the Whip with X=1 on the stack: Memnite, equipped as it left, still becomes 2/1
+# (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Demonspine Whip
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Demonspine Whip.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Demonspine Whip.Activate(Ability: Equipped creature gets; X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Demonspine Whip.Activate(Bot1.Battlefield.Memnite; Ability: Equip {1})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Demonspine Whip.Activate(Ability: Equipped creature gets; X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Demonspine Whip.Activate(Ability: Equipped creature gets; X: 1)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Demonspine Whip)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Memnite; Plains
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
