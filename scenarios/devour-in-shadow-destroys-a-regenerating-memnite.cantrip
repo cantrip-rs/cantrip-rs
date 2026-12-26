@@ -1,0 +1,40 @@
+# Devour in Shadow: "It can't be regenerated" (CR 701.19c). Bot2 answers with Welding Jar, which gives Memnite a regeneration
+# shield; Memnite is destroyed all the same, and Bot1 loses 1 life, its toughness.
+
+[Bot1 Deck]
+Mox Jet x2
+Devour in Shadow
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Memnite
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devour in Shadow.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite; Welding Jar
+Bot1.Life = 19

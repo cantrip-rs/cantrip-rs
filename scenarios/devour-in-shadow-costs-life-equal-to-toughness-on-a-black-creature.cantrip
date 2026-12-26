@@ -1,0 +1,43 @@
+# Devour in Shadow costs Bot1 life equal to the destroyed creature's toughness (CR 608.2h). Bot2's black Dark Confidant is 2/1: a legal
+# target, destroyed, and Bot1 loses 1 (19), not its power 2 (18).
+
+[Bot1 Deck]
+Mox Jet x2
+Devour in Shadow
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Dark Confidant
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devour in Shadow.Cast(Bot2.Battlefield.Dark Confidant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot2.Battlefield.Dark Confidant = (absent)

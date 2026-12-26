@@ -1,0 +1,6 @@
+{
+  "name": "Devour in Shadow",
+  "manaCost": "{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature. It can't be regenerated. You lose life equal to that creature's toughness."
+}

@@ -1,0 +1,48 @@
+# Devour in Shadow ({B}{B}, paid by two Mox Jets): destroys Bot2's Hill Giant (toughness 3) and Bot1 loses 3 life, the toughness read
+# as the creature last existed (CR 608.2h). It can't be regenerated (CR 701.19c).
+
+[Bot1 Deck]
+Mox Jet x2
+Devour in Shadow
+Island x5
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x5
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devour in Shadow.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot2.Battlefield.Hill Giant = (absent)
