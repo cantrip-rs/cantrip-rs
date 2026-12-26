@@ -1,0 +1,41 @@
+# Cragplate Baloth {5}{G}{G} with ten mana but two green, and its kicker is {2}{G}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, it enters with no counters, a 6/6.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire x2
+Mox Emerald x2
+Cragplate Baloth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Cragplate Baloth.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Cragplate Baloth.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Cragplate Baloth.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Cragplate Baloth.Power = 6
+Bot1.Battlefield.Cragplate Baloth.Toughness = 6
+Bot1.Battlefield.Cragplate Baloth.Keywords = CantBeCountered; Haste; Hexproof
