@@ -1,0 +1,32 @@
+# Fateful End: 3 damage to Bot2 (20 to 17), paid by the Lotus's three red; scry 1 keeps Forest on top.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Fateful End
+Island x4
+Forest
+Mountain
+Plains
+Ornithopter
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fateful End.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Library.Top = Forest
