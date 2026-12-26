@@ -1,0 +1,38 @@
+# Heroic is only for a spell its controller casts: Bot2's Giant Growth on Chorus of the Tides makes it 6/5 until end of turn, with
+# no trigger and no scry (CR 603.2).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Chorus of the Tides
+Island x4
+Mountain
+Swamp
+Island x11
+
+[Bot2 Deck]
+Forest
+Giant Growth
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chorus of the Tides.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Chorus of the Tides)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Chorus of the Tides.Power = 6
+Bot1.Library.Top = Mountain

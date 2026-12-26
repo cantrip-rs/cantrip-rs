@@ -1,0 +1,46 @@
+# Chorus of the Tides (flying) is cast on turn 1 with Black Lotus's blue and an Island. Heroic: Giant Growth targets it on turn 3, so its trigger scries 1 and keeps Mountain on top; the 3/2 is 6/5 until end of turn (CR 702.9a, 603.2, 601.2c, 701.22a).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Chorus of the Tides
+Forest
+Giant Growth
+Island
+Island
+Plains
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chorus of the Tides.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Chorus of the Tides)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Chorus of the Tides.Keywords = Flying
+Bot1.Battlefield.Chorus of the Tides.Power = 6
+Bot1.Library.Top = Mountain

@@ -1,0 +1,51 @@
+# Heroic is only for a spell that targets Chorus of the Tides. Giant Growth on Bot2's Grizzly Bears makes no scry: Chorus stays 3/2 and Mountain is still the next card (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Chorus of the Tides
+Forest
+Giant Growth
+Island
+Island
+Plains
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chorus of the Tides.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Chorus of the Tides.Power = 3
+Bot2.Battlefield.Grizzly Bears.Power = 5
+Bot1.Library.Top = Mountain
