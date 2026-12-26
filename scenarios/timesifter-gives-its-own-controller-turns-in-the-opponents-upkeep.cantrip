@@ -1,0 +1,58 @@
+# "Takes an extra turn after this one": in the upkeep of Bot2's turn 2 Bot1 exiles Hill Giant and Bot2 Memnite, so
+# turn 3 is an extra turn of Bot1's; in its upkeep the ability triggers again and Bot2, with Time Stretch against
+# Ornithopter, gets turn 4. Bot2 destroys Timesifter with Disenchant, and turn 5 is Bot1's in the usual order: each
+# time it was one extra turn.
+
+[Bot1 Deck]
+Black Lotus x2
+Timesifter
+Island x4
+Hill Giant
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Swamp x4
+Memnite
+Swamp
+Time Stretch
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Timesifter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Exile = Hill Giant; Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Hill Giant; Memnite; Ornithopter; Time Stretch
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Timesifter)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot1

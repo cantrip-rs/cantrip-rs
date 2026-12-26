@@ -1,0 +1,37 @@
+# In the upkeep of turn 2 each player exiles the last card of their library, an Island and two Memnites: all three tie at
+# mana value 0. They repeat the process, nobody exiles a card, and nobody takes an extra turn: turn 3 is Bot3's, as usual.
+
+[Bot1 Deck]
+Black Lotus x2
+Timesifter
+Island x6
+
+[Bot2 Deck]
+Swamp x7
+Memnite
+
+[Bot3 Deck]
+Swamp x7
+Memnite
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Timesifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Upkeep]
+? Bot1.Library.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Exile.Count = 3
+? Stack.Count = 0
+[T3 Bot3.Upkeep]
+
+[Expect]
+Turn = 3
+ActivePlayer = Bot3

@@ -1,0 +1,53 @@
+# Timesifter: "At the beginning of each upkeep, each player exiles the top card of their library. The player who
+# exiled the card with the greatest mana value takes an extra turn after this one. If two or more players' cards are
+# tied for greatest, the tied players repeat this process until the tie is broken." In turn 2 Bot3's Grizzly Bears
+# beats two lands (mana value 0): turn 3 is Bot3's. There Bot1 and Bot2 both exile a Grizzly Bears and Bot3 a Swamp,
+# so only Bot1 and Bot2 go on, Memnite against Hill Giant, and turn 4 is Bot2's.
+
+[Bot1 Deck]
+Black Lotus x2
+Timesifter
+Island x5
+Island
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Swamp x7
+Swamp
+Swamp
+Grizzly Bears
+Hill Giant
+Swamp x20
+
+[Bot3 Deck]
+Swamp x7
+Grizzly Bears
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Timesifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Exile = Grizzly Bears; Island; Swamp
+[T3 Bot3.Upkeep]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 8
+? Bot3.Library.Count = 19
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot2
