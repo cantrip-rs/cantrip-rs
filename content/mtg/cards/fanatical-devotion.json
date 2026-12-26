@@ -1,0 +1,6 @@
+{
+  "name": "Fanatical Devotion",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice a creature: Regenerate target creature."
+}
