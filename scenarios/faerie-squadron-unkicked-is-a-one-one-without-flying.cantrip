@@ -1,0 +1,35 @@
+# Faerie Squadron {U} with five mana but one blue, and its kicker is {3}{U}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, it enters with no counters, a 1/1 without flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Faerie Squadron
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faerie Squadron.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Faerie Squadron.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {W}{W}{W}{W}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Faerie Squadron.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Faerie Squadron.Power = 1
+Bot1.Battlefield.Faerie Squadron.Toughness = 1
+Bot1.Battlefield.Faerie Squadron.Keywords = (absent)
