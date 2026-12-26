@@ -1,0 +1,41 @@
+# Thornado cycling {1}{G}: on turn one Mox Pearl and Plains make WW, which is refused (Mana: short) because the cost needs green; on turn three Forest pays the green and Mox Pearl the generic, and Thornado is discarded for one card. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Thornado
+Forest
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Thornado.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thornado.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Thornado
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Thornado
+Bot1.Battlefield = Mox Pearl; Plains; Forest
+Bot1.Hand.Count = 5

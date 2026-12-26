@@ -1,0 +1,6 @@
+{
+  "name": "Thornado",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with flying.\nCycling {1}{G} ({1}{G}, Discard this card: Draw a card.)"
+}
