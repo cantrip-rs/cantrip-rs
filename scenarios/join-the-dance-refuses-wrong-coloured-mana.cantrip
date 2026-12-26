@@ -1,0 +1,27 @@
+# Join the Dance, {G}{W}: with Mountain and Mox Pearl on the battlefield there are two mana, one white and one red, but no green, so it is not offered
+# (CR 601.2f-h). The Forest stays in hand, so no green source is on the battlefield. Join the Dance stays in hand.
+
+[Bot1 Deck]
+Join the Dance
+Forest
+Mox Pearl
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Join the Dance.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Pearl

@@ -1,0 +1,28 @@
+# Join the Dance, {G}{W} sorcery: cast from hand on turn 1 for exactly two mana (Forest for the green, Mox Pearl for the white), creates two 1/1 white
+# Human creature tokens (CR 111.1). Join the Dance goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Join the Dance
+Forest
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Join the Dance.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Join the Dance
+Bot1.Battlefield = Forest; Mox Pearl; Human Token; Human Token
+Bot1.Battlefield.Human Token#2.Power = 1
+Bot1.Battlefield.Human Token#2.Toughness = 1
+Bot1.Battlefield.Human Token#2.Colors = White
+Bot1.Battlefield.Human Token#2.Subtypes = Human
