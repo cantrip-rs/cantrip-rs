@@ -1,0 +1,8 @@
+{
+  "name": "Drannith Healer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cycle another card, you gain 1 life.\nCycling {1} ({1}, Discard this card: Draw a card.)"
+}

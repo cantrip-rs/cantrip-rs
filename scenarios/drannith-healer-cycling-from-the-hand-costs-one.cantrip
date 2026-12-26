@@ -1,0 +1,28 @@
+# Drannith Healer's cycling {1} (CR 702.29a): refused with no land. One Plains pays it exactly, the card goes to the graveyard, one card is drawn,
+# and no life is gained because the Healer is not on the battlefield to see its own cycling. Casting it with one Plains is refused.
+
+[Bot1 Deck]
+Plains
+Drannith Healer
+Plains x20
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+! Bot1.Hand.Drannith Healer.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Drannith Healer.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Drannith Healer.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Drannith Healer
+Bot1.Hand.Count = 6

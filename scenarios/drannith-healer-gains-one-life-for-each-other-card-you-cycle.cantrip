@@ -1,0 +1,40 @@
+# Drannith Healer gains 1 life when its controller cycles Pursue Glory (CR 702.29c): the Healer is cast on turn 3 with both
+# Plains, and on turn 5 Pursue Glory's cycling {2} is paid from two of three Plains, the pool ends empty, and the Healer's
+# trigger takes Bot1 from 20 to 21. Cycling the card itself would not trigger "another card", so only Pursue Glory is cycled
+# here.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Drannith Healer
+Pursue Glory
+Plains x20
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Drannith Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pursue Glory.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard = Pursue Glory
+Bot1.Battlefield.Drannith Healer.Power = 2
