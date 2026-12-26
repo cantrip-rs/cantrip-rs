@@ -1,0 +1,53 @@
+# Inferno Jet: "target opponent or planeswalker". Bot2's Memnite, a creature, is refused. The 6 damage takes all 4 loyalty of
+# Bot2's Teferi, Time Raveler, which is put into its owner's graveyard (CR 120.3c, 704.5i); Bot2's life stays 20.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Mountain
+Inferno Jet
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Teferi, Time Raveler
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Teferi, Time Raveler.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Inferno Jet.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Inferno Jet.Cast(Bot2.Battlefield.Teferi, Time Raveler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Teferi, Time Raveler
+Bot2.Life = 20
+Bot2.Battlefield.Count = 4

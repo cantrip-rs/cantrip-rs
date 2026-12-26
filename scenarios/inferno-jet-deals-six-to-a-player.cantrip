@@ -1,0 +1,41 @@
+# Inferno Jet (CR 120.3, 115.1): on turn 9 five Mountains are too few for {5}{R}, so the cast is refused; on turn 11 six Mountains pay it and 6 damage takes Bot2 from 20 to 14.
+[Bot1 Deck]
+Mountain
+Inferno Jet
+Mountain x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Inferno Jet.Cast(Bot2; Mana: short)
+[T10 Bot2.Main1]
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Inferno Jet.Cast(Bot1)
+Bot1.Hand.Inferno Jet.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Inferno Jet
