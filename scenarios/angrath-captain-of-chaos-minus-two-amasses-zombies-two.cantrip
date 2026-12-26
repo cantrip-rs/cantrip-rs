@@ -1,0 +1,36 @@
+# -2 creates a black Zombie Army and puts two +1/+1 counters on it; on turn 3 two more go on the same Army. At 1 loyalty
+# the ability is refused (CR 701.47a, 606.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Angrath, Captain of Chaos
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Angrath, Captain of Chaos.Cast
+Bot1.Battlefield.Angrath, Captain of Chaos.Activate(Ability: Amass)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Angrath, Captain of Chaos.Counters.Loyalty = 3
+? Bot1.Battlefield.Zombie Army Token.Power = 2
+? Bot1.Battlefield.Zombie Army Token.Toughness = 2
+? Bot1.Battlefield.Zombie Army Token.Colors = Black
+? Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie
+? Bot1.Battlefield.Zombie Army Token.Keywords = Menace
+[T3 Bot1.Main1]
+Bot1.Battlefield.Angrath, Captain of Chaos.Activate(Ability: Amass)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Angrath, Captain of Chaos.Activate(Ability: Amass; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Angrath, Captain of Chaos.Counters.Loyalty = 1
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Zombie Army Token.Power = 4
+Bot1.Battlefield.Zombie Army Token#2 = (absent)
