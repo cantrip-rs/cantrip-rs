@@ -1,0 +1,6 @@
+{
+  "name": "Necrobite",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gains deathtouch until end of turn. Regenerate it. (The next time that creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)"
+}

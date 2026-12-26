@@ -1,0 +1,49 @@
+# Necrobite on turn 1 gives Grizzly Bears deathtouch. On turn 2 the deathtouch and the unused shield are gone, and
+# Bot2's Fell destroys the Bears.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Grizzly Bears
+Black Lotus
+Necrobite
+Forest x20
+
+[Bot2 Deck]
+Fell
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necrobite.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Deathtouch
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Grizzly Bears; Necrobite; Black Lotus
