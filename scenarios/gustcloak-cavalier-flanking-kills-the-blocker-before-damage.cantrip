@@ -1,0 +1,57 @@
+# Gustcloak Cavalier (2/2, flanking) attacks on turn 3 and Bot2's Llanowar Elves (1/1) blocks. Bot1 declines the attack trigger (no tap) and the
+# becomes-blocked "you may" (the Cavalier stays blocked). Flanking gives the Elves -1/-1, so it dies before combat damage and the Cavalier takes
+# none. Without flanking the Elves would deal 1 and the Cavalier's Damage would be 1.
+
+[Bot1 Deck]
+Gustcloak Cavalier
+Black Lotus
+Mox Pearl x2
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Gustcloak Cavalier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gustcloak Cavalier > Bot2)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Llanowar Elves > Gustcloak Cavalier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Gustcloak Cavalier.Damage = 0
+Bot2.Life = 20

@@ -1,0 +1,55 @@
+# Gustcloak Cavalier attacks Bot2 on turn 5. Bot1 declines the attack trigger (no tap), then Bot2's Ornithopter blocks. Bot1 accepts the
+# becomes-blocked "you may": the Cavalier untaps and leaves combat, so it deals no damage and Bot2 stays at 20 (CR 509.3c, 506.4, 701.26b).
+[Bot1 Deck]
+Gustcloak Cavalier
+Black Lotus
+Mox Pearl x2
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Gustcloak Cavalier.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gustcloak Cavalier > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter > Gustcloak Cavalier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Gustcloak Cavalier.Tapped = false
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Gustcloak Cavalier.Tapped = false

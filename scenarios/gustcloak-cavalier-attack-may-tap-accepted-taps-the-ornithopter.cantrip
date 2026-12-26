@@ -1,0 +1,51 @@
+# Gustcloak Cavalier (2/2, flanking) attacks Bot2 on turn 5. Its attack trigger asks Bot1 whether to tap target creature; Bot1 accepts,
+# and Bot2's Ornithopter, the target chosen over the Cavalier itself, becomes tapped (CR 603.3d, 701.26a). Bot2 declares no block and goes to 18.
+[Bot1 Deck]
+Gustcloak Cavalier
+Black Lotus
+Mox Pearl x2
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Gustcloak Cavalier.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gustcloak Cavalier > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Life = 18
