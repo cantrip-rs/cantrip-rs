@@ -1,0 +1,35 @@
+# Fatigue: "Target player skips their next draw step." With three players Bot1 names Bot3: Bot2 draws in turn 2, Bot3
+# has seven cards in its main phase of turn 3 and draws again in turn 6.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Fatigue
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fatigue.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.DrawStepsToSkip = 1
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+[T3 Bot3.Main1]
+? Bot3.Hand.Count = 7
+? Bot3.DrawStepsToSkip = (absent)
+[T6 Bot3.Main1]
+
+[Expect]
+Turn = 6
+Bot3.Hand.Count = 8

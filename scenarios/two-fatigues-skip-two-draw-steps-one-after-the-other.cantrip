@@ -1,0 +1,37 @@
+# Two effects that each skip the next draw step are used one after the other (CR 614.10a): Bot2 draws nothing in turns
+# 2 and 4 and one card in turn 6.
+
+[Bot1 Deck]
+Island
+Mox Sapphire x3
+Fatigue x2
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Fatigue.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fatigue.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.DrawStepsToSkip = 2
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 7
+[T4 Bot2.Main1]
+? Bot2.Hand.Count = 7
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Hand.Count = 8

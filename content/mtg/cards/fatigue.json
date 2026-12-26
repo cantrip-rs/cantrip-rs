@@ -1,0 +1,6 @@
+{
+  "name": "Fatigue",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player skips their next draw step."
+}
