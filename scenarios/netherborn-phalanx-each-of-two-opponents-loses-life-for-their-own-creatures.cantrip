@@ -1,0 +1,44 @@
+# Netherborn Phalanx with three players: "each opponent loses 1 life for each creature they control". Bot2 has two Memnites and goes
+# to 18, Bot3 has one and goes to 19, and Bot1, with a Memnite and the Phalanx, stays at 20.
+
+[Bot1 Deck]
+Netherborn Phalanx
+Black Lotus
+Black Lotus
+Memnite
+Island x24
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x24
+
+[Bot3 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Netherborn Phalanx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 19
