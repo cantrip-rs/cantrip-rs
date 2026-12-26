@@ -1,0 +1,35 @@
+# Censor counters Lightning Bolt when its controller cannot pay {1} (CR 118.12a, 701.6a): Bot2's only Mountain is tapped for
+# the Bolt, so nothing is left to pay with. Bot1 has two Islands by its turn 3, so Censor's {1}{U} is paid exactly and the pool
+# ends empty.
+
+[Bot1 Deck]
+Island
+Censor
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Censor.Cast(Lightning Bolt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Decline
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Censor
+Bot2.Graveyard = Lightning Bolt
