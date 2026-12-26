@@ -1,0 +1,29 @@
+# Kaya, Orzhov Usurper's -5 is about any player: Bot1, who owns one card in exile, takes 1 and gains 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Kaya, Orzhov Usurper
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kaya, Orzhov Usurper.Cast
+Bot1.Battlefield.Kaya, Orzhov Usurper.Activate(Ability: Exile up to two target cards)
+Bot1.Target(Black Lotus)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Orzhov Usurper.Activate(Ability: Exile up to two target cards)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kaya, Orzhov Usurper.Activate(Bot1; Ability: Kaya deals damage)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Mox Jet

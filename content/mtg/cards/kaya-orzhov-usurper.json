@@ -1,0 +1,7 @@
+{
+  "name": "Kaya, Orzhov Usurper",
+  "manaCost": "{1}{W}{B}",
+  "type": "Legendary Planeswalker — Kaya",
+  "loyalty": 3,
+  "oracleText": "+1: Exile up to two target cards from a single graveyard. You gain 2 life if at least one creature card was exiled this way.\n−1: Exile target nonland permanent with mana value 1 or less.\n−5: Kaya deals damage to target player equal to the number of cards that player owns in exile and you gain that much life."
+}
