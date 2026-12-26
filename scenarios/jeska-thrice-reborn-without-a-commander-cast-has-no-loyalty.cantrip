@@ -1,0 +1,21 @@
+# Jeska, Thrice Reborn cast from the hand in a game without commanders enters with no loyalty counters and is put into the graveyard (CR 704.5i).
+
+[Bot1 Deck]
+Black Lotus
+Jeska, Thrice Reborn
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jeska, Thrice Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Jeska, Thrice Reborn; Black Lotus
+Bot1.Battlefield.Count = 0

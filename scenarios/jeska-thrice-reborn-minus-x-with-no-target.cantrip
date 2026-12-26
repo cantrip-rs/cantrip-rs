@@ -1,0 +1,28 @@
+# Jeska, Thrice Reborn's -X: "up to three targets" may be none. Bot1 pays the 1 loyalty and nothing is dealt damage.
+[Format]
+Commander
+[Bot1 Commander]
+Jeska, Thrice Reborn
+
+[Bot1 Deck]
+Black Lotus
+Mountain x39
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Jeska, Thrice Reborn.Cast
+Bot1.Battlefield.Jeska, Thrice Reborn.Activate(Ability: Jeska deals X; X: 1)
+Bot1.Target()
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 40
+Bot2.Life = 40
+Bot1.Command = Jeska, Thrice Reborn

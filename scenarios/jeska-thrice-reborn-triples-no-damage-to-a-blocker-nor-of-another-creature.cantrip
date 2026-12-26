@@ -1,0 +1,40 @@
+# Jeska, Thrice Reborn: the chosen Savannah Lions deals the blocking Wall of Omens just 2, and the Memnite beside it deals Bot2 1.
+[Format]
+Commander
+[Bot1 Commander]
+Jeska, Thrice Reborn
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Mox Pearl
+Savannah Lions
+Mountain x36
+
+[Bot2 Deck]
+Black Lotus
+Wall of Omens
+Plains x38
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Jeska, Thrice Reborn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wall of Omens.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jeska, Thrice Reborn.Activate(Savannah Lions; Ability: Choose target creature)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2; Memnite > Bot2)
+Bot2.Block(Wall of Omens > Savannah Lions)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 39
+Bot2.Battlefield.Wall of Omens.Damage = 2
