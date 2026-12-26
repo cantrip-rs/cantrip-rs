@@ -1,0 +1,45 @@
+# Sidar Kondo of Jamuraa (2/5) attacks Bot2 on turn 3. Bot2's Birds of Paradise has flying, so it may block: it blocks, takes 2 and dies,
+# and Bot2 takes no damage and stays at 20.
+[Bot1 Deck]
+Sidar Kondo of Jamuraa
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Birds of Paradise
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sidar Kondo of Jamuraa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sidar Kondo of Jamuraa > Bot2)
+Bot2.Block(Birds of Paradise > Sidar Kondo of Jamuraa)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Birds of Paradise = (absent)
+Bot2.Life = 20

@@ -1,0 +1,61 @@
+# Sidar Kondo of Jamuraa's restriction does not stop a ground blocker from blocking an attacker with power greater than 2. Accorder
+# Paladin (3/1) attacks on turn 5, and Bot2's Memnite (1/1, ground) blocks it: the block is legal, Memnite dies and Bot2 takes no damage.
+# A rule that treats 3 as 2 or less would refuse the block and Bot2 would drop to 17.
+[Bot1 Deck]
+Sidar Kondo of Jamuraa
+Black Lotus
+Mox Pearl
+Accorder Paladin
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sidar Kondo of Jamuraa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Accorder Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Accorder Paladin > Bot2)
+Bot2.Block(Memnite > Accorder Paladin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20

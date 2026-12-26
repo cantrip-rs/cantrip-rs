@@ -1,0 +1,51 @@
+# Sidar Kondo of Jamuraa (2/5, flanking) attacks on turn 3. Bot2's Canopy Spider (1/3, reach, no flying) may block a power-2 attacker
+# because of reach. Flanking gives the Spider -1/-1, so it is 0/2: Kondo's 2 damage kills it and the Spider deals nothing (Kondo Damage 0).
+# A refused block would let the 2 damage through and Bot2 would drop to 18.
+[Bot1 Deck]
+Sidar Kondo of Jamuraa
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Canopy Spider
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sidar Kondo of Jamuraa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Canopy Spider.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sidar Kondo of Jamuraa > Bot2)
+Bot2.Block(Canopy Spider > Sidar Kondo of Jamuraa)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Canopy Spider = (absent)
+Bot1.Battlefield.Sidar Kondo of Jamuraa.Damage = 0
+Bot2.Life = 20
