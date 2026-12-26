@@ -1,0 +1,6 @@
+{
+  "name": "Flaming Gambit",
+  "manaCost": "{X}{R}",
+  "type": "Instant",
+  "oracleText": "Flaming Gambit deals X damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have Flaming Gambit deal that damage to it instead.\nFlashback {X}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

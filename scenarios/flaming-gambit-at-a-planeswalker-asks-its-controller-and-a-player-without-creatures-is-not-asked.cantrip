@@ -1,0 +1,61 @@
+# Flaming Gambit may target Bot2's Jace, the Mind Sculptor (loyalty 3). While Bot2 has no creature nobody is asked, though
+# Bot1 has an Ornithopter, and Jace is dealt 1. With a Memnite out, Jace's controller has the flashback's 1 damage dealt
+# to it instead: it dies and Jace stays at 2.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Flaming Gambit
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Jace, the Mind Sculptor
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flaming Gambit.Cast(Bot2.Battlefield.Jace, the Mind Sculptor; X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Accept
+! Bot1.Accept
+? Bot2.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Flaming Gambit.Cast(Bot2.Battlefield.Jace, the Mind Sculptor; X: 1; Ability: Flashback)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot2.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 2
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20

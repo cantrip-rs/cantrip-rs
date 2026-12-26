@@ -1,0 +1,57 @@
+# Flaming Gambit with X of 2 ({2}{R}) targets Bot2, who chooses its Phyrexian Walker (0/3) and is dealt nothing itself;
+# Bot1's own Ornithopter can't be chosen. Its flashback {X}{R}{R} with X of 2 takes four mana, and this time Bot2 chooses
+# nobody and loses 2 life.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lotus Petal
+Ornithopter
+Flaming Gambit
+Forest x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flaming Gambit.Cast(Bot2; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Choose(Ornithopter)
+Bot2.Choose(Phyrexian Walker)
+? Bot2.Battlefield.Phyrexian Walker.Damage = 2
+? Bot2.Battlefield.Memnite.Damage = 0
+? Bot2.Life = 20
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Graveyard.Flaming Gambit.Cast(Bot2; X: 2; Ability: Flashback)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Memnite.Damage = 0
+Exile = Flaming Gambit
