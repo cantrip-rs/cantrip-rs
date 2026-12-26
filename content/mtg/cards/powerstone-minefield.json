@@ -1,0 +1,6 @@
+{
+  "name": "Powerstone Minefield",
+  "manaCost": "{2}{R}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature attacks or blocks, this enchantment deals 2 damage to it."
+}

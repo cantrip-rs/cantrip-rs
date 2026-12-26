@@ -1,0 +1,38 @@
+# Powerstone Minefield ({2}{R}{W}), cast on turn 1 with Black Lotus (WWW) and a Mountain: when Bot2's Elite Vanguard (2/1)
+# attacks Bot1 on turn 4, the enchantment's attack trigger deals 2 damage to it, so it dies before combat damage and Bot2
+# stays at 20 (CR 508.1m, 603.2, 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Powerstone Minefield
+Plains x20
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Powerstone Minefield.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Elite Vanguard > Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Elite Vanguard
