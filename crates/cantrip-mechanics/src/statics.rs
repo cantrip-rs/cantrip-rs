@@ -1533,6 +1533,20 @@ pub fn has_activated_abilities_of_cards_exiled_with_it(view: &dyn LayerQuery, so
     grant_activated_abilities_from(view, &cards, chars);
 }
 
+/// "Has all activated and triggered abilities of [the card]" (CR 602.1, 603.1, 613.1f), a layer-6 apply for the one card `donor`: its
+/// activated abilities as `grant_activated_abilities_from` gives them, then each triggered ability it prints, as written, each lent with
+/// the card as its donor (CR 113.2c). Koh, the Face Stealer (the last chosen card) and Idris, Soul of the TARDIS (the exiled card)
+/// print it.
+pub fn grant_activated_and_triggered_abilities_from(view: &dyn LayerQuery, donor: ObjectId, chars: &mut Chars) {
+    let card = view.state().obj(donor).card;
+    grant_activated_abilities_from(view, &[(donor, card)], chars);
+    for (index, ability) in view.cards().get(card).abilities.iter().enumerate() {
+        if matches!(ability, AbilityDef::Triggered(_)) {
+            chars.grant_ability_from(AbilityRef { card, index: index as u8 }, donor);
+        }
+    }
+}
+
 /// "Has all activated abilities of [these battlefield permanents]" (CR 613.1f, layer 6), in battlefield order: the abilities each
 /// permanent has now - printed, or given by an effect before this one (`view.chars`), not its card's printed ones - except a
 /// special action (CR 116.2), each lent with its physical donor, which `AbilityInstance::acquisition.lent_by` (CR 609.4b) and the
