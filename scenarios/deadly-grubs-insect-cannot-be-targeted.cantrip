@@ -1,0 +1,57 @@
+# Deadly Grub dies with no time counters, as Vampire Hexmage took all three off, and leaves its Insect. The token has shroud
+# (CR 702.18a): neither Bot1's Shock nor Bot2's may target it, while each may target a player.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Mox Jet
+Mox Ruby
+Deadly Grub
+Vampire Hexmage
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deadly Grub.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Deadly Grub)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Insect Token; Mox Jet; Mox Ruby; Swamp
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Shock.Cast(Bot1.Battlefield.Insect Token)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Insect Token)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Battlefield.Insect Token.Toughness = 1

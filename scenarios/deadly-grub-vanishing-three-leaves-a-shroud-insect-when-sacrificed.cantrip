@@ -1,0 +1,42 @@
+# Deadly Grub, vanishing 3 (CR 702.63a): "When Deadly Grub dies, if it had no time counters on it, create a 6/1 green Insect
+# creature token with shroud." Cast on turn 1 for {2}{B} from Black Lotus (three black). Its counters come off on turns 3 and 5 (2,
+# then 1) and the last on turn 7, so it is sacrificed with no counters and the Insect token is made: 6/1, shroud (CR 702.18a).
+
+[Bot1 Deck]
+Black Lotus
+Deadly Grub
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deadly Grub.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Deadly Grub.Counters.Time = 3
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Deadly Grub.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Deadly Grub.Counters.Time = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Insect Token.Power = 6
+? Bot1.Battlefield.Insect Token.Toughness = 1
+? Bot1.Battlefield.Insect Token.Keywords = Shroud
+? Bot1.Battlefield.Insect Token.Token = true
+? Bot1.Battlefield.Insect Token.Colors = Green
+
+[Expect]
+Bot1.Battlefield = Insect Token
+Bot1.Graveyard = Deadly Grub; Black Lotus

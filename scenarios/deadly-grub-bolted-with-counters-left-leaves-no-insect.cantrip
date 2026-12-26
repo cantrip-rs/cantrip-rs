@@ -1,0 +1,39 @@
+# Deadly Grub: "When Deadly Grub dies, if it had no time counters on it, create a 6/1 green Insect creature token with shroud."
+# Bot2's Lightning Bolt kills it (3/1) on turn 2 while it still has three time counters, so the intervening "if" is false and no
+# Insect is made. Cast on turn 1 for {2}{B} from Black Lotus (black). The battlefield is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Deadly Grub
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deadly Grub.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Deadly Grub.Counters.Time = 3
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Deadly Grub)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard = Deadly Grub; Black Lotus
