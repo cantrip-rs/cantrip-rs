@@ -1,0 +1,30 @@
+# Printlifter Ooze is for creatures "you control": Bot2's Zombie Cutthroat turned face up gives Bot1 no Ooze.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Printlifter Ooze
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Zombie Cutthroat
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Printlifter Ooze.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Printlifter Ooze.Power = 2
+Bot1.Battlefield.Ooze Token = (absent)
+Bot2.Life = 15

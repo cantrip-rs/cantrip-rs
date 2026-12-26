@@ -1,0 +1,41 @@
+# Printlifter Ooze is for a "creature" turned face up: True Identity, disguised, turned face up is an enchantment, so
+# only its own trigger is on the stack and there is no Ooze.
+
+[Bot1 Deck]
+Black Lotus
+Printlifter Ooze
+True Identity
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Printlifter Ooze.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.True Identity.Cast(Ability: Disguise)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: disguise cost)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.True Identity.Types = Enchantment
+Bot1.Battlefield.Ooze Token = (absent)
