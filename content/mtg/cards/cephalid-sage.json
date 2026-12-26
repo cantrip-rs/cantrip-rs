@@ -1,0 +1,8 @@
+{
+  "name": "Cephalid Sage",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Octopus",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Threshold — As long as there are seven or more cards in your graveyard, this creature has \"When this creature enters, draw three cards, then discard two cards.\""
+}
