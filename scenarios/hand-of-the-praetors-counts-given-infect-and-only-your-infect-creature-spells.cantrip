@@ -1,0 +1,55 @@
+# Hand of the Praetors: casting the Hand itself triggers nothing, as it isn't on the battlefield yet, nor does Grizzly Bears,
+# without infect. Glistener Elf does, and Bot1 may target itself. The Hand and the Bears get no bonus; the Elf does, and so do
+# the Bears once Phyresis gives them infect (CR 613.4c). Bot2's Glistener Elf stays 1/1.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Hand of the Praetors
+Grizzly Bears
+Glistener Elf
+Phyresis
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Glistener Elf
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hand of the Praetors.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Target(Bot1)
+[T2 Bot2.Main1]
+? Bot1.Poison = 1
+? Bot2.Poison = 0
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Glistener Elf.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyresis.Cast(Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hand of the Praetors.Power = 3
+Bot1.Battlefield.Hand of the Praetors.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Glistener Elf.Power = 2
+Bot2.Battlefield.Glistener Elf.Power = 1
+Bot1.Poison = 1
+Bot2.Poison = 0

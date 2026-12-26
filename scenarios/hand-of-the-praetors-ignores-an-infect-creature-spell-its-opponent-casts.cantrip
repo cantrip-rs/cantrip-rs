@@ -1,0 +1,68 @@
+# Hand of the Praetors (3/2 infect) is on Bot1's battlefield from turn 5. Its trigger is "whenever YOU cast a creature spell with
+# infect": Bot2 casting its own Ichorclaw Myr (1/1 infect) on turn 6 must not trigger it. Bot2 gets no poison, and the Myr is
+# not Bot1's creature, so the Hand's static does not reach it: the Myr stays 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Hand of the Praetors
+Ichorclaw Myr
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Ichorclaw Myr
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ichorclaw Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hand of the Praetors.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ichorclaw Myr.Cast
+! Bot1.Target
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Poison = 0
+Bot2.Life = 20
+Bot2.Battlefield.Ichorclaw Myr.Power = 1
+Bot1.Battlefield.Ichorclaw Myr.Power = 2
+Bot1.Battlefield.Hand of the Praetors.Power = 3

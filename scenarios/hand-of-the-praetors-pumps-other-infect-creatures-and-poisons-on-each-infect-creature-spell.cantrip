@@ -1,0 +1,72 @@
+# Hand of the Praetors {3}{B} (3/2 infect). Bot1 casts Ichorclaw Myr on turn 3 (a 1/1 infect), then Hand of the Praetors on
+# turn 5. On turn 7 it first casts Mox Pearl, a noncreature artifact spell with no infect: no trigger. Then it casts Necropede, an
+# infect creature spell, and the trigger targets Bot2: one poison counter. The Hand's
+# static gives the other infect creatures +1/+1, so the Myr and the Necropede are both 2/2.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Hand of the Praetors
+Ichorclaw Myr
+Necropede
+Swamp
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ichorclaw Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hand of the Praetors.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Necropede.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 20
+Bot1.Battlefield.Ichorclaw Myr.Power = 2
+Bot1.Battlefield.Ichorclaw Myr.Toughness = 2
+Bot1.Battlefield.Necropede.Power = 2
+Bot1.Battlefield.Hand of the Praetors.Power = 3

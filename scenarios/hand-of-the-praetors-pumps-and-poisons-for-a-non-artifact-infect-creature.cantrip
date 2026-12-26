@@ -1,0 +1,63 @@
+# Hand of the Praetors {3}{B} (3/2 infect). Bot1 casts Hand on turn 5. On turn 7 it casts Blighted Agent, a 1/1 infect creature that
+# is not an artifact (Mox Sapphire and a Swamp pay {1}{U}). The trigger targets Bot2: one poison counter. The Hand's static
+# gives the Agent +1/+1, so it is a 2/2.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Hand of the Praetors
+Mox Sapphire
+Blighted Agent
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hand of the Praetors.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blighted Agent.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 20
+Bot1.Battlefield.Blighted Agent.Power = 2
+Bot1.Battlefield.Blighted Agent.Toughness = 2
+Bot1.Battlefield.Hand of the Praetors.Power = 3
