@@ -1,0 +1,99 @@
+# Frightcrawler {1}{B}, 1/1 Fear: "Threshold — As long as there are seven or more cards in your graveyard, this creature gets
+# +2/+2 and can't block" (CR 207.2c, 604.1, 509.1b). Bot2's Crazed Goblin must attack on turn 4 (at three cards) and Bot1 does not
+# block: 1 damage. On turn 6, at seven cards, Bot2's only Goblin attacks and the Frightcrawler's block is refused; Bot1 takes 1
+# more (18 life).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Thought Scour
+Thought Scour
+Opt
+Frightcrawler
+Swamp
+Island
+Island
+Island
+Island
+Island
+Island x20
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Crazed Goblin
+Mountain
+Crazed Goblin
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Crazed Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frightcrawler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frightcrawler.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Attack(Crazed Goblin > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Crazed Goblin > Bot1)
+! Bot1.Block(Frightcrawler > Crazed Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Life = 18
+Bot1.Battlefield.Frightcrawler.Power = 3
+Bot1.Battlefield.Frightcrawler.Toughness = 3

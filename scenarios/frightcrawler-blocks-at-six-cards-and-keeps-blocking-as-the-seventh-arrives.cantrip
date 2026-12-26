@@ -1,0 +1,91 @@
+# Frightcrawler may block Bot2's Grizzly Bears with six cards in the graveyard. "Can't block" is asked only as blockers are
+# declared (CR 509.1b): Opt makes the seventh card after the block, and Frightcrawler, 3/3 now, goes on blocking, kills the Bears
+# and survives. On turn 6 it can't block.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Jet
+Mox Jet
+Frightcrawler
+Opt
+Island x30
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Memnite
+Mox Emerald
+Island x3
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Frightcrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Frightcrawler > Grizzly Bears)
+[T4 Bot2.Blockers]
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Frightcrawler.Power = 3
+[T4 Bot2.Main2]
+? Turn = 4
+? Bot1.Life = 20
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Frightcrawler.Damage = 2
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Frightcrawler > Memnite)
+[T6 Bot2.Main2]
+? Turn = 6
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Frightcrawler.Toughness = 3
