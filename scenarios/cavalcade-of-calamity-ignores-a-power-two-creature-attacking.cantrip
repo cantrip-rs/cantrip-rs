@@ -1,0 +1,36 @@
+# Cavalcade of Calamity ({1}{R}) with Elite Vanguard (2/1): on turn 3 Bot1's Elite Vanguard, power 2, attacks Bot2. The enchantment's
+# trigger requires power 1 or less, so it does not fire: Bot2 takes only the Vanguard's 2 combat damage, 20 -> 18.
+
+[Bot1 Deck]
+Black Lotus x2
+Cavalcade of Calamity
+Elite Vanguard
+Mountain x10
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cavalcade of Calamity.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

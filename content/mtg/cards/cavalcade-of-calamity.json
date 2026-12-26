@@ -1,0 +1,6 @@
+{
+  "name": "Cavalcade of Calamity",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control with power 1 or less attacks, this enchantment deals 1 damage to the player or planeswalker that creature is attacking."
+}
