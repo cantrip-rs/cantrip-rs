@@ -1,0 +1,63 @@
+# Gorgon's Head ({1}, Equip {2}) gives the equipped creature deathtouch. Turn 3: one Lotus pays the cast and the equip exactly.
+# Memnite (1/1) attacks, Merfolk Secretkeeper (0/4) blocks, and one damage destroys it (CR 702.2b). Turn 5: the Head moves to
+# Elvish Mystic, and Memnite has no keywords.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Gorgon's Head
+Memnite
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Merfolk Secretkeeper
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk Secretkeeper.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gorgon's Head.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gorgon's Head.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Merfolk Secretkeeper > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Merfolk Secretkeeper
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gorgon's Head.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Bot1.Battlefield.Elvish Mystic.Toughness = 1
+? Bot1.Battlefield.Elvish Mystic.Keywords = Deathtouch
