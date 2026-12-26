@@ -1,0 +1,32 @@
+# Circle of Flame ({1}{R}), cast on turn 1 with Black Lotus (RRR): when Bot2's Ornithopter (0/2, flying) attacks Bot1 on turn 4,
+# the enchantment's trigger does not fire ("creature without flying"), so the Ornithopter takes no damage (CR 508.1, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Circle of Flame
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Circle of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 0
+
+[Expect]
+Bot1.Life = 20

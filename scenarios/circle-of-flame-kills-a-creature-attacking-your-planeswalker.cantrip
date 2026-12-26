@@ -1,0 +1,41 @@
+# Circle of Flame ({1}{R}) with Liliana of the Veil (loyalty 3), both on turn 1 with two Black Lotuses (BBB, RRR): when Bot2's Memnite
+# (1/1) attacks Liliana, the enchantment's trigger deals 1 damage to the Memnite, which dies before combat damage, so Liliana stays at 3
+# (CR 508.1, 603.2, 120.3).
+
+[Bot1 Deck]
+Black Lotus x2
+Circle of Flame
+Liliana of the Veil
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Circle of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Liliana of the Veil)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
