@@ -1,0 +1,43 @@
+# Turn 3, the -9 (Doubling Season let Rowan enter with 10 loyalty): Bot1 gains control of Bot2's Hill Giant, tapped since its attack on turn
+# 2. It untaps, has haste and attacks Bot2 with the Memnite Bot1 cast this turn, which has haste too. On turn 4 the Giant is Bot2's again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Rowan, Fearless Sparkmage
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Hill Giant
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Rowan, Fearless Sparkmage.Cast(Ability: Without paying)
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Battlefield.Rowan, Fearless Sparkmage.Activate(Ability: Gain control of all creatures)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Tapped = false
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant; Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Rowan, Fearless Sparkmage.Counters.Loyalty = 1
+Bot1.Life = 17
+Bot2.Life = 16
+Bot2.Battlefield.Hill Giant.Keywords = (absent)

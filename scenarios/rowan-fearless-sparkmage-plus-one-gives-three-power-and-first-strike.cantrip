@@ -1,0 +1,31 @@
+# +1: Memnite is a 4/1 with first strike this turn, and a 1/1 on the next.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Rowan, Fearless Sparkmage
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Rowan, Fearless Sparkmage.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Battlefield.Rowan, Fearless Sparkmage.Activate(Bot1.Battlefield.Memnite; Ability: gets +3/+0)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Rowan, Fearless Sparkmage.Counters.Loyalty = 6
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
