@@ -1,0 +1,7 @@
+{
+  "name": "Elspeth, Sun's Nemesis",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Planeswalker — Elspeth",
+  "loyalty": 5,
+  "oracleText": "−1: Up to two target creatures you control each get +2/+1 until end of turn.\n−2: Create two 1/1 white Human Soldier creature tokens.\n−3: You gain 5 life.\nEscape—{4}{W}{W}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+}

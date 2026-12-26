@@ -1,0 +1,47 @@
+# Escape (CR 702.138a): Entomb puts her into the graveyard, and with four other cards there she is cast for {4}{W}{W}, paid exactly;
+# with those four not all there yet she is not offered. She enters with 5 loyalty.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Lotus Petal
+Black Lotus
+Dark Ritual
+Island
+Island
+Elspeth, Sun's Nemesis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elspeth, Sun's Nemesis)
+[T3 Bot1.Main1]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Elspeth, Sun's Nemesis.Cast(Ability: Escape; Cost: short)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{B}{B}{B}
+Bot1.Graveyard.Elspeth, Sun's Nemesis.Cast(Ability: Escape)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Elspeth, Sun's Nemesis.Counters.Loyalty = 5
+Exile = Black Lotus; Dark Ritual; Entomb; Lotus Petal
+Bot1.Graveyard =
