@@ -1,0 +1,33 @@
+# +1 on turn 1: Bot1 discards Memnite, draws two cards and mills one. On turn 3 Bot1 discards nothing, so nothing is drawn or milled.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Quintorius, History Chaser
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Quintorius, History Chaser.Cast(Ability: Without paying)
+Bot1.Battlefield.Quintorius, History Chaser.Activate(Ability: You may discard a card)
+Bot1.Choose(Memnite)
+[T1 Bot1.Main2]
+? Bot1.Hand.Count = 4
+? Bot1.Graveyard = Swamp; Memnite; Show and Tell; Black Lotus
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Quintorius, History Chaser.Activate(Ability: You may discard a card)
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Quintorius, History Chaser.Counters.Loyalty = 7
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 4
