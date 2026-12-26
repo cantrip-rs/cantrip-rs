@@ -1,0 +1,33 @@
+# Harsh Scrutiny on turn 1, paid by Swamp: Bot2 reveals its hand, Bot1 chooses Grizzly Bears, Bot2 discards it; then Bot1 scries 1 and keeps Mountain on top (CR 701.9a, 701.20a, 701.22a).
+
+[Bot1 Deck]
+Swamp
+Harsh Scrutiny
+Island
+Island
+Island
+Island
+Island
+Mountain
+Plains
+Island x11
+
+[Bot2 Deck]
+Grizzly Bears
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Harsh Scrutiny.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Arrange(Mountain | )
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Graveyard = Grizzly Bears
+Bot1.Library.Top = Mountain

@@ -1,0 +1,31 @@
+# Harsh Scrutiny on turn 1 against a hand with no creature card: Bot1 is offered no choice, nothing is discarded, and scry 1 sends Mountain to the bottom so Plains is the new top (CR 701.20a, 701.22a).
+
+[Bot1 Deck]
+Swamp
+Harsh Scrutiny
+Island
+Island
+Island
+Island
+Island
+Mountain
+Plains
+Island x11
+
+[Bot2 Deck]
+Lightning Bolt
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Harsh Scrutiny.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Graveyard =
+Bot1.Library.Top = Plains
