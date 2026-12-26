@@ -1,0 +1,45 @@
+# Artificial Evolution changes Dragon to Goblin in the text of the Deceptive Frostkite spell (CR 612.1): it enters as a copy
+# of Air Elemental, whose power is just 4, that is a Goblin in addition to its other types, and no Dragon.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Air Elemental
+Deceptive Frostkite
+Artificial Evolution
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Air Elemental.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Deceptive Frostkite.Cast
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Deceptive Frostkite)
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Air Elemental#2.Subtypes = Elemental; Goblin
+Bot1.Battlefield.Air Elemental#2.Keywords = Flying
