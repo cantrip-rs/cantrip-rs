@@ -1,0 +1,30 @@
+# Smoldering Crater enters tapped: a tap is refused on its entry turn; on turn three it untaps, taps for one Red, and that exact {R} pays the cycling of a Forgotten Cave in hand, which proves the colour. The one on the battlefield cannot be cycled (CR 702.29a).
+
+[Bot1 Deck]
+Smoldering Crater
+Forgotten Cave
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Smoldering Crater.Play
+? Bot1.Battlefield.Smoldering Crater.Tapped = true
+! Bot1.Battlefield.Smoldering Crater.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Smoldering Crater.Activate(Ability: Cycling)
+Bot1.Battlefield.Smoldering Crater.Activate
+Bot1.Hand.Forgotten Cave.Activate(Ability: Cycling)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Forgotten Cave
+Bot1.Battlefield = Smoldering Crater
+Bot1.Battlefield.Smoldering Crater.Tapped = true
+Bot1.Hand.Count = 7

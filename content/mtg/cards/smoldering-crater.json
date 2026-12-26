@@ -1,0 +1,5 @@
+{
+  "name": "Smoldering Crater",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {R}.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
