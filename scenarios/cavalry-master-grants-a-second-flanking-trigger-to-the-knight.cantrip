@@ -1,0 +1,66 @@
+# Cavalry Master (3/3, flanking) grants flanking to other creatures you control that already have flanking, and each instance triggers
+# separately. Zhalfirin Knight (2/2, flanking) attacks on turn 3 with Cavalry Master on the battlefield, so the Knight has two flanking triggers
+# and Bot2's Balduvian Bears (2/2) gets -2/-2 and dies before combat damage: the Knight takes none. Without the grant the Bears would be 1/1
+# and deal 1 damage to the Knight. Savannah Lions (no flanking) would get nothing from the grant, so the Knight is the granted creature here.
+
+[Bot1 Deck]
+Zhalfirin Knight
+Cavalry Master
+Black Lotus
+Mox Pearl x2
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Balduvian Bears
+Forest x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Zhalfirin Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Cavalry Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zhalfirin Knight > Bot2)
+Bot2.Block(Balduvian Bears > Zhalfirin Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Balduvian Bears = (absent)
+Bot1.Battlefield.Zhalfirin Knight.Damage = 0
+Bot2.Life = 20

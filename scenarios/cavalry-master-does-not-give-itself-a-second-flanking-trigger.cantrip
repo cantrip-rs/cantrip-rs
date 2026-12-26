@@ -1,0 +1,52 @@
+# Cavalry Master (3/3, flanking) attacks Bot2 on turn 3 and Balduvian Bears (2/2) blocks. Its own flanking gives the Bears one -1/-1, so the
+# Bears are 1/1 and deal 1 damage to Cavalry Master. "Other creatures" does not include Cavalry Master, so it gives itself no second trigger;
+# a second -1/-1 would kill the Bears before damage and leave Cavalry Master's Damage at 0.
+[Bot1 Deck]
+Cavalry Master
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Balduvian Bears
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cavalry Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cavalry Master > Bot2)
+Bot2.Block(Balduvian Bears > Cavalry Master)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cavalry Master.Damage = 1
+Bot2.Battlefield.Balduvian Bears = (absent)
+Bot2.Life = 20
