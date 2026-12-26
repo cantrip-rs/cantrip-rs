@@ -1,0 +1,46 @@
+# +2: a 2/2 green Giant Badger token of mana value 3 that gets +2/+2 as it blocks, so it survives Hill Giant and kills it. Loyalty 5 -> 7.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Greensleeves
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Greensleeves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Greensleeves.Activate(Ability: Create a Giant Badger)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giant Badger.Power = 2
+? Bot1.Battlefield.Giant Badger.Toughness = 2
+? Bot1.Battlefield.Giant Badger.Colors = Green
+? Bot1.Battlefield.Giant Badger.Subtypes = Badger
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Giant Badger > Hill Giant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Giant Badger.Power = 4
+? Bot1.Battlefield.Giant Badger.Toughness = 4
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Hill Giant
+Bot1.Battlefield.Giant Badger.Damage = 3
+Bot1.Battlefield.Greensleeves.Counters.Loyalty = 7

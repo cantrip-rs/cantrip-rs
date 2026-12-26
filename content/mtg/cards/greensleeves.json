@@ -1,0 +1,7 @@
+{
+  "name": "Greensleeves",
+  "manaCost": "{4}{G}{G}",
+  "type": "Legendary Planeswalker — Greensleeves",
+  "loyalty": 5,
+  "oracleText": "+2: Create a Giant Badger token. (It's a {1}{G}{G} 2/2 Badger creature with \"Whenever this token blocks, it gets +2/+2 until end of turn.\")\n−3: Mill three cards. Put all permanent cards from among them into your hand.\n−8: Until end of turn, creatures you control have base power and toughness 8/8 and gain trample.\nGreensleeves can be your commander."
+}
