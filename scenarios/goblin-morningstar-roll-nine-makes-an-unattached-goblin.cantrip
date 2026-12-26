@@ -1,0 +1,30 @@
+# Goblin Morningstar rolls a 9, the top of the 1—9 row: a 1/1 Goblin token is made and the Equipment is not attached to it.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Morningstar
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Morningstar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d20: 9
+Bot1.Battlefield = Mountain; Goblin Morningstar; Goblin Token
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Graveyard = Black Lotus
+Stack.Count = 0
