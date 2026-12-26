@@ -1,0 +1,74 @@
+# Mystic Penitent {W}, 1/1, vigilance: "Threshold — As long as there are seven or more cards in your graveyard, this creature
+# gets +1/+1 and has flying" (CR 207.2c, 604.1, 613.4c, 613.1f). Turn 1: Thought Scour (3), then Penitent cast with Plains (1/1,
+# vigilance). Turn 3: Thought Scour (6) and Opt (7) reach threshold: 2/2 with flying and vigilance.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Thought Scour
+Thought Scour
+Opt
+Mystic Penitent
+Plains
+Island
+Island
+Island
+Island
+Island
+Island x20
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mystic Penitent.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mystic Penitent.Power = 1
+? Bot1.Battlefield.Mystic Penitent.Toughness = 1
+? Bot1.Battlefield.Mystic Penitent.Keywords = Vigilance
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Mystic Penitent.Power = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Mystic Penitent.Power = 2
+? Bot1.Battlefield.Mystic Penitent.Toughness = 2
+? Bot1.Battlefield.Mystic Penitent.Keywords = Flying; Vigilance
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Mystic Penitent.Power = 2
+Bot1.Battlefield.Mystic Penitent.Toughness = 2
+Bot1.Battlefield.Mystic Penitent.Keywords = Flying; Vigilance
