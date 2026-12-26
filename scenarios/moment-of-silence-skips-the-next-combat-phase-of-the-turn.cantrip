@@ -1,0 +1,40 @@
+# Moment of Silence: "Target player skips their next combat phase this turn." Cast on Bot2 in its main phase of turn
+# 4, it takes Bot2 straight to the second main phase. In turn 6 Memnite attacks.
+
+[Bot1 Deck]
+Mox Pearl
+Moment of Silence
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moment of Silence.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.CombatPhasesToSkip = 1
+? Step = Main1
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Step = Main2
+? Bot2.CombatPhasesToSkip = (absent)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19

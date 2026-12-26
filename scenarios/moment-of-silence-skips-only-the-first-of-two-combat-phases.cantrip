@@ -1,0 +1,48 @@
+# The 2004-10-04 ruling: "If they manage to have two combat phases, then only their next one combat phase is skipped."
+# In turn 3 Bot1 casts it on itself and activates Aggravated Assault, which adds a combat phase and a main phase after
+# this one. The added combat is skipped and the one after it is not: Memnite attacks once, for one.
+
+[Bot1 Deck]
+Black Lotus x3
+Aggravated Assault
+Memnite
+Mox Pearl
+Moment of Silence
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aggravated Assault.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moment of Silence.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.CombatPhasesToSkip = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Step = Main2
+? Bot1.CombatPhasesToSkip = (absent)
+? Bot2.Life = 20
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19

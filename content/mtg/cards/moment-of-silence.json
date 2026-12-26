@@ -1,0 +1,6 @@
+{
+  "name": "Moment of Silence",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Target player skips their next combat phase this turn."
+}

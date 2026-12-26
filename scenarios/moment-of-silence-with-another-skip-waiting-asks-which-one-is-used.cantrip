@@ -1,0 +1,60 @@
+# Two effects would skip Bot2's combat phase of turn 4: the one waiting since Blinding Angel hit in turn 3 ("that player
+# skips their next combat phase") and Moment of Silence's, for this turn. Bot2 chooses which applies (CR 616.1) and uses
+# the one that ends with the turn, so the Angel's still waits (CR 614.10a): turn 6 has no combat phase either, and in
+# turn 8 Memnite attacks.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Blinding Angel
+Moment of Silence
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Blinding Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blinding Angel > Bot2)
+[T3 Bot1.Main2]
+? Bot2.CombatPhasesToSkip = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Moment of Silence.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.CombatPhasesToSkip = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Replace(ends with the turn)
+? Turn = 4
+? Step = Main2
+? Bot2.CombatPhasesToSkip = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Turn = 6
+? Step = Main2
+? Bot2.CombatPhasesToSkip = (absent)
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T8 Bot2.Main2]
+
+[Expect]
+Turn = 8
+Bot1.Life = 19
+Bot2.Life = 18
