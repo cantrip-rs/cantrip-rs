@@ -76,6 +76,11 @@ pub fn was_kicked(q: &dyn Query, asker: &Asker) -> bool {
 /// one. A card asking of itself knows what its cost is and reads `kicked` alone. Saproling Infestation, Merfolk Falconer and
 /// Risen Riptide print it.
 pub fn spell_was_kicked(q: &dyn Query, spell: ObjectId) -> bool {
-    let obj = q.obj(spell);
-    obj.kicked > 0 && q.card(q.card_table().current(obj)).text.lines().any(|line| line.starts_with("Kicker") || line.starts_with("Multikicker"))
+    q.obj(spell).kicked > 0 && prints_a_kicker(q, spell)
+}
+
+/// Whether `id` prints a kicker ability on the face its card shows, or was cast as (CR 702.33a), multikicker being one (CR 702.33c):
+/// "card with a kicker ability". Murasa Sproutling prints it, and `spell_was_kicked` asks it of a spell.
+pub fn prints_a_kicker(q: &dyn Query, id: ObjectId) -> bool {
+    q.card(q.card_table().current(q.obj(id))).text.lines().any(|line| line.starts_with("Kicker") || line.starts_with("Multikicker"))
 }
