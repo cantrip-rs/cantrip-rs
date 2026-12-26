@@ -1,0 +1,40 @@
+# Exalted (CR 702.83a) on Duty-Bound Dead (0/2): each Duty-Bound Dead on the battlefield has exalted, so with two on the battlefield a lone attacker gets +1/+1 twice.
+# On turn 3 the first Duty-Bound Dead attacks alone past the second one: it is 2/4 and Bot2 goes from 20 to 18.
+# On turn 5 both attack together and neither gets a bonus: both are 0/2 and Bot2 stays at 18.
+
+[Bot1 Deck]
+Duty-Bound Dead
+Duty-Bound Dead
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duty-Bound Dead.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duty-Bound Dead.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Duty-Bound Dead#1 > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Duty-Bound Dead#1.Power = 2
+? Bot1.Battlefield.Duty-Bound Dead#1.Toughness = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Duty-Bound Dead#1 > Bot2; Duty-Bound Dead#2 > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Duty-Bound Dead#1.Power = 0
+? Bot1.Battlefield.Duty-Bound Dead#2.Power = 0
+
+[Expect]
+Bot2.Life = 18

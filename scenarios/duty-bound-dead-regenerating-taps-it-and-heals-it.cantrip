@@ -1,0 +1,66 @@
+# Duty-Bound Dead (0/2): "{3}{B}: Regenerate this creature" (CR 701.19a). On turn 3 four red mana do not pay it (Mox Jet has paid for a
+# Steel Wall). On turn 5, untapped and outside combat, it is given the shield; then Bot2's Lightning Bolt would destroy it. Instead it is
+# tapped and its damage is removed. A second Bolt the same turn finds no shield and it dies.
+
+[Bot1 Deck]
+Mox Jet
+Duty-Bound Dead
+Black Lotus
+Black Lotus
+Mountain
+Steel Wall
+Island x30
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duty-Bound Dead.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Duty-Bound Dead.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Duty-Bound Dead.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Duty-Bound Dead.Tapped = false
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Duty-Bound Dead)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Duty-Bound Dead.Tapped = true
+? Bot1.Battlefield.Duty-Bound Dead.Damage = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Duty-Bound Dead)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Duty-Bound Dead; Black Lotus; Black Lotus
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

@@ -1,0 +1,8 @@
+{
+  "name": "Duty-Bound Dead",
+  "manaCost": "{B}",
+  "type": "Creature — Skeleton",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\n{3}{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)"
+}

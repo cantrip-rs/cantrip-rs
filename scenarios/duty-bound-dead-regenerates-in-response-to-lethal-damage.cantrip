@@ -1,0 +1,46 @@
+# "{3}{B}: Regenerate this creature" (CR 701.19a): on turn 3 the Dead attacks alone, a 1/3 by its own exalted, and is hit by
+# Lightning Bolt for 3. Bot1 has paid {3}{B} with Mox Jet and Black Lotus in response, so it is not destroyed: its damage is healed and it is
+# removed from combat, so Bot2 takes nothing.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Duty-Bound Dead
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duty-Bound Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Duty-Bound Dead > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Duty-Bound Dead)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Duty-Bound Dead.Activate(Ability: {3}{B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Duty-Bound Dead.Damage = 0
+? Bot1.Battlefield.Duty-Bound Dead.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Duty-Bound Dead.Tapped = true

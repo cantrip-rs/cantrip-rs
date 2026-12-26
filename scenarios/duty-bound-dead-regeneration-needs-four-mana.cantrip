@@ -1,0 +1,42 @@
+# "{3}{B}: Regenerate this creature" (CR 701.19a, 602.2b): on turn 3 Bot1 has only two Swamps, which cannot pay {3}{B}, so the regeneration
+# is refused. Lightning Bolt's 3 damage then destroys the Duty-Bound Dead (1/3) and it goes to Bot1's graveyard. A regeneration costing {B}
+# would have been payable with two Swamps and would have saved it.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Duty-Bound Dead
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duty-Bound Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Duty-Bound Dead > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Duty-Bound Dead)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Duty-Bound Dead.Activate(Ability: {3}{B}; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard = Lightning Bolt
