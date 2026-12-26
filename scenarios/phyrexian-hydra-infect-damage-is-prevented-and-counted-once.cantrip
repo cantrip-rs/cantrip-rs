@@ -1,0 +1,31 @@
+# Phyrexian Hydra blocked by Bot2's Glistener Elf: the Elf's 1 infect damage is prevented, so it puts no counter as infect
+# damage (CR 120.3d), and the Hydra puts one on itself for the 1 prevented: one counter, not two.
+
+[Bot1 Deck]
+Black Lotus x2
+Phyrexian Hydra
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Glistener Elf
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Phyrexian Hydra.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Glistener Elf.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Hydra > Bot2)
+Bot2.Block(Glistener Elf > Phyrexian Hydra)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Hydra.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Phyrexian Hydra.Power = 6

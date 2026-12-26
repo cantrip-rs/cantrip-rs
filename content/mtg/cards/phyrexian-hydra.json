@@ -1,0 +1,11 @@
+{
+  "name": "Phyrexian Hydra",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Phyrexian Hydra",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nIf damage would be dealt to this creature, prevent that damage. Put a -1/-1 counter on this creature for each 1 damage prevented this way.",
+  "keywords": [
+    "Infect"
+  ]
+}

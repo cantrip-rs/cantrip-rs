@@ -1,0 +1,66 @@
+# Phyrexian Hydra (7/7 infect) attacks on turn 5 and Bot2's Grizzly Bears (2/2) blocks. The Bears' 2 damage to the Hydra is prevented,
+# and the Hydra puts two -1/-1 counters on itself for it, so it is 5/5. The Hydra's 7 infect damage kills the Bears. Bot2 casts the
+# Bears on turn 2 with a Forest and a Mox.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Forest
+Forest
+Phyrexian Hydra
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Phyrexian Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Hydra)
+Bot2.Block(Grizzly Bears > Phyrexian Hydra)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Hydra.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Phyrexian Hydra.Power = 5
+Bot1.Battlefield.Phyrexian Hydra.Toughness = 5
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Poison = 0
+Bot2.Life = 20
