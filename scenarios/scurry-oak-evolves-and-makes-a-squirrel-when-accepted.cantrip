@@ -1,0 +1,48 @@
+# Scurry Oak ({2}{G}, 1/2, evolve; "Whenever one or more +1/+1 counters are put on this creature, you may create a 1/1 green Squirrel"):
+# Black Lotus makes GGG on turn 1 and pays the Oak exactly. Grizzly Bears (2/2) enters on turn 3 and evolves the Oak (CR 702.100a): the Oak
+# gets its counter (2/3), which triggers the may, and Bot1 accepts, so one Squirrel token is created.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Scurry Oak
+Grizzly Bears
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scurry Oak.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Scurry Oak.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Scurry Oak.Power = 2
+? Bot1.Battlefield.Count = 6
+
+[Expect]
+Bot1.Battlefield.Scurry Oak.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)

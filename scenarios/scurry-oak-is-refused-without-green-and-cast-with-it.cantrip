@@ -1,0 +1,44 @@
+# Scurry Oak ({2}{G}): Mox Sapphire, Mox Pearl and Mox Jet make three mana, the cost's worth, but none of it is green, so the cast is refused
+# (Mana: short). On turn 3 the Moxes untap; Mox Emerald (G) and Forest (G) with Mox Sapphire (U) pay {2}{G} exactly, the pool is empty
+# after the cast, and the Oak is on the stack.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Scurry Oak
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Scurry Oak.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scurry Oak.Cast
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scurry Oak.Power = 1
+Bot1.Battlefield.Scurry Oak.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Scurry Oak = (absent)

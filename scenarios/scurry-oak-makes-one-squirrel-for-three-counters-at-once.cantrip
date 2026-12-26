@@ -1,0 +1,46 @@
+# Scurry Oak: "Whenever one or more +1/+1 counters are put on this creature" triggers once however many are put on it together (CR
+# 603.2c). On turn 3 Memnite dies to Shock, so Hunger of the Howlpack puts three on the Oak (4/5): one trigger, one 1/1 green Squirrel.
+
+[Bot1 Deck]
+Black Lotus
+Scurry Oak
+Memnite
+Mox Ruby
+Mox Emerald
+Shock
+Hunger of the Howlpack
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scurry Oak.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Scurry Oak)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scurry Oak.Counters.PlusOnePlusOne = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Squirrel Token.Power = 1
+Bot1.Battlefield.Squirrel Token.Toughness = 1
+Bot1.Battlefield.Squirrel Token.Colors = Green
+Bot1.Battlefield.Squirrel Token.Subtypes = Squirrel

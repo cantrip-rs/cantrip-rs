@@ -1,0 +1,43 @@
+# Scurry Oak (1/2) evolve edge (CR 702.100a): Ornithopter (0/2 flying) has less power and the same toughness, so neither is greater and the
+# Oak gets no counter and makes no Squirrel. The Ornithopter costs nothing, so Black Lotus's GGG is spent on the Oak alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Scurry Oak
+Ornithopter
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scurry Oak.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scurry Oak.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Count = 5
+
+[Expect]
+Bot1.Battlefield.Scurry Oak.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Scurry Oak.Power = 1
