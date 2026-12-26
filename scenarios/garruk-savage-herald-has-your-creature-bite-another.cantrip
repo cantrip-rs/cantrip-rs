@@ -1,0 +1,47 @@
+# -2: Bot1's Hill Giant deals its 3 damage to Bot2's Hill Giant and takes none. Bot2's creature is no legal first target, and the same creature
+# twice is refused. Loyalty 5 -> 3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Savage Herald
+Hill Giant
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Garruk, Savage Herald.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk, Savage Herald.Activate(Ability: deals damage equal)
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+! Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant
+Bot1.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield.Garruk, Savage Herald.Counters.Loyalty = 3

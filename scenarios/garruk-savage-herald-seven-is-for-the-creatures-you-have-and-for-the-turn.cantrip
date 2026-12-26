@@ -1,0 +1,69 @@
+# -7 (from Doubling Season's 10): Raging Goblin, cast after it resolved, does not gain the ability (CR 611.2c), so only for the blocked Craw Wurm is
+# Bot1 asked, and declines. On Bot1's next turn the Wurm has lost it: blocked again, it deals its damage to the blocker and nobody is asked.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Savage Herald
+Doubling Season
+Craw Wurm
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Darksteel Colossus
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Garruk, Savage Herald.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Craw Wurm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Colossus.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Garruk, Savage Herald.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Craw Wurm > Bot2; Raging Goblin > Bot2)
+Bot2.Block(Phyrexian Walker > Craw Wurm; Darksteel Colossus > Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Graveyard = Phyrexian Walker
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Craw Wurm > Bot2)
+Bot2.Block(Darksteel Colossus > Craw Wurm)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Darksteel Colossus.Damage = 6
