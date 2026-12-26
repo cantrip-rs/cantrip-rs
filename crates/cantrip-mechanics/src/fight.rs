@@ -279,3 +279,17 @@ fn power_of_this(q: &dyn Query, asker: &Asker, _x: u32) -> u32 {
 /// locked in there, whatever the power is later; no power, or a negative one, divides nothing (CR 107.1b). Living Inferno and Orca,
 /// Siege Demon print it.
 pub const POWER_OF_THIS_DIVIDED: Divide = Divide { total: TargetSpec::COUNTED, reads: Some(power_of_this) };
+
+/// "[This] deals [that much] damage divided as you choose among any number of target creatures. Each of those creatures deals damage equal
+/// to its power to [this]": the division is dealt first (CR 608.2c), then every target still legal deals its damage back, all at once
+/// (CR 120.3), at the power it has then. Living Inferno and Polukranos, World Eater print it.
+pub fn divided_damage_then_each_strikes_back(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::effects::damage_divided_among_targets(g, item)?;
+    g.end_sentence();
+    let hits: Vec<(ObjectId, Target, u32)> = crate::targets::legal_objects(g, item)
+        .into_iter()
+        .map(|creature| (creature, Target::Object(item.object), damage_equal_to_power(g, creature)))
+        .collect();
+    g.damage_together(&hits);
+    Ok(())
+}
