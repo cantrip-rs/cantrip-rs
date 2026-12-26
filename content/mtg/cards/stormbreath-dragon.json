@@ -1,0 +1,12 @@
+{
+  "name": "Stormbreath Dragon",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, haste, protection from white\n{5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, it deals damage to each opponent equal to the number of cards in that player's hand.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

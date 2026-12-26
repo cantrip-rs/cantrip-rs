@@ -1,0 +1,71 @@
+# Stormbreath Dragon, three players. As it becomes monstrous Bot2 has two cards in hand and Bot3 five: each is dealt damage
+# for its own hand (CR 120.3), Bot2 two and Bot3 five, and Bot1 none for its own.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 2; maximum 30
+Bot3: hand 5; maximum 30
+
+[Bot1 Deck]
+Stormbreath Dragon
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Island x20
+
+[Bot3 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stormbreath Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Stormbreath Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 15

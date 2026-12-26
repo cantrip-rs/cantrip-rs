@@ -1,0 +1,70 @@
+# Stormbreath Dragon ({3}{R}{R}) is cast on turn 1 for five sources: the Mountain, Mox Ruby, Mox Jet, Mox Pearl and Mox Sapphire.
+# Its Monstrosity 3 ({5}{R}{R}) costs seven mana. On turn 3 the Island makes six sources and it is refused, one short. On
+# turn 5 a second Island is played and the ability is paid exactly with seven sources. It puts three +1/+1 counters on the
+# Dragon, which becomes monstrous (7/7). Its trigger then deals damage to Bot2 equal to the cards in Bot2's hand: seven (CR 120.3),
+# so Bot2 goes from 20 to 13 (Bot2 discards to seven at each cleanup, CR 514.1, and draws one card per turn). The pool is empty.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Stormbreath Dragon
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Stormbreath Dragon.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Stormbreath Dragon.Power = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Stormbreath Dragon.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Hand.Count = 7
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Stormbreath Dragon.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stormbreath Dragon.Monstrous = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13
+Bot1.Battlefield.Stormbreath Dragon.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Stormbreath Dragon.Monstrous = true
+Bot1.Battlefield.Stormbreath Dragon.Power = 7
+Bot1.Battlefield.Stormbreath Dragon.Toughness = 7
+Bot1.Battlefield.Stormbreath Dragon.Keywords = Flying; Haste
+Bot1.Mana =
