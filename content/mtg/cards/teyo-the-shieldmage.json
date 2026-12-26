@@ -1,0 +1,7 @@
+{
+  "name": "Teyo, the Shieldmage",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Planeswalker — Teyo",
+  "loyalty": 5,
+  "oracleText": "You have hexproof. (You can't be the target of spells or abilities your opponents control.)\n−2: Create a 0/3 white Wall creature token with defender."
+}

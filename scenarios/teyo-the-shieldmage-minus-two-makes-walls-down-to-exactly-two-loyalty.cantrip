@@ -1,0 +1,41 @@
+# "−2: Create a 0/3 white Wall creature token with defender." Teyo goes from 5 to 3 to 1 loyalty and is refused at 1 on turn 5. Teyo,
+# Lightshield Expert's loyalty counter makes it 2: used at exactly its cost, and Teyo is put into the graveyard with 0 loyalty.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+Teyo, the Shieldmage
+Teyo, Lightshield Expert
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, the Shieldmage.Cast
+Bot1.Battlefield.Teyo, the Shieldmage.Activate(Ability: Wall)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall Token.Power = 0
+? Bot1.Battlefield.Wall Token.Toughness = 3
+? Bot1.Battlefield.Wall Token.Colors = White
+? Bot1.Battlefield.Wall Token.Subtypes = Wall
+? Bot1.Battlefield.Wall Token.Keywords = Defender
+[T3 Bot1.Main1]
+Bot1.Battlefield.Teyo, the Shieldmage.Activate(Ability: Wall)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Teyo, the Shieldmage.Counters.Loyalty = 1
+! Bot1.Battlefield.Teyo, the Shieldmage.Activate(Ability: Wall; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Teyo, the Shieldmage)
+Bot1.Battlefield.Teyo, the Shieldmage.Activate(Ability: Wall)
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Wall Token#3.Toughness = 3
+Bot1.Graveyard = Teyo, the Shieldmage; Black Lotus; Black Lotus
