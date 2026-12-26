@@ -1,0 +1,40 @@
+# Tooth and Nail puts Bloodspore Thrinax and Grizzly Bears onto the battlefield together. Thrinax can't devour the Bears, only Ornithopter,
+# which was there before; and the Bears get no counter from it (its ruling, 2020-08-07; CR 614.12).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ornithopter
+Bloodspore Thrinax
+Grizzly Bears
+Tooth and Nail
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tooth and Nail.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bloodspore Thrinax; Grizzly Bears)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Bloodspore Thrinax)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bloodspore Thrinax.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Ornithopter = (absent)

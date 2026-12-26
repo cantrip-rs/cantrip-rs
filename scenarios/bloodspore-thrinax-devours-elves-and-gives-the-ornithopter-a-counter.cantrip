@@ -1,0 +1,59 @@
+# Bloodspore Thrinax devour 1 (CR 702.82a): Bot1 sacrifices Llanowar Elves, so Thrinax enters with one +1/+1 counter (3/3). Ornithopter,
+# which enters next under Bot1's control, gets X = 1 counter (1/3). Memnite enters under Bot2's control and gets none. Paid with {2}{G}{G}:
+# Black Lotus (GGG) and Forest (G).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Ornithopter
+Bloodspore Thrinax
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bloodspore Thrinax.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodspore Thrinax.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Bloodspore Thrinax.Power = 3
+Bot1.Battlefield.Bloodspore Thrinax.Toughness = 3
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Power = 1

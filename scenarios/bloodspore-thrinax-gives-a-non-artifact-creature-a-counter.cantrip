@@ -1,0 +1,62 @@
+# Bloodspore Thrinax devour 1 (CR 702.82a): Bot1 sacrifices Llanowar Elves, so Thrinax enters with one +1/+1 counter (3/3). On turn 5
+# Grizzly Bears (not an artifact) enters with one more counter from Thrinax, so it is a 3/3, not a 2/2. Bot2 has no creature.
+# Paid with {2}{G}{G}: Black Lotus (GGG) and Forest (G). Turn 5 Bears paid with {1}{G}: Forest (G) and Island (1).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Bloodspore Thrinax
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bloodspore Thrinax.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodspore Thrinax.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Llanowar Elves = (absent)
