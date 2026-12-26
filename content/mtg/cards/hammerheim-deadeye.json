@@ -1,0 +1,8 @@
+{
+  "name": "Hammerheim Deadeye",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Giant Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Echo {5}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, destroy target creature with flying."
+}
