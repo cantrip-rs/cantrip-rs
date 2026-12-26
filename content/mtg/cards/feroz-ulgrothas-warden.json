@@ -1,0 +1,7 @@
+{
+  "name": "Feroz, Ulgrotha's Warden",
+  "manaCost": "{3}{G}{W}{U}",
+  "type": "Legendary Planeswalker — Feroz",
+  "loyalty": 5,
+  "oracleText": "+2: Create two 1/1 blue Bird creature tokens with flying.\n0: Draw a card. You may put a permanent card with mana value 4 or less from your hand onto the battlefield.\n−7: Create a Feroz's Ban token. (It's a {6} artifact with \"Creature spells cost {2} more to cast.\")\nFeroz, Ulgrotha's Warden can be your commander."
+}
