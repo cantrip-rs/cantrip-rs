@@ -1,0 +1,35 @@
+# Kaya, Orzhov Usurper's -1: Sol Ring, mana value 1, is exiled; the Island is a land and Mind Stone has mana value 2, so both are refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Kaya, Orzhov Usurper
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Sol Ring
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kaya, Orzhov Usurper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Mind Stone.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Kaya, Orzhov Usurper.Activate(Bot2.Battlefield.Island; Ability: mana value 1 or less)
+! Bot1.Battlefield.Kaya, Orzhov Usurper.Activate(Mind Stone; Ability: mana value 1 or less)
+Bot1.Battlefield.Kaya, Orzhov Usurper.Activate(Sol Ring; Ability: mana value 1 or less)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Sol Ring
+Bot1.Battlefield.Kaya, Orzhov Usurper.Counters.Loyalty = 2

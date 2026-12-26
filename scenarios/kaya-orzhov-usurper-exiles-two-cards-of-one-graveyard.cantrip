@@ -1,0 +1,51 @@
+# Kaya, Orzhov Usurper's +1: on turn 1 only the Black Lotus, no creature card, is exiled and Bot1 gains nothing. On turn 3, after the
+# Ornithopter in Bot2's graveyard, a card in Bot1's is refused as the second target; Buried Alive and the Ornithopter are exiled and Bot1 gains 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Kaya, Orzhov Usurper
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Buried Alive
+Island x5
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kaya, Orzhov Usurper.Cast
+Bot1.Battlefield.Kaya, Orzhov Usurper.Activate(Ability: Exile up to two target cards)
+Bot1.Target(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Exile = Black Lotus
+? Bot1.Life = 20
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Buried Alive.Cast
+Bot2.Search(Ornithopter; Phyrexian Walker)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Orzhov Usurper.Activate(Ability: Exile up to two target cards)
+Bot1.Target(Bot2.Graveyard.Ornithopter)
+! Bot1.Target(Bot1.Graveyard.Shock)
+Bot1.Target(Bot2.Graveyard.Buried Alive)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Graveyard = Phyrexian Walker; Black Lotus
+Bot1.Battlefield.Kaya, Orzhov Usurper.Counters.Loyalty = 5
