@@ -1,0 +1,8 @@
+{
+  "name": "Swarmborn Giant",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Giant",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When you're dealt combat damage, sacrifice this creature.\n{4}{G}{G}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has reach."
+}

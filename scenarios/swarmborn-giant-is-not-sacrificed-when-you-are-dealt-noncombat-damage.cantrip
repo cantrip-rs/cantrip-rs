@@ -1,0 +1,55 @@
+# Swarmborn Giant: the same cast as the combat-damage scenario, on turn 1. On turn 4 Bot2 casts Lightning Bolt at Bot1 (3 noncombat damage,
+# 20 -> 17). "When you're dealt combat damage" does not trigger on noncombat damage, so the Giant stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Swarmborn Giant
+Forest
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swarmborn Giant.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Swarmborn Giant.Power = 6
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Swarmborn Giant.Power = 6
+Bot1.Battlefield.Swarmborn Giant.Toughness = 6
+Bot1.Mana =

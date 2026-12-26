@@ -1,0 +1,88 @@
+# Swarmborn Giant ({2}{G}{G}, 6/6; monstrosity {4}{G}{G}). Turn 1: Island, Mox Jet, Mox Ruby, Mox Pearl and Mox Emerald; the Giant is cast
+# on turn 3 with Forest, Emerald, Jet and Ruby (two greens, pool empty). Sol Ring is drawn on turn 3 and kept in hand.
+# Turn 5: Forest's green is spent casting Sol Ring, so the Forest is tapped; Sol Ring then taps for colourless. Emerald gives the only
+# green left, and Pearl (white), Jet, Ruby and two Islands add the rest: eight mana with one green and one white. Monstrosity {4}{G}{G} is
+# refused for colour. A mutant asking for {4}{G}{W} would accept that pool, so this scenario kills it. Turn 7: Forest, Emerald, Pearl, Jet,
+# Ruby and one Island pay exactly {4}{G}{G}; the pool is empty and the Giant is an 8/8 with two counters and reach.
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swarmborn Giant
+Forest
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Swarmborn Giant.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Swarmborn Giant.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swarmborn Giant.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Swarmborn Giant.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Swarmborn Giant.Power = 8
+Bot1.Battlefield.Swarmborn Giant.Toughness = 8
+Bot1.Battlefield.Swarmborn Giant.Monstrous = true
+Bot1.Battlefield.Swarmborn Giant.Keywords = Reach
+Bot1.Mana =
