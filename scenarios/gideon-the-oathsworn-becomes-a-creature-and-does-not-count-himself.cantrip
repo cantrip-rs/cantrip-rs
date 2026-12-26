@@ -1,0 +1,53 @@
+# +2: a 5/5 white Soldier, still a planeswalker, until end of turn. He and one other creature attack: only one is a non-Gideon creature, so no
+# counters. The blocking Craw Wurm's damage to him is prevented. Loyalty 4 -> 6.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon, the Oathsworn
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Craw Wurm)
+Bot1.Hand.Gideon, the Oathsworn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gideon, the Oathsworn.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon, the Oathsworn.Power = 5
+? Bot1.Battlefield.Gideon, the Oathsworn.Toughness = 5
+? Bot1.Battlefield.Gideon, the Oathsworn.Types = Planeswalker; Creature
+? Bot1.Battlefield.Gideon, the Oathsworn.Subtypes = Gideon; Soldier
+? Bot1.Battlefield.Gideon, the Oathsworn.Colors = White
+? Bot1.Battlefield.Gideon, the Oathsworn.Keywords = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gideon, the Oathsworn > Bot2; Grizzly Bears > Bot2)
+? Stack.Count = 0
+Bot2.Block(Craw Wurm > Gideon, the Oathsworn)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Craw Wurm
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Gideon, the Oathsworn.Types = Planeswalker
+Bot1.Battlefield.Gideon, the Oathsworn.Counters.Loyalty = 6

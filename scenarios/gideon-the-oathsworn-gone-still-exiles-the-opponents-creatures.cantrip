@@ -1,0 +1,54 @@
+# Bot2 answers the -9 with Lightning Bolt on Gideon, who has 1 of his 10 loyalty left. He goes to the graveyard and is not exiled; Bot2's Hill Giant is
+# exiled all the same (CR 113.7a).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gideon, the Oathsworn
+Doubling Season
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Hill Giant
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gideon, the Oathsworn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gideon, the Oathsworn.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gideon, the Oathsworn.Activate(Ability: Exile Gideon)
+? Bot1.Battlefield.Gideon, the Oathsworn.Counters.Loyalty = 1
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gideon, the Oathsworn; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gideon, the Oathsworn = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Hill Giant
+Bot1.Graveyard = Gideon, the Oathsworn; Show and Tell; Black Lotus
