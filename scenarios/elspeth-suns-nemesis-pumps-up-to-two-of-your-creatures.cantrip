@@ -1,0 +1,60 @@
+# -1: two target creatures Bot1 controls get +2/+1 until end of turn; Bot2's creature is refused. Three are refused, and none is a
+# legal choice too. Loyalty 5 -> 4 -> 3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elspeth, Sun's Nemesis
+Grizzly Bears
+Hill Giant
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Craw Wurm)
+Bot1.Hand.Elspeth, Sun's Nemesis.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Elspeth, Sun's Nemesis.Activate(Bot2.Battlefield.Craw Wurm; Ability: Up to two)
+Bot1.Battlefield.Elspeth, Sun's Nemesis.Activate(Ability: Up to two)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears; Bot1.Battlefield.Hill Giant; Bot1.Battlefield.Llanowar Elves)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears; Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elspeth, Sun's Nemesis.Counters.Loyalty = 4
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Hill Giant.Power = 5
+? Bot1.Battlefield.Hill Giant.Toughness = 4
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Elspeth, Sun's Nemesis.Activate(Ability: Up to two)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elspeth, Sun's Nemesis.Counters.Loyalty = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
