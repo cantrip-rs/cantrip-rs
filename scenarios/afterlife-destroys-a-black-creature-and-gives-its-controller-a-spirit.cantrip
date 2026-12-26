@@ -1,0 +1,40 @@
+# Afterlife targets any creature, black included: Bot2's black Dark Confidant is a legal target (CR 115.1). It is destroyed,
+# and Bot2 gets a 1/1 white Spirit token.
+
+[Bot1 Deck]
+Black Lotus
+Afterlife
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Dark Confidant
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Afterlife.Cast(Bot2.Battlefield.Dark Confidant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Dark Confidant
+Bot2.Battlefield.Spirit Token.Power = 1
+Stack.Count = 0
