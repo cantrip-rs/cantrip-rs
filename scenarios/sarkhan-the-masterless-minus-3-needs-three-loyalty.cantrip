@@ -1,0 +1,38 @@
+# The -3 is refused at 2 loyalty and paid with the last counter at exactly 3, and still resolves (CR 606.6, 113.7a). Show and Tell puts
+# Omniscience onto the battlefield, so spells from hand are free. He has two on turn 3 and three on turn 5.
+
+[Bot1 Deck]
+Omniscience
+Black Lotus
+Show and Tell
+Sarkhan the Masterless
+Plains x3
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Sarkhan the Masterless.Cast(Ability: Without paying)
+Bot1.Battlefield.Sarkhan the Masterless.Activate(Ability: Create a 4/4)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sarkhan the Masterless.Activate(Ability: Create a 4/4; Cost: short)
+Bot1.Battlefield.Sarkhan the Masterless.Activate(Ability: each planeswalker)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sarkhan the Masterless.Activate(Ability: Create a 4/4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dragon Token#2.Power = 4
+Bot1.Battlefield.Sarkhan the Masterless = (absent)

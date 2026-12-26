@@ -1,0 +1,7 @@
+{
+  "name": "Sarkhan the Masterless",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Planeswalker — Sarkhan",
+  "loyalty": 5,
+  "oracleText": "Whenever a creature attacks you or a planeswalker you control, each Dragon you control deals 1 damage to that creature.\n+1: Until end of turn, each planeswalker you control becomes a 4/4 red Dragon creature and gains flying.\n−3: Create a 4/4 red Dragon creature token with flying."
+}
