@@ -44,11 +44,21 @@ static BURGEONING: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// An emblem with "untap all permanents you control during each opponent's untap step" and "you draw a card during each opponent's
+/// draw step" (Teferi, Who Slows the Sunset).
+static EMBLEM: CardDef = CardDef {
+    name: "Untap Test Emblem",
+    has_cost: false,
+    untap_in_others_untap_steps: &[permanents_you_control],
+    draws_in_opponents_draw_steps: 1,
+    ..CardDef::BLANK
+};
+
 const YOU: PlayerId = PlayerId(0);
 const THEM: PlayerId = PlayerId(1);
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&SKIN, &FROZEN_SKIN, &OPTIONAL_SKIN, &MUSE, &LAND, &BURGEONING])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&SKIN, &FROZEN_SKIN, &OPTIONAL_SKIN, &MUSE, &LAND, &BURGEONING, &EMBLEM])));
     Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() })
 }
 
@@ -199,4 +209,46 @@ fn a_rule_on_another_players_land_untaps_it_in_your_untap_step() {
     untap_step_of(&mut game, YOU);
     assert!(!is_tapped(&game, their_land));
     assert!(is_tapped(&game, their_other_land));
+}
+
+#[test]
+fn an_emblem_untaps_your_permanents_in_each_opponents_untap_step() {
+    let mut game = game();
+    let land = tapped(&mut game, &LAND, YOU);
+    untap_step_of(&mut game, THEM);
+    assert!(is_tapped(&game, land), "no emblem yet");
+    let emblem = game.cards.id_of(&EMBLEM);
+    cantrip_api::Game::create_emblem(&mut cx(&mut game), emblem, YOU).expect("an emblem");
+    let theirs = tapped(&mut game, &LAND, THEM);
+    untap_step_of(&mut game, THEM);
+    assert!(!is_tapped(&game, land));
+    assert!(!is_tapped(&game, theirs));
+    // It untaps nothing of theirs in your untap step.
+    game.state.update_obj(theirs, |o| o.tapped = true);
+    untap_step_of(&mut game, YOU);
+    assert!(is_tapped(&game, theirs));
+}
+
+#[test]
+fn an_emblem_draws_in_each_opponents_draw_step_and_never_in_your_own() {
+    let mut game = game();
+    let emblem = game.cards.id_of(&EMBLEM);
+    cantrip_api::Game::create_emblem(&mut cx(&mut game), emblem, YOU).expect("an emblem");
+    let land = game.cards.id_of(&LAND);
+    for player in [YOU, THEM] {
+        for _ in 0..4 {
+            let id = game.state.push_obj(Obj::new(land, player, Zone::library(player)));
+            game.state.zone_push(Zone::library(player), id);
+        }
+    }
+    let hands = |game: &Game| [YOU, THEM].map(|p| game.state.zone(Zone::hand(p)).len());
+    for (active, want) in [(THEM, [1, 1]), (YOU, [2, 1])] {
+        game.state.update_turn(|t| {
+            t.active = active;
+            t.number = 3;
+            t.set_step(Step::Draw);
+        });
+        crate::turn::begin_step(&mut cx(&mut game)).expect("nothing is asked");
+        assert_eq!(hands(&game), want);
+    }
 }
