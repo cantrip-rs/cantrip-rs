@@ -2,7 +2,8 @@
 //! anywhere" (CR 603.6c) and a card leaving a graveyard (CR 603.10a), which its trigger event can't show. Those words are
 //! the ability's `text`, written in its card's file, so this test holds them to the card's Oracle text (`CardDef::text`,
 //! generated from its JSON): each of the two is said by one of a card's triggered abilities exactly when the card's Oracle
-//! text has a trigger condition that says it - its own lines, the abilities it grants in quotes, and its reminder text.
+//! text has a trigger condition that says it - its own lines, the abilities it grants in quotes (its emblem's
+//! among them), and its reminder text.
 
 use cantrip_api::*;
 
@@ -30,6 +31,7 @@ fn oracle_conditions(text: &str) -> Vec<String> {
 #[test]
 fn zone_words_are_read_from_the_oracle_text() {
     let table = CardTable::new(cantrip_cards::all());
+    let emblems: Vec<&CardDef> = table.cards.iter().copied().filter(|def| def.name.ends_with(" emblem")).collect();
     let mut wrong = Vec::new();
     let (mut from_anywhere, mut leaves_graveyard, mut control_lost) = (0, 0, 0);
     for card in table.cards.iter().filter(|c| !c.text.is_empty()) {
@@ -39,7 +41,11 @@ fn zone_words_are_read_from_the_oracle_text() {
             control_lost: a.control_lost || w.control_lost,
         });
         // A Room's (or other split card's) Oracle text is both halves' text, and each half's abilities are its own (CR 709.5).
-        let defs: Vec<&CardDef> = std::iter::once(*card).chain(card.split.into_iter().flat_map(|(left, right)| [left, right])).collect();
+        // An emblem's abilities are quoted in the text of the card that gives it, and written on the emblem's own definition (CR 114.1).
+        let defs: Vec<&CardDef> = std::iter::once(*card)
+            .chain(card.split.into_iter().flat_map(|(left, right)| [left, right]))
+            .chain(emblems.iter().copied().filter(|def| def.name.strip_suffix(" emblem") == Some(card.name)))
+            .collect();
         let abilities = defs
             .iter()
             .flat_map(|def| def.abilities.iter().chain(def.delayed))
