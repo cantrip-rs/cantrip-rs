@@ -50,6 +50,12 @@ static PLAYER_AURA: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// A creature whose back face is the Aura with "enchant creature".
+static TURNS_INTO_AURA: CardDef = CardDef { name: "Attached Entry Turncoat", back: Some(&AURA), ..BEAR };
+
+/// A creature whose back face is the Aura with "enchant player".
+static TURNS_INTO_PLAYER_AURA: CardDef = CardDef { name: "Attached Entry Witch", back: Some(&PLAYER_AURA), ..BEAR };
+
 static EQUIPMENT: CardDef = CardDef {
     name: "Attached Entry Equipment",
     types: TypeSet::of(&[CardType::Artifact]),
@@ -163,7 +169,7 @@ static HEXPROOF_BEAR: CardDef = CardDef {
 static ARTIFACT: CardDef = CardDef { name: "Attached Entry Artifact", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&LAND, &BEAR, &AURA, &EQUIPMENT, &ARTIFACT, &WARDING_AURA, &COSTLY_AURA, &WATCHER, &YOUR_AURA, &ANIMATOR, &HEXPROOF_BEAR, &EQUIPMENT_ANIMATOR, &PLAYER_AURA])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&LAND, &BEAR, &AURA, &EQUIPMENT, &ARTIFACT, &WARDING_AURA, &COSTLY_AURA, &WATCHER, &YOUR_AURA, &ANIMATOR, &HEXPROOF_BEAR, &EQUIPMENT_ANIMATOR, &PLAYER_AURA, &TURNS_INTO_AURA, &TURNS_INTO_PLAYER_AURA])));
     let deck = || vec![table.id_of(&LAND); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -560,4 +566,50 @@ fn an_aura_on_a_player_is_attached_to_another() {
     let creature_aura = put(&mut g, &AURA, YOU, Zone::BATTLEFIELD);
     assert!(!cantrip_api::Game::attach_to_player(&mut cx(&mut g), creature_aura, YOU), "enchant creature");
     assert_eq!(g.state.obj(creature_aura).attached_player, None);
+}
+
+fn put_transformed_attached(g: &mut Game, card: ObjectId, host: Target) -> Option<ObjectId> {
+    cantrip_api::Game::put_onto_battlefield_transformed_attached(&mut cx(g), card, YOU, host).expect("nothing is asked: the host is named")
+}
+
+/// A creature card returned transformed enters as the Aura on its back face (CR 712.11a), attached to the object or player named.
+#[test]
+fn a_card_returned_transformed_enters_as_its_aura_face_attached_to_the_host_named() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, OPPONENT, Zone::BATTLEFIELD);
+    for (def, host) in [(&TURNS_INTO_AURA, Target::Object(bear)), (&TURNS_INTO_PLAYER_AURA, Target::Player(OPPONENT))] {
+        let card = put(&mut g, def, YOU, Zone::graveyard(YOU));
+        let aura = put_transformed_attached(&mut g, card, host).expect("it entered");
+        let o = g.state.obj(aura);
+        assert!(o.zone.is(ZoneKind::Battlefield) && o.transformed);
+        assert_eq!((o.attached_to, o.attached_player, o.controller), (host.object(), host.player(), YOU));
+        assert!(cx(&mut g).chars(aura).has_subtype(Subtype::Aura));
+        state_based_actions(&mut g);
+        assert!(g.state.obj(aura).zone.is(ZoneKind::Battlefield), "it is legally attached");
+    }
+}
+
+/// The back face's own enchant ability judges the host: a land for "enchant creature", an object for "enchant player". The card
+/// stays in the graveyard (CR 303.4i).
+#[test]
+fn a_card_whose_aura_face_cannot_enchant_the_host_named_stays() {
+    let mut g = game();
+    let land = put(&mut g, &LAND, OPPONENT, Zone::BATTLEFIELD);
+    let bear = put(&mut g, &BEAR, OPPONENT, Zone::BATTLEFIELD);
+    for (def, host) in [(&TURNS_INTO_AURA, Target::Object(land)), (&TURNS_INTO_AURA, Target::Player(OPPONENT)), (&TURNS_INTO_PLAYER_AURA, Target::Object(bear))] {
+        let card = put(&mut g, def, YOU, Zone::graveyard(YOU));
+        assert_eq!(put_transformed_attached(&mut g, card, host), None);
+        assert!(g.state.obj(card).zone.is(ZoneKind::Graveyard));
+        assert!(g.state.obj(card).became.is_none(), "the card did not move");
+    }
+}
+
+/// A card that is not double-faced can't enter transformed: it stays in its zone (CR 712.11a), even an Aura that could enchant the host.
+#[test]
+fn a_card_with_no_back_face_does_not_return_transformed() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, OPPONENT, Zone::BATTLEFIELD);
+    let card = put(&mut g, &AURA, YOU, Zone::graveyard(YOU));
+    assert_eq!(put_transformed_attached(&mut g, card, Target::Object(bear)), None);
+    assert!(g.state.obj(card).zone.is(ZoneKind::Graveyard));
 }

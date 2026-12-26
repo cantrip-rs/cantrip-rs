@@ -3741,6 +3741,30 @@ pub fn put_onto_battlefield_attached_to_player(cx: &mut Cx, id: ObjectId, contro
     Ok(cx.one_event(|cx| put_attached_as_one_event(cx, &[(id, controller, Target::Player(player))]))?.first().copied().flatten())
 }
 
+/// Puts one object onto the battlefield with its back face up, attached to `host`, an object or a player
+/// (`Game::put_onto_battlefield_transformed_attached`, CR 712.11a): judged on its host as that face, as it would exist on the
+/// battlefield (CR 614.12). An Aura `host` is not a legal object for stays where it is (CR 303.4i), as does a card with no back face
+/// (CR 712.11a) or one whose back face is an instant or sorcery (CR 712.11b). The permanent, or None if it did not enter.
+pub fn put_onto_battlefield_transformed_attached(cx: &mut Cx, id: ObjectId, controller: PlayerId, host: Target) -> R<Option<ObjectId>> {
+    if cx.cards().backs[cx.s().obj(id).card.0 as usize].is_none() {
+        return Ok(None);
+    }
+    cx.one_event(|cx| {
+        if !live(cx.s(), id) || crate::static_rules::cant_enter(cx, id) || instant_or_sorcery_entering(cx, id, true) {
+            return Ok(None);
+        }
+        let mut entering = Entering { transformed: true, attach: host.object(), attach_player: host.player(), ..Entering::new(id, controller) };
+        cx.working_out(|cx| prepare_entry(cx, &mut entering))?;
+        match attached_entry(cx, &entering, &[id]) {
+            AttachedEntry::Stays => return Ok(None),
+            AttachedEntry::Unattached => (entering.attach, entering.attach_player) = (None, None),
+            AttachedEntry::Attached => {}
+        }
+        let new = move_together(cx, &[Moving { entering: Some(entering), ..Moving::to(id, Zone::BATTLEFIELD) }], ZoneReason::Other).first().copied();
+        Ok(new.filter(|&n| live(cx.s(), n) && cx.s().obj(n).zone.is(ZoneKind::Battlefield)))
+    })
+}
+
 fn put_attached_as_one_event(cx: &mut Cx, objects: &[(ObjectId, PlayerId, Target)]) -> R<Vec<Option<ObjectId>>> {
     // An object moves once however many times it is named (CR 400.7), with the first host named.
     let named: Vec<(usize, (ObjectId, PlayerId, Target))> =
