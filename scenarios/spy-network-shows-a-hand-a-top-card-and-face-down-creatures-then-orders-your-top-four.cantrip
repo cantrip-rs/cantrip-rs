@@ -1,0 +1,47 @@
+# Spy Network: "Look at target player's hand, the top card of that player's library, and any face-down creatures they
+# control. Look at the top four cards of your library, then put them back in any order" (CR 701.20e). Bot1 looks at Bot2's
+# hand, the Mountain on top and the face-down Zombie Cutthroat, not at its face-up Memnite (eleven looks in all); Bot2 learns
+# nothing of Bot1's cards. The Forest is put on top and drawn on turn 5. Afterwards the face-down creature is hidden again.
+
+[Bot1 Deck]
+Spy Network
+Island x7
+Plains
+Swamp
+Forest
+Taiga
+Island x8
+
+[Bot2 Deck]
+Zombie Cutthroat
+Memnite
+Black Lotus
+Swamp x5
+Mountain
+Swamp x11
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spy Network.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest; Plains; Swamp; Taiga)
+? Bot1.Looked = Swamp; Swamp; Swamp; Swamp; Swamp; Mountain; ; Plains; Swamp; Forest; Taiga
+? Bot1.Looked.Count = 11
+? Bot1.Sees.Bot2.FaceDown =
+? Bot1.Sees.Bot2.LibraryTop = (hidden)
+? Bot2.Looked = (absent)
+[T5 Bot1.Main1]
+? Bot1.Library = Plains; Swamp; Taiga; Island; Island; Island; Island; Island; Island; Island; Island
+
+[Expect]
+Turn = 5
+Bot1.Hand.Forest.Colors =
