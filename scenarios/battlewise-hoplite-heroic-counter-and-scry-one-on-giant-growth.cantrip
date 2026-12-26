@@ -1,0 +1,46 @@
+# Heroic on Battlewise Hoplite: Giant Growth targets it on turn 3, so its trigger puts a +1/+1 counter on it and scries 1, keeping Mountain on top. With the counter and Giant Growth's +3/+3 it is 6/6 (CR 603.2, 601.2c, 122.1a, 701.22a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Battlewise Hoplite
+Forest
+Giant Growth
+Island
+Island
+Plains
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Battlewise Hoplite.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Battlewise Hoplite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Battlewise Hoplite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Battlewise Hoplite.Power = 6
+Bot1.Library.Top = Mountain
