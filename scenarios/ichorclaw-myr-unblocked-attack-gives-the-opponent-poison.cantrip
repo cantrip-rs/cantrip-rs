@@ -1,0 +1,40 @@
+# Ichorclaw Myr {2} (1/1 infect). Cast on turn 3, it attacks on turn 5 into an empty board. It is not blocked, so its
+# "becomes blocked" trigger does nothing: Bot2 gets one poison counter, and the Myr stays 1/1.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Ichorclaw Myr
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ichorclaw Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ichorclaw Myr)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 20
+Bot1.Battlefield.Ichorclaw Myr.Power = 1

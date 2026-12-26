@@ -1,0 +1,11 @@
+{
+  "name": "Ichorclaw Myr",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Phyrexian Myr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhenever this creature becomes blocked, it gets +2/+2 until end of turn.",
+  "keywords": [
+    "Infect"
+  ]
+}
