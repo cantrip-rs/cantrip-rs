@@ -1,0 +1,65 @@
+# Notorious Assassin ({2}{B}, {T}, discard a card: destroy target nonblack creature, no regeneration): on turn 5 Bot1 pays {2}{B} with
+# a Swamp and blue mana and discards a card. Gravecrawler (black) is refused as the target, and Bot2's Memnite is destroyed.
+# Three blue mana from two Islands and Mox Sapphire are refused first, since {B} must come from the Swamp (CR 107.4, 602.2b).
+
+[Bot1 Deck]
+Black Lotus
+Notorious Assassin
+Swamp
+Mox Sapphire
+Island x8
+
+[Bot2 Deck]
+Mox Jet
+Gravecrawler
+Memnite
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Notorious Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Notorious Assassin.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Notorious Assassin.Activate(Bot2.Battlefield.Gravecrawler)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Notorious Assassin.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Notorious Assassin.Tapped = true
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Gravecrawler.Power = 2
+Bot1.Battlefield.Notorious Assassin.Tapped = true
+# Three cards are in hand at the activation, and exactly one is discarded (the cost is discard a card).
+Bot1.Hand.Count = 2

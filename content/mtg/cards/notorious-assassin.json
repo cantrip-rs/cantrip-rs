@@ -1,0 +1,8 @@
+{
+  "name": "Notorious Assassin",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Spellshaper Assassin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{B}, {T}, Discard a card: Destroy target nonblack creature. It can't be regenerated."
+}
