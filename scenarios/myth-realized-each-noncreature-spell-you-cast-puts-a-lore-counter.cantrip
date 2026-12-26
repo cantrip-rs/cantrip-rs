@@ -1,0 +1,44 @@
+# Myth Realized: "Whenever you cast a noncreature spell, put a lore counter on this enchantment." (CR 603.2, 601.2i, 122.1.) Bot1 casts
+# Myth Realized for {W} on turn 1 (Plains). Mox Ruby and Mox Emerald are noncreature spells: each cast puts one lore counter on Myth,
+# so it has 2 after both. A cast with no Myth on the battlefield (before it resolves) does not count, which the first check shows.
+
+[Bot1 Deck]
+Myth Realized
+Plains
+Mox Ruby
+Mox Emerald
+Forest x12
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Myth Realized.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myth Realized.Counters.Lore = (absent)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myth Realized.Counters.Lore = 1
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myth Realized.Counters.Lore = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Myth Realized.Counters.Lore = 2
+
+[Expect]
+Bot1.Battlefield.Myth Realized.Counters.Lore = 2
+Bot1.Battlefield.Myth Realized.Types = Enchantment

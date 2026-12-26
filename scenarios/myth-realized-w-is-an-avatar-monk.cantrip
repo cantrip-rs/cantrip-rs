@@ -1,0 +1,54 @@
+# Myth Realized: "{W}: Until end of turn, this enchantment becomes a Monk Avatar creature ..." (CR 205.3d, 613.1d, 611.2a). Its
+# creature types are exactly Monk and Avatar while it is animated, so it has the Avatar and Monk subtypes and no others (Elf is
+# not one of them). The same turn-3 setup as the lore-counter scenario: the Myth has two lore counters and attacks for 2.
+
+[Bot1 Deck]
+Myth Realized
+Plains
+Mox Ruby
+Mox Emerald
+Forest x12
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Myth Realized.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Myth Realized.Activate(Ability: Until end of turn)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myth Realized.Subtypes = Avatar; Monk
+? Bot1.Battlefield.Myth Realized.Power = 2
+Bot1.Attack(Myth Realized > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Myth Realized.Subtypes = Avatar; Monk
+Bot1.Battlefield.Myth Realized.Counters.Lore = 2
