@@ -1,0 +1,51 @@
+# "−10: Target player's life total becomes 1." Bot2 has Platinum Angel and -1 life: the total becomes 1 all the same, a gain of 2 (CR 119.5).
+
+[Life]
+Bot2: 2
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vraska, Relic Seeker
+Mountain
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Platinum Angel
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vraska, Relic Seeker.Cast
+Bot1.Battlefield.Vraska, Relic Seeker.Activate(Ability: Pirate)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Platinum Angel.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vraska, Relic Seeker.Activate(Ability: Pirate)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = -1
+Bot1.Battlefield.Vraska, Relic Seeker.Activate(Bot2; Ability: life total becomes 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 1

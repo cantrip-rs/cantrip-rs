@@ -1,0 +1,55 @@
+# "+2: Create a 2/2 black Pirate creature token with menace." "−10: Target player's life total becomes 1." Two copies of Teyo, Lightshield
+# Expert add one loyalty counter each: refused at 9, used at exactly 10. Bot2 goes from 20 life to 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vraska, Relic Seeker
+Black Lotus
+Teyo, Lightshield Expert
+Black Lotus
+Island
+Teyo, Lightshield Expert
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vraska, Relic Seeker.Cast
+Bot1.Battlefield.Vraska, Relic Seeker.Activate(Ability: Pirate)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Relic Seeker.Counters.Loyalty = 8
+? Bot1.Battlefield.Pirate Token.Power = 2
+? Bot1.Battlefield.Pirate Token.Toughness = 2
+? Bot1.Battlefield.Pirate Token.Colors = Black
+? Bot1.Battlefield.Pirate Token.Keywords = Menace
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vraska, Relic Seeker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Relic Seeker.Counters.Loyalty = 9
+! Bot1.Battlefield.Vraska, Relic Seeker.Activate(Bot2; Ability: life total becomes 1; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vraska, Relic Seeker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vraska, Relic Seeker.Activate(Bot2; Ability: life total becomes 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vraska, Relic Seeker = (absent)
+Bot1.Life = 20
+Bot2.Life = 1

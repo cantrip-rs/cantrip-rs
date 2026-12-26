@@ -1,0 +1,53 @@
+# "−3: Destroy target artifact, creature, or enchantment. Create a Treasure token." Hill Giant is destroyed and the Treasure pays for
+# Lightning Bolt; Mountain is no legal target. On turn 5 the target is Darksteel Relic: it is indestructible and stays, and Bot1
+# has a Treasure all the same (2017-09-29 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vraska, Relic Seeker
+Lightning Bolt
+Island x16
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Darksteel Relic
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vraska, Relic Seeker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Darksteel Relic.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vraska, Relic Seeker.Activate(Bot2.Battlefield.Mountain; Ability: Destroy target)
+Bot1.Battlefield.Vraska, Relic Seeker.Activate(Bot2.Battlefield.Hill Giant; Ability: Destroy target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Relic Seeker.Counters.Loyalty = 3
+? Bot2.Battlefield = Mountain; Darksteel Relic
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Treasure Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vraska, Relic Seeker.Activate(Bot2.Battlefield.Darksteel Relic; Ability: Destroy target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vraska, Relic Seeker = (absent)
+Bot2.Battlefield = Mountain; Darksteel Relic
+Bot1.Battlefield = Treasure Token

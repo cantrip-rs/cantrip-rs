@@ -1,0 +1,7 @@
+{
+  "name": "Vraska, Relic Seeker",
+  "manaCost": "{4}{B}{G}",
+  "type": "Legendary Planeswalker — Vraska",
+  "loyalty": 6,
+  "oracleText": "+2: Create a 2/2 black Pirate creature token with menace.\n−3: Destroy target artifact, creature, or enchantment. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\n−10: Target player's life total becomes 1."
+}
