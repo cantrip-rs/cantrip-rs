@@ -1,0 +1,33 @@
+# True Identity cast face up was not turned up and draws nothing; nor does Bot2's Zombie Cutthroat turned face up, not
+# "a permanent you control".
+
+[Bot1 Deck]
+Black Lotus
+True Identity
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Zombie Cutthroat
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.True Identity.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot2.Life = 15
+Bot1.Hand.Count = 5
