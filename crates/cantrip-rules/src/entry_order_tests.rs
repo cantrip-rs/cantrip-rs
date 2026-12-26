@@ -611,6 +611,53 @@ fn a_copy_replacement_that_does_not_say_it_made_a_copy_stops_a_verifying_run() {
     assert_eq!(std::panic::catch_unwind(entered).is_err(), crate::layers::verifying());
 }
 
+/// The copy effects of `UNTIL_END_OF_TURN_COPIES`: a copy of the permanent `at` that place on the battlefield, "until end of turn" or not.
+fn copy_in_turn(g: &mut dyn cantrip_api::Game, entering: &mut Entering, at: usize, until_end_of_turn: bool) {
+    let of = g.state().battlefield()[at];
+    entering.enter_as_copy_of(of, g.copiable_values(of), CopyAlso { until_end_of_turn, ..CopyAlso::NONE });
+}
+
+static UNTIL_END_OF_TURN_COPIES: [CardDef; 4] = [
+    CardDef { name: "Entry Order Turn Copy", enters_as_copy: Some(|g, e| { copy_in_turn(g, e, 0, true); Ok(()) }), ..CardDef::BLANK },
+    CardDef { name: "Entry Order Copy Then Turn Copy", enters_as_copy: Some(|g, e| { copy_in_turn(g, e, 0, false); copy_in_turn(g, e, 1, true); Ok(()) }), ..CardDef::BLANK },
+    CardDef { name: "Entry Order Two Turn Copies", enters_as_copy: Some(|g, e| { copy_in_turn(g, e, 0, true); copy_in_turn(g, e, 1, true); Ok(()) }), ..CardDef::BLANK },
+    CardDef { name: "Entry Order Turn Copy Then Copy", enters_as_copy: Some(|g, e| { copy_in_turn(g, e, 0, true); copy_in_turn(g, e, 1, false); Ok(()) }), ..CardDef::BLANK },
+];
+
+/// "Become a copy of [...] until end of turn" as a permanent enters (`CopyAlso::until_end_of_turn`; CR 614.1c, 611.2a): it is what
+/// the last copy effect made it, and as the turn ends what it is without the copies that last for the turn: its own card, or the
+/// copy that a lasting effect applied before made it. A lasting copy applied after leaves nothing to end.
+#[test]
+fn a_copy_until_end_of_turn_ends_as_what_the_permanent_is_without_it() {
+    let [turn, copy_then_turn, two_turns, turn_then_copy] = &UNTIL_END_OF_TURN_COPIES;
+    let table: &'static CardTable =
+        Box::leak(Box::new(CardTable::new([&FILLER, &TAPLAND, turn, copy_then_turn, two_turns, turn_then_copy])));
+    let (first, second) = (table.id_of(&TAPLAND), table.id_of(&FILLER));
+    for (def, now, ends_as) in
+        [(turn, first, Some(None)), (copy_then_turn, second, Some(Some(first))), (two_turns, second, Some(None)), (turn_then_copy, second, None)]
+    {
+        let mut g = Game::new(table, &Setup { decks: vec![vec![table.id_of(&FILLER); 5]; 2], ..Default::default() });
+        put(&mut g, &TAPLAND, YOU, Zone::BATTLEFIELD);
+        put(&mut g, &FILLER, YOU, Zone::BATTLEFIELD);
+        let id = put(&mut g, def, YOU, Zone::hand(YOU));
+        let mut c = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        assert!(crate::ops::put_onto_battlefield_with(&mut c, &[(id, YOU, false)], ZoneReason::Other, &[]).is_ok());
+        let entered = *g.state.battlefield().last().expect("it entered");
+        assert_eq!(g.state.obj(entered).copy.map(|copy| copy.card), Some(now), "{}", def.name);
+        let ends: Vec<Option<CardId>> = g
+            .state
+            .effects
+            .iter()
+            .filter(|e| e.affected == entered && e.duration == Duration::EndOfTurn)
+            .filter_map(|e| match e.kind {
+                EffectKind::RestoreCopy(beneath) => Some(beneath.map(|copy| copy.card)),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(ends, Vec::from_iter(ends_as), "{}", def.name);
+    }
+}
+
 /// The line offered for a permanent's own entering replacement: its static ability's, not reminder text's nor a triggered
 /// ability's after an ability word.
 #[test]

@@ -1,0 +1,60 @@
+# Shadow Kin, cast with flash on Bot2's turn: turn 3's upkeep, each player mills three. Bot1 may exile a creature card from among
+# them, Bot2's Phyrexian Walker here, not the Island, and Shadow Kin becomes a copy with this ability (CR 707.9a, 701.17c). Turn 5
+# it does so again with its own Memnite, turn 7 Bot1 exiles nothing.
+
+[Variant]
+Bot1: hand 3; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Shadow Kin
+Island
+Ornithopter
+Island x2
+Memnite
+Island x3
+Hill Giant
+Island x30
+
+[Bot2 Deck]
+Island
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shadow Kin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 5
+? Bot2.Graveyard.Count = 3
+! Bot1.Choose(Island)
+Bot1.Choose(Phyrexian Walker)
+? Bot1.Battlefield = Phyrexian Walker
+? Bot2.Graveyard.Count = 2
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield = Memnite
+? Exile.Count = 2
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield = Memnite
+Exile.Count = 2
+Bot1.Graveyard.Count = 10
+Stack.Count = 0

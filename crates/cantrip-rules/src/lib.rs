@@ -4823,6 +4823,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::saddle(self, permanent);
     }
 
+    fn become_crewed(&mut self, permanent: ObjectId) {
+        ops::crew(self, permanent);
+    }
+
     fn solve(&mut self, permanent: ObjectId) {
         ops::solve(self, permanent);
     }

@@ -1,0 +1,63 @@
+# The Animus: at Bot1's end step the legendary Ragavan in the graveyard is exiled with a memory counter; Memnite, not legendary, is
+# no target. Turn 3, only as a sorcery, Bofur becomes a copy of it until Bot1's next turn (CR 611.2a): still on turn 4, no more on
+# turn 5.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+The Animus
+Black Lotus
+Ragavan, Nimble Pilferer
+Memnite
+Lightning Bolt x2
+Black Lotus
+Bofur, Reliable Guardian
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Animus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ragavan, Nimble Pilferer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+! Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Ragavan, Nimble Pilferer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Ragavan, Nimble Pilferer.Counters.Memory = 1
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.The Animus.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bofur, Reliable Guardian.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.The Animus.Activate
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Ornithopter; Ragavan, Nimble Pilferer; The Animus
+? Bot1.Battlefield.The Animus.Tapped = true
+? Bot1.Battlefield.Ragavan, Nimble Pilferer.Power = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ragavan, Nimble Pilferer.Toughness = 1
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield = Bofur, Reliable Guardian; Ornithopter; The Animus

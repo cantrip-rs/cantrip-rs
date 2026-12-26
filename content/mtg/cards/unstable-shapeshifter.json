@@ -1,0 +1,8 @@
+{
+  "name": "Unstable Shapeshifter",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Whenever another creature enters, this creature becomes a copy of that creature, except it has this ability."
+}

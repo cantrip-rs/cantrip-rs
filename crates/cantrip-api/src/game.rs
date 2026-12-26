@@ -2381,6 +2381,10 @@ pub trait Game: Query {
     fn monstrosity(&mut self, permanent: ObjectId, counters: i32);
     /// A creature becomes saddled until end of turn (CR 702.171b), seen as `Event::BecameSaddled` each time it happens.
     fn become_saddled(&mut self, permanent: ObjectId);
+
+    /// A Vehicle becomes crewed (CR 702.122e), a crew ability of it resolving: no state, only `Event::BecameCrewed`, each time it
+    /// happens.
+    fn become_crewed(&mut self, permanent: ObjectId);
     /// A permanent becomes solved (CR 720.3a-b): one on the battlefield that is not solved is given the designation, and
     /// what watches for it sees `Event::Solved`. One that has left the battlefield, or is solved already, is unchanged.
     fn solve(&mut self, permanent: ObjectId);

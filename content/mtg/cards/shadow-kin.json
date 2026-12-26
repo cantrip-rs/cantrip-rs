@@ -1,0 +1,11 @@
+{
+  "name": "Shadow Kin",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nAt the beginning of your upkeep, each player mills three cards. You may exile a creature card from among the cards milled this way. If you do, this creature becomes a copy of that card, except it has this ability.",
+  "keywords": [
+    "Flash"
+  ]
+}

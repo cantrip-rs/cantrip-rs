@@ -1,0 +1,74 @@
+# Lazav, Dimir Mastermind: Bot2 mills Memnite, Phyrexian Walker and two Islands. Each creature card triggers him: he becomes one,
+# legendary, with his name, hexproof and this ability (CR 707.9a-b), and Bot1 declines the other. Bot1's own Memnite dying triggers
+# nothing. Still so on turn 3 (CR 611.2a), when Bot2's Ornithopter, killed on the battlefield, changes him again.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Lazav, Dimir Mastermind
+Memnite
+Black Lotus
+Sweet Oblivion
+Black Lotus
+Lightning Bolt
+Black Lotus
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lazav, Dimir Mastermind.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Battlefield.Lazav, Dimir Mastermind.Keywords = Hexproof
+Bot1.Hand.Sweet Oblivion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Lazav, Dimir Mastermind; Lazav, Dimir Mastermind)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Lazav, Dimir Mastermind.Types = Artifact; Creature
+? Bot1.Battlefield.Lazav, Dimir Mastermind.Supertypes = Legendary
+? Bot1.Battlefield.Lazav, Dimir Mastermind.Keywords = Hexproof
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Lazav, Dimir Mastermind.Types = Artifact; Creature
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Lazav, Dimir Mastermind.Power = 0
+Bot1.Battlefield.Lazav, Dimir Mastermind.Toughness = 2
+Bot1.Battlefield.Lazav, Dimir Mastermind.Keywords = Flying; Hexproof
+Bot1.Battlefield.Lazav, Dimir Mastermind.Supertypes = Legendary

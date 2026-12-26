@@ -1,0 +1,58 @@
+# Gogo, Mysterious Mime becomes a copy of Memnite, except its name is Gogo, Mysterious Mime (CR 707.9b). Both get +2/+0 and haste
+# and must attack (CR 508.1d): attacking with fewer is refused. Phyrexian Walker need not attack. On turn 3 it is a 2/2 without
+# haste, and Bot2's creature is no target.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Gogo, Mysterious Mime
+Memnite
+Phyrexian Walker
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gogo, Mysterious Mime.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Gogo, Mysterious Mime.Types = Artifact; Creature
+? Bot1.Battlefield.Gogo, Mysterious Mime.Power = 3
+? Bot1.Battlefield.Gogo, Mysterious Mime.Toughness = 1
+? Bot1.Battlefield.Gogo, Mysterious Mime.Keywords = Haste
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack(Gogo, Mysterious Mime > Bot2; Alone: yes)
+! Bot1.Attack(Memnite > Bot2; Alone: yes)
+Bot1.Attack(Gogo, Mysterious Mime > Bot2; Memnite > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Gogo, Mysterious Mime.Power = 2
+Bot1.Battlefield.Gogo, Mysterious Mime.Types = Creature
+Bot1.Battlefield.Gogo, Mysterious Mime.Keywords = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)

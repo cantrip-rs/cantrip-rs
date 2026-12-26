@@ -1,0 +1,57 @@
+# Sakashima's Will, both modes, as Bot1 controls its commander Ragavan (CR 700.2): Bot2 chooses the Llanowar Elves, and Bot1 gains
+# control of it. Then Bot1 chooses Memnite, and each other creature Bot1 controls, the Elves and Ragavan too, becomes a copy until
+# end of turn. Turn 4 the copies are over; the control is not (CR 611.2a).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Ragavan, Nimble Pilferer
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Black Lotus x2
+Sakashima's Will
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Llanowar Elves
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Ragavan, Nimble Pilferer.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sakashima's Will.Cast
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Memnite)
+Bot2.Choose(Llanowar Elves)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite)
+? Bot1.Battlefield = Memnite; Memnite; Memnite
+? Bot2.Battlefield = Ornithopter
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Llanowar Elves; Ragavan, Nimble Pilferer
+Bot2.Battlefield = Ornithopter

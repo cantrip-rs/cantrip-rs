@@ -1,0 +1,59 @@
+# Scion of the Ur-Dragon: Bot1 searches; Memnite is no Dragon, and one card is found, not two. A Shivan Dragon goes to the graveyard
+# and the Scion is a 5/5 copy of it. The second activation, already on the stack, finds nothing (CR 701.23b), and it stays. On turn
+# 2 it is the Scion again, and both searches shuffled.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Scion of the Ur-Dragon
+Black Lotus x2
+Island x3
+Memnite
+Shivan Dragon x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scion of the Ur-Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Scion of the Ur-Dragon.Activate
+Bot1.Battlefield.Scion of the Ur-Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{U}{U}{U}{U}{U}{B}{B}{R}{R}{G}{G}
+! Bot1.Search(Memnite)
+! Bot1.Search(Shivan Dragon; Shivan Dragon)
+Bot1.Search(Shivan Dragon)
+? Bot1.Battlefield.Shivan Dragon.Power = 5
+? Bot1.Graveyard.Shivan Dragon.Power = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+? Bot1.Battlefield = Shivan Dragon
+? Bot1.Shuffles = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Scion of the Ur-Dragon
+Bot1.Battlefield.Scion of the Ur-Dragon.Power = 4
+Bot1.Battlefield.Scion of the Ur-Dragon.Keywords = Flying

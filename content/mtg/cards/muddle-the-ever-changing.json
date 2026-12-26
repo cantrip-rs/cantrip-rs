@@ -1,0 +1,8 @@
+{
+  "name": "Muddle, the Ever-Changing",
+  "manaCost": "{2}{U}{R}",
+  "type": "Legendary Creature — Elemental Otter Shapeshifter",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an instant or sorcery spell, Muddle becomes a copy of up to one target nonlegendary creature you control until end of turn, except it has myriad. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)"
+}

@@ -617,3 +617,112 @@ pub fn become_copies(g: &mut dyn Game, source: ObjectId, permanents: &[ObjectId]
         }
     });
 }
+
+/// What a "you may have this creature become a copy" asks when the copy keeps the ability that made it.
+pub const BECOME_A_COPY: Question =
+    Question::new("Copy", "become a copy of that creature?", "It keeps this ability", "Become a copy", "Keep current form");
+
+/// "This permanent becomes a copy of [`of`] [for `duration`], except [`exception`]" (CR 707.2, 707.9, 611.2a): the resolving ability's
+/// source takes the copiable values of `of` as they are now, or as they last were if it is gone (CR 608.2h), changed by the exception,
+/// which is copiable too (CR 707.9a-b). "Except it has this ability" is `.with_ability(item.ability)`: the resolving ability itself, so
+/// that the copy can change again. Nothing once the source has left the battlefield. Unstable Shapeshifter and Shapeshifter's Marrow
+/// print it.
+pub fn this_becomes_a_copy_of(
+    g: &mut dyn Game,
+    item: &StackItem,
+    of: ObjectId,
+    exception: impl FnOnce(Copiable) -> Copiable,
+    duration: Duration,
+) {
+    let values = exception(g.copiable_values(of));
+    become_copies(g, item.object, &[item.object], values, duration);
+}
+
+/// `this_becomes_a_copy_of` the first target: "this permanent becomes a copy of target [...]". Nothing if no target was chosen or it is
+/// no longer legal (CR 608.2b). Thespian's Stage and Mirage Mirror print it.
+pub fn this_becomes_a_copy_of_target(
+    g: &mut dyn Game,
+    item: &StackItem,
+    exception: impl FnOnce(Copiable) -> Copiable,
+    duration: Duration,
+) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    this_becomes_a_copy_of(g, item, target, exception, duration);
+    Ok(())
+}
+
+/// "You may have this permanent become a copy of [`of`]" (CR 608.2d), asking the ability's controller `question` while the permanent is
+/// there to change, then `this_becomes_a_copy_of`. Whether it became the copy ("if you do"). Renegade Doppelganger and Lazav, Dimir
+/// Mastermind print it.
+pub fn this_may_become_a_copy_of(
+    g: &mut dyn Game,
+    item: &StackItem,
+    of: ObjectId,
+    exception: impl FnOnce(Copiable) -> Copiable,
+    duration: Duration,
+    question: &'static Question,
+) -> Result<bool, Suspend> {
+    if !crate::effects::ask_may_this_card(g, item, Purpose::Ask(question))? {
+        return Ok(false);
+    }
+    this_becomes_a_copy_of(g, item, of, exception, duration);
+    Ok(true)
+}
+
+/// `this_may_become_a_copy_of` the first target: "you may have this permanent become a copy of target [...]". Nothing is asked if the
+/// target is no longer legal (CR 608.2b). Cephalid Facetaker and Crystalline Resonance print it.
+pub fn this_may_become_a_copy_of_target(
+    g: &mut dyn Game,
+    item: &StackItem,
+    exception: impl FnOnce(Copiable) -> Copiable,
+    duration: Duration,
+    question: &'static Question,
+) -> Result<bool, Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(false) };
+    this_may_become_a_copy_of(g, item, target, exception, duration, question)
+}
+
+/// "You may have this creature become a copy of target creature, except it has this ability" (CR 707.2, 707.9a, 608.2d): the copy has
+/// the resolving ability, so it can change again and a copy of it has the ability too. No duration is stated, so it lasts while the
+/// permanent stays on the battlefield (CR 611.2a). Artisan of Forms, Cryptoplasm and Protean Thaumaturge print it.
+pub fn may_become_a_copy_that_keeps_this_ability(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let exception = |copied: Copiable| copied.with_ability(item.ability);
+    this_may_become_a_copy_of_target(g, item, exception, Duration::Indefinite, &BECOME_A_COPY).map(|_| ())
+}
+
+/// "Each other [`kind`] [`whose` controls] becomes a copy of [`original`] until end of turn, except [`exception`]" (CR 707.2, 611.2c): every
+/// permanent of that card type on the battlefield as this resolves but `original`, every player's with `whose` `None`. One that enters
+/// or becomes one later is not affected. Mirrorweave, Naga Fleshcrafter, Nanogene Conversion and Masterful Replication print it.
+pub fn each_other_becomes_a_copy(
+    g: &mut dyn Game,
+    item: &StackItem,
+    original: ObjectId,
+    kind: CardType,
+    whose: Option<PlayerId>,
+    exception: impl FnOnce(Copiable) -> Copiable,
+) {
+    let values = exception(g.copiable_values(original));
+    let others: Vec<ObjectId> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| id != original && whose.is_none_or(|player| g.controller(id) == player) && g.chars(id).is(kind))
+        .collect();
+    become_copies(g, item.object, &others, values, Duration::EndOfTurn);
+}
+
+/// "Target [...] becomes a copy of [a second target], except [`exception`]" (CR 707.2, 707.9b): the first target takes the second's
+/// copiable values. With either target no longer legal nothing happens (CR 608.2b). Shapesharer, True Polymorph and Shuri, Wakandan
+/// Inventor print it.
+pub fn first_target_becomes_a_copy_of_the_second(
+    g: &mut dyn Game,
+    item: &StackItem,
+    exception: impl FnOnce(Copiable) -> Copiable,
+    duration: Duration,
+) -> Result<(), Suspend> {
+    let (Some(first), Some(second)) = (crate::targets::object(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
+    let values = exception(g.copiable_values(second));
+    become_copies(g, item.object, &[first], values, duration);
+    Ok(())
+}

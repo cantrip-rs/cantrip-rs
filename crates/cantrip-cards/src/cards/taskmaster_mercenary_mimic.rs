@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::YOUR_FIRST_MAIN_PHASE;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{copy, targets};
 use cantrip_oracle as oracle;
 
 /// "Target creature on the battlefield or creature card in a graveyard" (CR 115.1): any creature permanent, or a creature card in
@@ -17,18 +17,10 @@ fn creature_or_creature_card_in_a_graveyard(q: &dyn Query, asker: &Asker, t: Tar
 /// counters and other effects on him stay, and the copy has no Photographic Reflexes unless the copied creature does. Nothing if
 /// no target was chosen or it is no longer legal (CR 608.2b).
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
     let words = g.words(item.object);
-    let values = g
-        .copiable_values(target)
-        .named("Taskmaster, Mercenary Mimic")
-        .typed(
-            TypeSet::of(&[CardType::Creature]),
-            SubtypeSet::of(&[words.subtype(Subtype::Human), words.subtype(Subtype::Mercenary), words.subtype(Subtype::Villain)]),
-        )
-        .legendary();
-    g.become_copy(item.object, item.object, values, Duration::UntilNextTurnOf(item.controller));
-    Ok(())
+    let subtypes = SubtypeSet::of(&[words.subtype(Subtype::Human), words.subtype(Subtype::Mercenary), words.subtype(Subtype::Villain)]);
+    let exception = |copied: Copiable| copied.named("Taskmaster, Mercenary Mimic").typed(TypeSet::of(&[CardType::Creature]), subtypes).legendary();
+    copy::this_becomes_a_copy_of_target(g, item, exception, Duration::UntilNextTurnOf(item.controller))
 }
 
 pub static CARD: CardDef = CardDef {

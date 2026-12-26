@@ -1,0 +1,56 @@
+# Echoing Equation, the back face of Augmenter Pugilist (CR 712.8b): Bot1 chooses the legendary Ragavan, and each other creature
+# Bot1 controls becomes a copy of it that isn't legendary (CR 707.9b), so the legend rule takes none. Bot2's Memnite is no target
+# and is no copy. Phyrexian Walker, cast afterwards, is not affected (CR 611.2c). On turn 4 all is as before.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Black Lotus
+Ragavan, Nimble Pilferer
+Black Lotus
+Grizzly Bears
+Black Lotus x2
+Augmenter Pugilist
+Phyrexian Walker
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Augmenter Pugilist.Cast(Bot2.Battlefield.Memnite; Ability: back face)
+Bot1.Hand.Augmenter Pugilist.Cast(Bot1.Battlefield.Ragavan, Nimble Pilferer; Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Ragavan, Nimble Pilferer; Ragavan, Nimble Pilferer; Ragavan, Nimble Pilferer; Ragavan, Nimble Pilferer; Phyrexian Walker
+? Bot1.Battlefield.Ragavan, Nimble Pilferer#1.Supertypes = (absent)
+? Bot1.Battlefield.Ragavan, Nimble Pilferer#2.Supertypes = (absent)
+? Bot1.Battlefield.Ragavan, Nimble Pilferer#3.Supertypes = Legendary
+? Bot2.Battlefield = Memnite
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Memnite; Ornithopter; Ragavan, Nimble Pilferer; Phyrexian Walker

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{copy, targets};
 use cantrip_oracle as oracle;
 
 /// "{2}, {T}: This land becomes a copy of target land, except it has this ability." The target's copiable values as the
@@ -10,10 +10,7 @@ use cantrip_oracle as oracle;
 /// tapped. It doesn't enter, so no "enters" ability or "enters with" replacement of the copied land applies (the ruling).
 /// Nothing happens if the target is gone (CR 608.2b: the core doesn't resolve it).
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(land) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(land).with_ability(item.ability);
-    g.become_copy(item.object, item.object, values, Duration::Indefinite);
-    Ok(())
+    copy::this_becomes_a_copy_of_target(g, item, |copied| copied.with_ability(item.ability), Duration::Indefinite)
 }
 
 pub static CARD: CardDef = CardDef {
