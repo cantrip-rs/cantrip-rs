@@ -1,0 +1,58 @@
+# Benalish Sleeper {1}{W} kicked for {B} with three players: each chooses a creature of their own in turn order and they are
+# sacrificed together (CR 701.21a, 101.4). Bot1 keeps the Sleeper, Bot2 its Ornithopter, and Bot3 loses its only creature, no
+# choice to make.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Benalish Sleeper
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Grizzly Bears
+Mox Emerald x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald#1.Activate
+Bot3.Battlefield.Mox Emerald#2.Activate
+Bot3.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Benalish Sleeper.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Memnite)
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Grizzly Bears
+Stack.Count = 0
