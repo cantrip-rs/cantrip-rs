@@ -1,0 +1,36 @@
+# Battlewing Mystic {1}{U} kicked for {R}: its trigger discards the whole hand (CR 701.9a), then draws two cards, the Serra
+# Angel and the Craw Wurm on top of the library.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Mox Ruby
+Battlewing Mystic
+Grizzly Bears
+Hill Giant
+Shock
+Serra Angel
+Craw Wurm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Battlewing Mystic.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Craw Wurm; Serra Angel
+Bot1.Graveyard = Shock; Hill Giant; Grizzly Bears
+Stack.Count = 0

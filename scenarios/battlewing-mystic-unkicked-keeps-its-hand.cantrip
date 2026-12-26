@@ -1,0 +1,29 @@
+# Battlewing Mystic {1}{U} with three blue mana and no red for its kicker {R}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, nothing triggers: the hand stays and no card is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Battlewing Mystic
+Hill Giant
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Battlewing Mystic.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Battlewing Mystic.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Hill Giant; Island; Island; Island; Shock
+Bot1.Battlefield.Battlewing Mystic.Keywords = Flying

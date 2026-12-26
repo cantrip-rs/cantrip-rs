@@ -1,0 +1,11 @@
+{
+  "name": "Battlewing Mystic",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\nFlying\nWhen this creature enters, if it was kicked, discard your hand, then draw two cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
