@@ -1,0 +1,48 @@
+# Skittish Valesk: Bot1 wins the flip at its upkeep, and it stays face up, a 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Skittish Valesk
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Black Lotus
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2; 2; 2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Skittish Valesk.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.Skittish Valesk.Power = 5
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Skittish Valesk.Power = 5
+Bot1.Battlefield.Skittish Valesk.Keywords = Morph
