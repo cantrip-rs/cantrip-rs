@@ -1,0 +1,42 @@
+# Mutavault is a creature until end of turn, which is no copiable value (CR 707.2): Wall of Stolen Identity copying it is
+# a land with defender, not a creature, and so no Wall (CR 205.3d). "When you do" still taps the Mutavault, which doesn't
+# untap on turn 3 while Bot1 controls the copy.
+
+[Bot1 Deck]
+Mutavault
+Gleemox x5
+Wall of Stolen Identity
+Island x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Mutavault.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Wall of Stolen Identity.Cast
+Bot1.Accept
+[Bot1.Main2]
+? Bot1.Battlefield.Mutavault#1.Tapped = true
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mutavault#1.Tapped = true
+Bot1.Battlefield.Mutavault#2.Tapped = false
+Bot1.Battlefield.Mutavault#2.Types = Land
+Bot1.Battlefield.Mutavault#2.Subtypes = (absent)
+Bot1.Battlefield.Mutavault#2.Keywords = Defender

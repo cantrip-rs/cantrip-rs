@@ -1,0 +1,61 @@
+# Bot1 returns Bot2's Hill Giant to hand with the "when you do" trigger on the stack. There is no copied creature to tap
+# (CR 400.7, 608.2h), and Wall of Stolen Identity is still a Hill Giant with defender. The Hill Giant cast again on turn 4
+# is another object: it untaps on turn 6 after attacking.
+
+[Bot1 Deck]
+Gleemox x5
+Wall of Stolen Identity
+Unsummon
+Island x25
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Island x2
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Wall of Stolen Identity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Hill Giant)
+[Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot2.Battlefield.Hill Giant.Tapped = false
+Bot1.Battlefield.Hill Giant.Keywords = Defender
+Bot1.Battlefield.Hill Giant.Subtypes = Giant; Wall

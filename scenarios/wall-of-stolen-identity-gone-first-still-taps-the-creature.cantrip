@@ -1,0 +1,52 @@
+# Bot1 returns the Wall to hand with the trigger on the stack: the copied Hill Giant is tapped all the same, but untaps as
+# normal on turn 4 (the ruling).
+
+[Bot1 Deck]
+Gleemox x5
+Wall of Stolen Identity
+Unsummon
+Island x25
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Island x2
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Wall of Stolen Identity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot2.Battlefield.Hill Giant.Tapped = false
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Hill Giant)
+[Bot1.Main2]
+? Bot1.Hand.Count = 2
+? Bot2.Battlefield.Hill Giant.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Hill Giant.Tapped = false
