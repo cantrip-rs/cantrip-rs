@@ -1,0 +1,9 @@
+{
+  "name": "Spiked Pit Trap",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "Flash\n{5}, {T}, Sacrifice this artifact: Choose target creature, then roll a d20.\n1—9 | This artifact deals 5 damage to that creature.\n10—20 | This artifact deals 5 damage to that creature. Create a Treasure token.",
+  "keywords": [
+    "Flash"
+  ]
+}
