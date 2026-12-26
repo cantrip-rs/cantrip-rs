@@ -1,0 +1,43 @@
+# Rush of Inspiration (instant, {1}{U/R}{U/R}) is cast on turn 3 after Riddle Gate Gargoyle banked three energy on turn 1 (Mox Pearl W
+# and Mox Sapphire U paid its cost). It draws two cards, then Bot1 pays {E}{E} rather than discarding at random: energy goes 3 -> 1,
+# the hand keeps all four Islands (the draws are Islands, so no card is chosen at random), and the spell goes to the graveyard
+# (CR 121.1, 107.14, 118.12, 701.9b). The deck is read top first: the opening seven are Pearl, Sapphire, Gargoyle, Rush, and three Islands.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Riddle Gate Gargoyle
+Rush of Inspiration
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Riddle Gate Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rush of Inspiration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Rush of Inspiration
+Bot2.Life = 20
