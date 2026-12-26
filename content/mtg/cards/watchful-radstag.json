@@ -1,0 +1,8 @@
+{
+  "name": "Watchful Radstag",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elk Mutant",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever this creature evolves, create a token that's a copy of it."
+}

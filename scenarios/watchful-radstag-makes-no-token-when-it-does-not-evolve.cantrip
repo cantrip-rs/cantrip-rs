@@ -1,0 +1,46 @@
+# Watchful Radstag (2/2): Phyrexian Walker (0/3) triggers evolve on turn 3, and in response Giant Growth makes the Radstag a 5/5. The
+# comparison is made again on resolution (CR 702.100b), so there is no counter, it does not evolve and no token is made. On turn 5 Hunger
+# of the Howlpack puts a +1/+1 counter on it, which is not evolving either (CR 702.100b).
+
+[Bot1 Deck]
+Black Lotus
+Watchful Radstag
+Phyrexian Walker
+Mox Emerald
+Giant Growth
+Hunger of the Howlpack
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Watchful Radstag.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Watchful Radstag)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Watchful Radstag.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Count = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Watchful Radstag)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Watchful Radstag.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 3

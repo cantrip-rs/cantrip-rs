@@ -1,0 +1,47 @@
+# Watchful Radstag ({2}{G}, 2/2): "Whenever this creature evolves, create a token that's a copy of it" (CR 702.100b, 707.2). On turn 3
+# Phyrexian Walker (0/3) evolves it into a 3/3 and it makes a token: a 2/2 Radstag, for counters are not copied. The token entering (2/2)
+# is no bigger than the Radstag. Steel Wall (0/4) then evolves both, the token being an evolving Radstag itself, and each makes another
+# token: a 4/4, a 3/3 and two 2/2s.
+
+[Bot1 Deck]
+Black Lotus
+Watchful Radstag
+Phyrexian Walker
+Steel Wall
+Mox Ruby
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Watchful Radstag.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Watchful Radstag#2.Power = 2
+? Bot1.Battlefield.Watchful Radstag#2.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Watchful Radstag#2.Subtypes = Elk; Mutant
+? Bot1.Battlefield.Watchful Radstag#1.Power = 3
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Watchful Radstag; Watchful Radstag)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Watchful Radstag#1.Power = 4
