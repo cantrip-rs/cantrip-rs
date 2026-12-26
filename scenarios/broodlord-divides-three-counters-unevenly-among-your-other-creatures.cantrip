@@ -1,0 +1,47 @@
+# Broodlord with X = 3 distributes three +1/+1 counters among other target creatures Bot1 controls, chosen as the ability is put on the
+# stack (its ruling, 2022-10-07): two on Memnite and one on Ornithopter. Refused: a share for Broodlord itself, for Bot2's Shield Sphere, or
+# a total of two.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Memnite
+Ornithopter
+Broodlord
+Island x12
+
+[Bot2 Deck]
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Broodlord.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Divide(Broodlord: 1; Memnite: 2)
+! Bot1.Divide(Bot2.Battlefield.Shield Sphere: 1; Memnite: 2)
+! Bot1.Divide(Memnite: 1; Ornithopter: 1)
+Bot1.Divide(Memnite: 2; Ornithopter: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Broodlord.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
