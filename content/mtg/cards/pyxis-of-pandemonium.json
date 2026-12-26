@@ -1,0 +1,6 @@
+{
+  "name": "Pyxis of Pandemonium",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{T}: Each player exiles the top card of their library face down.\n{7}, {T}, Sacrifice this artifact: Each player turns face up all cards they own exiled with this artifact, then puts all permanent cards among them onto the battlefield."
+}

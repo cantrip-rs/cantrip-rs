@@ -1,0 +1,61 @@
+# Pyxis of Pandemonium with three players: "{T}: Each player exiles the top card of their library face down. {7}, {T},
+# Sacrifice this artifact: Each player turns face up all cards they own exiled with this artifact, then puts all permanent
+# cards among them onto the battlefield." No player may look at the cards (the ruling). Hill Giant, a Forest and Shock are
+# exiled on turn 1. Opened on turn 4, the Giant enters for Bot1 and the Forest for Bot2; Shock, no permanent card, stays exiled
+# face up (CR 110.4a).
+
+[Bot1 Deck]
+Pyxis of Pandemonium
+Black Lotus
+Black Lotus
+Black Lotus
+Island x4
+Hill Giant
+Island x11
+
+[Bot2 Deck]
+Plains x7
+Forest
+Plains x12
+
+[Bot3 Deck]
+Swamp x7
+Shock
+Swamp x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pyxis of Pandemonium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Pyxis of Pandemonium.Activate(Ability: Each player exiles)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 3
+? Exile.FaceDown = Forest; Hill Giant; Shock
+? Bot1.Sees.Bot1.FaceDownExile =
+? Bot1.Sees.Bot2.FaceDownExile =
+? Bot2.Sees.Bot2.FaceDownExile =
+? Bot3.Sees.Bot3.FaceDownExile =
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Pyxis of Pandemonium.Activate(Ability: Sacrifice)
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Exile = Shock
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield = Forest
+Bot3.Battlefield.Count = 0
