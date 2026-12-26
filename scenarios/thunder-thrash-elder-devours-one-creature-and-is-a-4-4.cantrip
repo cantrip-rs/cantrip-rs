@@ -1,0 +1,45 @@
+# Thunder-Thrash Elder devour 3 (CR 702.82a): Bot1 sacrifices Grizzly Bears alone, so it enters with three +1/+1 counters and is a 4/4; Llanowar Elves stays.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Grizzly Bears
+Thunder-Thrash Elder
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thunder-Thrash Elder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thunder-Thrash Elder.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Thunder-Thrash Elder.Power = 4
+Bot1.Battlefield.Thunder-Thrash Elder.Toughness = 4
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Grizzly Bears
