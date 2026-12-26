@@ -1,0 +1,59 @@
+# Hormagaunt Horde's Endless Swarm: "you may pay {2}{G}". On turn 3 Bot1 plays a Forest and has only two mana ({G} from Mox Emerald and
+# {U} from Mox Sapphire), which cannot pay {2}{G}, so paying is refused and Bot1 declines: the Horde stays in the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Hormagaunt Horde
+Forest
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hormagaunt Horde.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hormagaunt Horde)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Hormagaunt Horde
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Hormagaunt Horde
+Bot1.Hand.Hormagaunt Horde = (absent)
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire

@@ -1,0 +1,8 @@
+{
+  "name": "Hormagaunt Horde",
+  "manaCost": "{X}{G}",
+  "type": "Creature — Tyranid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)\nEndless Swarm — Whenever a land you control enters, you may pay {2}{G}. If you do, return this card from your graveyard to your hand."
+}

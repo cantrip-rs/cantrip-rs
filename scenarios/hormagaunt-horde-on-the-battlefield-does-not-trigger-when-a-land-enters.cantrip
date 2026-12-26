@@ -1,0 +1,28 @@
+# Endless Swarm triggers only if Hormagaunt Horde is in the graveyard as the land enters (its ruling, 2022-10-07). Here it is on the
+# battlefield when Bot1 plays Forest, and three mana could pay: nothing triggers and the Horde stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hormagaunt Horde
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hormagaunt Horde.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Hormagaunt Horde.Power = 3
+Bot1.Battlefield.Forest.Tapped = false
