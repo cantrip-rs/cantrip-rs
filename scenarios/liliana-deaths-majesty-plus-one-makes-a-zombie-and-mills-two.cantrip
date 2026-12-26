@@ -1,0 +1,34 @@
+# Liliana, Death's Majesty, "+1: Create a 2/2 black Zombie creature token. Mill two cards."
+
+[Bot1 Deck]
+Liliana, Death's Majesty
+Black Lotus x2
+Island x4
+Grizzly Bears
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Death's Majesty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Ability: Mill two)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, Death's Majesty.Counters.Loyalty = 6
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield.Zombie Token.Subtypes = Zombie
+Bot1.Graveyard = Forest; Grizzly Bears; Black Lotus; Black Lotus
+Stack.Count = 0

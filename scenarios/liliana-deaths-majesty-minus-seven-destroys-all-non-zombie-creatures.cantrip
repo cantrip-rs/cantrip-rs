@@ -1,0 +1,55 @@
+# Liliana, Death's Majesty, "-7: Destroy all non-Zombie creatures." Bot1's Grizzly Bears and Bot2's Craw Wurm die. The
+# Zombie tokens, Festering Goblin (a Zombie Goblin) and Bot2's Walking Corpse stay.
+
+[Bot1 Deck]
+Liliana, Death's Majesty
+Black Lotus x3
+Festering Goblin
+Grizzly Bears
+Island x17
+
+[Bot2 Deck]
+Walking Corpse
+Craw Wurm
+Black Lotus x3
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Death's Majesty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Festering Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Ability: Mill two)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Ability: Mill two)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Ability: Destroy all)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Festering Goblin; Zombie Token; Zombie Token
+Bot2.Battlefield = Walking Corpse
+Stack.Count = 0
