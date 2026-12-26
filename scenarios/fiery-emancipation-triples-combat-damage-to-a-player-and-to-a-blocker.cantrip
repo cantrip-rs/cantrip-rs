@@ -1,0 +1,31 @@
+# Fiery Emancipation triples combat damage too, to players and permanents alike: of two Memnites attacking, the unblocked one deals
+# Bot2 3 and the blocked one kills the Phyrexian Walker (0/3) it would have dealt 1.
+
+[Bot1 Deck]
+Black Lotus x2
+Fiery Emancipation
+Memnite x2
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fiery Emancipation.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Phyrexian Walker
