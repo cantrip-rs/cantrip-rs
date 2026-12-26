@@ -1,0 +1,68 @@
+# Okiba Reckoner Raid with three players. I and II: each opponent loses 1 life and the controller gains 1, not 1 for
+# each opponent (CR 119.3). III, turn 7, returns it as Nezumi Road Captain, a 2/2 with menace.
+
+[Bot1 Deck]
+Mox Jet
+Okiba Reckoner Raid
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot3 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Okiba Reckoner Raid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 21
+? Bot2.Life = 19
+? Bot3.Life = 19
+[T2 Bot2.Main1]
+? Bot1.Life = 21
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 22
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Nezumi Road Captain.Power = 2
+Bot1.Battlefield.Nezumi Road Captain.Toughness = 2
+Bot1.Battlefield.Nezumi Road Captain.Keywords = Menace
+Bot1.Battlefield.Nezumi Road Captain.Transformed = true
