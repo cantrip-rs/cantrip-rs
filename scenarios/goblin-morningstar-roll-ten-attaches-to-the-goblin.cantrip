@@ -1,0 +1,33 @@
+# Goblin Morningstar rolls a 10, the bottom of the 10—20 row: the Goblin token is made, then the Equipment attaches to it, so the
+# Goblin is 2/1 with trample (the Equipment's +1/+0 and trample).
+
+[Bot1 Deck]
+Black Lotus
+Goblin Morningstar
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Morningstar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d20: 10
+Bot1.Battlefield = Mountain; Goblin Morningstar; Goblin Token
+Bot1.Battlefield.Goblin Token.Power = 2
+Bot1.Battlefield.Goblin Token.Toughness = 1
+Bot1.Battlefield.Goblin Token.Keywords = Trample
+Bot1.Graveyard = Black Lotus
+Stack.Count = 0
