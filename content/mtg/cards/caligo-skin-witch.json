@@ -1,0 +1,8 @@
+{
+  "name": "Caligo Skin-Witch",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Kicker {3}{B} (You may pay an additional {3}{B} as you cast this spell.)\nWhen this creature enters, if it was kicked, each opponent discards two cards."
+}
