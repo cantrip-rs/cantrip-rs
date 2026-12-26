@@ -1,0 +1,6 @@
+{
+  "name": "Nexus of Fate",
+  "manaCost": "{5}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Take an extra turn after this one.\nIf Nexus of Fate would be put into a graveyard from anywhere, reveal Nexus of Fate and shuffle it into its owner's library instead."
+}
