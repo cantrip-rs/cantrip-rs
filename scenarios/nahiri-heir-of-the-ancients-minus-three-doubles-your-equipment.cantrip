@@ -1,0 +1,57 @@
+# Nahiri, Heir of the Ancients, "-3: Nahiri deals damage to target creature or planeswalker equal to twice the number of
+# Equipment you control." Bot1's Bonesplitter and Leonin Scimitar make it 4 to Colossal Dreadmaw; Bot1's Sol Ring and
+# Bot2's Bonesplitter don't count, and a player is no target.
+
+[Bot1 Deck]
+Nahiri, Heir of the Ancients
+Black Lotus x2
+Bonesplitter
+Leonin Scimitar
+Sol Ring
+Mountain
+Island x16
+
+[Bot2 Deck]
+Colossal Dreadmaw
+Bonesplitter
+Black Lotus x3
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, Heir of the Ancients.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Leonin Scimitar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Colossal Dreadmaw.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Nahiri, Heir of the Ancients.Activate(Bot2; Ability: deals damage)
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Activate(Colossal Dreadmaw; Ability: deals damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Counters.Loyalty = 1
+Bot2.Battlefield.Colossal Dreadmaw.Damage = 4
+Stack.Count = 0

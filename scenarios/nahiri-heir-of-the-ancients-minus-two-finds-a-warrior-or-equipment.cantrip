@@ -1,0 +1,49 @@
+# Nahiri, Heir of the Ancients, "-2: Look at the top six cards of your library. You may reveal a Warrior or Equipment
+# card from among them and put it into your hand. Put the rest on the bottom of your library in a random order." Bot1
+# takes Bonesplitter on turn 1 and Boggart Brute on turn 3; Grizzly Bears is neither, and two cards are too many.
+
+[Bot1 Deck]
+Nahiri, Heir of the Ancients
+Black Lotus x2
+Island x4
+Forest
+Bonesplitter
+Boggart Brute
+Grizzly Bears
+Swamp
+Forest
+Mountain
+Plains
+Boggart Brute
+Swamp x3
+Forest
+Island x3
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, Heir of the Ancients.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Activate(Ability: Look at the top six)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Grizzly Bears | Bonesplitter; Boggart Brute; Forest; Forest; Swamp)
+! Bot1.Arrange(Bonesplitter; Boggart Brute | Grizzly Bears; Forest; Forest; Swamp)
+Bot1.Arrange(Bonesplitter | Boggart Brute; Grizzly Bears; Forest; Forest; Swamp)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nahiri, Heir of the Ancients.Activate(Ability: Look at the top six)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Boggart Brute | Plains; Swamp; Swamp; Swamp; Forest)
+
+[Expect]
+Bot1.Revealed = Boggart Brute; Bonesplitter
+Bot1.Hand = Bonesplitter; Boggart Brute; Island; Island; Island; Island; Mountain
+Bot1.Library.Count = 13
+Stack.Count = 0
