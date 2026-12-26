@@ -1,0 +1,59 @@
+# Amok: each activation is its own cost of {1} and its own discard at random (CR 602.2, 701.9b, 122.1). Same turn-1 setup. On turn 3
+# Mox Ruby and Mountain pay two activations: the hand drops from five cards to three, and Bot2's Bears gets two counters (4/4).
+
+[Bot1 Deck]
+Amok
+Mox Ruby
+Mountain
+Forest
+Forest
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Amok.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Amok.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Amok.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Grizzly Bears.Power = 4
+Bot2.Battlefield.Grizzly Bears.Toughness = 4
