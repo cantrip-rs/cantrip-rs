@@ -1,0 +1,6 @@
+{
+  "name": "Era of Innovation",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an artifact or Artificer you control enters, you may pay {1}. If you do, you get {E}{E} (two energy counters).\nPay six {E}, Sacrifice this enchantment: Draw three cards."
+}

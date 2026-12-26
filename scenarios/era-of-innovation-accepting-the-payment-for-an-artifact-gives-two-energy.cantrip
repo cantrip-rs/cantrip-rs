@@ -1,0 +1,36 @@
+# Era of Innovation is cast on turn 1 after Mox Pearl enters, so Pearl does not trigger it. On turn 3 Bot1 plays a second Island,
+# casts Memnite (an artifact creature, cost {0}) and pays {1} from an Island's mana as the trigger resolves. The payment gives {E}{E}.
+# Energy goes 0 -> 2 (CR 603.3, 107.14).
+
+[Bot1 Deck]
+Era of Innovation
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Era of Innovation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Energy = 2

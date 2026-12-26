@@ -1,0 +1,32 @@
+# Mox Jet is an artifact and neither a creature nor an Artificer. It enters on turn 3 under Bot1's control, so Era of Innovation
+# triggers: Bot1 pays {1} with Mox Pearl's mana and gets {E}{E} (CR 603.2, 107.14).
+
+[Bot1 Deck]
+Era of Innovation
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Era of Innovation.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Battlefield = Era of Innovation; Island; Mox Jet; Mox Pearl

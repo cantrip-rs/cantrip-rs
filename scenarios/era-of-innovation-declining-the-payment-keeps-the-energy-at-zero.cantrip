@@ -1,0 +1,33 @@
+# Same board as the artifact scenario, but on turn 3 Bot1 casts Memnite and declines the {1} payment. No energy is got and Memnite
+# still enters (CR 603.5: "you may" means the payment is optional; the ability still resolves).
+
+[Bot1 Deck]
+Era of Innovation
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Era of Innovation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Energy = 0

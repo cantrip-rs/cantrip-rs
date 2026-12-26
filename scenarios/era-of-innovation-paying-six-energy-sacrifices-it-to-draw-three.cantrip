@@ -1,0 +1,58 @@
+# Era of Innovation is cast on turn 1. On turn 3 Bot1 plays an Island and casts three Memnites (artifacts, cost {0}), paying {1} for each
+# from floated mana: 3 x {E}{E} = six energy. Then Bot1 pays six {E} and sacrifices Era to draw three cards (CR 107.14, 602.2, 701.21a).
+# The hand is Memnite x3 and Island before turn 3; the turn-3 draw is an Island, so after Era the hand holds the Island and three draws.
+
+[Bot1 Deck]
+Era of Innovation
+Mox Pearl
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Era of Innovation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Energy = 6
+Bot1.Battlefield.Era of Innovation.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Era of Innovation
