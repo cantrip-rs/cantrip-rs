@@ -714,6 +714,42 @@ pub fn damage_is_not_dealt(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     }
 }
 
+/// "If a source would deal damage to a permanent or player" (CR 614.1a, 120.3): any source's damage, combat or not, to anything, once
+/// it is divided among its recipients (the rulings). Furnace of Rath and Dictate of the Twin Gods print it.
+pub fn source_would_deal_damage(_: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(_))
+}
+
+/// "If a source you control would deal damage to a permanent or player" (CR 614.1a, 120.3): any source its controller controls, combat or
+/// not, to anything, once the damage is divided or assigned among its recipients (the rulings). City on Fire and Fiery Emancipation
+/// print it.
+pub fn source_you_control_would_deal_damage(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(d) if q.controller(d.source) == asker.controller)
+}
+
+/// "If a creature you control would deal damage to a permanent or player" (CR 614.1a, 120.3): as `source_you_control_would_deal_damage`,
+/// from a creature as it is when the damage would be dealt, or as it last was if it has left (CR 608.2h), so a spell or a noncreature
+/// permanent is not one. Gratuitous Violence prints it, and Uncivil Unrest of one with a +1/+1 counter on it.
+pub fn creature_you_control_would_deal_damage(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    source_you_control_would_deal_damage(q, asker, proposal) && matches!(proposal, Proposal::Damage(d) if q.chars(d.source).is(CardType::Creature))
+}
+
+/// "... it deals `N` damage to [it] instead" (CR 614.1a): `N`, whatever it would have dealt. Divine Presence (3) and Forethought Amulet
+/// (2) print it.
+pub fn it_deals_this_much_damage_instead<const N: u32>(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.amount = N;
+    }
+}
+
+/// "... it deals triple that damage instead." (CR 614.1a): the damage about to be dealt is three times as much. Each such effect
+/// applies once (CR 614.5), so two make nine times the damage.
+pub fn triple_that_damage(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.amount = d.amount * 3;
+    }
+}
+
 /// "The next time [this creature] would deal combat damage this turn" (CR 510.2, 614.1a): a lasting replacement effect made about
 /// that creature applies to the combat damage it deals, whomever it is dealt to; the card makes it `.once()`. Goblin Psychopath
 /// and Impulsive Maneuvers print it.
