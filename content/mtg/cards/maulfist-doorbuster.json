@@ -1,0 +1,8 @@
+{
+  "name": "Maulfist Doorbuster",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}. If you do, target creature can't block this turn."
+}
