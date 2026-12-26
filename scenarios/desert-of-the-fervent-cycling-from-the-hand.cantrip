@@ -1,0 +1,26 @@
+# Desert of the Fervent's cycling {1}{R} (CR 702.29a): with one Mountain the cycling is not offered; two Mountains pay {1}{R}
+# exactly, the pool ends empty, the card goes to the graveyard, and one card is drawn.
+
+[Bot1 Deck]
+Mountain
+Desert of the Fervent
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Desert of the Fervent.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Desert of the Fervent.Activate
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Desert of the Fervent
+Bot1.Hand.Count = 6
