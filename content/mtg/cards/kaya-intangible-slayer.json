@@ -1,0 +1,10 @@
+{
+  "name": "Kaya, Intangible Slayer",
+  "manaCost": "{3}{W}{W}{B}{B}",
+  "type": "Legendary Planeswalker — Kaya",
+  "loyalty": 6,
+  "oracleText": "Hexproof\n+2: Each opponent loses 3 life and you gain 3 life.\n0: You draw two cards. Then each opponent may scry 1.\n−3: Exile target creature or enchantment. If it wasn't an Aura, create a token that's a copy of it, except it's a 1/1 white Spirit creature with flying in addition to its other types.",
+  "keywords": [
+    "Hexproof"
+  ]
+}

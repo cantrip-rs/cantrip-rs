@@ -1,0 +1,44 @@
+# Kaya, Intangible Slayer with "white" changed to blue by Sleight of Mind and "Spirit" to Goblin by Artificial Evolution: her -3 on the
+# Memnite makes a blue Construct Goblin.
+
+[Bot1 Deck]
+Black Lotus x4
+Kaya, Intangible Slayer
+Sleight of Mind
+Artificial Evolution
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Intangible Slayer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Kaya, Intangible Slayer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kaya, Intangible Slayer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Kaya, Intangible Slayer.Activate(Memnite; Ability: Exile target creature or enchantment)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Memnite.Colors = Blue
+Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin
+Bot1.Battlefield.Kaya, Intangible Slayer.Counters.Loyalty = 3

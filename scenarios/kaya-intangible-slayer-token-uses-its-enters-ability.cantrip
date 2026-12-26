@@ -1,0 +1,34 @@
+# The ruling for Kaya, Intangible Slayer's -3: the copy of Bot2's Elvish Visionary has its enters ability, which draws Bot1 a card.
+
+[Bot1 Deck]
+Black Lotus x3
+Kaya, Intangible Slayer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Elvish Visionary
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Intangible Slayer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Visionary.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Intangible Slayer.Activate(Elvish Visionary; Ability: Exile target creature or enchantment)
+Bot1.Pass
+Bot2.Pass
+? Stack = Elvish Visionary
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Elvish Visionary.Colors = White

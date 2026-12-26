@@ -1,0 +1,35 @@
+# Kaya, Intangible Slayer's -3 on Bad Moon, no creature: the token is a 1/1 white Spirit creature with flying in addition to an enchantment.
+
+[Bot1 Deck]
+Black Lotus x3
+Kaya, Intangible Slayer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Bad Moon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Intangible Slayer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Bad Moon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Intangible Slayer.Activate(Bad Moon; Ability: Exile target creature or enchantment)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Bad Moon
+Bot1.Battlefield.Bad Moon.Types = Enchantment; Creature
+Bot1.Battlefield.Bad Moon.Subtypes = Spirit
+Bot1.Battlefield.Bad Moon.Colors = White
+Bot1.Battlefield.Bad Moon.Power = 1
+Bot1.Battlefield.Bad Moon.Keywords = Flying
