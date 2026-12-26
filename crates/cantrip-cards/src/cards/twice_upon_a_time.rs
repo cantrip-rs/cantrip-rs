@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, select};
+use cantrip_mechanics::{effects, library, select};
 use cantrip_oracle as oracle;
 
 /// "A Doctor card" (CR 205.3m, 701.23b): the library may be searched and no card found.
@@ -20,16 +20,8 @@ fn you_control_two_or_more_doctors(q: &dyn Query, asker: &Asker) -> bool {
     q.permanents_of(asker.controller).into_iter().filter(|&id| q.chars(id).has_subtype(doctor)).count() >= 2
 }
 
-/// "Take an extra turn after this one. Exile Twice Upon a Time." (CR 500.7, 608.2n): the spell exiles itself, so the card is not put into
-/// the graveyard, and no Adventure sent it to exile, so it can't be cast from there.
-fn take_an_extra_turn_and_exile_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_extra_turns(item.controller, 1);
-    g.exile_all(&[item.object]);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[], take_an_extra_turn_and_exile_this),
+    spell: spell(&[], effects::take_an_extra_turn_and_exile_this),
     cast_only_if: Some(you_control_two_or_more_doctors),
     adventure: Some(&UNLIKELY_MEETING),
     ..oracle::TWICE_UPON_A_TIME
