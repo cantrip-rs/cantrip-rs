@@ -1,0 +1,6 @@
+{
+  "name": "Jabari's Influence",
+  "manaCost": "{3}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Cast this spell only after combat.\nGain control of target nonartifact, nonblack creature that attacked you this turn and put a -1/-0 counter on it."
+}

@@ -1,0 +1,65 @@
+# Bot2 attacks Bot1 with Crimson Kobolds, Grizzly Bears, the artifact Memnite and the black Festering Goblin; Crookshank Kobolds stays
+# home. "Only after combat" (CR 506.8d): not in combat damage, though creatures have attacked by then. In the
+# second main phase only the Kobolds and the Bears are legal targets. The Bears have a -1/-0 counter and are Bot1's for good.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Jabari's Influence
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Crimson Kobolds
+Crookshank Kobolds
+Grizzly Bears
+Memnite
+Festering Goblin
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Crookshank Kobolds.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Festering Goblin.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Crimson Kobolds > Bot1; Grizzly Bears > Bot1; Memnite > Bot1; Festering Goblin > Bot1)
+[T5 Bot2.CombatDamage]
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Jabari's Influence.Cast
+[T5 Bot2.Main2]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Jabari's Influence.Cast(Bot2.Battlefield.Crookshank Kobolds)
+! Bot1.Hand.Jabari's Influence.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Hand.Jabari's Influence.Cast(Bot2.Battlefield.Festering Goblin)
+Bot1.Hand.Jabari's Influence.Cast(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 1
+[T6 Bot3.Main1]
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 1
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Counters.Minus1Plus0 = 1
+Bot1.Life = 16

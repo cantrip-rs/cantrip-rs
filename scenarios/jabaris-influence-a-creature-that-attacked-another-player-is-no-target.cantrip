@@ -1,0 +1,38 @@
+# Bot2's Crimson Kobolds attacks Bot3 and Crookshank Kobolds attacks Bot1: only Crookshank Kobolds attacked "you", so it is the target
+# without a choice, and the other can't be named.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Jabari's Influence
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Crookshank Kobolds
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Crookshank Kobolds.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Crimson Kobolds > Bot3; Crookshank Kobolds > Bot1)
+[T5 Bot2.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Jabari's Influence.Cast(Crimson Kobolds)
+Bot1.Hand.Jabari's Influence.Cast(Bot2.Battlefield.Crookshank Kobolds)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Crookshank Kobolds
+Bot2.Battlefield = Crimson Kobolds
