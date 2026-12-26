@@ -1,0 +1,8 @@
+{
+  "name": "Woodripper",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Fading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\n{1}, Remove a fade counter from this creature: Destroy target artifact."
+}

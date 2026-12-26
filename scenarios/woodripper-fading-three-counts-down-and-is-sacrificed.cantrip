@@ -1,0 +1,45 @@
+# Woodripper, fading 3 with no activation: counters 3 on turn 1, 2 after the turn-3 upkeep, 1 after turn 5, none on turn 7, and on turn 9
+# none can be removed, so it is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Forest
+Woodripper
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Woodripper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodripper.Counters.Fade = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Woodripper.Counters.Fade = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Woodripper.Counters.Fade = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Woodripper.Counters.Fade = (absent)
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet
+Bot1.Graveyard = Woodripper; Black Lotus

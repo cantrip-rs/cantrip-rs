@@ -1,0 +1,37 @@
+# Woodripper's ability costs {1} and a fade counter and destroys an artifact. With no mana it cannot be activated; with one
+# from a Forest it still cannot target the Forest or Woodripper itself, no artifacts, and then destroys Bot1's own Mox Jet.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Forest
+Woodripper
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Woodripper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Woodripper.Activate(Bot1.Battlefield.Mox Jet; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Woodripper.Activate(Bot1.Battlefield.Forest)
+! Bot1.Battlefield.Woodripper.Activate(Bot1.Battlefield.Woodripper)
+Bot1.Battlefield.Woodripper.Activate(Bot1.Battlefield.Mox Jet)
+? Bot1.Battlefield.Woodripper.Counters.Fade = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Woodripper
+Bot1.Graveyard = Mox Jet; Black Lotus
