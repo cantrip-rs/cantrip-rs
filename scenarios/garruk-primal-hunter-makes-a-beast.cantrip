@@ -1,0 +1,34 @@
+# +1 creates one 3/3 green Beast: loyalty 3 -> 4.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Primal Hunter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Garruk, Primal Hunter.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk, Primal Hunter.Activate(Ability: Create a 3/3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Garruk, Primal Hunter.Counters.Loyalty = 4
+Bot1.Battlefield = Beast Token; Garruk, Primal Hunter; Omniscience
+Bot1.Battlefield.Beast Token.Power = 3
+Bot1.Battlefield.Beast Token.Toughness = 3
+Bot1.Battlefield.Beast Token.Colors = Green

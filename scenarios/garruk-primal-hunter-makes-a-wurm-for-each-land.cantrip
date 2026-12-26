@@ -1,0 +1,48 @@
+# -6 with two lands makes two 6/6 green Wurms (Bot2's land does not count); Doubling Season gives him 6 loyalty and has left before.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Primal Hunter
+Doubling Season
+Naturalize
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Forest)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Garruk, Primal Hunter.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Garruk, Primal Hunter.Counters.Loyalty = 6
+Bot1.Hand.Naturalize.Cast(Bot1.Battlefield.Doubling Season; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Garruk, Primal Hunter.Activate(Ability: for each land)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Omniscience; Wurm Token; Wurm Token
+Bot1.Battlefield.Wurm Token#1.Power = 6
+Bot1.Battlefield.Wurm Token#1.Toughness = 6
+Bot1.Battlefield.Wurm Token#1.Colors = Green
