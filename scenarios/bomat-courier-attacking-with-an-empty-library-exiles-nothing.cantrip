@@ -1,0 +1,37 @@
+# Bomat Courier attacks while Bot1's library is empty: there is no top card and nothing is exiled (CR 609.3). Its ability can
+# still be activated, Bot1 discards its hand of five and gets no card back.
+
+[Bot1 Deck]
+Bomat Courier
+Mox Ruby
+Mox Emerald
+Forest x4
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bomat Courier.Cast
+Bot1.Attack(Bomat Courier > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Library.Count = 0
+? Exile.Count = 0
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bomat Courier.Activate
+? Bot1.Mana = {G}
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 4
+Result = InProgress
