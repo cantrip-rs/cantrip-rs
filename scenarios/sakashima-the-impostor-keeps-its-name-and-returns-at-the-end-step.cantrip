@@ -1,0 +1,55 @@
+# Sakashima the Impostor is a copy of Bear Cub, except it's named Sakashima the Impostor, is legendary, and has "{2}{U}{U}:
+# Return Sakashima the Impostor to its owner's hand at the beginning of the next end step" (CR 707.9a-b). Activated in the
+# main phase, it is still there after, and returns at the end step (CR 603.7a).
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Bear Cub
+Sakashima the Impostor
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Sakashima the Impostor.Cast
+Bot1.Accept
+? Bot1.Battlefield.Sakashima the Impostor.Power = 2
+? Bot1.Battlefield.Sakashima the Impostor.Subtypes = Bear
+? Bot1.Battlefield.Sakashima the Impostor.Supertypes = Legendary
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Sakashima the Impostor.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Sakashima the Impostor.Power = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Sakashima the Impostor = (absent)
+Bot1.Battlefield.Bear Cub.Power = 2
+Bot1.Hand = Sakashima the Impostor
