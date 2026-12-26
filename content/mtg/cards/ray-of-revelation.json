@@ -1,0 +1,6 @@
+{
+  "name": "Ray of Revelation",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchantment.\nFlashback {G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
