@@ -1,0 +1,58 @@
+# Sphinx of Clear Skies damages Bot2, and Bot1 chooses Bot3 to separate the two cards revealed for Island and Swamp, the
+# only basic land types among Bot1's lands. Bot3 puts both in the first pile, and Bot1, who chooses the pile, keeps it;
+# the second is empty.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sol Ring
+Sphinx of Clear Skies
+Underground Sea
+Island x2
+Swamp
+Shock
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sphinx of Clear Skies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Underground Sea.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Sphinx of Clear Skies > Bot2)
+[T4 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Bot1.Library.Lightning Bolt; Bot1.Library.Counterspell)
+Bot1.Modes(First pile)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Life = 15
+Bot3.Life = 20
+Bot1.Hand = Counterspell; Island; Island; Lightning Bolt; Shock; Swamp
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 0

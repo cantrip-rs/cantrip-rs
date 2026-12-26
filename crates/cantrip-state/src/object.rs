@@ -1805,7 +1805,8 @@ pub struct StackItem {
     /// For a spell or ability with a target slot "of an opponent's choice" (`TargetSpec::opponent_chooses`): the
     /// opponent who chose those targets, the one its controller decided on where there were more (CR 601.7a, 602.3a, 603.3d). Its
     /// filter asks about them as `Query::slot_opponent`, as the targets are chosen and as they are judged again: Preacher's
-    /// "target creature of an opponent's choice they control". A copy has the same (CR 707.10).
+    /// "target creature of an opponent's choice they control". For a modal spell or ability whose modes an opponent chooses
+    /// (`ModalDef::opponent_chooses`, CR 700.2e): that opponent. A copy has the same (CR 707.10).
     pub opponent_choosing: Option<PlayerId>,
     /// For a spell or ability that divides a total among its targets (CR 601.2d): where each target's share, parallel to
     /// `targets`, starts in the game's share arena (`GameState::shares`); `StackItem::NO_SHARES` for an item with no share

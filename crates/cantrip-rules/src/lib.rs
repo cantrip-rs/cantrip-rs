@@ -255,6 +255,8 @@ mod targeter_tests;
 #[cfg(test)]
 mod mode_counts_tests;
 #[cfg(test)]
+mod opponent_modes_tests;
+#[cfg(test)]
 mod pawprint_tests;
 #[cfg(test)]
 mod special_action_cost_tests;
@@ -4604,6 +4606,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn bottom_in_random_order(&mut self, player: PlayerId, cards: &[ObjectId]) {
         ops::bottom_in_random_order(self, player, cards);
+    }
+
+    fn reorder_graveyard_at_random(&mut self, player: PlayerId) {
+        ops::reorder_graveyard_at_random(self, player);
     }
 
     fn add_phases(&mut self, after: PhaseAnchor, phases: &[PhaseSpec]) -> Vec<u32> {

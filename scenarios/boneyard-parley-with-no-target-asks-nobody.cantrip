@@ -1,0 +1,41 @@
+# "Up to five target creature cards" may be none: Boneyard Parley then resolves, asks no opponent to separate anything
+# and leaves Grizzly Bears in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt x2
+Boneyard Parley
+Mox Jet
+Stitcher's Supplier
+Island
+Grizzly Bears
+Island
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Boneyard Parley.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Graveyard.Count = 5

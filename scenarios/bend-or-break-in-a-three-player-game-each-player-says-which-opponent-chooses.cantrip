@@ -1,0 +1,48 @@
+# Bend or Break in a three-player game: each player with lands says which of their opponents chooses - Bot1 names Bot3,
+# Bot2 names Bot1. Bot3 controls no land, so nothing is asked about it. The chosen piles, Bot1's Island and Bot2's, are
+# destroyed. Five mana without red can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Bend or Break
+Island x4
+Swamp
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Bend or Break.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bend or Break.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Bot1.Battlefield.Island)
+Bot2.Choose(Bot2.Battlefield.Island)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Modes(First pile)
+Bot2.ChoosePlayer(Bot1)
+Bot1.Modes(First pile)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Swamp
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Graveyard = Bend or Break; Island; Black Lotus
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Island

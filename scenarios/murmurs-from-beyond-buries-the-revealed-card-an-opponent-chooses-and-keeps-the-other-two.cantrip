@@ -1,0 +1,37 @@
+# Murmurs from Beyond reveals the top three cards; Bot2 chooses exactly one of them, Lightning Bolt, for Bot1's
+# graveyard, and the other two go to the hand. The fourth card is not revealed and can't be chosen. Three red mana can't
+# cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Murmurs from Beyond
+Island x4
+Lightning Bolt
+Counterspell
+Dark Ritual
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Murmurs from Beyond.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Murmurs from Beyond.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Lightning Bolt; Counterspell; Dark Ritual
+! Bot2.Choose(Bot1.Library.Lightning Bolt; Bot1.Library.Counterspell)
+! Bot2.Choose()
+Bot2.Choose(Bot1.Library.Lightning Bolt)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Counterspell; Dark Ritual; Island; Island; Island; Island
+Bot1.Graveyard = Murmurs from Beyond; Lightning Bolt; Black Lotus
+Bot1.Library = Memnite

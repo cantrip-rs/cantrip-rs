@@ -1,0 +1,45 @@
+# For the mastery cost in a three-player game Bot1 names Bot3, who returns only its Memnite. Bot2 is given nothing to
+# return and loses its Memnite with every other nonland permanent.
+
+[Bot1 Deck]
+Mana Crypt
+Black Lotus
+Devastating Mastery
+Island x4
+Swamp
+Island x6
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Devastating Mastery.Cast(Ability: {2}{W}{W})
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Bot3.Battlefield.Memnite)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Ornithopter
+Bot3.Hand.Memnite.Power = 1
+Bot1.Battlefield.Count = 0

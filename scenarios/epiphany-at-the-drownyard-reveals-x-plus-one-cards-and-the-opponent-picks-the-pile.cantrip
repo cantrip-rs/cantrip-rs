@@ -1,0 +1,37 @@
+# Epiphany at the Drownyard with X = 3 reveals four cards, X plus one. Red mana alone can't cast it. Bot1 puts Lightning
+# Bolt in the first pile and the other three in the second, and Bot2 gives it the first: the three go to the graveyard
+# and the fifth card stays in the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Epiphany at the Drownyard
+Island x4
+Lightning Bolt
+Counterspell
+Dark Ritual
+Memnite
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Epiphany at the Drownyard.Cast(X: 2; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Epiphany at the Drownyard.Cast(X: 3)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Choose(Lightning Bolt)
+Bot2.Modes(First pile)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Lightning Bolt
+Bot1.Graveyard = Epiphany at the Drownyard; Memnite; Dark Ritual; Counterspell; Black Lotus
+Bot1.Library = Shock

@@ -1,0 +1,43 @@
+# Devastating Mastery for {2}{W}{W}{W}{W}: every nonland permanent of both players is destroyed, Bot1's Moxen included;
+# no opponent returns anything. The lands stay.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt x2
+Black Lotus
+Devastating Mastery
+Memnite
+Island x7
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Devastating Mastery.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Island
+Bot2.Battlefield = Island
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 5

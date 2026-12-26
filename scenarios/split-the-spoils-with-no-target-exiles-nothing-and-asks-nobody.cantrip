@@ -1,0 +1,22 @@
+# Split the Spoils may be cast with no target ("up to five"): nothing is exiled, there are no piles, and nobody is
+# asked. Black Lotus, a legal target left alone, stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Split the Spoils
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Split the Spoils.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Graveyard = Split the Spoils; Black Lotus

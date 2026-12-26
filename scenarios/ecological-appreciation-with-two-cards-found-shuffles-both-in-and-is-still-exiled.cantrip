@@ -1,0 +1,29 @@
+# Ecological Appreciation: Bot1 finds two creature cards, so both are the chosen ones and go back into the library;
+# nothing enters the battlefield, the library is shuffled and the spell is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Ecological Appreciation
+Island x5
+Memnite
+Ornithopter
+Phyrexian Walker
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ecological Appreciation.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite; Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Bot1.Library.Count = 3
+Exile = Ecological Appreciation
+Bot1.Graveyard = Black Lotus
+Bot1.Shuffles = 1

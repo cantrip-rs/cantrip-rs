@@ -1,0 +1,43 @@
+# Realms Uncharted searches for up to four land cards with different names: two Forests or a creature card can't be
+# taken. Bot2 chooses exactly two of the four for the graveyard, the other two go to Bot1's hand, and the library is
+# shuffled. Three red mana can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Realms Uncharted
+Island x4
+Forest x2
+Mountain
+Plains
+Strip Mine
+Swamp
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Realms Uncharted.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Realms Uncharted.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest#1; Forest#2)
+! Bot1.Search(Memnite)
+! Bot1.Search(Forest; Mountain; Plains; Strip Mine; Swamp)
+Bot1.Search(Forest; Mountain; Plains; Strip Mine)
+? Bot1.Revealed = Forest; Mountain; Plains; Strip Mine
+! Bot2.Choose(Bot1.Library.Forest; Bot1.Library.Strip Mine; Bot1.Library.Plains)
+Bot2.Choose(Bot1.Library.Forest; Bot1.Library.Strip Mine)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Mountain; Plains
+Bot1.Graveyard = Realms Uncharted; Strip Mine; Forest; Black Lotus
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1

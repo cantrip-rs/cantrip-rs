@@ -1,0 +1,74 @@
+# Jace's +1 in a three-player game: until Bot1's next turn every creature an opponent controls that attacks gets -1/-0,
+# Bot2's Raging Goblin attacking Bot1 for 0 and Bot3's Spark Elemental attacking Bot2 for 2. On turn 5 the effect is
+# over and Raging Goblin hits for 1. Four mana with one blue can't cast it.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Jace, Architect of Thought
+Island x2
+Swamp
+Island x6
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x18
+
+[Bot3 Deck]
+Mox Ruby
+Spark Elemental
+Island x18
+
+[Dice]
+1; 1; 1
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Jace, Architect of Thought.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Architect of Thought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Jace, Architect of Thought.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Jace, Architect of Thought.Counters.Loyalty = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+? Stack.Count = 1
+[T2 Bot2.Main2]
+? Bot1.Life = 20
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Spark Elemental.Cast
+[T3 Bot3.DeclareAttackers]
+Bot3.Attack(Spark Elemental > Bot2)
+[T3 Bot3.Main2]
+? Bot2.Life = 18
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+? Stack.Count = 0
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 19

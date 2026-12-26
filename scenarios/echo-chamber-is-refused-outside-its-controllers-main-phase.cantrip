@@ -1,0 +1,42 @@
+# "Activate only as a sorcery": with four mana untapped Echo Chamber can't be activated on Bot2's turn nor at Bot1's
+# beginning of combat, and can in the main phase after it. The only creature is chosen without a question.
+
+[Bot1 Deck]
+Mana Crypt x2
+Echo Chamber
+Black Lotus
+Mox Sapphire
+Island x8
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Echo Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+! Bot1.Battlefield.Echo Chamber.Activate
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Echo Chamber.Activate
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Battlefield.Echo Chamber.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1

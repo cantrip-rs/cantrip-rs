@@ -1,0 +1,46 @@
+# Split the Spoils in a three-player game with two targets, Black Lotus and Memnite. Bot1 chooses Bot3, who chooses the
+# empty pile Bot1 made, so nothing goes to the hand and both cards return to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Grizzly Bears
+Mox Ruby
+Shock
+Split the Spoils
+Island
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Split the Spoils.Cast
+Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.Choose(Memnite; Black Lotus)
+Bot3.Modes(Second pile: nothing)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Grizzly Bears; Island; Swamp
+Bot1.Graveyard = Split the Spoils; Black Lotus; Memnite; Shock
+Exile.Count = 0

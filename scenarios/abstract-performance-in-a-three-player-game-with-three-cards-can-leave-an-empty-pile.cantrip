@@ -1,0 +1,43 @@
+# With three cards in the library only the face-down pile holds any (the ruling). Bot1 has Bot3 choose, who sends it to
+# the graveyard; the empty face-up pile gives nothing to cast or take.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Sapphire
+Abstract Performance
+Island x3
+Swamp
+Hill Giant
+Shock
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Abstract Performance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Modes(Face-down pile)
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Hand = Island; Island; Island; Swamp
+Bot1.Graveyard = Abstract Performance; Island; Shock; Hill Giant; Black Lotus
+Bot1.Library.Count = 0

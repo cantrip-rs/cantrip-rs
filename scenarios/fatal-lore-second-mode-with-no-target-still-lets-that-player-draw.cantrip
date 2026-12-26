@@ -1,0 +1,30 @@
+# "Up to two target creatures" may be none: Bot2, with no creature, chooses the second mode, nothing is destroyed and
+# Bot2 draws three cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Fatal Lore
+Island x4
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fatal Lore.Cast
+Bot2.Modes(You destroy)
+Bot1.Pass
+Bot2.Pass
+Bot2.Number(3)
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 10
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 2

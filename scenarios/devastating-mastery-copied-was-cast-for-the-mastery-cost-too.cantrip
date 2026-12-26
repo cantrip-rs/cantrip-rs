@@ -1,0 +1,49 @@
+# A copy of Devastating Mastery resolves as though the {2}{W}{W} was paid for it (the ruling): the copy Fork makes has
+# Bot2 return Memnite to its hand before the rest is destroyed. The original then finds nothing to return or destroy.
+
+[Bot1 Deck]
+Mana Crypt
+Black Lotus
+Mox Ruby x2
+Devastating Mastery
+Fork
+Island x8
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Devastating Mastery.Cast(Ability: {2}{W}{W})
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Fork.Cast(Stack.Devastating Mastery)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+? Bot2.Graveyard = Ornithopter
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Memnite

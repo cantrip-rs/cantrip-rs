@@ -1,0 +1,41 @@
+# Bot2 sends the face-down pile to Bot1's graveyard. Bot1 keeps the face-up one, casts none of it - "you may" - and puts
+# all four cards into its hand.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Sapphire
+Abstract Performance
+Island x3
+Hill Giant
+Shock
+Island
+Lightning Bolt
+Memnite
+Counterspell
+Ornithopter
+Dark Ritual
+Giant Growth
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Abstract Performance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Face-down pile)
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Hand = Counterspell; Dark Ritual; Island; Island; Island; Memnite; Ornithopter
+Bot1.Graveyard = Abstract Performance; Lightning Bolt; Island; Shock; Hill Giant; Black Lotus
+Bot1.Library = Giant Growth

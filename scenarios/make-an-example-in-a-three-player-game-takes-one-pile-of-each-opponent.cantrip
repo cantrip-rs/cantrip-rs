@@ -1,0 +1,66 @@
+# Make an Example in a three-player game: Bot2 separates its creatures, then Bot3 its own; Bot1 chooses a pile of each,
+# and both are sacrificed. Darksteel Myr, indestructible, is sacrificed too. Bot1's Memnite stays. Five mana without
+# black can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Make an Example
+Memnite
+Island x2
+Swamp
+Island x6
+
+[Bot2 Deck]
+Mana Crypt
+Mox Sapphire
+Memnite
+Darksteel Myr
+Island x16
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mana Crypt.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mana Crypt.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Hand.Make an Example.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Make an Example.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Bot2.Battlefield.Darksteel Myr)
+Bot3.Choose(Bot3.Battlefield.Memnite)
+Bot1.Modes(First pile)
+Bot1.Modes(Second pile)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield = Mana Crypt; Mox Sapphire; Memnite
+Bot3.Battlefield = Memnite
+Bot2.Graveyard = Darksteel Myr
+Bot3.Graveyard = Ornithopter
+Bot1.Battlefield.Memnite.Power = 1

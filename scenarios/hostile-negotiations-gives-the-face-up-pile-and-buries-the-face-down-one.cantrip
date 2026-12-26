@@ -1,0 +1,43 @@
+# Hostile Negotiations: the top three cards make one face-down pile, the next three another. Bot1 turns the second face
+# up (only its cards are seen), Bot2 chooses it for Bot1's hand, the face-down one goes to the graveyard, and Bot1
+# loses 3 life. Five mana without black can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Hostile Negotiations
+Island x3
+Lightning Bolt
+Counterspell
+Shock
+Memnite
+Hill Giant
+Dark Ritual
+Giant Growth
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Hand.Hostile Negotiations.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hostile Negotiations.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Second pile)
+? Exile = Dark Ritual; Hill Giant; Memnite; (face down); (face down); (face down)
+Bot2.Modes(Face-up pile)
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Hand = Dark Ritual; Hill Giant; Island; Island; Island; Memnite
+Bot1.Graveyard = Hostile Negotiations; Shock; Counterspell; Lightning Bolt; Black Lotus
+Bot1.Library = Giant Growth
+Bot1.Life = 17

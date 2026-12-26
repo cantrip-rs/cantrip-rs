@@ -1,0 +1,29 @@
+# Hostile Negotiations is an instant: Bot1 casts it on Bot2's turn 2. Its library is empty, so there is no pile and
+# nobody is asked, but Bot1 still loses 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Hostile Negotiations
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hostile Negotiations.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Graveyard = Hostile Negotiations; Black Lotus
+Bot1.Hand.Count = 4

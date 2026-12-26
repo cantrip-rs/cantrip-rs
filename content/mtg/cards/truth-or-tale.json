@@ -1,0 +1,6 @@
+{
+  "name": "Truth or Tale",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Reveal the top five cards of your library and separate them into two piles. An opponent chooses one of those piles. Put a card from the chosen pile into your hand, then put all other cards revealed this way on the bottom of your library in any order."
+}

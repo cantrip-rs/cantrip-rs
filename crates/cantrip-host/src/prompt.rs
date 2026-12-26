@@ -1664,7 +1664,19 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                         Label::Pile { cards, .. } | Label::FaceUpPile { cards } if !cards.is_empty() => format!("{}: {}", label_text(l), cards.iter()
                             .map(|&id| {
                                 let name = game.name(id);
-                                if !name.is_empty() { name } else if game.obj(id).face_down { "Face-down permanent" } else { "Nameless permanent" }
+                                let obj = game.obj(id);
+                                if !name.is_empty() {
+                                    name
+                                } else if !obj.face_down {
+                                    "Nameless permanent"
+                                } else if !obj.zone.is(ZoneKind::Exile) {
+                                    "Face-down permanent"
+                                } else if knows_face(game, request.player, id) {
+                                    // Face down in exile it has no name of its own, but the player asked looked at it (CR 406.3).
+                                    game.cards.get(obj.card).name
+                                } else {
+                                    "Face-down card"
+                                }
                             }).collect::<Vec<_>>().join(", ")),
                         // A mode, or a way of paying a cost its text names, in the words of the text asking (CR 612.1).
                         l if l.in_asking_words() => label_in_words(game, l, request.words()),
@@ -3647,6 +3659,16 @@ mod tests {
         game.state.update_obj(hidden, |o| { o.face_down = true; o.marks.face_down_as = Some(values); });
         let PromptPayload::ChooseModesPromptMessage(p) = prompt(&game, &ask(vec![renamed], vec![hidden]), &mut handles).expect("a prompt").0 else { panic!("piles") };
         assert_eq!(p.modes, ["First pile: Renamed permanent", "Second pile: Face-down permanent"]);
+        // Cards face down in exile (CR 406.3): named to a player who looked at them, and to no other.
+        let exiled = |game: &mut Game, seen_by: u8| {
+            let card = game.state.push_obj(Obj::new(printed, seat, Zone::exile(seat)));
+            game.state.zone_push(Zone::exile(seat), card);
+            game.state.update_obj(card, |o| { o.face_down = true; o.seen_by = seen_by; });
+            card
+        };
+        let (looked_at, unseen) = (exiled(&mut game, 1 << seat.0), exiled(&mut game, !(1 << seat.0)));
+        let PromptPayload::ChooseModesPromptMessage(p) = prompt(&game, &ask(vec![looked_at], vec![unseen]), &mut handles).expect("a prompt").0 else { panic!("piles") };
+        assert_eq!(p.modes, ["First pile: Lightning Bolt", "Second pile: Face-down card"]);
 
         // The creature a mutating spell merges with is named in the heading; one with no name (CR 708.2a) is described.
         let heading = |target| mutate_heading(&game, hand[1], target);

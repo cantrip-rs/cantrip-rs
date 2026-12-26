@@ -19,7 +19,7 @@ use crate::mana::spending::stands_for;
 use crate::pay::mana::{Helpers, Paying, payment_for, spend_any_now, spending_for};
 use crate::pay::offer::{can_pay_activation_parts, can_pay_other, ManaFeed, permanents_at_most};
 use crate::pay::bans::{life_fixed, payable_life_for};
-use crate::targets::{eligible_modes, target_candidates};
+use crate::targets::{Deciding, decide_opponent_choosing, eligible_modes, target_candidates};
 
 /// A modal spell's modes as it is cast (CR 601.2b, 700.2): `range` of them chosen, each adding its cost (spree, escalate)
 /// to the total. Returns the chosen modes, which the stack item now holds.
@@ -35,7 +35,7 @@ pub(super) fn cast_modes(
     extra: &mut Cost,
     any: AnyMana,
 ) -> R<u32> {
-    let mask = choose_modes(cx, player, spell, None, item.ability, modal, range, cost.mana, None, any)?;
+    let mask = choose_modes(cx, player, spell, None, item.ability, modal, range, cost.mana, None, any, &mut item.opponent_choosing)?;
     cost.mana = modal_cost(modal, mask, cost.mana).ok_or(Stop::Cancel)?;
     item.modes = mask;
     // CR 702.120a: the rest of the escalate cost (a discard) is an additional cost, chosen and paid with the others.
@@ -49,8 +49,10 @@ pub(super) fn cast_modes(
 /// `range` (at least, at most) of the eligible modes, with the ones whose own cost could be paid beside `base` as advice.
 /// Returns the chosen modes as a bit for each. `any`: what mana may pay the cost (CR 609.4b), which what could be paid reads.
 /// `acquisition` is how `source` has the ability `ability` being announced, none for the spell `source` (`Asker::targeting`).
+/// Where an opponent chooses them (`ModalDef::opponent_chooses`, CR 700.2e), `opponent` is set to the one who does, whom `player`
+/// decides on among more; that opponent can't take back the announcement.
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, acquisition: Option<AbilityAcquisition>, ability: AbilityRef, modal: &ModalDef, range: (u8, u8), base: ManaCost, by: Option<Linked>, any: AnyMana) -> R<u32> {
+pub(crate) fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, acquisition: Option<AbilityAcquisition>, ability: AbilityRef, modal: &ModalDef, range: (u8, u8), base: ManaCost, by: Option<Linked>, any: AnyMana, opponent: &mut Option<PlayerId>) -> R<u32> {
     let (least, max) = range;
     let asks = acquisition.map_or(Asking::Spell, |acquisition| Asking::Ability(AbilityInstance { ability, acquisition }));
     let asker = Asker::asking(source, player, asks, by);
@@ -78,10 +80,18 @@ pub(crate) fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, acqu
             most -= 1;
         }
     }
+    let chooser = if modal.opponent_chooses {
+        let decided = decide_opponent_choosing(cx, &asker, *opponent, true, "chooses its modes", &|_, _| true)?;
+        let Deciding::Opponent(chosen) = decided else { return Err(Stop::Cancel) };
+        *opponent = Some(chosen);
+        chosen
+    } else {
+        player
+    };
     // Which modes have a target left is read again as a player leaves the game at the question (CR 104.3a, 700.2a).
     if cx.concessions_here() {
         cx.still_casting()?;
-        return choose_modes(cx, player, source, acquisition, ability, modal, range, base, by, any);
+        return choose_modes(cx, player, source, acquisition, ability, modal, range, base, by, any, opponent);
     }
     let ask = RequestKind::ChooseModes {
         source,
@@ -95,10 +105,10 @@ pub(crate) fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, acqu
         pawprints: modal.pawprint_weights(),
     };
     // Each mode is shown in the words the text announcing it has (`Request::words`, `RequestKind::worded_by`, CR 612.1).
-    match cx.ask_core(player, ask, true)? {
+    match cx.ask_core(chooser, ask, !modal.opponent_chooses)? {
         Answer::Modes(chosen) => {
             let modes = chosen.iter().fold(0u32, |mask, &i| modal.with(mask, i as usize));
-            cx.emit_by(Event::ModesChosen { player, source, ability, modes }, acquisition.unwrap_or_default());
+            cx.emit_by(Event::ModesChosen { player: chooser, source, ability, modes }, acquisition.unwrap_or_default());
             Ok(modes)
         }
         _ => Err(Stop::Cancel),

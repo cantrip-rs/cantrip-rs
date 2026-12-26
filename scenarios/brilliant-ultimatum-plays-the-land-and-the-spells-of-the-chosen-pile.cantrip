@@ -1,0 +1,53 @@
+# Brilliant Ultimatum: Bot2 puts Forest, Hill Giant and Shock in one pile, which Bot1 takes. It plays the land and casts
+# both spells free, in the order it likes, Shock (cast last) resolving first; Memnite and Counterspell stay exiled. Nine
+# mana with white and blue only can't cast it.
+
+[Bot1 Deck]
+Black Lotus x4
+Brilliant Ultimatum
+Island x2
+Forest
+Hill Giant
+Shock
+Memnite
+Counterspell
+Giant Growth
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Brilliant Ultimatum.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Brilliant Ultimatum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Forest; Hill Giant; Shock)
+Bot1.Modes(First pile)
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Hill Giant; Forest)
+Bot1.Choose(Hill Giant)
+Bot1.Choose(Forest)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Hill Giant
+Exile = Counterspell; Memnite
+Bot1.Library = Giant Growth
+Bot1.Graveyard = Shock; Brilliant Ultimatum; Black Lotus; Black Lotus; Black Lotus; Black Lotus

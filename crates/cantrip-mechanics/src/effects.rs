@@ -7252,6 +7252,14 @@ pub fn gain_control_of_target_while_source_on_battlefield(g: &mut dyn Game, item
     Ok(())
 }
 
+/// "Gain control of target creature for as long as this creature remains tapped" (CR 611.2b, 613.1b): Preacher and Callous
+/// Oppressor. Nothing if the source has untapped or left the battlefield by then.
+pub fn gain_control_of_target_while_source_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.gain_control(item.object, creature, item.controller, Duration::WhileSourceTapped);
+    Ok(())
+}
+
 /// What the damage may take from any recipient, read before the damage is dealt: each player's life total and each
 /// planeswalker's loyalty, since the damage may be redirected (CR 614.9) to one the spell never named, and may not take all of
 /// it (CR 120.3b, 120.3c).
