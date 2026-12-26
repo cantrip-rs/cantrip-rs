@@ -332,6 +332,9 @@ pub(crate) fn on_the_battlefield(cx: &mut Cx, objects: &[ObjectId], gaining: New
             let player = row.controller;
             let (gets_one, host) = match gaining {
                 NewTimestamp::Attached(host) => (crate::ops::attachable(cx, id, host), Some(host)),
+                NewTimestamp::AttachedToPlayer(player) => {
+                    (row.attached_player != Some(player) && cantrip_api::Game::can_attach_to_player(cx, id, player), None)
+                },
                 NewTimestamp::Transformed => {
                     row.transformed = !row.transformed;
                     (true, row.attached_to)
@@ -351,6 +354,6 @@ pub(crate) fn on_the_battlefield(cx: &mut Cx, objects: &[ObjectId], gaining: New
             one
         })
         .collect();
-    let words = if matches!(gaining, NewTimestamp::Attached(_)) { ATTACH } else { TURN };
+    let words = if matches!(gaining, NewTimestamp::Attached(_) | NewTimestamp::AttachedToPlayer(_)) { ATTACH } else { TURN };
     Ok(chosen_in(cx, &receiving, words)?.into_iter().map(|i| objects[i]).collect())
 }

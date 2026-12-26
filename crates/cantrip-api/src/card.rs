@@ -6484,6 +6484,8 @@ pub fn looks_back(words: ZoneWords, event: &Event, seen_by_all: bool) -> bool {
 pub enum NewTimestamp {
     /// They become attached to this object.
     Attached(ObjectId),
+    /// They become attached to this player.
+    AttachedToPlayer(PlayerId),
     /// They transform or convert.
     Transformed,
     TurnedFaceUp,
