@@ -19,11 +19,6 @@ fn creature_becomes_a_white_rabbit(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
-fn target_player_draws_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::target_player_draws(g, item, 0, 2);
-    Ok(())
-}
-
 const MODES: &[ModeDef] = &[
     mode(
         creature_becomes_a_white_rabbit,
@@ -31,7 +26,7 @@ const MODES: &[ModeDef] = &[
     )
     .targets(&[targets::CREATURE])
     .cost(mana("{1}")),
-    mode(target_player_draws_two, "+ {3} \u{2014} Target player draws two cards.").targets(&[targets::PLAYER]).cost(mana("{3}")),
+    mode(effects::first_target_player_draws::<2>, "+ {3} \u{2014} Target player draws two cards.").targets(&[targets::PLAYER]).cost(mana("{3}")),
 ];
 
 static MODAL: ModalDef = spree::modal(MODES);
