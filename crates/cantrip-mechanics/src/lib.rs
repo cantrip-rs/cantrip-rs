@@ -109,6 +109,7 @@ pub mod fabricate;
 pub mod fading;
 pub mod face_down_pile;
 pub mod ferocious;
+pub mod face_down;
 pub mod fight;
 pub mod escape;
 pub mod exile_for_less;
