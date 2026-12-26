@@ -1,0 +1,63 @@
+# "−2: For each opponent, return up to one target nonland permanent that player controls to its owner's hand." Lightning Bolt leaves Venser at
+# 1 loyalty, where it is refused; Teyo, Lightshield Expert's counter makes it exactly 2. Memnite of Bot2 and Ornithopter of Bot3 go back;
+# Bot3's Mox Jet and Bot1's own Mox Pearl stay.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+Venser, Visionary Traveler
+Black Lotus
+Teyo, Lightshield Expert
+Mox Pearl
+Island x13
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Island x17
+
+[Bot3 Deck]
+Island
+Ornithopter
+Mox Jet
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Venser, Visionary Traveler.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Venser, Visionary Traveler)
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Venser, Visionary Traveler.Counters.Loyalty = 1
+! Bot1.Battlefield.Venser, Visionary Traveler.Activate(Ability: For each opponent; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Venser, Visionary Traveler)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Venser, Visionary Traveler.Activate(; Ability: For each opponent)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Venser, Visionary Traveler = (absent)
+Bot2.Battlefield = Mountain
+Bot3.Battlefield = Mox Jet
+Bot1.Battlefield = Mox Pearl; Teyo, Lightshield Expert

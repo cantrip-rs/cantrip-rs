@@ -1,0 +1,56 @@
+# "Each nontoken creature you control that wasn't cast from your hand enters with two additional +1/+1 counters on it." Bot1 casts Memnite
+# from hand: no counters. Choreographed Sparks's copy of the Memnite spell becomes a token: no counters. Ornithopter, put onto the
+# battlefield by Reanimate from Bot2's graveyard, gets two.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Venser, Visionary Traveler
+Memnite
+Choreographed Sparks
+Reanimate
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Shock
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Venser, Visionary Traveler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Choreographed Sparks.Cast
+Bot1.Modes(2)
+Bot1.Target(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Reanimate.Cast(Bot2.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Power = 2

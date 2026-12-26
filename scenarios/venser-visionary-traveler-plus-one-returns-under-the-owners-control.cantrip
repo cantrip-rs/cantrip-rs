@@ -1,0 +1,59 @@
+# "+1: Exile up to one other target permanent you control. At the beginning of the next end step, return that card to the battlefield under
+# its owner's control." Bot1's Grizzly Bears come back with two +1/+1 counters, as they weren't cast. Savannah Lions, which Bot1
+# has through Act of Treason, go back to Bot2 without counters. Venser can't target itself.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+Venser, Visionary Traveler
+Black Lotus
+Grizzly Bears
+Black Lotus
+Act of Treason
+Island x12
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Venser, Visionary Traveler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Venser, Visionary Traveler.Activate(Bot1.Battlefield.Venser, Visionary Traveler; Ability: Exile up to one)
+Bot1.Battlefield.Venser, Visionary Traveler.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Exile up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Venser, Visionary Traveler.Activate(Bot1.Battlefield.Savannah Lions; Ability: Exile up to one)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Savannah Lions.Power = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Venser, Visionary Traveler.Counters.Loyalty = 6
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot2.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = (absent)

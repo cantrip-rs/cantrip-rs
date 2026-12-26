@@ -1,0 +1,32 @@
+# Venser, Visionary Traveler can be your commander (CR 903.3a): cast from the command zone, with loyalty 4 on the battlefield.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Venser, Visionary Traveler
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Plains x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Command = Venser, Visionary Traveler
+Bot1.Command.Venser, Visionary Traveler.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Command.Count = 0
+Bot1.Battlefield.Venser, Visionary Traveler.Counters.Loyalty = 4
