@@ -1,0 +1,51 @@
+# Molten Frame {1}{R}: "Destroy target artifact creature." On turn two Bot2 has a Forest, two Moxen, Ornithopter, Fastbond and Grizzly Bears. The Bears, a creature only, and a Mox, an artifact only, are refused; Ornithopter, which is both, is destroyed.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Molten Frame
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ornithopter
+Fastbond
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Molten Frame.Cast(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Hand.Molten Frame.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Hand.Molten Frame.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Molten Frame
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Forest; Mox Emerald; Mox Pearl; Fastbond; Grizzly Bears

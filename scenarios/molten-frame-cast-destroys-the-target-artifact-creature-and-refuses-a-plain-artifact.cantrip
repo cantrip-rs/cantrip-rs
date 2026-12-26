@@ -1,0 +1,28 @@
+# Molten Frame {1}{R}: "Destroy target artifact creature." Mountain and Mox Ruby pay {1}{R}; Mox Ruby, an artifact that is not a creature, is refused; Ornithopter, an artifact creature, is destroyed.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Ornithopter
+Molten Frame
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Molten Frame.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Molten Frame.Cast(Bot1.Battlefield.Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Molten Frame; Ornithopter
+Bot1.Battlefield = Mountain; Mox Ruby
+Bot1.Hand.Count = 3
