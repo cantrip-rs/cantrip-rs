@@ -1,0 +1,8 @@
+{
+  "name": "Swarming Goblins",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Goblin",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, roll a d20.\n1—9 | Create a 1/1 red Goblin creature token.\n10—19 | Create two of those tokens.\n20 | Create three of those tokens."
+}
