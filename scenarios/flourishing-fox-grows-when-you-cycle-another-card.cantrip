@@ -1,0 +1,35 @@
+# Flourishing Fox (CR 702.29c): Bot1 cycles Improvised Armor on turn 5 with three Plains; the Fox gets one +1/+1 counter, so it
+# is 2/2.
+
+[Bot1 Deck]
+Plains
+Flourishing Fox
+Improvised Armor
+Plains x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Flourishing Fox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Improvised Armor.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Flourishing Fox.Power = 2
+Bot1.Battlefield.Flourishing Fox.Toughness = 2
+Bot1.Graveyard = Improvised Armor

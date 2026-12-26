@@ -1,0 +1,24 @@
+# Flourishing Fox's cycling {1} (CR 702.29a): with no land the cycling is refused on turn 1; one Plains pays {1} on turn 3, the Fox is cycled from hand, and one card is drawn.
+[Bot1 Deck]
+Plains
+Flourishing Fox
+Plains x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+! Bot1.Hand.Flourishing Fox.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Flourishing Fox.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Flourishing Fox
+Bot1.Hand.Count = 6
