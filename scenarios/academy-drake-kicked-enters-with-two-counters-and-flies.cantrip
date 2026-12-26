@@ -1,0 +1,29 @@
+# Academy Drake {2}{U} kicked for {4}, all seven mana: it enters with two +1/+1 counters (CR 702.33d, 614.1c), a 4/4.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Academy Drake
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Academy Drake.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Academy Drake.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Academy Drake.Power = 4
+Bot1.Battlefield.Academy Drake.Toughness = 4
+Bot1.Battlefield.Academy Drake.Keywords = Flying
