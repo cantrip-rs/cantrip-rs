@@ -1,0 +1,25 @@
+# Flame Jet's cycling {2} (CR 702.29a): with one Mountain on turn 1 the cycling is refused; on turn 3 two Mountains pay {2} exactly, the card goes to the graveyard, and one card is drawn. Bot2 takes no damage.
+[Bot1 Deck]
+Mountain
+Flame Jet
+Mountain x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Flame Jet.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flame Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Flame Jet
+Bot1.Hand.Count = 6

@@ -1,0 +1,27 @@
+# Flame Jet (CR 120.3a): with one Mountain on turn 1 the spell is refused for want of mana; on turn 3 two Mountains pay {1}{R}
+# exactly and Flame Jet deals 3 damage to Bot2, taking it from 20 to 17. The spell then goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mountain
+Flame Jet
+Mountain x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Flame Jet.Cast(Bot2; Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flame Jet.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Flame Jet

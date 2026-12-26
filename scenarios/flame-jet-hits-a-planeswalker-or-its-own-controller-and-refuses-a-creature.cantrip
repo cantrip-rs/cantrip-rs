@@ -1,0 +1,51 @@
+# Flame Jet: "target player or planeswalker". Bot2's Memnite, a creature, is refused. The first Jet takes 3 loyalty from Bot2's
+# Teferi, Time Raveler (4 to 1, CR 120.3c); the second is cast at Bot1 itself, a legal player (20 to 17).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Flame Jet
+Flame Jet
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Teferi, Time Raveler
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Teferi, Time Raveler.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Flame Jet.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Flame Jet.Cast(Bot2.Battlefield.Teferi, Time Raveler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Flame Jet.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Teferi, Time Raveler.Counters.Loyalty = 1
+Bot1.Life = 17
+Bot2.Life = 20
