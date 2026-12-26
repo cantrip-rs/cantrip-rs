@@ -1,0 +1,50 @@
+# Wilt {1}{G}: "Destroy target artifact or enchantment." On turn two Bot2 has a Forest, two Moxen, Ornithopter, Fastbond and Grizzly Bears. The Bears are refused; Ornithopter, an artifact as well as a creature, is destroyed.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Wilt
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ornithopter
+Fastbond
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Wilt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Wilt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Wilt
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Forest; Mox Emerald; Mox Pearl; Fastbond; Grizzly Bears

@@ -1,0 +1,28 @@
+# Wilt {1}{G}: "Destroy target artifact or enchantment." Forest and Mox Emerald pay {1}{G}; Forest, a land, is refused as the target; Mox Pearl, an artifact, is destroyed.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Wilt
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Wilt.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Wilt.Cast(Bot1.Battlefield.Mox Pearl)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Wilt; Mox Pearl
+Bot1.Battlefield = Forest; Mox Emerald
+Bot1.Hand.Count = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Wilt",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
