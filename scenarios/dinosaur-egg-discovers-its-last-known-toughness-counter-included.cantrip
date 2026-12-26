@@ -1,0 +1,55 @@
+# Dinosaur Egg ({1}{G}, 0/3): "When this creature dies, you may discover X, where X is its toughness" (CR 701.57a, 608.2h). Steel Wall
+# (0/4) evolves the Egg into a 1/4 on turn 1, and on turn 3 Bot1 murders it: X is 4, the toughness it last had, its counter included. Craw
+# Wurm (mana value 6) and an Island are passed over and Hill Giant (mana value 4) is found and cast for free; the other two go to the
+# bottom.
+
+[Bot1 Deck]
+Black Lotus
+Dinosaur Egg
+Black Lotus
+Steel Wall
+Murder
+Mox Ruby
+Swamp
+Swamp
+Craw Wurm
+Island
+Hill Giant
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dinosaur Egg.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dinosaur Egg.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Dinosaur Egg)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile.Count = 3
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Library.Count = 22
+Bot1.Library.Top = Forest

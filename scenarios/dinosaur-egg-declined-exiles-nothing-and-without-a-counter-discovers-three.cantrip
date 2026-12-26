@@ -1,0 +1,57 @@
+# Dinosaur Egg: "you may discover X, where X is its toughness." Murder kills the first Egg on turn 3 and Bot1 declines: no card is exiled
+# and the library keeps its order. Murder kills the second Egg, a 0/3 that never evolved, and Bot1 accepts: X is 3, so Hill Giant (mana
+# value 4) is passed over and Centaur Courser (mana value 3) is found.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Dinosaur Egg
+Dinosaur Egg
+Black Lotus
+Black Lotus
+Murder
+Murder
+Hill Giant
+Centaur Courser
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dinosaur Egg.Cast
+Bot1.Hand.Dinosaur Egg.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Dinosaur Egg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Exile.Count = 0
+? Bot1.Library.Top = Hill Giant
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Dinosaur Egg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Centaur Courser.Power = 3
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Library.Count = 21
+Bot1.Library.Top = Forest

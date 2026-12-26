@@ -1,0 +1,48 @@
+# Dinosaur Egg: two Disfigures (-2/-2 each) on turn 3 make the Egg (0/3) a -4/-1, and it dies. Its last toughness is below zero, so X is 0
+# (CR 107.1b, 608.2h): Savannah Lions (mana value 1) is passed over and Memnite (mana value 0) is found and cast.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Dinosaur Egg
+Black Lotus
+Disfigure
+Disfigure
+Forest
+Island
+Savannah Lions
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dinosaur Egg.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Dinosaur Egg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Dinosaur Egg)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Graveyard = Dinosaur Egg; Disfigure; Disfigure; Black Lotus
+Bot1.Library.Count = 21
