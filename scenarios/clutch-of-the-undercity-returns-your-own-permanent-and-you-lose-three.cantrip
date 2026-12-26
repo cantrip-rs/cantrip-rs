@@ -1,0 +1,44 @@
+# Clutch of the Undercity cast on turn 7 targeting Bot1's own Island (tapped for mana): the Island returns to Bot1's hand and Bot1, its
+# controller, loses 3 life (20 to 17). Bot2 keeps its 20.
+
+[Bot1 Deck]
+Clutch of the Undercity
+Island
+Island
+Swamp
+Swamp
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Clutch of the Undercity.Cast(Bot1.Battlefield.Island#2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Graveyard = Clutch of the Undercity
