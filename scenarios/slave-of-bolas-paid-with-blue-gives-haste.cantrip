@@ -1,0 +1,33 @@
+# {U/R} paid with blue. Bot2's Phyrexian Walker, which has no haste of its own, attacks for Bot1 at once.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Slave of Bolas
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slave of Bolas.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Keywords = Haste
+Bot1.Attack(Phyrexian Walker > Bot2)
+? Combat.Attackers = Phyrexian Walker > Bot2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker

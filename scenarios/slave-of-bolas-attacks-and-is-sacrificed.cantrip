@@ -1,0 +1,45 @@
+# Bot1 takes Bot2's Raging Goblin, tapped from its attack, untaps it and attacks with it; at the end step Bot1 sacrifices it. {U/R} is paid
+# with red here. Mox Ruby is no legal target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Slave of Bolas
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Attack(Raging Goblin > Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Slave of Bolas.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Hand.Slave of Bolas.Cast(Raging Goblin)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Raging Goblin
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+? Delayed = Slave of Bolas
+Bot1.Attack(Raging Goblin > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot2.Graveyard = Raging Goblin
