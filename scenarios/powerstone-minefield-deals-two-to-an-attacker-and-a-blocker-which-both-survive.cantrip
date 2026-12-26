@@ -1,0 +1,70 @@
+# Powerstone Minefield ({2}{R}{W}), cast on turn 5: Bot1's Benalish Marshal (3/3) attacks, so the attack trigger deals 2 damage
+# to it; Bot2's Wall of Stone (0/8) blocks, so the block trigger deals 2 damage to the Wall. Both survive the triggers, and
+# Bot2 stays at 20 because the Marshal is blocked (CR 508.1m, 509.1h, 603.2, 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Benalish Marshal
+Mox Pearl
+Mountain
+Plains
+Powerstone Minefield
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Wall of Stone
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benalish Marshal.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Powerstone Minefield.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Benalish Marshal > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Wall of Stone > Benalish Marshal)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Benalish Marshal.Damage = 2
+? Bot2.Battlefield.Wall of Stone.Damage = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

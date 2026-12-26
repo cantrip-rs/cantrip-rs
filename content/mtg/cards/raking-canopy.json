@@ -1,0 +1,6 @@
+{
+  "name": "Raking Canopy",
+  "manaCost": "{1}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature with flying attacks you, this enchantment deals 4 damage to it."
+}

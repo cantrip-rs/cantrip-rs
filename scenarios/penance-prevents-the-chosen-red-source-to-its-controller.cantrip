@@ -1,0 +1,53 @@
+# Penance: the shield stops the chosen source's next damage to anyone, including Bot1 (its controller). Prodigal Pyromancer (red)
+# is the only qualifying source, so it is chosen automatically. Its 1 damage to Bot1 this turn is prevented; on the next turn the
+# same Pyromancer's damage to Bot1 goes through, because the shield ended at cleanup.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Penance
+Prodigal Pyromancer
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Penance.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prodigal Pyromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Penance.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T7 Bot1.Main1]
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Prodigal Pyromancer.Tapped = true

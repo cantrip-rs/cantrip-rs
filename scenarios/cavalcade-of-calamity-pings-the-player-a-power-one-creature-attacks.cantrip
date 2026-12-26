@@ -1,0 +1,36 @@
+# Cavalcade of Calamity ({1}{R}), cast on turn 1 with Black Lotus (RRR): when Bot1's Memnite (1/1) attacks Bot2 on turn 3, the enchantment's
+# trigger deals 1 damage to Bot2, the player it attacks (CR 508.3a, 603.2c, 508.5). Memnite's combat damage follows: 20 -> 19 -> 18.
+
+[Bot1 Deck]
+Black Lotus
+Cavalcade of Calamity
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cavalcade of Calamity.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

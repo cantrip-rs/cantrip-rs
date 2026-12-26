@@ -1,0 +1,60 @@
+# Nine Lives only stops damage that would be dealt to its controller (CR 615.1). Bot1 casts Nine Lives on turn 5 and on turn 7
+# Lightning Bolts Bot2 (a player who is not its controller): the 3 damage is dealt, Bot2 goes to 17, and Nine Lives gets no
+# incarnation counter. Bot1 is at 20 life throughout.
+
+[Bot1 Deck]
+Plains
+Plains
+Mountain
+Lightning Bolt
+Nine Lives
+Plains
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Nine Lives.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Nine Lives.Counters.Incarnation = (absent)
+
+[Expect]
+Turn = 7
+Result = InProgress
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Nine Lives.Counters.Incarnation = (absent)

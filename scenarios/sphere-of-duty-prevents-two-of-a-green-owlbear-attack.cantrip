@@ -1,0 +1,42 @@
+# Sphere of Duty (green source: prevent 2) against Bot2's Owlbear, a green 4-power creature, unblocked on Bot2's turn 6:
+# 4 combat damage, 2 prevented, Bot1 goes from 20 to 18. Life 18 pins the amount exactly.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sphere of Duty
+Plains x30
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Owlbear
+Forest
+Forest x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sphere of Duty.Cast
+Bot1.Battlefield.Plains.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Owlbear.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Owlbear)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Plains; Sphere of Duty

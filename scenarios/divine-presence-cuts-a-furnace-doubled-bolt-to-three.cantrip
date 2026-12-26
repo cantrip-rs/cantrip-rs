@@ -1,0 +1,55 @@
+# Divine Presence checks the damage as it stands when it is considered. Lightning Bolt (3) starts under 4, so only Furnace of
+# Rath applies at first, and doubles it to 6 (CR 616.1: the applicable effects are re-determined after each one). Divine
+# Presence then applies to the 6 and makes it 3, so Bot2 goes from 20 to 17. No ordering is asked, since Divine Presence did
+# not apply to the 3 before Furnace doubled it.
+
+[Bot1 Deck]
+Divine Presence
+Furnace of Rath
+Lightning Bolt
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Plains
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Divine Presence.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Furnace of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17

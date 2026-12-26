@@ -1,0 +1,30 @@
+# Heat of Battle triggers for each creature that blocks: two of Bot2's creatures block one Ornithopter, so Bot2 is dealt 1 twice.
+
+[Bot1 Deck]
+Black Lotus
+Heat of Battle
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Heat of Battle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Block(Bot2.Battlefield.Ornithopter#1 > Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Ornithopter#2 > Bot1.Battlefield.Ornithopter)
+Bot1.Triggers(Heat of Battle; Heat of Battle)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

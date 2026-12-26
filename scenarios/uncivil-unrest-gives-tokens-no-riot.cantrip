@@ -1,0 +1,37 @@
+# Uncivil Unrest gives riot to nontoken creatures only: Dragon Fodder's two Goblins enter with neither a +1/+1 counter nor haste, and
+# on turn 5 they attack and deal 1 each.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Uncivil Unrest
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Uncivil Unrest.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Goblin Token#1.Power = 1
+? Bot1.Battlefield.Goblin Token#1.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Token#1 > Bot2; Goblin Token#2 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

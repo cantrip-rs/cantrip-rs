@@ -1,0 +1,45 @@
+# Cavalcade of Calamity ({1}{R}) on turn 1 with Black Lotus (RRR); Bot2 casts Liliana of the Veil (loyalty 3) on turn 2 with its own
+# Black Lotus (BBB). On turn 3 Bot1's Memnite (1/1) attacks Liliana: the trigger deals 1 damage to Liliana, the planeswalker it attacks,
+# so she is at 2, and the combat damage leaves her at 1 (CR 508.3a, 603.2c, 508.5). Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Cavalcade of Calamity
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cavalcade of Calamity.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Battle Strain",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature blocks, this enchantment deals 1 damage to that creature's controller."
+}

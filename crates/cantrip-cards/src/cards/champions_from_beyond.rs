@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, pump, tokens, triggers};
+use cantrip_mechanics::{combat, effects, pump, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Create X 1/1 colorless Hero creature tokens": X is the X it was cast with, and 0 when it was put onto the battlefield some
@@ -7,12 +7,6 @@ use cantrip_oracle as oracle;
 fn create_x_heroes(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &tokens::HERO_1_1_COLORLESS, item.counted as u32)?;
     Ok(())
-}
-
-/// "Those creatures": the creatures just declared as attackers, fixed as the ability triggers (`TriggeredDef::members_of`), so
-/// one put onto the battlefield attacking afterwards is not among them (CR 508.4).
-fn declared_attackers(q: &dyn Query, _: Target) -> Vec<ObjectId> {
-    q.state().attackers.iter().map(|a| a.id).collect()
 }
 
 /// "Those creatures get +4/+4 until end of turn" (CR 611.2c): each of them still on the battlefield, attacking or not (the ruling).
@@ -40,7 +34,7 @@ pub static CARD: CardDef = CardDef {
             those_creatures_get_plus_four,
             "Full Party \u{2014} Whenever you attack with eight or more creatures, those creatures get +4/+4 until end of turn.",
         )
-        .members_of(declared_attackers),
+        .members_of(combat::declared_attackers),
     ],
     ..oracle::CHAMPIONS_FROM_BEYOND
 };

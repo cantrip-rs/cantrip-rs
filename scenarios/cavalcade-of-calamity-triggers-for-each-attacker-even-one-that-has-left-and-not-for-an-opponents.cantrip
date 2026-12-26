@@ -1,0 +1,46 @@
+# Cavalcade of Calamity triggers for each creature you control that attacks: two Memnites, two triggers. Bot2 kills one Memnite with
+# Lightning Bolt in response, and its trigger still deals 1 to the player it was attacking (CR 608.2h): two triggers and one
+# Memnite's combat damage take Bot2 to 17. Bot2's own Memnite attacking on turn 4 triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Cavalcade of Calamity
+Memnite x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cavalcade of Calamity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Triggers(Cavalcade of Calamity; Cavalcade of Calamity)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Black Lotus
+? Stack.Count = 2
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 19

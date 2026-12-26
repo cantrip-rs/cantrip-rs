@@ -1,0 +1,6 @@
+{
+  "name": "Sulfuric Vapors",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "If a red spell would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead."
+}

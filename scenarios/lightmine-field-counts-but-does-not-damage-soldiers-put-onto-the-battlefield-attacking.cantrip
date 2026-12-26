@@ -1,0 +1,49 @@
+# Lightmine Field (rulings of 2010-06-15): only the creatures declared as attackers are dealt the damage, but the number is counted
+# as the ability resolves. Hero of Bladehold attacks alone and Bot1 orders its own triggers so that Hero's two Soldiers enter
+# attacking first: three creatures attack as Lightmine Field's ability resolves, so Hero (3/4) is dealt 3 and the 1/1 Soldiers
+# none. Unblocked, Hero deals 3 and the Soldiers, pumped by battle cry, 2 each: Bot2 goes to 13.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Lightmine Field
+Hero of Bladehold
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightmine Field.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hero of Bladehold.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hero of Bladehold > Bot2)
+Bot1.Triggers(Lightmine Field; battle cry; Soldier)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hero of Bladehold.Damage = 3
+? Bot1.Battlefield.Soldier Token#1.Damage = 0
+? Bot1.Battlefield.Soldier Token#2.Damage = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hero of Bladehold.Damage = 3
+Bot2.Life = 13

@@ -433,11 +433,16 @@ const COLORED_SOURCES: [&str; 32] = [
 /// card lists `from_chosen_source_of_colors::<COLORS>` first (index 0) in its `granted_preventions`. Circle of Protection:
 /// Black and Blue and Greater Realm of Preservation print it.
 pub fn next_time_source_of_colors_would_damage_you<const COLORS: u8>(g: &mut dyn Game, item: &StackItem) -> Result<Option<ObjectId>, Suspend> {
-    let rule = SOURCE
+    next_time_source_would_damage_you(g, item, 0, a_source_of_colors::<COLORS>())
+}
+
+/// "A [color] source of your choice" (`choose_source`) for the colors `COLORS`, worded as printed: none when no source has them.
+/// Penance chooses one, and the "to you" ones go through `next_time_source_of_colors_would_damage_you`.
+pub fn a_source_of_colors<const COLORS: u8>() -> Selection {
+    SOURCE
         .called(COLORED_SOURCES[usize::from(COLORS & 31)])
         .taking(crate::select::as_many_as_can(1))
-        .with(crate::select::part(&(source_of_colors::<COLORS> as SelectFn), 0, ""));
-    next_time_source_would_damage_you(g, item, 0, rule)
+        .with(crate::select::part(&(source_of_colors::<COLORS> as SelectFn), 0, ""))
 }
 
 /// Whether `id` is one of the colors `COLORS` (a `ColorSet`'s bits) as the text of `source` words them (CR 612), as a source
@@ -484,6 +489,28 @@ pub fn that_much(damage: &[Replaced]) -> u32 {
 pub fn put_that_many_plus_one_counters_on_this(_: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
     let count = that_much(damage);
     vec![Together::PutCounters { on: asker.source, kind: CounterKind::PlusOne, count }]
+}
+
+/// "Prevent N of that damage" (CR 615.1, 615.10): a specific allowance for each damage event, the same whatever its amount
+/// (`PreventionAmount::Specific`). The Spheres print it with 2 (Sphere of Purity with 1), Protection of the Hekma and Heart-Shaped
+/// Herb with 1.
+pub fn prevent_this_many<const N: u32>(_: &dyn Query, _: &Asker, _: &DamageEvent) -> u32 {
+    N
+}
+
+/// "If a [color] source would deal damage to you" (CR 615.1, 109.5): damage to the controller of the source of the effect
+/// (`asker.controller`) from a source of one of the colors `COLORS`, read through the effect's words (`is_of_colors`, CR 612).
+/// Sphere of Grace, Law, Duty, Reason and Truth print it, each with `prevent_this_many::<2>`.
+pub fn a_source_of_colors_would_damage_you<const COLORS: u8>(q: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
+    d.target == Target::Player(asker.controller) && is_of_colors::<COLORS>(q, asker.source, d.source)
+}
+
+/// "If a source an opponent controls would deal damage to you" (CR 615.1, 109.5): damage to the controller of the source of the
+/// effect from a source an opponent of that controller controls, each such source's damage on its own. Protection of the Hekma
+/// and Heart-Shaped Herb print it.
+pub fn a_source_an_opponent_controls_would_damage_you(q: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
+    let source = q.controller(d.source);
+    d.target == Target::Player(asker.controller) && q.state().opponents(asker.controller).any(|o| o == source)
 }
 
 /// "Prevent all combat damage that would be dealt to this creature" (CR 615.1, 510.2), a `PreventionDef::applies`: combat damage from

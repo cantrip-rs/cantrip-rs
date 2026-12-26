@@ -1,0 +1,6 @@
+{
+  "name": "Protection of the Hekma",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment",
+  "oracleText": "If a source an opponent controls would deal damage to you, prevent 1 of that damage."
+}

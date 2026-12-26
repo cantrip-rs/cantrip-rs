@@ -1,0 +1,43 @@
+# Heat of Battle (CR 603.2, 120.3): "Whenever a creature blocks, this enchantment deals 1 damage to that creature's controller." Bot1 casts
+# Heat of Battle on turn 1 for {1}{R}, paid exactly by Mox Ruby (red) and Mox Pearl. Bot1's Ornithopter blocks Bot2's Memnite on turn 4: the
+# blocker is Bot1's, so Bot1 takes the 1 damage from the trigger, and the combat damage goes to the blocker, not a player. Bot1 goes 20 to 19.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Heat of Battle
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heat of Battle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20

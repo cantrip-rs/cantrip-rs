@@ -1,0 +1,44 @@
+# Protection of the Hekma covers only sources an opponent controls: Bot1's own Lightning Bolt aimed at Bot1 deals its full 3
+# (20 to 17). Without the opponent limit the Hekma would prevent 1 and Bot1 would be at 18.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Protection of the Hekma
+Plains
+Mountain
+Lightning Bolt
+Plains x30
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Protection of the Hekma.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+
+[Expect]
+Bot1.Life = 17

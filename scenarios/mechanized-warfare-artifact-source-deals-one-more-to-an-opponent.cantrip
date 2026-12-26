@@ -1,0 +1,31 @@
+# Mechanized Warfare: an artifact source you control that is colorless still gets the 1 more. Memnite (colorless artifact creature)
+# attacks Bot2 unblocked and deals 2, not 1. The colour check does not apply: the artifact type alone qualifies.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mechanized Warfare
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mechanized Warfare.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18

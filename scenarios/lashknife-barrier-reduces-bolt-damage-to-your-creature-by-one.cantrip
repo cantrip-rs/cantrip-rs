@@ -1,0 +1,77 @@
+# Lashknife Barrier: "If a source would deal damage to a creature you control, it deals that much damage minus 1 to that creature
+# instead." Bot1's Wall of Stone (0/8) is hit by a Lightning Bolt on turn 8: the 3 damage is dealt as 2, so the Wall has 2 damage
+# marked on it. The Wall was cast on turn 7 with Lashknife Barrier already on the battlefield.
+
+[Bot1 Deck]
+Plains
+Mountain
+Mountain
+Lashknife Barrier
+Wall of Stone
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lashknife Barrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Wall of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wall of Stone)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wall of Stone.Damage = 2
+
+[Expect]
+Turn = 8
+Result = InProgress
+Bot1.Life = 20
+Bot1.Battlefield.Wall of Stone.Damage = 2

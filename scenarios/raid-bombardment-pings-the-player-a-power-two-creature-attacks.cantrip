@@ -1,0 +1,39 @@
+# Raid Bombardment ({2}{R}), cast on turn 1 with Black Lotus (RRR): when Bot1's Elite Vanguard (2/1) attacks Bot2 on turn 3, the enchantment's
+# trigger deals 1 damage to Bot2, the player it attacks (CR 508.3a, 603.2c, 508.5). The Vanguard's 2 combat damage follows: 20 -> 19 -> 17.
+
+[Bot1 Deck]
+Black Lotus x2
+Raid Bombardment
+Elite Vanguard
+Mountain x10
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raid Bombardment.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
