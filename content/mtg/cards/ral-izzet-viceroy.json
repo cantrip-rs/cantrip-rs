@@ -1,0 +1,7 @@
+{
+  "name": "Ral, Izzet Viceroy",
+  "manaCost": "{3}{U}{R}",
+  "type": "Legendary Planeswalker — Ral",
+  "loyalty": 5,
+  "oracleText": "+1: Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.\n−3: Ral deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\n−8: You get an emblem with \"Whenever you cast an instant or sorcery spell, this emblem deals 4 damage to any target and you draw two cards.\""
+}

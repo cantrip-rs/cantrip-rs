@@ -1,0 +1,31 @@
+# +1: Bot1 takes Memnite of the top two cards, and Hill Giant goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ral, Izzet Viceroy
+Swamp x3
+Hill Giant
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Ral, Izzet Viceroy.Cast(Ability: Without paying)
+Bot1.Battlefield.Ral, Izzet Viceroy.Activate(Ability: Look at the top two)
+Bot1.Arrange(Memnite | Hill Giant)
+[T1 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+
+[Expect]
+Bot1.Battlefield.Ral, Izzet Viceroy.Counters.Loyalty = 6
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Hill Giant; Show and Tell; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
