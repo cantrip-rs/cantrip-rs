@@ -1,0 +1,71 @@
+# Preyseizer Dragon devour 2 (CR 702.82a): Bot1 sacrifices only Llanowar Elves, so it enters with 2 counters (6/6 flying). Turn 5
+# attack trigger deals 2 to Bot2 (20 to 18), then 6 unblocked combat damage (18 to 12). Goblin Piker stays on the battlefield.
+# Paid with {4}{R}{R}: Black Lotus (RRR), Forest, Mox Emerald, Mox Ruby.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Goblin Piker
+Preyseizer Dragon
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Preyseizer Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Preyseizer Dragon > Bot2)
+Bot1.Target(Bot2)
+! Bot2.Block(Memnite > Preyseizer Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Preyseizer Dragon.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Preyseizer Dragon.Power = 6
+Bot1.Battlefield.Preyseizer Dragon.Toughness = 6
+Bot1.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot2.Life = 12
