@@ -1,0 +1,25 @@
+# Retreat to Hagra: first mode on Memnite (a 1/1 for {0}): +1/+0 and deathtouch until end of turn, 2/1 deathtouch.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Retreat to Hagra
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Retreat to Hagra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch

@@ -1,0 +1,21 @@
+# Retreat to Hagra: Black Lotus B pays {2}{B}; Bot1 plays a Swamp and chooses the second mode: Bot2 loses 1 (to 19), Bot1 gains 1 (to 21).
+[Bot1 Deck]
+Black Lotus
+Retreat to Hagra
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Retreat to Hagra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 21
