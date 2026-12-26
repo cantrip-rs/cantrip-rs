@@ -23,20 +23,11 @@ fn return_it_face_down_then_turn_it_face_up(g: &mut dyn Game, item: &StackItem) 
         .into_iter()
         .filter(|&card| g.obj(card).zone.is(ZoneKind::Graveyard) && targets::is_permanent_card(&g.chars(card)))
         .collect();
-    // Every card of a merged creature comes back (CR 731.3c), each under its own owner's control, together per owner.
-    let mut owners: Vec<PlayerId> = Vec::new();
-    for &card in &cards {
-        let owner = g.obj(card).owner;
-        if !owners.contains(&owner) {
-            owners.push(owner);
-        }
-    }
-    for owner in owners {
-        let group: Vec<ObjectId> = cards.iter().copied().filter(|&card| g.obj(card).owner == owner).collect();
-        let returned: Vec<ObjectId> = g.put_all_onto_battlefield_face_down(&group, owner, FaceDown::Bare, false)?.into_iter().flatten().collect();
-        for permanent in g.timestamp_order(&returned, NewTimestamp::TurnedFaceUp)? {
-            g.turn_face_up(permanent, item.controller);
-        }
+    // Every card of a merged creature comes back (CR 731.3c), all of them together, each under its own owner's control.
+    let cards: Vec<(ObjectId, PlayerId)> = cards.into_iter().map(|card| (card, g.obj(card).owner)).collect();
+    let returned: Vec<ObjectId> = g.put_all_onto_battlefield_face_down_under(&cards, FaceDown::Bare)?.into_iter().flatten().collect();
+    for permanent in g.timestamp_order(&returned, NewTimestamp::TurnedFaceUp)? {
+        g.turn_face_up(permanent, item.controller);
     }
     Ok(())
 }
