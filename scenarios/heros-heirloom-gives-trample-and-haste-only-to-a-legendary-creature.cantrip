@@ -1,0 +1,61 @@
+# Hero's Heirloom ({2}, Equip {2}) gives +2/+1, and trample and haste as long as the equipped creature is legendary. Turn 1:
+# Adric (1/1, legendary), cast this turn, is 3/2 and attacks at once (20 to 17). Turn 3: the Heirloom moves to Memnite, which is
+# not legendary, so it is 3/2 with no keywords; it hits for 3 (17 to 14).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Hero's Heirloom
+Adric, Mathematical Genius
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Adric, Mathematical Genius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hero's Heirloom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Hero's Heirloom.Activate(Bot1.Battlefield.Adric, Mathematical Genius; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Adric, Mathematical Genius.Power = 3
+? Bot1.Battlefield.Adric, Mathematical Genius.Toughness = 2
+? Bot1.Battlefield.Adric, Mathematical Genius.Keywords = Haste; Trample
+Bot1.Attack(Adric, Mathematical Genius > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Hero's Heirloom.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Adric, Mathematical Genius.Power = 1
+? Bot1.Battlefield.Adric, Mathematical Genius.Toughness = 1
+? Bot1.Battlefield.Adric, Mathematical Genius.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
