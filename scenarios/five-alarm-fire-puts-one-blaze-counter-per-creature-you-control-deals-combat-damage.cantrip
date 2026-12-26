@@ -1,0 +1,63 @@
+# Five-Alarm Fire ({1}{R}{R}): whenever a creature you control deals combat damage, put a blaze counter on it. Bot1's Savannah Lions
+# and Raging Goblin (haste) both hit Bot2 on turn 3, so two counters (one per creature, not one per combat). Bot2's Savannah Lions
+# hits Bot1 on turn 4 and adds nothing, because it is not a creature Bot1 controls.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mountain
+Five-Alarm Fire
+Savannah Lions
+Raging Goblin
+Mountain x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Five-Alarm Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Five-Alarm Fire.Counters.Blaze = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2; Raging Goblin > Bot2)
+Bot2.Block()
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Five-Alarm Fire.Counters.Blaze = 2
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+? Bot1.Battlefield.Five-Alarm Fire.Counters.Blaze = 2

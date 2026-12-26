@@ -1,0 +1,6 @@
+{
+  "name": "Five-Alarm Fire",
+  "manaCost": "{1}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control deals combat damage, put a blaze counter on this enchantment.\nRemove five blaze counters from this enchantment: It deals 5 damage to any target."
+}
