@@ -32,6 +32,18 @@ pub fn enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
+/// "Regenerate each creature you control" as a whole effect (CR 701.19a): the creatures its controller controls as it resolves
+/// each get a shield, together. Golgari Charm and Loxodon Hierarch print it.
+pub fn each_creature_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures: Vec<_> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
+    instruction(g, |g| {
+        for creature in creatures {
+            permanent(g, item.object, creature);
+        }
+    });
+    Ok(())
+}
+
 /// "Regenerate target permanent" (CR 701.19a): if it is still a legal target. Welding Jar and Yavimaya Hollow print it.
 pub fn target(g: &mut dyn Game, item: &StackItem, slot: usize) {
     if !g.target_legal(item, slot) {
