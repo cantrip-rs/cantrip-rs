@@ -1,0 +1,60 @@
+# On turn 4 Bot2 gains control of the Wall with Act of Treason. That ends the effect for good (the ruling): Bot1 has the
+# Wall again on turn 5, and Hill Giant untaps on turn 6.
+
+[Variant]
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Wall of Stolen Identity
+Island x2
+Island x25
+
+[Bot2 Deck]
+Gleemox x7
+Hill Giant
+Act of Treason
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Wall of Stolen Identity.Cast
+Bot1.Accept
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Tapped = true
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Hill Giant)
+[Bot2.Main2]
+? Bot2.Battlefield.Hill Giant#2.ManaValue = 4
+? Bot2.Battlefield.Hill Giant#3 = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hill Giant.Subtypes = Giant; Wall
+? Bot2.Battlefield.Hill Giant.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Hill Giant.Tapped = false
