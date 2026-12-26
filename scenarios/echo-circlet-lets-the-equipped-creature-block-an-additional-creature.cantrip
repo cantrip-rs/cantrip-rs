@@ -1,0 +1,56 @@
+# Echo Circlet ({2}, Equip {1}): equipped creature can block an additional creature each combat (CR 509.1a). Turn 4: Bot2
+# attacks with three Memnites. Bot1's Memnite, without the Circlet, may not block two of them, and Elvish Mystic with it may not
+# block all three; it may block two, so only the third deals damage (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Echo Circlet
+Elvish Mystic
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Echo Circlet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Echo Circlet.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1)
+! Bot1.Block(Memnite > Memnite#1; Memnite > Memnite#2)
+! Bot1.Block(Elvish Mystic > Memnite#1; Elvish Mystic > Memnite#2; Elvish Mystic > Memnite#3)
+Bot1.Block(Elvish Mystic > Memnite#1; Elvish Mystic > Memnite#2)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
