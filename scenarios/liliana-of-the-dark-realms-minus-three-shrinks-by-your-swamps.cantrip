@@ -1,0 +1,46 @@
+# Liliana of the Dark Realms, "-3: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of
+# Swamps you control." Bot1 has Swamp and Bayou, and chooses -2/-2 for Craw Wurm; Bot2's own Swamp doesn't count. The
+# next turn it is 6/4 again.
+
+[Bot1 Deck]
+Liliana of the Dark Realms
+Black Lotus x2
+Swamp
+Bayou
+Island x18
+
+[Bot2 Deck]
+Craw Wurm
+Black Lotus x2
+Swamp
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Dark Realms.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Liliana of the Dark Realms.Activate(Craw Wurm; Ability: Target creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(-X/-X)
+? Bot2.Battlefield.Craw Wurm.Power = 4
+? Bot2.Battlefield.Craw Wurm.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Bayou; Swamp
+Bot2.Battlefield.Craw Wurm.Power = 6
+Bot2.Battlefield.Craw Wurm.Toughness = 4
+Stack.Count = 0

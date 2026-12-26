@@ -1,0 +1,39 @@
+# Liliana of the Dark Realms, "-3: Target creature gets +X/+X or -X/-X until end of turn": with two Swamps Bot1 chooses
+# +2/+2 for its Llanowar Elves, until the end of the turn.
+
+[Bot1 Deck]
+Liliana of the Dark Realms
+Black Lotus x2
+Swamp
+Bayou
+Llanowar Elves
+Island x17
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Dark Realms.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Bayou.Activate(Ability: Add {G})
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana of the Dark Realms.Activate(Llanowar Elves; Ability: Target creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(+X/+X)
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Stack.Count = 0

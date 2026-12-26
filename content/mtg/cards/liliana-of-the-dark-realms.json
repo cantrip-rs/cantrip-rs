@@ -1,0 +1,7 @@
+{
+  "name": "Liliana of the Dark Realms",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Planeswalker — Liliana",
+  "loyalty": 3,
+  "oracleText": "+1: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.\n−3: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of Swamps you control.\n−6: You get an emblem with \"Swamps you control have '{T}: Add {B}{B}{B}{B}.'\""
+}
