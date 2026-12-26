@@ -1,0 +1,34 @@
+# The +1 lasts until Bot1's next turn and is for instants too: on Bot2's turn Think Twice, {1}{U}, costs {U}.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Ral, Monsoon Mage
+Lightning Bolt
+Mox Sapphire
+Think Twice
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ral, Monsoon Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Accept
+Bot1.Battlefield.Ral, Leyline Prodigy.Activate(Ability: Until your next turn)
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Think Twice.Cast
+
+[Expect]
+Bot1.Battlefield.Ral, Leyline Prodigy.Counters.Loyalty = 4
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Think Twice; Lightning Bolt; Black Lotus

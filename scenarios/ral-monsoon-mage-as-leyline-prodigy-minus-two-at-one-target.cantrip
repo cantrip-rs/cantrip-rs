@@ -1,0 +1,30 @@
+# The -2 at a single target: both damage goes to Bot2.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Ral, Monsoon Mage
+Lightning Bolt
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ral, Monsoon Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Accept
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Ral, Leyline Prodigy.Activate(Ability: deals 2 damage divided)
+Bot1.Divide(Bot2: 2)
+
+[Expect]
+Bot1.Battlefield.Ral, Leyline Prodigy.Counters.Loyalty = 1
+Bot2.Life = 15

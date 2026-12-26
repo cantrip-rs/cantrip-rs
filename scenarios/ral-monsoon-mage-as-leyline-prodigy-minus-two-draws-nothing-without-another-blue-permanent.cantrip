@@ -1,0 +1,34 @@
+# Ral is blue himself and doesn't count: with no other blue permanent the -2 draws nothing. Its 2 damage is divided between Memnite and
+# Bot2.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Ral, Monsoon Mage
+Lightning Bolt
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ral, Monsoon Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Accept
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Ral, Leyline Prodigy.Activate(Ability: deals 2 damage divided)
+Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot2: 1)
+
+[Expect]
+Bot1.Battlefield.Ral, Leyline Prodigy.Counters.Loyalty = 1
+Bot2.Life = 16
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Ral, Leyline Prodigy.Colors = Blue; Red
+Bot1.Hand.Count = 3
