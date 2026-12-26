@@ -1,0 +1,47 @@
+# Gravecrawler cast from Bot1's graveyard entered from the stack but was cast from there: Grist triggers, and with {G} paid returns transformed.
+
+[Bot1 Deck]
+Grist, Voracious Larva
+Gravecrawler
+Bayou
+Bayou
+Bayou
+Entomb
+Bayou x10
+Gravecrawler
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Bayou.Activate(Ability: {G})
+Bot1.Hand.Grist, Voracious Larva.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Bayou#1.Activate(Ability: {B})
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gravecrawler)
+Bot1.Battlefield.Bayou#2.Activate(Ability: {B})
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Bayou#1.Activate(Ability: {B})
+Bot1.Graveyard.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Bayou#2.Activate(Ability: {G})
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Grist, the Plague Swarm.Counters.Loyalty = 3

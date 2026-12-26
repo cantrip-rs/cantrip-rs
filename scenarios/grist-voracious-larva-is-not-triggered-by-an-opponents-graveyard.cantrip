@@ -1,0 +1,43 @@
+# Bot1 reanimates Hill Giant from Bot2's graveyard: it did not enter from Bot1's graveyard, so Grist does not trigger.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Grist, Voracious Larva
+Llanowar Elves
+Murder
+Reanimate
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Grist, Voracious Larva.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Reanimate.Cast(Bot2.Graveyard.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Grist, Voracious Larva.Power = 1
