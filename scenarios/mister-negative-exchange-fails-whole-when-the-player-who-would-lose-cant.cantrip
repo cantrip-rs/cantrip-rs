@@ -1,5 +1,6 @@
 # Bot2's Platinum Emperion (cast on turn 2 with the five Moxen and Black Lotus): "your life total can't change" (CR 119.7, 119.8). Bot1 at 5 and Bot2 at 12:
-# Bot2 would have to lose 7, so the entire exchange can't be completed and no part of it occurs (CR 701.12a, 701.12c): Bot1 doesn't gain the 7 either,
+# Bot2 would have to lose 7, so the entire exchange can't be completed and no part of it occurs (CR 701.12a, 701.12c), nor is one
+# offered (CR 608.2d): Bot1 doesn't gain the 7 either,
 # and draws nothing (it lost no life anyway).
 
 [Life]
@@ -56,7 +57,9 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Mister Negative.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
 [Bot1.Main2]
 
 [Expect]

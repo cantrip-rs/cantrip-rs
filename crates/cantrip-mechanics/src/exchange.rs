@@ -9,16 +9,28 @@ use cantrip_api::*;
 /// a lower one (CR 119.7, 119.8). The life `a` lost this way, by the totals before and after (none if `a` gained life, nothing
 /// was exchanged, or a replacement effect stopped the loss).
 pub fn life_totals(g: &mut dyn Game, a: PlayerId, b: PlayerId) -> u32 {
-    let (before_a, before_b) = (g.state().player(a).life, g.state().player(b).life);
-    let (gainer, loser) = if before_a < before_b { (a, b) } else { (b, a) };
-    if !g.can_gain_life(gainer) || !g.can_lose_life(loser) {
+    if !could_exchange_life_totals(g, a, b) {
         return 0;
     }
+    let (before_a, before_b) = (g.state().player(a).life, g.state().player(b).life);
+    let (gainer, loser) = if before_a < before_b { (a, b) } else { (b, a) };
     let difference = (before_a - before_b).abs();
     // One simultaneous change of both life totals (CR 701.12c, 101.4): replaced in APNAP order before either changes, and
     // announced together.
     g.together(&[Together::Life { player: loser, amount: -difference }, Together::Life { player: gainer, amount: difference }]);
     (before_a - g.state().player(a).life).max(0).unsigned_abs()
+}
+
+/// Whether `a` and `b` could exchange life totals (`life_totals`): the one with less can gain life and the other can lose it, or their totals are equal (CR
+/// 701.12a, 119.7, 119.8). Asked before an exchange that may be made is offered, as an impossible one can't be chosen (CR 608.2d).
+/// Mister Negative and Axis of Mortality offer one.
+pub fn could_exchange_life_totals(g: &dyn Game, a: PlayerId, b: PlayerId) -> bool {
+    let (gainer, loser) = match g.state().player(a).life.cmp(&g.state().player(b).life) {
+        std::cmp::Ordering::Less => (a, b),
+        std::cmp::Ordering::Equal => return true,
+        std::cmp::Ordering::Greater => (b, a),
+    };
+    g.can_gain_life(gainer) && g.can_lose_life(loser)
 }
 
 /// The characteristic of a creature an exchange with a life total reads and sets (CR 701.12g).

@@ -1,5 +1,6 @@
 # Bot1 begins with Leyline of Punishment on the battlefield: "players can't gain life" (CR 119.7). Bot1 at 12 and Bot2 at 5: Bot2 would have to gain 7,
-# so the entire exchange can't be completed and no part of it occurs (CR 701.12a, 701.12c): Bot1 doesn't lose the 7 either, and draws nothing.
+# so the entire exchange can't be completed and no part of it occurs (CR 701.12a, 701.12c), nor is one
+# offered (CR 608.2d): Bot1 doesn't lose the 7 either, and draws nothing.
 
 [Life]
 Bot1: 12
@@ -32,7 +33,9 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Mister Negative.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
 [Bot1.Main2]
 
 [Expect]
