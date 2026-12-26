@@ -1,0 +1,63 @@
+# Sifa Grent's -6, with the 8 loyalty Doubling Season gave her: Bot2 and Bot3 each exile their top two cards. This turn Bot1 may play them: Hill
+# Giant and Craw Wurm for nothing, and one of the two lands (CR 305.2). On turn 2 the land left can't be played.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Sifa Grent
+Plains x1
+Plains x41
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Forest
+Plains
+Island x40
+
+[Bot3 Deck]
+Swamp x7
+Craw Wurm
+Mountain
+Plains
+Swamp x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sifa Grent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Sifa Grent.Activate(Ability: exiles the top two)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 4
+Bot1.Exile.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Craw Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Forest.Play
+! Bot1.Exile.Mountain.Play
+? Exile = Mountain
+[T4 Bot1.Main1]
+! Bot1.Exile.Mountain.Play
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Craw Wurm.Power = 6
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Sifa Grent.Counters.Loyalty = 2
+Exile = Mountain
