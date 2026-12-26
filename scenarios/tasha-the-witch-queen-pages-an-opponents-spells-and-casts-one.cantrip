@@ -1,0 +1,92 @@
+# Tasha's +1 on turn 4: Bot1 draws a card and, for each opponent, exiles up to one instant or sorcery card from that player's graveyard with a page counter: Bot2's Shock and Bot3's
+# Divination. A Black Lotus is no such card, and Bot2's other Shock is one too many. On turn 7 her -3 casts Divination free (two cards for Bot1), and as Bot1 doesn't own it a 3/3 black
+# Demon comes. The Memnite Bot1 cast itself made none.
+
+[Bot1 Deck]
+Black Lotus x2
+Tasha, the Witch Queen
+Memnite
+Plains x3
+Plains x41
+
+[Bot2 Deck]
+Mox Ruby
+Shock x2
+Black Lotus
+Island x3
+Island x40
+
+[Bot3 Deck]
+Black Lotus
+Divination
+Swamp x5
+Swamp x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tasha, the Witch Queen.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Divination.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Bot1.Library.Count = 39
+Bot1.Battlefield.Tasha, the Witch Queen.Activate(Ability: Draw a card)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Shock#1; Bot2.Graveyard.Shock#2)
+Bot1.Target(Bot2.Graveyard.Shock#1)
+! Bot1.Target(Bot2.Graveyard.Shock#2)
+Bot1.Target(Bot3.Graveyard.Divination)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Library.Count = 38
+? Exile = Divination; Shock
+? Bot3.Exile.Divination.Counters.Page = 1
+? Bot2.Exile.Shock.Counters.Page = 1
+[T7 Bot1.Main1]
+? Bot1.Library.Count = 37
+? Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Tasha, the Witch Queen.Activate(Ability: You may cast a spell)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Divination; Shock)
+Bot1.Choose(Divination)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Library.Count = 35
+Exile = Shock
+Bot3.Graveyard.Divination.Colors = Blue
+Bot1.Battlefield.Demon Token.Power = 3
+Bot1.Battlefield.Demon Token.Toughness = 3
+Bot1.Battlefield.Demon Token.Colors = Black
+Bot1.Battlefield.Demon Token.Subtypes = Demon
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Tasha, the Witch Queen.Counters.Loyalty = 2

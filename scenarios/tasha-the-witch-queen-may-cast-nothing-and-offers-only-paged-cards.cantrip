@@ -1,0 +1,55 @@
+# Tasha's -3 offers only cards in exile with page counters. Swords to Plowshares put Bot2's Memnite into exile without one, and it is refused; Shock, exiled by her +1, may be cast, and
+# Bot1 casts nothing. No Demon comes.
+
+[Bot1 Deck]
+Black Lotus x2
+Tasha, the Witch Queen
+Mox Pearl
+Swords to Plowshares
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Shock
+Island x4
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tasha, the Witch Queen.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tasha, the Witch Queen.Activate(Ability: Draw a card)
+Bot1.Target(Bot2.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tasha, the Witch Queen.Activate(Ability: You may cast a spell)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite; Shock
+Bot1.Battlefield.Count = 2
+Bot1.Life = 18
+Bot1.Battlefield.Tasha, the Witch Queen.Counters.Loyalty = 2
