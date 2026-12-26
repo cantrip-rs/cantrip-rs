@@ -1,0 +1,39 @@
+# The ruling for Jaya, Venerated Firemage: damage is divided first and one added to each part. A red Raging Goblin made 3/1 with trample by
+# Rancor assigns 2 to the blocking Ornithopter and 1 to Bot2, which become 3 and 2.
+
+[Bot1 Deck]
+Black Lotus x2
+Jaya, Venerated Firemage
+Raging Goblin
+Rancor
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jaya, Venerated Firemage.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Raging Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Raging Goblin.Power = 3
+Bot1.Attack(Raging Goblin > Bot2)
+Bot2.Block(Ornithopter > Raging Goblin)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter

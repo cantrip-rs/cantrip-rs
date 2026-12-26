@@ -1,0 +1,33 @@
+# Jaya, Venerated Firemage's -2 deals exactly 2: "another red source". Bot2's Shock on Bot1 deals 2 as well: "you control".
+
+[Bot1 Deck]
+Black Lotus x2
+Jaya, Venerated Firemage
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jaya, Venerated Firemage.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Jaya, Venerated Firemage.Activate(Bot2; Ability: Jaya deals 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Jaya, Venerated Firemage.Counters.Loyalty = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18

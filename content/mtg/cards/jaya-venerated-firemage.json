@@ -1,0 +1,7 @@
+{
+  "name": "Jaya, Venerated Firemage",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Planeswalker — Jaya",
+  "loyalty": 5,
+  "oracleText": "If another red source you control would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.\n−2: Jaya deals 2 damage to any target."
+}
