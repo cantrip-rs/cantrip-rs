@@ -1,0 +1,39 @@
+# Hooded Hydra cast face up for {X}{G}{G} with X = 2 enters with two +1/+1 counters, a 2/2; when Shock kills it, Bot1
+# creates a 1/1 Snake for each of its two counters, counted as it last was on the battlefield (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Hooded Hydra
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hooded Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hooded Hydra.Power = 2
+? Bot1.Battlefield.Hooded Hydra.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Hooded Hydra)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Snake Token; Snake Token
+Bot1.Battlefield.Snake Token#1.Power = 1
+Bot1.Battlefield.Snake Token#1.Toughness = 1
+Bot1.Battlefield.Snake Token#1.Colors = Green
