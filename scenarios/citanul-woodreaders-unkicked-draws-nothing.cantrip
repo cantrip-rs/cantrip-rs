@@ -1,0 +1,37 @@
+# Citanul Woodreaders {2}{G} with six mana but one green, and its kicker is {2}{G}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, nothing triggers and no card is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Mox Emerald
+Citanul Woodreaders
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Citanul Woodreaders.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Citanul Woodreaders.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Citanul Woodreaders.Power = 1
+Bot1.Battlefield.Citanul Woodreaders.Toughness = 4
+Bot1.Battlefield.Citanul Woodreaders.Keywords = (absent)
