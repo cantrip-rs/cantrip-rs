@@ -1,0 +1,59 @@
+# Krosan Warchief's "target Beast" is any permanent of that type: Firdoch Core is a Kindred artifact with changeling
+# and no creature. Bot2's Shatter would destroy it on turn 4, and the shield taps it instead.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Krosan Warchief
+Black Lotus
+Firdoch Core
+Forest x20
+
+[Bot2 Deck]
+Shatter
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Krosan Warchief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Firdoch Core)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Krosan Warchief.Activate(Bot1.Battlefield.Firdoch Core)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Firdoch Core.Tapped = true

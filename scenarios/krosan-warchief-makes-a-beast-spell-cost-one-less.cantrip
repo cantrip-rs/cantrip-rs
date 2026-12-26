@@ -1,0 +1,55 @@
+# Krosan Warchief's "Beast spells you cast cost {1} less": Anurid Scavenger ({2}{G}, a Beast) costs {1}{G} with the Warchief in play. On turn 7
+# Bot1 spends two of its three Forests on Grizzly Bears, leaving one untapped: the Scavenger is refused (two needed; a reduction of two would
+# make it cost {G} and let it cast). On turn 9 Bot1 has three Forests and casts it for two.
+
+[Bot1 Deck]
+Krosan Warchief
+Anurid Scavenger
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Krosan Warchief.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Anurid Scavenger.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Anurid Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Anurid Scavenger.Types = Creature
+Bot1.Battlefield.Krosan Warchief.Tapped = false

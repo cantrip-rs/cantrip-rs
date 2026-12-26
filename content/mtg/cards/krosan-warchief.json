@@ -1,0 +1,8 @@
+{
+  "name": "Krosan Warchief",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Beast spells you cast cost {1} less to cast.\n{1}{G}: Regenerate target Beast."
+}
