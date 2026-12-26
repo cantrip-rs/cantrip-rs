@@ -3674,6 +3674,19 @@ pub fn creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> 
     }
 }
 
+/// "Whenever a face-down creature you control enters" (CR 603.6a, 708.3, 708.4): a creature that entered face down under your control -
+/// cast face down, manifested, cloaked, or put there by an effect - read from the event recorded with its move; one put there face down as
+/// something else (Yedora's Forest land) is no creature. The trigger is about it (`when_asked` with `EventMask::ENTERED_FACE_DOWN`).
+/// Kadena, Slinking Sorcerer and Trail of Mystery print it.
+pub fn face_down_creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::EnteredFaceDown { permanent, controller, .. } if *controller == me.controller && q.chars(*permanent).is(CardType::Creature) => {
+            Fired::about(Target::Object(*permanent))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a creature you control with power `N` or greater enters" (CR 603.6a): any creature, this one included, under your
 /// control as it entered, whose power as it entered is `N` or more - the static abilities that apply to it and the counters it
 /// entered with count, and a spell or ability that raises its power after it entered does not (the 2019-05-03 ruling on Kiora,
@@ -4510,10 +4523,12 @@ pub const SPELL_YOU_CAST_DURING_AN_OPPONENTS_TURN: Trigger = when_asked(EventMas
 /// "Whenever you cast your first spell during each opponent's turn" (CR 603.2, 601.2i): `spell_you_cast_during_an_opponents_turn`
 /// for the very first spell its controller casts that turn (`Event::SpellCast::nth`, counted from the turn's start). A spell
 /// cast before the permanent arrived counts, so the ability does not trigger on the first spell after it arrives (ruling of
-/// 2020-01-24); each opponent's turn is its own count. Alela, Cunning Conqueror and Wavebreak Hippocamp print it.
+/// 2020-01-24); each opponent's turn is its own count. The ability is about the player whose turn
+/// it is ("that player's library"). Alela, Cunning Conqueror, Wavebreak Hippocamp and Blightwing Bandit print it.
 pub fn first_spell_you_cast_during_an_opponents_turn(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::SpellCast { nth: 1, .. } => spell_you_cast_during_an_opponents_turn(q, me, event),
+        Event::SpellCast { nth: 1, .. } => spell_you_cast_during_an_opponents_turn(q, me, event)
+            .and_then(|_| Fired::about(Target::Player(q.state().turn.active))),
         _ => None,
     }
 }
