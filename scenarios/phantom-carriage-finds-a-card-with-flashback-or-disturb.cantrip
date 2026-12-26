@@ -1,0 +1,75 @@
+# Phantom Carriage, a 4/4 flier for {4}{U}{U}, enters and Bot1 may search. Memnite can't be found, nor two cards;
+# Think Twice (flashback) can, and it goes to the graveyard. The second Carriage finds Baithook Angler (disturb), and the third is declined: no
+# shuffle.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Phantom Carriage
+Phantom Carriage
+Phantom Carriage
+Forest
+Forest
+Forest
+Memnite
+Think Twice
+Baithook Angler
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phantom Carriage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+! Bot1.Search(Think Twice; Baithook Angler)
+Bot1.Search(Think Twice)
+? Bot1.Battlefield.Phantom Carriage.Power = 4
+? Bot1.Battlefield.Phantom Carriage.Toughness = 4
+? Bot1.Battlefield.Phantom Carriage.Keywords = Flying
+? Bot1.Graveyard = Think Twice; Black Lotus; Black Lotus
+? Bot1.Shuffles = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phantom Carriage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Baithook Angler)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phantom Carriage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Shuffles = 2
+Bot1.Graveyard = Black Lotus; Black Lotus; Baithook Angler; Black Lotus; Black Lotus; Think Twice; Black Lotus; Black Lotus
