@@ -1,0 +1,93 @@
+# Gloomdrifter {3}{B}, 2/2 flying: "Threshold — As long as there are seven or more cards in your graveyard, this creature has
+# 'When this creature enters, nonblack creatures get -2/-2 until end of turn.'" (CR 207.2c, 604.1, 603.2, 613.1f). Bot1 reaches
+# seven on turn 3 and casts Gloomdrifter on turn 5 with Mox Jet for black; the granted enters trigger kills Bot2's Llanowar Elves
+# (1/1, green): graveyard 7 -> 8.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Thought Scour
+Thought Scour
+Opt
+Gloomdrifter
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gloomdrifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 1
+? Bot2.Battlefield.Llanowar Elves = (absent)
+? Bot1.Battlefield.Gloomdrifter.Power = 2
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Gloomdrifter.Toughness = 2

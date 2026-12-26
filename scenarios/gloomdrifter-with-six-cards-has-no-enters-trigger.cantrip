@@ -1,0 +1,72 @@
+# Gloomdrifter enters with six cards in the graveyard, one short of threshold: it has no enters trigger, so nothing goes on the
+# stack and Bot2's Memnite stays 1/1.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Jet
+Mox Jet
+Mox Jet
+Sol Ring
+Gloomdrifter
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Gloomdrifter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 6
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Turn = 4
+
+[Expect]
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Gloomdrifter.Toughness = 2
+Turn = 4

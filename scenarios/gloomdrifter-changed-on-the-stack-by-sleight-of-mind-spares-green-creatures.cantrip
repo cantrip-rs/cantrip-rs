@@ -1,0 +1,97 @@
+# Bot1 changes black to green in the Gloomdrifter spell's text with Sleight of Mind; the creature it becomes keeps the change (CR
+# 400.7a). Its trigger reads "nongreen creatures": Bot2's Llanowar Elves lives, and Bot2's black Walking Corpse and the black
+# Gloomdrifter itself, both 2/2, die.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Jet
+Mox Jet
+Mox Jet
+Sol Ring
+Sleight of Mind
+Gloomdrifter
+Island x30
+
+[Bot2 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Llanowar Elves
+Walking Corpse
+Island x2
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Gloomdrifter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Gloomdrifter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Walking Corpse = (absent)
+Bot1.Battlefield.Gloomdrifter = (absent)
+Bot2.Graveyard = Walking Corpse

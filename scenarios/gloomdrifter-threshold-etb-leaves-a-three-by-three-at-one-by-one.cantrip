@@ -1,0 +1,94 @@
+# Gloomdrifter {3}{B}, threshold ETB "nonblack creatures get -2/-2 until end of turn" (CR 603.6a, 613.4c, 611.2a). Bot1's Hill
+# Giant (3/3, red) is nonblack and survives -2/-2 as 1/1; a wrong -1/-1 or -3/-3 leaves it 2/2 or dead. Gloomdrifter (black) is
+# unaffected: 2/2. Turn 1: four Moxes and Hill Giant cast. Turn 3: Thought Scour twice (graveyard 3, then 6). Turn 5: Opt
+# (graveyard 7), then Gloomdrifter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Jet
+Hill Giant
+Thought Scour
+Thought Scour
+Island
+Forest
+Forest
+Opt
+Island
+Island
+Gloomdrifter
+Forest
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Bot1.Battlefield.Hill Giant.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gloomdrifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 1
+? Bot1.Battlefield.Hill Giant.Toughness = 1
+? Bot1.Battlefield.Gloomdrifter.Power = 2
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 1
+Bot1.Battlefield.Hill Giant.Toughness = 1

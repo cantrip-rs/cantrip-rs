@@ -1,0 +1,119 @@
+# Gloomdrifter's trigger resolves though Bot2 exiles the graveyard in response (CR 113.7a). Nonblack creatures of both players get
+# -2/-2: Bot1's own Ornithopter (0/2) dies and Bot2's Hill Giant is 1/1. The black Walking Corpse and Gloomdrifter keep their
+# size, and so does a Memnite cast afterward (CR 611.2c). On turn 4 the Giant is 3/3 again.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Jet
+Mox Jet
+Mox Jet
+Sol Ring
+Ornithopter
+Memnite
+Gloomdrifter
+Island x30
+
+[Bot2 Deck]
+Swamp
+Mox Ruby
+Mox Ruby
+Mox Jet
+Sol Ring
+Hill Giant
+Walking Corpse
+Tormod's Crypt
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Gloomdrifter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+? Bot2.Battlefield.Hill Giant.Power = 1
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+? Bot1.Battlefield.Gloomdrifter.Toughness = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Power = 3
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Turn = 4

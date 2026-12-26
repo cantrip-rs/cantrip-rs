@@ -1,0 +1,11 @@
+{
+  "name": "Gloomdrifter",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie Minion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nThreshold — As long as there are seven or more cards in your graveyard, this creature has \"When this creature enters, nonblack creatures get -2/-2 until end of turn.\"",
+  "keywords": [
+    "Flying"
+  ]
+}
