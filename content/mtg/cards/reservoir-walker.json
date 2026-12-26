@@ -1,0 +1,8 @@
+{
+  "name": "Reservoir Walker",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Construct",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you gain 3 life and get {E}{E}{E} (three energy counters)."
+}
