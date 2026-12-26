@@ -1,0 +1,55 @@
+# Creatures you control get +1/+0. +1: add {R} or {G}, and creature spells you cast this turn can't be countered (CR 101.2). Show and Tell
+# puts Omniscience onto the battlefield, so spells from hand are free. On turn 3 Bot2 answers Raging Goblin, cast with that {R}, with
+# Counterspell: it resolves and the Goblin still enters. Divination, no creature spell, is countered and draws nothing. Bot2's own creatures
+# get nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Domri, Anarch of Bolas
+Raging Goblin
+Divination
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus x2
+Counterspell x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Domri, Anarch of Bolas.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Domri, Anarch of Bolas.Activate(Ability: +1)
+Bot1.Colors(Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Divination.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Divination)
+
+[Expect]
+Turn = 3
+Bot2.Graveyard.Count = 4
+Bot1.Hand = Island; Island
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Domri, Anarch of Bolas.Counters.Loyalty = 4

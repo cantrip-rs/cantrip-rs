@@ -1,0 +1,39 @@
+# +1: every creature spell you cast this turn can't be countered, whatever paid for it (CR 101.2). Show and Tell puts Omniscience onto the
+# battlefield; Bot1 casts Raging Goblin for nothing and keeps the {R}, and Bot2's Counterspell doesn't counter it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Domri, Anarch of Bolas
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Black Lotus)
+Bot1.Hand.Domri, Anarch of Bolas.Cast(Ability: Without paying)
+Bot1.Battlefield.Domri, Anarch of Bolas.Activate(Ability: +1)
+Bot1.Colors(Red)
+Bot1.Hand.Raging Goblin.Cast(Ability: Without paying)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Counterspell; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Raging Goblin.Power = 2

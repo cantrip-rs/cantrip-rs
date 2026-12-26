@@ -1,0 +1,38 @@
+# -2: target creature you control fights target creature you don't control (CR 701.14). Show and Tell puts Omniscience onto the battlefield,
+# so spells from hand are free. Grizzly Bears has 3 power with Domri and kills Hill Giant, and dies itself. Bot1's own Raging Goblin is no
+# second target.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Domri, Anarch of Bolas
+Grizzly Bears
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.Raging Goblin.Cast(Ability: Without paying)
+Bot1.Hand.Domri, Anarch of Bolas.Cast(Ability: Without paying)
+Bot1.Battlefield.Domri, Anarch of Bolas.Activate(Ability: fights)
+Bot1.Target(Grizzly Bears)
+! Bot1.Target(Raging Goblin)
+Bot1.Target(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Graveyard = Hill Giant
+Bot1.Graveyard = Grizzly Bears; Show and Tell; Black Lotus
+Bot1.Battlefield.Domri, Anarch of Bolas.Counters.Loyalty = 1
