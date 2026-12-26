@@ -1,0 +1,27 @@
+# Ardent Soldier {1}{W} kicked for {2}, all four mana: it enters with a +1/+1 counter (CR 702.33d, 614.1c), a 2/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ardent Soldier
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ardent Soldier.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ardent Soldier.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ardent Soldier.Power = 2
+Bot1.Battlefield.Ardent Soldier.Toughness = 3
+Bot1.Battlefield.Ardent Soldier.Keywords = Vigilance
