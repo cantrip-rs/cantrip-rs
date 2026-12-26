@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, haste_until_end_of_turn};
+use cantrip_mechanics::{choose, effects};
 use cantrip_oracle as oracle;
 
 /// "Choose odd or even. Destroy each creature with mana value of the chosen quality. Then gain control of all creatures until
@@ -13,18 +13,8 @@ fn massacre(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let doomed = choose::creatures_of_chosen_quality(g, item, me)?;
     g.destroy_all(&doomed);
     g.end_sentence();
-    let creatures: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
-    // They change hands at once (CR 603.2c): Zidane, Tantalus Thief taken with another creature triggers for both.
-    g.gain_control_of_all(item.object, &creatures, item.controller, Duration::EndOfTurn);
-    g.end_sentence();
-    // "Untap them": one instruction, so they untap together (CR 701.26b, 603.2c).
-    g.untap_together(&creatures);
-    g.end_sentence();
-    instruction(g, |g| {
-        for &creature in &creatures {
-            haste_until_end_of_turn(g, item.object, creature);
-        }
-    });
+    let creatures = effects::creatures_on_the_battlefield(g);
+    effects::gain_control_untap_and_haste_until_end_of_turn(g, item, &creatures);
     Ok(())
 }
 

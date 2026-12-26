@@ -82,6 +82,26 @@ pub fn gain_control_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     Ok(())
 }
 
+/// "Target opponent gains control of target [permanent]" with no duration (CR 108.4, 611.2a): the player in the first target slot
+/// takes the permanent in the second. If either is no longer a legal target there is nobody to take it, or nothing to take
+/// (CR 608.2b); the opponent can't refuse. Harmless Offering (a permanent you control) and Wrong Turn (a creature) print it.
+pub fn target_opponent_gains_control_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let (Some(opponent), Some(permanent)) = (crate::targets::player(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
+    g.gain_control(item.object, permanent, opponent, Duration::Indefinite);
+    Ok(())
+}
+
+/// "Gain control of target spell. You may choose new targets for it." (CR 112.2, 115.7d): the spell in the first target slot changes
+/// controllers for as long as it is on the stack, so it resolves for its new controller, and a permanent spell's permanent enters
+/// under that player's control (CR 608.3a). Then they may choose new targets for it, "you" and "an opponent" in it being read of
+/// them. Nothing if the spell is no longer a legal target (CR 608.2b). Aethersnatch and Commandeer print it.
+pub fn gain_control_of_target_spell_and_choose_new_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.change_controller(spell, item.controller);
+    g.end_sentence();
+    g.choose_new_targets(Target::Object(spell), item.controller)
+}
+
 /// "Gain control of target creature. It becomes a [creature type] in addition to its other types." Two sentences, two
 /// continuous effects: the control change (layer 2, CR 613.1b) and then, at a later timestamp, the added type `TYPE`
 /// (`lands::sub(..)`; layer 4, CR 613.1d, 205.1b), read through the words of the source's text (CR 612.2). Neither has a
@@ -6437,17 +6457,14 @@ pub fn each_ones_controller_draws(g: &mut dyn Game, permanents: &[ObjectId], exi
 /// "Gain control of [permanents] until end of turn. Untap them. They gain haste until end of turn." (CR 613.1b, 611.2a, 611.2c,
 /// 702.10): `permanents`, fixed as `item` begins this, change hands at once (CR 603.2c), untap together, and each gains haste.
 /// Three sentences, so state triggers are judged between them (CR 603.8, 608.2c). One already untapped, or already its
-/// controller's, gets the rest all the same. Broadcast Takeover, Harness by Force and In the Darkness Bind Them print it.
+/// controller's, gets the rest all the same. Broadcast Takeover, Call for Aid, Harness by Force,
+/// In the Darkness Bind Them and Mutinous Massacre print it.
 pub fn gain_control_untap_and_haste_until_end_of_turn(g: &mut dyn Game, item: &StackItem, permanents: &[ObjectId]) {
     g.gain_control_of_all(item.object, permanents, item.controller, Duration::EndOfTurn);
     g.end_sentence();
     g.untap_together(permanents);
     g.end_sentence();
-    instruction(g, |g| {
-        for &permanent in permanents {
-            crate::haste_until_end_of_turn(g, item.object, permanent);
-        }
-    });
+    each_gains_haste_until_end_of_turn(g, item, permanents);
 }
 
 /// "The total number of creatures those players control" / "creatures those opponents control" (CR 608.2b, 608.2h): the
@@ -6542,6 +6559,40 @@ pub fn gain_control_of_untap_haste(g: &mut dyn Game, item: &StackItem, creature:
     g.untap(creature);
     g.end_sentence();
     crate::haste_until_end_of_turn(g, item.object, creature);
+}
+
+/// "Those creatures gain haste until end of turn" (CR 611.2c, 702.10): one instruction, so one effect on them all. Reins of Power
+/// and Twist Allegiance print it after `you_and_opponent_swap_creatures_until_end_of_turn`.
+pub fn each_gains_haste_until_end_of_turn(g: &mut dyn Game, item: &StackItem, permanents: &[ObjectId]) {
+    instruction(g, |g| {
+        for &permanent in permanents {
+            crate::haste_until_end_of_turn(g, item.object, permanent);
+        }
+    });
+}
+
+/// "You and [`opponent`] each gain control of all creatures the other controls until end of turn" (CR 611.2c, 613.1b): the creatures
+/// each controls as this begins, all changing hands in one action (CR 603.2c), so neither player's half sees the other's done. It
+/// is no exchange (CR 701.12): one creature that can't be taken, or a player with none, stops nothing else. The creatures, for the
+/// sentences after it. Reins of Power and Twist Allegiance print it.
+pub fn you_and_opponent_swap_creatures_until_end_of_turn(g: &mut dyn Game, item: &StackItem, opponent: PlayerId) -> Vec<ObjectId> {
+    let you = item.controller;
+    let taken: Vec<(ObjectId, PlayerId)> = creatures_on_the_battlefield(g)
+        .into_iter()
+        .filter_map(|creature| match g.controller(creature) {
+            player if player == you => Some((creature, opponent)),
+            player if player == opponent => Some((creature, you)),
+            _ => None,
+        })
+        .collect();
+    instruction(g, |g| {
+        g.settle_once(&mut |g| {
+            for &(creature, player) in &taken {
+                g.gain_control(item.object, creature, player, Duration::EndOfTurn);
+            }
+        });
+    });
+    taken.into_iter().map(|(creature, _)| creature).collect()
 }
 
 /// "Untap target [permanent] an opponent controls and gain control of it until end of turn. It gains haste until end of turn.
