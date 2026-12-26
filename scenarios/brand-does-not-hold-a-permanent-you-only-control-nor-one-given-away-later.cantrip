@@ -1,0 +1,54 @@
+# Brand takes permanents by owner, not by controller (CR 108.3): Bot1 has Bot2's Memnite until end of turn (Act of Treason) as
+# Brand resolves, and the Memnite still goes back to Bot2 at cleanup. On turn 5 Bot1 gives Bot2 its Mountain with Harmless
+# Offering: that newer effect wins over Brand's (CR 613.7), so Bot2 has the Mountain on turn 6.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Mountain
+Act of Treason
+Brand
+Harmless Offering
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Mountain; Memnite
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brand.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox
+Bot2.Battlefield = Memnite; Mountain
+Bot1.Graveyard = Harmless Offering; Brand; Act of Treason

@@ -1,0 +1,29 @@
+# Brand's cycling {2} (CR 702.29a): refused with one Mountain on turn 1. On turn 3 two Mountains pay it, the pool is empty, and
+# Brand is in the graveyard as a cost, before the ability resolves. Then one card is drawn.
+
+[Bot1 Deck]
+Mountain
+Brand
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Brand.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brand.Activate
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Graveyard = Brand
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Brand
