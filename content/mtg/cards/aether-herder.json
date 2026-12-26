@@ -1,0 +1,8 @@
+{
+  "name": "Aether Herder",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Artificer Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token."
+}
