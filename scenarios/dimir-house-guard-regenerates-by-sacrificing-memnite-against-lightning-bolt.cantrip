@@ -1,0 +1,70 @@
+# Dimir House Guard (cast on turn 7 with four Swamps) and Memnite (cast for {0} on turn 1) are on the battlefield. On turn 8 Bot2's Lightning
+# Bolt (3 damage, lethal to the 2/3) is answered by the Guard's "Sacrifice a creature: Regenerate this creature." with Memnite as the cost,
+# so the regeneration shield is in place when the Bolt resolves: the Guard survives tapped with its damage removed, Memnite is in the graveyard.
+
+[Bot1 Deck]
+Dimir House Guard
+Memnite
+Swamp
+Swamp
+Swamp
+Swamp
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Dimir House Guard.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Dimir House Guard)
+Bot1.Battlefield.Dimir House Guard.Activate(Ability: Regenerate; Sacrifice: Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Dimir House Guard.Tapped = true
+Bot1.Graveyard = Memnite
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard = Lightning Bolt

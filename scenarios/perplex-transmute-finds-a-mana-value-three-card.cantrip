@@ -1,0 +1,59 @@
+# Perplex's transmute {1}{U}{B} (CR 702.53a). Three mana with no {B} ({W}{R}{U}, turn 1) and three with no {U} ({W}{R}{B}, turn 3)
+# are refused; on turn 5 Mox Sapphire, Mox Jet and Mox Pearl pay it exactly, and the pool ends empty. Perplex has mana value 3: the
+# search refuses Counterspell (mana value 2) and Abyssal Specter (mana value 4) and finds Mirran Crusader, and both cards are
+# revealed.
+
+[Bot1 Deck]
+Perplex
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island
+Island
+Counterspell
+Abyssal Specter
+Mirran Crusader
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Perplex.Activate(Ability: Transmute; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Perplex.Activate(Ability: Transmute; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Perplex.Activate(Ability: Transmute)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Counterspell)
+! Bot1.Search(Abyssal Specter)
+Bot1.Search(Mirran Crusader)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Mirran Crusader
+Bot1.Graveyard = Perplex
+Bot1.Revealed = Perplex; Mirran Crusader

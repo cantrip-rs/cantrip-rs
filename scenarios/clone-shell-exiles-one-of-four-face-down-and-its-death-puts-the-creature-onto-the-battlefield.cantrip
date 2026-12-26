@@ -1,0 +1,53 @@
+# Clone Shell looks at the top four cards, Serra Angel, Plains, Swamp and Mountain; the fifth, Forest, is not among them. Bot1
+# exiles the Angel face down, may go on looking at it, which Bot2 may not (CR 406.3), and puts the others on the bottom in the order
+# chosen. When Murder kills the Shell the Angel is turned face up and enters under Bot1's control (CR 607.2a).
+
+[Bot1 Deck]
+Clone Shell
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Murder
+Island
+Serra Angel
+Plains
+Swamp
+Mountain
+Forest
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clone Shell.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+Bot1.Choose(Serra Angel)
+Bot1.Arrange(Mountain; Plains; Swamp)
+? Exile = (face down)
+? Bot1.Sees.Bot1.FaceDownExile = Serra Angel
+? Bot2.Sees.Bot1.FaceDownExile =
+? Bot1.Library = Forest; Island; Mountain; Plains; Swamp
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Clone Shell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Jet; Serra Angel

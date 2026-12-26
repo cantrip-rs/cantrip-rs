@@ -1,0 +1,36 @@
+# Deftblade Elite attacks unblocked and its {1}{W} ability is left unused: its 1 combat damage reaches Bot2 (20 to 19).
+
+[Bot1 Deck]
+Deftblade Elite
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deftblade Elite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Deftblade Elite > Bot2)
+
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 19

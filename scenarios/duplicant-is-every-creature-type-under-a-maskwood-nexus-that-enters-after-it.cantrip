@@ -1,0 +1,45 @@
+# Duplicant has exiled Bot2's Memnite when Bot1's Maskwood Nexus enters: the Nexus has the later timestamp and makes Duplicant every
+# creature type after its own ability has set them (CR 613.7a). Its power and toughness stay the Memnite's.
+
+[Bot1 Deck]
+Duplicant
+Maskwood Nexus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Island x24
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Duplicant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Maskwood Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Duplicant.Power = 1
+Bot1.Battlefield.Duplicant.Toughness = 1
+Bot1.Battlefield.Duplicant.Subtypes = (every creature type)

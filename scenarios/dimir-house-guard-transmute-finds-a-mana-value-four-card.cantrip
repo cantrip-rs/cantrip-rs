@@ -1,0 +1,50 @@
+# Dimir House Guard's transmute {1}{B}{B} (CR 702.53a). With {W}{R}{B} in the pool, three mana but one {B} short, it is refused; on
+# turn 3 two Mox Jet cards and Mox Pearl pay it exactly, and the pool ends empty. Dimir House Guard has mana value 4: the search
+# refuses Mirran Crusader (mana value 3) and Baneslayer Angel (mana value 5) and finds Abyssal Specter, and both cards are revealed.
+
+[Bot1 Deck]
+Dimir House Guard
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Jet
+Island
+Island
+Island
+Mirran Crusader
+Baneslayer Angel
+Abyssal Specter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Dimir House Guard.Activate(Ability: Transmute; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dimir House Guard.Activate(Ability: Transmute)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mirran Crusader)
+! Bot1.Search(Baneslayer Angel)
+Bot1.Search(Abyssal Specter)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Abyssal Specter
+Bot1.Graveyard = Dimir House Guard
+Bot1.Revealed = Dimir House Guard; Abyssal Specter

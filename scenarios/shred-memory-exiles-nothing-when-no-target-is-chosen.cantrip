@@ -1,0 +1,53 @@
+# Shred Memory's "up to four" (CR 115.1): zero targets is a legal choice for the one slot (CR 601.2c). Bot1 casts Shred Memory
+# with Bot1.Target() and nothing is exiled from Bot2's seven-card graveyard; Shred Memory still resolves to Bot1's graveyard.
+
+[Bot1 Deck]
+Perplex
+Shred Memory
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Swamp
+Mountain
+Forest
+Plains
+Mox Pearl
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Perplex.Cast(Stack.Memnite)
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shred Memory.Cast
+Bot1.Target()
+Bot2.Pass
+Bot1.Pass
+
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard.Count = 7
+Bot1.Graveyard = Shred Memory; Perplex

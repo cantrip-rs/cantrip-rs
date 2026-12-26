@@ -1,0 +1,59 @@
+# Grozoth has defender (CR 702.3b): on turn 3 it may not attack and Bot1's Memnite attacks alone. On turn 5 Bot1 pays {4} from its
+# four Moxen, exactly; Grozoth has no keyword left and attacks for 9 (Bot2 at 10 after the Memnite's 1). The effect ends with the
+# turn (CR 514.2): on turn 6 it has defender again.
+
+[Bot1 Deck]
+Grozoth
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grozoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Grozoth > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grozoth.Keywords = Defender
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Grozoth.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grozoth.Keywords = (absent)
+Bot1.Attack(Grozoth > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Life = 10
+Bot1.Battlefield.Grozoth.Keywords = Defender

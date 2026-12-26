@@ -201,6 +201,15 @@ pub fn all_combat_damage_this_turn(g: &mut dyn Game, item: &StackItem, index: u8
     this_turn(g, item, Target::None, index, Shield::All);
 }
 
+/// `all_combat_damage_this_turn` as the whole effect of a spell or ability (CR 615.1, 611.2a, 615.4), of the combat damage the
+/// prevention its card lists first in its `granted_preventions` is about: any at all for "prevent all combat damage that would be
+/// dealt this turn" (`COMBAT_DAMAGE`: Fog, Spore Frog, whose own sacrifice does not end it), or that dealt to and dealt by this
+/// creature (`COMBAT_DAMAGE_DEALT_TO_AND_BY`: Deftblade Elite), which it is no longer about once it is a new object (CR 400.7).
+pub fn all_combat_damage_listed_first_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    all_combat_damage_this_turn(g, item, 0);
+    Ok(())
+}
+
 /// "Prevent the next N damage that would be dealt to [the target in `slot`] this turn" (CR 615.7): a shield on it, if it is
 /// still a legal target (CR 608.2b). Healing Salve, Bandage, Mending Hands. The card lists `ANY_DAMAGE` `index`th in its
 /// `granted_preventions`.

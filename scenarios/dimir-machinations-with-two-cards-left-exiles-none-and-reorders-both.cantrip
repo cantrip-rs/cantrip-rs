@@ -1,0 +1,24 @@
+# Dimir Machinations at a player with two cards in the library: the caster looks at both (CR 609.3), exiles none of them ("any
+# number", CR 107.1c) and puts them back the other way round.
+
+[Bot1 Deck]
+Dimir Machinations
+Black Lotus
+Island x24
+
+[Bot2 Deck]
+Island x7
+Opt
+Shock
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dimir Machinations.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock; Opt | )
+
+[Expect]
+Exile.Count = 0
+Bot2.Library = Shock; Opt

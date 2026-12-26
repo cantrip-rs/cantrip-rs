@@ -1,0 +1,54 @@
+# Dimir Machinations (sorcery, {2}{B}) is cast on turn 5 at Bot2 with three Swamps. Bot2 has drawn two cards (turns 2 and 4), so the top three
+# of its library are Lightning Bolt, Giant Growth and Dark Ritual. Bot1 exiles Giant Growth and puts Dark Ritual on top of Lightning Bolt;
+# the other Islands stay below. Bot1 may not shuffle the cards it looks at. Bot2's library is ten cards, with Giant Growth in exile.
+
+[Bot1 Deck]
+Dimir Machinations
+Swamp
+Swamp
+Swamp
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x7
+Island
+Island
+Lightning Bolt
+Giant Growth
+Dark Ritual
+Island x8
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dimir Machinations.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Shuffle)
+Bot1.Arrange(Dark Ritual; Lightning Bolt | Giant Growth)
+? Exile = Giant Growth
+? Stack.Count = 0
+
+[Expect]
+Bot2.Library = Dark Ritual; Lightning Bolt; Island; Island; Island; Island; Island; Island; Island; Island
+Bot1.Graveyard = Dimir Machinations

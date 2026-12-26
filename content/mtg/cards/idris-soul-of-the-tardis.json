@@ -1,0 +1,8 @@
+{
+  "name": "Idris, Soul of the TARDIS",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Incarnation",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vanishing 3\nImprint — When Idris enters, exile another artifact you control until Idris leaves the battlefield.\nIdris has all activated and triggered abilities of the exiled card and gets +X/+X, where X is the exiled card's mana value."
+}

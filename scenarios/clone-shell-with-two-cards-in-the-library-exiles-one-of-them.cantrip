@@ -1,0 +1,36 @@
+# Clone Shell with only two cards in the library looks at both (CR 609.3): Bot1 exiles Grizzly Bears face down, and Plains is the
+# library.
+
+[Bot1 Deck]
+Clone Shell
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Murder
+Island
+Plains
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clone Shell.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Stack.Count = 0
+Exile = (face down)
+Bot1.Library = Plains

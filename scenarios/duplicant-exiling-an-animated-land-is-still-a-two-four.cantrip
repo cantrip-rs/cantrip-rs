@@ -1,0 +1,39 @@
+# Bot1's animated Mutavault is a creature on the battlefield and a legal target, but in exile it is a land card and no creature card
+# (CR 400.7), so Duplicant stays a 2/4 Shapeshifter.
+
+[Bot1 Deck]
+Duplicant
+Black Lotus
+Black Lotus
+Mutavault
+Mox Emerald
+Island x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Duplicant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Exile = Mutavault
+Bot1.Battlefield.Duplicant.Power = 2
+Bot1.Battlefield.Duplicant.Toughness = 4
+Bot1.Battlefield.Duplicant.Subtypes = Shapeshifter

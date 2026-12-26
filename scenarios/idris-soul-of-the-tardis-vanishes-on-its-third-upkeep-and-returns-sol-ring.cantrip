@@ -1,0 +1,43 @@
+# Idris, vanishing 3 (CR 702.63a): it enters on turn 3 with three time counters, one comes off in each of Bot1's upkeeps on turns 5 and 7,
+# and when the last comes off in turn 9's upkeep it is sacrificed (CR 701.21a). The Sol Ring it exiled then returns to the battlefield
+# under Bot1's control, a new object (CR 400.7): untapped, although it was tapped for mana on turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Mox Ruby
+Idris, Soul of the TARDIS
+Island x21
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Idris, Soul of the TARDIS.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Idris, Soul of the TARDIS.Counters.Time = 3
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Idris, Soul of the TARDIS.Counters.Time = 2
+? Exile = Sol Ring
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Idris, Soul of the TARDIS.Counters.Time = 1
+? Exile = Sol Ring
+[T9 Bot1.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Sol Ring.Tapped = false

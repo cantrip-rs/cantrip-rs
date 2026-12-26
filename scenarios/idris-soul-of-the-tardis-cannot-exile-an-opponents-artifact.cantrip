@@ -1,0 +1,41 @@
+# Idris's imprint targets an artifact YOU control (CR 603.3d, 115.1): Bot2's Mox Ruby, on the battlefield, cannot be chosen, so the
+# refusal happens and Bot1 then exiles its own Sol Ring. Bot2's Mox stays on the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Mox Ruby
+Idris, Soul of the TARDIS
+Island x21
+
+[Bot2 Deck]
+Mox Ruby
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Idris, Soul of the TARDIS.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Exile = Sol Ring
+Bot2.Battlefield = Mox Ruby

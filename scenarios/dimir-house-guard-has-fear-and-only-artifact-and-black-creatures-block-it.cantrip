@@ -1,0 +1,48 @@
+# Dimir House Guard (2/3) has fear (CR 702.36b): attacking on turn 3 it can't be blocked by Bot2's green Balduvian Bears, and is
+# blocked by an artifact creature, Memnite, and a black one, Black Knight, together. It survives neither: 1 and 2 damage kill it,
+# and Bot2 stays at 20.
+
+[Bot1 Deck]
+Dimir House Guard
+Black Lotus
+Mox Jet
+Island x24
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Balduvian Bears
+Black Knight
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dimir House Guard.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dimir House Guard > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Balduvian Bears > Dimir House Guard)
+Bot2.Block(Memnite > Dimir House Guard; Black Knight > Dimir House Guard)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Dimir House Guard; Black Lotus

@@ -1,0 +1,45 @@
+# Perplex's "Counter target spell unless its controller discards their hand" (CR 118.12a, 701.9a): Bot2 accepts the discard, so
+# its whole hand (six Islands) goes to the graveyard together and the Lightning Bolt resolves, dealing 3 to Bot1 (17 life left).
+
+[Bot1 Deck]
+Perplex
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Perplex.Cast(Stack.Lightning Bolt)
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Graveyard = Perplex
+Bot2.Hand.Count = 0
