@@ -1,0 +1,55 @@
+# Power of Persuasion ({2}{U}, sorcery): "Choose target creature an opponent controls, then roll a d20. 10—19 | Its owner puts it on their choice of the top or bottom of their library."
+# Natural 19, the top of the second band: Bot2 owns Grizzly Bears and declines the top, so it goes to the bottom, under Bot2's one Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Power of Persuasion
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Island x6
+
+[Dice]
+19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Power of Persuasion.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Bot1.DiceRolled = d20: 19
+Bot2.Battlefield = Mox Emerald; Mox Sapphire
+Bot2.Library = Island; Grizzly Bears
+Bot2.Hand = Island; Island; Island; Island; Island
+Bot2.Hand.Count = 5
+Bot1.Graveyard = Power of Persuasion
+Stack.Count = 0
