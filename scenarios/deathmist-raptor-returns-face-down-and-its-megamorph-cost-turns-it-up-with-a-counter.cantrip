@@ -1,0 +1,68 @@
+# Deathmist Raptor in the graveyard: when Bot1's Zombie Cutthroat is turned face up (for 5 life), Bot1 may return the
+# Raptor, and chooses face down as the ability resolves (the ruling): a plain 2/2. Its megamorph cost {4}{G} turns it up
+# with a +1/+1 counter (CR 702.37b): 4/4 with deathtouch. With no Raptor in a graveyard by then, nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Deathmist Raptor
+Mox Ruby
+Black Lotus
+Mox Emerald
+Sol Ring
+Forest
+Zombie Cutthroat
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deathmist Raptor.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Deathmist Raptor)
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Deathmist Raptor; Black Lotus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(face down)
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..FaceDownName = Deathmist Raptor
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Tapped = false
+? Bot1.Battlefield..Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 15
+Bot1.Battlefield.Deathmist Raptor.Power = 4
+Bot1.Battlefield.Deathmist Raptor.Toughness = 4
+Bot1.Battlefield.Deathmist Raptor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Deathmist Raptor.Keywords = Deathtouch; Morph
