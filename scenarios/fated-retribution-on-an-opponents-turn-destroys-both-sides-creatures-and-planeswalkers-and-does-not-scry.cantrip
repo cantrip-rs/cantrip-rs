@@ -1,0 +1,60 @@
+# Fated Retribution on Bot2's turn 2 destroys all creatures and planeswalkers at once (CR 701.8a): Bot1's own Memnite, Bot2's
+# Memnite and Bot2's Narset, Parter of Veils. Artifacts and lands stay. It is not Bot1's turn, so Bot1 does not scry.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+Memnite
+Mox Pearl
+Fated Retribution
+Island
+Forest
+Mountain
+Island x11
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Narset, Parter of Veils
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Fated Retribution.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield = Plains; Mox Pearl
+Bot2.Battlefield =
+Bot1.Graveyard = Fated Retribution; Memnite; Black Lotus; Black Lotus
+Bot2.Graveyard = Narset, Parter of Veils; Memnite; Black Lotus
+Bot1.Library.Top = Forest
