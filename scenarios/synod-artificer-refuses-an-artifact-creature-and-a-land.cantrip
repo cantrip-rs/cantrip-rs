@@ -1,0 +1,58 @@
+# Synod Artificer with X = 1: Bot2's Memnite, an artifact creature, and Bot2's Island, no artifact, are refused as the target of each ability
+# (CR 115.1). On turn 3 the first ability then taps Bot2's Mox Pearl, and on turn 5 the second untaps Bot2's Mox Pearl.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Synod Artificer
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Synod Artificer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Synod Artificer.Activate(Ability: #1; X: 1)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Pearl.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Synod Artificer.Activate(Ability: #2; X: 1)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Mox Pearl.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Synod Artificer.Tapped = true

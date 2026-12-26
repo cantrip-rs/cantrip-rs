@@ -1,0 +1,8 @@
+{
+  "name": "Synod Artificer",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Vedalken Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{X}, {T}: Tap X target noncreature artifacts.\n{X}, {T}: Untap X target noncreature artifacts."
+}

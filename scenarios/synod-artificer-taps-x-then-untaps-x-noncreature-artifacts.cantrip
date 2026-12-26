@@ -1,0 +1,68 @@
+# Synod Artificer: "{X}, {T}: Tap X target noncreature artifacts. {X}, {T}: Untap X target noncreature artifacts." On turn 3, with X = 2 (CR
+# 601.2b-c), one target and three targets are refused, then Bot2's Mox Pearl and Mox Jet are tapped. On turn 5 the second ability, X = 2,
+# untaps Bot1's Mox Ruby and Bot2's Mox Jet, and Bot1's Mox Sapphire stays tapped.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Synod Artificer
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Jet
+Memnite
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Synod Artificer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Synod Artificer.Activate(Ability: #1; X: 2)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl; Bot2.Battlefield.Mox Jet; Bot2.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Mox Pearl; Bot2.Battlefield.Mox Jet)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Pearl.Tapped = true
+? Bot2.Battlefield.Mox Jet.Tapped = true
+? Bot2.Battlefield.Mox Emerald.Tapped = false
+? Bot1.Battlefield.Synod Artificer.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Synod Artificer.Activate(Ability: #2; X: 2)
+Bot1.Target(Bot1.Battlefield.Mox Ruby; Bot2.Battlefield.Mox Jet)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot2.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Synod Artificer.Tapped = true
