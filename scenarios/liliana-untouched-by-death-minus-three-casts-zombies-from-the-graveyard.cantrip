@@ -1,0 +1,53 @@
+# Liliana, Untouched by Death, "-3: You may cast Zombie spells from your graveyard this turn." Walking Corpse, put there
+# after she used the ability, can be cast; Grizzly Bears can't. On Bot1's next turn Festering Goblin, a Zombie too,
+# can't be cast any more.
+
+[Bot1 Deck]
+Liliana, Untouched by Death
+Black Lotus x3
+Entomb x3
+Island
+Walking Corpse
+Festering Goblin
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Untouched by Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Festering Goblin)
+! Bot1.Graveyard.Grizzly Bears.Cast
+Bot1.Graveyard.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Festering Goblin.Cast
+
+[Expect]
+Bot1.Battlefield.Liliana, Untouched by Death.Counters.Loyalty = 1
+Bot1.Battlefield = Liliana, Untouched by Death; Walking Corpse
+Stack.Count = 0

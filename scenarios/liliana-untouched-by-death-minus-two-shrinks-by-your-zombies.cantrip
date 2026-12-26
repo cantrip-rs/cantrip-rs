@@ -1,0 +1,52 @@
+# Liliana, Untouched by Death, "-2: Target creature gets -X/-X until end of turn, where X is the number of Zombies you
+# control." Bot1's two Gravecrawlers count, Bot2's doesn't: Craw Wurm is 4/2, and 6/4 again the next turn.
+
+[Bot1 Deck]
+Liliana, Untouched by Death
+Black Lotus x2
+Gravecrawler x2
+Island x18
+
+[Bot2 Deck]
+Craw Wurm
+Black Lotus x2
+Gravecrawler
+Swamp
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Untouched by Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gravecrawler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Craw Wurm; Ability: Target creature)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Power = 4
+? Bot2.Battlefield.Craw Wurm.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Liliana, Untouched by Death.Counters.Loyalty = 2
+Bot2.Battlefield.Craw Wurm.Power = 6
+Bot2.Battlefield.Craw Wurm.Toughness = 4
+Stack.Count = 0

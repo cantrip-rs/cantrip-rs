@@ -1,0 +1,34 @@
+# Liliana, Untouched by Death's "+1" mills Grizzly Bears, Forest and Swamp: no Zombie card, no life lost or gained.
+# Scathe Zombies was the fourth card.
+
+[Bot1 Deck]
+Liliana, Untouched by Death
+Black Lotus x2
+Island x4
+Grizzly Bears
+Forest
+Swamp
+Scathe Zombies
+Island x12
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Untouched by Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: Mill three)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, Untouched by Death.Counters.Loyalty = 5
+Bot1.Graveyard = Swamp; Forest; Grizzly Bears; Black Lotus; Black Lotus
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0

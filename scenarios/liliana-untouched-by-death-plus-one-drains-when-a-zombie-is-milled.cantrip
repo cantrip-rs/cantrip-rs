@@ -1,0 +1,40 @@
+# Liliana, Untouched by Death, "+1: Mill three cards. If at least one Zombie card is milled this way, each opponent
+# loses 2 life and you gain 2 life." Two Zombie cards milled still make it 2 life, from each of two opponents.
+
+[Bot1 Deck]
+Liliana, Untouched by Death
+Black Lotus x2
+Island x5
+Scathe Zombies
+Walking Corpse
+Forest
+Swamp
+Island x11
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Untouched by Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: Mill three)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, Untouched by Death.Counters.Loyalty = 5
+Bot1.Graveyard = Forest; Walking Corpse; Scathe Zombies; Black Lotus; Black Lotus
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Stack.Count = 0

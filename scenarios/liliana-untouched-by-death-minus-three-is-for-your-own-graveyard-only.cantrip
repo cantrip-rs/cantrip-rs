@@ -1,0 +1,44 @@
+# Liliana, Untouched by Death's "-3" lets Bot1 cast Zombie spells from Bot1's graveyard. Mischievous Sneakling, a Zombie
+# with flash, is in Bot2's: Bot2 can't cast it, though the mana is there.
+
+[Bot1 Deck]
+Liliana, Untouched by Death
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Entomb
+Black Lotus x2
+Island x5
+Mischievous Sneakling
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Untouched by Death.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Mischievous Sneakling)
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana, Untouched by Death.Counters.Loyalty = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot2.Mana = {U}{U}{U}
+! Bot2.Graveyard.Mischievous Sneakling.Cast
+
+[Expect]
+Bot2.Graveyard = Black Lotus; Entomb; Mischievous Sneakling; Black Lotus
+Stack.Count = 0
