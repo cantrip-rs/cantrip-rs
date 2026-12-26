@@ -1,0 +1,45 @@
+# {2}: this creature becomes colorless until end of turn (CR 105.2). On turn 3 Bot1 pays {2} with Mox Pearl and Mox Jet: the red Blazing Blade
+# Askari has no color once the ability resolves, stays 2/2, and is red again on turn 4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Blazing Blade Askari
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blazing Blade Askari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Blazing Blade Askari.Colors = Red
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blazing Blade Askari.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Blazing Blade Askari.Colors = (absent)
+? Bot1.Battlefield.Blazing Blade Askari.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Blazing Blade Askari.Colors = Red
