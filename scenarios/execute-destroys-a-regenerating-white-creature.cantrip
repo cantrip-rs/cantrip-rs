@@ -1,0 +1,44 @@
+# Execute: "It can't be regenerated" (CR 701.19c). Bot2 answers with Death Ward, which gives Savannah Lions a regeneration
+# shield; the Lions are destroyed all the same, and Bot1 draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Execute
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Death Ward
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Execute.Cast(Bot2.Battlefield.Savannah Lions)
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Death Ward.Cast(Bot2.Battlefield.Savannah Lions)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Savannah Lions; Death Ward
+Bot1.Hand.Count = 7

@@ -1,0 +1,27 @@
+# Execute can target only a white creature (CR 115.1): Bot2's colourless Memnite is refused as its target, and the Memnite stays.
+
+[Bot1 Deck]
+Black Lotus
+Execute
+Island x21
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Execute.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Toughness = 1

@@ -1,0 +1,46 @@
+# Sleight of Mind changes "white" in Execute's text to "blue" while it is on the stack (CR 612.2). Savannah Lions is no
+# longer a legal target, so Execute doesn't resolve: the Lions live and Bot1 draws nothing (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Execute
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Death Ward
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Execute.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Execute)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot1.Hand.Count = 4
