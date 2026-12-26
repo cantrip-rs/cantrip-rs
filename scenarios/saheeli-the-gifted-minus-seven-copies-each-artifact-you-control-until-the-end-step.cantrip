@@ -1,0 +1,50 @@
+# Saheeli, the Gifted's -7 on turn 7, after three +1s: a copy of each of Bot1's three Servos, not of its Grizzly Bears nor of Bot2's Memnite. The
+# copies have haste, so six Servos attack for 6; at the beginning of the end step the copies are exiled.
+
+[Bot1 Deck]
+Black Lotus x3
+Saheeli, the Gifted
+Grizzly Bears
+Plains x2
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Saheeli, the Gifted.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saheeli, the Gifted.Activate(Ability: Servo)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Saheeli, the Gifted.Activate(Ability: Servo)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Saheeli, the Gifted.Activate(Ability: Servo)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Saheeli, the Gifted.Activate(Ability: copy of it)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+? Bot1.Battlefield.Servo Token#6.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears#2 = (absent)
+Bot1.Attack(Servo Token#1 > Bot2; Servo Token#2 > Bot2; Servo Token#3 > Bot2; Servo Token#4 > Bot2; Servo Token#5 > Bot2; Servo Token#6 > Bot2)
+Bot2.Block(Count: 0)
+[T7 Bot1.Main2]
+? Bot2.Life = 14
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Servo Token#3.Keywords = (absent)
+Bot1.Battlefield.Saheeli, the Gifted = (absent)

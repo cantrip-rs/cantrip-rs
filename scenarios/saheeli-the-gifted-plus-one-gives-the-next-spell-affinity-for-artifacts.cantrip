@@ -1,0 +1,52 @@
+# Saheeli, the Gifted: turn 1 her first +1 makes a 1/1 Servo; turn 3 her second gives the next spell this turn affinity for artifacts. With the
+# Servo and two Memnites, Air Elemental ({3}{U}{U}) costs {U}{U} of the Lotus' {U}{U}{U}; the spell after it costs its whole price, so Storm
+# Crow ({1}{U}) can't be cast with the {U} left.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Storm Crow
+Black Lotus x3
+Saheeli, the Gifted
+Memnite x2
+Air Elemental
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Saheeli, the Gifted.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saheeli, the Gifted.Activate(Ability: Servo)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Servo Token.Power = 1
+? Bot1.Battlefield.Servo Token.Toughness = 1
+? Bot1.Battlefield.Servo Token.Types = Artifact; Creature
+? Bot1.Battlefield.Servo Token.Colors = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Saheeli, the Gifted.Activate(Ability: affinity)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Air Elemental.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Storm Crow.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Air Elemental.Power = 4
+Bot1.Mana = {U}
+Bot1.Battlefield.Saheeli, the Gifted.Counters.Loyalty = 6

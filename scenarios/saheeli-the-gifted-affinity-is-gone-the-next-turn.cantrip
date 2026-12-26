@@ -1,0 +1,33 @@
+# Saheeli, the Gifted's second +1 is about this turn only: made on turn 1 with no spell cast after it, it does nothing for a spell of turn 3. With
+# four artifacts, Air Elemental ({3}{U}{U}) can't be cast for a Lotus' {U}{U}{U}.
+
+[Bot1 Deck]
+Air Elemental
+Black Lotus x3
+Saheeli, the Gifted
+Memnite x2
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Saheeli, the Gifted.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Saheeli, the Gifted.Activate(Ability: affinity)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Air Elemental.Cast(Mana: short)
+
+[Expect]
+Bot1.Mana = {U}{U}{U}
+Bot1.Battlefield.Saheeli, the Gifted.Counters.Loyalty = 5
