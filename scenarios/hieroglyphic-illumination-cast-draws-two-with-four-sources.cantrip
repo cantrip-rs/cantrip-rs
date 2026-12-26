@@ -1,0 +1,31 @@
+# Hieroglyphic Illumination {3}{U}: "Draw two cards." Island, Mox Sapphire, Mox Pearl and Mox Emerald pay exactly four mana on turn one; three are refused (Mana: short). Bot1 draws two.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Hieroglyphic Illumination
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Hieroglyphic Illumination.Cast(Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hieroglyphic Illumination.Cast
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Hieroglyphic Illumination
+Bot1.Hand.Count = 4

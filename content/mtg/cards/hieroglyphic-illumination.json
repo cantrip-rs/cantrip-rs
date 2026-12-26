@@ -1,0 +1,6 @@
+{
+  "name": "Hieroglyphic Illumination",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Draw two cards.\nCycling {U} ({U}, Discard this card: Draw a card.)"
+}
