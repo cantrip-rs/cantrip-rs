@@ -1,0 +1,67 @@
+# Liliana, Death Wielder, "-10: Return all creature cards from your graveyard to the battlefield." Doubling Season makes
+# her enter with 10 loyalty. Bot1's two creature cards return, its Entombs stay, and so does the creature card in Bot2's
+# graveyard.
+
+[Bot1 Deck]
+Liliana, Death Wielder
+Doubling Season
+Black Lotus x4
+Swamp
+Entomb x2
+Island
+Runeclaw Bear
+Craw Wurm
+Island x11
+
+[Bot2 Deck]
+Entomb
+Swamp
+Island x6
+Grizzly Bears
+Island x14
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Death Wielder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Runeclaw Bear)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+Bot1.Battlefield.Liliana, Death Wielder.Activate(Ability: Return all)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Doubling Season; Swamp; Runeclaw Bear; Craw Wurm
+Bot1.Graveyard = Liliana, Death Wielder; Entomb; Entomb; Black Lotus; Black Lotus; Black Lotus; Black Lotus
+Bot2.Graveyard = Entomb; Grizzly Bears
+Stack.Count = 0
