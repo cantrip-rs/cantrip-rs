@@ -1,0 +1,53 @@
+# Knight of Valor is blocked by Bot2's Ornithopter on turn 5. Bot1 activates the ability once (paid by the two Mox Pearls) and the Ornithopter
+# dies. Two untapped Plains could pay {1}{W} again, so the second activation is refused: the ability is activated only once each turn.
+[Bot1 Deck]
+Knight of Valor
+Black Lotus
+Mox Pearl x2
+Plains x2
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Knight of Valor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Knight of Valor > Bot2)
+Bot2.Block(Ornithopter > Knight of Valor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Knight of Valor.Activate
+! Bot1.Battlefield.Knight of Valor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Life = 20

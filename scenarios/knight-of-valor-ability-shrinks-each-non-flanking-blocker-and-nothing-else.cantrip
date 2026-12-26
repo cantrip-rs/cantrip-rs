@@ -1,0 +1,96 @@
+# Knight of Valor (2/2, flanking) attacks Bot2 on turn 5. Bot2's Shivan Dragon (5/5, no flanking) and Skulking Knight (3/3, flanking) block it.
+# Flanking gives Shivan -1/-1 (4/4); Skulking Knight has flanking, so it is unchanged. The ability ({1}{W}, paid by the two Mox Pearls) gives each
+# blocker without flanking another -1/-1: Shivan becomes 3/3 and Skulking Knight stays 3/3. Bot2's Ornithopter is not blocking, so the
+# ability leaves it alone (0/2). Checks are made after the ability resolves and before combat damage.
+
+[Bot1 Deck]
+Knight of Valor
+Black Lotus
+Mox Pearl x2
+Plains x2
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Shivan Dragon
+Ornithopter
+Skulking Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Knight of Valor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Skulking Knight.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Knight of Valor > Bot2)
+Bot2.Block(Shivan Dragon > Knight of Valor; Skulking Knight > Knight of Valor)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shivan Dragon.Toughness = 4
+? Bot2.Battlefield.Skulking Knight.Toughness = 3
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Knight of Valor.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shivan Dragon.Power = 3
+? Bot2.Battlefield.Shivan Dragon.Toughness = 3
+? Bot2.Battlefield.Skulking Knight.Power = 3
+? Bot2.Battlefield.Skulking Knight.Toughness = 3
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Toughness = 2
