@@ -1,0 +1,61 @@
+# Dead Drop {9}{B} with delve (CR 702.66a): Bot1's graveyard holds ten cards after three Thought Scours and the sacrificed Black
+# Lotus, so Delve: 9 pays the {9} and Swamp pays {B}. Bot2 chooses two of its three creatures (CR 701.21a), Memnite and
+# Ornithopter, and keeps Llanowar Elves. The Lotus (blue for the Scours) and Swamp (black) make the mana exact.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Island
+Thought Scour
+Thought Scour
+Thought Scour
+Dead Drop
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Llanowar Elves
+Forest x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dead Drop.Cast(Bot2; Delve: 9)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite; Ornithopter)
+
+[Expect]
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot1.Graveyard.Count = 2
+Exile.Count = 9

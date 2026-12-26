@@ -1,0 +1,7 @@
+{
+  "name": "Dead Drop",
+  "manaCost": "{9}{B}",
+  "type": "Sorcery",
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTarget player sacrifices two creatures of their choice.",
+  "delve": true
+}
