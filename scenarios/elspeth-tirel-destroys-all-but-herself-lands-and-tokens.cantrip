@@ -1,0 +1,52 @@
+# -5 destroys every other permanent of both players but lands and tokens. Doubling Season gives her 8 loyalty and six Soldiers for the
+# -2; the -5 on Bot1's next turn leaves her with 1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elspeth Tirel
+Doubling Season
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elspeth Tirel.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Elspeth Tirel.Activate(Ability: Create three)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Elspeth Tirel.Activate(Ability: Destroy all other)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Elspeth Tirel; Forest; Soldier Token; Soldier Token; Soldier Token; Soldier Token; Soldier Token; Soldier Token
+Bot1.Battlefield.Elspeth Tirel.Counters.Loyalty = 1
+Bot2.Battlefield = Island
+Bot2.Graveyard = Hill Giant

@@ -1,0 +1,7 @@
+{
+  "name": "Elspeth Tirel",
+  "manaCost": "{3}{W}{W}",
+  "type": "Legendary Planeswalker — Elspeth",
+  "loyalty": 4,
+  "oracleText": "+2: You gain 1 life for each creature you control.\n−2: Create three 1/1 white Soldier creature tokens.\n−5: Destroy all other permanents except for lands and tokens."
+}
