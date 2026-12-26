@@ -1,0 +1,38 @@
+# Sleight of Mind changes the word blue in Dragon's Eye Savants' text to red (CR 612.1) while it is face down, and its
+# morph cost is read with the change: revealing Lightning Bolt pays it, Counterspell can't.
+
+[Bot1 Deck]
+Black Lotus
+Dragon's Eye Savants
+Lightning Bolt
+Mox Sapphire
+Counterspell
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Dragon's Eye Savants.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+! Bot1.Choose(Counterspell)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Dragon's Eye Savants.FaceDown = (absent)
+Bot1.Hand = Counterspell; Island; Lightning Bolt
