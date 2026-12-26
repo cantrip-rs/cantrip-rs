@@ -1,0 +1,39 @@
+# Fend Off prevents combat damage, "this turn". On turn 3 Bot1 casts it on its own Prodigal Sorcerer, whose ability still deals
+# 1 to Bot2 (20 to 19). On turn 5 the prevention is over, and the attacking Sorcerer deals its 1 combat damage (19 to 18).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Prodigal Sorcerer
+Fend Off
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Fend Off.Cast(Bot1.Battlefield.Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Prodigal Sorcerer > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Fend Off
