@@ -1,0 +1,50 @@
+# "Each player returns to their hand all cards they own exiled with it" is a trigger as Parallax Nexus leaves, not an "until".
+# With its ability on the stack Bot1 returns the Nexus to hand with Boomerang; the leaves trigger resolves first and finds
+# nothing exiled, then the ability resolves all the same (CR 113.7a) and the card Bot2 exiles stays in exile.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Parallax Nexus
+Boomerang
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Parallax Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Parallax Nexus)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Hand = Parallax Nexus
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Exile.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Exile = Ornithopter
+Stack.Count = 0
+Bot2.Hand.Count = 6

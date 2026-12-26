@@ -1,0 +1,68 @@
+# Parallax Nexus: "Remove a fade counter from this enchantment" can be paid only while it has a fade counter. It enters with five,
+# so Bot1 spends all five on turn five, each exiling a card from Bot2's hand (Forest, Plains, Ornithopter, Mox Sapphire, Swamp).
+# With no counters left, the sixth activation is refused although Bot2 still has cards in hand.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Parallax Nexus
+Island
+Island
+Island
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Island
+Mountain
+Plains
+Forest
+Ornithopter
+Mox Sapphire
+Swamp x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Parallax Nexus.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot1.Pass
+Bot2.Choose(Forest)
+Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot1.Pass
+Bot2.Choose(Plains)
+Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot1.Pass
+Bot2.Choose(Ornithopter)
+Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot1.Pass
+Bot2.Choose(Mox Sapphire)
+Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot1.Pass
+Bot2.Choose(Swamp)
+? Bot1.Battlefield.Parallax Nexus.Counters.Fade = (absent)
+! Bot1.Battlefield.Parallax Nexus.Activate(Bot2; Cost: short)
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile.Count = 5
+Bot1.Battlefield.Parallax Nexus.Counters.Fade = (absent)
+Bot2.Hand.Count = 2

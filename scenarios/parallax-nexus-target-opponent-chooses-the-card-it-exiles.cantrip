@@ -1,0 +1,61 @@
+# Parallax Nexus: "Remove a fade counter from this enchantment: Target opponent exiles a card from their hand. Activate only as a
+# sorcery." Bot1 casts it on turn five with three Swamps. Its ability refuses Bot1 itself as the target and is refused on
+# Bot2's turn six (not Bot1's main phase). Bot2 then chooses Forest from its hand, which is exiled and so leaves its hand.
+# Bot2 has seven cards in hand on turn five and draws one on each of its turns, playing a land on turns two, four and six.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Parallax Nexus
+Island
+Island
+Island
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Island
+Mountain
+Plains
+Forest
+Ornithopter
+Mox Sapphire
+Swamp x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Parallax Nexus.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Parallax Nexus.Activate(Bot1)
+Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot1.Pass
+Bot2.Choose(Forest)
+? Bot1.Battlefield.Parallax Nexus.Counters.Fade = 4
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+! Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Exile = Forest
+Bot1.Battlefield.Parallax Nexus.Counters.Fade = 4
+Bot2.Hand.Count = 6

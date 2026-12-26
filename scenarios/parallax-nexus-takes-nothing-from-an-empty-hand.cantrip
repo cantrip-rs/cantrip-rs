@@ -1,0 +1,33 @@
+# Parallax Nexus targets the opponent, not a card: Bot2 has discarded its hand to One with Nothing, the ability may still be
+# activated for a fade counter (CR 602.2b), and it exiles nothing (CR 609.3).
+
+[Bot1 Deck]
+Black Lotus
+Parallax Nexus
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Parallax Nexus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Parallax Nexus.Counters.Fade = 3
+Exile.Count = 0

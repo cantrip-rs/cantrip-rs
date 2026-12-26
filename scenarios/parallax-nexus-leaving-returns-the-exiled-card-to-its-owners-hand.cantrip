@@ -1,0 +1,74 @@
+# Parallax Nexus: "When this enchantment leaves the battlefield, each player returns to their hand all cards they own exiled with
+# it." Bot1 exiles Bot2's Forest on turn five. On turn seven Bot1 bounces the Nexus with Paradoxical Outcome ({3}{U}, paid by
+# three Swamps and an Island); Paradoxical Outcome draws Bot1 a card for the permanent it returns, so Bot1 holds six cards. The
+# Forest returns to Bot2's hand, where Bot2 owns it, and nothing stays exiled.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Parallax Nexus
+Paradoxical Outcome
+Island
+Island
+Island
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Island
+Mountain
+Plains
+Forest
+Ornithopter
+Mox Sapphire
+Swamp x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Parallax Nexus.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Parallax Nexus.Activate(Bot2)
+Bot1.Pass
+Bot2.Choose(Forest)
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Paradoxical Outcome.Cast
+Bot1.Target(Parallax Nexus)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield.Parallax Nexus = (absent)
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Paradoxical Outcome
+Bot2.Hand.Count = 7
