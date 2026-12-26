@@ -1,0 +1,33 @@
+# Second Chance: "At the beginning of your upkeep, if you have 5 or less life, sacrifice this enchantment and take an
+# extra turn after this one." At 5 life it triggers in turn 3, not in Bot2's upkeep of turn 2, and turn 4 is Bot1's
+# too.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Black Lotus
+Second Chance
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Second Chance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Second Chance; Black Lotus
+[T4 Bot1.Main1]
+[T5 Bot2.Main1]
+
+[Expect]
+Turn = 5

@@ -1,0 +1,44 @@
+# The 2010-06-15 ruling: "If you can't [sacrifice it] (because it is not on the battlefield, for example), then you
+# still take an extra turn after this one." Bot2 destroys it in response with Disenchant, and turn 4 is Bot1's.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Black Lotus
+Second Chance
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Second Chance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Second Chance)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Second Chance; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot1
