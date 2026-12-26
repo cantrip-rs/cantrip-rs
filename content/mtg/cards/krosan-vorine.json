@@ -1,0 +1,8 @@
+{
+  "name": "Krosan Vorine",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Cat Beast",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Provoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)\nThis creature can't be blocked by more than one creature."
+}

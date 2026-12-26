@@ -1,0 +1,50 @@
+# Krosan Vorine's provoke (CR 702.39a): Bot2's Memnite attacked on turn 4 and is tapped. On turn 5 the Vorine attacks; Bot1 targets
+# the Memnite rather than the untapped Grizzly Bears and accepts, so the Memnite untaps and must block the Vorine (CR 509.1c): not
+# blocking is refused, and so are the Bears in its place, since only one creature may block the Vorine. The Memnite dies.
+
+[Bot1 Deck]
+Krosan Vorine
+Mox Emerald
+Mox Jet
+Mox Ruby
+Forest x22
+
+[Bot2 Deck]
+Memnite
+Grizzly Bears
+Forest x22
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Krosan Vorine.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Attack(Krosan Vorine > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+? Bot2.Battlefield.Memnite.Tapped = false
+! Bot2.Block(Count: 0)
+! Bot2.Block(Grizzly Bears > Krosan Vorine)
+Bot2.Block(Memnite > Krosan Vorine)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Life = 20

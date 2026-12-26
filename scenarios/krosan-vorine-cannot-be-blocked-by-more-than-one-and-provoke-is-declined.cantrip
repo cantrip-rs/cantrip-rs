@@ -1,0 +1,57 @@
+# Krosan Vorine (3/2) can't be blocked by more than one creature (CR 509.1b): Bot2's Grizzly Bears and Memnite together are
+# refused, and Memnite alone blocks it (Vorine takes 1 and survives; Memnite dies). Provoke's target is Bot2's Memnite, declined.
+
+[Bot1 Deck]
+Krosan Vorine
+Mox Emerald
+Mox Jet
+Mox Ruby
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Krosan Vorine.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Attack(Krosan Vorine > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Decline
+! Bot2.Block(Grizzly Bears > Krosan Vorine; Memnite > Krosan Vorine)
+Bot2.Block(Memnite > Krosan Vorine)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Life = 20
+Bot1.Battlefield.Krosan Vorine.Damage = 1
