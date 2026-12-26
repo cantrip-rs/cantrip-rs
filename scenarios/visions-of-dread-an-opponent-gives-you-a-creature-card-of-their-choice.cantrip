@@ -1,0 +1,70 @@
+# Visions of Dread ({2}{B}) targets Bot2, not Bot1 itself: Bot2 chooses Memnite, not its Lightning Bolt or Mox Ruby, and
+# it enters under Bot1's control. Bot1's commander Air Elemental (mana value 5) is in the command zone, so the flashback
+# {8}{B}{B} costs {5} less, {3}{B}{B}: four mana are too few, five are enough.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Commander]
+Air Elemental
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Visions of Dread
+Lotus Petal
+Mox Jet
+Forest x34
+
+[Bot2 Deck]
+Memnite
+Grizzly Bears
+Lightning Bolt
+Mox Ruby
+Mox Jet
+One with Nothing
+Island x34
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Visions of Dread.Cast(Bot1)
+Bot1.Hand.Visions of Dread.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Lightning Bolt)
+! Bot2.Choose(Mox Ruby)
+Bot2.Choose(Memnite)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Visions of Dread.Cast(Bot2; Ability: Flashback; Mana: short)
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Graveyard.Visions of Dread.Cast(Bot2; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Memnite; Grizzly Bears
+Exile = Visions of Dread
