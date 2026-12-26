@@ -1,0 +1,7 @@
+{
+  "name": "Sorin, Vampire Lord",
+  "manaCost": "{4}{B}{B}",
+  "type": "Legendary Planeswalker — Sorin",
+  "loyalty": 4,
+  "oracleText": "+1: Up to one target creature gets +2/+0 until end of turn.\n−2: Sorin deals 4 damage to any target. You gain 4 life.\n−8: Until end of turn, each Vampire you control gains \"{T}: Gain control of target creature.\""
+}

@@ -1,0 +1,61 @@
+# Artificial Evolution makes Sorin, Vampire Lord's text say Goblin for Vampire (CR 612.1): his -8 gives Raging Goblin the ability and not Vampire Interloper.
+
+[Variant]
+Bot1: hand 13
+
+[Bot1 Deck]
+Black Lotus x6
+Doubling Season
+Sorin, Vampire Lord
+Artificial Evolution
+Mox Ruby
+Raging Goblin
+Mox Jet
+Vampire Interloper
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin, Vampire Lord.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sorin, Vampire Lord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Interloper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sorin, Vampire Lord.Activate(Ability: each Vampire)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vampire Interloper.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Raging Goblin.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,43 @@
+# Sorin, Vampire Lord's -2: 4 damage to any target, you gain 4 life. Turn 1 Bot2, turn 3 its Shivan Dragon (toughness 5), which leaves him with no loyalty.
+
+[Bot1 Deck]
+Black Lotus x2
+Sorin, Vampire Lord
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Black Lotus x2
+Shivan Dragon
+Island x4
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin, Vampire Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Vampire Lord.Activate(Bot2; Ability: 4 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot2.Life = 16
+? Bot1.Battlefield.Sorin, Vampire Lord.Counters.Loyalty = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sorin, Vampire Lord.Activate(Bot2.Battlefield.Shivan Dragon; Ability: 4 damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 28
+Bot2.Battlefield.Shivan Dragon.Damage = 4
+Bot1.Battlefield.Sorin, Vampire Lord = (absent)

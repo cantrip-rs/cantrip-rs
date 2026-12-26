@@ -1,0 +1,70 @@
+# Sorin, Vampire Lord's -8 on turn 3, with the 8 loyalty Doubling Season gave him: until end of turn Vampire Interloper has "{T}: Gain control of target creature." It
+# takes Bot2's Hill Giant, for good; Memnite, no Vampire, takes nothing, nor does a Vampire cast afterwards or Bot2's own. On turn 5 the ability is gone and Hill Giant still Bot1's.
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Black Lotus x5
+Doubling Season
+Sorin, Vampire Lord
+Mox Jet
+Vampire Interloper
+Memnite
+Plains x40
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Ruby
+Hill Giant
+Child of Night
+Island x2
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin, Vampire Lord.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Interloper.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Child of Night.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sorin, Vampire Lord.Activate(Ability: each Vampire)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Memnite.Activate(Bot2.Battlefield.Hill Giant)
+! Bot1.Battlefield.Vampire Interloper.Activate(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Vampire Interloper.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Interloper.Tapped = true
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Child of Night.Activate(Bot1.Battlefield.Memnite)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Vampire Interloper.Tapped = false
+! Bot1.Battlefield.Vampire Interloper.Activate(Bot2.Battlefield.Child of Night)
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Child of Night.Power = 2
+Bot1.Battlefield.Sorin, Vampire Lord = (absent)
