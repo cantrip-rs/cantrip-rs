@@ -1,0 +1,11 @@
+{
+  "name": "Phantom Carriage",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you may search your library for a card with flashback or disturb, put it into your graveyard, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}
