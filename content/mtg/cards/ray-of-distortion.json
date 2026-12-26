@@ -1,0 +1,6 @@
+{
+  "name": "Ray of Distortion",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment.\nFlashback {4}{W}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

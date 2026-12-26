@@ -1,0 +1,31 @@
+# Ray of Distortion, flashback {4}{W}{W}: Lion's Eye Diamond discards it on turn 1, and the pool holds six mana with one white of the two it
+# needs. The flashback cost is refused (CR 118.3a, 601.2f-h), and the card stays in the graveyard.
+
+[Bot1 Deck]
+Ray of Distortion
+Lion's Eye Diamond
+Plains
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Blue)
+? Bot1.Mana = {W}{U}{U}{U}{U}{R}
+! Bot1.Graveyard.Ray of Distortion.Cast(Bot1.Battlefield.Mox Ruby; Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Exile.Count = 0

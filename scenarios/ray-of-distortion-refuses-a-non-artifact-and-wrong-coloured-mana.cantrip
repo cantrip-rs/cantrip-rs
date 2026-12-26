@@ -1,0 +1,52 @@
+# Ray of Distortion, {3}{W}: on turn 1 Mountain, Mox Ruby, Mox Sapphire and Mox Emerald give four mana with no white, so it is not offered (CR 601.2f-h).
+# On turn 2 Bot2 casts Ajani's Welcome (an enchantment) with its Plains. On turn 3, with Mox Pearl cast and paid, Bot2's Plains is neither an artifact
+# nor an enchantment, so it is refused as a target (CR 115.1, the target filter). Bot2's Ajani's Welcome is a legal target and is destroyed (CR 701.8a).
+
+[Bot1 Deck]
+Ray of Distortion
+Plains
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ajani's Welcome
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Ray of Distortion.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ajani's Welcome.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Ray of Distortion.Cast(Bot2.Battlefield.Plains)
+Bot1.Hand.Ray of Distortion.Cast(Bot2.Battlefield.Ajani's Welcome)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Sapphire; Mox Emerald; Mox Pearl
+Bot1.Graveyard = Ray of Distortion
+Bot2.Graveyard = Ajani's Welcome
+Bot2.Battlefield = Plains

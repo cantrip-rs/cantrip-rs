@@ -1,0 +1,42 @@
+# Ray of Distortion, {3}{W} instant: cast from hand on turn 3 for four mana (Mox Pearl for the white, three other moxen), destroys the target artifact
+# Memnite (CR 701.8a), which goes to Bot2's graveyard. Ray of Distortion goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Ray of Distortion
+Plains x2
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ray of Distortion.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ray of Distortion
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Island
