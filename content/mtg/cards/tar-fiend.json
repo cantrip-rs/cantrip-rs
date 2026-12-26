@@ -1,0 +1,8 @@
+{
+  "name": "Tar Fiend",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)\nWhen this creature enters, target player discards a card for each creature it devoured."
+}
