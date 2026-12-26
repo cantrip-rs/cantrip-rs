@@ -1,0 +1,6 @@
+{
+  "name": "Hatching Plans",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment is put into a graveyard from the battlefield, draw three cards."
+}

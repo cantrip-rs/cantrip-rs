@@ -1,0 +1,36 @@
+# Norn's Decree: "Whenever a player attacks, if one or more players being attacked are poisoned, the attacking player draws a card"
+# (CR 508.1m, 603.4). On turn 3 Bot1 attacks Bot2, who has no poison counter: the condition is false and Bot1 draws nothing extra.
+
+[Bot1 Deck]
+Norn's Decree
+Black Lotus
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Norn's Decree.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Poison = 0
+Bot1.Hand.Count = 5

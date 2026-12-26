@@ -1,0 +1,36 @@
+# Norn's Decree: "one or more creatures" (CR 603.2c): two Memnites an opponent controls deal combat damage to Bot1 in one batch,
+# so the ability triggers once and Bot2 gets one poison counter, not two. Bot1 takes 2.
+
+[Bot1 Deck]
+Norn's Decree
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Memnite x2
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Norn's Decree.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Poison = 1

@@ -1712,7 +1712,8 @@ pub fn may_pay_to_draw(g: &mut dyn Game, item: &StackItem, payment: Cost) -> Res
 }
 
 /// "That player draws an additional card" (CR 121.1, 504.1, 603.2): the player the trigger's event is about - the one whose draw step began -
-/// draws one card, if still in the game. Howling Mine and Dictate of Kruphix print it.
+/// draws one card, if still in the game. Howling Mine and Dictate of Kruphix print it, and Norn's Decree "the attacking player draws a
+/// card".
 pub fn that_player_draws_an_additional_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(player) = item.subject.player() && g.state().in_game(player) {
         g.draw(player, 1);
@@ -3677,6 +3678,14 @@ pub fn you_mill_then_draw<const MILL: u32, const DRAW: u32>(g: &mut dyn Game, it
     g.mill(item.controller, MILL);
     g.draw(item.controller, DRAW);
     Ok(())
+}
+
+/// "Target player mills N cards. Draw a card." (CR 701.17a, 121.1): the draw is the controller's, after the mill. Vessel of
+/// Paramnesia (three) and Jace, Wielder of Mysteries (two) print it.
+pub fn target_player_mills_then_draw<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_player_mills::<N>(g, item)?;
+    g.end_sentence();
+    draw_a_card(g, item)
 }
 
 /// "Discard any number of cards, then draw that many cards plus one" (CR 701.9, 121.1): the controller chooses how many as it

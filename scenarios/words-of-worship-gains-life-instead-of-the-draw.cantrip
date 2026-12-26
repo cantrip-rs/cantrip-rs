@@ -1,0 +1,49 @@
+# Words of Worship ({2}{W}): "{1}: The next time you would draw a card this turn, you gain 5 life instead." Bot1 casts it on turn 5
+# and activates it on turn 7 (CR 614.1a, 121.1). Compulsion's draw that turn is replaced: Bot1 gains 5 life and draws nothing.
+[Bot1 Deck]
+Island x2
+Compulsion
+Words of Worship
+Plains x3
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Compulsion.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Words of Worship.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Words of Worship.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Compulsion.Activate(Ability: Discard a card)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Life = 25
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Plains

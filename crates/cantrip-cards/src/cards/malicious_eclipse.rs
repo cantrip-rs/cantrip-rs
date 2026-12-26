@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects::pump_all_creatures;
-use cantrip_mechanics::replacements::{exile_instead_apply_granted, opponents_creature_would_die};
+use cantrip_mechanics::replacements::{exile_instead_apply_granted, make_replacement_this_turn, opponents_creature_would_die};
 use cantrip_oracle as oracle;
 
 /// "If a creature an opponent controls would die this turn" (CR 614.1a, 700.4): read for every creature then, whenever it
@@ -15,8 +15,7 @@ fn would_die(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &Proposal) -> 
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     pump_all_creatures(g, item.object, -2, -2);
     g.end_sentence();
-    g.add_player_effect(item.controller, item.object, EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None }, Duration::EndOfTurn);
-    Ok(())
+    make_replacement_this_turn(g, item)
 }
 
 pub static CARD: CardDef = CardDef {

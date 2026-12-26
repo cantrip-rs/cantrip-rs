@@ -1,0 +1,36 @@
+# "Reveal the first card you draw each turn. Whenever you reveal a basic land card this way, draw a card" (CR 701.20a, 603.2c):
+# the first card of the turn, a basic land, is revealed as it is drawn and draws one more card.
+[Bot1 Deck]
+Rowen
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rowen.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Count = 5
+Bot1.Revealed = Island

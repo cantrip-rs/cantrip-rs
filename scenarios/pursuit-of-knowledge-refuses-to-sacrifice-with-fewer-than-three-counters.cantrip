@@ -1,0 +1,40 @@
+# The ability's cost is "remove three study counters" (CR 118.3): with two counters it cannot be paid, so the enchantment stays and nothing is drawn.
+[Bot1 Deck]
+Pursuit of Knowledge
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pursuit of Knowledge.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Accept
+[T3 Bot1.Main1]
+[T5 Bot1.Draw]
+Bot1.Accept
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Pursuit of Knowledge.Counters.Study = 2
+! Bot1.Battlefield.Pursuit of Knowledge.Activate(Cost: short)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Pursuit of Knowledge.Counters.Study = 2

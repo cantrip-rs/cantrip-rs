@@ -1,0 +1,39 @@
+# Love on the Battlefield: "exactly two creatures" (CR 508.1m, 603.2). One Memnite attacks Bot2 alone. One is not exactly two, so the
+# trigger does not go on the stack: no draw and no counter. The Memnite deals its 1 combat damage to Bot2.
+
+[Bot1 Deck]
+Black Lotus x2
+Love on the Battlefield
+Memnite x2
+Island x2
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Love on the Battlefield.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#2.Power = 1

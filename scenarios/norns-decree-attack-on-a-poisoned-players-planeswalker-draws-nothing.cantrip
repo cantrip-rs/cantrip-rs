@@ -1,0 +1,45 @@
+# Norn's Decree: "if one or more players being attacked are poisoned". Bot2 is poisoned on turn 4. On turn 5 Bot1's Memnite attacks Bot2's
+# planeswalker, Ajani Resolute, so no player is being attacked (CR 508.1b): the ability does not trigger and Bot1 draws nothing.
+
+[Bot1 Deck]
+Gleemox x3
+Norn's Decree
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Gleemox x2
+Ajani Resolute
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Norn's Decree.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.DeclareAttackers]
+? Bot2.Poison = 1
+? Bot1.Hand.Count = 4
+Bot1.Attack(Memnite > Bot2.Battlefield.Ajani Resolute)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 4
+Bot2.Life = 20
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1

@@ -1,0 +1,47 @@
+# Ever-Watching Threshold: "if they attacked you and/or a planeswalker you control" (CR 508.1m). Three players. Bot2's Memnite attacks
+# Bot3 on turn 5. Bot2 is an opponent of Bot1, but it attacked neither Bot1 nor a planeswalker Bot1 controls, so Bot1 draws
+# nothing from the enchantment. Its hand stays at 7: 7 opening cards and the turn-1 draw (with three players the first
+# player does not skip it, CR 103.8), less the two cast, plus the turn-4 draw.
+
+[Bot1 Deck]
+Ever-Watching Threshold
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ever-Watching Threshold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T5 Bot2.DeclareAttackers]
+? Bot1.Hand.Count = 7
+Bot2.Attack(Memnite > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot3.Life = 19
+Bot1.Life = 20
+Bot1.Hand.Count = 7

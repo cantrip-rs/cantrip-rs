@@ -1,0 +1,54 @@
+# Treasure Trove ({2}{U}{U}): "{2}{U}{U}: Draw a card." Cast on turn 7 with four Islands; on turn 9 Bot1 pays {2}{U}{U} with four of its
+# five Islands to draw one card (CR 601.2f, 605.3a). On turn 11 six Islands make six mana: after one activation two mana remain in the
+# pool, so a second activation (needs four) must not be offered; a three-mana cost would leave three and offer it (CR 117.1).
+# Hand: five cards after the cast; the turn-9 draw step and the ability's draw leave six; the turn-11 draw step and the ability's draw leave seven.
+[Bot1 Deck]
+Island x6
+Treasure Trove
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Treasure Trove.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Treasure Trove.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Treasure Trove.Activate
+! Bot1.Battlefield.Treasure Trove.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 11
+Stack.Count = 0
+Bot1.Battlefield.Count = 7
+Bot1.Hand.Count = 7

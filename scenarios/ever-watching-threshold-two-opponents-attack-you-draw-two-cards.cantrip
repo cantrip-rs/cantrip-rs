@@ -1,0 +1,65 @@
+# Ever-Watching Threshold: "Whenever an opponent attacks" triggers once for each opponent's attack (CR 508.1m, 603.2). Three players.
+# Bot2 attacks Bot1 on turn 5 and Bot3 attacks Bot1 on turn 6, each with one Memnite: two draws. Bot1's hand:
+# 7 opening cards and the turn-1 draw (with three players the first player does not skip it, CR 103.8), less the two cast, plus the
+# turn-4 draw is 7; the two triggers make it 9. Bot1 takes 1 from each Memnite.
+
+[Bot1 Deck]
+Ever-Watching Threshold
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ever-Watching Threshold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot2.DeclareAttackers]
+? Bot1.Hand.Count = 7
+Bot2.Attack(Memnite > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack(Memnite > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Life = 18
+Bot1.Hand.Count = 9

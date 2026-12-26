@@ -1,0 +1,36 @@
+# Aggressive Mining: "Sacrifice a land: Draw two cards. Activate only once each turn." Bot1 sacrifices a Mountain on turn 9 and
+# draws two (CR 701.21, 121.1); the second activation the same turn is refused by the once-each-turn limit.
+[Bot1 Deck]
+Mountain x5
+Aggressive Mining
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Aggressive Mining.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Aggressive Mining.Activate(Sacrifice: Mountain)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Aggressive Mining.Activate(Sacrifice: Mountain)
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Graveyard = Mountain
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 8

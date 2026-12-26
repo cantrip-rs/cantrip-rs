@@ -317,23 +317,25 @@ pub fn can_block_an_additional_creature(_: &dyn Query, source: ObjectId, blocker
     (source == blocker).then_some(BlockCapacity::Additional(1))
 }
 
-/// "Tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this
-/// way" (CR 701.26a, 611.2a) as a resolved ability's effect: the creatures are chosen as the ability resolves, from the untapped
-/// creatures its controller controls at that time (this creature too, if it has vigilance), and tapped together; the bonus counts
-/// those that were tapped, and choosing none is allowed. Orphans of the Wheat and Siege Striker print it.
-pub fn tap_any_number_of_creatures_then_grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+/// "Tap any number of untapped [permanents] you control" (CR 701.26a, 608.2d), and how many were "tapped this way": the item's
+/// controller chooses, as it resolves, among the untapped permanents they control that `keep` accepts (one that came under their
+/// control this turn too), and the chosen ones are tapped together. None is a number too, so "you may tap any number" is the same
+/// instruction. Guild Summit, Jaddi Lifestrider, Orphans of the Wheat and Yotia Declares War print it.
+pub fn tap_any_number_you_control(g: &mut dyn Game, item: &StackItem, keep: ObjectFilter) -> Result<u32, Suspend> {
     let you = item.controller;
-    let untapped: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.controller(id) == you && !g.state().obj(id).tapped && g.chars(id).is(CardType::Creature))
-        .collect();
+    let asker = g.item_asker(item, you);
+    let untapped: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| !g.obj(id).tapped && keep(g, &asker, id)).collect();
     let chosen = crate::choose::select(g, you, item.object, Purpose::Tap, untapped.clone(), Selection::listed(crate::select::ANY_NUMBER, &untapped, untapped.clone()))?;
     g.tap_together(&chosen);
     g.end_sentence();
-    let tapped = chosen.iter().filter(|&&id| g.state().obj(id).tapped).count() as i32;
+    Ok(chosen.iter().filter(|&&id| g.obj(id).tapped).count() as u32)
+}
+
+/// "Tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this
+/// way" (`tap_any_number_you_control`, CR 611.2a) as a resolved ability's effect: this creature may be among them, if it has
+/// vigilance. Orphans of the Wheat and Siege Striker print it.
+pub fn tap_any_number_of_creatures_then_grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let tapped = tap_any_number_you_control(g, item, crate::targets::filters::creature)? as i32;
     g.add_effect(item.object, item.object, EffectKind::Pump(tapped, tapped), Duration::EndOfTurn);
     Ok(())
 }

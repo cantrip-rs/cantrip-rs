@@ -26,15 +26,8 @@ fn return_each_at_the_next_end_step(g: &mut dyn Game, asker: &Asker, _: ObjectId
     Vec::new()
 }
 
-/// The replacement is about the game for the turn, not about any permanent (CR 611.2), made by the resolving spell for its controller.
-fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let rule = EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None };
-    g.add_player_effect(item.controller, item.object, rule, Duration::EndOfTurn);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[], effect),
+    spell: spell(&[], replacements::make_replacement_this_turn),
     abilities: &[foretell::ABILITY],
     foretell: Some(mana("{1}{W}")),
     granted_replacements: &[granted_replacement(

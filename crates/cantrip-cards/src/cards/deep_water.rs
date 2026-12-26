@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::replacements;
 use cantrip_oracle as oracle;
 
 /// "{U}: Until end of turn, if you tap a land you control for mana, it produces {U} instead of any other type." (CR 614.1a).
@@ -26,22 +27,11 @@ fn made_1_apply(_: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) 
     m.mana.0[Mana::U as usize] = total;
 }
 
-/// "{U}: Until end of turn, if you tap a land you control for mana, it produces {U} instead of any other type." (CR 608.2).
-fn if_tap_land_control_mana(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_player_effect(
-        item.controller,
-        item.object,
-        EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None },
-        Duration::EndOfTurn,
-    );
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
             cost("{U}"),
-            if_tap_land_control_mana,
+            replacements::make_replacement_this_turn,
             "{U}: Until end of turn, if you tap a land you control for mana, it produces {U} instead of any other type.",
         ),
     ],

@@ -1,0 +1,6 @@
+{
+  "name": "Rowen",
+  "manaCost": "{2}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Reveal the first card you draw each turn. Whenever you reveal a basic land card this way, draw a card."
+}

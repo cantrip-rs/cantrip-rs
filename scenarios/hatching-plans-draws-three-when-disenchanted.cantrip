@@ -1,0 +1,40 @@
+# Hatching Plans ({1}{U}): Bot2's Disenchant puts it into the graveyard from the battlefield on turn 4, so its trigger draws
+# three cards (CR 603.2, 700.4): Bot1's hand goes from five cards to eight.
+[Bot1 Deck]
+Island x2
+Hatching Plans
+Mountain x4
+Plains x20
+[Bot2 Deck]
+Plains x2
+Disenchant
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hatching Plans.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Hatching Plans)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Graveyard = Hatching Plans
+Bot2.Graveyard = Disenchant
+Bot1.Hand.Count = 8

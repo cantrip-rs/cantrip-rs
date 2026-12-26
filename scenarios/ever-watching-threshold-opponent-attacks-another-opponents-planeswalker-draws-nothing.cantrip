@@ -1,0 +1,53 @@
+# Ever-Watching Threshold: "if they attacked you and/or a planeswalker you control" (CR 508.1m). Three players. Bot2 controls Ajani
+# Resolute, which is not Bot1's, so Bot3's attack on it must not draw for Bot1 (the controller is Bot2, not Bot1). Memnite
+# attacks Bot2's planeswalker on turn 6. Bot1's hand stays at 7: 7 opening cards and the turn-1 draw (with three players the first player
+# does not skip it, CR 103.8), less the two cast, plus the turn-4 draw.
+
+[Bot1 Deck]
+Ever-Watching Threshold
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ajani Resolute
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ever-Watching Threshold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot3.DeclareAttackers]
+? Bot1.Hand.Count = 7
+Bot3.Attack(Memnite > Bot2.Battlefield.Ajani Resolute)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Life = 20
+Bot1.Hand.Count = 7

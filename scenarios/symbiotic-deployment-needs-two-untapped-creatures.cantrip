@@ -1,0 +1,40 @@
+# Symbiotic Deployment: "{1}, Tap two untapped creatures you control". With one Memnite the cost cannot be paid (CR 601.2h, 602.2b) and
+# Bot2's untapped Ornithopter does not help.
+
+[Bot1 Deck]
+Gleemox x5
+Symbiotic Deployment
+Memnite
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Symbiotic Deployment.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Battlefield.Symbiotic Deployment.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Battlefield.Symbiotic Deployment.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 0

@@ -1,0 +1,43 @@
+# Vessel of Paramnesia: "{U}, Sacrifice this enchantment: Target player mills three cards. Draw a card" (CR 701.17a, 701.21a). Red mana
+# does not pay {U}. On turn 3 {U} does: Bot2 mills three of its twelve library cards, and Bot1, not Bot2, draws a card.
+
+[Bot1 Deck]
+Gleemox x3
+Vessel of Paramnesia
+Island x3
+Swamp
+Plains x5
+
+[Bot2 Deck]
+Island x8
+Swamp
+Plains
+Mountain
+Island x9
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vessel of Paramnesia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Vessel of Paramnesia.Activate(Bot2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Vessel of Paramnesia.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Mountain; Plains; Swamp
+Bot2.Library.Count = 9
+Bot2.Hand.Count = 7
+Bot1.Graveyard = Vessel of Paramnesia
+Bot1.Hand = Island; Island; Island; Plains; Swamp
