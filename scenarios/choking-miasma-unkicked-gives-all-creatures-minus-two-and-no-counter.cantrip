@@ -1,0 +1,47 @@
+# Choking Miasma {1}{B}{B} with five mana but no green for its kicker {G}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, no counter is put on anything: the Ornithopter 0/2 dies to -2/-2 and the Phyrexian Walker 0/3 is left
+# with toughness 1. A Memnite cast afterwards stays 1/1, and on turn 2 the Walker is 0/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet x2
+Choking Miasma
+Ornithopter
+Phyrexian Walker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Choking Miasma.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Choking Miasma.Cast
+Bot1.Pass
+? Bot1.Mana = {U}{U}
+Bot2.Pass
+! Bot1.Choose
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Ornithopter; Choking Miasma; Black Lotus
