@@ -1,0 +1,41 @@
+# Exocrine with X = 3 enters as a 5/5. Bot1 exiles it with Swords to Plowshares (5 life) with Bio-plasmic Barrage on the stack, and each
+# player and each other creature still takes X = 3 (CR 608.2h): Bot2 goes from 20 to 17, Bot1 from 25 to 22, and Shield Sphere (0/6) has 3
+# damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Swords to Plowshares
+Exocrine
+Shield Sphere
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Exocrine.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Exocrine)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exocrine = (absent)
+? Bot1.Life = 25
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 17
+Bot1.Battlefield.Shield Sphere.Damage = 3

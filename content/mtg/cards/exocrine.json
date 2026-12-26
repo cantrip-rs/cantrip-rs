@@ -1,0 +1,8 @@
+{
+  "name": "Exocrine",
+  "manaCost": "{X}{2}{R}",
+  "type": "Creature — Tyranid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)\nBio-plasmic Barrage — When this creature enters, it deals X damage to each player and each other creature."
+}

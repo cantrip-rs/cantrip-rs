@@ -1,0 +1,40 @@
+# Exocrine with X = 5 ({5}{2}{R} with X: eight mana from Mox Ruby (R), Mountain, Island, Sol Ring for two and Black Lotus for three).
+# Ravenous draws a card at X = 5 or more, so Bot1's hand goes from 2 to 3 after the Island is played and Exocrine is cast; the 7/7 deals 5
+# to each player (20 to 15 for both) and does not damage itself.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Black Lotus
+Mox Ruby
+Exocrine
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Exocrine.Cast(X: 5)
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 15
+Bot2.Life = 15
+Bot1.Battlefield.Exocrine.Power = 7
+Bot1.Battlefield.Exocrine.Damage = 0
+Bot1.Hand.Count = 3
