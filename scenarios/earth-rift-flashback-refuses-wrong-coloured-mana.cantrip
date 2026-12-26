@@ -1,0 +1,34 @@
+# Earth Rift, flashback {5}{R}{R}: Lion's Eye Diamond discards it on turn 1, and the pool holds seven mana with one red of the two it needs.
+# The flashback cost is refused (CR 118.3a, 601.2f-h), and the card stays in the graveyard.
+
+[Bot1 Deck]
+Earth Rift
+Lion's Eye Diamond
+Mountain
+Sol Ring
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Green)
+? Bot1.Mana = {R}{G}{G}{G}{G}{C}{C}
+! Bot1.Graveyard.Earth Rift.Cast(Bot1.Battlefield.Mountain; Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Exile.Count = 0
