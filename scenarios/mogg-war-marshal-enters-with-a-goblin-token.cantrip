@@ -1,0 +1,31 @@
+# Mogg War Marshal: "When this creature enters or dies, create a 1/1 red Goblin creature token." Cast on turn 1 with Mox Ruby (R) and
+# Mox Jet (B). Its enters trigger makes one Goblin token; the Marshal stays on the battlefield as a 1/1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mogg War Marshal
+Mountain x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mogg War Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mogg War Marshal.Power = 1
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Goblin Token#2 = (absent)
