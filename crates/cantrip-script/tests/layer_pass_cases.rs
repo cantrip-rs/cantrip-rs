@@ -464,6 +464,10 @@ const INERT: &[(&str, &str)] = &[
         "the ability it grants is a rule of the declaration of attackers (`CardDef::attack_limits`, CR 508.1c) that the core asks of Tomik; the granted ability's effect changes no characteristic",
     ),
     (
+        "Duplicant",
+        "it reads the creature card exiled with it, through the link to the exiled card (`Obj::exiled`), which no synthetic state makes; its scenarios show the power, toughness and creature types of the exiled card, of the later of two, and its own again once that card has left exile",
+    ),
+    (
         "Death-Mask Duplicant",
         "its effect gives the abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show flying, first strike, double strike, haste, trample, fear, landwalk and protection of exiled cards",
     ),
@@ -498,6 +502,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Myr Welder",
         "its effect grants the activated abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show the abilities of one and of several exiled artifacts",
+    ),
+    (
+        "Idris, Soul of the TARDIS",
+        "its +X/+X reads the mana value of the card exiled with it and it grants that card's abilities, both through the link to the exiled card (`Obj::exiled`), which no synthetic state makes; its scenarios show 4/4 while Sol Ring is exiled, the mana ability of an exiled Sol Ring, the triggered ability of an exiled Dragon's Claw, and 6/6 with the abilities of both cards when two are exiled",
     ),
     (
         "Evin, Waterdeep Opportunist",
