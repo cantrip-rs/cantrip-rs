@@ -1,0 +1,90 @@
+# Nemesis of Mortals with Llanowar Elves, Black Lotus and Lightning Bolt in its owner's graveyard: only the Elves, a creature
+# card that is no artifact, make its costs less. It is refused with four mana and cast for five; its monstrosity is refused
+# with seven and paid with eight.
+
+[Variant]
+Bot1: hand 18; maximum 30
+
+[Bot1 Deck]
+Nemesis of Mortals
+Llanowar Elves
+Lightning Bolt
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Nemesis of Mortals.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nemesis of Mortals.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nemesis of Mortals.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nemesis of Mortals.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Nemesis of Mortals.Counters.PlusOnePlusOne = 5
