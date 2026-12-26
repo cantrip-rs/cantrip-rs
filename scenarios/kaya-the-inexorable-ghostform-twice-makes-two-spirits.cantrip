@@ -1,0 +1,35 @@
+# The ruling for Kaya the Inexorable: the Memnite given her ability on turns 1 and 3 and then exiled by Swords to Plowshares triggers twice: it
+# returns to the hand once, and there are two Spirits.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya the Inexorable
+Memnite
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya the Inexorable.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Kaya the Inexorable.Activate(Memnite; Ability: Put a ghostform counter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya the Inexorable.Activate(Memnite; Ability: Put a ghostform counter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand = Memnite; Island; Island
+Bot1.Battlefield = Kaya the Inexorable; Mox Pearl; Spirit Token; Spirit Token
