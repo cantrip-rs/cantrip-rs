@@ -1,0 +1,53 @@
+# Become Anonymous exiles Bot1's Memnite - Bot2's Memnite is not one Bot1 owns - with the top two cards of Bot1's
+# library in a face-down pile, and cloaks the three (CR 701.58a): three tapped face-down 2/2s with ward {2} (CR 708.2a),
+# and nothing is left in exile. The library is two cards shorter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Become Anonymous
+Memnite
+Ornithopter
+Island
+Island
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 21
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Become Anonymous.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Become Anonymous.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 0
+? Bot1.Library.Count = 19
+? Bot1.Battlefield.Count = 5
+? Bot1.Battlefield.#1.FaceDown = true
+? Bot1.Battlefield.#1.Tapped = true
+? Bot1.Battlefield.#1.Power = 2
+? Bot1.Battlefield.#2.FaceDown = true
+? Bot1.Battlefield.#2.Tapped = true
+? Bot1.Battlefield.#3.FaceDown = true
+? Bot1.Battlefield.#3.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Graveyard = Become Anonymous; Black Lotus
+Bot2.Battlefield.Memnite.Tapped = false
