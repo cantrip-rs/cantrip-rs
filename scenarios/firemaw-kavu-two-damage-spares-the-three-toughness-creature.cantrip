@@ -1,0 +1,62 @@
+# Firemaw Kavu: "When this creature enters, it deals 2 damage to target creature." Bot2 casts Subterranean Shambler (2/3) on turn 2 with its
+# Lotus (red) and Mox Ruby. Bot1 keeps its Lotus and Moxes untapped from turn 1 and casts the six-mana Kavu on turn 3. Its enters trigger
+# targets the Shambler, which survives with 2 damage. Catches a 3-damage mutant, which would kill it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Firemaw Kavu
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Subterranean Shambler
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Subterranean Shambler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Firemaw Kavu.Cast
+Bot1.Target(Bot2.Battlefield.Subterranean Shambler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Subterranean Shambler.Damage = 2
+Bot1.Battlefield.Firemaw Kavu.Power = 4
