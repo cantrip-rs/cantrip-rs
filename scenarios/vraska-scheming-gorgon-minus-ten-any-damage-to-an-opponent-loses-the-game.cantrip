@@ -1,0 +1,79 @@
+# "−10: Until end of turn, creatures you control gain deathtouch and "Whenever this creature deals damage to an opponent, that player loses
+# the game."" Refused at 9 loyalty; Teyo, Lightshield Expert's counter makes it exactly 10. Prodigal Sorcerer's 1 damage makes Bot2
+# lose and not Bot3. Ornithopter, cast after the ability resolved, has no deathtouch.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vraska, Scheming Gorgon
+Black Lotus
+Teyo, Lightshield Expert
+Black Lotus
+Ornithopter
+Prodigal Sorcerer
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vraska, Scheming Gorgon.Cast
+Bot1.Battlefield.Vraska, Scheming Gorgon.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Vraska, Scheming Gorgon.Counters.Loyalty = 7
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Vraska, Scheming Gorgon.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Vraska, Scheming Gorgon.Counters.Loyalty = 9
+! Bot1.Battlefield.Vraska, Scheming Gorgon.Activate(Ability: loses the game; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vraska, Scheming Gorgon)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Vraska, Scheming Gorgon.Activate(Ability: loses the game)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Vraska, Scheming Gorgon = (absent)
+? Bot1.Battlefield.Prodigal Sorcerer.Keywords = Deathtouch
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.LostTo = Effect
+? Bot3.Life = 20
+[T7 Bot1.End]
+[T8 Bot3.Main1]
+
+[Expect]
+Bot1.Battlefield.Prodigal Sorcerer.Keywords = (absent)
+Bot3.Status = (absent)

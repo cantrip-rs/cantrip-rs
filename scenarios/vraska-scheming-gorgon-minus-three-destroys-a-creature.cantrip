@@ -1,0 +1,37 @@
+# "−3: Destroy target creature." Hill Giant is destroyed; Mox Sapphire is no legal target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vraska, Scheming Gorgon
+Island x17
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Mox Sapphire
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vraska, Scheming Gorgon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vraska, Scheming Gorgon.Activate(Bot2.Battlefield.Mox Sapphire; Ability: Destroy target creature)
+Bot1.Battlefield.Vraska, Scheming Gorgon.Activate(Bot2.Battlefield.Hill Giant; Ability: Destroy target creature)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vraska, Scheming Gorgon.Counters.Loyalty = 2
+Bot2.Battlefield = Mountain; Mox Sapphire
