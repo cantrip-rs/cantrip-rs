@@ -1,0 +1,46 @@
+# "Target card with a kicker ability from your graveyard" while Yixlid Jailer has cards in graveyards lose all abilities (CR 613.1f):
+# Field Research has no kicker there, so the kicked Sproutling's trigger has no legal target and is removed from the stack.
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Entomb
+Yixlid Jailer
+Murasa Sproutling
+Mox Emerald
+Mountain
+Field Research
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Field Research)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Murasa Sproutling.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Murasa Sproutling.Power = 3
+
+[Expect]
+Bot1.Hand = Mox Emerald
+Bot1.Graveyard.Count = 5
