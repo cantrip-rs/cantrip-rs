@@ -1,0 +1,35 @@
+# Extract Power: "for as long as they remain exiled" (CR 611.2a). Bot1 exiles Hill Giant and Bot2's Memnite on turn 1 and casts
+# both on turn 3, for no mana.
+
+[Bot1 Deck]
+Extract Power
+Black Lotus
+Black Lotus
+Island x4
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Plains x7
+Memnite
+Plains x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Extract Power.Cast
+[T3 Bot1.Main1]
+? Exile.FaceDown = Hill Giant; Memnite
+Bot1.Exile.Hill Giant.Cast
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield = Hill Giant; Memnite

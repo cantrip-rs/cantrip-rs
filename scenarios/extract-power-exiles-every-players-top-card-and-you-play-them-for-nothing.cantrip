@@ -1,0 +1,63 @@
+# Extract Power: "Look at the top card of each player's library, then exile those cards face down. You may play them without
+# paying their mana costs for as long as they remain exiled" (CR 118.9, 406.3). Bot1 exiles its own Hill Giant, Bot2's Forest
+# and Bot3's Shock and alone may look at them. It casts Hill Giant with no mana, plays the Forest as its land, and on turn 2
+# casts Shock at Bot2 for nothing.
+
+[Bot1 Deck]
+Extract Power
+Black Lotus
+Black Lotus
+Island x5
+Hill Giant
+Island x11
+
+[Bot2 Deck]
+Plains x7
+Forest
+Plains x12
+
+[Bot3 Deck]
+Swamp x7
+Shock
+Swamp x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Extract Power.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 3
+? Exile.FaceDown = Forest; Hill Giant; Shock
+? Bot1.Sees.Bot1.FaceDownExile = Hill Giant
+? Bot1.Sees.Bot2.FaceDownExile = Forest
+? Bot1.Sees.Bot3.FaceDownExile = Shock
+? Bot2.Sees.Bot2.FaceDownExile =
+? Bot2.Sees.Bot1.FaceDownExile =
+? Bot3.Sees.Bot3.FaceDownExile =
+Bot1.Exile.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+? Exile.FaceDown = Shock
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 2
+Exile.Count = 0
+Bot2.Life = 18
+Bot3.Graveyard = Shock
+Bot2.Hand.Count = 8
