@@ -5327,6 +5327,22 @@ pub fn return_exiled_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Resul
     Ok(())
 }
 
+/// "Turn the exiled card face up. If it's a creature card, put it onto the battlefield under your control." (CR 406.3, 607.2a): every
+/// card exiled with the ability's source (CR 607.3), then the creature cards among them together (CR 101.4), under the control of the
+/// ability's controller, who need not be the player that exiled them. Being turned face up in exile triggers nothing that asks for a
+/// permanent turned face up; any other card stays in exile, face up (the rulings). Summoner's Egg and Clone Shell print it.
+pub fn turn_exiled_card_up_creature_onto_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards = g.exiled_with(g.linked(item));
+    g.turn_exiled_face_up(&cards);
+    g.end_sentence();
+    let creatures: Vec<(ObjectId, PlayerId)> =
+        cards.into_iter().filter(|&card| g.chars(card).is(CardType::Creature)).map(|card| (card, item.controller)).collect();
+    if !creatures.is_empty() {
+        g.put_all_onto_battlefield(&creatures)?;
+    }
+    Ok(())
+}
+
 /// "The exiled card's owner creates an X/X [token], where X is the mana value of the exiled card" (CR 607.2a, 111.4): the
 /// cards exiled with the ability's source, as `exile_first_target_with_this` or `exile_with` linked them; with none exiled,
 /// no one creates anything. When the linked ability exiled more than one (it triggered again, Panharmonicon), "the exiled
