@@ -1,0 +1,71 @@
+# Bot1 has an Infinite Reflection on each of Bot2's Memnite and Ornithopter. Both copy effects apply to a Bear Cub
+# entering, and Bot1 orders them (CR 616.1, 616.1c, 616.1f): with Memnite's first, the Cub is an Ornithopter, and with
+# Ornithopter's first the next one is a Memnite.
+
+[Variant]
+Bot1: hand 20; maximum 30
+
+[Bot1 Deck]
+Gleemox x16
+Infinite Reflection x2
+Bear Cub x2
+Island x25
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Infinite Reflection.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Hand.Infinite Reflection.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Replace(Bot1.Battlefield.Infinite Reflection#1)
+[Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Gleemox#15.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#16.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Replace(Bot1.Battlefield.Infinite Reflection#2)
+[Bot1.End]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1

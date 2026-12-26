@@ -1,0 +1,60 @@
+# In response to the enters trigger Bot2 kills the enchanted Elvish Visionary: the trigger is about that creature all the
+# same, and Memnite becomes a copy of it as it last was on the battlefield (CR 608.2h). The Aura is put into the graveyard
+# (CR 704.5m), so Ornithopter enters as itself.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Elvish Visionary
+Memnite
+Infinite Reflection
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x5
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Infinite Reflection.Cast(Bot1.Battlefield.Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Visionary)
+[Bot1.Main2]
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Elvish Visionary.Types = Creature
+Bot1.Hand.Ornithopter.Cast
+[Bot1.End]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Infinite Reflection; Elvish Visionary
+Bot1.Battlefield.Ornithopter.Power = 0

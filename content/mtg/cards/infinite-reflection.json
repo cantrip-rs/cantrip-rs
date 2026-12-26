@@ -1,0 +1,6 @@
+{
+  "name": "Infinite Reflection",
+  "manaCost": "{5}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters attached to a creature, each other nontoken creature you control becomes a copy of that creature.\nNontoken creatures you control enter as a copy of enchanted creature."
+}
