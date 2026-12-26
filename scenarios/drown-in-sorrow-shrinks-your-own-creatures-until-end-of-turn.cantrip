@@ -1,0 +1,39 @@
+# Drown in Sorrow gives all creatures -2/-2, its caster's too: Bot1's Memnite (1/1) dies and its Phyrexian Walker (0/3) is -2/1
+# until end of turn (CR 611.2c, 514.2); on turn 2 it is 0/3 again.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Drown in Sorrow
+Memnite
+Phyrexian Walker
+Island x2
+Mountain
+Plains
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Drown in Sorrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Graveyard = Memnite; Drown in Sorrow; Black Lotus

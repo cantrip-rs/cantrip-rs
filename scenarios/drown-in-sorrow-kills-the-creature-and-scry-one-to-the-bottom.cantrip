@@ -1,0 +1,48 @@
+# Same turn 3 line; the scry 1 puts Mountain on the bottom, so Plains is on top.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Drown in Sorrow
+Swamp
+Island
+Island
+Island
+Forest
+Mountain
+Plains
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Drown in Sorrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Library.Top = Plains
