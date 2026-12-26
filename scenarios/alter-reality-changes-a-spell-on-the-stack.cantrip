@@ -1,0 +1,43 @@
+# "Target spell or permanent": Bot1's Pyroblast, "counter target spell if it's blue", is aimed at Bot2's red Lightning
+# Bolt. Alter Reality changes the Pyroblast's "blue" to "red" while it is on the stack, and it counters the Bolt.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Pyroblast
+Alter Reality
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroblast.Cast
+Bot1.Modes(1)
+Bot1.Target(Lightning Bolt)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Alter Reality.Cast(Stack.Pyroblast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Stack.Count = 0
