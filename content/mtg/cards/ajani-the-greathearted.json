@@ -1,0 +1,7 @@
+{
+  "name": "Ajani, the Greathearted",
+  "manaCost": "{2}{G}{W}",
+  "type": "Legendary Planeswalker — Ajani",
+  "loyalty": 5,
+  "oracleText": "Creatures you control have vigilance.\n+1: You gain 3 life.\n−2: Put a +1/+1 counter on each creature you control and a loyalty counter on each other planeswalker you control."
+}

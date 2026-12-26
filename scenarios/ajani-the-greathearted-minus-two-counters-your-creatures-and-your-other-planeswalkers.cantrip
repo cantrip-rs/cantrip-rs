@@ -1,0 +1,53 @@
+# -2 puts one +1/+1 counter on Bot1's Memnite and one loyalty counter on Bot1's Gideon, none on Ajani, on Bot2's Memnite
+# or on Bot2's Liliana. After a second -2 Ajani has 1 loyalty counter, and a third is refused (CR 122.1, 606.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, the Greathearted
+Black Lotus
+Mox Sapphire
+Gideon, Ally of Zendikar
+Memnite
+Plains x40
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Memnite
+Island x44
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, the Greathearted.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gideon, Ally of Zendikar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, the Greathearted.Activate(Ability: each creature you control)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ajani, the Greathearted.Counters.Loyalty = 3
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.Loyalty = 5
+Bot1.Battlefield.Ajani, the Greathearted.Activate(Ability: each creature you control)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Ajani, the Greathearted.Activate(Ability: each creature you control; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Ajani, the Greathearted.Counters.Loyalty = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.Loyalty = 6
+Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
