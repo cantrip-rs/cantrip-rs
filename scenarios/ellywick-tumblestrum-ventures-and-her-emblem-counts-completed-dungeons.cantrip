@@ -1,0 +1,48 @@
+# +1: venture into the dungeon (CR 701.49). -7: an emblem giving your creatures trample, haste and +2/+2 for each differently named dungeon
+# you've completed (CR 309.7). Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. Four ventures complete
+# Lost Mine of Phandelver by turn 7; on turn 9 Grizzly Bears is 4/4 and attacks at once.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ellywick Tumblestrum
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Ellywick Tumblestrum.Cast(Ability: Without paying)
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Lost Mine)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Goblin Lair)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Dark Pool)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Ellywick Tumblestrum.Counters.Loyalty = 8
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: emblem)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Attack(Grizzly Bears)
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot2.Life = 15
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Grizzly Bears.Keywords = Haste; Trample
+Bot1.Battlefield.Goblin Token.Power = 3
+Bot1.Emblems = Ellywick Tumblestrum emblem
+Bot1.Battlefield.Ellywick Tumblestrum.Counters.Loyalty = 1

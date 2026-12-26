@@ -1,0 +1,67 @@
+# The emblem counts differently named dungeons (CR 309.7): Lost Mine of Phandelver completed twice and Tomb of Annihilation once are two,
+# +4/+4. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. Eleven ventures, one a turn; on turn 23 Grizzly
+# Bears is 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ellywick Tumblestrum
+Grizzly Bears
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Ellywick Tumblestrum.Cast(Ability: Without paying)
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Lost Mine)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Goblin Lair)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Dark Pool)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Lost Mine)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Goblin Lair)
+[T13 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Dark Pool)
+[T15 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+[T17 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Tomb of Annihilation)
+[T19 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Choose(Goblin Token)
+[T21 Bot1.Main1]
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: +1)
+[T23 Bot1.Main1]
+? Bot1.DungeonsCompleted = 3
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 23
+Bot1.Battlefield.Grizzly Bears.Power = 6
+Bot1.Battlefield.Grizzly Bears.Toughness = 6
+Bot1.Battlefield.Ellywick Tumblestrum.Counters.Loyalty = 8

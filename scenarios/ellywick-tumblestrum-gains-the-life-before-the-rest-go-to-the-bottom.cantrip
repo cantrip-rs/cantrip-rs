@@ -1,0 +1,38 @@
+# -2: the 3 life comes before the rest go to the bottom of the library (CR 608.2c). With Lich Bot1 draws three cards instead of gaining it
+# (CR 614.6), while the cards looked at are still on top: Memnite, Shock and Hill Giant. Only the last two looked at go to the bottom. Show
+# and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ellywick Tumblestrum
+Lich
+Island x2
+Isamaru, Hound of Konda
+Memnite
+Shock
+Hill Giant
+Divination
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Lich.Cast(Ability: Without paying)
+Bot1.Hand.Ellywick Tumblestrum.Cast(Ability: Without paying)
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: Look at the top six)
+Bot1.Choose(Isamaru, Hound of Konda)
+
+[Expect]
+Turn = 1
+Bot1.Life = 0
+Bot1.Hand = Island; Island; Isamaru, Hound of Konda; Memnite; Shock; Hill Giant
+Bot1.Library.Count = 22

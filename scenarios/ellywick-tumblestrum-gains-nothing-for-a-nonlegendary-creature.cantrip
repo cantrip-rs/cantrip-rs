@@ -1,0 +1,35 @@
+# -2 with a creature card that isn't legendary: it goes to the hand and no life is gained. It is the sixth card; the seventh, Grizzly Bears,
+# is not looked at. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ellywick Tumblestrum
+Island x3
+Isamaru, Hound of Konda
+Shock
+Island x3
+Hill Giant
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Ellywick Tumblestrum.Cast(Ability: Without paying)
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: Look at the top six)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot1.Hand = Island; Island; Island; Hill Giant
+Bot1.Battlefield.Ellywick Tumblestrum.Counters.Loyalty = 2

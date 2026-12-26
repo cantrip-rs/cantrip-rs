@@ -1,0 +1,36 @@
+# With no dungeon completed Ellywick's emblem still gives trample and haste, and +0/+0. Show and Tell puts Omniscience onto the battlefield,
+# so spells from hand are free. Vorinclex, Monstrous Raider doubles her starting loyalty: eight.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Ellywick Tumblestrum
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Ellywick Tumblestrum.Cast(Ability: Without paying)
+Bot1.Battlefield.Ellywick Tumblestrum.Activate(Ability: emblem)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = Haste; Trample
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Ellywick Tumblestrum.Counters.Loyalty = 1
