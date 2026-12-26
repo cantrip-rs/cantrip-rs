@@ -478,6 +478,17 @@ pub fn land_cards_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Eve
     type_cards_put_into_your_graveyard(q, me, event, CardType::Land)
 }
 
+/// "Whenever a card is put into your graveyard from anywhere" (CR 603.2, 109.5): any zone change into the graveyard of the ability's
+/// controller, the ability being about the card there (`Fired::about`). "From anywhere" is no leaves-the-battlefield trigger (CR
+/// 603.6c), so a permanent does not see itself arrive. Each card of a group is its own event (CR 603.2c), and a token is no card (CR
+/// 111.7). Quest for Ancient Secrets and Tamiyo, the Moon Sage's emblem print it.
+pub fn a_card_is_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. } if *to == Zone::graveyard(me.controller) && !q.obj(*new).token => Fired::about(Target::Object(*new)),
+        _ => None,
+    }
+}
+
 /// "Whenever one or more creature cards are put into your graveyard from anywhere": Robot Domination, Sefris of the Hidden
 /// Ways and Voracious Brood print it.
 pub fn creature_cards_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {

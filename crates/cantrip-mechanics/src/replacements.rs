@@ -601,6 +601,22 @@ pub const DAMAGE_CANT_REDUCE_YOUR_LIFE_BELOW_1: ReplacementDef = replacement(
     "damage reduces your life total to 1 instead",
 );
 
+/// `damage_would_reduce_your_life_below::<1>` while the effect's controller controls a creature permanent (CR 109.2).
+fn damage_below_1_while_you_control_a_creature(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    damage_would_reduce_your_life_below::<1>(q, asker, proposal)
+        && q.permanents_of(asker.controller).into_iter().any(|p| q.chars(p).is(CardType::Creature))
+}
+
+/// "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead." (CR 614.1a, 120.3a):
+/// the life loss of damage that would take you below 1 is replaced while you control a creature permanent. Worship and Serra the
+/// Benevolent's emblem print it.
+pub const DAMAGE_LEAVES_YOU_AT_1_WHILE_YOU_CONTROL_A_CREATURE: ReplacementDef = replacement(
+    ReplacementKind::LifeChange,
+    damage_below_1_while_you_control_a_creature,
+    reduces_your_life_to::<1>,
+    "damage reduces your life total to 1 instead",
+);
+
 /// "All damage that would be dealt to you and other permanents you control is dealt to this creature instead" (CR 614.1a,
 /// 120.3): whether it replaces this damage - to its controller, or to a permanent its controller controls other than
 /// itself, from any source. The damage is then dealt to it by the same source, and the effects not yet applied are judged

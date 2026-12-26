@@ -1,15 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::library::{Find, search_to_hand};
+use cantrip_mechanics::library::search_for_a_dragon_card;
 use cantrip_oracle as oracle;
-
-/// "Search your library for a Dragon card, reveal it, put it into your hand, then shuffle." (CR 701.23): a card with the
-/// subtype Dragon, which the search may fail to find (CR 701.23b). "Dragon" is read through the land's words as it last
-/// was, since it was sacrificed to pay for this (CR 612, 113.7a).
-fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let dragon = g.words(item.object).subtype(Subtype::Dragon);
-    search_to_hand(g, item.controller, item.object, Find::ONE.revealed(), |q, c| q.chars(c).has_subtype(dragon))?;
-    Ok(())
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
@@ -23,7 +14,7 @@ pub static CARD: CardDef = CardDef {
         ),
         ability(
             cost("{4}, {T}").and(SACRIFICE_THIS),
-            search,
+            search_for_a_dragon_card,
             "{4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
         ),
     ],

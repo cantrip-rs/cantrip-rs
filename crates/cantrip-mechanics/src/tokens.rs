@@ -935,6 +935,15 @@ fn ping_each_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     Ok(())
 }
 
+/// A 0/1 black Thrull creature token (CR 111.1). Breeding Pit and Tevesh Szat, Doom of Fools make it.
+pub static THRULL: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Creature]),
+    colors: Some(ColorSet::of(Color::Black)),
+    power: Some(0),
+    toughness: Some(1),
+    ..token!(Thrull)
+};
+
 /// The 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each
 /// opponent." Mage Siege (Lindblum, Industrial Regency) and Circle of Power make it.
 pub static WIZARD: CardDef = CardDef {

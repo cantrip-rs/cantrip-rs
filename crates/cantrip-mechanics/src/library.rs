@@ -141,6 +141,15 @@ pub fn search_for_an_instant_or_flash_card_to_hand(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "Search your library for a Dragon card, reveal it, put it into your hand, then shuffle." (CR 701.23): a card with the subtype Dragon,
+/// which the search may fail to find (CR 701.23b). "Dragon" is read through the source's words, as it last was if it has left (CR 612,
+/// 113.7a). Maelstrom of the Spirit Dragon and Sivitri, Dragon Master print it.
+pub fn search_for_a_dragon_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let dragon = g.words(item.object).subtype(Subtype::Dragon);
+    search_to_hand(g, item.controller, item.object, Find::ONE.revealed(), |q, c| q.chars(c).has_subtype(dragon))?;
+    Ok(())
+}
+
 /// "That player loses `LIFE` life, searches their library for a card, puts it into their hand, then shuffles" (CR 119.3, 701.23) as
 /// a player's draw-step trigger's whole effect: the player whose draw step it is does all of it, the life lost first. Mornsong Aria
 /// and Maralen of the Mornsong print it (3 life each).
@@ -221,6 +230,18 @@ pub fn search_for_a_subtype_permanent_with_mana_value_at_most(g: &mut dyn Game, 
         .with(crate::select::PERMANENT_CARD)
         .with(crate::select::mana_value_at_most(n));
     find_to_battlefield(g, item.controller, item.object, rule, false)?;
+    Ok(())
+}
+
+/// "Any number of Dragon creature cards" (CR 205.3m, 701.23b).
+const DRAGON_CREATURE_CARDS: Selection =
+    Selection::of(crate::select::ANY_NUMBER, &[crate::select::CREATURE, crate::select::subtype_card(Subtype::Dragon)]).called("Dragon creature");
+
+/// "Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle." (CR 701.23, 701.24): cards
+/// that are both, the type read through the source's words (CR 612.2); none, some or all may be found (CR 701.23b), and they enter all
+/// at once, untapped, under the searching player's control. Sarkhan, Dragonsoul and Sarkhan Unbroken print it.
+pub fn put_any_number_of_dragon_creature_cards_onto_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    find_to_battlefield(g, item.controller, item.object, DRAGON_CREATURE_CARDS, false)?;
     Ok(())
 }
 

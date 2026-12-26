@@ -1,14 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, tokens::THRULL, triggers};
 use cantrip_oracle as oracle;
-
-pub static THRULL: CardDef = CardDef {
-    types: TypeSet::of(&[CardType::Creature]),
-    colors: Some(ColorSet(4)),
-    power: Some(0),
-    toughness: Some(1),
-    ..token!(Thrull)
-};
 
 /// "At the beginning of your end step, create a 0/1 black Thrull creature token." (CR 608.2).
 fn create_0_1_black_thrull(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
