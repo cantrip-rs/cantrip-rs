@@ -1,0 +1,50 @@
+# Netherborn Phalanx's transmute {1}{B}{B} (CR 702.53a). With {W}{R}{B} in the pool, three mana but one {B} short, it is refused; on
+# turn 3 two Mox Jet cards and Mox Pearl pay it exactly, and the pool ends empty. Netherborn Phalanx has mana value 6: the search
+# refuses Baneslayer Angel (mana value 5) and Ancestor's Chosen (mana value 7) and finds Nightmare, and both cards are revealed.
+
+[Bot1 Deck]
+Netherborn Phalanx
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Jet
+Island
+Island
+Island
+Baneslayer Angel
+Ancestor's Chosen
+Nightmare
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Netherborn Phalanx.Activate(Ability: Transmute; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Netherborn Phalanx.Activate(Ability: Transmute)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Baneslayer Angel)
+! Bot1.Search(Ancestor's Chosen)
+Bot1.Search(Nightmare)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Nightmare
+Bot1.Graveyard = Netherborn Phalanx
+Bot1.Revealed = Netherborn Phalanx; Nightmare
