@@ -1,0 +1,6 @@
+{
+  "name": "Recoup",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Target sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (Mana cost includes color.)\nFlashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
