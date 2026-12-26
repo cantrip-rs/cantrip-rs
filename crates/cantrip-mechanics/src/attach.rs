@@ -202,6 +202,17 @@ pub fn may_attach_an_equipment_you_control_to(g: &mut dyn Game, player: PlayerId
     Ok(())
 }
 
+/// "Create a [`token`]. You may attach an Equipment you control to it." (CR 111.1, 701.3a): to each token made, should a replacement
+/// make more than one. Nahiri, Heir of the Ancients and Nahiri, the Lithomancer print it.
+pub fn create_a_token_and_may_equip_it(g: &mut dyn Game, item: &StackItem, token: &'static CardDef) -> Result<(), Suspend> {
+    let created = crate::tokens::create(g, item.controller, token, 1)?;
+    g.end_sentence();
+    for token in created {
+        may_attach_an_equipment_you_control_to(g, item.controller, item.object, token)?;
+    }
+    Ok(())
+}
+
 /// "You may attach any number of Equipment you control to `creature`." "Any number" is a choice of Equipment, none included
 /// (CR 701.3a): made as the effect resolves, from the Equipment `player` controls then, and attached one after another. One
 /// that cannot be attached to the creature stays where it is (CR 701.3b). Battlefield Improvisation and Beatrix, Loyal General

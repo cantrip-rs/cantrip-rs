@@ -2161,6 +2161,12 @@ pub fn loot_discarding(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> 
     loot_discarding_or_may(g, player, source, false)
 }
 
+/// `loot_discarding` for "draw a card, then you may discard a card" (CR 608.2d): the card discarded, none for one who declines. Narset
+/// of the Ancient Way's reflexive ability is about that card.
+pub fn loot_maybe_discarding(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
+    loot_discarding_or_may(g, player, source, true)
+}
+
 /// `loot_discarding` for "draw a card, then you may discard a card" when `may` (CR 608.2d): declining is the empty answer to the
 /// up-to-one choice.
 fn loot_discarding_or_may(g: &mut dyn Game, player: PlayerId, source: ObjectId, may: bool) -> Result<Vec<ObjectId>, Suspend> {
