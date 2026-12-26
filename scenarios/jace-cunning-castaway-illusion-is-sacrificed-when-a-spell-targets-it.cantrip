@@ -1,0 +1,58 @@
+# Jace, Cunning Castaway's -2 makes a 2/2 blue Illusion creature token. An ability targeting it (Bonesplitter's equip) does nothing to it;
+# Bot2's Shock triggers "when this token becomes the target of a spell, sacrifice it", which resolves first, with Shock still on the stack
+# (the ruling), and Shock then has no legal target.
+
+[Bot1 Deck]
+Black Lotus x2
+Jace, Cunning Castaway
+Bonesplitter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Cunning Castaway.Cast
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Illusion)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace, Cunning Castaway.Counters.Loyalty = 1
+? Bot1.Battlefield.Illusion Token.Types = Creature
+? Bot1.Battlefield.Illusion Token.Subtypes = Illusion
+? Bot1.Battlefield.Illusion Token.Colors = Blue
+? Bot1.Battlefield.Illusion Token.Power = 2
+? Bot1.Battlefield.Illusion Token.Toughness = 2
+? Bot1.Battlefield.Illusion Token.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Illusion Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Illusion Token
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Illusion Token)
+? Stack = Illusion Token; Shock
+Bot2.Pass
+Bot1.Pass
+? Stack = Shock
+? Bot1.Battlefield.Illusion Token = (absent)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Jace, Cunning Castaway; Bonesplitter; Memnite
+Bot2.Graveyard = Shock
+Stack.Count = 0

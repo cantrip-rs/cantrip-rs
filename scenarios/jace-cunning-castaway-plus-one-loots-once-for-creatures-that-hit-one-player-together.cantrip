@@ -1,0 +1,40 @@
+# Jace, Cunning Castaway's +1 trigger is "one or more creatures": two Memnites dealing combat damage to Bot2 at once make Bot1 draw a card,
+# then discard one, once. On turn 5, without a new +1, the same attack does nothing (this turn only).
+
+[Bot1 Deck]
+Black Lotus
+Jace, Cunning Castaway
+Memnite x2
+Mountain x3
+Swamp
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Cunning Castaway.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Whenever one or more)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace, Cunning Castaway.Counters.Loyalty = 4
+? Bot1.Hand.Count = 4
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Choose(Mountain)
+? Bot1.Hand = Mountain; Mountain; Swamp; Plains
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Mountain; Black Lotus

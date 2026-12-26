@@ -1,0 +1,38 @@
+# The ruling for Jace, Cunning Castaway's +1: it triggers for each player dealt combat damage. One Memnite hits Bot2 and one Bot3, so Bot1
+# draws and discards twice; an opponent's creature hitting Bot1 on a later turn does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Jace, Cunning Castaway
+Memnite x2
+Mountain x4
+Swamp
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Cunning Castaway.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Jace, Cunning Castaway.Activate(Ability: Whenever one or more)
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+[T4 Bot1.CombatDamage]
+Bot1.Choose(Mountain)
+? Stack.Count = 1
+Bot1.Choose(Mountain)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mountain; Mountain; Black Lotus
+Bot2.Life = 19
+Bot3.Life = 19
