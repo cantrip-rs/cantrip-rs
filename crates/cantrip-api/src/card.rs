@@ -3190,6 +3190,11 @@ pub enum LastingRuleKind {
     /// `Duration::DuringNextUntapStepOf` waits for its untap step. Willie Lumpkin, Postman's "that player can't attack you or
     /// permanents you control during their next turn".
     CantAttackYouOrPermanentsYouControl,
+    /// "Can't attack [planeswalkers of this type] you control" (CR 508.1c): the permanents with this subtype that the player the
+    /// effect's words named (its "you", the rule's `about`) controls, read under their current controller and types as attackers are
+    /// declared - never the player, nor anything else they control. The type is a word of the text that made the rule (CR 612.2).
+    /// Jace, Multiverse Architect's "creatures they control can't attack Jaces you control this turn".
+    CantAttackYourPermanentsOfType(Subtype),
     /// "You may activate loyalty abilities of [this permanent] twice this turn rather than only once" (CR 606.3): the permanents
     /// the rule takes in, a planeswalker or not, as `EffectKind::LoyaltyTwice` says of every planeswalker a player controls. It
     /// is twice, however many effects say so, with either. Kaito, Dancing Shadow, of itself.

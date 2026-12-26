@@ -1425,6 +1425,8 @@ fn owner_it_cant_attack(q: &dyn Query, creature: ObjectId) -> Option<Target> {
 pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures: &[ObjectId], targets: &[Target]) -> Vec<(ObjectId, Target)> {
     let mut barred = Vec::new();
     for e in &q.state().effects {
+        // The one permanent type a rule speaks of, when it speaks of that alone and not of the player (`CantAttackYourPermanentsOfType`).
+        let mut only = None;
         let (player, planeswalkers, battles) = match e.kind {
             EffectKind::CantAttackPlayer { player, planeswalkers, battles } => (player, planeswalkers, battles),
             EffectKind::LastingRule { card, index, about: Target::Player(player), .. } => match cards.get(card).lasting_rules.get(index as usize).map(|r| r.rule) {
@@ -1435,6 +1437,10 @@ pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures
                 Some(LastingRuleKind::CantAttackYouOrPermanentsYouControl) => {
                     if matches!(e.duration, Duration::EndOfNextTurnOf(_)) { continue }
                     (player, true, true)
+                }
+                Some(LastingRuleKind::CantAttackYourPermanentsOfType(subtype)) => {
+                    only = Some(WithWords::effect(q, &e).words(e.source).subtype(subtype));
+                    (player, false, false)
                 }
                 _ => continue,
             },
@@ -1452,7 +1458,8 @@ pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures
             if !applies { continue; }
             for &at in targets {
                 let protected = match at {
-                    Target::Player(p) => p == player,
+                    Target::Player(p) => only.is_none() && p == player,
+                    Target::Object(id) if let Some(subtype) = only => q.controller(id) == player && q.chars(id).has_subtype(subtype),
                     Target::Object(id) => {
                         q.controller(id) == player
                             && (planeswalkers && q.chars(id).is(CardType::Planeswalker) || battles && q.chars(id).is(CardType::Battle))

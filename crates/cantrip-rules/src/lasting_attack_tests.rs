@@ -45,6 +45,18 @@ static OPEN_PERMANENTS: CardDef = CardDef {
     }],
     ..CardDef::BLANK
 };
+// Jace, Multiverse Architect's rule: the player's permanents of one type, and not the player.
+static OPEN_TYPE: CardDef = CardDef {
+    name: "Lasting Attack Open Set Of A Type",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    lasting_rules: &[LastingRule {
+        text: "Creatures can't attack Jaces you control this turn.",
+        rule: LastingRuleKind::CantAttackYourPermanentsOfType(Subtype::Jace),
+        applies: every_creature,
+    }],
+    ..CardDef::BLANK
+};
+static JACE: CardDef = CardDef { name: "Lasting Attack Jace", types: TypeSet::of(&[CardType::Planeswalker]), subtypes: SubtypeSet::of(&[Subtype::Jace]), loyalty: Some(5), ..CardDef::BLANK };
 // Summon: Yojimbo's rule: attacking the player costs {2} for each creature.
 static TOLL: CardDef = CardDef {
     name: "Lasting Attack Toll",
@@ -63,7 +75,7 @@ fn one_to_attack_you(_: &dyn Query, asker: &Asker, _: ObjectId, target: Target) 
 static STATIC_TOLL: CardDef =
     CardDef { name: "Lasting Attack Static Toll", types: TypeSet::of(&[CardType::Enchantment]), attack_costs: &[one_to_attack_you], ..CardDef::BLANK };
 fn game() -> Game {
-    let cards = Box::leak(Box::new(CardTable::new([&BEAR, &WALKER, &BATTLE, &OPEN, &OPEN_WALKERS, &OPEN_PERMANENTS, &TOLL, &STATIC_TOLL])));
+    let cards = Box::leak(Box::new(CardTable::new([&BEAR, &WALKER, &BATTLE, &OPEN, &OPEN_WALKERS, &OPEN_PERMANENTS, &OPEN_TYPE, &JACE, &TOLL, &STATIC_TOLL])));
     let mut g = Game::new(cards, &Setup { decks: vec![Vec::new(); 3], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -260,6 +272,33 @@ fn open_set_with_permanents_bars_battles_too_and_waits_for_the_next_turn_it_name
     assert_eq!(barred(&g, &[bear], &targets), vec![(bear, targets[0]), (bear, targets[2]), (bear, targets[3])]);
     assert!(!crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[3]]));
     assert!(crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[4]]));
+}
+
+#[test]
+fn open_set_of_a_type_bars_that_players_permanents_of_the_type_alone() {
+    let mut g = game();
+    let source = put(&mut g, &OPEN_TYPE, P0);
+    let bear = put(&mut g, &BEAR, P1);
+    let jace = put(&mut g, &JACE, P0);
+    let walker = put(&mut g, &WALKER, P0);
+    let battle = put(&mut g, &BATTLE, P0);
+    let theirs = put(&mut g, &JACE, P2);
+    let timestamp = g.state.timestamp();
+    let card = g.cards.id_of(&OPEN_TYPE);
+    g.state.effect_push(ContinuousEffect {
+        source,
+        controller: P0,
+        timestamp,
+        affected: source,
+        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(P0), value: 0 },
+        duration: Duration::EndOfTurn,
+        words: Words::NONE,
+    });
+    // CR 508.1c: not the player, nor what else they control, nor another player's permanent of the type.
+    let targets = [Target::Player(P0), Target::Player(P2), Target::Object(jace), Target::Object(walker), Target::Object(battle), Target::Object(theirs)];
+    assert_eq!(barred(&g, &[bear], &targets), vec![(bear, targets[2])]);
+    assert!(!crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[2]]));
+    assert!(crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[0]]));
 }
 
 /// A resolved toll (`LastingRuleKind::AttackingYouCosts`) about `you`, as Summon: Yojimbo's chapter II makes it.
