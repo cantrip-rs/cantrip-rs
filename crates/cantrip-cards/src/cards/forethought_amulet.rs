@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, replacements, triggers};
 use cantrip_oracle as oracle;
 
 /// "At the beginning of your upkeep, sacrifice this artifact unless you pay {3}." (CR 608.2, 701.21a, 118.1).
@@ -24,16 +24,6 @@ fn if_instant_sorcery_source_would_applies(
     false
 }
 
-/// "If an instant or sorcery source would deal 3 or more damage to you, it deals 2 damage to you instead." (CR 604.1).
-fn if_instant_sorcery_source_would_apply(
-    _: &dyn Query,
-    _: &Asker,
-    proposal: &mut Proposal,
-) {
-    let Proposal::Damage(e) = proposal else { return };
-    e.amount = 2;
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -46,7 +36,7 @@ pub static CARD: CardDef = CardDef {
         replacement(
             ReplacementKind::Damage,
             if_instant_sorcery_source_would_applies,
-            if_instant_sorcery_source_would_apply,
+            replacements::it_deals_this_much_damage_instead::<2>,
             "If an instant or sorcery source would deal 3 or more damage to you, it deals 2 damage to you instead.",
         ),
     ],
