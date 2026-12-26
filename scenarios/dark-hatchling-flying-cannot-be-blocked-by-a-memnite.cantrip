@@ -1,0 +1,53 @@
+# Dark Hatchling is a 3/3 flyer (CR 702.9b). Its ETB destroys Bot2's Llanowar Elves, the only nonblack creature then. On turn 5 Bot2's
+# Memnite, which has no flying or reach, cannot block it, so the block is refused and Bot2 takes 3, 20 -> 17.
+
+[Bot1 Deck]
+Black Lotus x2
+Dark Hatchling
+Island x18
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dark Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dark Hatchling > Bot2)
+! Bot2.Block(Memnite > Dark Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot2.Graveyard = Llanowar Elves

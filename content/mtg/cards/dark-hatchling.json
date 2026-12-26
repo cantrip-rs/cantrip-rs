@@ -1,0 +1,11 @@
+{
+  "name": "Dark Hatchling",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, destroy target nonblack creature. It can't be regenerated.",
+  "keywords": [
+    "Flying"
+  ]
+}
