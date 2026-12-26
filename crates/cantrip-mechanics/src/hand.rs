@@ -223,6 +223,13 @@ pub fn look_at_hand_and_discard_chosen(g: &mut dyn Game, item: &StackItem, playe
     Ok(())
 }
 
+/// "Exile all cards from [`player`'s] hand face down" (CR 406.3), exiled with the ability's source (CR 607.2a): all of them together. The
+/// new objects, none for an empty hand. Suppress, Ignorant Bliss, Bottled Cloister and Moonring Mirror print it.
+pub fn exile_hand_face_down(g: &mut dyn Game, item: &StackItem, player: PlayerId) -> Vec<ObjectId> {
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    g.exile_face_down(&hand, Some(g.linked(item)))
+}
+
 /// "Look at target player's hand": Glasses of Urza and Gitaxian Probe.
 /// The ability's controller alone sees the target's current hand.
 pub fn look_at_target_players_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
