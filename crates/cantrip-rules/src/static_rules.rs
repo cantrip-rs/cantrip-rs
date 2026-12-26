@@ -84,6 +84,13 @@ fn sources_where<'a>(
     crate::layers::rule_sources(cx.cards(), cx.s(), kinds, false).into_iter().flat_map(move |id| source_texts(cx, id, has))
 }
 
+/// `sources`, and besides them the emblems with such an ability, which function in the command zone (CR 114.4).
+fn sources_and_emblems<'a>(cx: &'a Cx, kinds: &[RuleList]) -> impl Iterator<Item = RuleText> + 'a {
+    let kinds = RuleList::set(kinds);
+    let has = move |c: CardId| cx.cards().rule_lists[c.0 as usize] & kinds != 0;
+    crate::layers::rule_sources(cx.cards(), cx.s(), kinds, true).into_iter().flat_map(move |id| source_texts(cx, id, has))
+}
+
 /// The definitions of the permanent `id` with a static ability of this kind, as `sources` gives them for one permanent on
 /// the battlefield.
 fn source_texts<'a>(
@@ -421,8 +428,8 @@ pub fn cast_barred(cx: &Cx, player: PlayerId) -> CastBarred {
 }
 
 /// What forbids one player to cast spells with certain qualities now (CR 101.2, 601.3), whatever zone they are cast from:
-/// the static abilities of permanents on the battlefield that do (`CardDef::spell_rules`: Gaddock Teeg, Deafening Silence),
-/// with their controllers; the resolved rules that do (`LastingRuleKind::CantBeCast`: Ranger-Captain of Eos), whose sources
+/// the static abilities of permanents on the battlefield that do (`CardDef::spell_rules`: Gaddock Teeg, Deafening Silence), and
+/// of emblems (CR 114.4: Narset Transcendent's), with their controllers; the resolved rules that do (`LastingRuleKind::CantBeCast`: Ranger-Captain of Eos), whose sources
 /// may be gone (CR 611.2a); and the rule of the game that a player can't cast a legendary instant or sorcery spell unless
 /// they control a legendary creature or a legendary planeswalker (CR 205.4e), which forbids nothing to a player who does.
 /// Empty, so unallocated, in a game where the player controls a legend and nothing else forbids.
@@ -459,7 +466,7 @@ pub fn spell_bans(cx: &Cx, player: PlayerId) -> SpellBans {
             chars.supertypes.legendary && (chars.is(CardType::Creature) || chars.is(CardType::Planeswalker))
         }
     });
-    let forbidders: Vec<_> = sources(cx, &[RuleList::SpellRules]).collect();
+    let forbidders: Vec<_> = sources_and_emblems(cx, &[RuleList::SpellRules]).collect();
     let lasting: Vec<_> = lasting_rules_binding(cx, cx.cards(), player, LastingRuleKind::CantBeCast).cloned().collect();
     let everywhere = legendless && forbidders.is_empty() && lasting.is_empty() && crate::layers::statics_everywhere(cx.cards(), cx.s());
     SpellBans { forbidders, lasting, legendless, everywhere }

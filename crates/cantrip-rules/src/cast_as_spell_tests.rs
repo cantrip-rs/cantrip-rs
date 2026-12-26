@@ -131,6 +131,13 @@ static GENEROSITY: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// An emblem with "Bears can't be cast": no card types (CR 114.3).
+static EMBLEM: CardDef = CardDef { name: "Cast As Spell Test Emblem", has_cost: false, spell_rules: &[no_bears], ..CardDef::BLANK };
+
+fn no_bears(q: &dyn Query, asker: &Asker, caster: PlayerId, spell: ObjectId) -> bool {
+    caster == asker.controller || q.chars(spell).power != Some(2)
+}
+
 /// A game with the bear in your hand and `permanents` of yours on the battlefield, in a main phase of `active`'s with you
 /// holding priority.
 fn game(permanents: &[&'static CardDef], active: PlayerId) -> (Game, ObjectId) {
@@ -140,7 +147,7 @@ fn game(permanents: &[&'static CardDef], active: PlayerId) -> (Game, ObjectId) {
 /// `game` with `hand` in your hand for the bear.
 fn game_with(hand: &'static CardDef, permanents: &[&'static CardDef], active: PlayerId) -> (Game, ObjectId) {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
-        &BANNER, &FLASHER, &WARDEN, &BEAR, &CUB, &FREEDOM, &HORN, &CASTER, &LOW_WARDEN, &ROLLER, &MOUNTAIN, &GENEROSITY,
+        &BANNER, &FLASHER, &WARDEN, &BEAR, &CUB, &FREEDOM, &HORN, &CASTER, &LOW_WARDEN, &ROLLER, &MOUNTAIN, &GENEROSITY, &EMBLEM,
     ])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let put = |game: &mut Game, def: &'static CardDef, zone: Zone| {
@@ -207,6 +214,20 @@ fn a_ban_on_spells_reads_the_spell_the_card_would_be() {
     assert!(!offered(&[&WARDEN, &BANNER], YOU), "a Spirit as your spell, so banned");
     assert!(castable_during_resolution(&[&WARDEN]));
     assert!(!castable_during_resolution(&[&WARDEN, &BANNER]));
+}
+
+/// CR 114.4, 601.3: an emblem's "can't cast" functions in the command zone, for the player it names - with priority and as an
+/// effect would cast the spell.
+#[test]
+fn an_emblem_bans_spells_from_the_command_zone() {
+    let allowed = |owner: PlayerId| {
+        let (mut game, bear) = game(&[], YOU);
+        let emblem = game.cards.id_of(&EMBLEM);
+        cantrip_api::Game::create_emblem(&mut cx(&mut game), emblem, owner).expect("an emblem for a player in the game");
+        payable_options(&mut cx(&mut game), YOU).iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(bear))
+    };
+    assert!(allowed(YOU), "your own emblem binds your opponents");
+    assert!(!allowed(PlayerId(1)), "your opponent's binds you");
 }
 
 /// Whether you are offered to cast the cub, which costs {1}, with no mana, in your main phase.
