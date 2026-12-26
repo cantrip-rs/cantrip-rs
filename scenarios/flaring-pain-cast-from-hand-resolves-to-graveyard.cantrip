@@ -1,0 +1,39 @@
+# Flaring Pain, {1}{R}: on turn 2 Bot2's Lightning Bolt at Bot1 is answered by Flaring Pain cast from hand (Mox Ruby's red, Island for the generic),
+# on top of Healing Salve's shield of 3 on Bot1. Flaring Pain resolves first, so damage can't be prevented this turn (CR 615.12): the shield does
+# not stop the Bolt, Bot1 goes from 20 to 17, and both spells go to Bot1's graveyard.
+
+[Bot1 Deck]
+Healing Salve
+Flaring Pain
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Prevent the next 3 damage)
+Bot1.Target(Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flaring Pain.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard.Count = 2

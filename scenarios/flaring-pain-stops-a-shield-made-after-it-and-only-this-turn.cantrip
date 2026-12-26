@@ -1,0 +1,61 @@
+# Flaring Pain, {1}{R}: it resolves first on turn 1, and Healing Salve can still be cast then, but its shield prevents nothing (CR 615.12,
+# its ruling of 2004-10-04): Bot1's own Lightning Bolt takes it to 17. On turn 2 "this turn" is over, and Bot2's Healing Salve prevents all
+# 3 of its own Bolt's damage.
+
+[Bot1 Deck]
+Flaring Pain
+Healing Salve
+Lightning Bolt
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Healing Salve
+Lightning Bolt
+Mountain
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Flaring Pain.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Flaring Pain
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Prevent the next 3 damage)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard.Count = 2

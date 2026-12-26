@@ -1,0 +1,28 @@
+# Flaring Pain, {1}{R}: on turn 3 Bot1 has only two Islands (two blue, no red), so the cast is refused (CR 601.2f-h) and the
+# spell never reaches the stack or the graveyard.
+
+[Bot1 Deck]
+Flaring Pain
+Mountain x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Flaring Pain.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
