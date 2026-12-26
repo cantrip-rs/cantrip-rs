@@ -1,0 +1,56 @@
+# Invigorating Hot Spring: "Modified creatures you control have haste." Only creatures count (CR 604.1, 613.1f): the Hot Spring itself is a
+# modified noncreature that its controller controls, so it has no haste; and Bot2's Memnite, equipped with Bot2's Bonesplitter (a
+# modification Bot2 controls), gets no haste from Bot1's Hot Spring, which only gives haste to creatures its own controller controls.
+
+[Bot1 Deck]
+Invigorating Hot Spring
+Mountain
+Mox Ruby
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Bonesplitter
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invigorating Hot Spring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Invigorating Hot Spring.Keywords = (absent)
+Bot2.Battlefield.Bonesplitter.AttachedTo = Memnite
+Bot2.Battlefield.Memnite.Keywords = (absent)

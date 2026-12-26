@@ -1,0 +1,55 @@
+# Invigorating Hot Spring: "Activate only as a sorcery and only once each turn" (CR 602.2, 602.5b). On turn 3 the first activation
+# moves a counter onto Grizzly Bears; a second activation the same turn is refused, so the Hot Spring keeps three counters (4 - 1)
+# and the Bears has one.
+
+[Bot1 Deck]
+Invigorating Hot Spring
+Mountain
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invigorating Hot Spring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Invigorating Hot Spring.Counters.PlusOnePlusOne = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Invigorating Hot Spring.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Invigorating Hot Spring.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Invigorating Hot Spring.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,57 @@
+# Invigorating Hot Spring: "This enchantment enters with four +1/+1 counters on it" (CR 614.1c, 122.6) and "Remove a +1/+1 counter from
+# this enchantment: Put a +1/+1 counter on target creature you control. Activate only as a sorcery and only once each turn." (CR 602.2, 122.1.)
+# Turn 1 Mox Ruby, Mox Emerald and Mountain pay {1}{R}{G}; the Hot Spring enters with four counters. Turn 3 Grizzly Bears is cast for {1}{G}
+# and the Hot Spring removes one counter to put it on the Bears: the Hot Spring has 3 and the Bears is 3/3.
+
+[Bot1 Deck]
+Invigorating Hot Spring
+Mountain
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invigorating Hot Spring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Invigorating Hot Spring.Counters.PlusOnePlusOne = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Invigorating Hot Spring.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Invigorating Hot Spring.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+
+[Expect]
+Bot1.Battlefield.Invigorating Hot Spring.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Invigorating Hot Spring",
+  "manaCost": "{1}{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "This enchantment enters with four +1/+1 counters on it.\nModified creatures you control have haste. (Equipment, Auras you control, and counters are modifications.)\nRemove a +1/+1 counter from this enchantment: Put a +1/+1 counter on target creature you control. Activate only as a sorcery and only once each turn."
+}
