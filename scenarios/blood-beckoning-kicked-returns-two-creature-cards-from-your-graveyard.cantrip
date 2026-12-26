@@ -1,0 +1,45 @@
+# Blood Beckoning cast with its kicker {3}, four mana in all. Two Careful Studies have put three creature cards and an Island
+# into Bot1's graveyard. Kicked, the spell takes exactly two creature cards: one alone, the same card twice, the Island, and
+# all three are refused. Both return to hand and the Memnite stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x2
+Mox Jet
+Careful Study x2
+Blood Beckoning
+Ornithopter
+Phyrexian Walker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Ornithopter; Phyrexian Walker)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Memnite; Island)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Beckoning.Cast(Kicked: 1)
+! Bot1.Target(Bot1.Graveyard.Ornithopter)
+! Bot1.Target(Bot1.Graveyard.Ornithopter; Bot1.Graveyard.Ornithopter)
+! Bot1.Target(Bot1.Graveyard.Island)
+! Bot1.Target(Bot1.Graveyard.Ornithopter; Bot1.Graveyard.Phyrexian Walker; Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Ornithopter; Bot1.Graveyard.Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Ornithopter; Phyrexian Walker
+Bot1.Graveyard = Blood Beckoning; Black Lotus; Careful Study; Island; Memnite; Careful Study

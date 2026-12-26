@@ -1,0 +1,45 @@
+# Blood Beckoning with the four mana for its kicker {3}, but one creature card in Bot1's graveyard; the other one lies in
+# Bot2's. A kicked cast needs two targets (CR 601.2c), so it is taken back: nothing is on the stack and the four mana are
+# still there. Unkicked, Bot2's Memnite and Bot1's Island are refused and the Phyrexian Walker returns.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Careful Study
+Blood Beckoning
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Island; Phyrexian Walker)
+[T2 Bot2.Main1]
+Bot2.Discard(Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Beckoning.Cast(Kicked: 1)
+? Stack.Count = 0
+? Bot1.Mana = {B}{B}{B}{B}
+Bot1.Hand.Blood Beckoning.Cast
+! Bot1.Target(Bot2.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Island)
+Bot1.Target(Bot1.Graveyard.Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana = {B}{B}{B}
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Phyrexian Walker.Power = 0
+Bot1.Graveyard = Blood Beckoning; Black Lotus; Careful Study; Island
+Bot2.Graveyard = Memnite
