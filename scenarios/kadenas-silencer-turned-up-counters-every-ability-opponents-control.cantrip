@@ -1,0 +1,66 @@
+# Kadena's Silencer turned face up counters all abilities Bot2 controls on the stack - Bottle Gnomes' and Prodigal
+# Sorcerer's - and not Bot1's own Bottle Gnomes' ability nor Bot2's Shock, a spell. Turned up for its megamorph cost it
+# is a 3/2.
+
+[Bot1 Deck]
+Black Lotus
+Kadena's Silencer
+Mox Sapphire
+Island
+Bottle Gnomes
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Bottle Gnomes
+Mountain
+Black Lotus
+Prodigal Sorcerer
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Kadena's Silencer.Cast(Ability: Megamorph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Bottle Gnomes.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bottle Gnomes.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Bottle Gnomes.Activate
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Bottle Gnomes.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Stack.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 23
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.Kadena's Silencer.Power = 3
