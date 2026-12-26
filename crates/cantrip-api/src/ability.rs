@@ -677,6 +677,12 @@ pub const fn chapter(n: u8, effect: Effect, text: &'static str) -> AbilityDef {
     AbilityDef::Triggered(TriggeredDef { text, chapter: n, effect, ..TriggeredDef::BLANK })
 }
 
+/// A Saga's modal chapter ability (CR 700.2, 715.2): `chapter`, with its modes chosen as it is put on the stack (CR 603.3c). Life of
+/// Toshiro Umezawa.
+pub const fn modal_chapter(n: u8, modes: &'static ModalDef, text: &'static str) -> AbilityDef {
+    AbilityDef::Triggered(TriggeredDef { text, chapter: n, modal: Some(modes), ..TriggeredDef::BLANK })
+}
+
 /// A Saga's final chapter number (CR 715.2d): the greatest among the chapter abilities in `abilities`, 0 with none.
 pub fn final_chapter<'a>(abilities: impl Iterator<Item = &'a AbilityDef>) -> u8 {
     abilities
