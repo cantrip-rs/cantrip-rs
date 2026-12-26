@@ -1,0 +1,52 @@
+# "If the chosen creature has {X} in its mana cost, that X is considered to be 0. The value of X in Altered Ego's last
+# ability will be whatever value was chosen for X while casting Altered Ego" (the ruling). Cast with X 2, it enters as a
+# copy of Walking Ballista with the two +1/+1 counters of its own exception and none from the Ballista's ability. It has the
+# copied ability too.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Walking Ballista
+Altered Ego
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Altered Ego.Cast(X: 2)
+Bot1.Accept
+[Bot1.Main2]
+? Bot1.Battlefield.Walking Ballista#1.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Walking Ballista#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Walking Ballista#2.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 19
+Bot1.Battlefield.Walking Ballista#2.Counters.PlusOnePlusOne = 1
