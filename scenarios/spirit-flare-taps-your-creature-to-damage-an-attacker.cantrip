@@ -1,0 +1,90 @@
+# Bot2 attacks with Hill Giant and Savannah Lions. Spirit Flare ({3}{W}) taps Bot1's Air Elemental (power 4) and it deals
+# 4 to the Giant; Bot2's Shield Sphere stays home and can't be the second target. The flashback, {1}{W} and 3 life, can't
+# tap the Elemental again: it taps Grizzly Bears for 2 to the Lions.
+
+[Variant]
+Bot1: hand 12; maximum 20
+Bot2: hand 8
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Air Elemental
+Grizzly Bears
+Spirit Flare
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Hill Giant
+Savannah Lions
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Air Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Hill Giant > Bot1; Savannah Lions > Bot1)
+[T4 Bot2.DeclareAttackers]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit Flare.Cast
+! Bot1.Target(Bot2.Battlefield.Shield Sphere)
+Bot1.Target(Bot1.Battlefield.Air Elemental)
+! Bot1.Target(Bot2.Battlefield.Shield Sphere)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Air Elemental.Tapped = true
+? Bot2.Graveyard.Hill Giant.Power = 3
+Bot2.Pass
+Bot1.Graveyard.Spirit Flare.Cast(Ability: Flashback)
+! Bot1.Target(Bot1.Battlefield.Air Elemental)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Shield Sphere)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+? Bot1.Mana =
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Savannah Lions = (absent)
+Exile = Spirit Flare
