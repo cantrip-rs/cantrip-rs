@@ -1,0 +1,68 @@
+# Maelstrom Nexus counts the spells Bot1 cast before it entered: on turn 1 the Moxen, Black Lotus and the Nexus itself came first, so
+# Shock cast afterwards has no cascade (nothing asks, the library stays whole). On turn 4 Bot2's first spell, Savannah Lions, is not
+# Bot1's and gets none either. Bot1's Unsummon is the first spell Bot1 casts that turn, though Bot2 cast one before it: "each
+# turn" is any player's, and it cascades into Memnite.
+
+[Bot1 Deck]
+Maelstrom Nexus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Black Lotus
+Shock
+Unsummon
+Memnite
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x5
+Island
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Maelstrom Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot2.Life = 18
+? Bot1.Library.Count = 12
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+? Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions = (absent)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Exile.Count = 0

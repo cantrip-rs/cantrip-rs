@@ -1,0 +1,74 @@
+# Tifa, Martial Artist with three players: melee counts both opponents attacked, and on turn 4 she hits Bot2 as a 6/6, one short: no
+# trigger. On turn 10 she attacks Bot2 again, with a Giant Growth, and Memnite, 7/7 by two more, attacks Bot3. Both deal combat
+# damage at once: one trigger for each player dealt damage (CR 603.2c). Both resolve in the first combat phase, so two combat phases
+# are added.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Tifa, Martial Artist
+Memnite
+Giant Growth
+Giant Growth
+Giant Growth
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tifa, Martial Artist.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Tifa, Martial Artist > Bot2; Memnite > Bot3)
+[T4 Bot1.CombatDamage]
+? Bot1.Battlefield.Tifa, Martial Artist.Power = 6
+? Bot2.Life = 14
+? Bot3.Life = 19
+? Stack.Count = 0
+[T4 Bot1.EndCombat]
+? Bot1.Battlefield.Tifa, Martial Artist.Tapped = true
+[T10 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Attack(Tifa, Martial Artist > Bot2; Memnite > Bot3)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Tifa, Martial Artist)
+[T10 Bot1.CombatDamage]
+Bot1.Triggers(Tifa, Martial Artist; Tifa, Martial Artist)
+? Bot2.Life = 5
+? Bot3.Life = 12
+? Stack.Count = 2
+[T10 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = BeginCombat
+[T10 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = BeginCombat
+[T10 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = Main2
+
+[Expect]
+Turn = 10

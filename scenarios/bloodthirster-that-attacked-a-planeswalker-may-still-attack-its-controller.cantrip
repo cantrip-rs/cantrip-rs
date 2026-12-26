@@ -1,0 +1,67 @@
+# Bloodthirster attacks Bot2's Karn on turn 3: it attacked no player, and its damage triggers nothing. Relentless Assault untaps it
+# and adds a combat phase, in which it may attack Bot2. Memnite can't block a creature with flying, Ornithopter can, and 4 damage
+# tramples over it.
+
+[Bot1 Deck]
+Bloodthirster
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Relentless Assault
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Island
+Karn, Scion of Urza
+Memnite
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bloodthirster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Bloodthirster > Bot2.Battlefield.Karn, Scion of Urza)
+Bot2.Block()
+[T3 Bot1.EndCombat]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+? Bot2.Battlefield.Karn, Scion of Urza = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Relentless Assault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Bloodthirster > Bot2)
+! Bot2.Block(Memnite > Bloodthirster)
+Bot2.Block(Ornithopter > Bloodthirster)
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Bloodthirster.Tapped = false

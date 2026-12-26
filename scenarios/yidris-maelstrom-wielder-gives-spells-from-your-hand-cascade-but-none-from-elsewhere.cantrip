@@ -1,0 +1,87 @@
+# Yidris deals 5 combat damage to Bot2 on turn 3: "as you cast spells from your hand this turn, they gain cascade". After combat
+# Faithless Looting from the hand has it, and finds Memnite, which is cast from exile and has none. Flashed back from the graveyard,
+# the Looting has none (and is exiled). Llanowar Elves from the hand have it, the second such spell. Shock cast from the hand on turn
+# 5, before Yidris attacks again, has none.
+
+[Bot1 Deck]
+Yidris, Maelstrom Wielder
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Faithless Looting
+Llanowar Elves
+Mountain
+Island
+Memnite
+Swamp
+Swamp
+Swamp
+Swamp
+Island
+Ornithopter
+Shock
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Yidris, Maelstrom Wielder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Yidris, Maelstrom Wielder > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Swamp)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Swamp)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Exile = Faithless Looting

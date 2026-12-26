@@ -30,11 +30,16 @@ fn of_the_power_named(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool
     q.chars(id).is(CardType::Creature) && q.chars(id).power == Some(q.replacement_value() as i32)
 }
 
+fn the_named(_: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
+    about == Target::Object(id)
+}
+
 const CANT_BLOCK: u8 = 0;
 const MUST_ATTACK: u8 = 1;
 const DOESNT_UNTAP: u8 = 2;
 const CANT_BE_BLOCKED: u8 = 3;
 const POWER_X_CANT_BLOCK: u8 = 4;
+const ONLY_THE_NAMED: u8 = 5;
 
 static RULES: CardDef = CardDef {
     name: "Lasting Rule Test Rules",
@@ -49,6 +54,7 @@ static RULES: CardDef = CardDef {
         },
         LastingRule { text: "Creatures without flying can't be blocked this turn.", rule: LastingRuleKind::CantBeBlocked, applies: without_flying },
         LastingRule { text: "Each creature with power X can't block this turn.", rule: LastingRuleKind::CantBlock, applies: of_the_power_named },
+        LastingRule { text: "Only the chosen creatures can attack during that combat phase.", rule: LastingRuleKind::OnlyTheNamedCanAttack, applies: the_named },
     ],
     ..CardDef::BLANK
 };
@@ -405,4 +411,66 @@ fn a_rule_about_an_open_set_keeps_the_x_its_words_fixed() {
         let taken_in = g.state.effects.iter().any(|e| g.lasting_rule_applies(e, bear));
         assert_eq!(taken_in, barred, "{values:?}");
     }
+}
+
+/// The id of a combat phase added to the turn, which has not begun (`Turn::phase_id`), and of the turn's own, which `combat` plays.
+const ADDED: u32 = 7;
+const THE_TURNS_OWN: u32 = 0;
+
+fn eligible(attackers: &Request) -> Vec<ObjectId> {
+    let RequestKind::DeclareAttackers { eligible, .. } = &attackers.kind else { unreachable!() };
+    eligible.clone()
+}
+
+/// "Attacks that combat if able" (CR 508.1d, 611.2a; Illusionist's Gambit): required in the combat phase the rule is about, and in
+/// no phase before it.
+#[test]
+fn a_requirement_about_an_added_combat_phase_waits_for_it() {
+    for (phase, required) in [(ADDED, 0), (THE_TURNS_OWN, 1)] {
+        let mut g = game();
+        permanent(&mut g, &BEAR, P0);
+        rule(&mut g, MUST_ATTACK, Target::None, Duration::DuringCombatPhase(phase));
+        let (attackers, _) = combat(&mut g, |r| {
+            let RequestKind::DeclareAttackers { requirements, .. } = &r.kind else { unreachable!() };
+            requirements.suggested.clone()
+        });
+        let RequestKind::DeclareAttackers { requirements, .. } = &attackers.kind else { unreachable!() };
+        assert_eq!(requirements.required.len(), required, "phase {phase}");
+    }
+}
+
+/// "Only the chosen creatures can attack during that combat phase" (CR 508.1c; Last Night Together): what one spell named is one
+/// restriction, so either of two may attack, and no other creature may, one that arrives later included. One of them gone, the
+/// rest is as barred as before. Before that phase it says nothing. A second spell's words are a restriction beside it: only what
+/// both name may attack.
+#[test]
+fn only_the_creatures_one_spell_named_can_attack_in_the_phase_it_is_about() {
+    let named = |g: &mut Game, creatures: &[ObjectId], phase| {
+        rule(g, ONLY_THE_NAMED, Target::Object(creatures[0]), Duration::DuringCombatPhase(phase));
+        let first = *g.state.effects.iter().last().expect("the rule");
+        for &creature in &creatures[1..] {
+            let EffectKind::LastingRule { card, index, value, .. } = first.kind else { unreachable!() };
+            g.state.effect_push(ContinuousEffect { kind: EffectKind::LastingRule { card, index, about: Target::Object(creature), value }, ..first });
+        }
+    };
+    let can = |phase, second: bool, one_leaves: bool| {
+        let mut g = game();
+        let [a, b, c] = [(); 3].map(|()| permanent(&mut g, &BEAR, P0));
+        named(&mut g, &[a, b], phase);
+        if second {
+            named(&mut g, &[b, c], phase);
+        }
+        let late = permanent(&mut g, &BEAR, P0);
+        if one_leaves {
+            let mut cx = Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+            cantrip_api::Game::exile_all(&mut cx, &[a]);
+        }
+        let (attackers, _) = combat(&mut g, |_| Vec::new());
+        let all = [a, b, c, late];
+        eligible(&attackers).iter().map(|id| all.iter().position(|x| x == id).expect("a Bear")).collect::<Vec<_>>()
+    };
+    assert_eq!(can(THE_TURNS_OWN, false, false), [0, 1]);
+    assert_eq!(can(THE_TURNS_OWN, false, true), [1]);
+    assert_eq!(can(THE_TURNS_OWN, true, false), [1]);
+    assert_eq!(can(ADDED, false, false), [0, 1, 2, 3]);
 }

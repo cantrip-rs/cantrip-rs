@@ -1,0 +1,54 @@
+# Tifa, Martial Artist attacks Bot2: melee (CR 702.121a) makes her 5/5 and Mutagenic Growth 7/7, just enough. Her damage triggers her:
+# she and Memnite untap and a combat phase is added. There melee makes her 8/8; she hits again, she and Memnite untap again, and no
+# third combat phase follows.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Tifa, Martial Artist
+Memnite
+Mutagenic Growth
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tifa, Martial Artist.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tifa, Martial Artist; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tifa, Martial Artist.Power = 5
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mutagenic Growth.Cast(Bot1.Battlefield.Tifa, Martial Artist)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Tifa, Martial Artist.Power = 7
+? Stack.Count = 1
+Bot1.Attack(Tifa, Martial Artist; Memnite)
+? Bot2.Life = 12
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tifa, Martial Artist.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 3
+Bot2.Life = 3

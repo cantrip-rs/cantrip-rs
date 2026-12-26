@@ -335,3 +335,19 @@ fn the_protected_player_is_the_one_named_as_it_resolved_whoever_controls_the_sou
     let locked = crate::static_rules::lock_attack_costs(&cx(&mut g), &[(bear, targets[0])]);
     assert!(locked.mana == mana("{2}") && locked.source.map(|(source, _)| source) == Some(saga));
 }
+/// "They can't attack you or planeswalkers you control that combat" (CR 611.2a): nothing before that combat phase begins, and all of
+/// it while it is the current one (`Duration::DuringCombatPhase`).
+#[test]
+fn a_restriction_about_an_added_combat_phase_waits_for_it() {
+    let mut g = game();
+    let source = put(&mut g, &OPEN, P0);
+    let bear = put(&mut g, &BEAR, P1);
+    let walker = put(&mut g, &WALKER, P0);
+    let now = g.state.turn.phase_id;
+    let kind = EffectKind::CantAttackPlayer { player: P0, planeswalkers: true, battles: false };
+    cantrip_api::Game::add_effect(&mut cx(&mut g), source, bear, kind, Duration::DuringCombatPhase(now + 1));
+    let targets = [Target::Player(P0), Target::Player(P2), Target::Object(walker)];
+    assert!(barred(&g, &[bear], &targets).is_empty());
+    g.state.update_turn(|t| t.phase_id = now + 1);
+    assert_eq!(barred(&g, &[bear], &targets), vec![(bear, targets[0]), (bear, targets[2])]);
+}

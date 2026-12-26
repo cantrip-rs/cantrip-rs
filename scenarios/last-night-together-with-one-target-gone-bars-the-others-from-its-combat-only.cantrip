@@ -1,0 +1,77 @@
+# Last Night Together on turn 3 on Memnite, tapped by Twiddle, and Bot2's Savannah Lions, which Bot2 returns to its hand in response:
+# Memnite is untapped and gets everything. In the added combat phase only the chosen creatures can attack: Ornithopter can't, Memnite
+# can. In the turn's own combat phase, which follows, Ornithopter may attack too.
+# Three creatures are no legal choice of targets.
+
+[Bot1 Deck]
+Last Night Together
+Black Lotus
+Mox Ruby
+Mox Emerald
+Memnite
+Ornithopter
+Mox Sapphire
+Twiddle
+Island x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Mox Sapphire
+Unsummon
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Last Night Together.Cast
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Savannah Lions; Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Step = Attackers
+! Bot1.Attack(Ornithopter > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 14
+? Bot1.Battlefield.Ornithopter.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Savannah Lions = (absent)

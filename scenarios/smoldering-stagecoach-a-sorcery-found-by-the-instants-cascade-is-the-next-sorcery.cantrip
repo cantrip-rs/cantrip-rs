@@ -1,0 +1,65 @@
+# Smoldering Stagecoach: Lightning Strike, the next instant spell, has cascade and finds Strike It Rich. That is cast too, so it is the
+# next sorcery spell: it has cascade of its own and finds Memnite, a creature spell, which has none.
+
+[Bot1 Deck]
+Smoldering Stagecoach
+Black Lotus
+Mox Ruby
+Mox Pearl
+Isamaru, Hound of Konda
+Lightning Strike
+Mountain
+Island
+Strike It Rich
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smoldering Stagecoach.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Smoldering Stagecoach.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Smoldering Stagecoach > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 17

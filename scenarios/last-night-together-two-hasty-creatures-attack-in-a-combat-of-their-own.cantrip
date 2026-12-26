@@ -1,0 +1,57 @@
+# Last Night Together cast on turn 1 on Memnite and Ornithopter, both new: two +1/+1 counters each, vigilance, indestructible and haste.
+# The added combat phase follows this main phase: they attack, 3 and 2, and stay untapped. The turn's own combat phase comes next, where
+# they attack again. The keywords are gone on turn 2, the counters stay. One creature alone is no legal choice of targets.
+
+[Bot1 Deck]
+Last Night Together
+Black Lotus
+Mox Ruby
+Mox Emerald
+Memnite
+Ornithopter
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Last Night Together.Cast
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Haste; Indestructible; Vigilance
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T1 Bot1.EndCombat]
+? Bot2.Life = 15
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T1 Bot1.EndCombat]
+? Bot2.Life = 10
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,73 @@
+# Éomer, Marshal of Rohan attacks with Isamaru and Memnite. Bolts on Memnite (attacking, not legendary) trigger nothing, one on
+# Isamaru (legendary, attacking) does. In the additional combat Rograkh attacks too and is Bolted: the ability already triggered this
+# turn, so Éomer stays tapped and no third combat follows.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Isamaru, Hound of Konda
+Rograkh, Son of Rohgahh
+Éomer, Marshal of Rohan
+Memnite
+Island x13
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Éomer, Marshal of Rohan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Éomer, Marshal of Rohan; Isamaru, Hound of Konda; Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Éomer, Marshal of Rohan.Tapped = false
+Bot1.Attack(Éomer, Marshal of Rohan; Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rograkh, Son of Rohgahh)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Rograkh, Son of Rohgahh = (absent)
+? Stack.Count = 0
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 3
+Bot2.Life = 12
+Bot1.Battlefield.Éomer, Marshal of Rohan.Tapped = true

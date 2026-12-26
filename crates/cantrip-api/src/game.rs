@@ -2207,6 +2207,16 @@ pub trait Game: Query {
         let kind = EffectKind::SpellAlternative { card: item.ability.card, index, player, words: self.words(item.object) };
         self.add_player_effect(item.controller, item.object, kind, Duration::EndOfTurn);
     }
+    /// "The next [kind of] spell you cast this turn has [ability]", "as you cast [such] spells this turn, they gain [ability]" (CR
+    /// 611.2a, 611.2f), made by the resolving spell or ability `item`: the `index`th of the `lasting_spell_gains` of its card (the
+    /// face that is up, for a permanent's ability) gives such spells of `item`'s controller, "you" (CR 109.5), the ability as they
+    /// are cast, until the turn ends (CR 514.2) or, where it says "next", until the first of them is cast, whether or not the
+    /// source stays on the battlefield. Which spells it is for is read through the words of `item`'s text as it resolves (CR
+    /// 612.1, 608.2h), which the effect keeps. Dark Apostle, Sloppity Bilepiper, Smoldering Stagecoach, Yidris.
+    fn spells_gain_this_turn(&mut self, item: &StackItem, index: u8) {
+        let kind = EffectKind::SpellGain { card: item.ability.card, index, player: item.controller, words: self.words(item.object) };
+        self.add_player_effect(item.controller, item.object, kind, Duration::EndOfTurn);
+    }
     /// "For one spell this turn, you may spend mana as though it were mana of any [type or color] to pay that spell's mana cost"
     /// (CR 609.4b, 611.2a), made by the resolving spell or ability `item`: the `index`th of the `mana_cost_spend_rules` of its
     /// card (the face that is up, for a permanent's ability) lets `item`'s controller, "you" (CR 109.5), pay the mana cost's

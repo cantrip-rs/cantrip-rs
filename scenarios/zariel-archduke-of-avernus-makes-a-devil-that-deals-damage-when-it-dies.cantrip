@@ -1,0 +1,40 @@
+# Zariel's 0 makes a 1/1 red Devil at no loyalty. Shocked by Bot1, it deals 1 damage to any target as it dies: here to Bot2.
+
+[Bot1 Deck]
+Zariel, Archduke of Avernus
+Black Lotus
+Mox Ruby
+Mountain
+Shock
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zariel, Archduke of Avernus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Zariel, Archduke of Avernus.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devil Token.Power = 1
+? Bot1.Battlefield.Devil Token.Toughness = 1
+? Bot1.Battlefield.Devil Token.Colors = Red
+? Bot1.Battlefield.Zariel, Archduke of Avernus.Counters.Loyalty = 4
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Devil Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Devil Token = (absent)

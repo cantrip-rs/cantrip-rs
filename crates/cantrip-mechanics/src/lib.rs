@@ -1333,7 +1333,7 @@ pub fn cast_from_your_graveyard(q: &dyn Query, spell: ObjectId, player: PlayerId
 /// `player`'s hand only if `player` owns the spell: one cast from an opponent's hand (Sen Triplets), or one whose control has
 /// changed since (Commandeer), was not cast from its controller's hand. Rebound's own check is the core's (CR 702.88a).
 /// Transpose, Apex of Power and Approach of the Second Sun ask it; Baron Helmut Zemo and `triggers::you_cast_an_instant_or_sorcery_from_your_hand`
-/// ask it of a spell as it is cast, and Twinned Vision ("wasn't cast from your hand") as it resolves.
+/// ask it of a spell as it is cast, Yidris, Maelstrom Wielder of the spells it gives cascade, and Twinned Vision ("wasn't cast from your hand") as it resolves.
 pub fn cast_from_your_hand(q: &dyn Query, spell: ObjectId, player: PlayerId) -> bool {
     obj_cast_from_your_hand(q.obj(spell), player)
 }

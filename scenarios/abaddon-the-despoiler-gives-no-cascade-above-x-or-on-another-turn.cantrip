@@ -1,0 +1,81 @@
+# Abaddon the Despoiler: no cascade for a spell above X, for one cast on another turn, or for life Bot1 itself lost. On turn 3 Bot1
+# has paid 2 life for Gitaxian Probe, which is no opponent's loss, and Fanatical Firebrand (mana value 1) has none with X at 0. Its
+# ping makes X 1, one short of Smuggler's Copter: nothing asks. On turn 6, Bot2's, the first Shock makes X 2 and the second (mana
+# value 1) has none, since it is not Bot1's turn. On turn 5 Abaddon tramples over Bot2's Memnite for 4. Bot1's Memnite waits below
+# the top of the library throughout.
+
+[Bot1 Deck]
+Abaddon the Despoiler
+Black Lotus
+Mox Jet
+Mox Ruby
+Gitaxian Probe
+Fanatical Firebrand
+Smuggler's Copter
+Mountain
+Shock
+Shock
+Island
+Memnite
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Abaddon the Despoiler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gitaxian Probe.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Battlefield.Fanatical Firebrand.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Smuggler's Copter.ManaValue = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Abaddon the Despoiler > Bot2)
+Bot2.Block(Memnite > Abaddon the Despoiler)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot2.Life = 11
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Exile.Count = 0

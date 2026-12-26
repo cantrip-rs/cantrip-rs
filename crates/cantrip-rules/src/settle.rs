@@ -2321,13 +2321,17 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
             // Sun and Moon). One put into a hidden zone unrevealed (Library of Leng) has its characteristics, its abilities
             // among them, undefined (CR 701.9c, 109.3), so nothing of its own triggers (`Event::Discarded::undefined`).
             // A spell may also be given such an ability by a static ability (Thrumming Stone's ripple, CR 613.1f), which only
-            // a game that has had static abilities in play can have done. And the layers give suspend's two abilities, which
+            // a game that has had static abilities in play can have done. Or by an effect on the spell (Sloppity
+            // Bilepiper's cascade, `permissions::give_spell_gains`), or by a static ability of the spell itself (Bloodbraid
+            // Marauder's), which no permanent brings into play. And the layers give suspend's two abilities, which
             // function in exile (CR 702.62a), to any object that has suspend, printed or gained (Delay, Epochrasite): they
             // trigger only from a card in exile that has a time counter (the upkeep one's "if this card is suspended", CR
             // 702.62b) or that this event took its last one from, so those are the cards in exile looked at for them, for the
             // events they listen for (a step beginning, counters).
             let cards = cx.cards();
-            let granted = mask.intersects(EventMask::SPELL_CAST) && cx.s().statics_seen;
+            let cast = mask.intersects(EventMask::SPELL_CAST);
+            let granted = cast && (cx.s().statics_seen || cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::AddAbility(_))));
+            let gives_itself = |obj: &Obj| cards.texts(cx.s(), obj).any(|c| cards.get(c).statics.iter().any(|s| s.own && s.layer == Layer::Ability));
             let suspend_listens = mask.intersects(EventMask(EventMask::STEP_BEGAN.0 | EventMask::COUNTERS.0));
             let timed = |id: ObjectId, obj: &Obj| {
                 suspend_listens
@@ -2344,7 +2348,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                     let obj = cx.s().obj(id);
                     (!undefined.contains(&id)
                         && (cards.functions_elsewhere[obj.card.0 as usize].contains(obj.zone.kind()) || (obj.zone.is(ZoneKind::Exile) && timed(id, obj))))
-                        || (granted && obj.zone.is(ZoneKind::Stack))
+                        || (cast && obj.zone.is(ZoneKind::Stack) && (granted || gives_itself(obj)))
                 })
                 .collect();
             for id in elsewhere {

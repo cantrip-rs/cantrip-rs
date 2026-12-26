@@ -13,12 +13,13 @@ use cantrip_api::*;
 /// 702.69a gravestorm, 702.78a conspire, 702.85a cascade, 702.144a demonstrate, 702.153a casualty), whose ability text may be the keyword alone.
 const CAST_KEYWORDS: [&str; 8] = ["storm", "replicate", "ripple", "gravestorm", "conspire", "cascade", "demonstrate", "casualty"];
 
-/// A printed keyword, with its parameter if any, rather than the beginning of a card name such as Storm Seeker.
+/// A printed keyword, with its parameter if any or the condition it has the keyword under ("This spell has cascade as long as ...",
+/// Bloodbraid Marauder), rather than the beginning of a card name such as Storm Seeker.
 fn starts_with_cast_keyword(text: &str) -> bool {
     CAST_KEYWORDS.iter().any(|keyword| {
         let Some(rest) = text.strip_prefix(keyword) else { return false };
         let rest = rest.trim_start();
-        rest.is_empty() || rest.starts_with(['.', ','])
+        rest.is_empty() || rest.starts_with(['.', ',']) || rest.starts_with("as long as ")
             || matches!(*keyword, "replicate" | "ripple" | "casualty")
                 && (rest.starts_with(|c: char| c.is_ascii_digit() || matches!(c, '{' | '\u{2014}' | '-'))
                     || rest == "x" || rest.starts_with("x.") || rest.starts_with("x,") || rest.starts_with("x "))
@@ -302,7 +303,8 @@ fn without_reminders(text: &str) -> String {
 }
 
 /// Whether an Oracle text has a keyword whose trigger is its cast, or gives one to spells: "Cascade", "Spells you cast have
-/// ripple 4" (Thrumming Stone), or quoted, "Colorless spells you cast ... have \"Cascade, cascade.\"" (Zhulodok, Void Gorger).
+/// ripple 4" (Thrumming Stone), "as you cast spells ... they gain cascade" (Yidris, Maelstrom Wielder), or quoted, "Colorless
+/// spells you cast ... have \"Cascade, cascade.\"" (Zhulodok, Void Gorger).
 /// Any other quoted ability is one of what the card makes or gives to something that is not a spell - a token's, an emblem's,
 /// a permanent's or a card's in a hand ("Creatures you control have \"Cascade\"") - and functions on no stack for this card.
 fn cast_keyword(text: &str) -> bool {
@@ -310,7 +312,7 @@ fn cast_keyword(text: &str) -> bool {
     let parts: Vec<&str> = text.split(['"', '\u{201c}', '\u{201d}']).collect();
     let unquoted = parts.iter().step_by(2).flat_map(|part| part.split('\n')).any(|line| {
         let line = without_reminders(line);
-        starts_with_cast_keyword(&line) || [" have ", " has "].iter().any(|joint| {
+        starts_with_cast_keyword(&line) || [" have ", " has ", " gain ", " gains "].iter().any(|joint| {
             line.match_indices(joint).any(|(at, _)| starts_with_cast_keyword(&line[at + joint.len()..]))
         })
     });
@@ -336,6 +338,10 @@ fn a_card_name_is_not_a_cast_keyword() {
     }
     // Quoted and given to spells, it is a spell's, functioning on the stack (Zhulodok, Void Gorger).
     assert!(cast_keyword("Colorless spells you cast from your hand with mana value 7 or greater have \"Cascade, cascade.\" (When you cast one, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)"));
+    // Had under a condition, and gained as spells are cast (Bloodbraid Marauder; Yidris, Maelstrom Wielder).
+    for text in ["This spell has cascade as long as you control a creature.", "As you cast spells this turn, they gain cascade."] {
+        assert!(cast_keyword(text), "{text}");
+    }
     // Quoted in what the card makes, or given to permanents or cards that are not spells: not a spell's.
     for text in [
         "Create a token with \"Cascade\".",

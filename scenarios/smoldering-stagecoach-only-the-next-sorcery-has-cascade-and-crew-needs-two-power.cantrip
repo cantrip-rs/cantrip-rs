@@ -1,0 +1,77 @@
+# Smoldering Stagecoach attacks on turn 3. Strike It Rich, the next sorcery spell, has cascade and finds Memnite; cast again with
+# flashback it is the second one and has none. Memnite, power 1, can't crew 2 alone. On turn 5 Dress Down takes the crewed
+# Stagecoach's abilities away, and its printed */5 is read as 0/5 (CR 208.2a).
+
+[Bot1 Deck]
+Smoldering Stagecoach
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Isamaru, Hound of Konda
+Mox Pearl
+Strike It Rich
+Mountain
+Memnite
+Dress Down
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smoldering Stagecoach.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Smoldering Stagecoach.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Smoldering Stagecoach > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+! Bot1.Battlefield.Smoldering Stagecoach.Activate(Ability: Crew; Cost: short)
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Strike It Rich.Cast(Ability: Flashback)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Smoldering Stagecoach.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Smoldering Stagecoach.Power = 0
+Bot1.Battlefield.Smoldering Stagecoach.Toughness = 5

@@ -1,0 +1,73 @@
+# Port Razer, three players. On turn 4 it and Memnite attack Bot2: 5 damage, and "untap each creature you control" untaps both. In the
+# additional combat phase Port Razer can't attack Bot2 again, while Memnite, which has no such rule, may: Port Razer attacks Bot3. In
+# the third combat phase it can attack neither, and Memnite attacks alone. On turn 7 Port Razer may attack Bot2 again.
+
+[Bot1 Deck]
+Port Razer
+Black Lotus
+Mox Ruby
+Mox Jet
+Memnite
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Port Razer.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Port Razer > Bot2; Memnite > Bot2)
+[T4 Bot1.EndCombat]
+? Bot2.Life = 15
+? Bot1.Battlefield.Port Razer.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = Attackers
+! Bot1.Attack(Port Razer > Bot2)
+Bot1.Attack(Port Razer > Bot3; Memnite > Bot2)
+[T4 Bot1.EndCombat]
+? Bot2.Life = 14
+? Bot3.Life = 16
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = Attackers
+! Bot1.Attack(Port Razer > Bot2)
+! Bot1.Attack(Port Razer > Bot3)
+Bot1.Attack(Memnite > Bot3)
+[T4 Bot1.EndCombat]
+? Bot3.Life = 15
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = Main2
+[T7 Bot1.Main1]
+Bot1.Attack(Port Razer > Bot2)
+[T7 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 10
+Bot3.Life = 15

@@ -2738,6 +2738,23 @@ pub struct SpellGain {
     pub ability: u8,
 }
 
+/// An ability a resolving spell or ability gives spells a player casts later in the turn (CR 611.2a, 611.2f, 601.2a): "the next
+/// creature spell you cast this turn has cascade" (Sloppity Bilepiper), "as you cast spells from your hand this turn, they gain
+/// cascade" (Yidris, Maelstrom Wielder). The effect (`EffectKind::SpellGain`) begins to apply to such a spell as it is put on the
+/// stack, and lasts whether or not its source is still on the battlefield; `Game::spells_gain_this_turn` makes one.
+#[derive(Clone, Copy)]
+pub struct LastingSpellGain {
+    /// What it does, in its own words about the player whose spells it is for ("The next creature spell you cast this turn has
+    /// cascade."): shown beside that player's life total while it lasts.
+    pub text: &'static str,
+    /// Which spells gain which ability, as a permanent's `spell_gains` say it: `gains` is asked as the effect's source and
+    /// controller, and that source may have left the battlefield. It is asked only of the spells of the effect's player.
+    pub gain: SpellGain,
+    /// "The next [kind of] spell you cast this turn": the first spell `gains` is true for uses it up. One it is false for
+    /// neither gains the ability nor uses it up.
+    pub next: bool,
+}
+
 /// What a static ability lets a spell be cast for rather than its mana cost (CR 118.9, `SpellAlternative::cost`).
 #[derive(Clone, Copy)]
 pub enum InsteadOfManaCost {
@@ -3104,6 +3121,11 @@ pub enum LastingRuleKind {
     /// "Can't attack" (CR 508.1c): a resolved rule about an open set that takes the creature in, as Peace in Our Time's
     /// "that player can't attack this turn" does for the creatures that player controls. Read as attackers are declared.
     CantAttack,
+    /// "Only [the chosen creatures] can attack" (CR 508.1c): of the creatures one resolving spell or ability named, each by a rule
+    /// of its own that takes it in, any may attack and no other creature may, one that arrives later included (CR 611.2c). A named
+    /// creature that leaves still leaves the others barred. Read as attackers are declared (`static_rules::only_others_can_attack`).
+    /// Last Night Together.
+    OnlyTheNamedCanAttack,
     /// "Can attack as though it didn't have defender" (CR 702.3b, 609.4, 611.2c): a permission, not a restriction, for the creatures
     /// the set takes in as attackers are declared, whatever they attack; they keep defender. `EffectKind::CanAttackDespiteDefender`
     /// says it of one creature. Wakestone Gargoyle.
@@ -4760,6 +4782,9 @@ pub struct CardDef {
     /// 118.9): `EffectKind::SpellAlternative` names the nth. Not standing abilities: they function only while such an effect
     /// lasts, and `applies` says which spells each is for, as for `spell_alternatives`.
     pub lasting_spell_alternatives: &'static [SpellAlternative],
+    /// The abilities its resolving spells and abilities give spells a player casts later in the turn (CR 611.2a, 611.2f):
+    /// `EffectKind::SpellGain` names the nth. Not standing abilities: they function only while such an effect lasts.
+    pub lasting_spell_gains: &'static [LastingSpellGain],
     /// The ways of casting cards that this card's resolved spells and abilities give a player for a duration (CR 611.2a, 601.3):
     /// "Until end of turn, you may cast creature spells from your graveyard by foraging in addition to paying their other costs"
     /// (Osteomancer Adept). Each is a `GrantedWay`, as a permanent's static ability gives it, made by `Game::give_a_way_this_turn`.
@@ -5222,6 +5247,7 @@ impl CardDef {
         spell_gains: &[],
         spell_alternatives: &[],
         lasting_spell_alternatives: &[],
+        lasting_spell_gains: &[],
         lasting_ways: &[],
         exile_casts: &[],
         granted_miracles: &[],

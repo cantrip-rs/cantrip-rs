@@ -1,0 +1,47 @@
+# Relentless Assault cast in the second main phase (CR 500.8, 701.26b): the Firebrand that attacked untaps, Llanowar Elves, tapped
+# for mana and no attacker, stays tapped. An additional combat phase, in which the Firebrand attacks again, and an additional main
+# phase follow this one, and then the ending phase.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Fanatical Firebrand
+Llanowar Elves
+Relentless Assault
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fanatical Firebrand)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Relentless Assault.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fanatical Firebrand.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Attack(Fanatical Firebrand)
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+Bot1.Pass
+Bot2.Pass
+? Step = End
+
+[Expect]
+Turn = 3
+Bot2.Life = 18

@@ -1,0 +1,59 @@
+# Breath of Fury: Memnite deals its damage and is sacrificed, but the other creatures Bot1 controls, Silver Knight and Soltari Priest, have
+# protection from red, so this red Aura can't be attached to them (CR 702.16c, 701.3a) and Bot1 is asked for no choice. Not both things
+# done, nothing untaps and no combat phase is added; the Aura, attached to nothing, is put into the graveyard (CR 704.5m).
+
+[Bot1 Deck]
+Breath of Fury
+Black Lotus
+Mox Ruby
+Mox Pearl
+Memnite
+Silver Knight
+Plains
+Soltari Priest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Silver Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Breath of Fury.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soltari Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2; Silver Knight > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Breath of Fury = (absent)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+? Bot1.Battlefield.Silver Knight.Tapped = true
+
+[Expect]
+Bot1.Graveyard = Breath of Fury; Memnite; Black Lotus

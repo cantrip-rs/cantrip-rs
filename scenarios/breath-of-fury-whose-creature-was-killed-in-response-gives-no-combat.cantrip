@@ -1,0 +1,55 @@
+# Breath of Fury: Memnite deals 1 to Bot2, who kills it with Shock in response to the trigger. The Aura goes to the graveyard, so there is
+# nothing to sacrifice and nothing to attach to Ornithopter or Shield Sphere: Ornithopter stays tapped, and no combat phase is added.
+
+[Bot1 Deck]
+Breath of Fury
+Black Lotus
+Mox Ruby
+Memnite
+Ornithopter
+Shield Sphere
+Island
+Island x14
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Breath of Fury.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Breath of Fury = (absent)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Graveyard = Breath of Fury; Memnite; Black Lotus
