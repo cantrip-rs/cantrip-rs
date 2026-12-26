@@ -1,0 +1,42 @@
+# Wojek Bodyguard ({2}{R}, 3/3, "can't block alone", CR 509.1b): on turn 4 Bot2's Memnite (1/1, no flying) attacks alone. Wojek alone may not
+# block it (!), but Wojek with an Ornithopter (0/2 flying) may. The Memnite deals 1 to one blocker and dies to Wojek's 3 damage, so Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Wojek Bodyguard
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wojek Bodyguard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Wojek Bodyguard > Memnite)
+Bot1.Block(Wojek Bodyguard > Memnite; Ornithopter > Memnite)
+[T4 Bot2.Main2]
+? Bot2.Graveyard.Count = 1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Wojek Bodyguard.Power = 3
