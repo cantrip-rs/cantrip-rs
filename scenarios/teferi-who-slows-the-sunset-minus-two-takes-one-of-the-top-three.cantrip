@@ -1,0 +1,40 @@
+# Teferi, Who Slows the Sunset's -2: of the top three cards Memnite goes to the hand, the others to the bottom; turn 3's draw is the fourth card, Sol Ring.
+# The three are looked at, not revealed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Teferi, Who Slows the Sunset
+Plains x4
+Shock
+Memnite
+Divination
+Sol Ring
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Teferi, Who Slows the Sunset.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Teferi, Who Slows the Sunset.Activate(Ability: Look at the top three)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange( | Shock; Memnite; Divination)
+! Bot1.Arrange(Shock; Memnite | Divination)
+Bot1.Arrange(Memnite | Shock; Divination)
+? Bot1.Revealed = (absent)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Hand.Sol Ring.Colors.Count = 0
+Bot1.Hand.Shock = (absent)
+Bot1.Battlefield.Teferi, Who Slows the Sunset.Counters.Loyalty = 2

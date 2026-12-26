@@ -1,0 +1,57 @@
+# Teferi, Who Slows the Sunset's +1: up to one artifact, one creature and one land; those you control untap, the others are tapped, and you gain 2 life. On turn 1 only Bot1's tapped Mox is chosen; on
+# turn 3 its tapped Mox untaps and Bot2's Memnite and Island are tapped; on turn 5 nothing is chosen and the 2 life still come.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Teferi, Who Slows the Sunset
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Island
+Island x5
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Teferi, Who Slows the Sunset.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Teferi, Who Slows the Sunset.Activate(Ability: Choose up to one)
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot1.Life = 22
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Teferi, Who Slows the Sunset.Activate(Ability: Choose up to one)
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Island.Tapped = true
+? Bot1.Life = 24
+[T5 Bot1.Main1]
+Bot1.Battlefield.Teferi, Who Slows the Sunset.Activate(Ability: Choose up to one)
+Bot1.Target()
+Bot1.Target()
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Teferi, Who Slows the Sunset.Counters.Loyalty = 7
