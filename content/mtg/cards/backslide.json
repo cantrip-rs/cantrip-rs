@@ -1,0 +1,6 @@
+{
+  "name": "Backslide",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Turn target creature with a morph ability face down.\nCycling {U} ({U}, Discard this card: Draw a card.)"
+}

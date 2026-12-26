@@ -1,0 +1,33 @@
+# Backslide: "Cycling {U}" (CR 702.29a). Red mana alone can't pay it; one blue mana does, Backslide is discarded and the top
+# card of the library (Ornithopter) is drawn. Cycling is an activated ability (the ruling), so it is on the stack with
+# Backslide already in the graveyard.
+
+[Bot1 Deck]
+Backslide
+Mox Ruby
+Mox Sapphire
+Island x4
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Backslide.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Backslide.Activate(Ability: Cycling)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Graveyard = Backslide
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Ornithopter
+Bot1.Battlefield.Mox Ruby.Tapped = false

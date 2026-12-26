@@ -1,0 +1,48 @@
+# Backslide: megamorph is a morph ability (CR 702.37b), so Bot2's Misthoof Kirin is a legal target; Vengeful Creeper's disguise
+# (CR 702.168) is a different keyword, and it is refused. The Kirin becomes a 2/2 its controller alone may look at (CR 708.5).
+
+[Bot1 Deck]
+Backslide
+Island x19
+
+[Bot2 Deck]
+Misthoof Kirin
+Vengeful Creeper
+Black Lotus
+Black Lotus
+Black Lotus
+Forest x15
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Misthoof Kirin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Vengeful Creeper.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Backslide.Cast(Bot2.Battlefield.Vengeful Creeper)
+Bot1.Hand.Backslide.Cast(Bot2.Battlefield.Misthoof Kirin)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield..FaceDown = true
+? Bot2.Battlefield..Keywords = (absent)
+? Bot1.Sees.Bot2.FaceDown =
+
+[Expect]
+Turn = 3
+Bot2.Battlefield..FaceDownName = Misthoof Kirin
+Bot2.Battlefield..Power = 2
+Bot2.Battlefield.Vengeful Creeper.FaceDown = (absent)
