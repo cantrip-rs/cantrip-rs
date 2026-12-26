@@ -1,0 +1,69 @@
+# Hydra Broodmaster (7/7, {X}{X}{G}: Monstrosity X). With five Moxen, none green, X = 2 is refused for its colour. With a Mox
+# Emerald X = 2 is paid, five mana. The Hydra becomes a 9/9, and its trigger makes two 2/2 green Hydras: X is that of the
+# monstrosity (CR 701.37c).
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Hydra Broodmaster
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hydra Broodmaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hydra Broodmaster.Activate(X: 2; Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hydra Broodmaster.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Hydra Broodmaster.Monstrous = true
+? Bot1.Battlefield.Hydra Broodmaster.Power = 9
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield = Hydra Broodmaster; Mox Pearl; Mox Pearl; Mox Jet; Mox Ruby; Mox Sapphire; Mox Emerald; Hydra Token; Hydra Token
+Bot1.Battlefield.Hydra Broodmaster.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Hydra Token#1.Power = 2
+Bot1.Battlefield.Hydra Token#1.Toughness = 2
+Bot1.Battlefield.Hydra Token#2.Power = 2
+Bot1.Battlefield.Hydra Token#1.Colors = Green
+Bot1.Battlefield.Hydra Token#1.Types = Creature
+Bot1.Battlefield.Hydra Token#1.Subtypes = Hydra

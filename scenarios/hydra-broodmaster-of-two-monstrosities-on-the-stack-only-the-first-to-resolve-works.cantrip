@@ -1,0 +1,60 @@
+# Hydra Broodmaster's ability is activated with X = 3 and again in response with X = 1. The second resolves first: one
+# counter, and the trigger makes one 1/1 Hydra. When the X = 3 one resolves the Hydra is monstrous already, so it does
+# nothing (CR 701.37a).
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Bot1 Deck]
+Hydra Broodmaster
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hydra Broodmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hydra Broodmaster.Activate(X: 3)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Hydra Broodmaster.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Broodmaster.Power = 8
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Hydra Broodmaster; Mox Emerald; Hydra Token
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield = Hydra Broodmaster; Mox Emerald; Hydra Token
+Bot1.Battlefield.Hydra Broodmaster.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hydra Token.Power = 1
+Bot1.Battlefield.Hydra Token.Toughness = 1

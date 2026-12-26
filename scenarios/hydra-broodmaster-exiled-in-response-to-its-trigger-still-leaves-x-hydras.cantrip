@@ -1,0 +1,58 @@
+# Hydra Broodmaster becomes monstrous with X = 2. Bot1 exiles it with Swords to Plowshares in response to the trigger (and
+# gains 9, its power): the trigger still makes two 2/2 Hydras, as X is that of the monstrosity and not the counters on it (CR
+# 701.37c, 113.7a).
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Hydra Broodmaster
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hydra Broodmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hydra Broodmaster.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Hydra Broodmaster)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Broodmaster = (absent)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Life = 29
+Bot1.Battlefield = Mox Emerald; Mox Emerald; Mox Pearl; Hydra Token; Hydra Token
+Bot1.Battlefield.Hydra Token#1.Power = 2
+Bot1.Battlefield.Hydra Token#2.Toughness = 2

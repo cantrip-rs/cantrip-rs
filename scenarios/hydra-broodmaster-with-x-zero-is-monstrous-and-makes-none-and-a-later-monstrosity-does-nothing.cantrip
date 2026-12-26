@@ -1,0 +1,55 @@
+# Hydra Broodmaster with X = 0 gets no counter, becomes monstrous and triggers, for no Hydra (CR 107.3, 701.37a). Its ability
+# may be activated again: X = 1 is paid, puts no counter on a creature that is monstrous already, and nothing triggers.
+
+[Variant]
+Bot1: hand 5; maximum 30
+
+[Bot1 Deck]
+Hydra Broodmaster
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hydra Broodmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hydra Broodmaster.Activate(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Hydra Broodmaster.Monstrous = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Hydra Broodmaster; Mox Emerald
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Hydra Broodmaster.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield = Hydra Broodmaster; Mox Emerald
+Bot1.Battlefield.Hydra Broodmaster.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Hydra Broodmaster.Power = 7

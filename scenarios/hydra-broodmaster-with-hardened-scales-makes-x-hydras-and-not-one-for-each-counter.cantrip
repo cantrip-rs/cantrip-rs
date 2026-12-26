@@ -1,0 +1,55 @@
+# Hydra Broodmaster and Hardened Scales: Monstrosity 2 puts three counters, and X is still 2 (CR 701.37c), so the trigger
+# makes two 2/2 Hydras.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Hydra Broodmaster
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Hardened Scales
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hydra Broodmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hydra Broodmaster.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Hydra Broodmaster.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield = Hydra Broodmaster; Hardened Scales; Mox Emerald; Mox Emerald; Mox Emerald; Hydra Token; Hydra Token
+Bot1.Battlefield.Hydra Token#1.Power = 2
+Bot1.Battlefield.Hydra Token#2.Power = 2
