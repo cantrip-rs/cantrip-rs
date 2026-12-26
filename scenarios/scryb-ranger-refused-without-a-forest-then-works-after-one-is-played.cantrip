@@ -1,0 +1,38 @@
+# Scryb Ranger's cost needs a Forest you control. On T3 Bot1 has an Island and a Mox Emerald but no
+# Forest, and Bot2's Forest is not one Bot1 controls, so the activation is refused (CR 118.3). Once Bot1 has played a Forest the same
+# activation returns that Forest to hand.
+
+[Bot1 Deck]
+Mox Emerald
+Scryb Ranger
+Island
+Island
+Island
+Forest
+Forest x10
+
+[Bot2 Deck]
+Forest
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scryb Ranger.Cast
+Bot1.Battlefield.Island.Activate
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Scryb Ranger.Keywords = Flash; Flying
+! Bot1.Battlefield.Scryb Ranger.Activate(Bot1.Battlefield.Scryb Ranger; Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Scryb Ranger.Activate(Bot1.Battlefield.Scryb Ranger)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Island; Mox Emerald; Scryb Ranger
+Bot2.Battlefield.Count = 1

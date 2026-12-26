@@ -1,0 +1,50 @@
+# "Blue" in Scryb Ranger's "protection from blue" is a word of its text (CR 612.2). Bot1's Sleight of Mind would be a blue spell targeting it, so
+# it is cast on the Ranger while it is a spell, and the change stays as it enters (CR 400.7a). On turn 2 Bot2's Lightning Bolt is refused
+# the Ranger as a target (CR 702.16b), and Bot2's Unsummon can target it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Scryb Ranger
+Forest
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Unsummon
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scryb Ranger.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Scryb Ranger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Scryb Ranger)
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Scryb Ranger)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Forest; Mox Emerald; Mox Sapphire
+Bot2.Graveyard = Unsummon

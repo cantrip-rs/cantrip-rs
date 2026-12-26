@@ -1,0 +1,34 @@
+# Protection from blue (CR 702.16b): on turn 2 Bot2, with {U} in the pool, is refused Scryb Ranger as the target of Unsummon, a blue spell.
+# The same Unsummon can target Bot1's Memnite and returns it to hand.
+
+[Bot1 Deck]
+Mox Emerald
+Scryb Ranger
+Forest
+Memnite
+Island x20
+
+[Bot2 Deck]
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scryb Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Scryb Ranger)
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Forest; Mox Emerald; Scryb Ranger

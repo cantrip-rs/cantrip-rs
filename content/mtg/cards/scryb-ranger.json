@@ -1,0 +1,12 @@
+{
+  "name": "Scryb Ranger",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Faerie Ranger",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nFlying, protection from blue\nReturn a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

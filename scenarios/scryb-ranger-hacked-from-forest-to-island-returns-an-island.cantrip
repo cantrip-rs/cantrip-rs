@@ -1,0 +1,53 @@
+# "Forest" in Scryb Ranger's cost is a word of its text (CR 612.2). On turn 3 Bot1 controls an Island and no Forest, so the ability is refused.
+# Scryb Ranger has protection from blue, so Magical Hack is cast on turn 1 on the second Ranger while it is a spell (CR 400.7a): that Ranger
+# returns the Island and untaps Bot1's Memnite.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Scryb Ranger
+Scryb Ranger
+Island
+Magical Hack
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Scryb Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scryb Ranger.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Scryb Ranger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Scryb Ranger#1.Activate(Bot1.Battlefield.Memnite; Cost: short)
+Bot1.Battlefield.Scryb Ranger#2.Activate(Bot1.Battlefield.Memnite)
+Bot1.Choose(Island)
+? Bot1.Battlefield.Island = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Scryb Ranger; Scryb Ranger; Memnite
