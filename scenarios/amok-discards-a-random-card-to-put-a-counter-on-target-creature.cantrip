@@ -1,0 +1,55 @@
+# Amok: "{1}, Discard a card at random: Put a +1/+1 counter on target creature." (CR 602.2, 701.9b, 122.1.) Bot1 casts Amok on turn 1
+# for {1}{R} (Mox Ruby and Mountain). On turn 3 the ability costs {1} from Mountain and discards one card at random; every card in hand is
+# a Forest, so the discard is a known card: the hand drops from five cards to four. Bot2's Bears gets the counter (3/3).
+
+[Bot1 Deck]
+Amok
+Mox Ruby
+Mountain
+Forest
+Forest
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Amok.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Amok.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Amok.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Amok.Types = Enchantment
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Grizzly Bears.Power = 3
