@@ -1,0 +1,72 @@
+# Bot2's Shield Sphere (0/6) blocks Bot1's Hill Giant. Bot1 may not aim Spirit Flare at its own attacker, and aims it at
+# the blocker with untapped Llanowar Elves; in response it taps the Elves for mana, so they are no longer a legal target
+# and nothing is dealt (CR 608.2b). The flashback with Grizzly Bears deals the blocker 2.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Grizzly Bears
+Hill Giant
+Spirit Flare
+Forest x20
+
+[Bot2 Deck]
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Shield Sphere > Hill Giant)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit Flare.Cast
+! Bot1.Target(Bot2.Battlefield.Shield Sphere)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Shield Sphere)
+? Bot1.Mana = {W}{W}
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shield Sphere.Damage = 0
+Bot1.Graveyard.Spirit Flare.Cast(Ability: Flashback)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shield Sphere.Damage = 2
+
+[Expect]
+Bot1.Life = 17
