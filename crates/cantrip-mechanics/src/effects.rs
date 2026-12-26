@@ -3269,6 +3269,14 @@ pub fn each_opponent_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// "Each opponent discards N cards" (CR 701.9, 101.4): `each_opponent_discards_a_card` for more than one; an opponent with fewer in hand
+/// discards them all. Tasigur's Cruelty, Let's Play a Game, Bite of the Black Rose and Junji, the Midnight Sky print it of two.
+pub fn each_opponent_discards_cards<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
+    crate::each_discards_cards(g, &opponents, item.object, N)?;
+    Ok(())
+}
+
 /// "Each player discards a card" (CR 701.9, 101.4): every player still in the game chooses in turn order from the active player
 /// and the cards are discarded together; one with no card in hand does not discard. Rotting Rats, Liliana of the Veil and
 /// Geier Reach Sanitarium print it.

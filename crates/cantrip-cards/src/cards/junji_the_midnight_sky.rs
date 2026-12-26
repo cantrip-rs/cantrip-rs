@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::each_discards_cards;
+use cantrip_mechanics::effects;
 use cantrip_mechanics::targets::{self, card_in_graveyard};
 use cantrip_mechanics::triggers::THIS_DIES;
 use cantrip_oracle as oracle;
@@ -8,8 +8,7 @@ use cantrip_oracle as oracle;
 /// active player (one with fewer than two cards discards what they have) and the cards are discarded together; then, as the
 /// sentence's second instruction, every opponent loses the life together, whether or not they could discard.
 fn discard_and_lose_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
-    each_discards_cards(g, &opponents, item.object, 2)?;
+    effects::each_opponent_discards_cards::<2>(g, item)?;
     g.each_opponent_loses_life(item.controller, 2);
     Ok(())
 }
