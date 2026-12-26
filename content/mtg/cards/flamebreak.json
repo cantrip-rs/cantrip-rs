@@ -1,0 +1,6 @@
+{
+  "name": "Flamebreak",
+  "manaCost": "{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Flamebreak deals 3 damage to each creature without flying and each player. Creatures dealt damage this way can't be regenerated this turn."
+}

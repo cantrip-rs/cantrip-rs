@@ -1,0 +1,51 @@
+# Flamebreak ({R}{R}{R}): on turn 5 Bot1 is refused with two Mountains' RR (CR 601.2h), then pays RRR with a third Mountain. Flamebreak
+# deals 3 damage to each creature without flying and to each player: Bot2's Memnite dies, its flying Spectral Sailor is not dealt damage and
+# survives, and both players go to 17 (CR 120.3). The regeneration clause is in
+# flamebreak-destroys-a-regenerating-memnite.cantrip.
+
+[Bot1 Deck]
+Mountain x3
+Flamebreak
+Island x8
+
+[Bot2 Deck]
+Memnite
+Spectral Sailor
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Flamebreak.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flamebreak.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 17
+Bot2.Life = 17
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Spectral Sailor.Power = 1
+Bot1.Battlefield.Count = 3
