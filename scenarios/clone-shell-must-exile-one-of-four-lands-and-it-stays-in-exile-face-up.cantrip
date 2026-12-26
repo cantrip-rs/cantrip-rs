@@ -1,0 +1,50 @@
+# Clone Shell must exile one of the cards even if none is a creature card (the 2020-08-07 ruling): choosing none and choosing two
+# are refused. When the Shell dies the Plains is turned face up and stays in exile.
+
+[Bot1 Deck]
+Clone Shell
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Murder
+Island
+Plains
+Swamp
+Mountain
+Forest
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clone Shell.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Plains; Swamp)
+Bot1.Choose(Plains)
+Bot1.Arrange(Swamp; Mountain; Forest)
+? Exile = (face down)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Clone Shell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Plains
+Bot1.Battlefield = Mox Ruby; Mox Jet
+Bot1.Library = Island; Swamp; Mountain; Forest
