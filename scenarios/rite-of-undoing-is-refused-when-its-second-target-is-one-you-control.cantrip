@@ -1,0 +1,50 @@
+# Rite of Undoing {4}{U} (CR 115.1): the second target is a "nonland permanent you don't control", so Bot1's own Bog Rats is refused
+# in that slot and Bot2's Llanowar Elves is accepted. The first target, Bot1's Mox Sapphire, is a nonland permanent Bot1 controls.
+# Turn 3 Bot1 pays {4}{U} with Black Lotus, a Swamp and an Island; the two chosen permanents return to their owners' hands.
+
+[Bot1 Deck]
+Swamp
+Bog Rats
+Black Lotus
+Island
+Rite of Undoing
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rite of Undoing.Cast
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Target(Bot1.Battlefield.Bog Rats)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Island; Bog Rats
+Bot2.Battlefield = Forest
