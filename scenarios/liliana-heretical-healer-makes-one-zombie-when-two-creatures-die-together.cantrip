@@ -1,0 +1,46 @@
+# Bot2's Pyroclasm kills Bot1's Grizzly Bears and Llanowar Elves together, and Liliana, Heretical Healer (2/3) lives.
+# Both abilities trigger; the first exiles and returns her and makes a Zombie, the second finds her gone and makes none
+# (the ruling).
+
+[Bot1 Deck]
+Liliana, Heretical Healer
+Black Lotus x2
+Grizzly Bears
+Llanowar Elves
+Island x18
+
+[Bot2 Deck]
+Pyroclasm
+Black Lotus
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Liliana, Heretical Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Liliana, Heretical Healer; Liliana, Heretical Healer)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Liliana, Defiant Necromancer; Zombie Token
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Liliana, Defiant Necromancer; Zombie Token
+Bot1.Battlefield.Liliana, Defiant Necromancer.Counters.Loyalty = 3
+Stack.Count = 0

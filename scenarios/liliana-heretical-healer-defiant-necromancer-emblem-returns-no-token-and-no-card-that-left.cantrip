@@ -1,0 +1,83 @@
+# Liliana, Defiant Necromancer's emblem returns neither a token, which is gone, nor a creature card that has left the
+# graveyard (CR 400.7, 111.7): Tormod's Crypt exiles Bot2's Grizzly Bears before the end step, and one of Bot1's two
+# Zombie tokens dies for good.
+
+[Bot1 Deck]
+Liliana, Heretical Healer
+Doubling Season
+Black Lotus x4
+Llanowar Elves
+Lightning Bolt x2
+Tormod's Crypt
+Island x13
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Black Lotus
+Grizzly Bears
+Island x19
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Heretical Healer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Defiant Necromancer.Activate(Ability: Each player discards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Liliana, Defiant Necromancer.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Doubling Season; Zombie Token; Zombie Token
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Zombie Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Doubling Season; Zombie Token
+Bot2.Battlefield = Mountain
+Bot2.Graveyard.Count = 0
+Stack.Count = 0

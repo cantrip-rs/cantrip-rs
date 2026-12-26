@@ -1,0 +1,65 @@
+# Liliana, Defiant Necromancer, "-X: Return target nonlegendary creature card with mana value X from your graveyard to
+# the battlefield." With X=2 that is Bot1's Grizzly Bears or Walking Corpse, and not Craw Wurm, whose mana value is 6,
+# or the Grizzly Bears in Bot2's graveyard; Tyrox, Saurid Tyrant has mana value 2 but is legendary.
+
+[Bot1 Deck]
+Liliana, Heretical Healer
+Black Lotus x2
+Grizzly Bears
+Lightning Bolt
+Mountain
+Tyrox, Saurid Tyrant
+Craw Wurm
+Walking Corpse
+Island x14
+
+[Bot2 Deck]
+Grizzly Bears
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Liliana, Heretical Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Defiant Necromancer.Activate(Ability: Each player discards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Tyrox, Saurid Tyrant)
+Bot2.Choose(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Defiant Necromancer.Activate(Ability: Each player discards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Craw Wurm)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Liliana, Defiant Necromancer.Activate(Ability: Each player discards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Walking Corpse)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Liliana, Defiant Necromancer.Activate(X: 2; Ability: Return target)
+! Bot1.Target(Bot1.Graveyard.Craw Wurm)
+! Bot1.Target(Bot1.Graveyard.Tyrox, Saurid Tyrant)
+! Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, Defiant Necromancer.Counters.Loyalty = 7
+Bot1.Battlefield = Grizzly Bears; Liliana, Defiant Necromancer; Mountain; Zombie Token
+Stack.Count = 0

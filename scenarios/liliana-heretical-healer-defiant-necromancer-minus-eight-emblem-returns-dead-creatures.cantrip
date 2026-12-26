@@ -1,0 +1,68 @@
+# Liliana, Defiant Necromancer, "-8: You get an emblem with 'Whenever a creature dies, return it to the battlefield
+# under your control at the beginning of the next end step.'" Doubling Season makes her enter with 6 loyalty. Bot1 then
+# kills Bot2's Grizzly Bears, which come back under Bot1's control in the end step.
+
+[Bot1 Deck]
+Liliana, Heretical Healer
+Doubling Season
+Black Lotus x3
+Llanowar Elves
+Mountain
+Island
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Black Lotus
+Grizzly Bears
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Heretical Healer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Liliana, Defiant Necromancer.Counters.Loyalty = 6
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Liliana, Defiant Necromancer.Activate(Ability: Each player discards)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Liliana, Defiant Necromancer.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 4
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Doubling Season; Grizzly Bears; Mountain; Zombie Token; Zombie Token
+Bot2.Graveyard.Count = 3
+Stack.Count = 0

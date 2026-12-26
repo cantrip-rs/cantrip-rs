@@ -1,0 +1,34 @@
+# Twinflame makes a token copy of Liliana, Heretical Healer, and the legend rule puts the card into the graveyard. The
+# token sees her die and is exiled, but a token can't return (CR 111.8): Bot1 did not do it, so there is no Zombie.
+
+[Bot1 Deck]
+Liliana, Heretical Healer
+Black Lotus x2
+Twinflame
+Island x19
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Liliana, Heretical Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twinflame.Cast
+Bot1.Target(Bot1.Battlefield.Liliana, Heretical Healer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Liliana, Heretical Healer#2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Liliana, Heretical Healer; Twinflame; Black Lotus; Black Lotus
+Exile.Count = 0
+Stack.Count = 0

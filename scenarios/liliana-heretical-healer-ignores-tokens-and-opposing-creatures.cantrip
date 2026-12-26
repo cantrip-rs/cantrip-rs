@@ -1,0 +1,56 @@
+# Liliana, Heretical Healer sees "another nontoken creature you control" die: not a Goblin token of Bot1's, not Bot2's
+# Llanowar Elves, and not herself. Her attack before that gains 2 life.
+
+[Bot1 Deck]
+Liliana, Heretical Healer
+Black Lotus x2
+Dragon Fodder
+Island x19
+
+[Bot2 Deck]
+Lightning Bolt x3
+Black Lotus x3
+Llanowar Elves
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Liliana, Heretical Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dragon Fodder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Attack(Liliana, Heretical Healer > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Liliana, Heretical Healer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Goblin Token
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Graveyard = Liliana, Heretical Healer; Dragon Fodder; Black Lotus; Black Lotus
+Exile.Count = 0
+Stack.Count = 0

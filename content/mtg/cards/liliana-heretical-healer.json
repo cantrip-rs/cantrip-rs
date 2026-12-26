@@ -1,0 +1,20 @@
+{
+  "name": "Liliana, Heretical Healer",
+  "manaCost": "{1}{B}{B}",
+  "type": "Legendary Creature — Human Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Lifelink\nWhenever another nontoken creature you control dies, exile Liliana, Heretical Healer, then return her to the battlefield transformed under her owner's control. If you do, create a 2/2 black Zombie creature token.",
+  "keywords": [
+    "Lifelink"
+  ],
+  "backFace": {
+    "name": "Liliana, Defiant Necromancer",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Legendary Planeswalker — Liliana",
+    "loyalty": 3,
+    "oracleText": "+2: Each player discards a card.\n−X: Return target nonlegendary creature card with mana value X from your graveyard to the battlefield.\n−8: You get an emblem with \"Whenever a creature dies, return it to the battlefield under your control at the beginning of the next end step.\""
+  }
+}
