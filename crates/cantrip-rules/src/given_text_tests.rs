@@ -1210,6 +1210,7 @@ static RULES: CardDef = CardDef {
     name: "Given Text Rules",
     types: TypeSet::of(&[CardType::Enchantment]),
     cast_rules: &[|q, me, _, _| hear(q, me.source, "cast", true)],
+    enter_as_copy_rules: &[|q, me, _| hear(q, me.source, "enter as a copy", None)],
     spell_rules: &[|q, me, _, _| hear(q, me.source, "spell", true)],
     enter_rules: &[|q, me, _| hear(q, me.source, "enter", true)],
     permanent_enter_rules: &[|q, me, _| hear(q, me.source, "permanent enter", true)],

@@ -1,0 +1,48 @@
+# Cast with X 5, Mockingbird enters as a copy of Jacked Rabbit. The ravenous it gained from the copy effect has an X of 0,
+# not the 5 chosen for Mockingbird (CR 107.3j; Jacked Rabbit's ruling: a permanent that enters as a copy of a creature
+# with ravenous won't enter with any counters from it), so it has no counters, and no card is drawn for an X of 5 or more.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+Jacked Rabbit
+Mockingbird
+Island x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Jacked Rabbit.Cast(X: 1)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Mockingbird.Cast(X: 5)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Jacked Rabbit#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Jacked Rabbit#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Jacked Rabbit#2.Power = 1
+Bot1.Battlefield.Jacked Rabbit#2.Toughness = 2

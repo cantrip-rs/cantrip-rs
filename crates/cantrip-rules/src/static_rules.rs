@@ -506,6 +506,41 @@ pub fn permanent_enter_banned(q: &dyn Query, bans: &[RuleText], permanent: Objec
     })
 }
 
+/// One static ability that would have a permanent enter as a copy (`CardDef::enter_as_copy_rules`), for as long as the entry is
+/// worked out: whose it is, by the text and the place in it, which is all that names it (CR 614.5: it applies once).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) struct CopyEntryRule {
+    pub source: ObjectId,
+    pub card: CardId,
+    k: usize,
+}
+
+/// The static abilities that would have the permanent `entering` describes enter as a copy (`CardDef::enter_as_copy_rules`, CR
+/// 616.1c), each with what it would enter as a copy of, in battlefield order. Judged on it as `cx` answers of it, which is as it
+/// would exist on the battlefield (`Cx::entering`, CR 614.12). A permanent that lost its abilities has none (CR 613.1f).
+pub(crate) fn copy_entry_rules(cx: &Cx, entering: &Entering) -> Vec<(CopyEntryRule, ObjectId)> {
+    let mut found = Vec::new();
+    for t in copy_entry_texts(cx) {
+        for (k, rule) in t.def.enter_as_copy_rules.iter().enumerate() {
+            if let Some(original) = rule(cx, &t.asker(cx, RuleList::EnterAsCopyRules, k), entering) {
+                found.push((CopyEntryRule { source: t.id, card: t.card, k }, original));
+            }
+        }
+    }
+    found
+}
+
+/// Whether some permanent has a static ability that could have others enter as a copy: the guard that keeps the entry of every
+/// other game free of it.
+pub(crate) fn copy_entry_possible(cx: &Cx) -> bool {
+    copy_entry_texts(cx).next().is_some()
+}
+
+fn copy_entry_texts<'a>(cx: &'a Cx) -> impl Iterator<Item = RuleText> + 'a {
+    let has = |c: CardId| cx.cards().enter_as_copy_rules[c.0 as usize];
+    cx.s().battlefield().iter().flat_map(move |&id| source_texts(cx, id, has))
+}
+
 /// The permanents on the battlefield with a static ability that keeps some land plays from being made: one that keeps cards
 /// from entering the battlefield from where they are (`CardDef::enter_rules`, as playing a land puts it there, CR 305.1) or
 /// one that forbids playing some lands (`CardDef::land_play_rules`, CR 101.2), with their controllers. One look at the

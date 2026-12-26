@@ -115,7 +115,7 @@ static DRESS_DOWN: CardDef = CardDef { name: "Intrinsic Test Dress Down", static
 
 fn game(board: &[&'static CardDef]) -> (Game, &'static CardTable) {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&WALKER, &SIEGE, &SAGA, &HUMBLER, &MOON, &READER, &NINJA, &DRESS_DOWN, &KAITO, &DOUBLE])));
+        Box::leak(Box::new(CardTable::new([&WALKER, &SIEGE, &SAGA, &HUMBLER, &MOON, &READER, &NINJA, &DRESS_DOWN, &KAITO, &DOUBLE, &VANISHES, &VANISHER, &RIDER, &HASTY, &LIVING_LANDS, &FROST])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     for def in board {
         put(&mut game, table, def, Zone::BATTLEFIELD);
@@ -501,5 +501,104 @@ fn nothing_is_asked_where_no_order_makes_a_difference() {
     assert_eq!(cast(&[&DRESS_DOWN, &MOON], &TAPPED_WALKER, None, ""), way((4, 0, 0, 0), true));
     for (def, all) in [(&WALKER, (4, 0, 0, 0)), (&SIEGE, (0, 5, 0, 0)), (&SAGA_SPELL, (0, 0, 1, 0))] {
         assert_eq!(cast(&[&TAPPER, &TROI], def, None, ""), way(all, true), "{}", def.name);
+    }
+}
+
+fn three_time_counters(_: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    entering.counters[CounterKind::Time as usize] += 3;
+    Ok(())
+}
+
+/// "This permanent enters with three time counters on it", as an exception adds it (Flesh Duplicate's vanishing 3).
+static VANISHES: CardDef = CardDef { name: "Intrinsic Test Exception", enters: Some(three_time_counters), ..CardDef::BLANK };
+
+/// A creature with an additional loyalty counter of its own.
+static RIDER: CardDef =
+    CardDef { name: "Intrinsic Test Rider", types: TypeSet::of(&[CardType::Creature]), enters: Some(another_loyalty), ..CardDef::BLANK };
+
+fn as_the_first_there_and_vanishing(g: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let first = g.state().battlefield()[0];
+    let values = g.copiable_values(first).with_text(g.card_id(&VANISHES));
+    let counters = CountersIf { amount: 2, parts: &[(CounterKind::Shield, EnteringIs::Anything)] };
+    entering.enter_as_copy_of(first, values, CopyAlso { counters: Some(counters), ..CopyAlso::NONE });
+    Ok(())
+}
+
+static VANISHER: CardDef =
+    CardDef { name: "Intrinsic Test Vanisher", types: TypeSet::of(&[CardType::Creature]), enters_as_copy: Some(as_the_first_there_and_vanishing), ..CardDef::BLANK };
+
+/// An ability of how it enters that a copy effect's exception adds applies as it enters (CR 707.9a, 614.12), beside the copied text's own,
+/// and is part of its copiable values: a copy of that copy enters with the counters too, and one of a copy of that by the same
+/// effect with both instances' (CR 113.2c). "Enters with counters" with no condition (`EnteringIs::Anything`) is given whatever it is, and
+/// isn't copied (CR 707.9e). With no abilities as it would exist (CR 613.1f), it enters with none of them.
+#[test]
+fn what_an_exceptions_text_says_of_entering_applies() {
+    let counters = |game: &Game, id| [CounterKind::Time, CounterKind::Loyalty, CounterKind::Shield].map(|kind| game.state.obj(id).counters(kind));
+    let (mut game, table) = game(&[&RIDER]);
+    let enter = |game: &mut Game, def| {
+        let card = put(game, table, def, Zone::hand(P0));
+        ops::put_onto_battlefield_with(&mut cx(game), &[(card, P0, false)], ZoneReason::Other, &[]).expect("nothing is asked")[0]
+    };
+    let first = enter(&mut game, &VANISHER);
+    assert_eq!(counters(&game, first), [3, 1, 2], "with the copied text's own");
+    let values = cx(&mut game).copiable_values(first);
+    let token = ops::create_token_copies(&mut cx(&mut game), values, P0, 1).expect("nothing is asked")[0];
+    assert_eq!(counters(&game, token), [3, 1, 0], "a copy of the copy");
+    let twice = values.with_text(table.id_of(&VANISHES));
+    let token = ops::create_token_copies(&mut cx(&mut game), twice, P0, 1).expect("nothing is asked")[0];
+    assert_eq!(counters(&game, token), [6, 1, 0], "two instances");
+    put(&mut game, table, &HUMBLER, Zone::BATTLEFIELD);
+    let humbled = ops::create_token_copies(&mut cx(&mut game), values, P0, 1).expect("nothing is asked")[0];
+    assert_eq!(counters(&game, humbled), [0, 0, 0], "with no abilities");
+}
+
+fn with_haste_this_turn(_: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    entering.haste_this_turn = true;
+    Ok(())
+}
+
+static HASTY: CardDef =
+    CardDef { name: "Intrinsic Test Hasty", types: TypeSet::of(&[CardType::Creature]), enters: Some(with_haste_this_turn), ..CardDef::BLANK };
+
+/// "It gains haste until end of turn" of how it enters (`Entering::haste_this_turn`, CR 611.2a) is an effect on it from its arrival.
+#[test]
+fn haste_it_gains_as_it_enters_lasts_the_turn() {
+    let (mut game, table) = game(&[]);
+    let card = put(&mut game, table, &HASTY, Zone::hand(P0));
+    let new = ops::put_onto_battlefield_with(&mut cx(&mut game), &[(card, P0, false)], ZoneReason::Other, &[]).expect("nothing is asked")[0];
+    assert!(cx(&mut game).chars(new).has(Keyword::Haste));
+    assert_eq!(game.state.effects.iter().filter(|e| e.affected == new).map(|e| e.duration).collect::<Vec<_>>(), [Duration::EndOfTurn]);
+}
+
+/// "Lands are creatures in addition to their other types."
+static LIVING_LANDS: CardDef =
+    CardDef { name: "Intrinsic Test Living Lands", statics: &[static_ability(Layer::Type, land, add_creature, "")], ..HUMBLER };
+
+/// "... as a copy of [the first permanent there], except, if it's a creature, it has flying."
+fn as_the_first_there_flying_if_a_creature(g: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let first = g.state().battlefield()[0];
+    let mut values = g.copiable_values(first);
+    let mut copy = *entering;
+    copy.enter_as_copy_of(first, values, CopyAlso::NONE);
+    let before = g.state().battlefield().len();
+    if g.chars_as_enters(&copy).is(CardType::Creature) {
+        values = values.with_keyword(Keyword::Flying);
+    }
+    assert_eq!((g.state().battlefield().len(), entering.copy.is_none()), (before, true), "asking puts nothing there");
+    entering.enter_as_copy_of(first, values, CopyAlso::NONE);
+    Ok(())
+}
+
+static FROST: CardDef = CardDef { name: "Intrinsic Test Frost", enters_as_copy: Some(as_the_first_there_flying_if_a_creature), ..RIDER };
+
+/// An exception that changes its characteristics "if it's a creature" (CR 707.9f) is judged on the permanent as it would exist without
+/// that exception (`Game::chars_as_enters`): a creature as itself, a copy of a land is one only where a static ability makes it one.
+#[test]
+fn what_a_copy_would_be_is_asked_with_what_would_change_it_there() {
+    for (board, flies) in [(&[&SAGA][..], false), (&[&SAGA, &LIVING_LANDS], true), (&[&RIDER], true)] {
+        let (mut game, table) = game(board);
+        let card = put(&mut game, table, &FROST, Zone::hand(P0));
+        let new = ops::put_onto_battlefield_with(&mut cx(&mut game), &[(card, P0, false)], ZoneReason::Other, &[]).expect("nothing is asked")[0];
+        assert_eq!(cx(&mut game).chars(new).has(Keyword::Flying), flies, "{} permanents", board.len());
     }
 }
