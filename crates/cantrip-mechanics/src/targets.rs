@@ -2183,6 +2183,12 @@ pub fn artifact_or_enchantment_that_player_controls(q: &dyn Query, _: &Asker, t:
     c.is(CardType::Artifact) || c.is(CardType::Enchantment)
 }
 
+/// "Target enchantment that player controls" of "Whenever this creature deals [combat] damage to a player, ..." (CR 603.3d): an
+/// enchantment under the control of the trigger's subject (`controlled_by_that_player`). Soltari Visionary and Polis Crusher print it.
+pub fn enchantment_that_player_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if controlled_by_that_player(q, id) && q.chars(id).is(CardType::Enchantment))
+}
+
 fn artifact_that_player_controls_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     (ARTIFACT.filter)(q, asker, t) && matches!(t, Target::Object(id) if controlled_by_that_player(q, id))
 }
