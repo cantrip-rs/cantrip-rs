@@ -1,0 +1,66 @@
+# "+2: Put a +1/+1 counter on up to one target creature. That creature gains menace until end of turn." "−10: For each creature card in your
+# graveyard, put a +1/+1 counter on each creature you control." Refused at 9 loyalty; Teyo, Lightshield Expert's counter makes it exactly
+# 10. Bot1's graveyard has two creature cards and four Black Lotuses: two counters on each creature, and none on Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Vraska, Regal Gorgon
+Memnite
+Black Lotus
+Teyo, Lightshield Expert
+Walking Ballista
+Walking Ballista
+Island x11
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vraska, Regal Gorgon.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Vraska, Regal Gorgon.Activate(Bot1.Battlefield.Memnite; Ability: menace)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Regal Gorgon.Counters.Loyalty = 7
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Keywords = Menace
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vraska, Regal Gorgon.Activate(; Ability: menace)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Regal Gorgon.Counters.Loyalty = 9
+! Bot1.Battlefield.Vraska, Regal Gorgon.Activate(Ability: For each creature card; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vraska, Regal Gorgon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vraska, Regal Gorgon.Activate(Ability: For each creature card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vraska, Regal Gorgon = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Teyo, Lightshield Expert.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
