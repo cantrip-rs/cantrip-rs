@@ -1,0 +1,6 @@
+{
+  "name": "Dead Ringers",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy two target nonblack creatures unless either one is a color the other isn't. They can't be regenerated."
+}

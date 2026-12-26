@@ -1,0 +1,44 @@
+# Dead Ringers: "They can't be regenerated" (CR 701.19c). Bot2 answers with Welding Jar, which gives one of the two Memnites
+# a regeneration shield; both are destroyed all the same.
+
+[Bot1 Deck]
+Black Lotus
+Dead Ringers
+Swamp
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Memnite x2
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dead Ringers.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite; Memnite; Welding Jar

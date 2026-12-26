@@ -1,0 +1,50 @@
+# Dead Ringers targets two nonblack creatures, no more and no fewer (CR 115.1, 601.2c, 105.2): two Dark Confidants, both black, are
+# refused, and so are one Memnite and three. Two Memnites, both colorless, are taken and destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Dead Ringers
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Dark Confidant x2
+Memnite x3
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Confidant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dead Ringers.Cast
+! Bot1.Target(Bot2.Battlefield.Dark Confidant; Bot2.Battlefield.Dark Confidant#2)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Memnite#3)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Dark Confidant; Dark Confidant; Memnite; Mox Jet
+Bot2.Graveyard = Memnite; Memnite; Black Lotus

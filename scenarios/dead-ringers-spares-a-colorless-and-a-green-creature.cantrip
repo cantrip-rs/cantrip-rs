@@ -1,0 +1,47 @@
+# Dead Ringers ({4}{B}) on Memnite (colorless) and Llanowar Elves (green): either one is a color the other isn't, so neither is destroyed
+# (CR 608.2h). The cast is paid exactly with Black Lotus (green), Island and Swamp, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Dead Ringers
+Swamp
+Island x8
+
+[Bot2 Deck]
+Memnite
+Llanowar Elves
+Forest
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dead Ringers.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Llanowar Elves.Power = 1

@@ -1,0 +1,46 @@
+# Dead Ringers ({4}{B}): "Destroy two target nonblack creatures unless either one is a color the other isn't. They can't be regenerated."
+# On turn 3 Bot1 is refused with green and blue mana only ({B} missing, CR 601.2h), then pays exactly with Black Lotus (green), Island and Swamp.
+# Of two colorless Memnites neither is a color the other isn't, so both are destroyed with no regeneration (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Dead Ringers
+Swamp
+Island x8
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Dead Ringers.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dead Ringers.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite#2 = (absent)

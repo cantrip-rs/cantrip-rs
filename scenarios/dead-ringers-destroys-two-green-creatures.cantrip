@@ -1,0 +1,41 @@
+# Dead Ringers on two green Llanowar Elves: neither is a color the other isn't, so both are destroyed (CR 105.2).
+
+[Bot1 Deck]
+Black Lotus
+Dead Ringers
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves x2
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dead Ringers.Cast
+Bot1.Target(Bot2.Battlefield.Llanowar Elves; Bot2.Battlefield.Llanowar Elves#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves; Llanowar Elves
