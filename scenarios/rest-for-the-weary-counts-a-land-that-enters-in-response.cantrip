@@ -1,0 +1,28 @@
+# Rest for the Weary looks for the land as it resolves (CR 608.2h), and a land put onto the battlefield by an effect counts. On
+# turn 3 Bot1, which has had no land enter this turn, casts it and in response fetches an Island with the Evolving Wilds of
+# turn 1: Bot1 gains 8 life.
+
+[Bot1 Deck]
+Evolving Wilds
+Rest for the Weary
+Mox Pearl
+Mox Ruby
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rest for the Weary.Cast(Bot1)
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 28

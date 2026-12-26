@@ -1,0 +1,19 @@
+# Rest for the Weary: Mox Pearl and Mox Ruby pay {1}{W}; no land entered this turn, so the target player (Bot1) gains 4: 24 life.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Rest for the Weary
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rest for the Weary.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24

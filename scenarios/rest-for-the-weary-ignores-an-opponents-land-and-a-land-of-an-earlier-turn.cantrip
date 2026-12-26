@@ -1,0 +1,26 @@
+# Rest for the Weary: "if you had a land enter the battlefield under your control this turn". Bot1's Plains entered on turn 1.
+# On turn 2 Bot2, the target, had an Island enter, but Bot1 did not: Bot2 gains only 4 life (24) and Bot1 none.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Rest for the Weary
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rest for the Weary.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 24
+? Bot1.Life = 20
