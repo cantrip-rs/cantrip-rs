@@ -1,0 +1,11 @@
+{
+  "name": "Thundercloud Elemental",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\n{3}{U}: Tap all creatures with toughness 2 or less.\n{3}{U}: All other creatures lose flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
