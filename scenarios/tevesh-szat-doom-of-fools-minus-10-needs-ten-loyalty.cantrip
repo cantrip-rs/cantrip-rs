@@ -1,0 +1,54 @@
+# The -10 is refused at 9 loyalty and paid with the last counter at exactly 10, and still resolves (CR 606.6, 113.7a). Show and Tell puts
+# Omniscience onto the battlefield, so spells from hand are free. He has eight on turn 3, nine on turn 5 and ten on turn 7; the +1s sacrifice
+# nothing. Bot1's own commander comes from the command zone.
+
+[Format]
+Commander
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Omniscience
+Black Lotus
+Show and Tell
+Tevesh Szat, Doom of Fools
+Plains x3
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Tevesh Szat, Doom of Fools.Cast(Ability: Without paying)
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: Create two)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: Create two)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: You may sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: Gain control of all commanders; Cost: short)
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: You may sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T9 Bot1.Main1]
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: Gain control of all commanders)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Power = 0
+Bot1.Battlefield.Tevesh Szat, Doom of Fools = (absent)

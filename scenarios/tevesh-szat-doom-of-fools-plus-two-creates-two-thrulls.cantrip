@@ -1,0 +1,31 @@
+# Tevesh Szat's +2: two 0/1 black Thrull creature tokens. Loyalty 4 + 2 = 6.
+
+[Bot1 Deck]
+Black Lotus x2
+Tevesh Szat, Doom of Fools
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tevesh Szat, Doom of Fools.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Activate(Ability: Create two)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Thrull Token#2.Power = 0
+Bot1.Battlefield.Thrull Token#2.Toughness = 1
+Bot1.Battlefield.Thrull Token#2.Colors = Black
+Bot1.Battlefield.Thrull Token#2.Subtypes = Thrull
+Bot1.Battlefield.Tevesh Szat, Doom of Fools.Counters.Loyalty = 6
