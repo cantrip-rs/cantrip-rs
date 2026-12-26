@@ -1,0 +1,89 @@
+# "A creature you control": Bot1's Elvish Visionary, not Bot2's Memnite. Mercurial Pretender, a copy of it, draws a card as
+# it enters (the ruling) and has "{2}{U}{U}: Return this creature to its owner's hand" (CR 707.9a). The ability is copiable:
+# a Clone of it returns too. Five mana pay for one return, and {U} is left.
+
+[Variant]
+Bot1: hand 23; maximum 30
+
+[Bot1 Deck]
+Gleemox x20
+Elvish Visionary
+Mercurial Pretender
+Clone
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Mercurial Pretender.Cast
+Bot1.Accept
+[Bot1.Main2]
+? Bot1.Battlefield.Elvish Visionary#2.ManaValue = 2
+? Bot1.Battlefield.Elvish Visionary#3 = (absent)
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Elvish Visionary#2)
+[Bot1.End]
+? Bot1.Battlefield.Elvish Visionary#3.ManaValue = 2
+? Bot1.Battlefield.Elvish Visionary#4 = (absent)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#15.Activate(Color: Blue)
+Bot1.Battlefield.Elvish Visionary#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Clone; Island; Island; Island; Island
+Bot1.Battlefield.Gleemox#16.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#17.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#18.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#19.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#20.Activate(Color: Blue)
+Bot1.Battlefield.Elvish Visionary#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Elvish Visionary.Power = 1
+Bot1.Hand = Clone; Island; Island; Island; Island; Mercurial Pretender
+Bot1.Mana = {U}
