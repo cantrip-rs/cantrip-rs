@@ -1,0 +1,45 @@
+# Sorin, Vengeful Bloodlord's -X: return target creature card with mana value X from your graveyard; it is a Vampire in addition to its other types. With X = 2 it is Grizzly Bears, a
+# Bear Vampire, still one on turn 2; Hill Giant (4) is refused for X = 2, and X = 5 is more than his loyalty.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Grizzly Bears
+Hill Giant
+Air Elemental
+Black Lotus x2
+Mox Jet
+Sorin, Vengeful Bloodlord
+One with Nothing
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin, Vengeful Bloodlord.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Activate(Ability: Return target creature card; X: 2)
+! Bot1.Battlefield.Sorin, Vengeful Bloodlord.Activate(Ability: Return target creature card; X: 5)
+! Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Counters.Loyalty = 2

@@ -1,0 +1,38 @@
+# X may be all of his four loyalty counters, not five (CR 606.6, 107.3a), and the ability still resolves once he has left (CR 113.7a): Hill
+# Giant is a Giant Vampire, untapped. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. One with Nothing
+# discards it. The refusal is judged at the announcement of X in the line above it.
+
+[Bot1 Deck]
+Hill Giant
+Omniscience
+Black Lotus
+Show and Tell
+Sorin, Vengeful Bloodlord
+One with Nothing
+Plains x1
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Sorin, Vengeful Bloodlord.Cast(Ability: Without paying)
+Bot1.Hand.One with Nothing.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Activate(Ability: Return target creature card; X: 4)
+! Bot1.Battlefield.Sorin, Vengeful Bloodlord.Activate(Ability: Return target creature card; X: 5)
+Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Subtypes = Giant; Vampire
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Battlefield.Sorin, Vengeful Bloodlord = (absent)

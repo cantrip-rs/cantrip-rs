@@ -1,0 +1,68 @@
+# Sorin, Vengeful Bloodlord: during your turn, creatures and planeswalkers you control have lifelink. His +2 deals 1 damage to Bot2 on turn 1 and gains Bot1 1 life; on turn 3 it
+# is Bot2's Chandra (4 to 3), and Memnite attacks for 1: 23 life. Grizzly Bears has it too. On turn 4, Bot2's, nothing of Bot1's has lifelink; Bot2's Memnite never has. A creature is no legal target.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Sorin, Vengeful Bloodlord
+Memnite
+Grizzly Bears
+Plains x1
+Plains x40
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Chandra, Torch of Defiance
+Memnite
+Island x3
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin, Vengeful Bloodlord.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Activate(Bot2; Ability: 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sorin, Vengeful Bloodlord.Keywords = Lifelink
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+? Bot1.Battlefield.Grizzly Bears.Keywords = Lifelink
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Chandra, Torch of Defiance.Keywords = (absent)
+! Bot1.Battlefield.Sorin, Vengeful Bloodlord.Activate(Bot2.Battlefield.Memnite; Ability: 1 damage)
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Activate(Bot2.Battlefield.Chandra, Torch of Defiance; Ability: 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 3
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+? Bot1.Life = 23
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Keywords = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Counters.Loyalty = 8

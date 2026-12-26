@@ -1,0 +1,43 @@
+# Artificial Evolution makes Sorin, Vengeful Bloodlord's text say Goblin for Vampire (CR 612.1): the Grizzly Bears he returns are a Bear Goblin.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Grizzly Bears
+Black Lotus x3
+Mox Jet
+Sorin, Vengeful Bloodlord
+Artificial Evolution
+One with Nothing
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin, Vengeful Bloodlord.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sorin, Vengeful Bloodlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sorin, Vengeful Bloodlord.Activate(Ability: Return target creature card; X: 2)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Goblin
