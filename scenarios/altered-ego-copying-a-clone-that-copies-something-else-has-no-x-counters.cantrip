@@ -1,0 +1,62 @@
+# Each other creature of Deanna Troi's controller enters with a +1/+1 counter, so a Clone that copied nothing lives. Altered
+# Ego, X 2, enters as a copy of that Clone and then, by Clone's ability, as a copy of Memnite: the first copy effect's
+# additional counters are not applied, as another copy effect was applied after it (CR 707.9e). It has Deanna Troi's counter
+# only.
+
+[Variant]
+Bot1: hand 18; maximum 30
+
+[Bot1 Deck]
+Gleemox x14
+Deanna Troi, Psychic Counsel
+Memnite
+Clone
+Altered Ego
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Deanna Troi, Psychic Counsel.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Decline
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Hand.Altered Ego.Cast(X: 2)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Clone)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Clone.Power = 1
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#2.Power = 2

@@ -1,0 +1,52 @@
+# X is 3: Altered Ego enters as a copy of Bear Cub with three additional +1/+1 counters (CR 707.9e). Essence Flux then
+# exiles it and returns it: it is no longer a spell that was cast, so X is 0 (CR 107.3m), and it is a Bear Cub without
+# counters.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Bear Cub
+Altered Ego
+Essence Flux
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Altered Ego.Cast(X: 3)
+Bot1.Accept
+? Bot1.Battlefield.Bear Cub#2.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Bear Cub#2.Power = 5
+? Bot1.Battlefield.Bear Cub#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Essence Flux.Cast(Bot1.Battlefield.Bear Cub#2)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bear Cub#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bear Cub#2.Power = 2
