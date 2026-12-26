@@ -1,0 +1,38 @@
+# -6 may take the artifact card from the hand. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. With three
+# lands and Vorinclex, Monstrous Raider Dakkon has six; Bot1 puts Ornithopter onto the battlefield from the hand.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dakkon, Shadow Slayer
+Vorinclex, Monstrous Raider
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dakkon, Shadow Slayer.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dakkon, Shadow Slayer.Counters.Loyalty = 6
+Bot1.Battlefield.Dakkon, Shadow Slayer.Activate(Ability: You may put)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Graveyard = Dakkon, Shadow Slayer; Show and Tell; Black Lotus

@@ -1,0 +1,44 @@
+# Dakkon enters with a loyalty counter for each land you control (CR 306.5b, 614.1c). Show and Tell puts Omniscience onto the battlefield,
+# so spells from hand are free. With two Islands he has two on turn 3; +1 surveils 2, Ponder into the graveyard and an Island kept; on turn
+# 5 -3 exiles Bot2's Serra Angel and he is put into the graveyard (CR 704.5i).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dakkon, Shadow Slayer
+Island
+Island
+Island
+Island
+Ponder
+Mountain
+Island x20
+
+[Bot2 Deck]
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Serra Angel)
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dakkon, Shadow Slayer.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dakkon, Shadow Slayer.Counters.Loyalty = 2
+Bot1.Battlefield.Dakkon, Shadow Slayer.Activate(Ability: Surveil)
+Bot1.Arrange(Mountain | Ponder)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Dakkon, Shadow Slayer.Counters.Loyalty = 3
+Bot1.Battlefield.Dakkon, Shadow Slayer.Activate(Serra Angel; Ability: Exile)
+
+[Expect]
+Turn = 5
+Exile = Serra Angel
+Bot1.Graveyard = Dakkon, Shadow Slayer; Ponder; Show and Tell; Black Lotus

@@ -1,0 +1,7 @@
+{
+  "name": "Dakkon, Shadow Slayer",
+  "manaCost": "{W}{U}{B}",
+  "type": "Legendary Planeswalker — Dakkon",
+  "loyalty": 0,
+  "oracleText": "Dakkon enters with a number of loyalty counters on him equal to the number of lands you control.\n+1: Surveil 2.\n−3: Exile target creature.\n−6: You may put an artifact card from your hand or graveyard onto the battlefield."
+}

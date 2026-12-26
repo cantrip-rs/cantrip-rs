@@ -1,0 +1,44 @@
+# -6 is refused at 5 loyalty and paid with the last counter at exactly 6, and still resolves (CR 606.6, 113.7a). Show and Tell puts
+# Omniscience onto the battlefield, so spells from hand are free. Lands on turns 1, 3 and 5 give him three; he has five on turn 9 and six on
+# turn 11.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dakkon, Shadow Slayer
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dakkon, Shadow Slayer.Cast(Ability: Without paying)
+Bot1.Battlefield.Dakkon, Shadow Slayer.Activate(Ability: Surveil)
+Bot1.Arrange(Island; Island | )
+[T7 Bot1.Main1]
+Bot1.Battlefield.Dakkon, Shadow Slayer.Activate(Ability: Surveil)
+Bot1.Arrange(Island; Island | )
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Dakkon, Shadow Slayer.Activate(Ability: You may put; Cost: short)
+Bot1.Battlefield.Dakkon, Shadow Slayer.Activate(Ability: Surveil)
+Bot1.Arrange(Island; Island | )
+[T11 Bot1.Main1]
+Bot1.Battlefield.Dakkon, Shadow Slayer.Activate(Ability: You may put)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Dakkon, Shadow Slayer = (absent)
