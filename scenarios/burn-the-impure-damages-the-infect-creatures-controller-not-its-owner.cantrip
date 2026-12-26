@@ -1,0 +1,32 @@
+# Burn the Impure: "that creature's controller" is who controls it as the spell resolves. Bot1 takes Bot2's Glistener Elf
+# (infect) with Act of Treason and burns it: the 3 damage goes to Bot1, not to Bot2, its owner.
+
+[Bot1 Deck]
+Black Lotus x2
+Act of Treason
+Burn the Impure
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Glistener Elf
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Glistener Elf.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Glistener Elf)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Burn the Impure.Cast(Bot1.Battlefield.Glistener Elf)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard = Glistener Elf

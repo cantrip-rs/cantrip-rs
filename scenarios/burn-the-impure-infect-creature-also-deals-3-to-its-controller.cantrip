@@ -1,0 +1,45 @@
+# Burn the Impure (3 damage) targets Bot2's Blighted Agent, which has infect. The Agent is a creature with infect, so the spell
+# deals 3 more damage to its controller (Bot2): Bot2 goes from 20 to 17. The Agent dies to the first 3 damage. No poison is given.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Burn the Impure
+Mountain x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Blighted Agent
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Blighted Agent.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Burn the Impure.Cast(Bot2.Battlefield.Blighted Agent)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Poison = 0
+Bot1.Life = 20
+Bot2.Battlefield.Blighted Agent = (absent)
+Bot1.Graveyard = Burn the Impure

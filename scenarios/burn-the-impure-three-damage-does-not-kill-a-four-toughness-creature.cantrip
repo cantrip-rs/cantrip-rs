@@ -1,0 +1,39 @@
+# Burn the Impure (3 damage) targets Bot2's Kraken Hatchling (0/4, no infect). Three damage does not kill a 4-toughness creature, and the
+# Hatchling has no infect, so the spell deals nothing to Bot2: Bot2 stays at 20 with no poison counters. The Hatchling is still a 0/4.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Burn the Impure
+Mountain x20
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Burn the Impure.Cast(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Poison = 0
+Bot2.Battlefield.Kraken Hatchling.Power = 0
+Bot2.Battlefield.Kraken Hatchling.Toughness = 4

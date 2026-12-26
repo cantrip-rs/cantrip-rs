@@ -1,0 +1,36 @@
+# Burn the Impure targets Bot2's Ornithopter (0/2, no infect). The 3 damage kills it and the spell deals nothing to Bot2 beyond
+# that: Bot2 stays at 20 and gets no poison counters.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Burn the Impure
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Burn the Impure.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Poison = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Burn the Impure
