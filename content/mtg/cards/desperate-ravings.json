@@ -1,0 +1,6 @@
+{
+  "name": "Desperate Ravings",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Draw two cards, then discard a card at random.\nFlashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
