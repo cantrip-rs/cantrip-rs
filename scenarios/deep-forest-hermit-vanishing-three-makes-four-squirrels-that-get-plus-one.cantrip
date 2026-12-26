@@ -1,0 +1,51 @@
+# Deep Forest Hermit, vanishing 3 (CR 702.63a): "When this creature enters, create four 1/1 green Squirrel creature tokens" and
+# "Squirrels you control get +1/+1." Cast on turn 1 for {3}{G}{G} from Black Lotus (three green), Mox Emerald and Mox Jet. The four
+# tokens are 2/2 while Hermit is on the battlefield; Hermit itself is a 1/1 (not a Squirrel, so it gets no bonus). On turn 7 Hermit is
+# sacrificed and the tokens become 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Deep Forest Hermit
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deep Forest Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Deep Forest Hermit.Counters.Time = 3
+? Bot1.Battlefield.Deep Forest Hermit.Power = 1
+? Bot1.Battlefield.Squirrel Token#1.Power = 2
+? Bot1.Battlefield.Squirrel Token#1.Toughness = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Deep Forest Hermit.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Deep Forest Hermit.Counters.Time = 1
+[T7 Bot1.Main1]
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Squirrel Token#1.Power = 1
+? Bot1.Battlefield.Squirrel Token#1.Toughness = 1
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Squirrel Token; Squirrel Token; Squirrel Token; Squirrel Token
+Bot1.Graveyard = Deep Forest Hermit; Black Lotus

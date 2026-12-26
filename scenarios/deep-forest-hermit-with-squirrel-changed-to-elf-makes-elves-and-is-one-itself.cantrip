@@ -1,0 +1,46 @@
+# "Squirrel" is a creature type word in both of Deep Forest Hermit's abilities (CR 612.2, 612.4). Bot1 changes it to Elf with
+# Artificial Evolution in the spell on the stack, and the permanent it becomes keeps the change (CR 400.7a): the four tokens are
+# Elves, and "Elves you control get +1/+1" gives it to them and to the Hermit, an Elf Druid.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Deep Forest Hermit
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deep Forest Hermit.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Deep Forest Hermit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Squirrel)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Deep Forest Hermit.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Token#4.Subtypes = Elf
+? Bot1.Battlefield.Squirrel Token = (absent)
+
+[Expect]
+Bot1.Battlefield = Deep Forest Hermit; Elf Token; Elf Token; Elf Token; Elf Token; Mox Emerald; Mox Jet; Mox Sapphire
+Bot1.Battlefield.Elf Token#4.Subtypes = Elf
+Bot1.Battlefield.Elf Token#4.Power = 2
+Bot1.Battlefield.Deep Forest Hermit.Power = 2
+Bot1.Battlefield.Deep Forest Hermit.Toughness = 2

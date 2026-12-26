@@ -1,0 +1,50 @@
+# Deep Forest Hermit: "Squirrels you control get +1/+1." Bot2 bolts Hermit (a 1/1 with three time counters) on turn 2, so it dies with
+# counters left. Its static ends with it, so the four Squirrel tokens it made stay on the battlefield as 1/1s. Cast on turn 1 for
+# {3}{G}{G} from Black Lotus, Mox Emerald and Mox Jet.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Deep Forest Hermit
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deep Forest Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Token#1.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Deep Forest Hermit)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Squirrel Token#1.Power = 1
+? Bot1.Battlefield.Squirrel Token#1.Toughness = 1
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Squirrel Token; Squirrel Token; Squirrel Token; Squirrel Token
+Bot1.Graveyard = Deep Forest Hermit; Black Lotus
