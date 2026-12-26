@@ -1,0 +1,41 @@
+# Aetherstream Leopard (2/3 trample) is cast on turn 1 with Mox Emerald and Black Lotus (Green). On turn 3 it attacks, Bot1 accepts the {E}
+# payment (4/3 trample, energy to 0), and Bot2's Memnite (1/1) blocks: 1 damage is lethal, so 3 tramples over to Bot2 (17) (CR 702.19b,
+# 510.1c, 603.2, 118.12).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Aetherstream Leopard
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Aetherstream Leopard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aetherstream Leopard)
+Bot1.Accept
+Bot2.Block(Memnite > Aetherstream Leopard)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Energy = 0
+Bot1.Battlefield.Aetherstream Leopard.Power = 4
+Bot2.Graveyard = Memnite

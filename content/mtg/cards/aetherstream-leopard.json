@@ -1,0 +1,11 @@
+{
+  "name": "Aetherstream Leopard",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Trample\nWhen this creature enters, you get {E} (an energy counter).\nWhenever this creature attacks, you may pay {E}. If you do, it gets +2/+0 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
