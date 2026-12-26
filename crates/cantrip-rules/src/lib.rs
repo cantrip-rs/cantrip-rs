@@ -3073,6 +3073,13 @@ impl<'a> Cx<'a> {
         natural
     }
 
+    /// Tells every player what the die `player` rolled shows, or comes to, before the roll is recorded: known to those who decide
+    /// after it what becomes of theirs, rolled at the same time (CR 101.4b, `roll_die_each`).
+    fn tell_die(&mut self, player: PlayerId, shown: i32) {
+        let source = self.resolving().map_or(ObjectId::NONE, |item| item.object);
+        self.record_only(Event::Chose { player, source, choice: ChoiceMade::Die(shown), to: ChosenTo::Choose });
+    }
+
     /// Whether `player` has the die they just rolled, which shows `natural`, rolled again (`CardDef::rerolls`): "once each turn, you
     /// may pay [cost] to reroll one or more dice you rolled". Each such ability not yet used this turn asks once, in timestamp
     /// order, before any modifier and before the roll is recorded, so what triggers on a roll sees only the last one. With a
@@ -4733,6 +4740,38 @@ impl cantrip_api::Game for Cx<'_> {
         self.emit(Event::DieRolled { player, sides: sides as u8, natural: natural as u8, result });
         self.end_effects_until_rolled(result);
         Roll { natural, result }
+    }
+
+    fn roll_die_each(&mut self, players: &[PlayerId], sides: u32) -> Vec<Roll> {
+        let naturals: Vec<u32> = players.iter().map(|&player| self.highest_rolled(player, sides, 1)).collect();
+        // Told only where someone may still change their own: otherwise the rolls recorded below say it all.
+        let decided = players.iter().any(|&player| {
+            !static_rules::rerolls(self, self.cards(), player).is_empty() || !static_rules::roll_modifiers(self, self.cards(), player).is_empty()
+        });
+        if decided {
+            for (&player, &natural) in players.iter().zip(&naturals) {
+                self.tell_die(player, natural as i32);
+            }
+        }
+        let mut rolls = Vec::with_capacity(players.len());
+        for (&player, &shown) in players.iter().zip(&naturals) {
+            let natural = self.rerolled(player, sides, shown);
+            let result = self.modified_result(player, natural as i32);
+            if result != shown as i32 {
+                self.tell_die(player, result);
+            }
+            rolls.push(Roll { natural, result });
+        }
+        let events: Vec<Event> = players
+            .iter()
+            .zip(&rolls)
+            .map(|(&player, roll)| Event::DieRolled { player, sides: sides as u8, natural: roll.natural as u8, result: roll.result })
+            .collect();
+        self.emit_batch(&events, None);
+        for roll in &rolls {
+            self.end_effects_until_rolled(roll.result);
+        }
+        rolls
     }
 
     fn choose_at_random(&mut self, count: usize) -> usize {

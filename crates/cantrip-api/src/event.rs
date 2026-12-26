@@ -826,6 +826,9 @@ pub enum ChoiceMade {
     Effect { of: ObjectId, hint: &'static str, card: CardId, words: WordsKey },
     /// The change of life, of several events of the player's own, that the effects apply to first (CR 101.4c, 616.1).
     Life(i32),
+    /// No choice, but what the players choosing after are to know the same way: what a die the player rolled together with other
+    /// players' shows, or what they made of it (CR 101.4b, 706.2, `Game::roll_die_each`), before the roll is recorded.
+    Die(i32),
     /// Nothing, of a choice that allowed none ("you may put a card from your hand onto the battlefield"; "up to one").
     Nothing,
 }

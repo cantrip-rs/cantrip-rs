@@ -197,3 +197,28 @@ fn all_but_the_highest_of_several_dice_are_ignored() {
         assert_eq!(cx.g.log.iter().filter(|r| matches!(r.event, Event::DieRolled { .. })).count(), 1);
     }
 }
+
+/// Each of several players rolls one die at one time (CR 608.2e): the first to decide has seen every die, and the next what the one
+/// before made of theirs (CR 101.4b). The rolls are recorded together, with the results they have in the end; nothing is told
+/// where nobody can change one.
+#[test]
+fn dice_rolled_by_each_player_are_all_seen_before_one_is_changed() {
+    let told = |game: &Game| -> Vec<(PlayerId, i32)> {
+        game.log.iter().filter_map(|r| if let Event::Chose { player, choice: ChoiceMade::Die(shown), .. } = r.event { Some((player, shown)) } else { None }).collect()
+    };
+    let dice = |game: &Game| -> Vec<(PlayerId, i32)> {
+        game.log.iter().filter_map(|r| if let Event::DieRolled { player, result, .. } = r.event { Some((player, result)) } else { None }).collect()
+    };
+    let mut game = game_with(&[&SHIFT], &[4, 5], &[]);
+    cantrip_api::Game::roll_die_each(&mut cx(&mut game), &[YOU, THEM], 6);
+    assert!(asked(&game).is_some());
+    assert_eq!(told(&game), [(YOU, 4), (THEM, 5)]);
+    let mut game = game_with(&[&SHIFT], &[4, 5], &[1]);
+    let rolls = cantrip_api::Game::roll_die_each(&mut cx(&mut game), &[YOU, THEM], 6);
+    assert_eq!(rolls.iter().map(|r| (r.natural, r.result)).collect::<Vec<_>>(), [(4, 5), (5, 5)]);
+    assert_eq!(told(&game), [(YOU, 4), (THEM, 5), (YOU, 5)]);
+    assert_eq!(dice(&game), [(YOU, 5), (THEM, 5)]);
+    let mut game = game_with(&[], &[4, 5], &[]);
+    cantrip_api::Game::roll_die_each(&mut cx(&mut game), &[YOU, THEM], 6);
+    assert!(told(&game).is_empty());
+}

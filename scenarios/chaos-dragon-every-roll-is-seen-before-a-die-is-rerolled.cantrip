@@ -1,0 +1,54 @@
+# "Each player rolls a d20" is one roll of all of them (CR 608.2e): Bot1's 10 and Bot2's 15 are there before Bot1 decides whether to
+# reroll with Monitor Monitor (CR 101.4, 706.2b). The reroll, the third die, is an 18: Bot1 alone has the highest result, and the
+# Dragon attacks Bot2.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Monitor Monitor
+Chaos Dragon
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+10; 15; 18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monitor Monitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chaos Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Attack(Chaos Dragon > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 18
+Bot2.DiceRolled = d20: 15
+Bot2.Life = 16

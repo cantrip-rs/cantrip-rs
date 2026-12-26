@@ -2089,6 +2089,11 @@ pub trait Game: Query {
     /// left: `player` has rolled that one die, and the ignored ones never happened. `dice` is one or more; an effect that
     /// says to roll none doesn't call this. Iron Mastiff.
     fn roll_and_keep_highest(&mut self, player: PlayerId, sides: u32, dice: u32, modifier: i32) -> Roll;
+    /// "Each player rolls a die" (CR 608.2e): each of `players`, in turn order, rolls one die with this many sides, all of them at one
+    /// time. Every natural result is seen before anybody decides whether to reroll or change their own, which they do one after
+    /// another, each knowing what the players before them made of theirs (CR 101.4, 101.4b, 706.2a-b). The rolls are recorded
+    /// together. Chaos Dragon.
+    fn roll_die_each(&mut self, players: &[PlayerId], sides: u32) -> Vec<Roll>;
     /// One of `count` things is chosen at random: its index, below `count`; recorded as
     /// `Event::ChosenAtRandom`. Nothing is drawn when there is no choice (`count` of 0 or 1 gives 0).
     fn choose_at_random(&mut self, count: usize) -> usize;

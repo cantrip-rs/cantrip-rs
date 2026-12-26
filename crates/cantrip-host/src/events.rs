@@ -313,6 +313,7 @@ impl Tracker {
                     }
                     ChoiceMade::Life(amount) if amount > 0 => options.push(format!("gain {amount} life")),
                     ChoiceMade::Life(amount) => options.push(format!("lose {} life", amount.unsigned_abs())),
+                    ChoiceMade::Die(shown) => options.push(format!("a roll of {shown}")),
                     ChoiceMade::Nothing => {}
                 }
             }

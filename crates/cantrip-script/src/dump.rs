@@ -678,6 +678,7 @@ impl StateDump {
                         ChoiceMade::Subtype(subtype) => subtype.name().to_string(),
                         ChoiceMade::Effect { of, .. } => game.known_name(of).to_string(),
                         ChoiceMade::Life(amount) => format!("{amount:+} life"),
+                        ChoiceMade::Die(shown) => format!("roll of {shown}"),
                         ChoiceMade::Nothing => "Nothing".to_string(),
                     }),
                     _ => None,
