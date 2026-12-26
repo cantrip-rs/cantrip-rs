@@ -1,0 +1,46 @@
+# +1 puts a corruption counter on Bot2's Prodigal Sorcerer. Its ability can't target Dihada, who has protection from it, and pings Bot1 instead. The
+# next +1 has no target. Loyalty 4 -> 6.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Geyadrone Dihada
+Island x20
+
+[Bot2 Deck]
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Prodigal Sorcerer)
+Bot1.Hand.Geyadrone Dihada.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Geyadrone Dihada.Activate(Prodigal Sorcerer; Ability: Each opponent loses)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Geyadrone Dihada)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Geyadrone Dihada.Activate(Bot1.Battlefield.Omniscience; Ability: Each opponent loses)
+Bot1.Battlefield.Geyadrone Dihada.Activate(Ability: Each opponent loses)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 16
+Bot2.Battlefield.Prodigal Sorcerer.Counters.Corruption = 1
+Bot1.Battlefield.Geyadrone Dihada.Counters.Loyalty = 6

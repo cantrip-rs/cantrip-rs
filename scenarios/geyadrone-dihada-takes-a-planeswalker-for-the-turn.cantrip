@@ -1,0 +1,47 @@
+# -3 on Bot2's Garruk Wildspeaker: Bot1 controls him this turn and uses his -1, 3 -> 2 loyalty, so the Beast is Bot1's. He goes back at end of turn
+# with the corruption counter. Omniscience is no legal target.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Geyadrone Dihada
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Garruk Wildspeaker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Garruk Wildspeaker.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Geyadrone Dihada.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Geyadrone Dihada.Activate(Bot2.Battlefield.Omniscience; Ability: Gain control of target)
+Bot1.Battlefield.Geyadrone Dihada.Activate(Bot2.Battlefield.Garruk Wildspeaker; Ability: Gain control of target)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk Wildspeaker.Activate(Ability: Create a 3/3)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Beast Token.Power = 3
+Bot2.Battlefield.Garruk Wildspeaker.Counters.Loyalty = 2
+Bot2.Battlefield.Garruk Wildspeaker.Counters.Corruption = 1
+Bot1.Battlefield.Geyadrone Dihada.Counters.Loyalty = 1
