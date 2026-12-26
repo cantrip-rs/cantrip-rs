@@ -10,19 +10,11 @@ pub static SWEEPING_CLEAVE: CardDef = CardDef {
     ..oracle::SWEEPING_CLEAVE
 };
 
-/// "Double its power until end of turn." (CR 701.10a): the creature that attacked gets +X/+0 for the power it has as the ability
-/// resolves, whether or not this Equipment is still attached to it.
-fn double_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(creature) = item.subject else { return Ok(()) };
-    double::power(g, item.object, creature);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             ATTACHED_CREATURE_ATTACKS_SUBJECT,
-            double_its_power,
+            double::its_power,
             "Whenever equipped creature attacks, double its power until end of turn.",
         ),
         equip(mana("{1}{R}"), "Equip {1}{R}"),

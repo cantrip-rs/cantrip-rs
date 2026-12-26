@@ -62,6 +62,15 @@ pub fn power(g: &mut dyn Game, source: ObjectId, creature: ObjectId) {
     g.add_effect(source, creature, EffectKind::Pump(power, 0), Duration::EndOfTurn);
 }
 
+/// "Whenever [a creature attacks], double its power until end of turn" (CR 701.10a): the creature the trigger is about
+/// (`StackItem::subject`) gets +X/+0 for the power it has as the ability resolves. Two-Handed Axe and Death Kiss print it.
+pub fn its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(creature) = item.subject {
+        power(g, item.object, creature);
+    }
+    Ok(())
+}
+
 /// Double `player`'s life total (CR 701.10d): they gain or lose an amount of life such that their new life total is twice
 /// its current value, so a player at 0 or less loses life equal to their life total's size (CR 107.1b). The gain or loss is
 /// one event, which the effects that replace it see (Alhammarret's Archive, Boon Reflection, "players can't gain life").
