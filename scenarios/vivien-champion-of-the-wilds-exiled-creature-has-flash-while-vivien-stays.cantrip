@@ -1,0 +1,39 @@
+# Vivien's static ability also covers the exiled card: exiled on turn 1, Grizzly Bears are cast from exile on Bot2's turn.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Vivien, Champion of the Wilds
+Black Lotus
+Island
+Island
+Island
+Shock
+Grizzly Bears
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien, Champion of the Wilds.Cast
+Bot1.Battlefield.Vivien, Champion of the Wilds.Activate(Ability: Look at the top three)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Vivien, Champion of the Wilds.Counters.Loyalty = 2
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Exile.Count = 0

@@ -1,0 +1,43 @@
+# With no creature card among the three, one must be exiled all the same (2019-05-03 ruling). It may be cast only if it's a creature spell:
+# Lightning Bolt can't be cast from exile, though the one in Bot1's hand can.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Vivien, Champion of the Wilds
+Lightning Bolt
+Island
+Island
+Island
+Lightning Bolt
+Shock
+Howling Mine
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien, Champion of the Wilds.Cast
+Bot1.Battlefield.Vivien, Champion of the Wilds.Activate(Ability: Look at the top three)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Lightning Bolt; Shock; Howling Mine
+! Bot1.Choose()
+Bot1.Choose(Lightning Bolt)
+Bot1.Arrange(Shock; Howling Mine)
+? Exile.Count = 1
+? Bot1.Sees.Bot1.FaceDownExile = Lightning Bolt
+? Bot2.Sees.Bot1.FaceDownExile =
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 1
