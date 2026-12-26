@@ -1,0 +1,34 @@
+# Supertypes are copied (the ruling): Machine God's Effigy, a copy of Isamaru, is legendary, and Bot1 keeps one of the two
+# (CR 704.5j), the artifact here.
+
+[Bot1 Deck]
+Gleemox x5
+Isamaru, Hound of Konda
+Machine God's Effigy
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Machine God's Effigy.Cast
+Bot1.Accept
+Bot1.Choose(Bot1.Battlefield.Isamaru, Hound of Konda#2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Isamaru, Hound of Konda.Types = Artifact
+Bot1.Battlefield.Isamaru, Hound of Konda.Supertypes = Legendary
+Bot1.Graveyard = Isamaru, Hound of Konda

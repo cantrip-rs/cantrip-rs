@@ -1,0 +1,6 @@
+{
+  "name": "Machine God's Effigy",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "You may have this artifact enter as a copy of any creature on the battlefield, except it's an artifact and it has \"{T}: Add {U}.\" (It's not a creature.)\n{T}: Add {U}."
+}

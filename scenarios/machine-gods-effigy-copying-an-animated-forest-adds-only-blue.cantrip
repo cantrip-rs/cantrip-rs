@@ -1,0 +1,46 @@
+# Living Lands makes Bot1's Forest a creature. Machine God's Effigy as a copy of it is a basic artifact named Forest, no
+# land and no Forest by type, so it isn't animated and has "{T}: Add {U}" and not the {G} of a Forest (the ruling).
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Living Lands
+Forest
+Machine God's Effigy
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Living Lands.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Machine God's Effigy.Cast
+Bot1.Accept
+[Bot1.Main2]
+? Bot1.Battlefield.Forest#2.Types = Artifact
+? Bot1.Battlefield.Forest#2.Supertypes = Basic
+? Bot1.Battlefield.Forest#2.Subtypes = (absent)
+Bot1.Battlefield.Forest#2.Activate
+
+[Expect]
+Turn = 1
+Bot1.Mana = {U}
