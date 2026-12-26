@@ -1,0 +1,6 @@
+{
+  "name": "Aura Graft",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Gain control of target Aura that's attached to a permanent. Attach it to another permanent it can enchant."
+}

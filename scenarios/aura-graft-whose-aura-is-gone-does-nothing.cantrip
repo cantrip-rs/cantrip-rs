@@ -1,0 +1,44 @@
+# Bot2 destroys their own Holy Strength with Disenchant in response: Aura Graft has no legal target (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Aura Graft
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Black Lotus
+Phyrexian Walker
+Holy Strength
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Phyrexian Walker)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aura Graft.Cast(Bot2.Battlefield.Holy Strength)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot2.Battlefield.Holy Strength)
+Bot2.Pass
+Bot1.Pass
+? Stack = Aura Graft
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Disenchant; Holy Strength; Black Lotus
+Bot1.Battlefield = Memnite; Ornithopter

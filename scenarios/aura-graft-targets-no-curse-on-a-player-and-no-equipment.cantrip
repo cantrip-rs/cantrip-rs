@@ -1,0 +1,61 @@
+# "Target Aura that's attached to a permanent" (CR 303.4): Curse of Opulence is attached to Bot1, a player, and Bonesplitter is no
+# Aura. Of the two Auras on permanents Bot1 takes Wild Growth, which can enchant a land alone, so it goes from Bot2's Forest to
+# Bot1's Island, the only other land.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Memnite
+Aura Graft
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Black Lotus
+Curse of Opulence
+Wild Growth
+Holy Strength
+Bonesplitter
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Curse of Opulence.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Aura Graft.Cast(Bot2.Battlefield.Curse of Opulence)
+! Bot1.Hand.Aura Graft.Cast(Bot2.Battlefield.Bonesplitter)
+Bot1.Hand.Aura Graft.Cast(Bot2.Battlefield.Wild Growth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Wild Growth.AttachedTo = Island
+Bot2.Battlefield.Curse of Opulence.AttachedTo = Bot1
+Bot2.Battlefield.Holy Strength.AttachedTo = Ornithopter

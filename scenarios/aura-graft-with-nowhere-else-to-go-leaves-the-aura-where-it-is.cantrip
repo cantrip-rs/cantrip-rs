@@ -1,0 +1,31 @@
+# Holy Strength is on the only creature there is. Bot1 gains control of it, and it stays on Bot2's Phyrexian Walker (CR 701.3b).
+
+[Bot1 Deck]
+Black Lotus
+Aura Graft
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Phyrexian Walker
+Holy Strength
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Phyrexian Walker)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aura Graft.Cast(Bot2.Battlefield.Holy Strength)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Holy Strength.AttachedTo = Phyrexian Walker
+Bot2.Battlefield.Phyrexian Walker.Power = 1
