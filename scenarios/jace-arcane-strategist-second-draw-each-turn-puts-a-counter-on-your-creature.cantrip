@@ -1,0 +1,54 @@
+# Jace, Arcane Strategist's "whenever you draw your second card each turn": on turn 1 his +1 draws the first card, so nothing triggers; on
+# turn 3 the draw step's card is the first and his +1 the second, so it triggers and the target must be a creature Bot1 controls; Ancestral
+# Recall's three further cards don't trigger it again.
+
+[Bot1 Deck]
+Black Lotus x2
+Jace, Arcane Strategist
+Memnite
+Ornithopter
+Mox Sapphire
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Arcane Strategist.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Jace, Arcane Strategist.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Jace, Arcane Strategist.Counters.Loyalty = 5
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace, Arcane Strategist.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Jace, Arcane Strategist.Counters.Loyalty = 6
