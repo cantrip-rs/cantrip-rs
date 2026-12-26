@@ -1,0 +1,42 @@
+# Ravenous Gigantotherium devours nothing, so X is 3 and all 3 damage is for Shield Sphere (0/6). In response Snakeskin Veil makes
+# Gigantotherium a 4/4, but X was locked in as the damage was divided (its ruling, 2020-04-17): Shield Sphere has 3 damage, not 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Forest
+Shield Sphere
+Snakeskin Veil
+Ravenous Gigantotherium
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ravenous Gigantotherium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Divide(Shield Sphere: 3)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Ravenous Gigantotherium)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Ravenous Gigantotherium.Power = 4
+Bot1.Battlefield.Shield Sphere.Damage = 3

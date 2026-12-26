@@ -1,0 +1,75 @@
+# Ravenous Gigantotherium (devour 3, CR 702.82a) with Bot1 sacrificing Llanowar Elves as it enters: three +1/+1 counters, so it is a
+# 6/6 and X is 6. Its enters trigger divides 6 damage: 1 to Grizzly Bears (2/2, survives and deals its 2 back) and 5 to Ornithopter
+# (0/2, dies, deals nothing back). Bot1 takes 2 from the Bears, so Gigantotherium is a 6/6 with 2 damage. The Elves were tapped for
+# mana before the sacrifice (a permanent sacrificed to devour may already have paid), and the Elves are in the graveyard.
+# Refused: a division that adds up to 5, not 6 (the total is its power).
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Ravenous Gigantotherium
+Swamp x12
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Ravenous Gigantotherium.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+! Bot1.Divide(Bot2.Battlefield.Grizzly Bears: 1; Bot2.Battlefield.Ornithopter: 4)
+Bot1.Divide(Bot2.Battlefield.Grizzly Bears: 1; Bot2.Battlefield.Ornithopter: 5)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ravenous Gigantotherium.Power = 6
+Bot1.Battlefield.Ravenous Gigantotherium.Toughness = 6
+Bot1.Battlefield.Ravenous Gigantotherium.Damage = 2
+Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Graveyard = Llanowar Elves
