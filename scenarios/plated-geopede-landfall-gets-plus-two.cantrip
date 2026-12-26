@@ -1,0 +1,30 @@
+# Plated Geopede, {1}{R}, 1/1 with first strike: landfall gives it +2/+2 until end of turn (CR 611.2a, 702.7). Bot1 casts it with Mox Ruby and Mox Sapphire, then plays a Mountain: it is 3/3 with first strike.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Plated Geopede
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plated Geopede.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Plated Geopede.Power = 3
+Bot1.Battlefield.Plated Geopede.Toughness = 3
+Bot1.Battlefield.Plated Geopede.Keywords = FirstStrike
