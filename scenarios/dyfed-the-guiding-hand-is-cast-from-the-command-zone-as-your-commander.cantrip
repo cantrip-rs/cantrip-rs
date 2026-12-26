@@ -1,0 +1,32 @@
+# Dyfed, the Guiding Hand can be your commander (CR 903.3a): cast from the command zone, with loyalty 4 on the battlefield.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Dyfed, the Guiding Hand
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Command = Dyfed, the Guiding Hand
+Bot1.Command.Dyfed, the Guiding Hand.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Command.Count = 0
+Bot1.Battlefield.Dyfed, the Guiding Hand.Counters.Loyalty = 4

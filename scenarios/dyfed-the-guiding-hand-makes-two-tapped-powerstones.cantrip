@@ -1,0 +1,27 @@
+# +1: two tapped Powerstone tokens (CR 111.10h). Show and Tell puts Omniscience onto the battlefield, so spells from hand are free.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dyfed, the Guiding Hand
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Dyfed, the Guiding Hand.Cast(Ability: Without paying)
+Bot1.Battlefield.Dyfed, the Guiding Hand.Activate(Ability: +1)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Powerstone Token#1.Tapped = true
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Powerstone Token#2.Tapped = true
+Bot1.Battlefield.Dyfed, the Guiding Hand.Counters.Loyalty = 5

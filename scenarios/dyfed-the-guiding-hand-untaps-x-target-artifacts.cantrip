@@ -1,0 +1,46 @@
+# -X: untap X target artifacts (CR 601.2c). Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. X is 2: Mox
+# Ruby and Mox Jet untap, Mox Emerald stays tapped. One target, three targets, or two that are no artifacts are
+# refused.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dyfed, the Guiding Hand
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Mox Ruby.Cast(Ability: Without paying)
+Bot1.Hand.Mox Jet.Cast(Ability: Without paying)
+Bot1.Hand.Mox Emerald.Cast(Ability: Without paying)
+Bot1.Hand.Dyfed, the Guiding Hand.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Dyfed, the Guiding Hand.Activate(Ability: Untap X; X: 2)
+! Bot1.Target(Mox Ruby)
+! Bot1.Target(Omniscience; Dyfed, the Guiding Hand)
+! Bot1.Target(Mox Ruby; Mox Jet; Mox Emerald)
+Bot1.Target(Mox Ruby; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Dyfed, the Guiding Hand.Counters.Loyalty = 2

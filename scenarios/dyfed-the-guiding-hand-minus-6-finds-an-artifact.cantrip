@@ -1,0 +1,33 @@
+# -6: search your library for an artifact card, put it onto the battlefield, then shuffle. Show and Tell puts Omniscience onto the
+# battlefield, so spells from hand are free. Vorinclex, Monstrous Raider doubles her starting loyalty: eight. Hill Giant may not be found.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vorinclex, Monstrous Raider
+Dyfed, the Guiding Hand
+Island x2
+Hill Giant
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
+Bot1.Hand.Dyfed, the Guiding Hand.Cast(Ability: Without paying)
+Bot1.Battlefield.Dyfed, the Guiding Hand.Activate(Ability: Search your library)
+! Bot1.Search(Hill Giant)
+Bot1.Search(Sol Ring)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Dyfed, the Guiding Hand.Counters.Loyalty = 2
