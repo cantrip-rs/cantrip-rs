@@ -1,0 +1,55 @@
+# Dino DNA (CR 607.2a, 707.2, 707.9b): on turn 1 Bot1's Grizzly Bears dies to Lightning Bolt on turn 3 (Bolt is the turn 3 draw),
+# then {1},{T} imprints it from the graveyard. Then {6} makes a token copy of it that is a 6/6 green Dinosaur with trample.
+# Bot1's battlefield: Mox Sapphire, Mox Ruby, Dino DNA and the token. The Bears stay exiled with Dino DNA.
+
+[Bot1 Deck]
+Dino DNA
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dino DNA.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Dino DNA.Activate(Ability: #1; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Dino DNA.Activate(Ability: #2; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dino DNA.Tapped = true
+Exile = Grizzly Bears
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Grizzly Bears.Power = 6
+Bot1.Battlefield.Grizzly Bears.Toughness = 6
+Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+Bot2.Life = 20
+Bot1.Battlefield.Grizzly Bears.Colors = Green
+Bot1.Battlefield.Grizzly Bears.Subtypes = Dinosaur

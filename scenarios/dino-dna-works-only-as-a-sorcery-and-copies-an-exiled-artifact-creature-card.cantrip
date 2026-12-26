@@ -1,0 +1,78 @@
+# Dino DNA's two abilities are "Activate only as a sorcery" (CR 602.5d). On turn 3 it exiles Memnite from Bot2's graveyard;
+# Lightning Bolt there is no creature card and is refused. On turn 5 both abilities are refused with a Memnite spell on the stack
+# and again after Bot1's Ornithopter attacks, and on turn 6 in Bot2's main phase, each time with the mana, the targets and an
+# untapped Dino DNA at hand. On turn 7 the {6} ability refuses Ornithopter, a creature card in a graveyard but not exiled with it,
+# and copies Memnite: a 6/6 green Dinosaur with trample.
+
+[Bot1 Deck]
+Dino DNA
+Mox Ruby
+Black Lotus
+Black Lotus
+Ornithopter
+Memnite
+Island x24
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Mountain x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dino DNA.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dino DNA.Activate(Ability: #1; Bot2.Graveyard.Lightning Bolt)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Dino DNA.Activate(Ability: #1; Bot2.Graveyard.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Dino DNA.Activate(Ability: #1; Bot2.Graveyard.Ornithopter)
+! Bot1.Battlefield.Dino DNA.Activate(Ability: #2; Exile.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+! Bot1.Battlefield.Dino DNA.Activate(Ability: #1; Bot2.Graveyard.Ornithopter)
+! Bot1.Battlefield.Dino DNA.Activate(Ability: #2; Exile.Memnite)
+[T6 Bot2.Main1]
+Bot2.Pass
+? PriorityPlayer = Bot1
+! Bot1.Battlefield.Dino DNA.Activate(Ability: #1; Bot2.Graveyard.Ornithopter)
+! Bot1.Battlefield.Dino DNA.Activate(Ability: #2; Exile.Memnite)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Dino DNA.Activate(Ability: #2; Bot2.Graveyard.Ornithopter)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Dino DNA.Activate(Ability: #2; Exile.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Dino DNA; Ornithopter; Memnite; Memnite
+Bot1.Battlefield.Memnite#2.Power = 6
+Bot1.Battlefield.Memnite#2.Toughness = 6
+Bot1.Battlefield.Memnite#2.Colors = Green
+Bot1.Battlefield.Memnite#2.Subtypes = Dinosaur
+Bot1.Battlefield.Memnite#2.Keywords = Trample
