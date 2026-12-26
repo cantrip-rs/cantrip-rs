@@ -1,0 +1,45 @@
+# Bash to Bits, {3}{R}, on turn 3: with four non-red moxen it is not offered against Bot2's Ornithopter (wrong colour, CR 601.2f-h). Mox
+# Ruby is then cast, and Bash to Bits is still refused against Bot2's Island, which is not an artifact (target filter, CR 115.1). Bot1's own
+# Mox Sapphire is a legal target, and is destroyed.
+
+[Bot1 Deck]
+Bash to Bits
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Bash to Bits.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Bash to Bits.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Bash to Bits.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Island
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Bash to Bits; Mox Sapphire
