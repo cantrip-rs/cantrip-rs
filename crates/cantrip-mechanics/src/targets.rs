@@ -206,6 +206,19 @@ fn wall_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
         && matches!(t, Target::Object(id) if q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Wall)))
 }
 
+/// "Target creature that dealt damage to you this turn" (CR 115.1, 120.2): a creature that dealt damage to the ability's controller this
+/// turn, combat damage or not, judged as it is chosen and again as the ability resolves. Damage that was prevented, or of amount zero,
+/// was not dealt (CR 615.6). The creature is the object that dealt it, so one that left and came back is another (CR 400.7). Spear of
+/// Heliod and Giltspire Avenger print it.
+pub const CREATURE_THAT_DEALT_DAMAGE_TO_YOU_THIS_TURN: TargetSpec = target(creature_that_dealt_damage_to_you_this_turn);
+
+fn creature_that_dealt_damage_to_you_this_turn(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t)
+        && matches!(t, Target::Object(id) if q.history().damage_dealt().any(|d| {
+            d.source == id && d.target == Target::Player(asker.controller) && d.amount > 0
+        }))
+}
+
 /// "Creature defending player controls" for a trigger about an attacking creature (its subject): the ability refers to the
 /// attacking creature and a defending player, so that is the player the creature attacked, or the controller of the
 /// planeswalker or the protector of the battle it attacked as it attacked - still so once that planeswalker has changed
