@@ -1,0 +1,86 @@
+# Recoup ({1}{R}) can target Bot1's Divination, not its instant Lightning Bolt nor Bot2's Divination; Divination is then
+# cast for {2}{U}. By turn 3 the grant is over; Recoup's flashback {3}{R} targets the second Divination, which is cast as
+# well and exiled.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Divination
+Divination
+Lightning Bolt
+Recoup
+Mox Ruby
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Divination
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Recoup.Cast(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Hand.Recoup.Cast(Bot2.Graveyard.Divination)
+Bot1.Hand.Recoup.Cast(Bot1.Graveyard.Divination#1)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Divination
+! Bot1.Graveyard.Divination.Cast
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Divination.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Recoup.Cast(Bot1.Graveyard.Divination; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Divination; Divination; Recoup
