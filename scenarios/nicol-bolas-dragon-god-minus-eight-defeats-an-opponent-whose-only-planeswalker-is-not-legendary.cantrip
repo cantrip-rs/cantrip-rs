@@ -1,0 +1,42 @@
+# Bot2's Elspeth is destroyed. Spark Double, a copy of her that isn't legendary, stays. "Legendary" speaks of both, "a legendary creature
+# or a legendary planeswalker" (CR 205.4e; Mox Amber's ruling of 2018-04-27 reads the same words so): Bot2 loses the game.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Nicol Bolas, Dragon-God
+Hero's Downfall
+Swamp x30
+
+[Bot2 Deck]
+Omniscience
+Elspeth, Sun's Champion
+Spark Double
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Nicol Bolas, Dragon-God.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Elspeth, Sun's Champion.Cast(Ability: Without paying)
+Bot2.Hand.Spark Double.Cast(Ability: Without paying)
+Bot2.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Hero's Downfall.Cast(Bot2.Battlefield.Elspeth, Sun's Champion#1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Elspeth, Sun's Champion
+? Bot2.Battlefield = Omniscience; Elspeth, Sun's Champion
+? Bot2.Battlefield.Elspeth, Sun's Champion.Supertypes = (absent)
+? Bot2.LostTo = (absent)
+Bot1.Battlefield.Nicol Bolas, Dragon-God.Activate(Ability: Each opponent who)
+
+[Expect]
+Bot2.LostTo = Effect

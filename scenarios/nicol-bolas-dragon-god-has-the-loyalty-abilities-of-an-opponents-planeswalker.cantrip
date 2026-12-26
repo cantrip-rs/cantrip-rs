@@ -1,0 +1,35 @@
+# CR 113.10, 613.1f: Nicol Bolas has Elspeth's "+1: Create three 1/1 white Soldier creature tokens", though Bot2 controls her. Turn 3: Bot1
+# activates it with Bolas, so his loyalty is 5 and Bot1 gets the Soldiers; Elspeth stays at 4. It was his one activation of the turn (CR
+# 606.3).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nicol Bolas, Dragon-God
+Swamp x30
+
+[Bot2 Deck]
+Omniscience
+Elspeth, Sun's Champion
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Nicol Bolas, Dragon-God.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Elspeth, Sun's Champion.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nicol Bolas, Dragon-God.Activate(Ability: Create three)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Nicol Bolas, Dragon-God.Activate(Ability: Create three)
+
+[Expect]
+Bot1.Battlefield.Nicol Bolas, Dragon-God.Counters.Loyalty = 5
+Bot2.Battlefield.Elspeth, Sun's Champion.Counters.Loyalty = 4
+Bot1.Battlefield.Soldier Token#3.Power = 1
+Bot2.Battlefield.Soldier Token = (absent)
