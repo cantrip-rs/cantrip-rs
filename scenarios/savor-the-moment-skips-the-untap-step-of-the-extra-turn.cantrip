@@ -1,0 +1,28 @@
+# Savor the Moment: "Take an extra turn after this one. Skip the untap step of that turn." The Island tapped in turn 1
+# is still tapped in turn 2, the extra turn, and untaps in turn 4, Bot1's next one. Bot2's Swamp untaps as ever.
+
+[Bot1 Deck]
+Black Lotus
+Savor the Moment
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Savor the Moment.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Hand.Count = 5
+[T3 Bot2.Main1]
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Island.Tapped = false

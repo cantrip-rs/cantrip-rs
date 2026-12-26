@@ -1,0 +1,57 @@
+# Two effects would skip the untap step of the extra turn: the one Savor the Moment made for that turn and the one
+# waiting since Bot2 turned up Brine Elemental in turn 3 ("each opponent skips their next untap step"). The player
+# chooses which applies (CR 616.1). Bot1 uses Savor's, so the other still waits: the Island stays tapped in turn 4 and
+# in turn 6, and untaps in turn 8.
+
+[Bot1 Deck]
+Black Lotus
+Savor the Moment
+Island x20
+
+[Bot2 Deck]
+Black Lotus x4
+Brine Elemental
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Brine Elemental.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+Bot2.Pass
+Bot1.Pass
+? Bot1.UntapStepsToSkip = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Savor the Moment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(every one of this turn)
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.UntapStepsToSkip = 1
+[T5 Bot2.Main1]
+[T6 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+[T8 Bot1.Main1]
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Island.Tapped = false

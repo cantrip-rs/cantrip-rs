@@ -1,0 +1,39 @@
+# "That turn" is the one Savor the Moment gave (CR 500.7). Time Warp resolves after it, so its turn is taken first: in
+# turn 2 the Island untaps. Tapped again, it stays tapped through turn 3, the turn of Savor the Moment, and untaps in
+# turn 5.
+
+[Bot1 Deck]
+Black Lotus x3
+Savor the Moment
+Time Warp
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Savor the Moment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Time Warp.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Island.Tapped = false

@@ -1,0 +1,6 @@
+{
+  "name": "Savor the Moment",
+  "manaCost": "{1}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Take an extra turn after this one. Skip the untap step of that turn."
+}

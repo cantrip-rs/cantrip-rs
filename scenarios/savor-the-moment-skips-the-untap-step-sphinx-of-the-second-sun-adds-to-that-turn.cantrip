@@ -1,0 +1,57 @@
+# The untap step is skipped for the whole of the extra turn. Sphinx of the Second Sun gives each of Bot1's turns another
+# beginning phase after its second main phase. In turn 1 the added untap step untaps the Island; tapped again, it stays
+# tapped through both untap steps of turn 2, the turn of Savor the Moment, though that turn's added draw step comes. In
+# turn 4 both untap steps untap it.
+
+[Bot1 Deck]
+Black Lotus x3
+Island
+Mox Sapphire
+Sphinx of the Second Sun
+Savor the Moment
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx of the Second Sun.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Savor the Moment.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Island.Tapped = true
+[T1 Bot1.End]
+? Bot1.Battlefield.Island.Tapped = false
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Island.Activate
+[T2 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Hand.Count = 2
+[T2 Bot1.End]
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Hand.Count = 3
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Island.Activate
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Island.Tapped = true
+[T4 Bot1.End]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Island.Tapped = false
