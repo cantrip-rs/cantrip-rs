@@ -1,0 +1,42 @@
+# Memnite and Ornithopter attack Bot2. In response to the trigger Bot2 kills Memnite with Shock: it attacked, so two
+# Soldiers are still created. Bot1 has one attack Bot3 and the other Bot2 (CR 508.4, 603.2c; the card's rulings).
+
+[Bot1 Deck]
+Black Lotus
+Basri Ket
+Memnite
+Ornithopter
+Plains x43
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x45
+
+[Bot3 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Basri Ket.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Basri Ket.Activate(Ability: one or more nontoken)
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Memnite > Bot2; Bot1.Battlefield.Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot3)
+Bot1.Target(Bot2)
+? Combat.Attackers = Ornithopter > Bot2; Soldier Token > Bot3; Soldier Token > Bot2
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Life = 19
+Bot3.Life = 19

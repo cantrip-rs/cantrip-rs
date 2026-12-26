@@ -1,0 +1,46 @@
+# -2 on turn 3: Memnite and Ornithopter attack, and two 1/1 white Soldier tokens are created tapped and attacking (3
+# damage in all). On turn 5, after another -2, Memnite attacks with both Soldiers and only one more is created: tokens
+# aren't counted (4 damage) (CR 508.4, 603.7b).
+
+[Bot1 Deck]
+Black Lotus
+Basri Ket
+Memnite
+Ornithopter
+Plains x43
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Basri Ket.Cast
+Bot1.Battlefield.Basri Ket.Activate(Ability: up to one target creature)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Basri Ket.Activate(Ability: one or more nontoken)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Memnite > Bot2; Bot1.Battlefield.Ornithopter > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Basri Ket.Counters.Loyalty = 2
+? Bot2.Life = 17
+? Bot1.Battlefield.Soldier Token#1.Tapped = true
+? Bot1.Battlefield.Soldier Token#2.Tapped = true
+? Bot1.Battlefield.Soldier Token#3 = (absent)
+? Bot1.Battlefield.Soldier Token#1.Power = 1
+? Bot1.Battlefield.Soldier Token#1.Toughness = 1
+? Bot1.Battlefield.Soldier Token#1.Colors = White
+? Bot1.Battlefield.Soldier Token#1.Subtypes = Soldier
+[T5 Bot1.Main1]
+Bot1.Battlefield.Basri Ket.Activate(Ability: one or more nontoken)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Memnite > Bot2; Bot1.Battlefield.Soldier Token#1 > Bot2; Bot1.Battlefield.Soldier Token#2 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Basri Ket = (absent)
+Bot2.Life = 13
+Bot1.Battlefield.Soldier Token#3.Tapped = true
+Bot1.Battlefield.Soldier Token#4 = (absent)

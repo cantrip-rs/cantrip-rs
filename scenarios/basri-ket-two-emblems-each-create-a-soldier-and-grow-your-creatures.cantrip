@@ -1,0 +1,52 @@
+# With Doubling Season each Basri enters with 6 loyalty counters, so the -6 is paid with the last of them and still makes
+# its emblem. The two emblems trigger separately: the first makes two Soldiers (doubled) and puts two counters on each,
+# the second two more Soldiers and two counters on all four (CR 114.4, 603.2, 614.1a).
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Emerald
+Mox Pearl
+Doubling Season
+Basri Ket x2
+Plains x39
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Basri Ket.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Basri Ket.Counters.Loyalty = 6
+Bot1.Battlefield.Basri Ket.Activate(Ability: emblem)
+? Bot1.Battlefield.Basri Ket = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Basri Ket.Cast
+Bot1.Battlefield.Basri Ket.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 2
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Power = 5
+Bot1.Battlefield.Soldier Token#2.Power = 5
+Bot1.Battlefield.Soldier Token#3.Power = 3
+Bot1.Battlefield.Soldier Token#4.Power = 3
+Bot1.Battlefield.Soldier Token#5 = (absent)
