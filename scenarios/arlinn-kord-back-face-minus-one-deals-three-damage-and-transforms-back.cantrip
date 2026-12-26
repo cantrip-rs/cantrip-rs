@@ -1,0 +1,28 @@
+# The back face's -1 deals 3 damage to Bot2 and transforms Arlinn into her front face, with 2 loyalty counters (CR
+# 120.3a, 701.27a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Arlinn Kord
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arlinn Kord.Cast
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: Create a 2/2 green Wolf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arlinn, Embraced by the Moon.Activate(Bot2; Ability: 3 damage)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Arlinn, Embraced by the Moon = (absent)
+Bot1.Battlefield.Arlinn Kord.Counters.Loyalty = 2
+Bot2.Life = 17
+Bot1.Life = 20

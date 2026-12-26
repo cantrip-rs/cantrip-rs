@@ -1,0 +1,40 @@
+# The back face's +1 gives Bot1's Wolf +1/+1 and trample until end of turn. Bot2's Memnite and an Ornithopter Bot1 casts
+# afterwards get neither (CR 611.2a, 611.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Arlinn Kord
+Ornithopter
+Plains x43
+
+[Bot2 Deck]
+Memnite
+Island x46
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arlinn Kord.Cast
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: Create a 2/2 green Wolf)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arlinn, Embraced by the Moon.Activate(Ability: gain trample)
+[T3 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.End]
+? Bot1.Battlefield.Arlinn, Embraced by the Moon.Counters.Loyalty = 4
+? Bot1.Battlefield.Wolf Token.Power = 3
+? Bot1.Battlefield.Wolf Token.Toughness = 3
+? Bot1.Battlefield.Wolf Token.Keywords = Trample
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Wolf Token.Keywords = (absent)

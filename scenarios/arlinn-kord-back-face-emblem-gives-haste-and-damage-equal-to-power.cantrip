@@ -1,0 +1,52 @@
+# The back face's -6 is refused at 5 loyalty. With the emblem, Bot1's Centaur Courser has haste the turn it is cast and
+# taps to deal 3 damage, its power, to Bot2; the Memnite of Bot2 has neither (CR 113.6p, 114.4, 613.1f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Arlinn Kord
+Black Lotus
+Centaur Courser
+Plains x42
+
+[Bot2 Deck]
+Memnite
+Island x46
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arlinn Kord.Cast
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: up to one target creature)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: up to one target creature)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: Create a 2/2 green Wolf)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Arlinn, Embraced by the Moon.Activate(Ability: emblem; Cost: short)
+Bot1.Battlefield.Arlinn, Embraced by the Moon.Activate(Ability: gain trample)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Arlinn, Embraced by the Moon.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Centaur Courser.Keywords = Haste
+Bot1.Battlefield.Centaur Courser.Activate(Bot2; Ability: damage equal to its power)
+[T9 Bot1.Main2]
+[T10 Bot2.Main1]
+! Bot2.Battlefield.Memnite.Activate(Bot1)
+
+[Expect]
+Bot1.Battlefield.Arlinn, Embraced by the Moon = (absent)
+Bot2.Life = 17
+Bot1.Battlefield.Centaur Courser.Tapped = true
+Bot2.Battlefield.Memnite.Keywords = (absent)

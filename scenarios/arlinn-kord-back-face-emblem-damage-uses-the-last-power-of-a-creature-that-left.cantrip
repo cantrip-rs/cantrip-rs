@@ -1,0 +1,48 @@
+# Bot1 taps Centaur Courser for the emblem's ability and, in response, kills it with Lightning Bolt: it still deals 3
+# damage, the power it last had (CR 113.7a, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Arlinn Kord
+Black Lotus
+Centaur Courser
+Mox Ruby
+Lightning Bolt
+Plains x40
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arlinn Kord.Cast
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: up to one target creature)
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: up to one target creature)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: Create a 2/2 green Wolf)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Arlinn, Embraced by the Moon.Activate(Ability: gain trample)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Arlinn, Embraced by the Moon.Activate(Ability: emblem)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Centaur Courser.Activate(Bot2; Ability: damage equal to its power)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Centaur Courser = (absent)
+? Bot2.Life = 20
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

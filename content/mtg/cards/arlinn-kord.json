@@ -1,0 +1,16 @@
+{
+  "name": "Arlinn Kord",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Planeswalker — Arlinn",
+  "loyalty": 3,
+  "oracleText": "+1: Until end of turn, up to one target creature gets +2/+2 and gains vigilance and haste.\n0: Create a 2/2 green Wolf creature token. Transform Arlinn Kord.",
+  "backFace": {
+    "name": "Arlinn, Embraced by the Moon",
+    "colorIndicator": [
+      "Green",
+      "Red"
+    ],
+    "type": "Legendary Planeswalker — Arlinn",
+    "oracleText": "+1: Creatures you control get +1/+1 and gain trample until end of turn.\n−1: Arlinn deals 3 damage to any target. Transform Arlinn.\n−6: You get an emblem with \"Creatures you control have haste and '{T}: This creature deals damage equal to its power to any target.'\""
+  }
+}

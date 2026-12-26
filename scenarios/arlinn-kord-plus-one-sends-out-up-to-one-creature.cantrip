@@ -1,0 +1,40 @@
+# +1 gives the Memnite +2/+2, vigilance and haste until end of turn: it attacks the turn it was cast, stays untapped and
+# deals 3. The next turn it is a 1/1 without them, and on turn 3 the ability is activated with no target (CR 115.6,
+# 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Arlinn Kord
+Memnite
+Plains x43
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arlinn Kord.Cast
+Bot1.Battlefield.Arlinn Kord.Activate(Bot1.Battlefield.Memnite; Ability: up to one target creature)
+[T1 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Haste; Vigilance
+Bot1.Attack(Bot1.Battlefield.Memnite > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: up to one target creature)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Arlinn Kord.Counters.Loyalty = 5
+Bot1.Battlefield.Memnite.Power = 1

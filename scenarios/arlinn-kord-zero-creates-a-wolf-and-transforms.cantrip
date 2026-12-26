@@ -1,0 +1,32 @@
+# 0 creates one 2/2 green Wolf and transforms Arlinn, who keeps 3 loyalty counters and, the same permanent, can't
+# activate another loyalty ability this turn (CR 606.3, 701.27a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Arlinn Kord
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arlinn Kord.Cast
+Bot1.Battlefield.Arlinn Kord.Activate(Ability: Create a 2/2 green Wolf)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Arlinn, Embraced by the Moon.Activate(Bot2; Ability: 3 damage)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Arlinn Kord = (absent)
+Bot1.Battlefield.Arlinn, Embraced by the Moon.Counters.Loyalty = 3
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Wolf Token.Toughness = 2
+Bot1.Battlefield.Wolf Token.Colors = Green
+Bot1.Battlefield.Wolf Token.Subtypes = Wolf
+Bot1.Battlefield.Wolf Token#2 = (absent)
