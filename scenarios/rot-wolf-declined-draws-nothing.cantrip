@@ -1,0 +1,27 @@
+# Rot Wolf: "you may draw a card". The Memnite it dealt damage dies, and Bot1 declines: its hand stays as it was after the
+# draw step.
+
+[Bot1 Deck]
+Black Lotus
+Rot Wolf
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rot Wolf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rot Wolf > Bot2)
+Bot2.Block(Memnite > Rot Wolf)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Hand.Count = 6

@@ -1,0 +1,61 @@
+# Rot Wolf (2/2 infect) attacks on turn 5 and Bot2's Memnite (1/1, costs nothing) blocks. The Wolf's 2 infect damage puts two -1/-1
+# counters on the Memnite, which dies, and the Memnite was dealt damage by the Wolf this turn, so the Wolf's trigger fires: Bot1 may draw
+# a card, and accepts. The library is ordered so that the card drawn is the Mox Jet, which Bot1 casts in its second main phase to show it
+# was drawn. The Memnite's 1 damage to the Wolf is not infect, and Bot2 gets no poison.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Forest
+Rot Wolf
+Forest
+Forest
+Forest
+Forest
+Forest
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Rot Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rot Wolf)
+Bot2.Block(Memnite > Rot Wolf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Poison = 0
+Bot2.Life = 20
+Bot1.Battlefield.Rot Wolf.Power = 2
+Bot1.Battlefield.Rot Wolf.Toughness = 2

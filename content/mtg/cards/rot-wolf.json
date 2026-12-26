@@ -1,0 +1,11 @@
+{
+  "name": "Rot Wolf",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Phyrexian Wolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhenever a creature dealt damage by Rot Wolf this turn dies, you may draw a card.",
+  "keywords": [
+    "Infect"
+  ]
+}
