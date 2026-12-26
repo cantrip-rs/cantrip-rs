@@ -1,0 +1,20 @@
+{
+  "name": "Behold the Unspeakable",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI — Creatures you don't control get -2/-0 until your next turn.\nII — If you have one or fewer cards in hand, draw four cards. Otherwise, scry 2, then draw two cards.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+  "backFace": {
+    "name": "Vision of the Unspeakable",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Enchantment Creature — Spirit",
+    "power": 0,
+    "toughness": 0,
+    "oracleText": "Flying, trample\nThis creature gets +1/+1 for each card in your hand.",
+    "keywords": [
+      "Flying",
+      "Trample"
+    ]
+  }
+}
