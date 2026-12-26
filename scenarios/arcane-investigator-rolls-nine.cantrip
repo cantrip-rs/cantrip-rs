@@ -1,0 +1,50 @@
+# Arcane Investigator, Search the Room: roll 9 is still the draw mode (Ornithopter).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Arcane Investigator
+Island
+Ornithopter
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Arcane Investigator.Cast
+Bot1.Pass
+Bot1.Battlefield.Arcane Investigator.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Ornithopter
+Bot1.Library.Count = 22
+Bot1.Library.Top = Grizzly Bears
+Bot1.DiceRolled = d20: 9
+Stack.Count = 0

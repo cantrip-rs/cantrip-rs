@@ -1,0 +1,8 @@
+{
+  "name": "Arcane Investigator",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Elf Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Search the Room — {5}{U}: Roll a d20.\n1—9 | Draw a card.\n10—20 | Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
+}
