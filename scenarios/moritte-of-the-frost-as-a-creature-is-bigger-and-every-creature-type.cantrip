@@ -1,0 +1,63 @@
+# Moritte enters as a copy of Bear Cub, legendary and snow in addition, with two additional +1/+1 counters and changeling
+# (CR 707.9a-b, 707.9e). Bear Cub isn't legendary, so both stay (CR 704.5j; the ruling). A Clone copies everything but the
+# counters, and Bot1 keeps it by the legend rule.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x11
+Bear Cub
+Moritte of the Frost
+Clone
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Moritte of the Frost.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Bear Cub)
+? Bot1.Battlefield.Bear Cub#1.Supertypes = (absent)
+? Bot1.Battlefield.Bear Cub#2.Supertypes = Legendary; Snow
+? Bot1.Battlefield.Bear Cub#2.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Bear Cub#2.Power = 4
+? Bot1.Battlefield.Bear Cub#2.Keywords = Changeling
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Bear Cub#2)
+Bot1.Choose(Bot1.Battlefield.Bear Cub#3)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bear Cub#2.ManaValue = 2
+Bot1.Battlefield.Bear Cub#3 = (absent)
+Bot1.Battlefield.Bear Cub#2.Supertypes = Legendary; Snow
+Bot1.Battlefield.Bear Cub#2.Power = 2
+Bot1.Battlefield.Bear Cub#2.Keywords = Changeling
+Bot1.Graveyard = Moritte of the Frost

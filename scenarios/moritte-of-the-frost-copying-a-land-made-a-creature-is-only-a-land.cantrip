@@ -1,0 +1,44 @@
+# Mutavault is a creature until end of turn, and that isn't copied: Moritte enters as a legendary snow land, so it has no
+# counters and no changeling (CR 707.9f; the ruling).
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Mutavault
+Moritte of the Frost
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mutavault.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Moritte of the Frost.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Mutavault)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Mutavault#1.Types = Land; Creature
+Bot1.Battlefield.Mutavault#2.Types = Land
+Bot1.Battlefield.Mutavault#2.Supertypes = Legendary; Snow
+Bot1.Battlefield.Mutavault#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mutavault#2.Keywords = (absent)
