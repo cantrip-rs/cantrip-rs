@@ -1,0 +1,55 @@
+# Fell Beast of Mordor devour 1 (CR 702.82a): Bot1 sacrifices Llanowar Elves, so it enters with one +1/+1 counter (4/4 flying). Its
+# enters trigger has Bot1 drain Bot2 by X = 1: Bot2 20 to 19, Bot1 20 to 21. Paid with {2}{B}{B}: Black Lotus (BBB) and Forest.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Fell Beast of Mordor
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fell Beast of Mordor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fell Beast of Mordor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fell Beast of Mordor.Power = 4
+Bot1.Battlefield.Fell Beast of Mordor.Toughness = 4
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 19
+Bot1.Life = 21
