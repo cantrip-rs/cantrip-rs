@@ -1,0 +1,82 @@
+# Tolarian Contempt enters on turn 3 with Bot2's first Llanowar Elves as the only opposing creature, so it gets the counter.
+# Its turn 3 end-step trigger chooses no target (Bot1 takes none). On turn 4 Bot2 casts a second Llanowar Elves, which has no
+# rejection counter. At Bot1's turn 5 end step the trigger has a legal target (the first Elves), so the choice is asked. Bot1
+# is refused the second Elves (no counter) and Bot2's Forest (a land is never a legal target), then takes the first Elves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Tolarian Contempt
+Island
+Island x11
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Forest x9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tolarian Contempt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.End]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T5 Bot1.End]
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves#2)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves#1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+
+[Expect]
+Turn = 5
+Bot2.Library.Top = Llanowar Elves
+Bot1.Battlefield.Tolarian Contempt.Types = Enchantment
