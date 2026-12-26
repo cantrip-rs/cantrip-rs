@@ -1,0 +1,42 @@
+# Artificial Evolution changes the text of the Activated Sleeper spell, Phyrexian to Goblin (CR 612.1): it enters as a copy
+# of the Memnite that died, a Goblin in addition to its other types.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Lightning Bolt
+Activated Sleeper
+Artificial Evolution
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Activated Sleeper.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Activated Sleeper)
+Bot1.Modes(Phyrexian)
+Bot1.Modes(Goblin)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin

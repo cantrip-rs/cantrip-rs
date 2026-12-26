@@ -1,0 +1,77 @@
+# In any graveyard, put there from the battlefield this turn (CR 614.1c, 400.7). On turn 3 Activated Sleeper may be a copy
+# of Bot2's Bear Cub or of Bot1's own Elite Vanguard, which Lightning Bolts killed this turn. It may not be one of Memnite,
+# which died on turn 1, of Savannah Lions or Hill Giant, which were milled this turn, or of Lotus Petal, which is no
+# creature card.
+
+[Variant]
+Bot1: hand 16; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Memnite
+Lotus Petal
+Lightning Bolt x3
+Elite Vanguard
+Thought Scour
+Activated Sleeper
+Island
+Savannah Lions
+Hill Giant
+Island x25
+
+[Bot2 Deck]
+Gleemox x2
+Bear Cub
+Island x4
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Bear Cub.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Bear Cub)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elite Vanguard)
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Activated Sleeper.Cast
+Bot1.Accept
+! Bot1.Target(Memnite)
+! Bot1.Target(Savannah Lions)
+! Bot1.Target(Lotus Petal)
+! Bot1.Target(Hill Giant)
+Bot1.Target(Bear Cub)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Bear Cub.Subtypes = Bear; Phyrexian
+Bot1.Battlefield.Bear Cub.Colors = Green
+Bot2.Graveyard = Bear Cub

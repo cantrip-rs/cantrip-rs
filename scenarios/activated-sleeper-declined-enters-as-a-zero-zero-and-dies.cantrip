@@ -1,0 +1,34 @@
+# "You may": Bot1 casts it with flash in Bot2's end step (CR 702.8a) but declines to copy the Memnite that died this turn,
+# and Activated Sleeper enters as itself, a 0/0, and dies (CR 704.5f; the ruling).
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Lightning Bolt
+Activated Sleeper
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.End]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Activated Sleeper.Cast
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Activated Sleeper; Memnite; Lightning Bolt
