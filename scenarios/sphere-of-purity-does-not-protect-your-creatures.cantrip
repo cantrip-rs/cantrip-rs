@@ -1,0 +1,30 @@
+# Sphere of Purity prevents damage to its controller only: Bot2's Memnite deals its 1 to the Phyrexian Walker blocking it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sphere of Purity
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sphere of Purity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Phyrexian Walker > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Phyrexian Walker.Damage = 1

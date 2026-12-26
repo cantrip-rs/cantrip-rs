@@ -1,0 +1,35 @@
+# Sphere of Purity applies to each artifact that would deal damage on its own: three Memnites attack Bot1, each with its
+# 1 damage prevented, not 1 of the 3. Raging Goblin attacks with them and, being no artifact, deals its 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sphere of Purity
+Island x20
+
+[Bot2 Deck]
+Memnite x3
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sphere of Purity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1; Raging Goblin > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Memnite#1.Tapped = true
+
+[Expect]
+Bot1.Life = 19

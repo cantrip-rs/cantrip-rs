@@ -1,0 +1,6 @@
+{
+  "name": "Sphere of Purity",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "If an artifact would deal damage to you, prevent 1 of that damage."
+}
