@@ -1,0 +1,32 @@
+# Partner with Rowan Kenrith (CR 702.124j): Bot1 targets Bot2 as Will enters, and it is Bot2 who searches their own library, finds Rowan
+# Kenrith and puts her into their hand. Bot1's library is not searched.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Will Kenrith
+Swamp x30
+
+[Bot2 Deck]
+Swamp x7
+Rowan Kenrith
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Will Kenrith.Cast(Ability: Without paying)
+Bot1.Target(Bot2)
+Bot2.Accept
+Bot2.Search(Rowan Kenrith)
+
+[Expect]
+Bot1.Battlefield.Will Kenrith.Counters.Loyalty = 4
+Bot2.Hand.Count = 8
+Bot2.Hand.Rowan Kenrith.Colors = Red
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0

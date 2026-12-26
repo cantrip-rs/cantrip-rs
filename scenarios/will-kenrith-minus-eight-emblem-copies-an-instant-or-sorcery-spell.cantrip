@@ -1,0 +1,41 @@
+# -8 on turn 1 (Doubling Season lets Will enter with 8 loyalty), at Bot1. The copy of Lightning Bolt gets a new target, Bot2's Memnite, and
+# is itself not copied, for it was not cast (CR 707.10). Hill Giant, a creature spell, is not copied.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Will Kenrith
+Lightning Bolt
+Hill Giant
+Swamp x30
+
+[Bot2 Deck]
+Memnite
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Will Kenrith.Cast(Ability: Without paying)
+Bot1.Decline
+Bot1.Battlefield.Will Kenrith.Activate(Bot1; Ability: gets an emblem)
+[T1 Bot1.Main2]
+? Bot1.Emblems = Will Kenrith emblem
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Target(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Will Kenrith = (absent)
+Bot1.Battlefield = Omniscience; Doubling Season; Hill Giant
