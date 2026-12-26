@@ -1,0 +1,48 @@
+# Bot2, the player who would gain control, concedes with Domineering Will on the stack (CR 800.4a). Bot3 keeps Llanowar Elves, which
+# untaps all the same and must block the attacking Memnite (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Domineering Will
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Llanowar Elves.Cast
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot3.Battlefield.Llanowar Elves.Activate
+Bot1.Attack(Memnite > Bot3)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Domineering Will.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Concede
+? Bot3.Battlefield.Llanowar Elves.Tapped = true
+Bot3.Pass
+Bot1.Pass
+? Bot3.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Pass
+Bot3.Pass
+! Bot3.Block(Count: 0)
+Bot3.Block(Llanowar Elves > Memnite)
+
+[Expect]
+Bot3.Life = 20
