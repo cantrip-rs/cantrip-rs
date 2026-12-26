@@ -1,0 +1,81 @@
+# Danny Pink ({3}{U}, 4/3): "Creatures you control have 'Whenever one or more counters are put on this creature for the first time each
+# turn, draw a card.'" (CR 603.2, 613.1f). On turn 9 Hunger of the Howlpack puts a +1/+1 counter on Bot1's Memnite: Bot1 draws. A second
+# Hunger puts another on it the same turn: nothing triggers. A third puts one on Ornithopter, which has had none this turn: Bot1 draws. A
+# fourth, on Bot2's Memnite, draws for nobody. On turn 11 the next counter on Bot1's Memnite is its first that turn, and Bot1 draws again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Black Lotus
+Danny Pink
+Memnite
+Ornithopter
+Mox Emerald
+Hunger of the Howlpack
+Hunger of the Howlpack
+Hunger of the Howlpack
+Hunger of the Howlpack
+Island
+Hunger of the Howlpack
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Danny Pink.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Hand.Count = 4
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+? Stack.Count = 0
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+[T11 Bot1.Main1]
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+
+[Expect]
+Turn = 11
+Bot1.Hand.Count = 3
