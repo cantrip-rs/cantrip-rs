@@ -1,0 +1,42 @@
+# Sarkhan Vol's -6: five 4/4 red Dragon creature tokens with flying. At 4 or 5 loyalty it can't be activated (CR 606.6); two +1s make it 6, and
+# the third turn's -6 leaves him with none, so he is put into the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Sarkhan Vol
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sarkhan Vol.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sarkhan Vol.Activate(Ability: Create five; Cost: short)
+Bot1.Battlefield.Sarkhan Vol.Activate(Ability: Creatures you control)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sarkhan Vol.Activate(Ability: Create five; Cost: short)
+Bot1.Battlefield.Sarkhan Vol.Activate(Ability: Creatures you control)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Sarkhan Vol.Counters.Loyalty = 6
+Bot1.Battlefield.Sarkhan Vol.Activate(Ability: Create five)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Dragon Token#5.Power = 4
+Bot1.Battlefield.Dragon Token#5.Toughness = 4
+Bot1.Battlefield.Dragon Token#5.Colors = Red
+Bot1.Battlefield.Dragon Token#5.Keywords = Flying
+Bot1.Battlefield.Dragon Token#5.Subtypes = Dragon
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Sarkhan Vol = (absent)

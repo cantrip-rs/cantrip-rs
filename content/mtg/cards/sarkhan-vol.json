@@ -1,0 +1,7 @@
+{
+  "name": "Sarkhan Vol",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Planeswalker — Sarkhan",
+  "loyalty": 4,
+  "oracleText": "+1: Creatures you control get +1/+1 and gain haste until end of turn.\n−2: Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.\n−6: Create five 4/4 red Dragon creature tokens with flying."
+}

@@ -1,0 +1,49 @@
+# Sarkhan Vol's -2: gain control of target creature until end of turn, untap it, it gains haste. Bot2's Hill Giant, tapped from attacking on
+# turn 4, untaps and attacks Bot2 for 3 on turn 5; on turn 6 it is Bot2's again. A Mox is no creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Sarkhan Vol
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x4
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sarkhan Vol.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Hill Giant.Tapped = true
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Sarkhan Vol.Activate(Bot2.Battlefield.Mox Ruby; Ability: Gain control)
+Bot1.Battlefield.Sarkhan Vol.Activate(Bot2.Battlefield.Hill Giant; Ability: Gain control)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Tapped = false
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+Bot1.Attack(Hill Giant > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Sarkhan Vol.Counters.Loyalty = 2
