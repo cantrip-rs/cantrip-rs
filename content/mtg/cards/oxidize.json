@@ -1,0 +1,6 @@
+{
+  "name": "Oxidize",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact. It can't be regenerated."
+}

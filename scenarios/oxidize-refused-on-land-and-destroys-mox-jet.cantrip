@@ -1,0 +1,28 @@
+# Oxidize {G}: "Destroy target artifact." A land is not an artifact, so the target is refused; Mox Jet, a noncreature artifact, is
+# destroyed and has no regeneration to stop it.
+
+[Bot1 Deck]
+Oxidize
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Oxidize.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Oxidize.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Oxidize
+Bot2.Graveyard = Mox Jet
+Stack.Count = 0
