@@ -1,0 +1,80 @@
+# Hunting Grounds: "you may put" (CR 608.2d). With threshold on, Bot2's Opt on turn 4 asks Bot1, and Bot1 chooses none, so Grizzly
+# Bears stays in hand: hand 3 (Grizzly Bears, two Islands), no Grizzly Bears on the battlefield.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Emerald
+Hunting Grounds
+Thought Scour
+Thought Scour
+Opt
+Island
+Island
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island x20
+Forest x20
+
+[Bot2 Deck]
+Island
+Opt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunting Grounds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Grizzly Bears = (absent)

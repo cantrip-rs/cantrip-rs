@@ -1,0 +1,6 @@
+{
+  "name": "Hunting Grounds",
+  "manaCost": "{G}{W}",
+  "type": "Enchantment",
+  "oracleText": "Threshold — As long as there are seven or more cards in your graveyard, this enchantment has \"Whenever an opponent casts a spell, you may put a creature card from your hand onto the battlefield.\""
+}

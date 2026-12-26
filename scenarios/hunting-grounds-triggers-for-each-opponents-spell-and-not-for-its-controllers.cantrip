@@ -1,0 +1,93 @@
+# Hunting Grounds at seven cards, three players: Bot1's own Memnite triggers nothing. Bot2's Memnite triggers it, and Bot1, who
+# holds Grizzly Bears and Giant Growth, can't put the noncreature card, and puts nothing. Bot3's Memnite triggers it too, and Bot1
+# puts the Bears.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Brain Freeze
+Mox Emerald
+Mox Pearl
+Hunting Grounds
+Memnite
+Grizzly Bears
+Giant Growth
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x30
+
+[Bot3 Deck]
+Memnite
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hunting Grounds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 2
+! Bot1.Choose(Giant Growth)
+Bot1.Choose()
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Grizzly Bears = (absent)
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Hand.Count = 2
+Turn = 3
