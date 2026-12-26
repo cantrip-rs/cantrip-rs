@@ -1,0 +1,49 @@
+# Quest for the Gemblades: Bot1's Grizzly Bears deals combat damage to Bot2, a player, not to a creature, so no quest counter
+# is put on the enchantment and Bot2 is at 18 (CR 510.2, 120.3). The trigger asks for no decision.
+
+[Bot1 Deck]
+Forest x3
+Quest for the Gemblades
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Quest for the Gemblades.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Quest for the Gemblades.Counters.Quest = (absent)
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)

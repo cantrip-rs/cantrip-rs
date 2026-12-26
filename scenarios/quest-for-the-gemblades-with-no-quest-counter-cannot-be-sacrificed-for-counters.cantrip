@@ -1,0 +1,53 @@
+# Quest for the Gemblades: "Remove a quest counter from this enchantment and sacrifice it: Put four +1/+1 counters on target creature"
+# (CR 602.2, 122.1a). Same block as the accepting scenario, but Bot1 declines the may-trigger, so the enchantment has no quest
+# counter: the activation needs one, so it cannot be activated and the enchantment stays on the battlefield with nothing on it.
+
+[Bot1 Deck]
+Forest x3
+Quest for the Gemblades
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Quest for the Gemblades.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Quest for the Gemblades.Activate(Grizzly Bears; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Quest for the Gemblades.Counters.Quest = (absent)
+Bot1.Battlefield.Quest for the Gemblades.Types = Enchantment
