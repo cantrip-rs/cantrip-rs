@@ -1,0 +1,66 @@
+# Defending player sacrifices a creature of their choice (CR 701.21a), with a creature that is not an artifact: Bot2's only creature is
+# Grizzly Bears (not an artifact), cast turn 4. Nefarox attacks alone on turn 5; Bot2 must sacrifice the Bears, the only creature it has.
+# Bot2 plays Forest turn 2, Island turn 4, and casts the Bears with Forest (G) and Island (1). Nefarox 6 (exalted) hits Bot2 (20 to 14).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Sapphire
+Nefarox, Overlord of Grixis
+Island x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nefarox, Overlord of Grixis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nefarox, Overlord of Grixis > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nefarox, Overlord of Grixis.Power = 6
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Graveyard = Grizzly Bears

@@ -1,0 +1,60 @@
+# Flying (CR 702.9b) and "defending player sacrifices a creature of their choice" (CR 701.21a): Bot2 has two Phyrexian Walkers (0/3, no flying).
+# Nefarox attacks alone; Bot2 sacrifices one Walker, and the Walker left cannot block the 6/6 flyer (exalted), so Bot2 takes 6 (20 to 14).
+# Bot2's graveyard holds one Walker. Black Lotus (black), Mox Jet, Swamp and Mox Sapphire pay {4}{B}{B}.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Sapphire
+Nefarox, Overlord of Grixis
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nefarox, Overlord of Grixis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nefarox, Overlord of Grixis > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Phyrexian Walker > Nefarox, Overlord of Grixis)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nefarox, Overlord of Grixis.Power = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Graveyard = Phyrexian Walker

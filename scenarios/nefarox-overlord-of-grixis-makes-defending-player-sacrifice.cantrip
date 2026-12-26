@@ -1,0 +1,57 @@
+# "Whenever Nefarox attacks alone, defending player sacrifices a creature of their choice" (CR 701.21a): Bot2 has two Ornithopters and
+# sacrifices one of its choice. Nefarox attacks alone and gets exalted, so it is a 6/6 flyer and Bot2 takes 6 (20 to 14).
+# Black Lotus (black), Mox Jet, Swamp and Mox Sapphire pay {4}{B}{B}.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Sapphire
+Nefarox, Overlord of Grixis
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nefarox, Overlord of Grixis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nefarox, Overlord of Grixis > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nefarox, Overlord of Grixis.Power = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Graveyard = Ornithopter
