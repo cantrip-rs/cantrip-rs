@@ -1,0 +1,45 @@
+# Liliana of the Dark Realms, "-6: You get an emblem with 'Swamps you control have "{T}: Add {B}{B}{B}{B}."'" Doubling
+# Season makes her enter with 6 loyalty. Bot1's Swamp gets the ability; its Island and Bot2's Swamp don't.
+
+[Bot1 Deck]
+Liliana of the Dark Realms
+Doubling Season
+Black Lotus x3
+Swamp
+Island x17
+
+[Bot2 Deck]
+Swamp
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Dark Realms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana of the Dark Realms.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate(Ability: Add {B}{B}{B}{B})
+? Bot1.Mana = {B}{B}{B}{B}
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+! Bot2.Battlefield.Swamp.Activate(Ability: Add {B}{B}{B}{B})
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Island.Activate(Ability: Add {B}{B}{B}{B})
+Bot1.Battlefield.Swamp.Activate(Ability: Add {B}{B}{B}{B})
+
+[Expect]
+Bot1.Battlefield = Doubling Season; Island; Swamp
+Bot1.Mana = {B}{B}{B}{B}
+Stack.Count = 0

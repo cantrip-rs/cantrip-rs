@@ -1,0 +1,60 @@
+# Magical Hack changes "Swamp" to "Island" in Liliana of the Dark Realms' text (CR 612.2): her "+1" finds an Island card
+# and no Swamp, and her "-3" counts Bot1's two Islands and not its Swamp.
+
+[Bot1 Deck]
+Liliana of the Dark Realms
+Black Lotus x3
+Magical Hack
+Swamp
+Island
+Swamp
+Island
+Forest x14
+
+[Bot2 Deck]
+Craw Wurm
+Black Lotus x2
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Dark Realms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(Liliana of the Dark Realms)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Battlefield.Liliana of the Dark Realms.Activate(Ability: Search)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Swamp)
+Bot1.Search(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Liliana of the Dark Realms.Activate(Craw Wurm; Ability: Target creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(-X/-X)
+
+[Expect]
+Bot1.Battlefield.Liliana of the Dark Realms.Counters.Loyalty = 1
+Bot2.Battlefield.Craw Wurm.Power = 4
+Bot2.Battlefield.Craw Wurm.Toughness = 2
+Stack.Count = 0

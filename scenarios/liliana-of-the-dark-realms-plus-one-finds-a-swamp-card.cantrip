@@ -1,0 +1,34 @@
+# Liliana of the Dark Realms, "+1: Search your library for a Swamp card, reveal it, put it into your hand, then
+# shuffle." Underground Sea is a Swamp card, though not basic; Forest is not.
+
+[Bot1 Deck]
+Liliana of the Dark Realms
+Black Lotus x2
+Island x4
+Forest
+Underground Sea
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Dark Realms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana of the Dark Realms.Activate(Ability: Search)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+Bot1.Search(Underground Sea)
+
+[Expect]
+Bot1.Battlefield.Liliana of the Dark Realms.Counters.Loyalty = 4
+Bot1.Revealed = Underground Sea
+Bot1.Hand = Island; Island; Island; Island; Underground Sea
+Stack.Count = 0
