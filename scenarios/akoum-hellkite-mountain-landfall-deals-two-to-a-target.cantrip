@@ -1,0 +1,43 @@
+# Akoum Hellkite, {4}{R}{R}, a 4/4 flyer with "Landfall - Whenever a land you control enters, this creature deals 1 damage to any
+# target. If that land is a Mountain, this creature deals 2 damage instead." Bot1 casts Black Lotus, taps it for three red, adds four
+# Moxen, and casts the Hellkite for six. Then Bot1 plays a Mountain: the trigger targets Bot2 and deals 2 (Bot2 life 20 -> 18), the
+# Mountain's land type making the difference (CR 603.2, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Akoum Hellkite
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akoum Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Akoum Hellkite.Power = 4
+Bot1.Battlefield.Akoum Hellkite.Toughness = 4
+Bot1.Battlefield.Akoum Hellkite.Keywords = Flying
