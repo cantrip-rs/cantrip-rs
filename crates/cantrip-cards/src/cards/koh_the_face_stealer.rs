@@ -38,13 +38,7 @@ fn choose_a_creature_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
 fn abilities_of_the_last_chosen_card(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let by = view.linked_to(source);
     let Some(chosen) = view.state().chosen_object(by).filter(|id| view.exiled_with(by).contains(id)) else { return };
-    let card = view.state().obj(chosen).card;
-    statics::grant_activated_abilities_from(view, &[(chosen, card)], chars);
-    for (index, ability) in view.cards().get(card).abilities.iter().enumerate() {
-        if matches!(ability, AbilityDef::Triggered(_)) {
-            chars.grant_ability_from(AbilityRef { card, index: index as u8 }, chosen);
-        }
-    }
+    statics::grant_activated_and_triggered_abilities_from(view, chosen, chars);
 }
 
 pub static CARD: CardDef = CardDef {
