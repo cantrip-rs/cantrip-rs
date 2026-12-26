@@ -1,0 +1,46 @@
+# +2: creatures you control get +1/+1 and gain haste until end of turn. -8: three +1/+1 counters on each creature you control, and those
+# gain trample until end of turn. Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. Grizzly Bears attacks
+# on turn 1 for 3. Two +2s make Domri eight; on turn 5 the Bears are 5/5 with trample, and on turn 6 without it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Domri, City Smasher
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.Domri, City Smasher.Cast(Ability: Without paying)
+Bot1.Battlefield.Domri, City Smasher.Activate(Ability: +2)
+Bot1.Attack(Grizzly Bears)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Domri, City Smasher.Activate(Ability: +2)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Domri, City Smasher.Counters.Loyalty = 8
+Bot1.Battlefield.Domri, City Smasher.Activate(Ability: three +1/+1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Domri, City Smasher = (absent)
