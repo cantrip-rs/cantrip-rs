@@ -1,0 +1,36 @@
+# Goblin Ruinblaster {2}{R} with four mana but one red, and its kicker is {R}, so the kicked cast can't be paid. Cast
+# unkicked from the same pool, nothing triggers and Bot2's Tolarian Academy stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Goblin Ruinblaster
+Island x20
+
+[Bot2 Deck]
+Tolarian Academy
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tolarian Academy.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Ruinblaster.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Goblin Ruinblaster.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Tolarian Academy
+Bot1.Battlefield.Goblin Ruinblaster.Power = 2
+Bot1.Battlefield.Goblin Ruinblaster.Toughness = 1
+Bot1.Battlefield.Goblin Ruinblaster.Keywords = Haste
