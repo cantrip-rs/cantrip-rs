@@ -1,0 +1,60 @@
+# Liliana, Waker of the Dead's emblem triggers on turn 3 under Bot2's Grafdigger's Cage: Craw Wurm can't enter from the
+# graveyard (CR 614.17), stays there and gains no haste.
+
+[Bot1 Deck]
+Liliana, Waker of the Dead
+Doubling Season
+Black Lotus x4
+Entomb
+Swamp
+Craw Wurm
+Island x14
+
+[Bot2 Deck]
+Grafdigger's Cage
+Island x22
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Waker of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Waker of the Dead.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grafdigger's Cage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Emblems.Count = 1
+Bot1.Battlefield = Doubling Season; Liliana, Waker of the Dead; Swamp
+Bot1.Graveyard = Entomb; Craw Wurm; Black Lotus; Black Lotus; Black Lotus; Black Lotus
+Stack.Count = 0

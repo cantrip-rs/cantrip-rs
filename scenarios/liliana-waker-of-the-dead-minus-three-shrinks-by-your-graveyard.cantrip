@@ -1,0 +1,48 @@
+# Liliana, Waker of the Dead, "-3: Target creature gets -X/-X until end of turn, where X is the number of cards in your
+# graveyard." Bot1's hold two Black Lotuses and the Forest discarded to her "+1": Craw Wurm is 3/1, and 6/4 again the
+# next turn.
+
+[Bot1 Deck]
+Liliana, Waker of the Dead
+Black Lotus x2
+Forest
+Island x19
+
+[Bot2 Deck]
+Craw Wurm
+Black Lotus x2
+Swamp
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, Waker of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Waker of the Dead.Activate(Ability: Each player discards)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot2.Choose(Swamp)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Waker of the Dead.Activate(Craw Wurm; Ability: Target creature)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Power = 3
+? Bot2.Battlefield.Craw Wurm.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Liliana, Waker of the Dead.Counters.Loyalty = 2
+Bot2.Battlefield.Craw Wurm.Power = 6
+Bot2.Battlefield.Craw Wurm.Toughness = 4
+Stack.Count = 0
