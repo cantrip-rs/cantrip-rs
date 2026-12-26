@@ -1,0 +1,41 @@
+# Clear {1}{W}: "Destroy target enchantment." On turn one Plains and Mox Pearl are tapped into the pool with no enchantment on the battlefield, and Clear is refused for a land target and for an artifact target (Mox Pearl). On turn two Bot2 casts Fastbond; on turn three Plains and Mox Pearl pay exactly {1}{W} and Clear destroys Bot2's Fastbond.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Clear
+Island x4
+Island x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Island x5
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Clear.Cast(Bot1.Battlefield.Plains)
+! Bot1.Hand.Clear.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clear.Cast(Bot2.Battlefield.Fastbond)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Clear
+Bot2.Graveyard = Fastbond
+Bot1.Battlefield = Plains; Mox Pearl
+Bot1.Hand.Count = 5

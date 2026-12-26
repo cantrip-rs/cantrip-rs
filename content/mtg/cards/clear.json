@@ -1,0 +1,6 @@
+{
+  "name": "Clear",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchantment.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

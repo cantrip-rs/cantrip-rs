@@ -1,0 +1,30 @@
+# Clear cycling {2}: Plains alone is refused (Mana: short); Plains and Mox Pearl pay exactly {2}. Clear goes to the graveyard and one card is drawn. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Clear
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Clear.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clear.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Clear
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Clear
+Bot1.Hand.Count = 5
