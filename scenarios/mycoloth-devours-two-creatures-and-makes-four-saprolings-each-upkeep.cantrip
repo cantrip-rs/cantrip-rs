@@ -1,0 +1,52 @@
+# Mycoloth devour 2 (CR 702.82a): Bot1 sacrifices Llanowar Elves and Grizzly Bears, so it enters with twice that many, four +1/+1
+# counters (8/8). At the beginning of Bot1's next upkeep (T5) it creates one 1/1 Saproling per counter: four. Black Lotus (GGG),
+# Forest and Mox Ruby pay {3}{G}{G}.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Mycoloth
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mycoloth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mycoloth.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Mycoloth.Power = 8
+Bot1.Battlefield.Mycoloth.Toughness = 8
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#4.Power = 1
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Grizzly Bears = (absent)
