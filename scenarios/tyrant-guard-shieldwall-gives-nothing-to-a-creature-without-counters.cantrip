@@ -1,0 +1,37 @@
+# Shieldwall reaches only creatures with counters on them. Bot1 sacrifices Tyrant Guard in Bot2's turn; Memnite has no counter, so Bot2's
+# Lightning Bolt can still target it and destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Tyrant Guard
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tyrant Guard.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Battlefield.Tyrant Guard.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Lightning Bolt

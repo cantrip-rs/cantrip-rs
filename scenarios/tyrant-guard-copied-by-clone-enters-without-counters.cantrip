@@ -1,0 +1,37 @@
+# Tyrant Guard with X = 1 is a 4/4 with one counter. Clone enters as a copy of it: X was chosen only for the spell that was cast, so the
+# copy has no counters from ravenous (its ruling, 2022-10-07) and is a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Sol Ring
+Tyrant Guard
+Clone
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tyrant Guard.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Tyrant Guard#1.Power = 4
+Bot1.Battlefield.Tyrant Guard#2.Power = 3
+Bot1.Battlefield.Tyrant Guard#2.Counters.PlusOnePlusOne = (absent)

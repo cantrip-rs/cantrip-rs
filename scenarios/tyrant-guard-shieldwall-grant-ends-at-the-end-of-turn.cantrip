@@ -1,0 +1,72 @@
+# Shieldwall's hexproof and indestructible last until the end of turn (CR 611.2b). Turn 7 Bot1 sacrifices Tyrant Guard (X = 1) and
+# the countered Termagant Swarm gains them. On turn 8 Bot2 casts Lightning Bolt at Termagant Swarm, which now resolves: 3 damage kills
+# the 1/1, and Death Frenzy makes one Tyranid token (its last known power is 1).
+
+[Bot1 Deck]
+Forest x3
+Sol Ring
+Termagant Swarm
+Tyrant Guard
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Termagant Swarm.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Tyrant Guard.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Tyrant Guard.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main2]
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Termagant Swarm)
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main2]
+
+[Expect]
+Turn = 8
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Termagant Swarm = (absent)
+Bot1.Graveyard.Termagant Swarm.Power = 0
+Bot1.Battlefield.Tyranid Token.Power = 1
