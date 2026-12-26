@@ -1,0 +1,8 @@
+{
+  "name": "Sunlit Hoplite",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "During your turn, this creature has first strike.\nThis creature gets +1/+0 as long as you control an Elspeth planeswalker."
+}
