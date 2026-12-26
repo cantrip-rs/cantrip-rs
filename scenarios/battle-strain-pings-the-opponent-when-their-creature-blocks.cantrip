@@ -1,0 +1,43 @@
+# Battle Strain (CR 603.2, 120.3): the trigger's subject is the blocker, so an opponent's block pings the opponent. Bot1 casts Battle
+# Strain on turn 1 (Mox Ruby and Mox Pearl), and Memnite on turn 1. Bot2's Ornithopter blocks Bot1's Memnite on turn 3: Bot2, the blocker's
+# controller, takes 1 from the trigger, and the Memnite's combat damage goes to the Ornithopter. Bot2 goes 20 to 19; Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Battle Strain
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Battle Strain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20

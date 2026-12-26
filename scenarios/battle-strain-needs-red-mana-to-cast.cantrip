@@ -1,0 +1,26 @@
+# Battle Strain costs {1}{R}. On turn 1 Bot1 has four mana, but none of it is red: Black Lotus (blue x3) and Mox Pearl (white). The cast
+# is refused for colour; Battle Strain stays in hand and Bot2 is untouched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Battle Strain
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Battle Strain.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Battle Strain; Island; Island; Island; Island
+Bot2.Life = 20
