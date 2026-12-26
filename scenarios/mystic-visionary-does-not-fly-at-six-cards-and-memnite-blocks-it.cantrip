@@ -1,0 +1,59 @@
+# Mystic Visionary with six cards in the graveyard, one short of threshold, has no flying: Bot2's Memnite blocks it and both die.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Pearl
+Mox Pearl
+Mystic Visionary
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Mystic Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Mystic Visionary.Keywords = (absent)
+Bot1.Attack(Mystic Visionary > Bot2)
+Bot2.Block(Memnite > Mystic Visionary)
+[T3 Bot1.Main2]
+? Turn = 3
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Mystic Visionary = (absent)
+Bot2.Battlefield.Memnite = (absent)

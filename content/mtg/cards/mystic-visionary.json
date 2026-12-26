@@ -1,0 +1,8 @@
+{
+  "name": "Mystic Visionary",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Nomad Mystic",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Threshold — This creature has flying as long as there are seven or more cards in your graveyard."
+}
