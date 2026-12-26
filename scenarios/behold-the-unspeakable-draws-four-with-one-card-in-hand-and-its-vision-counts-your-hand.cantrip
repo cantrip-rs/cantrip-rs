@@ -1,0 +1,63 @@
+# Behold the Unspeakable II with one card in hand draws four and doesn't scry. III returns it as Vision of the
+# Unspeakable, 0/0 with flying and trample and +1/+1 for each card in its controller's hand, not an opponent's,
+# counted anew as a card leaves it (CR 613.4c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Behold the Unspeakable
+Island
+Memnite
+Ornithopter
+Island
+Grizzly Bears
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Behold the Unspeakable.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Hand = Island
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 7
+? Bot1.Battlefield.Vision of the Unspeakable.Power = 6
+? Bot1.Battlefield.Vision of the Unspeakable.Toughness = 6
+? Bot1.Battlefield.Vision of the Unspeakable.Keywords = Flying; Trample
+? Bot1.Battlefield.Vision of the Unspeakable.Transformed = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vision of the Unspeakable.Power = 5
+Bot1.Battlefield.Vision of the Unspeakable.Toughness = 5
