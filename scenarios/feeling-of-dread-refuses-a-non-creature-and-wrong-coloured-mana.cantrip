@@ -1,0 +1,43 @@
+# Feeling of Dread, {1}{W}: with only Mox Sapphire and an Island (blue only, Mox Pearl still in hand) it is not offered (no white, CR 601.2f-h).
+# Mox Pearl is then cast and tapped. Three targets are refused (up to two, CR 115.1), then Feeling of Dread is refused against Bot2's Island, which
+# is not a creature (target filter). The one-target choice is then made on Bot2's first Memnite, and Feeling of Dread goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Feeling of Dread
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Feeling of Dread.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Feeling of Dread.Cast
+! Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Memnite#3)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Feeling of Dread
+Bot2.Battlefield = Memnite; Memnite; Memnite; Island

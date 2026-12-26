@@ -1,0 +1,45 @@
+# Feeling of Dread, cast from hand on turn 3 (targeting Bot2's Memnite), is flashed back on turn 5 for exactly {1}{U} with no target chosen
+# (up to two, so zero is legal): Mox Sapphire and the Island played on turn 3 are the only sources tapped. Feeling of Dread is then exiled.
+
+[Bot1 Deck]
+Feeling of Dread
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Feeling of Dread.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Feeling of Dread.Cast(Ability: Flashback)
+Bot1.Target()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Feeling of Dread
+Bot2.Battlefield = Memnite; Island; Island
