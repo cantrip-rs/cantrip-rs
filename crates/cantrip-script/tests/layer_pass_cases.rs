@@ -560,10 +560,6 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the Swamps its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Swamp, basic or not, none for an opponent's, and the land type its text is changed to",
     ),
     (
-        "Molten Disaster",
-        "its effect gives split second only to a kicked spell, and no synthetic object is kicked; its scenarios show the kicked spell unanswerable and the unkicked one answered",
-    ),
-    (
         "Ravager's Mace",
         "its power effect counts the party of its controller, and the synthetic boards hold no Cleric, Rogue, Warrior or Wizard; its scenarios show +1/+0 for each creature in the party",
     ),
