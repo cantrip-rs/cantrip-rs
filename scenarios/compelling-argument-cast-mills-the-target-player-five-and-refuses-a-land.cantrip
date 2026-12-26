@@ -1,0 +1,26 @@
+# Compelling Argument {1}{U}: "Target player mills five cards." Island and Mox Sapphire pay; Island, a land, is refused as the target; Bot2 mills five Islands.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Compelling Argument
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Compelling Argument.Cast(Bot1.Battlefield.Island)
+Bot1.Hand.Compelling Argument.Cast(Bot2)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Compelling Argument
+Bot2.Graveyard = Island; Island; Island; Island; Island
+Bot1.Hand.Count = 4

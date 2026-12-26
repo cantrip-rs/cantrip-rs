@@ -1,0 +1,30 @@
+# Compelling Argument cycling {U}: Mox Pearl's white cannot pay {U} (Mana: short, no untapped Island yet); Island then pays {U} and Compelling Argument is discarded for one card. The white mana is left in the pool. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Mox Pearl
+Compelling Argument
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Compelling Argument.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Compelling Argument.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Compelling Argument
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Compelling Argument
+Bot1.Battlefield = Mox Pearl; Island
+Bot1.Hand.Count = 5
