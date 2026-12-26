@@ -1,0 +1,29 @@
+# Jace, Ingenious Mind-Mage's -9: "up to three" may be none, so it is activated with no creature on the battlefield (10 - 9 = 1).
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Jace, Ingenious Mind-Mage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace, Ingenious Mind-Mage.Cast
+Bot1.Battlefield.Jace, Ingenious Mind-Mage.Activate(Ability: Gain control)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jace, Ingenious Mind-Mage.Counters.Loyalty = 1
