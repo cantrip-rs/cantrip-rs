@@ -1,0 +1,65 @@
+# Liliana, the Necromancer, "-7: Destroy up to two target creatures. Put up to two creature cards from graveyards onto
+# the battlefield under your control." Doubling Season makes her enter with 8 loyalty. Three targets are too many. One
+# of the two creatures destroyed is taken, and Craw Wurm from Bot1's graveyard; a third card is too many.
+
+[Bot1 Deck]
+Liliana, the Necromancer
+Doubling Season
+Black Lotus x4
+Entomb
+Craw Wurm
+Island x15
+
+[Bot2 Deck]
+Llanowar Elves
+Grizzly Bears
+Trained Armodon
+Black Lotus x2
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, the Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Trained Armodon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, the Necromancer.Activate(Ability: Destroy up to two)
+! Bot1.Target(Llanowar Elves; Grizzly Bears; Trained Armodon)
+Bot1.Target(Grizzly Bears; Trained Armodon)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Graveyard.Grizzly Bears; Bot2.Graveyard.Trained Armodon; Bot1.Graveyard.Craw Wurm)
+Bot1.Choose(Bot2.Graveyard.Trained Armodon; Bot1.Graveyard.Craw Wurm)
+
+[Expect]
+Bot1.Battlefield.Liliana, the Necromancer.Counters.Loyalty = 1
+Bot1.Battlefield = Craw Wurm; Doubling Season; Liliana, the Necromancer; Trained Armodon
+Bot2.Battlefield = Llanowar Elves
+Bot2.Graveyard = Grizzly Bears; Black Lotus; Black Lotus
+Stack.Count = 0

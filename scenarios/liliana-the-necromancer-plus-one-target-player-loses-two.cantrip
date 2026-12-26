@@ -1,0 +1,32 @@
+# Liliana, the Necromancer, "+1: Target player loses 2 life." Any player, the opponent on turn 1 and Bot1 on turn 3.
+
+[Bot1 Deck]
+Liliana, the Necromancer
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana, the Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, the Necromancer.Activate(Bot2; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, the Necromancer.Activate(Bot1; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana, the Necromancer.Counters.Loyalty = 6
+Bot1.Life = 18
+Bot2.Life = 18
+Stack.Count = 0
