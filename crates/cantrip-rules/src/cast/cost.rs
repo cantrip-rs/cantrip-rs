@@ -166,6 +166,8 @@ pub(crate) struct CastParts {
     /// additional cost and what the permission adds (`WayCosts::extra` is their totals, without the permanents they take).
     pub(crate) way: Cost,
     pub(crate) owed: [Cost; 2],
+    /// Cast for its flashback cost (CR 702.34a, `casts_for_flashback`).
+    pub(crate) flashback: bool,
 }
 
 pub(crate) fn cast_parts(advice: &Advice, player: PlayerId, option: &ActionOption, card: ObjectId) -> Option<CastParts> {
@@ -210,7 +212,22 @@ pub(super) fn cast_parts_by(
         way: cost,
         // A waterbend cost among them is paid with the mana, which `base` has (`Cost::bends`), and no step of its own.
         owed: [def.additional_cost.unwrap_or(Cost::NONE).without_bends(), by.additional.without_bends()],
+        flashback: casts_for_flashback(whole, option.index, &terms, &by),
     })
+}
+
+/// Whether a cast of a card (`whole`) by its way `way`, made by `by` on `terms`, is for its flashback cost (CR 702.34a): the one it
+/// prints, or one a permission or a permanent gives it. Not where it is cast for another alternative cost (CR 118.9a), nor by
+/// aftermath or harmonize, which exile the spell as flashback does (CR 702.127a, 702.180a).
+pub(super) fn casts_for_flashback(whole: &CardDef, way: u8, terms: &CastTerms, by: &CastBy) -> bool {
+    terms.flashback
+        || match &by.way {
+            Some(given) => given.what.kind == WayKind::Flashback,
+            None => {
+                let own = usize::from(way).checked_sub(1).and_then(|n| whole.ways.get(n));
+                terms.instead.is_none() && by.alternative.is_none() && own.is_some_and(|own| own.kind == WayKind::Flashback)
+            }
+        }
 }
 
 /// Whether anything could change what casting `card` as `def` costs (CR 601.2f): a cost changer in play, one of the face's
@@ -1522,6 +1539,24 @@ pub(crate) fn offered<'a>(cx: &'a Cx, card: ObjectId, less: ManaCost) -> Offered
 }
 
 impl Drop for Offered<'_> {
+    fn drop(&mut self) {
+        self.cell.set(self.was);
+    }
+}
+
+/// While the value lives, `card` is judged as cast for its flashback cost where `flashback` says so (`Game::flashback_cast`): what
+/// changes that cost changes the total the advice reckons, as it will the cast's (CR 601.2f).
+pub(crate) struct JudgedFlashback<'a> {
+    cell: &'a std::cell::Cell<Option<crate::FlashbackCast>>,
+    was: Option<crate::FlashbackCast>,
+}
+
+pub(crate) fn judged_flashback<'a>(cx: &'a Cx, card: ObjectId, flashback: bool) -> JudgedFlashback<'a> {
+    let cell = &cx.g.flashback_cast;
+    JudgedFlashback { cell, was: cell.replace(flashback.then_some(crate::FlashbackCast { spell: card, for_its_cost: true, had: true })) }
+}
+
+impl Drop for JudgedFlashback<'_> {
     fn drop(&mut self) {
         self.cell.set(self.was);
     }

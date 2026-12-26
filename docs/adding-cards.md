@@ -597,7 +597,9 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   sources", `ARTIFACT_SPELLS_OR_ABILITIES_OF_ARTIFACTS`),
   `SPELLS_FROM_EXILE` "spend this mana only to cast spells from exile", `NOT_SPELLS_FROM_HAND` "this mana can't be
   spent to cast spells from your hand", `SPELLS_NOT_FROM_HAND` "spend this mana only to cast a spell from anywhere other
-  than your hand" (your own: a card cast from an opponent's hand is not from yours),
+  than your hand" (your own: a card cast from an opponent's hand is not from yours), `SPELLS_FROM_YOUR_GRAVEYARD` "spend this mana
+  only to cast spells from your graveyard", `FlashbackSpellsFromGraveyards` "spend this mana only to cast spells with flashback from
+  a graveyard" (anyone's, for whatever cost),
   `ManaRestriction::Subtypes(..)` "spend this mana only to cast [subtype] [creature] spells" (`SubtypeSpells::of(Dragon)`,
   `::either(Dragon, Omen)`, `SubtypeSpells::CHOSEN_TYPE_CREATURE` for "a creature spell of the chosen type",
   `.uncounterable()` for Cavern of Souls, `.or_abilities()` for "or activate abilities of [subtype] sources",

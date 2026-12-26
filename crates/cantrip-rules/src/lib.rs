@@ -352,6 +352,8 @@ mod choice_publication_tests;
 #[cfg(test)]
 mod instant_sorcery_entering_tests;
 #[cfg(test)]
+mod flashback_cost_tests;
+#[cfg(test)]
 mod instructing_tests;
 #[cfg(test)]
 mod search_once_tests;
@@ -690,6 +692,9 @@ pub struct Game {
     /// (`cast::cost::offered`). One of the spell's cost changes from then on (`deltas_each`), so whatever works out a total has it
     /// off. Cleared as each frame begins. Bookkeeping of a call.
     pub(crate) offered: std::cell::Cell<Option<(ObjectId, ManaCost)>>,
+    /// What flashback has to do with the spell being cast (CR 702.34a, `FlashbackCast`), from when it is put on the stack, or with the
+    /// card the advice judges as cast so (`cast::cost::judged_flashback`). Cleared as each frame begins. Bookkeeping of a call.
+    pub(crate) flashback_cast: std::cell::Cell<Option<FlashbackCast>>,
     /// While `Cx::ask_anew` asks: whether a player has left the game at the question. None while nothing is asked so.
     /// Bookkeeping of a call.
     pub(crate) asking_anew: Option<bool>,
@@ -728,6 +733,17 @@ pub(crate) struct OneEvent {
 
 impl OneEvent {
     pub const NONE: OneEvent = OneEvent { count: 0, began: None, log: 0, planning: 0 };
+}
+
+/// What flashback has to do with a cast (CR 702.34a): `Game::flashback_cast`.
+#[derive(Clone, Copy)]
+pub(crate) struct FlashbackCast {
+    pub(crate) spell: ObjectId,
+    /// It is cast for its flashback cost: what a change of "flashback costs" or of a spell "cast this way" asks
+    /// (`Query::casting_for_flashback`).
+    pub(crate) for_its_cost: bool,
+    /// Its card had flashback in the graveyard it is cast from, whatever cost it is cast for (`ManaPayment::Spell`).
+    pub(crate) had: bool,
 }
 
 /// A spell being cast (`Game::casting`).
@@ -825,7 +841,7 @@ impl Clone for Game {
             spells_as_cast: Default::default(),
             own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
-            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), asking_anew: None, one_event: OneEvent::NONE,
+            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
     }
 }
@@ -849,7 +865,7 @@ impl Game {
             own_text: self.own_text.clone(), producible_path: Default::default(), hypothetical_chance: None,
             effect_words: self.effect_words.clone(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
-            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), asking_anew: None, one_event: OneEvent::NONE,
+            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
     }
 
@@ -879,6 +895,7 @@ impl Game {
         self.choices_waiting.clear();
         self.casting = None;
         self.offered.set(None);
+        self.flashback_cast.set(None);
         self.asking_anew = None;
         self.one_event = OneEvent::NONE;
     }
@@ -1069,7 +1086,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
+        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -1194,6 +1211,7 @@ impl Game {
             self.choices_waiting.clear();
             self.casting = None;
             self.offered.set(None);
+            self.flashback_cast.set(None);
             // A declaration a run stopped in is declared again by that run (`turn::declare_attackers`); after `Game::goto` left it
             // for another position it is none.
             self.declaring.clear();
@@ -1582,7 +1600,7 @@ impl Game {
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
         let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
+        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll
@@ -3557,6 +3575,10 @@ impl Query for Game {
         permissions::has_given_flashback(self, self.cards, card)
     }
 
+    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
+        self.flashback_cast.get().is_some_and(|cast| cast.spell == spell && cast.for_its_cost)
+    }
+
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
         crate::mana::search::mana_could_pay(mana, at_most, cost)
     }
@@ -3684,6 +3706,10 @@ impl Query for Cx<'_> {
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         permissions::has_given_flashback(self, self.cards(), card)
+    }
+
+    fn casting_for_flashback(&self, spell: ObjectId) -> bool {
+        self.g.casting_for_flashback(spell)
     }
 
     fn mana_ability_x(&self) -> Option<u32> {

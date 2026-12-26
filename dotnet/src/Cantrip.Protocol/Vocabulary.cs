@@ -546,6 +546,13 @@ public enum ManaSpendFilterView
     /// spells too (Piracy).
     /// </summary>
     ColorlessSubtypeSpells = 50,
+    /// <summary>Only to cast spells from the payer's own graveyard (CR 106.6; Rootcoil Creeper).</summary>
+    SpellsFromYourGraveyard = 52,
+    /// <summary>
+    /// Only to cast a spell from a graveyard, any player's, whose card had flashback there, whichever cost it is cast for (CR 106.6,
+    /// 702.34a; Altar of the Lost).
+    /// </summary>
+    FlashbackSpellsFromGraveyards = 53,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

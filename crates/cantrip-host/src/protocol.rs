@@ -444,6 +444,12 @@ pub enum ManaSpendFilterView {
     /// Only to cast colorless spells with one of the subtypes named beside it: Eldrazi Temple's mana that may be spent only to cast
     /// spells too (Piracy).
     ColorlessSubtypeSpells,
+    /// Only to cast spells from the payer's own graveyard: "spend this mana only to cast spells from your graveyard" (Rootcoil
+    /// Creeper).
+    SpellsFromYourGraveyard,
+    /// Only to cast a spell from a graveyard, any player's, whose card had flashback there: "spend this mana only to cast spells with
+    /// flashback from a graveyard" (Altar of the Lost).
+    FlashbackSpellsFromGraveyards,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

@@ -440,6 +440,11 @@ spell) and Arena of Glory's (`GainsHaste`, with subtypes beside it only a creatu
 only for spells whose total cost contains {X}, `Nothing` (49) for mana nothing may be paid with ("only to activate abilities" of a land
 tapped so), and `ColorlessSubtypeSpells` (50) Eldrazi Temple's without its abilities. Version 270.
 
+**Mana for spells from a graveyard.** `SpellsFromYourGraveyard` (52) is mana only for casting spells from the payer's own graveyard,
+by whatever lets them be cast from there (CR 106.6, 109.5: Rootcoil Creeper), and `FlashbackSpellsFromGraveyards` (53) mana only for
+casting from a graveyard, any player's, a card that has flashback there, whichever cost it is cast for (CR 702.34a: Altar of the
+Lost). The pool chips read "your graveyard" and "flashback spells". Version 273.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -732,6 +737,9 @@ Piracy restricts beside the land's own ability, and `Spells` may come with an ef
 Protocol 271 adds the mana spend effect `GainsRiot` (3; CR 106.6, 702.136a), for Domri, Chaos Bringer: a creature spell the mana is
 spent on gains riot. It comes with no filter, or with `Spells` for Piracy's. The pool chip reads "riot", its tooltip "A creature spell it
 is spent on gains riot." Prior effect values are unchanged.
+
+Protocol 273 adds the mana spend filters `SpellsFromYourGraveyard` (52) and `FlashbackSpellsFromGraveyards` (53; CR 106.6), for
+Rootcoil Creeper and Altar of the Lost. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

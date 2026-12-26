@@ -733,6 +733,9 @@ public sealed class PromptPresentationTests
         Assert.Equal("Class levels", Caption(ManaSpendFilterView.GainingClassLevels));
         // Mm'menon's artifacts': only spells, where Heartwood Crafter's pays for abilities too.
         Assert.Equal("spells not from hand", Caption(ManaSpendFilterView.SpellsNotFromHand));
+        // Rootcoil Creeper's and Altar of the Lost's: a spell from your graveyard, one with flashback from any.
+        Assert.Equal("your graveyard", Caption(ManaSpendFilterView.SpellsFromYourGraveyard));
+        Assert.Equal("flashback spells", Caption(ManaSpendFilterView.FlashbackSpellsFromGraveyards));
         Assert.Equal("not from hand", Caption(ManaSpendFilterView.NotSpellsFromHand));
         // Geosurge's: a spell of either card type.
         Assert.Equal("artifacts & creatures", Caption(ManaSpendFilterView.ArtifactOrCreatureSpells));

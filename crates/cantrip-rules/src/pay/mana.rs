@@ -802,6 +802,8 @@ pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subt
         own_card: cx.s().obj(spell).owner == payer,
         commander: cx.s().obj(spell).commander && cx.s().obj(spell).owner == payer,
         card: cast_card(cx, payer, spell),
+        // Its card's flashback, as it was in the graveyard: read as the cast began (`FlashbackCast::had`).
+        flashback: cx.g.flashback_cast.get().is_some_and(|cast| cast.spell == spell && cast.had),
         face_down: cx.s().obj(spell).face_down,
         x_cost,
     }

@@ -143,6 +143,7 @@ fn mana_that_shelters_instants_and_sorceries_pays_for_anything() {
         from: ZoneKind::Hand, own_card: true,
         commander: false,
         card: ObjectId::NONE,
+        flashback: false,
         face_down: false,
         x_cost: false,
     };
