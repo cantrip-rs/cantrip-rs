@@ -1,0 +1,38 @@
+# Purge needs an artifact creature or a black creature (CR 115.1): Bot2's green Llanowar Elves is neither, so Purge is refused and
+# the Elves survives.
+
+[Bot1 Deck]
+Purge
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Purge.Cast(Bot2.Battlefield.Llanowar Elves)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Llanowar Elves.Toughness = 1

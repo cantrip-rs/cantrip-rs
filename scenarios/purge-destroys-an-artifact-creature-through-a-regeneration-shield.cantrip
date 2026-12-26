@@ -1,0 +1,46 @@
+# Purge ({1}{W}, paid exactly with Mox Pearl and Mox Sapphire): destroys Bot2's Ornithopter, an artifact creature, after Welding Jar
+# gives it a regeneration shield in response; the shield does not save it (CR 701.19c).
+
+[Bot1 Deck]
+Purge
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Ornithopter
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Purge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Hand.Purge = (absent)
+Bot2.Graveyard = Ornithopter; Welding Jar
+Stack.Count = 0

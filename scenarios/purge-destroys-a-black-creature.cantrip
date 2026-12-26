@@ -1,0 +1,44 @@
+# Purge ({1}{W}) may target a black creature (CR 115.1): Bot2's Dark Confidant is black and not an artifact, so it is a legal target, and it
+# is destroyed. Bot1 pays with Mox Pearl (white) and Mox Sapphire.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Purge
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Dark Confidant
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Purge.Cast(Bot2.Battlefield.Dark Confidant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Dark Confidant
+Stack.Count = 0
