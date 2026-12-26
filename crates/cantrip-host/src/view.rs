@@ -1693,6 +1693,11 @@ impl<'a> Projector<'a> {
         if grant.adventure_only {
             text.push_str(", as an Adventure");
         }
+        match grant.spells {
+            SpellsAllowed::Any => {}
+            SpellsAllowed::OfColor(color) => text.push_str(&format!(", as a {} spell", format!("{color:?}").to_lowercase())),
+            SpellsAllowed::InstantOrSorcery => text.push_str(", as an instant or sorcery spell"),
+        }
         if grant.sorcery_speed {
             text.push_str(", as a sorcery");
         }

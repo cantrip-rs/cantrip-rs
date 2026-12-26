@@ -64,7 +64,11 @@ impl Route {
     pub(super) const RULES: Route = Route { by: None, kind: RouteKind::Permission, terms: PlayGrant::CAST, additional: &Cost::NONE, allows: Allows::Any };
 
     const fn permission(by: Option<Grant>, terms: PlayGrant) -> Route {
-        Route { by, terms, ..Route::RULES }
+        let allows = match terms.spells {
+            SpellsAllowed::Any => Allows::Any,
+            some => Allows::Spells(some),
+        };
+        Route { by, terms, allows, ..Route::RULES }
     }
 
     /// A permanent's permission to cast cards in exile, or a card's own to be cast from where it is (CR 601.3, 604.1, 113.6e),
@@ -118,7 +122,7 @@ impl Route {
     pub(super) fn choice(&self) -> &'static [ExtraCost] {
         match self.allows {
             Allows::Way(_, way) => way.additional_choice,
-            Allows::Any | Allows::Exile(..) | Allows::Top(..) => &[],
+            Allows::Any | Allows::Spells(_) | Allows::Exile(..) | Allows::Top(..) => &[],
         }
     }
 

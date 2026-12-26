@@ -641,6 +641,8 @@ fn table() -> &'static CardTable {
             &PROBE_SPELL, &TWOBRID_PROBE,
             &BENDER_SPELL,
             &RED_BEAR,
+            &RED_ADVENTURE_FACE,
+            &RED_ADVENTURE_PROBE,
             &RED_BENDER_SPELL,
             &WAY_SPELL,
             &INTRINSIC_GRAVEYARD_SPELL,
@@ -2626,4 +2628,36 @@ fn a_way_a_permanent_gives_is_judged_as_the_spell_it_makes() {
     game.run();
     let ways: Vec<(u8, Option<ObjectId>)> = casts_of(&game, card).iter().map(|o| (o.index, by(o))).collect();
     assert_eq!(ways, [(0, Some(grantor))]);
+}
+
+/// A colorless {2} creature whose Adventure is a red sorcery.
+static RED_ADVENTURE_FACE: CardDef = CardDef { name: "Route Red Adventure", cost: ManaCost { symbols: [0, 0, 0, 1, 0, 0], ..ManaCost::ZERO }, ..ADVENTURE_FACE };
+static RED_ADVENTURE_PROBE: CardDef =
+    CardDef { name: "Route Red Adventure Creature", types: TypeSet::of(&[CardType::Creature]), adventure: Some(&RED_ADVENTURE_FACE), ..PROBE_SPELL };
+
+/// CR 601.3, 601.3e, 716.3a: "you may cast red spells" and "you may cast an instant or sorcery spell from among those cards" judge the
+/// spell cast, not the card: a creature's Adventure is a red sorcery, the creature neither; and a bestowed creature or an overloaded
+/// instant is judged as the spell it is.
+#[test]
+fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
+    let red = SpellsAllowed::OfColor(Color::Red);
+    // Each case: the card, the way it is cast, and whether "red spells" and "an instant or sorcery spell" let it be cast.
+    let cases = [
+        ("Route Probe", 0, false, true),
+        ("Route Red Bear", 0, true, false),
+        ("Route Red Adventure Creature", 0, false, false),
+        ("Route Red Adventure Creature", WAY_ADVENTURE, true, true),
+        ("Route Overloader", WAY_OVERLOAD, false, true),
+        ("Route Bestower", WAY_BESTOW, false, false),
+    ];
+    for (name, way, as_red, as_instant_or_sorcery) in cases {
+        for (spells, open) in [(SpellsAllowed::Any, true), (red, as_red), (SpellsAllowed::InstantOrSorcery, as_instant_or_sorcery)] {
+            let (mut game, spell) = game_with(name, Zone::exile, 0);
+            let source = put(&mut game, "Route Permission Source", ME);
+            put(&mut game, "Route Bear", ME);
+            game.state.permission_push(permission(spell, source, PlayGrant { spells, ..PlayGrant::CAST }));
+            game.run();
+            assert_eq!(offered_way(&game, spell, way, Some(source)).is_some(), open, "{name}, way {way}: {spells:?}");
+        }
+    }
 }

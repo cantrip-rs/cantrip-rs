@@ -1084,6 +1084,8 @@ pub(crate) fn alternatives_for(
 pub(crate) enum Allows {
     /// Every face.
     Any,
+    /// The spells a play permission names (`PlayGrant::spells`): "you may cast red spells from among them".
+    Spells(SpellsAllowed),
     /// A permanent's permission to cast cards in exile (Dawnhand Dissident's "creature spells").
     Exile(Asker, &'static ExileCast),
     /// A permanent's rule for the top of the library (Mystic Forge's "artifact spells and colorless spells").
@@ -1097,7 +1099,9 @@ impl Allows {
     pub(crate) fn face(&self, q: &dyn Query, card: ObjectId, player: PlayerId) -> bool {
         let _others = q.others_text();
         match *self {
-            Allows::Any => true,
+            Allows::Any | Allows::Spells(SpellsAllowed::Any) => true,
+            Allows::Spells(SpellsAllowed::OfColor(color)) => q.chars(card).colors.has(color),
+            Allows::Spells(SpellsAllowed::InstantOrSorcery) => q.chars(card).is(CardType::Instant) || q.chars(card).is(CardType::Sorcery),
             Allows::Exile(asker, c) => (c.allows)(q, &asker, card, player),
             Allows::Top(asker, f) => allowed_with_some_x(q, &asker, f, card),
             Allows::Way(asker, w) => usable_cost(w, q, &asker, card, player).is_some(),

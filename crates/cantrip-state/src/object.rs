@@ -2932,6 +2932,21 @@ pub struct PlayGrant {
     pub waterbend: bool,
     /// The cost it is cast for is a foretell cost (CR 702.143a), and which.
     pub foretell: Foretell,
+    /// Which spells it lets the card be cast as (CR 601.3e): any, or those of some quality.
+    pub spells: SpellsAllowed,
+}
+
+/// The spells a permission lets a card be cast as, judged on the spell that would be cast - the face of it (CR 709.3a, 712.6a, 716.3a), face
+/// down or not (CR 708.4) - and not on the card where it is (CR 601.3e): "you may cast red spells from among them".
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum SpellsAllowed {
+    /// "You may cast that card": whatever spell it is.
+    #[default]
+    Any,
+    /// "You may cast red spells from among those cards": Chandra, Dressed to Kill.
+    OfColor(Color),
+    /// "You may cast an instant or sorcery spell from among those exiled cards": Chandra, Hope's Beacon.
+    InstantOrSorcery,
 }
 
 /// Whether a permission casts a foretold card for a foretell cost (CR 702.143a), an alternative cost (CR 118.9).
@@ -3066,7 +3081,7 @@ impl PlayGrant {
     /// "It becomes plotted" (CR 702.170a, 702.170d): its owner may cast it without paying its mana cost, as a sorcery, on a later turn.
     pub const PLOT: PlayGrant = PlayGrant { instead: Some(ManaCost::ZERO), later_turns: true, sorcery_speed: true, ..PlayGrant::CAST };
     /// "You may cast it": for as long as it stays where it is, for its mana cost.
-    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, more: 0, later_turns: false, flashback: false, harmonize: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No };
+    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, more: 0, later_turns: false, flashback: false, harmonize: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, spells: SpellsAllowed::Any };
 
     /// The cost it names instead of the mana cost (CR 118.9) for a spell whose mana value is `mana_value` - the face cast
     /// (`x_is_mana_value`) - its {X} defined as that much generic mana (`ManaCost::defined_x`): no one announces it, and it
