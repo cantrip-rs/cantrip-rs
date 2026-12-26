@@ -1,0 +1,6 @@
+{
+  "name": "Perish",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all green creatures. They can't be regenerated."
+}
