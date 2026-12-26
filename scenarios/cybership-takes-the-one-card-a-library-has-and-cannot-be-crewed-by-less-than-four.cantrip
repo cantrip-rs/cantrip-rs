@@ -1,0 +1,48 @@
+# Cybership with one card left in the damaged player's library: that card alone is put onto the battlefield face down (CR
+# 609.3), a land as well as any other. "Crew 4" (CR 702.122a): Hill Giant alone, power 3, can't crew it; with Memnite it can.
+
+[Bot1 Deck]
+Cybership
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Hill Giant
+Mountain x13
+
+[Bot2 Deck]
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cybership.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cybership.Activate(Ability: Crew; Cost: short)
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cybership.Activate(Ability: Crew)
+Bot1.Choose(Hill Giant; Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cybership > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Battlefield.Cybership.Keywords = Flying
+? Bot2.Library.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield..FaceDownName = Island
+Bot1.Battlefield..Types = Artifact; Creature
+Bot1.Battlefield..Subtypes = Cyberman

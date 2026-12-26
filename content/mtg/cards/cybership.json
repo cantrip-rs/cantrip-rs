@@ -1,0 +1,11 @@
+{
+  "name": "Cybership",
+  "manaCost": "{6}",
+  "type": "Artifact — Vehicle",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Flying\nWhenever this Vehicle deals combat damage to a player, put the top two cards of that player's library onto the battlefield face down under your control. They're 2/2 Cyberman artifact creatures.\nCrew 4",
+  "keywords": [
+    "Flying"
+  ]
+}

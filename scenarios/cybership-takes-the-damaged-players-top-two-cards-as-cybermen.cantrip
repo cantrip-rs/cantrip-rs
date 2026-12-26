@@ -1,0 +1,69 @@
+# Cybership: "Whenever this Vehicle deals combat damage to a player, put the top two cards of that player's library onto the
+# battlefield face down under your control. They're 2/2 Cyberman artifact creatures." Crewed by Hill Giant and Memnite (power
+# 4; Memnite alone is not enough, CR 702.122a) it hits Bot2 for 8. Delver of Secrets, a double-faced card, may enter face down
+# from another zone (the ruling), and so may a second card with morph. Bot1 controls both; Bot2, their owner, may not look at
+# them. Bot1 turns Zombie Cutthroat up for 5 life, and it is a black 3/4 Zombie and no artifact.
+
+[Bot1 Deck]
+Cybership
+Hill Giant
+Memnite
+Mox Ruby
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain x13
+
+[Bot2 Deck]
+Island x8
+Delver of Secrets
+Zombie Cutthroat
+Island x10
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cybership.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cybership.Activate(Ability: Crew)
+Bot1.Choose(Hill Giant; Memnite)
+? Bot1.Battlefield.Hill Giant.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cybership > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 12
+? Bot1.Battlefield.Cybership.Keywords = Flying
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 10
+? Bot1.Battlefield.#1.FaceDownName = Delver of Secrets
+? Bot1.Battlefield.#1.Types = Artifact; Creature
+? Bot1.Battlefield.#1.Subtypes = Cyberman
+? Bot1.Battlefield.#1.Power = 2
+? Bot1.Battlefield.#1.Toughness = 2
+? Bot1.Battlefield.#1.Colors = (absent)
+? Bot1.Battlefield.#2.Subtypes = Cyberman
+? Bot2.Sees.Bot1.FaceDown =
+Bot1.Battlefield.#2.Activate(Ability: morph cost)
+? Bot1.Life = 15
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Zombie Cutthroat.Types = Creature
+Bot1.Battlefield.Zombie Cutthroat.Subtypes = Zombie
+Bot1.Battlefield.Zombie Cutthroat.Power = 3
+Bot1.Battlefield..FaceDownName = Delver of Secrets
