@@ -1,0 +1,7 @@
+{
+  "name": "Mu Yanling",
+  "manaCost": "{4}{U}{U}",
+  "type": "Legendary Planeswalker — Yanling",
+  "loyalty": 5,
+  "oracleText": "+2: Target creature can't be blocked this turn.\n−3: Draw two cards.\n−10: Tap all creatures your opponents control. You take an extra turn after this one."
+}
