@@ -1,0 +1,6 @@
+{
+  "name": "Fateful End",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Fateful End deals 3 damage to any target. Scry 1."
+}
