@@ -1,0 +1,5 @@
+{
+  "name": "Forgotten Cave",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {R}.\nCycling {R} ({R}, Discard this card: Draw a card.)"
+}
