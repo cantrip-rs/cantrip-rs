@@ -1,0 +1,37 @@
+# Pestilent Souleater: the ability lasts until end of turn and gives infect to it alone. On turn 3 it gives Bot2 3 poison
+# while Bot1's Memnite deals 1 ordinary damage. On turn 5, without the ability, the Souleater deals 3 ordinary damage too.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Pestilent Souleater
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pestilent Souleater.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Pestilent Souleater.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pestilent Souleater > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Poison = 3
+? Bot2.Life = 19
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Pestilent Souleater > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 3
+Bot2.Life = 16
+Bot1.Life = 20

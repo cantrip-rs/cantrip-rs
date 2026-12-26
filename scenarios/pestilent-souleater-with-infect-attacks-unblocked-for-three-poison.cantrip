@@ -1,0 +1,58 @@
+# Pestilent Souleater {5} (3/3) has no infect printed: "{B/P}: gains infect until end of turn". Bot1 casts it on turn 5 with
+# three Swamps and two Moxen (5 mana). On turn 7 it pays {B/P} with a Swamp's black, so it has infect this turn and its 3
+# damage is three poison counters on Bot2, not life loss (Bot2 stays at 20).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Pestilent Souleater
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pestilent Souleater.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Pestilent Souleater.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Pestilent Souleater)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 3
+Bot2.Life = 20

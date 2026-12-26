@@ -1,0 +1,65 @@
+# Pestilent Souleater (3/3) pays {B/P} on turn 7 for infect until end of turn, then attacks. Bot2's Kraken Hatchling (0/4) blocks.
+# The Souleater's 3 damage is three -1/-1 counters on the Hatchling, which is -3/1. The Hatchling deals no damage back.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Pestilent Souleater
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pestilent Souleater.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Pestilent Souleater.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Pestilent Souleater)
+Bot2.Block(Kraken Hatchling > Pestilent Souleater)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 3
+Bot2.Battlefield.Kraken Hatchling.Power = -3
+Bot2.Battlefield.Kraken Hatchling.Toughness = 1
+Bot2.Poison = 0
+Bot2.Life = 20
