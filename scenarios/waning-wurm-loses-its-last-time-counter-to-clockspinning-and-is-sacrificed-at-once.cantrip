@@ -1,0 +1,49 @@
+# Vanishing's sacrifice asks only that the last time counter is removed, not that the upkeep removes it (CR 702.63a). On turn
+# 1 Bot1's Clockspinning removes one of Waning Wurm's two, and nothing triggers. On turn 3 the upkeep trigger is on the stack
+# when a second Clockspinning removes the other: the Wurm is sacrificed in that upkeep with the trigger still to resolve.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Waning Wurm
+Clockspinning
+Clockspinning
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Waning Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clockspinning.Cast(Bot1.Battlefield.Waning Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove that counter)
+? Stack.Count = 0
+? Bot1.Battlefield.Waning Wurm.Counters.Time = 1
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clockspinning.Cast(Bot1.Battlefield.Waning Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove that counter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Waning Wurm = (absent)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Sapphire
+Bot1.Graveyard = Waning Wurm; Clockspinning; Clockspinning; Black Lotus

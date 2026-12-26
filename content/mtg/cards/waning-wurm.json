@@ -1,0 +1,8 @@
+{
+  "name": "Waning Wurm",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie Wurm",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "Vanishing 2 (This creature enters with two time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)"
+}

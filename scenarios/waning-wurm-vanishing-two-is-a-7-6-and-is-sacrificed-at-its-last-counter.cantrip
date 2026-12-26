@@ -1,0 +1,39 @@
+# Waning Wurm, {3}{B} 7/6, vanishing 2 (CR 702.63a): it enters with two time counters; at the beginning of its controller's upkeep
+# one comes off, and when the last comes off it is sacrificed. Cast on turn 1 for {3}{B}: Black Lotus (BBB) and a Swamp. It is a
+# 7/6 with 2 counters, 1 after Bot1's turn-3 upkeep, and is sacrificed in Bot1's turn-5 upkeep when the last counter comes off.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Waning Wurm
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Waning Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Waning Wurm.Counters.Time = 2
+? Bot1.Battlefield.Waning Wurm.Power = 7
+? Bot1.Battlefield.Waning Wurm.Toughness = 6
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Waning Wurm.Counters.Time = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Waning Wurm.Counters.Time = 1
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Swamp
+Bot1.Graveyard = Waning Wurm; Black Lotus
