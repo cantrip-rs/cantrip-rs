@@ -1,0 +1,50 @@
+# The first +1 destroys Bot2's Gideon Jura; Garruk himself and a creature are refused. Loyalty 5 -> 6.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Apex Predator
+Garruk Wildspeaker
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Gideon Jura
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Garruk, Apex Predator.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Garruk Wildspeaker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gideon Jura.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Garruk, Apex Predator.Activate(Bot1.Battlefield.Garruk, Apex Predator; Ability: Destroy another target)
+! Bot1.Battlefield.Garruk, Apex Predator.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Destroy another target)
+Bot1.Battlefield.Garruk, Apex Predator.Activate(Bot2.Battlefield.Gideon Jura; Ability: Destroy another target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Gideon Jura
+Bot1.Battlefield.Garruk, Apex Predator.Counters.Loyalty = 6
+Bot1.Battlefield.Garruk Wildspeaker.Counters.Loyalty = 3
