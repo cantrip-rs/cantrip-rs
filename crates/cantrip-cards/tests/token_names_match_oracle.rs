@@ -101,9 +101,11 @@ fn makes_unnamed(text: &str, words: &str) -> bool {
     false
 }
 
-/// Whether `text` names a token `name`: "a ... token named [name]", or "create [name], a ... token".
+/// Whether `text` names a token `name`: "a ... token named [name]", or "create [name], a ... token"; or
+/// "create a [name] token" where the token is the Oracle card of that name (CR 111.11), which the reminder text then gives a mana cost
+/// ("It's a {6} artifact ...").
 fn names(text: &str, name: &str) -> bool {
-    text.contains(&format!("named {name}")) || text.contains(&format!("{name}, a "))
+    text.contains(&format!("named {name}")) || text.contains(&format!("{name}, a ")) || text.contains(&format!("{name} token. (It's a {{"))
 }
 
 /// Whether `def` is a token's definition: a permanent's characteristics written in code, not a card's, an emblem's (which

@@ -64,7 +64,7 @@ fn begins(words: &[&str], pattern: &str) -> bool {
 /// - "one or more [kind] counters are put/removed", "you put/remove one or more [kind] counters" - once for the event;
 /// - "the last/fourth/... [kind] counter is put/removed", "you remove the last [kind] counter" - once, for that one counter;
 /// - a counter that only describes an object or a state ("a creature with a +1/+1 counter on it dies", "there are four or
-///   more tide counters on this creature", "the number of charge counters") with no counter put or removed - no counter
+///   more tide counters on this creature", "Garruk has two or fewer loyalty counters on him", "the number of charge counters") with no counter put or removed - no counter
 ///   event at all;
 /// - "counters" the verb ("a spell or ability you control counters a spell", CR 701.6a): no counter is put or removed - none;
 /// - "is countered", what happens to a spell ("whenever a spell you've cast is countered", CR 701.6a), is read as no counter at all,
@@ -91,7 +91,7 @@ fn single_counter(condition: &str) -> Option<bool> {
     let counter_event = ["counter is", "counters are", "counter put", "counters put", "put a", "put an", "put one", "put the", "remove a", "remove one", "remove the", "placed"]
         .iter()
         .any(|w| condition.contains(w));
-    let describes = [" counter on it", " counters on it", " counter on them", " counters on them", " doesn't have a ", "there are ", " has no ", "number of "]
+    let describes = [" counter on it", " counters on it", " counter on them", " counters on them", " doesn't have a ", "there are ", " has no ", " or fewer ", "number of "]
         .iter()
         .any(|w| condition.contains(w));
     (describes && !counter_event).then_some(false)
@@ -126,6 +126,7 @@ fn the_reader_reads_the_printed_forms() {
         ("When Dark Depths has no ice counters on it, sacrifice it.", Some(false)),
         ("Whenever a player casts a spell with mana value equal to the number of charge counters on this artifact, counter that spell.", Some(false)),
         ("When there are four or more page counters on this artifact, exile it.", Some(false)),
+        ("When Garruk has two or fewer loyalty counters on him, transform him.", Some(false)),
         // No counter trigger at all: the effect's counters are not read.
         ("When this creature enters, put a +1/+1 counter on target creature.", Some(false)),
         ("Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)", Some(false)),
