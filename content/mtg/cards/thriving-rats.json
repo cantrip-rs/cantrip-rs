@@ -1,0 +1,8 @@
+{
+  "name": "Thriving Rats",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it."
+}
