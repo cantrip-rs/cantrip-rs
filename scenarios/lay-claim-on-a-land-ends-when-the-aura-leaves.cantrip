@@ -1,0 +1,48 @@
+# Lay Claim enchants any permanent, here Bot2's Forest: Bot1 controls it and taps it for {G}. On turn 5 Bot1 takes Lay Claim
+# off the battlefield with Aura Extraction, and with the Aura gone Bot2 controls its Forest again (CR 611.3a).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Lay Claim
+Aura Extraction
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Lay Claim.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Lay Claim; Forest
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Aura Extraction.Cast(Bot1.Battlefield.Lay Claim)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox
+Bot2.Battlefield = Forest
