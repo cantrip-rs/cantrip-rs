@@ -1,0 +1,72 @@
+# Greater Sandwurm (CR 509.1b): on turn 15 Bot2's Grizzly Bears (power 2) may not block the 7/7; the Hill Giant (power 3) may, and dies to it.
+[Bot1 Deck]
+Forest
+Greater Sandwurm
+Forest x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Mountain
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T12 Bot2.Main1]
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Greater Sandwurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+[T15 Bot1.DeclareAttackers]
+Bot1.Attack(Greater Sandwurm > Bot2)
+[T15 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Greater Sandwurm)
+Bot2.Block(Hill Giant > Greater Sandwurm)
+[T15 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Hill Giant = (absent)
+Bot2.Graveyard = Hill Giant
+Bot1.Battlefield.Greater Sandwurm.Power = 7
