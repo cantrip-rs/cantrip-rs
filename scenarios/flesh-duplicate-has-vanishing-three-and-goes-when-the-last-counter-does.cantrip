@@ -1,0 +1,37 @@
+# Bear Cub doesn't have vanishing, so Flesh Duplicate, a copy of it, has vanishing 3 and enters with three time counters (CR
+# 702.63a, 707.9a). They go one at each of Bot1's upkeeps, and on turn 7 it is sacrificed.
+
+[Bot1 Deck]
+Gleemox x4
+Bear Cub
+Flesh Duplicate
+Island x1
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Bear Cub.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Flesh Duplicate.Cast
+Bot1.Accept
+? Bot1.Battlefield.Bear Cub#2.Counters.Time = 3
+? Bot1.Battlefield.Bear Cub#1.Counters.Time = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Bear Cub#2.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Bear Cub#2.Counters.Time = 1
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Bear Cub.Counters.Time = (absent)
+Bot1.Graveyard = Flesh Duplicate
