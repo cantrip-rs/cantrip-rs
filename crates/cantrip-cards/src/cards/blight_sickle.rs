@@ -1,0 +1,13 @@
+use cantrip_api::*;
+use cantrip_mechanics::attach::{attached_object, equip};
+use cantrip_mechanics::statics::{have_wither, plus_pt};
+use cantrip_oracle as oracle;
+
+pub static CARD: CardDef = CardDef {
+    abilities: &[equip(mana("{2}"), "Equip {2}")],
+    statics: &[
+        static_ability(Layer::Ability, attached_object, have_wither, "Equipped creature gets +1/+0 and has wither."),
+        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 0>, "Equipped creature gets +1/+0 and has wither.").continues(),
+    ],
+    ..oracle::BLIGHT_SICKLE
+};
