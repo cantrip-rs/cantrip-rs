@@ -1,0 +1,69 @@
+# Corrupted Conscience steals Bot2's Grizzly Bears on turn 5. On turn 7 the stolen Bears (now with infect) attack, and Bot2's
+# Kraken Hatchling (0/4, cast on turn 4) blocks. The Bears' 2 infect damage is two -1/-1 counters on the Hatchling (-2/2). The
+# Hatchling deals no damage, so the Bears survive and Bot2 takes no poison.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Island
+Island
+Mox Pearl
+Corrupted Conscience
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island
+Kraken Hatchling
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Corrupted Conscience.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+Bot2.Block(Kraken Hatchling > Grizzly Bears)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 2
+Bot2.Battlefield.Kraken Hatchling.Power = -2
+Bot2.Battlefield.Kraken Hatchling.Toughness = 2
+Bot2.Poison = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2

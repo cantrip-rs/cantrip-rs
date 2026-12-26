@@ -1,0 +1,6 @@
+{
+  "name": "Corrupted Conscience",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nYou control enchanted creature.\nEnchanted creature has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)"
+}

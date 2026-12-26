@@ -1,0 +1,40 @@
+# Corrupted Conscience: Bot1 has taken Bot2's Grizzly Bears with it. Bot2 destroys the Aura with Disenchant: Bot2 controls the
+# Bears again and they no longer have infect, so on turn 6 they deal Bot1 2 ordinary damage.
+
+[Bot1 Deck]
+Black Lotus x2
+Corrupted Conscience
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Grizzly Bears
+Disenchant
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Corrupted Conscience.Cast(Bot2.Battlefield.Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Keywords = Infect
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Corrupted Conscience)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Poison = 0
