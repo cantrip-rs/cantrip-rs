@@ -1,0 +1,11 @@
+{
+  "name": "Lotleth Troll",
+  "manaCost": "{B}{G}",
+  "type": "Creature — Zombie Troll",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Trample\nDiscard a creature card: Put a +1/+1 counter on this creature.\n{B}: Regenerate this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

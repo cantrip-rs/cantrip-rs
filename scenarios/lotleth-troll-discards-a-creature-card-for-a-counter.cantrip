@@ -1,0 +1,43 @@
+# Lotleth Troll's "Discard a creature card: Put a +1/+1 counter on this creature": on turn 7 Bot1 discards Grizzly Bears from its hand as the cost, and the Troll
+# becomes a 3/2 with trample.
+
+[Bot1 Deck]
+Lotleth Troll
+Grizzly Bears
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lotleth Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Lotleth Troll.Activate(Ability: #1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Lotleth Troll.Power = 3
+Bot1.Battlefield.Lotleth Troll.Toughness = 2
+Bot1.Graveyard = Grizzly Bears
