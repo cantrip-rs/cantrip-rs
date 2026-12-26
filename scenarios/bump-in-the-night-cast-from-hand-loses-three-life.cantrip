@@ -1,0 +1,36 @@
+# Bump in the Night, {B} sorcery: cast from hand on turn 1 (Mox Jet's black), targeting Bot2, one of two opponents, which loses 3 life (CR 119.3).
+# Bot3, the other opponent, is not targeted and stays at 20. Bump in the Night goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Bump in the Night
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bump in the Night.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Graveyard = Bump in the Night
+Bot2.Life = 17
+Bot3.Life = 20
