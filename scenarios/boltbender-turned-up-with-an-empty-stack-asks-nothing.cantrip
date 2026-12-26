@@ -1,0 +1,35 @@
+# Boltbender's trigger with no other spell or ability on the stack resolves and does nothing: no question is asked. Its
+# ward {2} was there only while it was face down (CR 702.168a).
+
+[Bot1 Deck]
+Black Lotus
+Boltbender
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Boltbender.Cast(Ability: Disguise)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.#1.Activate(Ability: disguise cost)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Boltbender.Power = 4
+Bot1.Battlefield.Boltbender.Toughness = 2
+Bot1.Battlefield.Boltbender.Keywords = Disguise

@@ -1,0 +1,64 @@
+# Boltbender turned face up for its disguise cost {1}{R} with Bot2's Lightning Bolt and Shock on the stack, both at
+# Bot1: Bot1 may choose new targets for any number of them (CR 115.7d) and turns the Shock on Hill Giant and leaves the
+# Bolt as it is. Bot1's life goes from 20 to 17.
+
+[Bot1 Deck]
+Black Lotus
+Boltbender
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mountain
+Hill Giant
+Lightning Bolt
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Boltbender.Cast(Ability: Disguise)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.#1.Activate(Ability: disguise cost)
+? Bot1.Mana =
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Battlefield.Hill Giant.Damage = 2
+Bot1.Battlefield.Boltbender.Power = 4
