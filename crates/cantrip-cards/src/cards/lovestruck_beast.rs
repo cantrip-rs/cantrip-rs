@@ -16,14 +16,8 @@ fn cant_attack_unless_you_control_a_1_1(q: &dyn Query, asker: &Asker, attacker: 
     })
 }
 
-/// The Adventure, Heart's Desire: "Create a 1/1 white Human creature token." (CR 111.1)
-fn create_a_human(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::HUMAN, 1)?;
-    Ok(())
-}
-
 pub static HEARTS_DESIRE_CARD: CardDef = CardDef {
-    spell: spell(&[], create_a_human),
+    spell: spell(&[], tokens::create_humans::<1>),
     ..oracle::HEARTS_DESIRE
 };
 
