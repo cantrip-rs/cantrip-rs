@@ -1,0 +1,176 @@
+# Grim Giganotosaurus is cast on turn 5 and becomes monstrous on turn 13 exactly as in its companion scenario: ten +1/+1 counters, the
+# Moxes and Ember Swallower destroyed. Bot2 then casts a second Ember Swallower on turn 22 (power 4, so Monstrosity 10 costs {1} less:
+# eleven sources). On turn 23 Bot1 pays it again with Forest, Swamp and Island#1 to Island#9, one source left over. The second
+# monstrosity does nothing: the Grim stays at ten counters, and it is not monstrous again so the trigger does not fire (CR 701.37a–b,
+# 701.8a), so the second Ember Swallower survives. Bot1 draws every turn through turn 23 (a player who draws from an empty library
+# loses), so its deck has twenty Islands; the lands it plays are named, so the deck size does not change which Island is which.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Grim Giganotosaurus
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ember Swallower x2
+Mountain x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Grim Giganotosaurus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ember Swallower.Cast
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Grim Giganotosaurus.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Giganotosaurus.Monstrous = true
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T18 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T19 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T20 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T21 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T22 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ember Swallower.Cast
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T23 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Grim Giganotosaurus.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Island#6.Activate
+Bot1.Battlefield.Island#7.Activate
+Bot1.Battlefield.Island#8.Activate
+Bot1.Battlefield.Island#9.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Giganotosaurus.Counters.PlusOnePlusOne = 10
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Grim Giganotosaurus.Counters.PlusOnePlusOne = 10
+Bot1.Battlefield.Grim Giganotosaurus.Monstrous = true
+Bot1.Battlefield.Grim Giganotosaurus.Power = 20
+Bot1.Battlefield.Grim Giganotosaurus.Toughness = 20
+Bot1.Battlefield.Count = 13
+Bot1.Graveyard.Count = 4
+Bot2.Battlefield.Count = 12
+Bot2.Graveyard.Count = 1

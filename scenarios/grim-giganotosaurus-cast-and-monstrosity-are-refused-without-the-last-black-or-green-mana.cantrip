@@ -1,0 +1,96 @@
+# Grim Giganotosaurus ({5}{B}{G}; {10}{B}{G}: Monstrosity 10): each cost wants its colours (CR 107.4, 601.2h). With 7 Moxen,
+# none of them black, the cast is refused: the mana is enough and one black is missing. A Mox more pays it exactly. With 12
+# untapped Moxen, none of them green, the monstrosity is refused the same way; the green one makes it payable, and 10
+# counters go on it.
+
+[Variant]
+Bot1: hand 21; maximum 30
+
+[Bot1 Deck]
+Grim Giganotosaurus
+Mox Emerald
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grim Giganotosaurus.Cast(Cost: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grim Giganotosaurus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Grim Giganotosaurus.Monstrous = (absent)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Grim Giganotosaurus.Activate(Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Grim Giganotosaurus.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Giganotosaurus.Monstrous = true
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Grim Giganotosaurus.Counters.PlusOnePlusOne = 10
+Bot1.Life = 20

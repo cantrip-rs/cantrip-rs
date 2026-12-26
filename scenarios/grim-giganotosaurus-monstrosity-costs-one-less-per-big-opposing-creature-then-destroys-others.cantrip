@@ -1,0 +1,127 @@
+# Grim Giganotosaurus ({5}{B}{G}, 10/10) is cast on turn 5 for Mox Jet (black), Forest (green) and five more sources. On turn 12
+# Bot2 casts Hill Giant ({3}{R}, a 3/3 that does not count: power under 4) on turn 10, and Ember Swallower ({2}{R}{R}, a 4/5 non-artifact
+# creature: power 4 or greater, an opponent's creature) on turn 12. Monstrosity 10
+# then costs {1} less for that creature: {10}{B}{G} is eleven sources. On turn 13 it is refused with ten sources (one short of eleven,
+# before Bot1's land drop), then paid with eleven (Mox Jet, Mox Ruby, Mox Pearl, Mox Sapphire, Forest, Swamp, Island#1 to Island#5).
+# Grim gets ten +1/+1 counters, becomes monstrous (20/20), and its trigger destroys every other artifact and creature: the four Moxes
+# (artifacts, Bot1's) and Ember Swallower and Hill Giant (non-artifact creatures, Bot2's). The lands and Grim itself are kept (CR 701.8a).
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Grim Giganotosaurus
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Ember Swallower
+Hill Giant
+Mountain x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Grim Giganotosaurus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Giganotosaurus.Power = 10
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ember Swallower.Cast
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+! Bot1.Battlefield.Grim Giganotosaurus.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Grim Giganotosaurus.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Giganotosaurus.Monstrous = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Grim Giganotosaurus.Counters.PlusOnePlusOne = 10
+Bot1.Battlefield.Grim Giganotosaurus.Monstrous = true
+Bot1.Battlefield.Grim Giganotosaurus.Power = 20
+Bot1.Battlefield.Grim Giganotosaurus.Toughness = 20
+Bot1.Battlefield.Count = 8
+Bot1.Graveyard.Count = 4
+Bot2.Battlefield.Count = 6
+Bot2.Graveyard.Count = 2
