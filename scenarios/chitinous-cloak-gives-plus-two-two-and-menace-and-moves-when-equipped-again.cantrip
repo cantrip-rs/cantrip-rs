@@ -1,0 +1,74 @@
+# Chitinous Cloak ({3}, Equip {3}) gives the equipped creature +2/+2 and menace. Turn 3: Memnite is 3/3 and attacks; one Memnite
+# alone may not block it, two may (CR 702.111b), and it survives them with two damage. Turn 5: three lands pay the equip onto
+# Elvish Mystic, and Memnite is back to a plain 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Chitinous Cloak
+Memnite
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chitinous Cloak.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Chitinous Cloak.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Menace
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite#1 > Memnite)
+Bot2.Block(Memnite#1 > Memnite; Memnite#2 > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield.Memnite.Damage = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Chitinous Cloak.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Elvish Mystic.Power = 3
+? Bot1.Battlefield.Elvish Mystic.Toughness = 3
+? Bot1.Battlefield.Elvish Mystic.Keywords = Menace
