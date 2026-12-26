@@ -1,0 +1,62 @@
+# Night Dealings: Lightning Bolt deals 3 damage to Bot2, one trigger that puts "that many" theft counters, three. On turn 3 {2}{B}{B} and
+# removing three of them (X is chosen as the ability is activated, CR 107.3a; four cannot be removed) searches for a nonland card with
+# mana value exactly 3: not Mind Stone (2), not Concentrate (4), but Cancel. It is revealed, goes to the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Night Dealings
+Mox Ruby
+Lightning Bolt
+Mox Jet
+Swamp
+Swamp
+Mind Stone
+Concentrate
+Cancel
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Night Dealings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Night Dealings.Counters.Theft = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Night Dealings.Activate(X: 3)
+! Bot1.Battlefield.Night Dealings.Activate(X: 4)
+Bot1.Pass
+? Bot1.Battlefield.Night Dealings.Counters.Theft = (absent)
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Search(Mind Stone)
+! Bot1.Search(Concentrate)
+Bot1.Search(Cancel)
+? Bot1.Revealed = Cancel
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Cancel; Swamp
+Bot1.Shuffles = 1
