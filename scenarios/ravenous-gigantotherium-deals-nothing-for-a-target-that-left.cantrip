@@ -1,0 +1,48 @@
+# Ravenous Gigantotherium devours nothing, so X is 3: 1 damage to Memnite and 2 to Ornithopter (0/2). Bot1 exiles Memnite with Swords to
+# Plowshares in response. The division stands and Memnite's share isn't dealt (its ruling, 2020-04-17): Ornithopter dies to its 2, and
+# Gigantotherium takes nothing, as Memnite is no longer there to strike back.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Swords to Plowshares
+Memnite
+Ravenous Gigantotherium
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ravenous Gigantotherium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Divide(Memnite: 1; Ornithopter: 2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ravenous Gigantotherium.Power = 3
+Bot1.Battlefield.Ravenous Gigantotherium.Damage = 0
+Bot1.Battlefield.Ornithopter = (absent)

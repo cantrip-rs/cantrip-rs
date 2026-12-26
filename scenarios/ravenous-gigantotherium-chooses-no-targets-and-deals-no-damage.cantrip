@@ -1,0 +1,71 @@
+# Ravenous Gigantotherium with no creature sacrificed: it enters as a 3/3 (devour 3, CR 702.82a). Its enters trigger is "up to X"
+# targets (CR 601.2c), so Bot1 chooses none (Divide() with no targets). Nothing is dealt, so Grizzly Bears, Ornithopter and Bot1's own
+# Llanowar Elves keep their damage at 0, and the 3/3 Gigantotherium stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Ravenous Gigantotherium
+Swamp x12
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Ravenous Gigantotherium.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Divide()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ravenous Gigantotherium.Power = 3
+Bot1.Battlefield.Ravenous Gigantotherium.Damage = 0
+Bot1.Battlefield.Llanowar Elves.Damage = 0
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Life = 20
