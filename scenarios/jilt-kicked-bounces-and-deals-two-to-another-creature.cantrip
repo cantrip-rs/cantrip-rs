@@ -1,0 +1,42 @@
+# Jilt cast with its kicker {1}{R}, four mana in all. The Phyrexian Walker of Bot2 it returns can't be chosen again for the
+# damage, nor can a player; Bot1's own Walker 0/3 can. Two creatures for the damage are refused, and no third target is
+# asked for: Bot2's Walker is back in hand, Bot1's has 2 damage, and Bot2's Ornithopter none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Jilt
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jilt.Cast(Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot1.Battlefield.Phyrexian Walker; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+! Bot1.Target
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield = Ornithopter
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Hand.Count = 7

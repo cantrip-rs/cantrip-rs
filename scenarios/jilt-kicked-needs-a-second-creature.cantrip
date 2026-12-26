@@ -1,0 +1,33 @@
+# Jilt with the four mana for its kicker {1}{R}, but one creature on the battlefield. A kicked cast needs another creature
+# for its damage (CR 601.2c), so it is taken back: nothing is on the stack and the four mana are still there. Unkicked it is
+# cast, and the Phyrexian Walker returns to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Jilt
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jilt.Cast(Kicked: 1)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+? Stack.Count = 0
+? Bot1.Mana = {U}{U}{U}{R}
+Bot1.Hand.Jilt.Cast
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Ruby
+Bot1.Hand.Phyrexian Walker.Power = 0
