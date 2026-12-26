@@ -1,0 +1,37 @@
+# Carapace ("Enchanted creature gets +0/+2"): cast on the Grizzly Bears (2/2) on turn 5 and resolved, the Bears are 2/4, so the
+# toughness check fails if the static is missing; the power stays 2.
+
+[Bot1 Deck]
+Grizzly Bears
+Carapace
+Forest x20
+
+[Bot2 Deck]
+Terror
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Carapace.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
