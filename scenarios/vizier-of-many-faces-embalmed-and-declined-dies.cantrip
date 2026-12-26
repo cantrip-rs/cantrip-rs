@@ -1,0 +1,47 @@
+# "You may": Bot1 declines for the token too, which is a white 0/0 with no mana cost that copies nothing, and dies (CR
+# 704.5f). The card stays in exile, the cost of embalm.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+Memnite
+Vizier of Many Faces
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Vizier of Many Faces.Cast
+Bot1.Decline
+[Bot1.Main2]
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Graveyard.Vizier of Many Faces.Activate(Ability: Embalm)
+Bot1.Decline
+[Bot1.End]
+
+[Expect]
+Turn = 1
+Exile = Vizier of Many Faces
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
