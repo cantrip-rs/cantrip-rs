@@ -1,0 +1,78 @@
+# Artificial Evolution changes Gorgon to Construct in Hythonia's text (CR 612.1, 612.2): her trigger destroys all
+# non-Construct creatures. Hythonia, now a Construct, and Bot1's Memnite stay; Ornithopter and the Gorgon Recluse are
+# destroyed.
+
+[Variant]
+Bot1: hand 16; maximum 30
+
+[Bot1 Deck]
+Hythonia the Cruel
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Artificial Evolution
+Memnite
+Ornithopter
+Gorgon Recluse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hythonia the Cruel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gorgon Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Hythonia the Cruel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Gorgon)
+Bot1.Modes(Construct)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Hythonia the Cruel.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield = Hythonia the Cruel; Memnite; Mox Jet; Mox Jet; Mox Jet; Mox Sapphire; Mox Pearl
