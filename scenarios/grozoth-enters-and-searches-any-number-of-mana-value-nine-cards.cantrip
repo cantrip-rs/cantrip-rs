@@ -1,0 +1,42 @@
+# Grozoth ({6}{U}{U}{U}) from three Black Lotuses on turn 1. Its enters trigger may search for any number of cards with mana value 9
+# (CR 701.23a): Aladdin's Ring (8) and Aladdin's Lamp (10) are refused, and Colossus of Sardia and Bygone Colossus (9 each) go to
+# the hand together, revealed.
+
+[Bot1 Deck]
+Grozoth
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Swamp
+Swamp
+Colossus of Sardia
+Bygone Colossus
+Aladdin's Ring
+Aladdin's Lamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grozoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Aladdin's Ring)
+! Bot1.Search(Aladdin's Lamp)
+Bot1.Search(Colossus of Sardia; Bygone Colossus)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Swamp; Swamp; Swamp; Colossus of Sardia; Bygone Colossus
+Bot1.Revealed = Colossus of Sardia; Bygone Colossus
+Bot1.Battlefield.Grozoth.Power = 9
+Bot1.Battlefield.Grozoth.Toughness = 9

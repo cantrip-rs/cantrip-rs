@@ -1,0 +1,50 @@
+# Grozoth's transmute {1}{U}{U} (CR 702.53a). With {W}{R}{U} in the pool, three mana but one {U} short, it is refused; on turn 3 two
+# Mox Sapphire cards and Mox Pearl pay it exactly, and the pool ends empty. Grozoth has mana value 9: the search refuses Aladdin's
+# Ring (mana value 8) and Aladdin's Lamp (mana value 10) and finds Colossus of Sardia, and both cards are revealed.
+
+[Bot1 Deck]
+Grozoth
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Island
+Aladdin's Ring
+Aladdin's Lamp
+Colossus of Sardia
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Grozoth.Activate(Ability: Transmute; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grozoth.Activate(Ability: Transmute)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Aladdin's Ring)
+! Bot1.Search(Aladdin's Lamp)
+Bot1.Search(Colossus of Sardia)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Colossus of Sardia
+Bot1.Graveyard = Grozoth
+Bot1.Revealed = Grozoth; Colossus of Sardia

@@ -1,0 +1,34 @@
+# Grozoth's enters trigger is "you may search": Bot1 declines, so nothing is found or revealed although Colossus of Sardia (mana
+# value 9) is in the library.
+
+[Bot1 Deck]
+Grozoth
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Swamp
+Swamp
+Colossus of Sardia
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grozoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Swamp; Swamp; Swamp
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 21
