@@ -1,0 +1,57 @@
+# "White" and "black" in Escape Routes are color words, which Sleight of Mind can replace (CR 612.2). Bot1's green Llanowar
+# Elves is refused as the target; once "white" reads "green" the Elves is accepted and Bot1's white Savannah Lions is refused.
+
+[Bot1 Deck]
+Mox Sapphire x3
+Mox Emerald
+Escape Routes
+Llanowar Elves
+Sleight of Mind
+Mox Pearl
+Savannah Lions
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Escape Routes.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Battlefield.Escape Routes.Activate(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Escape Routes; Spend: U)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Green)
+! Bot1.Battlefield.Escape Routes.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Battlefield.Escape Routes.Activate(Bot1.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Hand = Llanowar Elves

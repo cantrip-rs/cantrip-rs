@@ -1,0 +1,46 @@
+# Two lands of an opponent that enter at the same time are each "another land" to the other. On turn 2 Bot2's Skyshroud Claim
+# puts two Forests onto the battlefield as its first lands of the turn: Confounding Conundrum triggers twice, and Bot2 returns
+# both.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Confounding Conundrum
+Island x20
+
+[Bot2 Deck]
+Mox Emerald x4
+Skyshroud Claim
+Mountain x3
+Forest x2
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Confounding Conundrum.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Battlefield.Mox Emerald#3.Activate
+Bot2.Battlefield.Mox Emerald#4.Activate
+Bot2.Hand.Skyshroud Claim.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Forest; Forest)
+? Bot2.Battlefield = Mox Emerald; Mox Emerald; Mox Emerald; Mox Emerald; Forest; Forest
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Forest)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Emerald; Mox Emerald; Mox Emerald; Mox Emerald
+LeftBattlefield = Forest; Forest

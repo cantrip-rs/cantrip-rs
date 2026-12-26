@@ -1,0 +1,27 @@
+# Squirrel Sanctuary: "When this enchantment enters, create a 1/1 green Squirrel creature token." Bot1 casts it off Mox Emerald
+# ({G}); the token is a 1/1 green Squirrel under Bot1's control, and the enchantment stays.
+
+[Bot1 Deck]
+Mox Emerald
+Squirrel Sanctuary
+Forest x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Squirrel Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald; Squirrel Sanctuary; Squirrel Token
+Bot1.Battlefield.Squirrel Token.Power = 1
+Bot1.Battlefield.Squirrel Token.Toughness = 1
+Bot1.Battlefield.Squirrel Token.Types = Creature
+Bot1.Battlefield.Squirrel Token.Subtypes = Squirrel
+Bot1.Battlefield.Squirrel Token.Colors = Green

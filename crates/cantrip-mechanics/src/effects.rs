@@ -4970,6 +4970,36 @@ pub fn return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+/// "Sacrifice this enchantment: Return target creature to its owner's hand." (CR 602.1, 701.21a, 115.1): the sacrifice is the whole
+/// cost, so the enchantment has left before any player can respond. Seal of Removal and Angelic Shield print it.
+pub const SACRIFICE_THIS_ENCHANTMENT_TO_RETURN_A_CREATURE: AbilityDef =
+    ability(SACRIFICE_THIS, return_first_target_to_hand, "Sacrifice this enchantment: Return target creature to its owner's hand.").targets(&[crate::targets::CREATURE]);
+
+const MAY_RETURN_SUBJECT_TO_HAND: Question = Question::new("ReturnToHand", "return it to its owner's hand?", "", "Return it", "Leave it");
+
+/// "You may return it to its owner's hand" (CR 400.3, 608.2d) where "it" is the permanent the trigger is about (`StackItem::subject`):
+/// asked as the ability resolves, and only while that permanent is still on the battlefield (CR 400.7). Cunning Evasion and Cloud
+/// Cover print it.
+pub fn may_return_subject_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(it) = item.subject else { return Ok(()) };
+    if g.is_on_battlefield(it) && ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_RETURN_SUBJECT_TO_HAND))? {
+        g.return_to_hand(&[it]);
+    }
+    Ok(())
+}
+
+/// "That player returns a [quality] they control to its owner's hand" (CR 608.2d): `return_a_permanent_you_control_to_hand` for the
+/// player the trigger is about (`StackItem::subject`), who chooses, not the ability's controller. Sunken Hope prints it of a
+/// creature, Mana Breach, Overburden and Confounding Conundrum of a land, and Blizzard Specter of any permanent.
+/// A `rule` of `select::as_many_as_can(1)` returns nothing for a player with other permanents but none of that quality.
+pub fn that_player_returns_a_permanent_to_hand(g: &mut dyn Game, item: &StackItem, rule: crate::select::Selection) -> Result<(), Suspend> {
+    let Target::Player(player) = item.subject else { return Ok(()) };
+    let permanents = g.permanents_of(player);
+    let chosen = crate::choose::select(g, player, item.object, Purpose::ReturnToHand, permanents, rule)?;
+    g.return_to_hand(&chosen);
+    Ok(())
+}
+
 /// "Return a [quality] you control to its owner's hand" (CR 608.2d): nothing is targeted. As the ability resolves its controller
 /// chooses one permanent they control that `rule` takes ("creature", "blue creature", "enchantment", any permanent), asked
 /// whenever there is one to choose, and nothing happens with none, however the count of `rule` is written (CR 101.3). The chosen

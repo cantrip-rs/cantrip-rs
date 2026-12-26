@@ -1,0 +1,6 @@
+{
+  "name": "Cunning Evasion",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control becomes blocked, you may return it to its owner's hand."
+}

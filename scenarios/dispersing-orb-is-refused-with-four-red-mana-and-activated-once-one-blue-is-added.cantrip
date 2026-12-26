@@ -1,0 +1,40 @@
+# Dispersing Orb costs {3}{U}: on turn 3 four red mana from four Mox Rubies can't pay it, though it is four mana. With {U} from
+# an Island added the same activation goes through, leaving one red mana in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby x4
+Dispersing Orb
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Dispersing Orb.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+! Bot1.Battlefield.Dispersing Orb.Activate(Bot1.Battlefield.Ornithopter; Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Dispersing Orb.Activate(Bot1.Battlefield.Ornithopter; Sacrifice: Mox Ruby)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Ruby; Mox Ruby; Dispersing Orb; Island
+Bot1.Hand = Ornithopter

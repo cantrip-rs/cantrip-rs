@@ -250,6 +250,20 @@ pub fn you_or_your_permanent_targeted_by_an_opponent(q: &dyn Query, source: Obje
     Some(Fired { subject: if *ability { Target::Ability(*serial) } else { Target::Object(*by) }, data: [controller.0 as u32, by.0] })
 }
 
+/// "Whenever a creature becomes the target of a spell or ability" (CR 115.1, 603.2c): a creature on the battlefield, whoever
+/// controls it and whoever controls the spell or ability. Each creature that becomes a target is its own event, and the creature
+/// is the event's subject. Cowardice and Horobi, Death's Wail print it.
+pub fn a_creature_becomes_the_target(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameTarget { target: Target::Object(t), .. } if q.is_on_battlefield(*t) && q.chars(*t).is(CardType::Creature) => {
+            Fired::about(Target::Object(*t))
+        }
+        _ => None,
+    }
+}
+
+pub const A_CREATURE_BECOMES_THE_TARGET: Trigger = when(EventMask::BECAME_TARGET, a_creature_becomes_the_target);
+
 /// Valiant: "Whenever this creature becomes the target of a spell or ability you control for the first time each turn"
 /// (CR 115.1, 603.2): the creature became the target of something its controller controls, and no earlier event this turn
 /// made it the target of something they control - the history is as it was just before this event, so it holds the earlier
@@ -1762,7 +1776,8 @@ pub const fn cycling(mana: ManaCost, text: &'static str) -> AbilityDef {
         .cycling()
 }
 
-/// "Whenever a creature you control becomes blocked" (CR 509.1h, 603.2): once for each creature of yours that becomes blocked, however
+/// "Whenever a creature you control becomes blocked" (CR 509.1h, 603.2), as General Marhault Elsdragon, Gustcloak Savior and Cunning
+/// Evasion print it: once for each creature of yours that becomes blocked, however
 /// many creatures block it, that creature the subject; with `once_per_batch`, "whenever one or more creatures you control become
 /// blocked" (CR 603.2c). Hezrou, Norin, Swift Survivalist, Neyith of the Dire Hunt and Unstoppable Ash print it.
 pub fn creature_you_control_becomes_blocked(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -5171,6 +5186,8 @@ pub const COMMANDER_YOU_CONTROL_ENTERS_OR_ATTACKS: Trigger =
     when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::ATTACKS.0), commander_you_control_enters_or_attacks);
 /// "Whenever a Dragon you control enters" (CR 603.6a). Sarkhan, Dragon Ascendant and Roiling Dragonstorm print it.
 pub const DRAGON_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, of_subtype_you_control_enters::<{ crate::lands::sub(Subtype::Dragon) }>);
+/// "When a Cartouche you control enters" (CR 603.6a). The five Trials (Trial of Ambition, Knowledge, Solidarity, Strength and Zeal) print it.
+pub const CARTOUCHE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, of_subtype_you_control_enters::<{ crate::lands::sub(Subtype::Cartouche) }>);
 /// "Whenever a Vehicle you control enters" (CR 603.6a): about the Vehicle that entered. Kolodin, Triumph Caster and Miles "Tails" Prower
 /// print it.
 pub const VEHICLE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, of_subtype_you_control_enters::<{ crate::lands::sub(Subtype::Vehicle) }>);

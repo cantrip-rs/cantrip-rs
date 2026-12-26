@@ -1,0 +1,48 @@
+# Flooded Shoreline: "Return two Islands you control" is part of the cost (CR 602.2b). On turn 3 Bot1 has {U}{U} in its pool,
+# one Island and a Mountain, and Bot2 has an Island: neither the Mountain nor Bot2's Island can be the second one, so the
+# ability can't be activated. On turn 5, with a second Island, it can.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Island
+Mountain
+Flooded Shoreline
+Mountain x2
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Flooded Shoreline.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Battlefield.Flooded Shoreline.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Flooded Shoreline.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Island; Island)
+? Bot1.Mana =
+? Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Flooded Shoreline; Mountain
+? Bot2.Battlefield = Ornithopter; Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Hand.Ornithopter.Power = 0

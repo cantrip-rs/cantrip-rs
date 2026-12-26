@@ -1,0 +1,51 @@
+# Dispersing Orb: "{3}{U}" is four mana, paid exactly. On turn 1 Bot1 casts Black Lotus and four Moxen, taps Black Lotus for three
+# blue and two Moxen for two more, and casts Dispersing Orb for {3}{U}{U}. On turn 3 the four untapped Moxen pay exactly
+# {3}{U}, and Bot1 sacrifices one Mox to return Bot2's Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x4
+Dispersing Orb
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Dispersing Orb.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Dispersing Orb.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Mox Sapphire#4)
+? Bot1.Mana =
+? Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Dispersing Orb
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Dispersing Orb
+LeftBattlefield = Black Lotus (tapped); Mox Sapphire (tapped); Ornithopter
+Bot2.Battlefield.Count = 0
+Bot2.Hand.Count = 8

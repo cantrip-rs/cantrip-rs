@@ -1,0 +1,6 @@
+{
+  "name": "Angelic Shield",
+  "manaCost": "{W}{U}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +0/+1.\nSacrifice this enchantment: Return target creature to its owner's hand."
+}

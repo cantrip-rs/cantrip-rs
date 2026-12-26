@@ -1,0 +1,38 @@
+# Trial of Zeal's "any target" may be a creature (CR 115.4). Bot2 has a Steel Wall (0/4) and an Ornithopter; Bot1 chooses the
+# Wall, which has 3 damage marked on it and lives, and Bot2 loses no life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Trial of Zeal
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Steel Wall
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trial of Zeal.Cast
+Bot1.Target(Bot2.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Steel Wall.Damage = 3
+Bot2.Battlefield = Mox Pearl; Steel Wall; Ornithopter

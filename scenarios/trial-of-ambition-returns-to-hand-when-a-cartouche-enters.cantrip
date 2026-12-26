@@ -1,0 +1,31 @@
+# Trial of Ambition's second ability: "When a Cartouche you control enters, return this enchantment to its owner's hand." Bot1 casts
+# Ornithopter, then the Trial from Mox Jet and Mox Pearl#1 ({1}{B}); Bot2 has no creature, so the first ability does nothing. Mox
+# Pearl#2 pays {W} for Cartouche of Solidarity on the Ornithopter, and the Cartouche entering returns the Trial to Bot1's hand.
+[Bot1 Deck]
+Ornithopter
+Mox Jet
+Mox Pearl x2
+Trial of Ambition
+Cartouche of Solidarity
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Trial of Ambition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Cartouche of Solidarity.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Island; Trial of Ambition
+Bot1.Battlefield.Cartouche of Solidarity.AttachedTo = Ornithopter

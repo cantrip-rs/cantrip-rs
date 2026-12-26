@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, rampage};
+use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new("Exile", "exile the blocked creature and play it from exile this turn?", "", "Exile it", "Leave it");
@@ -23,7 +23,7 @@ fn exile_it_and_play_it_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<
 pub static CARD: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::CantBlock]),
     abilities: &[triggered(
-        when_asked(EventMask::BECAME_BLOCKED, rampage::creature_you_control_becomes_blocked),
+        when_asked(EventMask::BECAME_BLOCKED, triggers::creature_you_control_becomes_blocked),
         exile_it_and_play_it_this_turn,
         "Whenever a creature you control becomes blocked, you may exile it. You may play that card from exile this turn.",
     )],

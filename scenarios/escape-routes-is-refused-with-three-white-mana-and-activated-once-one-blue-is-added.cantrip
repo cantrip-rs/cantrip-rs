@@ -1,0 +1,43 @@
+# Escape Routes costs {2}{U}: on turn 3 {W}{W}{W} can't pay it. With {U} from an Island added the same activation goes
+# through and leaves {W} in the pool.
+
+[Bot1 Deck]
+Mox Pearl x3
+Mox Sapphire
+Escape Routes
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Escape Routes.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+! Bot1.Battlefield.Escape Routes.Activate(Bot1.Battlefield.Savannah Lions; Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Escape Routes.Activate(Bot1.Battlefield.Savannah Lions)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Pearl; Mox Pearl; Mox Sapphire; Escape Routes; Island
+Bot1.Hand.Savannah Lions.Power = 2

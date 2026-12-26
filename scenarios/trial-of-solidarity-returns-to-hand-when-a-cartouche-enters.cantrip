@@ -1,0 +1,37 @@
+# Trial of Solidarity's second ability: "When a Cartouche you control enters, return this enchantment to its owner's hand." Bot1 casts
+# Ornithopter, then the Trial from Mox Pearl, Mox Emerald and Mox Jet; the second Mox Pearl pays {W} for Cartouche of Solidarity on the
+# Ornithopter, and the Cartouche entering returns the Trial to Bot1's hand.
+[Bot1 Deck]
+Ornithopter
+Mox Pearl x2
+Mox Emerald
+Mox Jet
+Trial of Solidarity
+Cartouche of Solidarity
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trial of Solidarity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trial of Solidarity.Types = Enchantment
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Cartouche of Solidarity.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Trial of Solidarity
+Bot1.Battlefield.Cartouche of Solidarity.AttachedTo = Ornithopter

@@ -1,0 +1,6 @@
+{
+  "name": "Mana Bloom",
+  "manaCost": "{X}{G}",
+  "type": "Enchantment",
+  "oracleText": "This enchantment enters with X charge counters on it.\nRemove a charge counter from this enchantment: Add one mana of any color. Activate only once each turn.\nAt the beginning of your upkeep, if this enchantment has no charge counters on it, return it to its owner's hand."
+}

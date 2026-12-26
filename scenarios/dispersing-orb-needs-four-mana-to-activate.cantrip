@@ -1,0 +1,40 @@
+# Dispersing Orb: "{3}{U}" needs four mana. On turn 1 Bot1 casts Black Lotus and three Moxen, taps Black Lotus and two Moxen
+# for five and casts Dispersing Orb. On turn 3 only three Moxen are untapped, so the ability cannot be activated, and the Orb and
+# Bot2's Ornithopter stay on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x3
+Dispersing Orb
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Dispersing Orb.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dispersing Orb.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Dispersing Orb
+LeftBattlefield = Black Lotus (tapped)
+Bot2.Battlefield = Ornithopter

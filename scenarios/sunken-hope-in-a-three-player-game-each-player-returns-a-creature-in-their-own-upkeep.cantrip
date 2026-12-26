@@ -1,0 +1,54 @@
+# Sunken Hope with three players. Bot2 and Bot3 each have an Ornithopter. In Bot2's upkeep (turn 5) only Bot2 returns one, and
+# in Bot3's (turn 6) Bot3 does. The controller of Sunken Hope chooses for neither.
+
+[Bot1 Deck]
+Mox Sapphire x5
+Sunken Hope
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Mox Sapphire#5.Activate
+Bot1.Hand.Sunken Hope.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Memnite.Cast
+[T5 Bot2.Upkeep]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+[T5 Bot2.Main1]
+? Bot2.Battlefield = Ornithopter
+? Bot3.Battlefield = Ornithopter; Memnite
+[T6 Bot3.Upkeep]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Choose(Ornithopter)
+[T6 Bot3.Main1]
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot3.Battlefield = Memnite

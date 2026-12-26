@@ -1,0 +1,46 @@
+# Mana Breach is about "a player": its controller too. On turn 3 Bot1 taps its only Island for Seal of Removal, and that Island,
+# tapped, goes back to Bot1's hand; Bot2's Island stays. Then Bot1 casts Memnite with no land left: the ability does nothing,
+# and both spells resolve.
+
+[Bot1 Deck]
+Island
+Mox Sapphire x2
+Mana Breach
+Seal of Removal
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mana Breach.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Seal of Removal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? LeftBattlefield = Island (tapped)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mana Breach; Seal of Removal; Memnite
+Bot1.Hand = Island; Island; Island
+Bot2.Battlefield = Island

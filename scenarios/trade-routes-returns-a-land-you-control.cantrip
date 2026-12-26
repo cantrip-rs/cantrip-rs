@@ -1,0 +1,35 @@
+# Trade Routes: each of its two abilities costs {1}. In turn 3's upkeep Bot1 taps its Mox and its Island; in the main phase,
+# with no mana, both abilities are refused. Bot1 then plays a second Island and taps it, and that {1} returns the first Island
+# to Bot1's hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Trade Routes
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Trade Routes.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Trade Routes.Activate(Bot1.Battlefield.Island; Ability: Return; Cost: short)
+! Bot1.Battlefield.Trade Routes.Activate(Ability: Discard a land card; Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Trade Routes.Activate(Bot1.Battlefield.Island; Ability: Return)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Trade Routes; Island
+LeftBattlefield = Island (tapped)
+Bot1.Hand.Count = 5

@@ -1,0 +1,34 @@
+# Trial of Strength's second ability: "When a Cartouche you control enters, return this enchantment to its owner's hand." Bot1 casts the
+# Trial from Mox Emerald, Mox Jet and Mox Pearl, so it has a 4/2 Beast; the second Mox Pearl pays {W} for Cartouche of Solidarity on
+# Ornithopter, and the Cartouche entering returns the Trial to Bot1's hand (the Beast stays).
+[Bot1 Deck]
+Ornithopter
+Mox Emerald
+Mox Pearl x2
+Mox Jet
+Trial of Strength
+Cartouche of Solidarity
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trial of Strength.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Cartouche of Solidarity.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Trial of Strength
+Bot1.Battlefield.Beast Token.Power = 4

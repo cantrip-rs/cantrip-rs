@@ -1,0 +1,29 @@
+# Mana Bloom's upkeep ability has an intervening "if" (CR 603.4): with a charge counter on it as turn 3's upkeep begins it does
+# not trigger, and when Bot1 removes that last counter during the upkeep nothing is on the stack and the Bloom stays. In turn
+# 5's upkeep it returns.
+
+[Bot1 Deck]
+Mox Emerald x2
+Mana Bloom
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Mana Bloom.Cast(X: 1)
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+Bot1.Battlefield.Mana Bloom.Activate(Color: White)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mana Bloom.Counters.Charge = (absent)
+? Bot1.Battlefield = Mox Emerald; Mox Emerald; Mana Bloom
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Emerald
+Bot1.Hand.Mana Bloom.Colors = Green
