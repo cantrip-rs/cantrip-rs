@@ -1,0 +1,69 @@
+# Tamiyo, the Moon Sage's -8, with the 8 loyalty Doubling Season gave her. She is put into the graveyard before the ability resolves, so she stays there. With the emblem, the first
+# Shock comes back to Bot1's hand; cast again, it is left in the graveyard. Bot1 ends turn 1 with eight cards and discards none; Bot2's Shock on turn 2 stays in Bot2's graveyard.
+
+[Variant]
+Bot1: hand 16
+
+[Bot1 Deck]
+Plains x8
+Black Lotus x5
+Doubling Season
+Tamiyo, the Moon Sage
+Shock
+Plains x40
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x5
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tamiyo, the Moon Sage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tamiyo, the Moon Sage.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+? Bot1.Graveyard.Tamiyo, the Moon Sage.Colors = Blue
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Shock.Colors = Red
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard.Shock.Colors = Red
+? Bot2.Life = 16
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 8
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 8
+Bot2.Graveyard = Shock
