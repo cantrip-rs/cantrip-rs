@@ -1,0 +1,63 @@
+# -2: you may cast target red instant or sorcery card from your graveyard, as the ability resolves and for its cost (CR 608.2g); it is
+# exiled instead of going back (CR 614.1a). Show and Tell puts Omniscience onto the battlefield, so spells from hand are free. The blue Show
+# and Tell and the red creature card Raging Goblin in the graveyard are no targets. Lightning Bolt is cast again with a Mountain on turn 1,
+# the sorcery Firebolt on turn 3.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Flame's Catalyst
+Raging Goblin
+Firebolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Flame's Catalyst.Cast(Ability: Without paying)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Raging Goblin.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firebolt.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Raging Goblin; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Chandra, Flame's Catalyst.Activate(Show and Tell; Ability: You may cast)
+! Bot1.Battlefield.Chandra, Flame's Catalyst.Activate(Bot1.Graveyard.Raging Goblin; Ability: You may cast)
+Bot1.Battlefield.Chandra, Flame's Catalyst.Activate(Lightning Bolt; Ability: You may cast)
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 15
+? Exile = Lightning Bolt
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra, Flame's Catalyst.Activate(Firebolt; Ability: You may cast)
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mountain.Activate
+
+[Expect]
+Turn = 3
+Bot2.Life = 13
+Bot1.Mana =
+Exile.Count = 2
+Bot1.Graveyard = Raging Goblin; Show and Tell; Black Lotus
+Bot1.Battlefield.Chandra, Flame's Catalyst.Counters.Loyalty = 1

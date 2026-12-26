@@ -1,0 +1,40 @@
+# -8: discard your hand, draw seven cards, and until end of turn cast spells from your hand without paying (CR 118.9). Vorinclex, Monstrous
+# Raider doubles her starting loyalty: ten. Bot1 has no mana: the Shivan Dragon and Lightning Bolt drawn are cast for nothing, and on turn 3
+# Shock can't be.
+
+[Bot1 Deck]
+Black Lotus x4
+Vorinclex, Monstrous Raider
+Chandra, Flame's Catalyst
+Ponder
+Shivan Dragon
+Lightning Bolt
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra, Flame's Catalyst.Cast
+Bot1.Battlefield.Chandra, Flame's Catalyst.Activate(Ability: Discard your hand)
+Bot1.Hand.Shivan Dragon.Cast(Ability: Without paying)
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+[T3 Bot1.Main1]
+! Bot1.Hand.Shock.Cast(Ability: Without paying)
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Shivan Dragon.Tapped = false
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Chandra, Flame's Catalyst.Counters.Loyalty = 2
