@@ -1,0 +1,46 @@
+# Rejuvenation Chamber ({3}, fading 2): "{T}: You gain 2 life." Bot1 casts it on turn 1 from three Moxen and taps it (20 -> 22).
+# A second tap in the same turn is refused. Untapped on turn 3 it gains 2 more (-> 24); Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Rejuvenation Chamber
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rejuvenation Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Rejuvenation Chamber.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+! Bot1.Battlefield.Rejuvenation Chamber.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rejuvenation Chamber.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20

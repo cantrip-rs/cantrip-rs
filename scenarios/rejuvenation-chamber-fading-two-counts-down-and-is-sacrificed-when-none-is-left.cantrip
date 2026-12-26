@@ -1,0 +1,44 @@
+# Rejuvenation Chamber, fading 2 (CR 702.32a): it enters with two fade counters; at the beginning of its controller's upkeep one is
+# removed, and if none can be, it is sacrificed. Cast on turn 1 for {3} from three Moxen, which pay it exactly (the pool is empty
+# after the cast). It has 2 counters on turn 1, one comes off in Bot1's upkeep on turn 3 (1 left), the last comes off on turn 5
+# (0, so the counter kind is absent), and on turn 7 none can be removed, so it is sacrificed.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Rejuvenation Chamber
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rejuvenation Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Rejuvenation Chamber.Counters.Fade = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Rejuvenation Chamber.Counters.Fade = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Rejuvenation Chamber.Counters.Fade = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Rejuvenation Chamber.Counters.Fade = (absent)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Rejuvenation Chamber

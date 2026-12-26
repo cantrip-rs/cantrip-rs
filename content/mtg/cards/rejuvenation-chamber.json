@@ -1,0 +1,6 @@
+{
+  "name": "Rejuvenation Chamber",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Fading 2 (This artifact enters with two fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\n{T}: You gain 2 life."
+}
