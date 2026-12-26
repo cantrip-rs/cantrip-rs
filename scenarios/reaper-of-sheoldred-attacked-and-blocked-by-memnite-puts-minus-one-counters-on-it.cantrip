@@ -1,0 +1,58 @@
+# Reaper of Sheoldred (2/5 infect) attacks on turn 5 and Bot2's Memnite (1/1, costs nothing) blocks. The Reaper's 2 infect damage puts two
+# -1/-1 counters on the Memnite, which kills it. The Memnite's 1 damage to the Reaper is not infect, but it still makes Bot2, the
+# Memnite's controller, get a poison counter, and the Reaper stays 2/5.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Swamp
+Swamp
+Reaper of Sheoldred
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Reaper of Sheoldred.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Reaper of Sheoldred)
+Bot2.Block(Memnite > Reaper of Sheoldred)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Poison = 1
+Bot2.Life = 20
+Bot1.Battlefield.Reaper of Sheoldred.Power = 2
+Bot1.Battlefield.Reaper of Sheoldred.Toughness = 5

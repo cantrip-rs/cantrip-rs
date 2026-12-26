@@ -1,0 +1,44 @@
+# Reaper of Sheoldred with three players: the source needn't be a creature or an opponent's. Bot2's Lightning Bolt gives Bot2
+# a poison counter (one, for 3 damage), and Bot1's own Shock gives Bot1 one. Bot3 gets none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Reaper of Sheoldred
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reaper of Sheoldred.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reaper of Sheoldred)
+[T2 Bot2.Main2]
+? Bot1.Poison = 0
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Reaper of Sheoldred)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Poison = 1
+Bot2.Poison = 1
+Bot3.Poison = 0

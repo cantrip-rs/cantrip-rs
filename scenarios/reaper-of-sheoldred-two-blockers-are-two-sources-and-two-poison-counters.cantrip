@@ -1,0 +1,35 @@
+# Reaper of Sheoldred: "whenever a source deals damage" triggers for each source. Two Memnites block it and each deals it 1
+# damage at the same time, so their controller gets two poison counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Reaper of Sheoldred
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reaper of Sheoldred.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Reaper of Sheoldred > Bot2)
+Bot2.Block(Memnite#1 > Reaper of Sheoldred; Memnite#2 > Reaper of Sheoldred)
+Bot1.AssignDamage(Reaper of Sheoldred > Memnite#1: 1; Reaper of Sheoldred > Memnite#2: 1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 2
+Bot1.Poison = 0
+Bot2.Battlefield.Memnite = (absent)
