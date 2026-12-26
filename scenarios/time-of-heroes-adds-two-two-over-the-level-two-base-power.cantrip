@@ -1,0 +1,51 @@
+# Time of Heroes ({1}{W}) and the level symbol LEVEL 2-6: 3/3 first strike (CR 711.2a). Layer PtSet sets the base to 3/3 and the
+# +2/+2 of Time of Heroes applies after it, so the Student of Warfare is 5/5 first strike at level 2. Bot1 casts Time of Heroes
+# before the second level up, and at level 1 the Student is still 1/1 with no first strike.
+
+[Bot1 Deck]
+Student of Warfare
+Time of Heroes
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Student of Warfare.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Student of Warfare.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Student of Warfare.Counters.Level = 1
+? Bot1.Battlefield.Student of Warfare.Power = 1
+? Bot1.Battlefield.Student of Warfare.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Time of Heroes.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Student of Warfare.Power = 3
+? Bot1.Battlefield.Student of Warfare.Toughness = 3
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Student of Warfare.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Student of Warfare.Counters.Level = 2
+? Bot1.Battlefield.Student of Warfare.Power = 5
+? Bot1.Battlefield.Student of Warfare.Toughness = 5
+? Bot1.Battlefield.Student of Warfare.Keywords = FirstStrike
