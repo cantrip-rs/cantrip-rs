@@ -1,0 +1,45 @@
+# Fabrication Module is cast on turn 1 with three Moxen and Bot1 has no creature. On turn 3 Bot1 pays {4} and taps the Module to get
+# {E}. The energy trigger's target ("target creature you control") has no legal choice, so no counter is put anywhere: energy is 1
+# and no creature exists to change (CR 107.14, 603.3d, 602.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Fabrication Module
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fabrication Module.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Fabrication Module.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Emerald; Mox Sapphire; Mox Ruby; Fabrication Module

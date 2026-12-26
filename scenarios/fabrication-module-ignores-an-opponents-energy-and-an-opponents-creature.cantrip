@@ -1,0 +1,68 @@
+# Bot2 gets three energy from Sage of Shaila's Claim, which is not Bot1 getting any: Fabrication Module does not trigger (CR
+# 109.5, 603.2). On turn 3 Bot1 pays {4} and taps the Module for {E}: the trigger can't target Bot2's Sage (CR 603.3d) and
+# Bot1's Memnite gets the counter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Fabrication Module
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Sage of Shaila's Claim
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fabrication Module.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sage of Shaila's Claim.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Energy = 3
+? Stack.Count = 0
+! Bot1.Target
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Fabrication Module.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Sage of Shaila's Claim)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Sage of Shaila's Claim.Power = 2
