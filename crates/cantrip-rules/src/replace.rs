@@ -535,7 +535,13 @@ pub(crate) fn possible(cx: &Cx, subject: Option<ObjectId>) -> bool {
         return false;
     }
     subject.is_some_and(|id| cards.replaces[source_card(cx, id).0 as usize])
-        || cx.s().battlefield().iter().any(|&id| cards.texts(cx.s(), cx.s().obj(id)).any(|c| cards.replaces[c.0 as usize]))
+        || cx.s().battlefield().iter().copied().chain(emblems(cx)).any(|id| cards.texts(cx.s(), cx.s().obj(id)).any(|c| cards.replaces[c.0 as usize]))
+}
+
+/// The emblems in the command zone, whose replacement and prevention effects function there (CR 113.6p, 114.4) as a permanent's
+/// do on the battlefield: Ajani Steadfast's.
+fn emblems<'a>(cx: &'a Cx) -> impl Iterator<Item = ObjectId> + 'a {
+    cx.s().zone(Zone::COMMAND).iter().copied().filter(|&id| cx.cards().is_emblem(cx.s().obj(id)))
 }
 
 /// The sources of the effects that would apply to `player` paying `amount` life now (CR 119.4, 614.1a): judged on the payment
@@ -795,8 +801,8 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         _ => false,
     };
     let mut found = Vec::new();
-    // Where the object is: on the battlefield (`Field`), its own card elsewhere (`Own`), or a card in a graveyard whose
-    // abilities function there (`Graveyard`, CR 702.52a).
+    // Where the object is: on the battlefield, or an emblem in the command zone (`Field`), its own card elsewhere
+    // (`Own`), or a card in a graveyard whose abilities function there (`Graveyard`, CR 702.52a).
     #[derive(PartialEq)]
     enum At {
         Field,
@@ -831,8 +837,9 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
                 found.push(Candidate { source: id, index, origin: Origin::Printed });
             }
         }
-        // Its static abilities' prevention effects function only while it is on the battlefield (CR 604.1). Damage that can't
-        // be prevented meets only those with more to do, which still applies (CR 615.12).
+        // Its static abilities' prevention effects function only while it is on the battlefield (CR 604.1), an emblem's
+        // in the command zone (CR 114.4). Damage that can't be prevented meets only those with more to do, which still
+        // applies (CR 615.12).
         if let Proposal::Damage(_) = proposal
             && at == At::Field
         {
@@ -856,6 +863,9 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         if live(cx.s(), id) {
             consider(id, At::Field);
         }
+    }
+    for id in emblems(cx) {
+        consider(id, At::Field);
     }
     // The subject's own effects that function in every zone (CR 113.6b), when it is not on the battlefield already.
     if let Some(id) = subject
@@ -4575,6 +4585,13 @@ mod tests {
             .in_graveyard()],
         ..CardDef::BLANK
     };
+    /// An emblem's "If you would draw a card, you gain 1 life instead."
+    static GAINER_EMBLEM: CardDef = CardDef {
+        name: "Gainer emblem",
+        has_cost: false,
+        replacements: &[replacement(ReplacementKind::Draw, you_would_draw, instead, "gains 1 life instead").then(gain_one)],
+        ..CardDef::BLANK
+    };
     fn an_opponent_would_draw(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
         matches!(proposal, Proposal::Draw(d) if d.player != asker.controller)
     }
@@ -4992,7 +5009,7 @@ mod tests {
     fn game(cards: &[(&'static CardDef, Zone)], answers: Vec<Answer>) -> Game {
         let table: &'static CardTable =
             Box::leak(Box::new(CardTable::new([&FILLER, &DOUBLER, &GAINER, &GRAVE_GAINER, &LIMITER, &DENIER, &PEACE, &LASTING_DENIER, &LASTING_ONCE, &LASTING_MANA, &PRINTED_DAMAGE, &LASTING_DAMAGE, &ONCE_DAMAGE, &LASTING_TOKENS,
-                &COUNT_BOOSTER, &COUNT_SAME, &COUNT_OPTIONAL, &COUNT_COLLECTOR, &FIRST_DOUBLER,
+                &COUNT_BOOSTER, &COUNT_SAME, &COUNT_OPTIONAL, &COUNT_COLLECTOR, &FIRST_DOUBLER, &GAINER_EMBLEM,
                 &CAPTURE, &PRIVATE, &CAPTURE_NESTED, &CAPTURE_MANA, &CAPTURE_DAMAGE, &NAMED_PLAYER, &NAMED_THEN, &CAPTURE_CHOICE])));
         let deck: Vec<CardId> = std::iter::repeat_n(table.id_of(&FILLER), 17).collect();
         let mut game = Game::new(table, &crate::Setup { decks: vec![deck, Vec::new()], ..Default::default() });
@@ -5022,6 +5039,14 @@ mod tests {
         let cards = cantrip_api::Game::draw_with_receipt(&mut cx, ME, count);
         assert!(cx.s().agenda[frame].pending.is_none(), "every question was answered");
         cards
+    }
+
+    /// An emblem's replacement effect functions in the command zone (CR 114.4); a card's there, a commander's, does not (CR 113.6).
+    #[test]
+    fn an_emblem_replaces_from_the_command_zone_and_a_card_there_does_not() {
+        let before = draw(&mut game(&[], vec![]), 0);
+        assert_eq!(draw(&mut game(&[(&GAINER_EMBLEM, Zone::COMMAND)], vec![]), 1), (before.0, before.1, before.2 + 1));
+        assert_eq!(draw(&mut game(&[(&GAINER, Zone::COMMAND)], vec![]), 1), (before.0 + 1, before.1 - 1, before.2));
     }
 
     #[test]
