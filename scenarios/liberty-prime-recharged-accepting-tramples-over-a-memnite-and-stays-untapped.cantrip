@@ -1,0 +1,53 @@
+# Liberty Prime, Recharged is cast on turn 1 as in the energy scenario, then on turn 3 Bot1 pays {2} and taps Liberty to sacrifice Mox Pearl
+# for {E}{E}. On turn 5 Liberty (8/8 trample, vigilance) attacks, Bot1 accepts the payment, and Bot2's Memnite (1/1) blocks: 7 damage
+# tramples over (Bot2 to 13). Vigilance keeps Liberty untapped (CR 702.19b, 702.20b, 510.1c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Liberty Prime, Recharged
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Liberty Prime, Recharged.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Liberty Prime, Recharged.Activate
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Liberty Prime, Recharged)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Liberty Prime, Recharged)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Energy = 0
+Bot1.Battlefield.Liberty Prime, Recharged.Power = 8
+Bot1.Battlefield.Liberty Prime, Recharged.Tapped = false

@@ -1,0 +1,31 @@
+# Liberty Prime, Recharged (8/8) is cast on turn 1 with Black Lotus (Blue), Mox Pearl and Mox Ruby and is not attacked, so it stays on the
+# battlefield with its printed keywords: vigilance, trample and haste (CR 702.20, 702.19, 702.10). Its ability is not used, so no energy.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Liberty Prime, Recharged
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Liberty Prime, Recharged.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Energy = 0
+Bot1.Battlefield.Liberty Prime, Recharged.Keywords = Haste; Trample; Vigilance
+Bot1.Battlefield.Liberty Prime, Recharged.Power = 8
