@@ -1,0 +1,38 @@
+# Lukka, Coppercoat Outcast's "-2" with no creature card of greater mana value in the library: Grizzly Bears stay
+# exiled, and every card revealed goes back.
+
+[Bot1 Deck]
+Lukka, Coppercoat Outcast
+Black Lotus x3
+Grizzly Bears
+Island x2
+Llanowar Elves
+Walking Corpse
+Island x14
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lukka, Coppercoat Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lukka, Coppercoat Outcast.Activate(Grizzly Bears; Ability: Exile target creature)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lukka, Coppercoat Outcast.Counters.Loyalty = 3
+Bot1.Battlefield = Lukka, Coppercoat Outcast
+Exile = Grizzly Bears
+Bot1.Library.Count = 16
+Stack.Count = 0

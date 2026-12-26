@@ -616,6 +616,7 @@ mod tests {
             "Garruk, Cursed Huntsman",
             "Gideon, the Oathsworn",
             "Lizard, Connors's Curse",
+            "Lukka, Coppercoat Outcast",
         ];
         let types: Vec<&str> = every.iter().filter(|line| line.ends_with("| type")).filter_map(|line| line.split(" | ").next()).collect();
         assert_eq!(types, TYPES);
