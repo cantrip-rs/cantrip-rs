@@ -1,0 +1,20 @@
+# Desert of the Mindful enters tapped (CR 614.1d): it cannot tap for mana on the turn it is played, and on the next turn it taps for {U} (CR 605.1a).
+
+[Bot1 Deck]
+Desert of the Mindful
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Desert of the Mindful.Play
+? Bot1.Battlefield.Desert of the Mindful.Tapped = true
+! Bot1.Battlefield.Desert of the Mindful.Activate(Ability: Add {U})
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Desert of the Mindful.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Desert of the Mindful.Tapped = true

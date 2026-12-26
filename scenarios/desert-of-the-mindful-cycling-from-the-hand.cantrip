@@ -1,0 +1,26 @@
+# Desert of the Mindful's cycling {1}{U} (CR 702.29a): with one Island the cycling is not offered; two Islands pay {1}{U}
+# exactly, the pool ends empty, the card goes to the graveyard, and one card is drawn.
+
+[Bot1 Deck]
+Island
+Desert of the Mindful
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Desert of the Mindful.Activate(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Desert of the Mindful.Activate
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Desert of the Mindful
+Bot1.Hand.Count = 6
