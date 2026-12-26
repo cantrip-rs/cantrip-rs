@@ -1,0 +1,65 @@
+# Pyxis of Pandemonium's ruling: a Pyxis that left and came back is a new object (CR 400.7, 607.2a). Boomerang returns the
+# first one after it exiled Memnite and a Forest; cast again, it exiles Ornithopter and a Swamp. Opened, it turns up and puts
+# onto the battlefield those two alone.
+
+[Bot1 Deck]
+Pyxis of Pandemonium
+Boomerang
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Memnite
+Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Plains x7
+Forest
+Plains
+Swamp
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyxis of Pandemonium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pyxis of Pandemonium.Activate(Ability: Each player exiles)
+Bot1.Pass
+Bot2.Pass
+? Exile.FaceDown = Forest; Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Pyxis of Pandemonium)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Pyxis of Pandemonium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pyxis of Pandemonium.Activate(Ability: Each player exiles)
+Bot1.Pass
+Bot2.Pass
+? Exile.FaceDown = Forest; Memnite; Ornithopter; Swamp
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Pyxis of Pandemonium.Activate(Ability: Sacrifice)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile.FaceDown = Forest; Memnite
+Exile.Count = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield = Swamp
