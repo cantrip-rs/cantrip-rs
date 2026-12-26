@@ -1,0 +1,70 @@
+# Haunted Cloak ({3}, Equip {1}) gives the equipped creature vigilance, trample and haste. Turn 3: Lotus and Forest pay the cast
+# and the equip exactly. Memnite attacks without tapping (CR 702.20b, 20 to 19). Turn 5: Savannah Lions (2/1), cast this turn,
+# takes the Cloak and attacks because of haste (CR 702.10b); Bot2's Memnite blocks, and one of the two damage tramples over (CR
+# 702.19b, 19 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Haunted Cloak
+Memnite
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Haunted Cloak.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Haunted Cloak.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Haste; Trample; Vigilance
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Haunted Cloak.Activate(Bot1.Battlefield.Savannah Lions; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Bot1.Battlefield.Savannah Lions.Keywords = Haste; Trample; Vigilance
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Memnite > Savannah Lions)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+? Bot2.Graveyard = Memnite
