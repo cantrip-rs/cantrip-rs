@@ -1,0 +1,55 @@
+# Fervent Denial, {3}{U}{U}: on turn 8 Bot2 casts Memnite, and Bot1 responds from hand with four Islands and Mox Sapphire (five mana,
+# two blue). Bot2's Island (a permanent, not a spell) is refused as the target, and the stack Memnite is countered (CR 701.6a).
+
+[Bot1 Deck]
+Fervent Denial
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Fervent Denial.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Fervent Denial.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Fervent Denial
+Bot2.Graveyard = Memnite

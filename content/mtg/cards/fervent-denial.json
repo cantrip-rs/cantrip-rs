@@ -1,0 +1,6 @@
+{
+  "name": "Fervent Denial",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell.\nFlashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
