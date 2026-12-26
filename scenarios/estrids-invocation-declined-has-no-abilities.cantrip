@@ -1,0 +1,41 @@
+# Declined with Glorious Anthem there, Estrid's Invocation enters as itself, an enchantment with no abilities (the ruling):
+# nothing is asked at Bot1's next upkeep. The control is estrids-invocation-not-exiled-stays-the-copy-it-is, where the
+# upkeep asks.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Glorious Anthem
+Estrid's Invocation
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Estrid's Invocation.Cast
+Bot1.Decline
+[T3 Bot1.Upkeep]
+Bot1.Pass
+! Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Estrid's Invocation.Types = Enchantment
+Bot1.Battlefield.Estrid's Invocation.Colors = Blue
