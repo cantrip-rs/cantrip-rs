@@ -1,0 +1,63 @@
+# Swooping Talon's provoke (CR 702.39a): Bot2's Grizzly Bears attacked on turn 4 and are tapped. On turn 5 the Talon attacks, Bot1
+# accepts, and the Bears untap. For {1} the Talon loses flying, so the Bears can block it and must: not blocking is refused. The
+# Talon (2/6) kills them. The loss ends with the turn (CR 514.2): on turn 6 the Talon has flying again.
+
+[Bot1 Deck]
+Swooping Talon
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains x22
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest x22
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Swooping Talon.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T5 Bot1.Main1]
+? Bot1.Life = 18
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Attack(Swooping Talon > Bot2)
+Bot1.Accept
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swooping Talon.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swooping Talon.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Swooping Talon)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
+Bot1.Battlefield.Swooping Talon.Keywords = Flying

@@ -1,0 +1,11 @@
+{
+  "name": "Swooping Talon",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 2,
+  "toughness": 6,
+  "oracleText": "Flying\n{1}: This creature loses flying until end of turn.\nProvoke (Whenever this creature attacks, you may have target creature defending player controls untap and block it if able.)",
+  "keywords": [
+    "Flying"
+  ]
+}
