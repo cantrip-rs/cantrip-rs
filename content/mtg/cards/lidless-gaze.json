@@ -1,0 +1,6 @@
+{
+  "name": "Lidless Gaze",
+  "manaCost": "{2}{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top card of each player's library. Until the end of your next turn, you may play those cards, and mana of any type can be spent to cast those spells.\nFlashback {2}{B}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
