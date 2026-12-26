@@ -1,0 +1,53 @@
+# Parallax Tide: "When this enchantment leaves the battlefield, each player returns to the battlefield all cards they own
+# exiled with it." Bot1 exiles Bot2's Forest on turn three, then on turn five bounces Parallax Tide with Paradoxical
+# Outcome (Island, Mox Sapphire and Sol Ring paying). The Forest comes back to Bot2's battlefield and nothing stays exiled.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sol Ring
+Parallax Tide
+Paradoxical Outcome
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Parallax Tide.Cast
+Bot1.Pass
+Bot1.Battlefield.Parallax Tide.Activate(Forest)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Paradoxical Outcome.Cast
+Bot1.Target(Parallax Tide)
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile.Count = 0
+Bot2.Battlefield = Forest; Llanowar Elves

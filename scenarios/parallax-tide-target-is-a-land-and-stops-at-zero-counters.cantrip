@@ -1,0 +1,67 @@
+# Parallax Tide: its target must be a land, so Llanowar Elves, Mox Sapphire and Sol Ring are refused while Forest, Island
+# and Island are accepted. Turn three it spends three counters (five to two) exiling Bot2's Forest and two of Bot1's own
+# Islands. On turn five, after the upkeep removes one more counter, it spends the last on Bot2's second Forest; with no
+# counters left, a third Island is refused.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sol Ring
+Parallax Tide
+Paradoxical Outcome
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Parallax Tide.Cast
+Bot1.Pass
+! Bot1.Battlefield.Parallax Tide.Activate(Llanowar Elves)
+! Bot1.Battlefield.Parallax Tide.Activate(Mox Sapphire)
+! Bot1.Battlefield.Parallax Tide.Activate(Sol Ring)
+Bot1.Battlefield.Parallax Tide.Activate(Forest)
+Bot1.Pass
+Bot1.Battlefield.Parallax Tide.Activate(Island)
+Bot1.Pass
+Bot1.Battlefield.Parallax Tide.Activate(Island)
+Bot1.Pass
+? Bot1.Battlefield.Parallax Tide.Counters.Fade = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Parallax Tide.Counters.Fade = 1
+Bot1.Battlefield.Parallax Tide.Activate(Forest)
+Bot1.Pass
+? Bot1.Battlefield.Parallax Tide.Counters.Fade = (absent)
+! Bot1.Battlefield.Parallax Tide.Activate(Island; Cost: short)
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Parallax Tide.Counters.Fade = (absent)
+Exile.Count = 4
+Bot2.Battlefield = Llanowar Elves
