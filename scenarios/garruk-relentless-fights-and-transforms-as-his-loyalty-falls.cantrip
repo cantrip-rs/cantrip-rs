@@ -1,0 +1,39 @@
+# 0: Garruk deals 3 damage to Grizzly Bears, which deals its 2 back. With 1 loyalty left the state trigger transforms him: he keeps the counter,
+# and no second loyalty ability may be activated this turn (CR 606.3).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk Relentless
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Garruk Relentless.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk Relentless.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Garruk deals 3)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Garruk Relentless.Counters.Loyalty = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Garruk, the Veil-Cursed.Activate(Ability: Create a 1/1)
+
+[Expect]
+Bot1.Battlefield.Garruk, the Veil-Cursed.Counters.Loyalty = 1
+Bot1.Battlefield.Garruk, the Veil-Cursed.Colors = Black; Green

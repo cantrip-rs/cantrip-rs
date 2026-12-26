@@ -1,0 +1,48 @@
+# Bot2 answers the 0 ability with Lightning Bolt on Garruk. He still deals 3 damage to Grizzly Bears as he last existed (CR 113.7a), and the Bears have
+# no Garruk left to damage. His own state trigger, which saw no loyalty on him, resolves first and transforms nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk Relentless
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Garruk Relentless.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Garruk Relentless.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Garruk deals 3)
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Garruk Relentless; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Garruk Relentless = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Lightning Bolt
+Bot1.Graveyard = Garruk Relentless; Show and Tell; Black Lotus

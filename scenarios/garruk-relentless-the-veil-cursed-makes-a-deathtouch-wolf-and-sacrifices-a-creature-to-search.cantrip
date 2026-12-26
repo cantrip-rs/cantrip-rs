@@ -1,0 +1,61 @@
+# +1: a 1/1 black Wolf with deathtouch, 1 -> 2 loyalty. Then -1: Bot1 sacrifices the Wolf, not Hill Giant, and searches for a creature card; Island is
+# no choice. Loyalty 2 -> 1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk Relentless
+Hill Giant
+Island x6
+Craw Wurm
+Island x5
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Garruk Relentless.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk Relentless.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Garruk deals 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Garruk, the Veil-Cursed.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wolf Token.Power = 1
+? Bot1.Battlefield.Wolf Token.Toughness = 1
+? Bot1.Battlefield.Wolf Token.Colors = Black
+? Bot1.Battlefield.Wolf Token.Keywords = Deathtouch
+? Bot1.Battlefield.Garruk, the Veil-Cursed.Counters.Loyalty = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Garruk, the Veil-Cursed.Activate(Ability: Sacrifice a creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wolf Token)
+! Bot1.Search(Island)
+Bot1.Search(Craw Wurm)
+
+[Expect]
+Bot1.Revealed = Craw Wurm
+Bot1.Hand = Craw Wurm; Island; Island; Island; Island
+Bot1.Battlefield.Wolf Token = (absent)
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Garruk, the Veil-Cursed.Counters.Loyalty = 1
