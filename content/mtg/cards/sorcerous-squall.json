@@ -1,0 +1,7 @@
+{
+  "name": "Sorcerous Squall",
+  "manaCost": "{6}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTarget opponent mills nine cards, then you may cast an instant or sorcery spell from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.",
+  "delve": true
+}

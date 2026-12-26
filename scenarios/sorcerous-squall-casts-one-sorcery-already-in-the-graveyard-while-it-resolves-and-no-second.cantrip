@@ -1,0 +1,47 @@
+# "An instant or sorcery spell from that player's graveyard" is any such card there, milled now or before, and only one; timing based on
+# its type is ignored (the rulings; CR 608.2g). Bot1's Thought Scour put Divination and Lightning Bolt into Bot2's graveyard on turn 1. On
+# turn 3 Squall mills nine more; Bot1 casts the old Divination while Squall resolves and draws two. One card is all: the Bolt stays, with Squall finished.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Black Lotus
+Sorcerous Squall
+Thought Scour
+Swamp x30
+
+[Bot2 Deck]
+Island x7
+Divination
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Lightning Bolt; Divination
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Graveyard.Count = 8
+? Bot1.Hand.Count = 5
+Bot1.Hand.Sorcerous Squall.Cast(Bot2; Delve: 6)
+Bot1.Choose(Divination)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 6
+? Bot2.Graveyard.Count = 10
+
+[Expect]
+Exile = Thought Scour; Swamp; Swamp; Thought Scour; Swamp; Swamp; Divination
+Bot1.Life = 20
