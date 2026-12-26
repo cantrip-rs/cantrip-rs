@@ -1,0 +1,6 @@
+{
+  "name": "Cinderclasm",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\nCinderclasm deals 1 damage to each creature. If it was kicked, it deals 2 damage to each creature instead."
+}
