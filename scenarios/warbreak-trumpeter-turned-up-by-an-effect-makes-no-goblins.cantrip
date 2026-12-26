@@ -1,0 +1,33 @@
+# Warbreak Trumpeter turned face up by Bot2's Break Open: no morph cost was paid, so X is 0 (CR 702.37f) and there are no
+# Goblins.
+
+[Bot1 Deck]
+Black Lotus
+Warbreak Trumpeter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Break Open
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Warbreak Trumpeter.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Break Open.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Warbreak Trumpeter
