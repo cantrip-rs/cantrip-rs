@@ -1,0 +1,53 @@
+# Renegade Krasis: a creature evolves when counters are put on it as its evolve ability resolves (CR 702.100b). On turn 3 Hunger of the
+# Howlpack puts a +1/+1 counter on the Krasis: nothing triggers, and Memnite, which has a counter of its own, stays at one. On turn 5 the
+# Krasis wears a Young Hero Role and attacks: "whenever this creature attacks, if its toughness is 3 or less, put a +1/+1 counter on it" is
+# an ability of the Krasis itself, but not evolve, so again nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Renegade Krasis
+Memnite
+Mox Emerald
+Hunger of the Howlpack
+Hunger of the Howlpack
+Embereth Veteran
+Mox Ruby
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Renegade Krasis.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Renegade Krasis)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Renegade Krasis.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Embereth Veteran.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Embereth Veteran.Activate(Bot1.Battlefield.Renegade Krasis)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Renegade Krasis > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Renegade Krasis.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1

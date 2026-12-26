@@ -1,0 +1,56 @@
+# Renegade Krasis ({1}{G}{G}, 3/2): "Whenever this creature evolves, put a +1/+1 counter on each other creature you control with a +1/+1
+# counter on it" (CR 702.100b, 608.2h). Hunger of the Howlpack has put a counter on Bot1's Memnite and one on Bot2's. On turn 5 Phyrexian
+# Walker (0/3) enters and the Krasis evolves: Bot1's Memnite goes to two. Ornithopter and the Walker have no counter and get none, Bot2's
+# Memnite stays at one, and the Krasis itself has only the one evolve gave it.
+
+[Bot1 Deck]
+Black Lotus
+Renegade Krasis
+Memnite
+Ornithopter
+Mox Emerald
+Hunger of the Howlpack
+Hunger of the Howlpack
+Island
+Phyrexian Walker
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Renegade Krasis.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Renegade Krasis.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Renegade Krasis.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Turn = 5
+Stack.Count = 0
