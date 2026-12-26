@@ -464,6 +464,22 @@ impl<T> Given<T> {
     }
 }
 
+impl Given<GrantedWay> {
+    /// Runs `f`, which asks this way's own functions, with the text they read: a way a resolved spell or ability gave reads its
+    /// source's through the words it was made with (CR 612.1, 611.2c), whatever became of that text since.
+    pub(crate) fn reads<R>(&self, q: &dyn Query, f: impl FnOnce(&dyn Query) -> R) -> R {
+        match self.words {
+            Some(words) => f(&WithWords { q, source: self.source, words, into: Target::None, value: 0, player: None }),
+            None => f(q),
+        }
+    }
+
+    /// The cost `player` may cast or play `card` for by this way now (`usable_cost`), in the words of its text (`reads`).
+    pub(crate) fn usable_cost(&self, q: &dyn Query, card: ObjectId, player: PlayerId) -> Option<Cost> {
+        self.reads(q, |q| usable_cost(self.what, q, &self.asker(), card, player))
+    }
+}
+
 /// Which instance of the static ability `g` names its object has now (CR 113.2c), as `layers::acquired_instance` knows any
 /// other ability: one of the text the object has is that text's - its own, or each copy effect's anew (CR 707.2,
 /// `GameState::copy_acquired`) - and one it was given (`AbilityRef::is_delayed`) is the effect's that gave it. What a resolved
@@ -527,7 +543,7 @@ fn given<T>(
 
 /// The cost `player` may cast `card` for by a way a permanent gives it now (CR 118.9, 601.3): its cost, where its condition
 /// holds (`GrantedWay::condition`: mayhem for a card discarded this turn, sneak in the declare blockers step).
-pub(crate) fn usable_cost(way: &GrantedWay, q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> Option<Cost> {
+fn usable_cost(way: &GrantedWay, q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> Option<Cost> {
     let _others = q.others_text();
     if way.condition.is_some_and(|holds| !holds(q, asker, card, player)) {
         return None;
@@ -553,7 +569,7 @@ pub(crate) fn has_granted_way(q: &dyn Query, cards: &CardTable, card: ObjectId) 
     let _others = q.others_text();
     granted_ways_of(cards, q.state(), q.events())
         .iter()
-        .any(|w| !w.what.permission && w.what.from == zone && (w.what.cost)(q, &w.asker(), card, obj.owner).is_some())
+        .any(|w| !w.what.permission && w.what.from == zone && w.reads(q, |q| (w.what.cost)(q, &w.asker(), card, obj.owner)).is_some())
 }
 
 /// `Query::has_given_flashback`: flashback a permission to cast `card` is (`PlayGrant::flashback`), or a way a permanent or an
@@ -569,7 +585,7 @@ pub(crate) fn has_given_flashback(q: &dyn Query, cards: &CardTable, card: Object
     }
     let _others = q.others_text();
     granted_ways_of(cards, s, q.events()).iter().any(|w| {
-        w.what.kind == WayKind::Flashback && w.what.from == ZoneKind::Graveyard && (w.what.cost)(q, &w.asker(), card, obj.owner).is_some()
+        w.what.kind == WayKind::Flashback && w.what.from == ZoneKind::Graveyard && w.reads(q, |q| (w.what.cost)(q, &w.asker(), card, obj.owner)).is_some()
     })
 }
 
@@ -1091,8 +1107,8 @@ pub(crate) enum Allows {
     /// A permanent's rule for the top of the library (Mystic Forge's "artifact spells and colorless spells").
     Top(Asker, fn(&dyn Query, &Asker, ObjectId) -> bool),
     /// A way a permanent gives that is a permission for the face's mana cost (Lurrus's "a permanent spell with mana value 2
-    /// or less").
-    Way(Asker, &'static GrantedWay),
+    /// or less"): the way as it was given, whose words its cost is read in (`Given::reads`), and what it says.
+    Way(Given<GrantedWay>, &'static GrantedWay),
 }
 
 impl Allows {
@@ -1104,7 +1120,7 @@ impl Allows {
             Allows::Spells(SpellsAllowed::InstantOrSorcery) => q.chars(card).is(CardType::Instant) || q.chars(card).is(CardType::Sorcery),
             Allows::Exile(asker, c) => (c.allows)(q, &asker, card, player),
             Allows::Top(asker, f) => allowed_with_some_x(q, &asker, f, card),
-            Allows::Way(asker, w) => usable_cost(w, q, &asker, card, player).is_some(),
+            Allows::Way(way, _) => way.usable_cost(q, card, player).is_some(),
         }
     }
 }

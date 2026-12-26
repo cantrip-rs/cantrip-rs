@@ -781,7 +781,7 @@ fn granted_takes(cx: &Cx, card: ObjectId, player: PlayerId) -> bool {
     spell_alternatives_of(cards, s, log).iter().any(|a| takes_a_permanent(&a.what.cost.cost()))
         || granted_ways_of(cards, s, log)
             .iter()
-            .any(|w| takes_a_permanent(&w.what.additional) || (w.what.cost)(cx, &w.asker(), card, player).is_some_and(|c| takes_a_permanent(&c)))
+            .any(|w| takes_a_permanent(&w.what.additional) || w.reads(cx, |q| (w.what.cost)(q, &w.asker(), card, player)).is_some_and(|c| takes_a_permanent(&c)))
         || exile_casts_of(cards, s, log).iter().chain(&own_zone_casts(cards, s, log, card, player)).any(|c| takes_a_permanent(&c.what.additional))
         || top_rule_takes(cx, card, player)
 }
