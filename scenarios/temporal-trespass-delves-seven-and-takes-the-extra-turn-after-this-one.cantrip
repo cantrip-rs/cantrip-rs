@@ -1,0 +1,60 @@
+# Temporal Trespass: "Delve" (CR 702.66a) pays seven of its eleven mana; four Mox Sapphires pay the other {U}{U}{U} and the last
+# generic mana (CR 118.3). Turn 1 Bot1 casts four Moxen and three Thought Scours on its Sapphires; each Scour mills two Islands and draws one, so
+# nine cards are in its graveyard and Temporal Trespass is its turn-3 draw. "Take an extra turn after this one" (CR 500.7): turn 4 is
+# Bot1's again. Temporal Trespass is exiled as it resolves, with the seven delved cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thought Scour
+Thought Scour
+Thought Scour
+Island x9
+Temporal Trespass
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 9
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Hand.Temporal Trespass.Cast(Delve: 7)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Exile.Count = 8
+Bot1.Graveyard.Count = 2

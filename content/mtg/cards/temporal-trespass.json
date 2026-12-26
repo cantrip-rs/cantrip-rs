@@ -1,0 +1,7 @@
+{
+  "name": "Temporal Trespass",
+  "manaCost": "{8}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTake an extra turn after this one. Exile Temporal Trespass.",
+  "delve": true
+}

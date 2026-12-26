@@ -1,0 +1,34 @@
+# Temporal Trespass is a Sorcery (its type line), so it cannot be cast in Bot2's main phase. Bot1 holds it in its opening hand
+# with four Mox Sapphires on the battlefield; the cast is not offered on turn 2, so nothing is exiled and no extra turn is taken.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Temporal Trespass
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 3
+! Bot1.Hand.Temporal Trespass.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand.Count = 3
