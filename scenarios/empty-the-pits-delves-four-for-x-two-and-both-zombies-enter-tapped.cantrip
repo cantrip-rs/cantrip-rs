@@ -1,0 +1,37 @@
+# Empty the Pits {X}{X}{B}{B}{B}{B} with X = 2 costs {4}{B}{B}{B}{B}: delve pays for the X part, which is generic mana (CR 107.3, 702.66a),
+# with the Thought Scour, its two milled cards and the Black Lotus; the Lotus and Mox Jet pay the black. Two Zombies enter, both tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Mox Jet
+Empty the Pits
+Island x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Empty the Pits.Cast(X: 2; Delve: 4)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Sapphire; Mox Jet; Zombie Token; Zombie Token
+? Bot1.Battlefield.Zombie Token#1.Tapped = true
+? Bot1.Battlefield.Zombie Token#2.Tapped = true
+? Bot1.Battlefield.Zombie Token#1.Power = 2
+? Bot1.Battlefield.Zombie Token#1.Colors = Black
+? Bot1.Graveyard = Empty the Pits
+
+[Expect]
+Exile.Count = 4
