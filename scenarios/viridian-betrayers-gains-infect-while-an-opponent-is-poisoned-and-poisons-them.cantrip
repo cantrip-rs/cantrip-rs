@@ -1,0 +1,66 @@
+# Viridian Betrayers (3/1) is cast on turn 3. Bot1's Ichorclaw Myr (cast on turn 1) attacks on turn 3 and is unblocked: Bot2 gets one poison
+# counter. From then on an opponent of Bot1 is poisoned, so the Betrayers has infect. It attacks on turn 5 and its 3 infect damage gives
+# Bot2 three more poison counters, for 4 in total. A Memnite (no infect) attacks with it and deals 1 damage, so Bot2 is at 19 life:
+# the Memnite's damage is not poison, which shows that only the Betrayers itself gains infect.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Forest
+Ichorclaw Myr
+Viridian Betrayers
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ichorclaw Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Viridian Betrayers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ichorclaw Myr > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Viridian Betrayers > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 4
+Bot2.Life = 19
+Bot1.Battlefield.Viridian Betrayers.Keywords = Infect
+Bot1.Battlefield.Memnite.Keywords = (absent)

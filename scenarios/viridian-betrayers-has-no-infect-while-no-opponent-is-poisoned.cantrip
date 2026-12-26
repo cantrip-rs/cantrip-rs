@@ -1,0 +1,35 @@
+# Viridian Betrayers (3/1) is cast on turn 3 while no opponent is poisoned. It does not gain infect: its keywords are absent, and Bot2
+# stays at 20 life with no poison counters. Nothing attacks.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Viridian Betrayers
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Viridian Betrayers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Poison = 0
+Bot1.Battlefield.Viridian Betrayers.Keywords = (absent)

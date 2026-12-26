@@ -1,0 +1,68 @@
+# As in the poison scenario, Bot1's Ichorclaw Myr poisons Bot2 on turn 3, so Viridian Betrayers has infect from turn 5. Bot2's Wall of Blossoms
+# (0/4 defender) is cast on turn 4 and blocks the Betrayers on turn 5. The Betrayers' 3 infect damage puts three -1/-1 counters on the
+# Wall, leaving it -3/1, and the Wall deals no damage, so the Betrayers survives as a 3/1. Bot2 keeps its one poison counter from the Myr.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Forest
+Ichorclaw Myr
+Viridian Betrayers
+Forest x20
+
+[Bot2 Deck]
+Wall of Blossoms
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ichorclaw Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Viridian Betrayers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ichorclaw Myr > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Wall of Blossoms.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Viridian Betrayers > Bot2)
+Bot2.Block(Wall of Blossoms > Viridian Betrayers)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Battlefield.Wall of Blossoms.Counters.MinusOneMinusOne = 3
+Bot2.Battlefield.Wall of Blossoms.Power = -3
+Bot2.Battlefield.Wall of Blossoms.Toughness = 1
+Bot1.Battlefield.Viridian Betrayers.Toughness = 1

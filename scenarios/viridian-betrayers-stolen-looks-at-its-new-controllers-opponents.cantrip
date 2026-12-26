@@ -1,0 +1,38 @@
+# Viridian Betrayers: "an opponent" is one of its controller's. Bot1's Blighted Agent has poisoned Bot2, so under Bot1 the
+# Betrayers has infect. Bot2 takes it with Act of Treason: its opponent is now Bot1, who isn't poisoned, so it deals Bot1 3
+# ordinary damage.
+
+[Bot1 Deck]
+Black Lotus x2
+Blighted Agent
+Viridian Betrayers
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blighted Agent.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Viridian Betrayers.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blighted Agent > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Viridian Betrayers.Keywords = Infect
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Viridian Betrayers)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Viridian Betrayers > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Poison = 0
+Bot2.Poison = 1

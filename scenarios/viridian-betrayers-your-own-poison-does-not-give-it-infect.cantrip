@@ -1,0 +1,30 @@
+# Viridian Betrayers: only an opponent's poison counts. Bot1's Phyrexian Vatmother gives Bot1 a poison counter in the upkeep
+# of turn 3 and Bot2 has none, so the Betrayers deals ordinary damage.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Viridian Betrayers
+Phyrexian Vatmother
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Viridian Betrayers.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Vatmother.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Poison = 1
+Bot1.Attack(Viridian Betrayers > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Poison = 0

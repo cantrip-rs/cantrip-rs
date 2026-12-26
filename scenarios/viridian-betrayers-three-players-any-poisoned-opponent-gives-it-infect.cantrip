@@ -1,0 +1,33 @@
+# Viridian Betrayers with three players: "an opponent is poisoned" is met by any opponent. Bot1's Blighted Agent has poisoned
+# Bot3, so the Betrayers deals its damage to Bot2, who had no poison, as 3 poison counters.
+
+[Bot1 Deck]
+Black Lotus x2
+Blighted Agent
+Viridian Betrayers
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blighted Agent.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Viridian Betrayers.Cast
+[T4 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Viridian Betrayers.Keywords = (absent)
+Bot1.Attack(Blighted Agent > Bot3)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Viridian Betrayers > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 3
+Bot2.Life = 20
+Bot3.Poison = 1
