@@ -1,0 +1,61 @@
+# Radiant's Judgment: "power 4 or greater". Bot2's Memnite with Unholy Strength (3/2) is refused. The Judgment is cast on
+# Alpine Grizzly (4/2); in response Bot1 gives it -3/-0 with Constricting Tendrils, so the target is illegal as the Judgment
+# resolves (CR 608.2b) and the Grizzly stays.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Radiant's Judgment
+Constricting Tendrils
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Unholy Strength
+Alpine Grizzly
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Unholy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Radiant's Judgment.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Radiant's Judgment.Cast(Bot2.Battlefield.Alpine Grizzly)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Constricting Tendrils.Cast(Bot2.Battlefield.Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Alpine Grizzly.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Alpine Grizzly.Damage = 0
+Bot1.Graveyard = Radiant's Judgment; Constricting Tendrils
