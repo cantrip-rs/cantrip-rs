@@ -1,0 +1,50 @@
+# Bot1 controls Bot2's Grist through Persuasion and pays {G} as Llanowar Elves come from Bot1's graveyard: Grist returns transformed under the control
+# of Bot2, her owner.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Persuasion
+Llanowar Elves
+Murder
+Reanimate
+Forest
+Island x20
+
+[Bot2 Deck]
+Grist, Voracious Larva
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grist, Voracious Larva)
+Bot1.Hand.Persuasion.Cast(Bot2.Battlefield.Grist, Voracious Larva; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Llanowar Elves; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot2.Battlefield.Grist, the Plague Swarm.Counters.Loyalty = 3
+Bot1.Mana =

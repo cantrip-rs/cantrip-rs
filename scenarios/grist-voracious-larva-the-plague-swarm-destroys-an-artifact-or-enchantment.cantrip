@@ -1,0 +1,54 @@
+# -2: Bot2's Mind Stone is destroyed; its Hill Giant is refused. Loyalty 3 -> 1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Grist, Voracious Larva
+Llanowar Elves
+Entomb
+Reanimate
+Island x5
+Grizzly Bears
+Island x5
+
+[Bot2 Deck]
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Mind Stone)
+Bot1.Hand.Grist, Voracious Larva.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Battlefield.Grist, the Plague Swarm.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Destroy target)
+Bot1.Battlefield.Grist, the Plague Swarm.Activate(Bot2.Battlefield.Mind Stone; Ability: Destroy target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mind Stone
+Bot1.Battlefield.Grist, the Plague Swarm.Counters.Loyalty = 1

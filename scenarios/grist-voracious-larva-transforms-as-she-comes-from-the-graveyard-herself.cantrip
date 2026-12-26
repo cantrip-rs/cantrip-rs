@@ -1,0 +1,47 @@
+# Reanimate returns Grist from Bot1's graveyard: she triggers for herself, Bot1 pays {G}, and she comes back as the Plague Swarm with 3 loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Llanowar Elves
+Entomb
+Reanimate
+Island x6
+Grist, Voracious Larva
+Island x5
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grist, Voracious Larva)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Grist, Voracious Larva; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Grist, the Plague Swarm.Counters.Loyalty = 3
+Bot1.Life = 19
+Bot1.Mana =
