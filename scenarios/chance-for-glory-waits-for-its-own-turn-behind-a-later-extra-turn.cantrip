@@ -1,0 +1,48 @@
+# The most recently created turn is taken first (CR 500.7). Bot1 resolves Chance for Glory and then Time Warp on Bot3:
+# turn 2 is Bot3's and its end step loses nobody the game; turn 3 is the turn Chance for Glory gave, and its end step
+# does. The game goes on between Bot2 and Bot3.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Mox Sapphire
+Chance for Glory
+Time Warp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chance for Glory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Time Warp.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot3.End]
+? Stack.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Status = Lost
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Result = InProgress

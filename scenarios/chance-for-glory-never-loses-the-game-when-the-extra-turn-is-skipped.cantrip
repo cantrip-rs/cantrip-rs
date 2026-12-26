@@ -1,0 +1,44 @@
+# The loss belongs to the extra turn (CR 603.7b and the 2018-10-05 ruling: "if you somehow skip the extra turn ... the
+# delayed triggered ability never triggers"). Gerrard's Hourglass Pendant skips that turn, so turn 4 is Bot2's. The
+# end step of Bot1's own turn 5 is no such step, the game goes on, and Memnite stays indestructible. Bot2's Memnite,
+# a creature Bot1 does not control, never is.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Chance for Glory
+Gerrard's Hourglass Pendant
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chance for Glory.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Gerrard's Hourglass Pendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+? Stack.Count = 0
+[T5 Bot1.End]
+? Stack.Count = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Result = InProgress
+Bot1.Battlefield.Memnite.Keywords = Indestructible

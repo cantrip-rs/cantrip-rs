@@ -1,0 +1,43 @@
+# Chance for Glory: "Creatures you control gain indestructible. Take an extra turn after this one. At the beginning of
+# that turn's end step, you lose the game." Dryad Arbor is still indestructible in the extra turn, and Ornithopter,
+# cast then, is not; nor is the Mox. Turn 1's own end step passes with no loss; the one of turn 2 loses Bot1 the game.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Dryad Arbor
+Chance for Glory
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chance for Glory.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dryad Arbor.Keywords = Indestructible
+? Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dryad Arbor.Keywords = Indestructible
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T2 Bot1.End]
+? Stack.Count = 1
+? Result = InProgress
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Result = Bot2 won
