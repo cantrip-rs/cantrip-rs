@@ -36,6 +36,12 @@ pub fn for_each_noncreature_nonland_card_in_your_graveyard(q: &dyn Query, _: Obj
     CostDelta::less(crate::noncreature_nonland_cards_in_graveyard(q, player) as u32)
 }
 
+/// "This spell costs {1} less to cast for each creature card in your graveyard" (CR 601.2f, 118.7a): counted as the cost is
+/// determined, the cards as they are in the caster's graveyard. Hollow Marauder and Nemesis of Mortals print it.
+pub fn for_each_creature_card_in_your_graveyard(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::less(crate::creature_cards_in_graveyard(q, player) as u32)
+}
+
 /// "Spells you cast from your graveyard cost {N} less to cast" (CR 601.2f, 118.7a, 404.1): a cost change of a permanent, for a
 /// spell its controller casts from their own graveyard - a card in a graveyard is in its owner's, so one cast from an opponent's
 /// graveyard (Tinybones, the Pickpocket) is not cast from yours. It never takes off a colored symbol (CR 118.7a), which the
@@ -232,6 +238,13 @@ pub fn ability_cheaper_per_subtype_you_control<const TYPE: u16>(q: &dyn Query, a
 /// Vindictive Flamestoker (oil counters) and Diary of Dreams (page counters) print it.
 pub fn ability_cheaper_per_counter_on_this<const KIND: usize>(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
     CostDelta::less(q.state().obj(asker.source).counters(CounterKind::ALL[KIND]).max(0) as u32)
+}
+
+/// "This ability costs {1} less to activate for each creature card in your graveyard" (CR 601.2f by way of 602.2b): counted as the
+/// ability is activated, the cards as they are in the activator's graveyard. Generic mana only (CR 118.7a). Battlefield Butcher and
+/// Nemesis of Mortals print it.
+pub fn ability_cheaper_per_creature_card_in_your_graveyard(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::less(crate::creature_cards_in_graveyard(q, asker.controller) as u32)
 }
 
 /// "Pay half your life, rounded up" (CR 107.1a, 119.4), a `cost_change` of an activated ability: the life part of the cost,
