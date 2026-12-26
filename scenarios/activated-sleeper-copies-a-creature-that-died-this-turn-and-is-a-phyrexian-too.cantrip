@@ -1,0 +1,53 @@
+# Elvish Visionary dies to Lightning Bolt, and Activated Sleeper enters as a copy of that card (CR 614.1c, 707.2), a
+# Phyrexian in addition to its other types: its enters ability draws a card. The exception is copiable (CR 707.9b): a Clone
+# of it is a Phyrexian too.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Elvish Visionary
+Lightning Bolt
+Activated Sleeper
+Clone
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Activated Sleeper.Cast
+Bot1.Accept
+? Bot1.Battlefield.Elvish Visionary.Subtypes = Elf; Phyrexian; Shaman
+? Bot1.Battlefield.Elvish Visionary.Power = 1
+[Bot1.Main2]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Elvish Visionary.Subtypes = Elf; Phyrexian; Shaman
