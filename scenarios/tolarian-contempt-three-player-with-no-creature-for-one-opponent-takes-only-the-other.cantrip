@@ -1,0 +1,73 @@
+# Tolarian Contempt in a three-player game where Bot2 controls no creature: its end-step trigger has a slot for Bot2 that has no
+# legal target, so that slot chooses nothing (up to one). Bot3's marked Memnite is still chosen for its own slot and goes on
+# top of Bot3's library, and Bot3 accepts that. The empty slot must not stop the trigger.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Tolarian Contempt
+Island
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tolarian Contempt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield.Memnite.Counters.Rejection = 1
+[T4 Bot1.End]
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Accept
+
+[Expect]
+Turn = 4
+Bot3.Library.Top = Memnite
+Bot3.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Tolarian Contempt.Types = Enchantment
