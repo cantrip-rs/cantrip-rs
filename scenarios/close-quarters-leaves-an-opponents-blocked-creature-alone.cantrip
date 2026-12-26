@@ -1,0 +1,41 @@
+# Close Quarters (CR 509.1h): "a creature you control becomes blocked", so an opponent's attacker becoming blocked by your creature is no
+# trigger. Bot1 casts Close Quarters on turn 1 (Black Lotus red, Mox Ruby), and Ornithopter is cast too. Bot2's Memnite attacks on turn 4 and
+# Bot1 blocks it with Ornithopter: no trigger, so no target is asked for and both players stay at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Close Quarters
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Close Quarters.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
