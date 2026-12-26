@@ -1,0 +1,46 @@
+# Myrkul's Edict with two opponents rolls 10, the first number of the second row: no opponent is chosen, and each one sacrifices.
+
+[Bot1 Deck]
+Myrkul's Edict
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myrkul's Edict.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot3.Graveyard = Memnite
+Bot1.DiceRolled = d20: 10
+Stack.Count = 0

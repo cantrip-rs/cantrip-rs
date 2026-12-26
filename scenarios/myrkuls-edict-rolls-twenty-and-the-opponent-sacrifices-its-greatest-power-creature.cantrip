@@ -1,0 +1,64 @@
+# Myrkul's Edict at roll 20: Bot2 controls Grizzly Bears (power 2) and Alpine Grizzly (power 4), so it sacrifices Alpine Grizzly, the creature
+# with the greatest power, and keeps Grizzly Bears. Bot2 casts Alpine Grizzly on turn 4; the Edict is cast on turn 5.
+
+[Bot1 Deck]
+Myrkul's Edict
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Forest
+Grizzly Bears
+Alpine Grizzly
+Island
+Island
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myrkul's Edict.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Alpine Grizzly
+Bot2.Battlefield.Count = 4
+Bot1.DiceRolled = d20: 20
+Stack.Count = 0

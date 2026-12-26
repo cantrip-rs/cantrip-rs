@@ -1,0 +1,6 @@
+{
+  "name": "Myrkul's Edict",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Roll a d20.\n1—9 | Choose an opponent. That player sacrifices a creature of their choice.\n10—19 | Each opponent sacrifices a creature of their choice.\n20 | Each opponent sacrifices a creature with the greatest power among creatures that player controls."
+}
