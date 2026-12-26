@@ -1,0 +1,51 @@
+# Rapid Decay (CR 115.1, 701.13a): Bot2 has no lands on turns 2 to 8, so each cleanup discards a Mountain and its graveyard grows by one.
+# On turn 7 two Swamps pay {1}{B} for the first copy, cast with no target (Target()), which resolves doing nothing (up to three).
+# After turn 8 Bot2's graveyard holds four Mountains. On turn 9 a battlefield Swamp is refused as a target, then four Mountains are refused
+# (up to three), then three are exiled from that one graveyard, leaving one; the second copy goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Swamp
+Rapid Decay
+Rapid Decay
+Swamp x20
+
+[Bot2 Deck]
+Mountain x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rapid Decay.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rapid Decay.Cast
+! Bot1.Target(Bot1.Battlefield.Swamp)
+! Bot1.Target(Bot2.Graveyard.Mountain#1; Bot2.Graveyard.Mountain#2; Bot2.Graveyard.Mountain#3; Bot2.Graveyard.Mountain#4)
+Bot1.Target(Bot2.Graveyard.Mountain#1; Bot2.Graveyard.Mountain#2; Bot2.Graveyard.Mountain#3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 2
