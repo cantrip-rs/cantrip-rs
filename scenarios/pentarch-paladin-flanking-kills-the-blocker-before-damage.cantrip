@@ -1,0 +1,55 @@
+# Pentarch Paladin (3/3, flanking) chooses white as it enters on turn 1, paid by Black Lotus WWW and two Mox Pearls. On turn 3 it attacks and
+# Bot2's Llanowar Elves (1/1, green) blocks. Flanking gives the Elves -1/-1, so it dies before combat damage and the Paladin takes none.
+# Without flanking the Elves would deal 1 and the Paladin's Damage would be 1.
+
+[Bot1 Deck]
+Pentarch Paladin
+Black Lotus
+Mox Pearl x2
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Pentarch Paladin.Cast
+Bot1.Colors(White)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pentarch Paladin > Bot2)
+Bot2.Block(Llanowar Elves > Pentarch Paladin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Pentarch Paladin.Damage = 0
+Bot2.Life = 20

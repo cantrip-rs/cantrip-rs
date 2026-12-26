@@ -1,0 +1,54 @@
+# Pentarch Paladin (3/3, flanking) chose white as it entered, paid by Black Lotus (WWW), one Mox Pearl and one Mox Ruby. Its ability costs
+# {W}{W}. On turn 3 the only white source is that Mox Pearl, so the activation is refused; a Plains played that turn makes it payable
+# (Pearl + Plains), and the Paladin taps and destroys Bot2's white Savannah Lions.
+[Bot1 Deck]
+Pentarch Paladin
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pentarch Paladin.Cast
+Bot1.Colors(White)
+? Bot1.Battlefield.Pentarch Paladin.ChosenColor = White
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Pentarch Paladin.Activate(Bot2.Battlefield.Savannah Lions; Cost: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Pentarch Paladin.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions = (absent)
+Bot1.Battlefield.Pentarch Paladin.Tapped = true
