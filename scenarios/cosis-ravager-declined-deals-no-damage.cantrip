@@ -1,0 +1,30 @@
+# Cosi's Ravager: the "may" declined; Bot2 stays at 20.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Cosi's Ravager
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cosi's Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot2)
+Bot1.Decline
+? Bot2.Life = 20
+? Bot1.Battlefield.Cosi's Ravager.Power = 2

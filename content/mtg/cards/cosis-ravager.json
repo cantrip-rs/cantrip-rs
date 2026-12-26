@@ -1,0 +1,8 @@
+{
+  "name": "Cosi's Ravager",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Landfall — Whenever a land you control enters, you may have this creature deal 1 damage to target player or planeswalker."
+}

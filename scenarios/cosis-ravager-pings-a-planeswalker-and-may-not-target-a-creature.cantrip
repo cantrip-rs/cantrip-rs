@@ -1,0 +1,46 @@
+# Cosi's Ravager: "target player or planeswalker". On turn 2 Bot2 plays a Mountain (no trigger for Bot1) and casts Chandra,
+# Torch of Defiance (loyalty 4). On turn 3 Bot1's landfall may not target the Ravager, a creature, and takes a loyalty counter
+# off Chandra (CR 120.3c).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Cosi's Ravager
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Chandra, Torch of Defiance
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cosi's Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Stack.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Target(Bot1.Battlefield.Cosi's Ravager)
+Bot1.Target(Bot2.Battlefield.Chandra, Torch of Defiance)
+Bot1.Accept
+? Bot2.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 3
+? Bot2.Life = 20

@@ -1,0 +1,31 @@
+# Cosi's Ravager: four moxen pay {3}{R}. Bot1 plays a Mountain and accepts: this creature deals 1 damage to Bot2, who goes to 19.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Cosi's Ravager
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cosi's Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot2)
+Bot1.Accept
+? Bot2.Life = 19
+? Bot1.Battlefield.Cosi's Ravager.Power = 2
+? Bot1.Battlefield.Cosi's Ravager.Toughness = 2
