@@ -1,0 +1,56 @@
+# -7 is refused at 6 loyalty and paid with the last counter at exactly 7, and still resolves (CR 606.6, 113.7a). Show and Tell puts
+# Omniscience onto the battlefield, so spells from hand are free. Chandra turns over on turn 3 with four. She has six on turn 7 and seven on
+# turn 9. Bot2 took 8 on the way, then 6.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Chandra, Fire of Kaladesh
+Shock
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Chandra, Fire of Kaladesh.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra, Fire of Kaladesh.Activate(Bot2; Ability: 1 damage)
+Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chandra, Fire of Kaladesh.Activate(Bot2; Ability: 1 damage)
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chandra, Fire of Kaladesh.Activate(Bot2; Ability: 1 damage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chandra, Roaring Flame.Activate(Bot1; Ability: 2 damage to target player)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Chandra, Roaring Flame.Activate(Bot1; Ability: 2 damage to target player)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Chandra, Roaring Flame.Activate(Ability: 6 damage; Cost: short)
+Bot1.Battlefield.Chandra, Roaring Flame.Activate(Bot1; Ability: 2 damage to target player)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Chandra, Roaring Flame.Activate(Ability: 6 damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 14
+Bot2.Life = 6
+Bot2.Emblems = Chandra, Roaring Flame emblem
+Bot1.Battlefield.Chandra, Roaring Flame = (absent)
