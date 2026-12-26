@@ -1,0 +1,90 @@
+# Magmatic Sinkhole: "deals 5 damage to target creature or planeswalker" (CR 120.3). Turn 5 Sinkhole #1 deals 5 to Juzám Djinn
+# (toughness 5), which dies; 4 damage would not kill it. Turn 7 Sinkhole #2 deals 5 to Abomination (toughness 6), which survives
+# (6 damage would kill it). Turn 1 Bot1 casts Black Lotus and three Thought Scours (ten cards in its graveyard): five delved cards
+# pay the {5} each time (Sinkhole #1 leaves six in the graveyard, Sinkhole #2 then delves five more).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Magmatic Sinkhole
+Magmatic Sinkhole
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Swamp
+Mox Jet
+Mox Ruby
+Juzám Djinn
+Abomination
+Swamp x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Juzám Djinn.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Magmatic Sinkhole#1.Cast(Bot2.Battlefield.Juzám Djinn; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Juzám Djinn
+? Exile.Count = 5
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Swamp#3.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Abomination.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Magmatic Sinkhole.Cast(Bot2.Battlefield.Abomination; Delve: 5)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield = Swamp; Swamp; Swamp; Mox Jet; Mox Ruby; Abomination
+Bot2.Graveyard = Juzám Djinn
+Exile.Count = 10
