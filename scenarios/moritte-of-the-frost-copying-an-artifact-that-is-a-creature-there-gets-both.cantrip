@@ -1,0 +1,53 @@
+# March of the Machines makes each noncreature artifact a creature, so a copy of Sol Ring is a creature as it enters: what
+# is asked is what Moritte is there, not what it copied (CR 614.12, 707.9f; the ruling). It has two counters and changeling,
+# and is 3/3 with mana value 1.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Sol Ring
+March of the Machines
+Moritte of the Frost
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.March of the Machines.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Moritte of the Frost.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Sol Ring#2.Types = Artifact; Creature
+Bot1.Battlefield.Sol Ring#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Sol Ring#2.Power = 3
+Bot1.Battlefield.Sol Ring#2.Keywords = Changeling

@@ -1,0 +1,53 @@
+# "A permanent you control", so not Bot2's Glorious Anthem. As a copy of Bot1's Sol Ring Moritte is a legendary snow
+# artifact, and as it isn't a creature it has no counters and no changeling (CR 707.9f).
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Sol Ring
+Moritte of the Frost
+Island x25
+
+[Bot2 Deck]
+Gleemox x3
+Glorious Anthem
+Island x3
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Moritte of the Frost.Cast
+Bot1.Accept
+! Bot1.Target(Bot2.Battlefield.Glorious Anthem)
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sol Ring#2.Types = Artifact
+Bot1.Battlefield.Sol Ring#2.Supertypes = Legendary; Snow
+Bot1.Battlefield.Sol Ring#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Sol Ring#2.Keywords = (absent)
