@@ -1,0 +1,41 @@
+# Divine Presence costs {2}{W}. On turn 1 Bot1 has three mana but none of it white (Island, Mox Sapphire, Mox Ruby), so the cast is
+# refused. On turn 3 a Plains supplies the W and the cast goes through, leaving three cards in hand.
+
+[Bot1 Deck]
+Divine Presence
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Divine Presence.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Divine Presence.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Life = 20
