@@ -1,0 +1,53 @@
+# Canyon Jerboa: "creatures you control get +1/+1 until end of turn". Bot1 has the Jerboa (1/2) and a Llanowar Elves (1/1),
+# Bot2 a Llanowar Elves. Bot2's Forest on turn 2 triggers nothing. Bot1's land on turn 3 pumps Bot1's two creatures and not
+# Bot2's, and on turn 4 the bonus is gone (CR 514.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Canyon Jerboa
+Llanowar Elves
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Canyon Jerboa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Stack.Count = 0
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Canyon Jerboa.Power = 1
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Canyon Jerboa.Power = 2
+? Bot1.Battlefield.Canyon Jerboa.Toughness = 3
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Canyon Jerboa.Power = 1
+? Bot1.Battlefield.Canyon Jerboa.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1

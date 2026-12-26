@@ -1,0 +1,31 @@
+# Canyon Jerboa, {2}{W}, 1/2: landfall gives creatures you control +1/+1 until end of turn (CR 613.4c). Bot1 casts it with Mox Pearl, Mox Ruby and Mox Sapphire, then plays a Plains: the Jerboa itself is 2/3 (CR 603.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Canyon Jerboa
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Canyon Jerboa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Canyon Jerboa.Power = 2
+Bot1.Battlefield.Canyon Jerboa.Toughness = 3
