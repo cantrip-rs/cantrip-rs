@@ -1,0 +1,54 @@
+# Avacyn's Collar on Memnite (not a Human): when Memnite dies, no Spirit is made. Turn 3 Memnite (2/1 with the Collar) attacks, Bot2's
+# Memnite blocks, both die, and Bot1 has no Spirit.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Avacyn's Collar
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Avacyn's Collar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Avacyn's Collar.Activate(Bot1.Battlefield.Memnite; Ability: Equip {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; Avacyn's Collar; Plains

@@ -1,0 +1,60 @@
+# Avacyn's Collar ({1}, Equip {2}): +1/+0 and vigilance; when the equipped creature dies, if it was a Human, make a 1/1 white Spirit with
+# flying. Turn 1 Collar goes on Adric (Human) so Adric is 2/1 with vigilance. Turn 3 Adric attacks, Memnite blocks, both die, and a Spirit appears.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Avacyn's Collar
+Adric, Mathematical Genius
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Adric, Mathematical Genius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Avacyn's Collar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Avacyn's Collar.Activate(Bot1.Battlefield.Adric, Mathematical Genius; Ability: Equip {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Adric, Mathematical Genius.Power = 2
+? Bot1.Battlefield.Adric, Mathematical Genius.Toughness = 1
+? Bot1.Battlefield.Adric, Mathematical Genius.Keywords = Vigilance
+? Bot1.Mana = {U}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Adric, Mathematical Genius > Bot2)
+? Bot1.Battlefield.Adric, Mathematical Genius.Tapped = false
+Bot2.Block(Memnite > Adric, Mathematical Genius)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+? Bot1.Battlefield = Forest; Avacyn's Collar; Plains; Spirit Token
