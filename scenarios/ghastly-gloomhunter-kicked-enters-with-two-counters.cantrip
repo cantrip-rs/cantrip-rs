@@ -1,0 +1,32 @@
+# Ghastly Gloomhunter {1}{B} kicked for {3}{B}, all six mana: it enters with two +1/+1 counters (CR 702.33d, 614.1c), a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet x2
+Ghastly Gloomhunter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Ghastly Gloomhunter.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ghastly Gloomhunter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ghastly Gloomhunter.Power = 3
+Bot1.Battlefield.Ghastly Gloomhunter.Toughness = 3
+Bot1.Battlefield.Ghastly Gloomhunter.Keywords = Flying; Lifelink
