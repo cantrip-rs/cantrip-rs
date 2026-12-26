@@ -1,0 +1,6 @@
+{
+  "name": "Coral Reef",
+  "manaCost": "{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "This enchantment enters with four polyp counters on it.\nSacrifice an Island: Put two polyp counters on this enchantment.\n{U}, Tap an untapped blue creature you control, Remove a polyp counter from this enchantment: Put a +0/+1 counter on target creature."
+}

@@ -1,0 +1,33 @@
+# Coral Reef's second ability needs an untapped BLUE creature to tap. On Turn 5 Bot1's only creature is Grizzly Bears (green), so
+# the ability cannot be activated even with {U} available, and it does not spend a polyp counter.
+
+[Bot1 Deck]
+Island
+Island
+Coral Reef
+Forest
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coral Reef.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Coral Reef.Activate(Bot1.Battlefield.Grizzly Bears; Ability: {U}; Cost: short)
+? Bot1.Battlefield.Coral Reef.Counters.Polyp = 4

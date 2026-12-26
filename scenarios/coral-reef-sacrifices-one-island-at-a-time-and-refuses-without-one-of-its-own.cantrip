@@ -1,0 +1,36 @@
+# Coral Reef's "Sacrifice an Island" sacrifices exactly one Island you control. Bot1 casts Coral Reef on Turn 3 with both Islands and
+# sacrifices one on Turn 5 (six counters), then the other on Turn 7 (eight). With none of its own left, the ability is refused,
+# though Bot2 has an Island on the battlefield (Bot2 plays one on Turn 4).
+
+[Bot1 Deck]
+Island
+Island
+Coral Reef
+Forest x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coral Reef.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Coral Reef.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coral Reef.Counters.Polyp = 6
+[T7 Bot1.Main1]
+Bot1.Battlefield.Coral Reef.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coral Reef.Counters.Polyp = 8
+! Bot1.Battlefield.Coral Reef.Activate(Ability: Sacrifice; Cost: short)
+? Bot1.Battlefield.Coral Reef.Counters.Polyp = 8

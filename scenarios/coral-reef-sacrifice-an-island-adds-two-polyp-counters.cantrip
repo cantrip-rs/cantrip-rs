@@ -1,0 +1,27 @@
+# Coral Reef's "Sacrifice an Island: Put two polyp counters on this enchantment" (CR 602.2, 122.1): Coral Reef enters with four on
+# Turn 3, and on Turn 5 Bot1 sacrifices an Island to add two, for six.
+
+[Bot1 Deck]
+Island
+Island
+Coral Reef
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coral Reef.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Coral Reef.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coral Reef.Counters.Polyp = 6
