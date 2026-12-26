@@ -1,0 +1,54 @@
+# Fallen Ferromancer {3}{R} (1/1 infect). Bot1 casts it on turn 5 with three Mountains and Mox Ruby. On turn 7 it taps and pays
+# {1}{R} to deal 1 damage to Bot2. The damage comes from an infect creature, so it is one poison counter, not life loss.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Fallen Ferromancer
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fallen Ferromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fallen Ferromancer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 20
+Bot1.Battlefield.Fallen Ferromancer.Power = 1
+Bot1.Battlefield.Fallen Ferromancer.Tapped = true
