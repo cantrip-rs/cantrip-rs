@@ -1,0 +1,42 @@
+# Nahiri, the Lithomancer, "+2: Create a 1/1 white Kor Soldier creature token. You may attach an Equipment you control
+# to it." Bonesplitter goes onto the first token; for the second Bot1 leaves it there.
+
+[Bot1 Deck]
+Nahiri, the Lithomancer
+Black Lotus x2
+Bonesplitter
+Island x19
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Lithomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonesplitter)
+? Bot1.Battlefield.Kor Soldier Token.Power = 3
+? Bot1.Battlefield.Kor Soldier Token.Toughness = 1
+? Bot1.Battlefield.Kor Soldier Token.Colors = White
+? Bot1.Battlefield.Kor Soldier Token.Subtypes = Kor; Soldier
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Nahiri, the Lithomancer.Counters.Loyalty = 7
+Bot1.Battlefield.Kor Soldier Token#1.Power = 3
+Bot1.Battlefield.Kor Soldier Token#2.Power = 1
+Stack.Count = 0

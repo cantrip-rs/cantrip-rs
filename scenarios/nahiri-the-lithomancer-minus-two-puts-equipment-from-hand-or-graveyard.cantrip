@@ -1,0 +1,56 @@
+# Nahiri, the Lithomancer, "-2: You may put an Equipment card from your hand or graveyard onto the battlefield."
+# Bonesplitter from the graveyard on turn 5, Leonin Scimitar from the hand on turn 7; Sol Ring is no Equipment card.
+
+[Bot1 Deck]
+Nahiri, the Lithomancer
+Black Lotus x2
+Mox Jet
+Entomb
+Leonin Scimitar
+Sol Ring
+Island x2
+Bonesplitter
+Vulshok Morningstar
+Island x12
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nahiri, the Lithomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bonesplitter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: You may put)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Sol Ring)
+Bot1.Choose(Bonesplitter)
+? Bot1.Graveyard = Entomb; Black Lotus; Black Lotus
+[T7 Bot1.Main1]
+Bot1.Battlefield.Nahiri, the Lithomancer.Activate(Ability: You may put)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Leonin Scimitar)
+
+[Expect]
+Bot1.Battlefield.Nahiri, the Lithomancer.Counters.Loyalty = 3
+Bot1.Battlefield = Bonesplitter; Kor Soldier Token; Kor Soldier Token; Leonin Scimitar; Mox Jet; Nahiri, the Lithomancer
+Stack.Count = 0
