@@ -1,0 +1,89 @@
+# After Isengard Unleashed ({2}{R}{R}{R}), Bot1's Lightning Bolt deals 9 to Bot2, though a Healing Salve had been cast to
+# prevent 3 of it; Shock deals 6 to Bot2's Shield Sphere (0/6), and a Bolt at Bot1 itself deals 3. Bot2's own Bolt is not
+# tripled. On turn 3 a Bolt deals 3.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lotus Petal
+Isengard Unleashed
+Lightning Bolt
+Lightning Bolt
+Shock
+Lightning Bolt
+Lotus Petal
+Lotus Petal
+Lotus Petal
+Forest x20
+
+[Bot2 Deck]
+Shield Sphere
+Mox Pearl
+Mox Ruby
+Healing Salve
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Isengard Unleashed.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shield Sphere = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 14
+[T5 Bot1.Main1]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 8
+Turn = 5
