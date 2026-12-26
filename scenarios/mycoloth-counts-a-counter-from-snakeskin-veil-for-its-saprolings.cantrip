@@ -1,0 +1,37 @@
+# Mycoloth devours Ornithopter and enters with two counters; Snakeskin Veil puts a third on it. At the beginning of Bot1's upkeep on turn 3
+# it creates a Saproling for each +1/+1 counter, wherever it came from (its ruling, 2008-10-01): three.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Snakeskin Veil
+Mycoloth
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mycoloth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Mycoloth)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mycoloth.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#3.Power = 1
+Bot1.Battlefield.Saproling Token#4 = (absent)

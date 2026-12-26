@@ -1,0 +1,44 @@
+# Mycoloth devour 2 (CR 702.82a), declined: Bot1 sacrifices no creature, so Mycoloth enters as a 4/4 with no counters. Its upkeep
+# trigger creates zero Saprolings at Bot1's T5 upkeep: no Saproling token is on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Mycoloth
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mycoloth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mycoloth.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mycoloth.Power = 4
+Bot1.Battlefield.Saproling Token = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1
