@@ -1,0 +1,6 @@
+{
+  "name": "Decoction Module",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a creature you control enters, you get {E} (an energy counter).\n{4}, {T}: Return target creature you control to its owner's hand."
+}
