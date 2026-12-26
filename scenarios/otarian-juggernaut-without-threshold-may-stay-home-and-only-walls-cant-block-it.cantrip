@@ -1,0 +1,66 @@
+# Without threshold Otarian Juggernaut needn't attack: on turn 3 Bot1 declares no attackers. On turn 5 it attacks as a 2/3: Bot2's
+# Wall of Wood can't block it, which is printed and needs no threshold, but Memnite can.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Sol Ring
+Sol Ring
+Otarian Juggernaut
+Island x2
+Island x30
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Memnite
+Island x4
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Otarian Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack()
+[T3 Bot1.Main2]
+? Turn = 3
+? Bot1.Battlefield.Otarian Juggernaut.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Attack(Otarian Juggernaut > Bot2)
+! Bot2.Block(Wall of Wood > Otarian Juggernaut)
+Bot2.Block(Memnite > Otarian Juggernaut)
+[T5 Bot1.Main2]
+? Turn = 5
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Otarian Juggernaut.Damage = 1
+Bot1.Battlefield.Otarian Juggernaut.Power = 2
+Bot2.Graveyard = Memnite
