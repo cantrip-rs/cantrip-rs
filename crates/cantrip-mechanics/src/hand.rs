@@ -74,6 +74,18 @@ pub fn first_target_discards_a_card_you_choose(g: &mut dyn Game, item: &StackIte
     Ok(())
 }
 
+/// "Has one or fewer cards in hand" (CR 402.1). Bandit's Talent, Shrieking Affliction and Davriel, Rogue Shadowmage print it.
+pub fn has_one_or_fewer_cards(q: &dyn Query, player: PlayerId) -> bool {
+    q.state().zone(Zone::hand(player)).len() <= 1
+}
+
+/// "At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand" (CR 603.4): the player whose upkeep it
+/// is, checked as the step begins and again as the ability resolves. Bandit's Talent, Shrieking Affliction and Davriel, Rogue
+/// Shadowmage print it.
+pub fn active_player_has_one_or_fewer_cards(q: &dyn Query, _: &Asker) -> bool {
+    has_one_or_fewer_cards(q, q.state().turn.active)
+}
+
 /// `choose_from_revealed_hand_of_kind`, then the cards chosen are exiled (CR 701.13), together: "Target opponent reveals their hand.
 /// You choose [a card of `kind`] from it. Exile that card." Nothing is exiled when nothing was chosen. Cruelclaw's Heist,
 /// Intimidation Tactics and Biting-Palm Ninja print it. The cards exiled.

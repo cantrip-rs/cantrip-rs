@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::hand::{active_player_has_one_or_fewer_cards, has_one_or_fewer_cards};
 use cantrip_mechanics::triggers::{self, THIS_ENTERS};
 use cantrip_mechanics::{class, discard_two_unless_discarding};
 use cantrip_oracle as oracle;
@@ -20,17 +21,6 @@ fn opponents_upkeep_at_level_two(q: &dyn Query, me: &Asker, event: &Event) -> Op
 /// "At the beginning of your draw step", once the Class is level 3 (CR 717.2a).
 fn your_draw_step_at_level_three(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     if class::level(q, me.source) >= 3 { triggers::your_draw_step(q, me, event) } else { None }
-}
-
-/// "Has one or fewer cards in hand."
-fn has_one_or_fewer_cards(q: &dyn Query, player: PlayerId) -> bool {
-    q.state().zone(Zone::hand(player)).len() <= 1
-}
-
-/// "If that player has one or fewer cards in hand" (CR 603.4): the player whose upkeep it is, checked as the step
-/// begins and again as the ability resolves.
-fn active_player_has_one_or_fewer_cards(q: &dyn Query, _: &Asker) -> bool {
-    has_one_or_fewer_cards(q, q.state().turn.active)
 }
 
 /// "They lose 2 life."
