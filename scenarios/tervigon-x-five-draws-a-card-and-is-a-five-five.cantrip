@@ -1,0 +1,47 @@
+# Tervigon with X = 5 ({X}{1}{G}, seven mana: Sol Ring for two, four Moxen, and a Forest for G). Ravenous: it enters with five +1/+1
+# counters (base 0/0), so it is a 5/5, and its "if X is 5 or more" draw trigger draws a card (hand 0 to 1). Bot1 draws none on turn 1.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Tervigon
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Tervigon.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Tervigon.Power = 5
+Bot1.Battlefield.Tervigon.Toughness = 5
+Bot1.Battlefield.Tervigon.Counters.PlusOnePlusOne = 5
+Bot1.Hand.Count = 1

@@ -1,0 +1,48 @@
+# Tervigon with X = 2 (cost {2}{1}{G}, a 2/2 trample) is cast on turn 1 with four moxes. On turn 3 it attacks, Bot2 has no creature,
+# and its 2 combat damage to Bot2 (20 to 18) makes two 1/1 green Tyranid tokens: "that many" is the damage dealt.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Tervigon
+Forest
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tervigon.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tervigon > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Tervigon.Power = 2
+Bot1.Battlefield.Tyranid Token#1.Power = 1
+Bot1.Battlefield.Tyranid Token#2.Power = 1
+Bot1.Battlefield.Tyranid Token#3 = (absent)
