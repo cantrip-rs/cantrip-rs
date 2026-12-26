@@ -1,0 +1,43 @@
+# Bucknard's Everfull Purse, turn 1 with a roll of 2: two Treasure tokens under Bot1, then Bot2 gains control of the Purse.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Bucknard's Everfull Purse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bucknard's Everfull Purse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bucknard's Everfull Purse.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d4: 2
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot2.Battlefield = Bucknard's Everfull Purse
+Stack.Count = 0
