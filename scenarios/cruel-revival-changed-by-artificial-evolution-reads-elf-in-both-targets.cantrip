@@ -1,0 +1,67 @@
+# Artificial Evolution changes both "Zombie"s in Cruel Revival's text to "Elf" while it is on the stack (CR 612.2). Its
+# targets were Llanowar Elves ("non-Zombie creature") and the Gravecrawler card ("Zombie card"); neither is legal any more,
+# so the Elves live and Gravecrawler stays in the graveyard (CR 608.2b).
+
+[Bot1 Deck]
+Swamp
+Gravecrawler
+Black Lotus
+Cruel Revival
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Purge
+Plains
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Purge.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cruel Revival.Cast
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot1.Graveyard.Gravecrawler)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Cruel Revival)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Cruel Revival; Artificial Evolution; Black Lotus; Gravecrawler

@@ -1,0 +1,42 @@
+# Cruel Revival destroys Bot2's Memnite without a second target: the destroyed creature goes to its owner's graveyard and is not put into
+# a hand (CR 701.8a, 400.3). Bot1 pays {4}{B} with a Black Lotus (BBB) and two Islands.
+
+[Bot1 Deck]
+Black Lotus
+Cruel Revival
+Island x8
+
+[Bot2 Deck]
+Mox Jet
+Memnite
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cruel Revival.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Life = 20

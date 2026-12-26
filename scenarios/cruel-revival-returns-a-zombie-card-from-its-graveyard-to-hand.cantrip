@@ -1,0 +1,61 @@
+# Cruel Revival's second target is a Zombie card in its controller's graveyard: Bot1's Gravecrawler died to Purge on T2, and Cruel Revival
+# destroys Bot2's Memnite (a non-Zombie) and returns the Gravecrawler card to Bot1's hand (CR 701.19c, 400.3). Bot1 then casts it from
+# hand on T5, so it is a card in hand, not on the battlefield, after the spell resolves.
+
+[Bot1 Deck]
+Swamp
+Gravecrawler
+Black Lotus
+Cruel Revival
+Island x8
+
+[Bot2 Deck]
+Mox Pearl
+Purge
+Plains
+Memnite
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Purge.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cruel Revival.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Graveyard.Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Gravecrawler.Power = 2
+Bot1.Life = 20
