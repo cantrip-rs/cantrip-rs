@@ -1,0 +1,43 @@
+# Protection of the Hekma prevents 1 of the damage from a source an opponent controls: Bot2's Lightning Bolt aimed at Bot1
+# deals 3, 1 is prevented, so Bot1 goes from 20 to 18. Life 18 pins the amount exactly (preventing 0 gives 17, 2 gives 19).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Protection of the Hekma
+Plains
+Mountain
+Lightning Bolt
+Plains x30
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Protection of the Hekma.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Plains; Plains; Protection of the Hekma
