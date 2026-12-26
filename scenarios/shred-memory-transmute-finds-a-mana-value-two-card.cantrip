@@ -1,0 +1,50 @@
+# Shred Memory's transmute {1}{B}{B} (CR 702.53a). With {W}{R}{B} in the pool, three mana but one {B} short, it is refused; on turn
+# 3 two Mox Jet cards and Mox Pearl pay it exactly, and the pool ends empty. Shred Memory has mana value 2: the search refuses
+# Llanowar Elves (mana value 1) and Mirran Crusader (mana value 3) and finds Counterspell, and both cards are revealed.
+
+[Bot1 Deck]
+Shred Memory
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Jet
+Island
+Island
+Island
+Llanowar Elves
+Mirran Crusader
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Shred Memory.Activate(Ability: Transmute; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shred Memory.Activate(Ability: Transmute)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Llanowar Elves)
+! Bot1.Search(Mirran Crusader)
+Bot1.Search(Counterspell)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Counterspell
+Bot1.Graveyard = Shred Memory
+Bot1.Revealed = Shred Memory; Counterspell

@@ -1,0 +1,55 @@
+# Shred Memory's "Exile up to four target cards from a single graveyard" (CR 115.1, 701.13): Bot2 accepts Perplex's discard
+# question, so Perplex does not counter Bot2's Memnite, which resolves, and seven cards (Island, Swamp, Mountain, Forest, Plains,
+# Mox Pearl, Mox Jet) fill Bot2's graveyard. On Bot1's next turn Shred Memory exiles four of them by name; three remain.
+
+[Bot1 Deck]
+Perplex
+Shred Memory
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Swamp
+Mountain
+Forest
+Plains
+Mox Pearl
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Perplex.Cast(Stack.Memnite)
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shred Memory.Cast
+Bot1.Target(Bot2.Graveyard.Island; Bot2.Graveyard.Swamp; Bot2.Graveyard.Mountain; Bot2.Graveyard.Forest)
+Bot2.Pass
+Bot1.Pass
+
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard = Shred Memory; Perplex
+Bot2.Battlefield.Count = 1
