@@ -1,0 +1,85 @@
+# With two Lightning Bolts and Memnite in the graveyard, Past in Flames ({3}{R}) lets a Bolt be cast from there for {R}. A
+# Shock that arrives later the same turn has no flashback, and neither has Memnite. On turn 3 the second Bolt has lost it.
+# Past in Flames's own flashback {4}{R} gives it back, to the Shock too.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Shock
+Past in Flames
+Mox Ruby
+Lotus Petal
+Memnite
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Mana = {R}
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Past in Flames.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+! Bot1.Graveyard.Shock.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Past in Flames.Cast(Ability: Flashback)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 10
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 7
+Exile = Lightning Bolt; Lightning Bolt; Past in Flames; Shock
