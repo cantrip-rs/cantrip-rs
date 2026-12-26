@@ -1,0 +1,39 @@
+# Grafted Exoskeleton's controller sacrifices the permanent, and can't sacrifice what another player controls (CR 701.21a).
+# Bot2 takes the equipped Memnite with Act of Treason, then destroys the Exoskeleton: the Memnite stays, and attacks Bot1 as a
+# 1/1.
+
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+Grafted Exoskeleton
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Act of Treason
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Grafted Exoskeleton.Cast
+Bot1.Battlefield.Grafted Exoskeleton.Activate(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Grafted Exoskeleton)
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Life = 19
+Bot1.Poison = 0

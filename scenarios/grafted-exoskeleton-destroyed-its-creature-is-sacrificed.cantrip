@@ -1,0 +1,33 @@
+# Grafted Exoskeleton: "whenever this Equipment becomes unattached" includes leaving the battlefield (CR 603.10c). Bot2
+# destroys it with Disenchant, and Bot1 sacrifices the Memnite it was attached to; the other Memnite stays.
+
+[Bot1 Deck]
+Black Lotus x2
+Memnite x2
+Grafted Exoskeleton
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Grafted Exoskeleton.Cast
+Bot1.Battlefield.Grafted Exoskeleton.Activate(Bot1.Battlefield.Memnite#1)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite#1.Power = 3
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Grafted Exoskeleton)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite; Grafted Exoskeleton; Black Lotus; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
