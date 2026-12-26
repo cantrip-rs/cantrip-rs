@@ -3144,6 +3144,11 @@ pub enum LastingRuleKind {
     /// rule's "you"), not a planeswalker they control or a battle they protect. A creature that can't attack that player may
     /// attack anything else, or nothing, as with `EffectKind::MustAttackAt`, which says it of one creature. Taunt.
     MustAttackYou,
+    /// "Attacks [this permanent] if able" (CR 508.1d): one requirement for each such effect, obeyed only by attacking the permanent
+    /// whose ability made the rule, not its controller or another of their permanents. A creature that can't attack it - it has left
+    /// the battlefield, or its controller is not one the creature may attack - may attack anything else, or nothing. As
+    /// `EffectKind::MustAttackAt`, which says it of one creature. Gideon Jura.
+    MustAttackThis,
     /// "Blocks [this turn] if able" (CR 509.1c): one requirement for each such effect on each creature the rule takes in that may
     /// block something as blockers are declared, obeyed by any block it makes. `EffectKind::MustBlock` says it of one creature. A
     /// rule of the game about an open set, so it reaches creatures that arrive later (CR 611.2c). Brutal Hordechief.

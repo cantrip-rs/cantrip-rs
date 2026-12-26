@@ -4439,7 +4439,8 @@ one `RequiredAttack` per source in the question's `AttackRules` - each instance 
 of the creature and gives it no ability (CR 613.11, `CardDef::attack_requirements`, read by `static_rules::attack_requirements`
 only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature), two for each player who goaded the creature (attack; attack
 a player other than that one, CR 701.15b-d - goad is an effect, read from the effects, so losing abilities keeps it), and one
-per "attacks [that player or permanent] if able" (`EffectKind::MustAttackAt`: Ursine Monstrosity's player this combat,
+per "attacks [that player or permanent] if able" (`LastingRuleKind::MustAttackThis`, a rule about all of a player's creatures:
+Gideon Jura; `EffectKind::MustAttackAt`: Ursine Monstrosity's player this combat,
 `Duration::EndOfCombat`; Gideon, Battle-Forged's planeswalker during the creature's controller's next turn,
 `Duration::DuringControllersNextTurn`, in force only during the first turn its controller then begins after both the effect
 and their gaining the creature (`controlled_since`) -
