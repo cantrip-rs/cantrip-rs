@@ -1,0 +1,6 @@
+{
+  "name": "Hush",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all enchantments.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

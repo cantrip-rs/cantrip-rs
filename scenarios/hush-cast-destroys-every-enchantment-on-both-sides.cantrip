@@ -1,0 +1,46 @@
+# Hush {3}{G}: "Destroy all enchantments." Fastbond on each side is destroyed. On turn three Forest, Mox Emerald and Mox Pearl are tapped into the pool, and the cast is refused (Mana: short) before Mox Sapphire is cast; then Mox Sapphire pays the fourth mana and Hush resolves. The Moxen (artifacts) and the Forest stay.
+
+[Bot1 Deck]
+Forest
+Fastbond
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Hush
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Island x5
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Hush.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hush.Cast
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Hush; Fastbond
+Bot2.Graveyard = Fastbond
+Bot1.Hand.Count = 2

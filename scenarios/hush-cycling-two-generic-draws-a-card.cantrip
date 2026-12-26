@@ -1,0 +1,31 @@
+# Hush cycling {2}: Forest alone is refused (Mana: short); Forest and Mox Pearl pay exactly {2}. Hush goes to the graveyard with no enchantment destroyed, and one card is drawn. The card is in the graveyard while the ability waits on the stack: the discard is a cost (CR 702.29a).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Hush
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Hush.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hush.Activate(Ability: Cycling)
+? Stack.Count = 1
+? Bot1.Graveyard = Hush
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Hush
+Bot1.Battlefield = Forest; Mox Pearl
+Bot1.Hand.Count = 5
