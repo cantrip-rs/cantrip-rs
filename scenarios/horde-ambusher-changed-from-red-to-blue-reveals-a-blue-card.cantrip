@@ -1,0 +1,40 @@
+# Sleight of Mind changes red to blue in the face-down Horde Ambusher's text (CR 612.1): with two red cards and
+# Counterspell in hand, only Counterspell pays its morph cost.
+
+[Bot1 Deck]
+Black Lotus
+Horde Ambusher
+Lightning Bolt
+Shock
+Counterspell
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Horde Ambusher.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+! Bot1.Choose(Shock)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Counterspell)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Horde Ambusher.FaceDown = (absent)
+Bot1.Hand = Counterspell; Lightning Bolt; Shock

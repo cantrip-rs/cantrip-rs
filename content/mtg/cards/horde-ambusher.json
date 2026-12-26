@@ -1,0 +1,8 @@
+{
+  "name": "Horde Ambusher",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Berserker",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature blocks, it deals 1 damage to you.\nMorph—Reveal a red card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature can't block this turn."
+}
