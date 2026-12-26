@@ -1,0 +1,67 @@
+# Scarlet Witch, Chaotic Avenger: "Whenever Scarlet Witch deals combat damage to a player, look at the top two cards of your
+# library, then exile them face down. Then you may cast a Hero or noncreature spell from among cards exiled with Scarlet Witch
+# without paying its mana cost." On turn 3 Hill Giant and Forest are exiled: neither is a Hero or noncreature spell, a land
+# being no spell. On turn 5 Amateur Hero and Lightning Bolt are: Bot1 casts the Hero, a creature. On turn 7 Bot1 casts the Bolt
+# exiled two turns before.
+
+[Bot1 Deck]
+Scarlet Witch, Chaotic Avenger
+Black Lotus
+Mox Ruby
+Island x5
+Hill Giant
+Forest
+Island
+Amateur Hero
+Lightning Bolt
+Island
+Swamp
+Mountain
+Island x4
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scarlet Witch, Chaotic Avenger.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Scarlet Witch, Chaotic Avenger > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Exile.FaceDown = Forest; Hill Giant
+? Bot1.Sees.Bot1.FaceDownExile = Forest; Hill Giant
+? Bot2.Sees.Bot1.FaceDownExile =
+! Bot1.Exile.Hill Giant.Cast
+! Bot1.Exile.Forest.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Scarlet Witch, Chaotic Avenger > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Amateur Hero)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Exile.FaceDown = Forest; Hill Giant; Lightning Bolt
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Scarlet Witch, Chaotic Avenger > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 8
+Exile.Count = 4
+Exile.FaceDown = Forest; Hill Giant; Mountain; Swamp
+Bot1.Graveyard = Lightning Bolt; Black Lotus

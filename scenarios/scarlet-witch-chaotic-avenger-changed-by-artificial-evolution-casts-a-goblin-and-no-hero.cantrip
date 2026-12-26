@@ -1,0 +1,59 @@
+# Scarlet Witch, Chaotic Avenger with Artificial Evolution changing Hero to Goblin in her text (CR 612.1): "you may cast a
+# Goblin or noncreature spell". On turn 3 Amateur Hero and Goblin Piker are exiled and Bot1 casts neither ("may"). On turn 5
+# she exiles two Islands; Amateur Hero may not be chosen, Goblin Piker may, though exiled two turns before.
+
+[Bot1 Deck]
+Scarlet Witch, Chaotic Avenger
+Artificial Evolution
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Island x3
+Amateur Hero
+Goblin Piker
+Swamp
+Island x9
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scarlet Witch, Chaotic Avenger.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Scarlet Witch, Chaotic Avenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Hero)
+Bot1.Modes(Goblin)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Scarlet Witch, Chaotic Avenger > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Amateur Hero)
+Bot1.Choose()
+? Stack.Count = 0
+? Exile.FaceDown = Amateur Hero; Goblin Piker
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Scarlet Witch, Chaotic Avenger > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Amateur Hero)
+Bot1.Choose(Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 14
+Bot1.Battlefield.Scarlet Witch, Chaotic Avenger.Keywords = Flying
+Exile.FaceDown = Amateur Hero; Island; Island
+Bot1.Battlefield.Goblin Piker.Power = 2
