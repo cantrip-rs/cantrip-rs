@@ -1,0 +1,70 @@
+# Shieldwall (Sacrifice this creature: creatures you control with counters gain hexproof and indestructible until end of turn).
+# Tyrant Guard X = 1 enters with one counter and is sacrificed as the cost. Termagant Swarm X = 1 is a 1/1 with a counter, so it gains
+# hexproof: on turn 7 Bot2's Lightning Bolt, cast with Mox Ruby's mana, cannot target it. Bot1 has no other creature to gain.
+
+[Bot1 Deck]
+Forest x3
+Sol Ring
+Termagant Swarm
+Tyrant Guard
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Termagant Swarm.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Tyrant Guard.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Tyrant Guard.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Termagant Swarm)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Tyrant Guard
+Bot1.Battlefield.Tyrant Guard = (absent)
+Bot1.Battlefield.Termagant Swarm.Power = 1
+Bot1.Battlefield.Termagant Swarm.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tyranid Token = (absent)
