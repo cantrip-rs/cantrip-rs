@@ -1,0 +1,77 @@
+# Bot1 has two Birds from Battle Screech and a Clue; Bot2 has two Birds of its own and a nontoken Memnite. Parallel
+# Evolution ({3}{G}{G}) gives each player a copy of each of their creature tokens: four Birds each, no second Clue and no
+# second Memnite. The flashback {4}{G}{G}{G} doubles them again.
+
+[Variant]
+Bot1: hand 12; maximum 20
+Bot2: hand 9; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Battle Screech
+Parallel Evolution
+Thraben Inspector
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Battle Screech
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Battle Screech.Cast
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Battle Screech.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Parallel Evolution.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Black Lotus; Thraben Inspector; Clue Token; Bird Token; Bird Token; Bird Token; Bird Token
+? Bot2.Battlefield = Memnite; Bird Token; Bird Token; Bird Token; Bird Token
+? Bot2.Battlefield.Bird Token#4.Keywords = Flying
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Graveyard.Parallel Evolution.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot2.Battlefield.Count = 9
+Exile = Parallel Evolution
