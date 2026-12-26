@@ -1,0 +1,6 @@
+{
+  "name": "Chill of Foreboding",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Each player mills five cards.\nFlashback {7}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
