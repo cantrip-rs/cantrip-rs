@@ -1,0 +1,8 @@
+{
+  "name": "Bog Badger",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Badger",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Kicker {B} (You may pay an additional {B} as you cast this spell.)\nWhen this creature enters, if it was kicked, creatures you control gain menace until end of turn. (A creature with menace can't be blocked except by two or more creatures.)"
+}
