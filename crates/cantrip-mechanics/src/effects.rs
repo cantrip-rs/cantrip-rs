@@ -3244,6 +3244,16 @@ pub fn put_loyalty_counter_on_this(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "Put a loyalty counter on [this planeswalker] for each creature [`player`] controls" (CR 122.1, 306.5b, 608.2h): the creatures are
+/// counted as the ability resolves and the counters go on together, none if there are none. A planeswalker that has left gets
+/// nothing. Huatli, Radiant Champion (you) and Gideon, Champion of Justice (target opponent) print it.
+pub fn loyalty_counter_on_this_for_each_creature_controlled_by(g: &mut dyn Game, item: &StackItem, player: PlayerId) {
+    let creatures = crate::creatures_you_control(g, player) as i32;
+    if creatures > 0 && crate::targets::permanent(g, item.object) {
+        g.add_counters(item.object, CounterKind::Loyalty, creatures);
+    }
+}
+
 /// "Add one mana of any color" (CR 106.1b, 605.1b): the color is chosen by the ability's controller as it resolves; an ability
 /// that adds mana and is not a mana ability goes on the stack. Lotus Cobra, The Legend of Roku and Outcaster Trailblazer print it.
 pub fn add_one_mana_of_any_color(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -7016,6 +7026,20 @@ pub fn control_target_player_next_turn(g: &mut dyn Game, item: &StackItem) -> Re
 pub fn draw_a_card_for_each_artifact_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let count = crate::artifacts_you_control(g, item.controller) as u32;
     g.draw(item.controller, count);
+    Ok(())
+}
+
+/// "Draw a card for each green creature you control" (CR 121.1, 608.2h): counted as the ability resolves, its own source among
+/// them if that is a green creature still there; "green" is read through the words of its text (CR 612.2). Regal Force and
+/// Freyalise, Llanowar's Fury print it.
+pub fn draw_a_card_for_each_green_creature_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let green = g.words(item.object).color(Color::Green);
+    let count = g
+        .permanents_of(item.controller)
+        .into_iter()
+        .filter(|&id| g.chars(id).is(CardType::Creature) && g.chars(id).colors.has(green))
+        .count();
+    g.draw(item.controller, count as u32);
     Ok(())
 }
 
