@@ -1,0 +1,44 @@
+# Annihilate: "It can't be regenerated" (CR 701.19c). Bot2 answers with Welding Jar, which gives Memnite a regeneration
+# shield; Memnite is destroyed all the same, and Bot1 draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Annihilate
+Swamp x2
+Island x20
+
+[Bot2 Deck]
+Welding Jar
+Memnite
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Annihilate.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite; Welding Jar
+Bot1.Hand.Count = 5

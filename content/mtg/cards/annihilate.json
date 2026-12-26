@@ -1,0 +1,6 @@
+{
+  "name": "Annihilate",
+  "manaCost": "{3}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target nonblack creature. It can't be regenerated.\nDraw a card."
+}
