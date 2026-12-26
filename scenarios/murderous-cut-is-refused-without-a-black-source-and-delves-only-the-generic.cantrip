@@ -1,0 +1,56 @@
+# Murderous Cut: "Delve" pays only generic mana (CR 702.66a). With ten cards in Bot1's graveyard and only an Island (blue mana) in
+# play, Murderous Cut is refused for its {B}; a delved card cannot pay it. Once a Swamp is played the same cast is accepted: four
+# delved cards pay the {4} and the Swamp pays the {B}. Bot2's Llanowar Elves is destroyed.
+
+[Bot1 Deck]
+Island
+Swamp
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Murderous Cut
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Murderous Cut.Cast(Llanowar Elves; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murderous Cut.Cast(Llanowar Elves; Delve: 4)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Llanowar Elves
+? Exile.Count = 4
+
+[Expect]
+Bot1.Battlefield = Island; Swamp
+Bot2.Battlefield = Forest
+Bot2.Graveyard = Llanowar Elves
+Exile.Count = 4

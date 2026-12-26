@@ -1,0 +1,57 @@
+# Murderous Cut: "Destroy target creature." (CR 701.8a) is not limited to an opponent's creature. Bot1's own Bog Rats (1/1) is
+# the target; Bot2's Llanowar Elves is a legal target too and survives. Four cards are delved for the {4} and the Swamp pays the {B}.
+
+[Bot1 Deck]
+Swamp
+Bog Rats
+Black Lotus
+Thought Scour
+Thought Scour
+Thought Scour
+Murderous Cut
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murderous Cut.Cast(Bog Rats; Delve: 4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Swamp
+? Exile.Count = 4
+
+[Expect]
+Bot1.Battlefield = Swamp
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot1.Graveyard.Count = 8
+Exile.Count = 4
