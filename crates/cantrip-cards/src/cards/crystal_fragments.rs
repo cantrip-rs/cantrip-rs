@@ -1,15 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::{attached_object, equip};
 use cantrip_mechanics::statics::plus_pt;
-use cantrip_mechanics::{effects, exile_and_return_transformed, prevention};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed_under_its_owners_control, prevention};
 use cantrip_oracle as oracle;
-
-/// "{5}{W}{W}: Exile this Equipment, then return it to the battlefield transformed under its owner's control" (CR 712.11a):
-/// nothing happens if it has left the battlefield already (CR 400.7).
-fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
-}
 
 /// Damage of any kind to the creatures the effect's controller controls (CR 615.1, 120.1): it is read as the damage would be
 /// dealt, so a creature that arrives later in the turn is covered and one that has changed hands is not.
@@ -48,7 +41,7 @@ pub static BACK: CardDef = CardDef {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         equip(mana("{1}"), "Equip {1}"),
-        ability(cost("{5}{W}{W}"), transform, "{5}{W}{W}: Exile this Equipment, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.")
+        ability(cost("{5}{W}{W}"), exile_this_then_return_it_transformed_under_its_owners_control, "{5}{W}{W}: Exile this Equipment, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.")
             .sorcery_speed(),
     ],
     statics: &[static_ability(Layer::PtModify, attached_object, plus_pt::<1, 1>, "Equipped creature gets +1/+1.")],

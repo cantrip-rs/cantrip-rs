@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{choose, copy, delayed, exile_and_return_transformed, exile_and_return_under, library, targets};
+use cantrip_mechanics::{choose, copy, delayed, exile_this_then_return_it_transformed_under_its_owners_control, exile_and_return_under, library, targets};
 use cantrip_oracle as oracle;
 
 /// "Mill five cards. Put up to one enchantment card milled this way into your hand" (CR 701.17, 701.17c): the enchantment cards
@@ -8,13 +8,6 @@ use cantrip_oracle as oracle;
 fn mill_five(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     library::mill_then_may_take_into_hand(g, item.controller, item.object, 5, "enchantment", |c| c.is(CardType::Enchantment))?;
     Ok(())
-}
-
-/// "Exile Terra, then return it to the battlefield transformed under its owner's control" (CR 712.11a): the new object is Esper
-/// Terra, a Saga that enters with a lore counter (CR 715.3a). Nothing returns if Terra has left the battlefield already (CR 400.7).
-fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
 }
 
 /// "Target nonlegendary enchantment you control" (CR 115.1, 205.4a), judged now: Esper Terra herself is legendary.
@@ -75,7 +68,7 @@ pub static CARD: CardDef = CardDef {
         triggered(THIS_ENTERS, mill_five, "When Terra enters, mill five cards. Put up to one enchantment card milled this way into your hand."),
         ability(
             cost("{4}{R}{G}").and(TAP),
-            transform,
+            exile_this_then_return_it_transformed_under_its_owners_control,
             "Trance \u{2014} {4}{R}{G}, {T}: Exile Terra, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.",
         )
         .sorcery_speed(),

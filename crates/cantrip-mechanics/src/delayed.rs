@@ -479,6 +479,19 @@ pub fn return_carried_under_your_control(g: &mut dyn Game, item: &StackItem) -> 
     Ok(())
 }
 
+/// "Return it to the battlefield transformed under [its owner's / your] control at the beginning of the next end step" (CR 712.11a,
+/// 110.2a, 603.7c): the cards the delayed ability carries (`at_next_end_step_about_what_it_became`), each if it is still the card it
+/// was, with its back face up, under its owner's control when `OWNERS` and otherwise under this ability's controller's. A card with
+/// no back face stays where it is (CR 712.11a). Biolume Egg (its owner's) and Loyal Cathar (yours) print it.
+pub fn return_carried_transformed<const OWNERS: bool>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards: Vec<ObjectId> = g.event_objects(item).iter().copied().filter(|&card| is_live(g, card)).collect();
+    for card in cards {
+        let controller = if OWNERS { g.obj(card).owner } else { item.controller };
+        g.put_onto_battlefield_transformed(card, controller, false)?;
+    }
+    Ok(())
+}
+
 /// "Return it to your hand": the delayed ability's subject, if it is still the object it was on the battlefield (CR 603.7c,
 /// 400.7); it goes to its owner's hand (CR 400.3), and `return_to_hand` leaves an object that has changed zones alone.
 /// Anzrag's Rampage prints it at the next end step. As "return it to its owner's hand" of any trigger's subject, Cowardice prints

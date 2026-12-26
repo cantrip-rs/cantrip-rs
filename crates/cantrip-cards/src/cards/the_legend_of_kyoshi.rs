@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{earthbend, exile_and_return_transformed, greatest_power, statics, targets};
+use cantrip_mechanics::{earthbend, exile_this_then_return_it_transformed, greatest_power, statics, targets};
 use cantrip_oracle as oracle;
 
 /// I: "Draw cards equal to the greatest power among creatures you control" (CR 208.1, 121.1): counted as the chapter resolves; with
@@ -21,12 +21,6 @@ fn chapter_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let island = g.words(item.object).subtype(Subtype::Island);
     g.add_effect(item.object, land, EffectKind::AddSubtype(island), Duration::Indefinite);
     Ok(())
-}
-
-/// III: "Exile this Saga, then return it to the battlefield transformed under your control": the ability's controller's, who need not own
-/// it (CR 712.11a).
-fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    exile_and_return_transformed(g, item.object, item.controller)
 }
 
 // --- Avatar Kyoshi ----------------------------------------------------------------------------------------------
@@ -60,7 +54,7 @@ pub static CARD: CardDef = CardDef {
         chapter(1, chapter_one, "I \u{2014} Draw cards equal to the greatest power among creatures you control."),
         chapter(2, chapter_two, "II \u{2014} Earthbend X, where X is the number of cards in your hand. That land becomes an Island in addition to its other types.")
             .targets(&[earthbend::TARGET]),
-        chapter(3, chapter_three, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
+        chapter(3, exile_this_then_return_it_transformed, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
     ],
     delayed: &[earthbend::RETURN],
     back: Some(&BACK),

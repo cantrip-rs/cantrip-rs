@@ -1,14 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::library::exile_up_to_four_named_from_graveyard_hand_and_library;
 use cantrip_mechanics::triggers::DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT;
-use cantrip_mechanics::{effects, exile_and_return_transformed, firebending, select, targets};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed, firebending, select, targets};
 use cantrip_oracle as oracle;
-
-/// III: "Exile this Saga, then return it to the battlefield transformed under your control": the ability's controller's,
-/// who need not own it (CR 712.11a: a Saga returned transformed is Fire Lord Sozin).
-fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    exile_and_return_transformed(g, item.object, item.controller)
-}
 
 // --- Fire Lord Sozin ---------------------------------------------------------------------------------------------
 
@@ -46,7 +40,7 @@ pub static CARD: CardDef = CardDef {
         chapter(1, effects::destroy_all_creatures, "I \u{2014} Destroy all creatures."),
         chapter(2, exile_up_to_four_named_from_graveyard_hand_and_library, "II \u{2014} Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. Then that player shuffles.")
             .targets(&[targets::OPPONENT]),
-        chapter(3, chapter_three, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
+        chapter(3, exile_this_then_return_it_transformed, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
     ],
     back: Some(&BACK),
     ..oracle::THE_RISE_OF_SOZIN

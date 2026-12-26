@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::statics::{have_flying, itself_during_your_turn, other_of_subtype_you_control};
-use cantrip_mechanics::{effects, exile_and_return_transformed, exile_and_return_under, lands, targets, tokens};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed_under_its_owners_control, exile_and_return_under, lands, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Other Knights you control" (CR 613.1f), "during your turn" (CR 102.1): `other_of_subtype_you_control` for Knights, only
@@ -14,13 +14,6 @@ fn other_knights_during_your_turn(q: &dyn LayerQuery, source: ObjectId, affected
 fn enters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &tokens::KNIGHT_2_2_WHITE, 1)?;
     Ok(())
-}
-
-/// "{4}{W}{W}, {T}: Exile Dion, then return it to the battlefield transformed under its owner's control." (CR 712.11a):
-/// nothing happens if it has left the battlefield already (CR 400.7).
-fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
 }
 
 /// I, II \u{2014} Wings of Light: "Put a +1/+1 counter on each other creature you control. Those creatures gain flying until end
@@ -62,7 +55,7 @@ pub static BACK: CardDef = CardDef {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(cantrip_mechanics::triggers::THIS_ENTERS, enters, "When Dion enters, create a 2/2 white Knight creature token."),
-        ability(cost("{4}{W}{W}").and(TAP), transform, "{4}{W}{W}, {T}: Exile Dion, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.")
+        ability(cost("{4}{W}{W}").and(TAP), exile_this_then_return_it_transformed_under_its_owners_control, "{4}{W}{W}, {T}: Exile Dion, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.")
             .sorcery_speed(),
     ],
     statics: &[

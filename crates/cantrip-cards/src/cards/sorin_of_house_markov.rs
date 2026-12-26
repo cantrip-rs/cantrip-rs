@@ -1,13 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{damage_target, effects, exile_and_return_transformed, extort, history, lands, targets, tokens, triggers};
+use cantrip_mechanics::{damage_target, effects, exile_this_then_return_it_transformed_under_its_owners_control, extort, history, lands, targets, tokens, triggers};
 use cantrip_oracle as oracle;
-
-/// "Exile Sorin, then return him to the battlefield transformed under his owner's control." (CR 712.11a): nothing if he has left
-/// the battlefield since the trigger (CR 400.7).
-fn transform_into_the_back(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
-}
 
 /// "\u{2212}1: Sorin deals damage equal to the amount of life you gained this turn to any target." The amount is read as the
 /// ability resolves (CR 608.2h), with nothing taken off for life lost in the turn (the rulings).
@@ -56,7 +49,7 @@ pub static CARD: CardDef = CardDef {
         // Every main phase of the turn but the first is a postcombat main phase (CR 505.1a), and each of them sets this off.
         triggered(
             triggers::EACH_OF_YOUR_POSTCOMBAT_MAIN_PHASES,
-            transform_into_the_back,
+            exile_this_then_return_it_transformed_under_its_owners_control,
             "At the beginning of each of your postcombat main phases, if you gained 3 or more life this turn, exile Sorin, then return him to the battlefield transformed under his owner's control.",
         )
         .condition(history::you_gained_three_or_more_life_this_turn),

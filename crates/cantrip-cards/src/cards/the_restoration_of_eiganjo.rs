@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, exile_and_return_transformed, lands, library, select, targets, tokens, triggers};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed, lands, library, select, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever this creature attacks or blocks, create a 1/1 colorless Spirit creature token." (CR 111.1).
@@ -54,11 +54,6 @@ fn ii_discard_card_when_do(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
-/// "III — Exile this Saga, then return it to the battlefield transformed under your control." (CR 712.11a).
-fn iii_exile_saga_return_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    exile_and_return_transformed(g, item.object, item.controller)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(
@@ -73,7 +68,7 @@ pub static CARD: CardDef = CardDef {
         ),
         chapter(
             3,
-            iii_exile_saga_return_battlefield,
+            exile_this_then_return_it_transformed,
             "III — Exile this Saga, then return it to the battlefield transformed under your control.",
         ),
     ],

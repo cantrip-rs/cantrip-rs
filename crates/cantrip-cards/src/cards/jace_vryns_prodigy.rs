@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{discard_chosen, effects, exile_and_return_transformed, targets};
+use cantrip_mechanics::{discard_chosen, effects, exile_this_then_return_it_transformed_under_its_owners_control, targets};
 use cantrip_oracle as oracle;
 
 /// "{T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, then return him
@@ -8,8 +8,7 @@ fn loot(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.draw(item.controller, 1);
     discard_chosen(g, item.controller, item.object, 1)?;
     if g.state().zone(Zone::graveyard(item.controller)).len() >= 5 {
-        let owner = g.obj(item.object).owner;
-        exile_and_return_transformed(g, item.object, owner)?;
+        exile_this_then_return_it_transformed_under_its_owners_control(g, item)?;
     }
     Ok(())
 }

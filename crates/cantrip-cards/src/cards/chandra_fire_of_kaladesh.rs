@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{damage_target, effects, exile_and_return_transformed, history, targets, tokens, triggers};
+use cantrip_mechanics::{damage_target, effects, exile_this_then_return_it_transformed_under_its_owners_control, history, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "{T}: Chandra deals 1 damage to target player or planeswalker. If Chandra has dealt 3 or more damage this turn, exile her, then
@@ -9,8 +9,7 @@ fn ping_then_spark(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     damage_target(g, item, 0, 1);
     let dealt: u32 = g.history().damage_dealt().filter(|d| d.source == item.object).map(|d| d.amount).sum();
     if dealt >= 3 {
-        let owner = g.obj(item.object).owner;
-        exile_and_return_transformed(g, item.object, owner)?;
+        exile_this_then_return_it_transformed_under_its_owners_control(g, item)?;
     }
     Ok(())
 }

@@ -1,13 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::YOU_CAST_A_SPELL;
-use cantrip_mechanics::{effects, exile_and_return_transformed, tokens};
+use cantrip_mechanics::{effects, exile_this_then_return_it_transformed, tokens};
 use cantrip_oracle as oracle;
-
-/// III: "Exile this Saga, then return it to the battlefield transformed under your control": the ability's controller's, who
-/// need not own it (CR 712.11a). A Saga that is not a double-faced card, a copy of one, stays in exile (the ruling).
-fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    exile_and_return_transformed(g, item.object, item.controller)
-}
 
 // --- Avatar Kuruk ----------------------------------------------------------------------------------------------------
 
@@ -32,7 +26,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, effects::scry_then_draw::<2>, "I \u{2014} Scry 2, then draw a card."),
         chapter(2, effects::scry_then_draw::<2>, "II \u{2014} Scry 2, then draw a card."),
-        chapter(3, chapter_three, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
+        chapter(3, exile_this_then_return_it_transformed, "III \u{2014} Exile this Saga, then return it to the battlefield transformed under your control."),
     ],
     back: Some(&BACK),
     ..oracle::THE_LEGEND_OF_KURUK

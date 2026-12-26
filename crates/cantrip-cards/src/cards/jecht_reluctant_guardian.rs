@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{each_opponent_sacrifices, effects, exile_and_return_transformed, triggers};
+use cantrip_mechanics::{each_opponent_sacrifices, effects, exile_this_then_return_it_transformed_under_its_owners_control, triggers};
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new("ExileAndReturn", "exile Jecht, then return him to the battlefield transformed?", "He returns as Braska's Final Aeon", "Exile and transform", "Don't");
@@ -10,8 +10,7 @@ fn exile_and_return(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
         return Ok(());
     }
-    let owner = g.obj(item.object).owner;
-    exile_and_return_transformed(g, item.object, owner)
+    exile_this_then_return_it_transformed_under_its_owners_control(g, item)
 }
 
 // --- Braska's Final Aeon -----------------------------------------------------------------------------------------

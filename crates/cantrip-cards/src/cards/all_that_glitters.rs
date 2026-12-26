@@ -1,26 +1,9 @@
 use cantrip_api::*;
-use cantrip_mechanics::{attach::attached_object, targets};
+use cantrip_mechanics::{attach::attached_object, statics, targets};
 use cantrip_oracle as oracle;
-
-/// "+1/+1 for each artifact and/or enchantment you control" (layer 7c): "you" is the Aura's controller (CR 109.5),
-/// wherever the enchanted creature is, and a permanent that is both counts once. The Aura counts itself.
-fn apply(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let state = view.state();
-    let you = state.obj(source).controller;
-    let n = state
-        .battlefield()
-        .iter()
-        .filter(|&&id| {
-            let c = view.chars(id);
-            state.obj(id).controller == you && (c.is(CardType::Artifact) || c.is(CardType::Enchantment))
-        })
-        .count() as i32;
-    chars.power = chars.power.map(|v| v + n);
-    chars.toughness = chars.toughness.map(|v| v + n);
-}
 
 pub static CARD: CardDef = CardDef {
     enchant: Some(targets::CREATURE),
-    statics: &[static_ability(Layer::PtModify, attached_object, apply, "Enchanted creature gets +1/+1 for each artifact and/or enchantment you control.")],
+    statics: &[static_ability(Layer::PtModify, attached_object, statics::plus_one_plus_one_per_artifact_and_or_enchantment_you_control, "Enchanted creature gets +1/+1 for each artifact and/or enchantment you control.")],
     ..oracle::ALL_THAT_GLITTERS
 };
