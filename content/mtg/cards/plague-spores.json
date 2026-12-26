@@ -1,0 +1,6 @@
+{
+  "name": "Plague Spores",
+  "manaCost": "{4}{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target nonblack creature and target land. They can't be regenerated."
+}

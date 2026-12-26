@@ -1,0 +1,55 @@
+# Plague Spores with one Dryad Arbor, a green creature land, as both targets (CR 115.3). Sleight of Mind changes "nonblack"
+# to "nongreen", so the Arbor is no longer a legal creature target, but it is still a legal land target: it is destroyed, and
+# Death Ward's regeneration shield doesn't save it (CR 608.2b, 701.19c).
+
+[Bot1 Deck]
+Black Lotus x2
+Plague Spores
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Dryad Arbor
+Mox Pearl
+Death Ward
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plague Spores.Cast
+Bot1.Target(Bot2.Battlefield.Dryad Arbor)
+Bot1.Target(Bot2.Battlefield.Dryad Arbor)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Plague Spores)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Death Ward.Cast(Bot2.Battlefield.Dryad Arbor)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Pearl
+Bot2.Graveyard = Dryad Arbor; Death Ward
