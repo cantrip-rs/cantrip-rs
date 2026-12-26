@@ -1,0 +1,36 @@
+# -3 gives Bot1's Memnite +2/+2 until end of turn, not Bot2's, nor the Ornithopter Bot1 casts afterwards (CR 611.2c).
+
+[Bot1 Deck]
+Black Lotus x2
+Ajani, Wise Counselor
+Memnite
+Ornithopter
+Plains x42
+
+[Bot2 Deck]
+Memnite
+Island x46
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Wise Counselor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Wise Counselor.Activate(Ability: get +2/+2)
+[T3 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.End]
+? Bot1.Battlefield.Ajani, Wise Counselor.Counters.Loyalty = 2
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1

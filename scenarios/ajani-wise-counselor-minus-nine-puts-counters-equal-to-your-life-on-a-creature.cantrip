@@ -1,0 +1,40 @@
+# -9 is refused at 7 loyalty. On turn 5, at 22 life after two +2s with one creature, it puts 22 +1/+1 counters on
+# Memnite; they stay the same when Shock takes 2 life; no loyalty is left on Ajani (CR 608.2h; the card's ruling).
+
+[Bot1 Deck]
+Black Lotus x2
+Ajani, Wise Counselor
+Memnite
+Plains x43
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x45
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Wise Counselor.Cast
+Bot1.Battlefield.Ajani, Wise Counselor.Activate(Ability: 1 life for each creature)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ajani, Wise Counselor.Activate(Bot1.Battlefield.Memnite; Ability: your life total; Cost: short)
+Bot1.Battlefield.Ajani, Wise Counselor.Activate(Ability: 1 life for each creature)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani, Wise Counselor.Activate(Bot1.Battlefield.Memnite; Ability: your life total)
+[T6 Bot2.Main1]
+? Bot1.Life = 22
+? Bot1.Battlefield.Ajani, Wise Counselor = (absent)
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 22
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 22
+Bot1.Battlefield.Memnite.Power = 23
