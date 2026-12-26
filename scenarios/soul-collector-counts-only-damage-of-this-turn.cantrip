@@ -1,0 +1,68 @@
+# Soul Collector deals 3 damage to Giant Spider, a 2/4, on turn 4, and the Spider lives. Killed on turn 5 by Murder it
+# does not return: the damage was dealt last turn. The Collector flies: Memnite can't block it.
+
+[Bot1 Deck]
+Black Lotus
+Soul Collector
+Mox Jet
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Shock
+Swamp
+Murder
+Murder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Giant Spider
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Soul Collector.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Spider.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.Soul Collector.Power = 3
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Giant Spider > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Soul Collector > Giant Spider)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot2.Battlefield.Giant Spider.Damage = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Giant Spider)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Soul Collector > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Soul Collector)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Giant Spider = (absent)
+Bot2.Graveyard = Giant Spider; Black Lotus

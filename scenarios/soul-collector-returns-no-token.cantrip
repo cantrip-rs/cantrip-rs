@@ -1,0 +1,50 @@
+# A Goblin token Soul Collector killed is no card and has ceased to exist when the ability resolves (CR 704.5d): nothing
+# returns.
+
+[Bot1 Deck]
+Black Lotus
+Soul Collector
+Mox Jet
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Shock
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Soul Collector.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.Soul Collector.Power = 3
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Token#1 > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Soul Collector > Goblin Token#1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Goblin Token = (absent)
+Bot2.Battlefield = Goblin Token
+Bot2.Graveyard = Dragon Fodder; Black Lotus
