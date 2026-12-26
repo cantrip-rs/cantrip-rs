@@ -435,6 +435,7 @@ mod tests {
             "Supreme Exemplar | Champion an Elemental | rules text",
             "Sycorax Commander | When this creature enters, each opponent faces a villainous choice | rules text",
             "Tataru Taru | Scions' Secretary | label",
+            "Tervigon | Spawn Termagants | label",
             "Test of Identity | \u{2022} I Am Klingon | label",
             "The Unbeatable Squirrel Girl | Do You Like Squirrels? | label",
             "The Unbeatable Squirrel Girl | I LOVE Squirrels! | label",

@@ -1,0 +1,38 @@
+# Tervigon with X = 2 attacks Bot2's Narset, Parter of Veils (loyalty 5) and deals 2 combat damage to her. That is not damage to a player,
+# so Spawn Termagants does not trigger: no token, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Tervigon
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Narset, Parter of Veils
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tervigon.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tervigon > Bot2.Battlefield.Narset, Parter of Veils)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Tyranid Token = (absent)
+Bot2.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 3
+Bot2.Life = 20

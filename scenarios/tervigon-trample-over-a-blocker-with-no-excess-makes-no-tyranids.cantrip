@@ -1,0 +1,49 @@
+# Tervigon with X = 2 (2/2 trample) attacks on turn 3. Bot2 blocks with a 0/2 Ornithopter: trample assigns lethal damage (2) to the
+# Ornithopter and no damage reaches Bot2, so Spawn Termagants does not fire: no tokens, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Tervigon
+Forest
+Swamp x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tervigon.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tervigon > Bot2)
+Bot2.Block(Ornithopter > Tervigon)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Tyranid Token = (absent)
+Bot1.Battlefield.Tervigon.Power = 2
