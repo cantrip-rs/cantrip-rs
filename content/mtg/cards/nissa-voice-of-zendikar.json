@@ -1,0 +1,7 @@
+{
+  "name": "Nissa, Voice of Zendikar",
+  "manaCost": "{1}{G}{G}",
+  "type": "Legendary Planeswalker — Nissa",
+  "loyalty": 3,
+  "oracleText": "+1: Create a 0/1 green Plant creature token.\n−2: Put a +1/+1 counter on each creature you control.\n−7: You gain X life and draw X cards, where X is the number of lands you control."
+}

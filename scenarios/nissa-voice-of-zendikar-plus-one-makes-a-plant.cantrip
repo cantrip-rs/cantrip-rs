@@ -1,0 +1,27 @@
+# +1: a 0/1 green Plant creature token.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Nissa, Voice of Zendikar
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Nissa, Voice of Zendikar.Cast(Ability: Without paying)
+Bot1.Battlefield.Nissa, Voice of Zendikar.Activate(Ability: Create a 0/1)
+
+[Expect]
+Bot1.Battlefield.Nissa, Voice of Zendikar.Counters.Loyalty = 4
+Bot1.Battlefield.Plant Token.Power = 0
+Bot1.Battlefield.Plant Token.Toughness = 1
+Bot1.Battlefield.Plant Token.Colors = Green
+Bot1.Battlefield.Plant Token.Subtypes = Plant
+Bot1.Battlefield.Plant Token#2 = (absent)
