@@ -1,0 +1,100 @@
+# Skittering Crustacean ({2}{U}, 2/3; monstrosity {6}{U}). Turn 1: Mox Sapphire stays in hand, so no blue source is on the battlefield, and the
+# cast is refused with three non-blue mana (Mox Emerald, Mox Pearl, Mox Jet): a colour refusal. Turn 3: Mox Sapphire is cast and the cast is paid
+# exactly with its blue, Mox Emerald and Mox Pearl; Mox Jet pays Sol Ring (drawn on turn 3), so the pool is empty. Turn 5: Sol Ring #2 (drawn
+# on turn 5) is cast with Mox Sapphire's blue, so the Sapphire is tapped and no blue source is untapped. Seven non-blue mana (Emerald, Pearl,
+# Jet, Ruby, Plains and Sol Ring #1's two) is then refused for monstrosity: a colour refusal. Turn 7: Sapphire, Emerald, Pearl, Jet, Ruby and Sol
+# Ring #1 pay exactly seven, the pool is empty, and the Crustacean becomes monstrous with hexproof.
+# A mutant asking for {B} instead of {U} would accept the turn-5 pool (Mox Jet supplies the black), so this scenario kills it.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Skittering Crustacean
+Sol Ring
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Skittering Crustacean.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skittering Crustacean.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+! Bot1.Battlefield.Skittering Crustacean.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Skittering Crustacean.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skittering Crustacean.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Skittering Crustacean.Power = 6
+Bot1.Battlefield.Skittering Crustacean.Toughness = 7
+Bot1.Battlefield.Skittering Crustacean.Monstrous = true
+Bot1.Battlefield.Skittering Crustacean.Keywords = Hexproof
+Bot1.Mana =

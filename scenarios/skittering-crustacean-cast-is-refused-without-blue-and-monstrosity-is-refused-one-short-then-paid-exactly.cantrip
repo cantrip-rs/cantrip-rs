@@ -1,0 +1,78 @@
+# Skittering Crustacean ({2}{U}, 2/3): on turn 1 Bot1 plays a Plains and has only Mox Emerald and Mox Pearl in the pool (green and white, no blue),
+# which is refused for the cast. Mox Sapphire's blue is then added and the cast is paid exactly with three. On turn 3 monstrosity ({6}{U}) is
+# refused with six sources (one short, the Island is not yet played), then the Island is played and the cost is paid exactly with seven. The
+# Crustacean is monstrous with hexproof, so Bot2's Lightning Bolt is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Skittering Crustacean
+Plains
+Mox Jet
+Mox Ruby
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Skittering Crustacean.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skittering Crustacean.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skittering Crustacean.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Skittering Crustacean.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Skittering Crustacean.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Skittering Crustacean.Monstrous = true
+? Bot1.Battlefield.Skittering Crustacean.Keywords = Hexproof
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Skittering Crustacean)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skittering Crustacean.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Skittering Crustacean.Power = 6
+Bot1.Battlefield.Skittering Crustacean.Toughness = 7
+Bot1.Battlefield.Skittering Crustacean.Keywords = Hexproof
+Bot2.Life = 20
+Bot1.Mana =
