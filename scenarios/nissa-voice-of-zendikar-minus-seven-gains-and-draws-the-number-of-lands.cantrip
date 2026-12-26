@@ -1,0 +1,34 @@
+# Doubling Season lets Nissa enter with 6 loyalty and the +1 of turn 1 makes it 7. Turn 3: Bot1 controls two lands, so the -7 gains 2 life
+# and draws two cards. Bot2's land doesn't count.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Nissa, Voice of Zendikar
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Nissa, Voice of Zendikar.Cast(Ability: Without paying)
+Bot1.Battlefield.Nissa, Voice of Zendikar.Activate(Ability: Create a 0/1)
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Nissa, Voice of Zendikar.Activate(Ability: You gain X life)
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Nissa, Voice of Zendikar = (absent)
