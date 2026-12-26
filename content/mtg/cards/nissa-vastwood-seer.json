@@ -1,0 +1,17 @@
+{
+  "name": "Nissa, Vastwood Seer",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Elf Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When Nissa enters, you may search your library for a basic Forest card, reveal it, put it into your hand, then shuffle.\nWhenever a land you control enters, if you control seven or more lands, exile Nissa, then return her to the battlefield transformed under her owner's control.",
+  "backFace": {
+    "name": "Nissa, Sage Animist",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Legendary Planeswalker — Nissa",
+    "loyalty": 3,
+    "oracleText": "+1: Reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put it into your hand.\n−2: Create Ashaya, the Awoken World, a legendary 4/4 green Elemental creature token.\n−7: Untap up to six target lands. They become 6/6 Elemental creatures. They're still lands."
+  }
+}

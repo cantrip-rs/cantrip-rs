@@ -1,0 +1,39 @@
+# Turn 3: Nissa, Worldwaker (Doubling Season let her enter with 6 loyalty, and her +1 made it 7) finds six basic lands. With six lands
+# Nissa, Vastwood Seer stays (CR 603.4). The seventh, played, exiles her and returns her as Nissa, Sage Animist, whose 3 loyalty is doubled
+# to 6.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Nissa, Worldwaker
+Nissa, Vastwood Seer
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Nissa, Worldwaker.Cast(Ability: Without paying)
+Bot1.Hand.Nissa, Vastwood Seer.Cast(Ability: Without paying)
+Bot1.Decline
+Bot1.Battlefield.Nissa, Worldwaker.Activate(Ability: Untap up to four)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nissa, Worldwaker.Activate(Ability: Search your library)
+Bot1.Search(Swamp; Swamp; Swamp; Swamp; Swamp; Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swamp#6.Power = 4
+? Bot1.Battlefield.Nissa, Vastwood Seer.Power = 2
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Bot1.Battlefield.Nissa, Vastwood Seer = (absent)
+Bot1.Battlefield.Nissa, Sage Animist.Counters.Loyalty = 6
+Bot1.Battlefield.Nissa, Sage Animist.Types = Planeswalker
