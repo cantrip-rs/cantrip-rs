@@ -1,0 +1,70 @@
+# "+2: Put two +1/+1 counters on up to one target creature." "−9: Creatures you control get +4/+4 and gain trample until end of turn."
+# Two copies of Teyo, Lightshield Expert add one loyalty counter each: refused at 8, used at exactly 9. Ornithopter, cast after it
+# resolved, gets nothing, nor do Bot2's creatures; Memnite is 3/3 again on turn 6.
+
+[Bot1 Deck]
+Ornithopter
+Black Lotus
+Black Lotus
+Vivien of the Arkbow
+Memnite
+Black Lotus
+Teyo, Lightshield Expert
+Black Lotus
+Teyo, Lightshield Expert
+Forest
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien of the Arkbow.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Vivien of the Arkbow.Activate(Bot1.Battlefield.Memnite; Ability: two +1/+1 counters)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vivien of the Arkbow.Counters.Loyalty = 7
+? Bot1.Battlefield.Memnite.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vivien of the Arkbow)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vivien of the Arkbow.Counters.Loyalty = 8
+! Bot1.Battlefield.Vivien of the Arkbow.Activate(Ability: +4/+4; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Vivien of the Arkbow)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vivien of the Arkbow.Counters.Loyalty = 9
+Bot1.Battlefield.Vivien of the Arkbow.Activate(Ability: +4/+4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vivien of the Arkbow = (absent)
+? Bot1.Battlefield.Memnite.Power = 7
+? Bot1.Battlefield.Memnite.Toughness = 7
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot1.Battlefield.Teyo, Lightshield Expert.Power = 5
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)

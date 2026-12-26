@@ -1,0 +1,55 @@
+# If either target is illegal as the −3 resolves, no damage is dealt: Bot2 returns Steel Leaf Champion to hand in response, and Hill Giant
+# has no damage.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Black Lotus
+Vivien of the Arkbow
+Steel Leaf Champion
+Island x14
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Mox Sapphire
+Unsummon
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Steel Leaf Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien of the Arkbow.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vivien of the Arkbow.Activate(Ability: deals damage)
+Bot1.Target(Bot1.Battlefield.Steel Leaf Champion)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Steel Leaf Champion)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Steel Leaf Champion = (absent)
+
+[Expect]
+Bot1.Battlefield.Vivien of the Arkbow.Counters.Loyalty = 2
+Bot2.Battlefield.Hill Giant.Damage = 0
