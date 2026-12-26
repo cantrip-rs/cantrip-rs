@@ -1,0 +1,7 @@
+{
+  "name": "Jiang Yanggu, Wildcrafter",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Planeswalker — Yanggu",
+  "loyalty": 3,
+  "oracleText": "Each creature you control with a +1/+1 counter on it has \"{T}: Add one mana of any color.\"\n−1: Put a +1/+1 counter on target creature."
+}

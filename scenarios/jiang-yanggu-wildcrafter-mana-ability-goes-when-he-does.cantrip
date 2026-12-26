@@ -1,0 +1,29 @@
+# Jiang Yanggu, Wildcrafter destroyed by Hero's Downfall on turn 2: on turn 3 the Memnite still has its counter and cannot tap for mana.
+
+[Bot1 Deck]
+Black Lotus
+Jiang Yanggu, Wildcrafter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hero's Downfall
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jiang Yanggu, Wildcrafter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Jiang Yanggu, Wildcrafter.Activate(Memnite; Ability: Put a +1/+1 counter)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Hero's Downfall.Cast(Jiang Yanggu, Wildcrafter)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Memnite.Activate(Color: Red)
+
+[Expect]
+Bot1.Battlefield = Memnite
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
