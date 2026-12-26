@@ -1,0 +1,71 @@
+# Ashcloud Phoenix, a 4/1 flier, dies to Lightning Bolt and returns to the battlefield face down under Bot1's control
+# (CR 708.3): a plain 2/2 nobody cast face down, untapped. On turn 3 its morph cost {4}{R}{R} turns it up (the ruling)
+# and it deals 2 damage to each player, Bot1 too.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Ashcloud Phoenix
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashcloud Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashcloud Phoenix.Power = 4
+? Bot1.Battlefield.Ashcloud Phoenix.Toughness = 1
+? Bot1.Battlefield.Ashcloud Phoenix.Keywords = Flying; Morph
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ashcloud Phoenix)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ashcloud Phoenix; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Black Lotus
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..FaceDownName = Ashcloud Phoenix
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Tapped = false
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Battlefield.Ashcloud Phoenix.Power = 4
+Bot1.Battlefield.Ashcloud Phoenix.Damage = 0
