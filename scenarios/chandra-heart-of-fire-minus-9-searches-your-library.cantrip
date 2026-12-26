@@ -25,7 +25,7 @@ Bot2.Choose(Ob Nixilis, Unshackled)
 Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Ability: Without paying)
 Bot1.Hand.Chandra, Heart of Fire.Cast(Ability: Without paying)
 Bot1.Battlefield.Chandra, Heart of Fire.Activate(Ability: Search your graveyard)
-Bot1.Choose(Shock)
+Bot1.Search(Shock)
 Bot1.Pass
 Bot2.Pass
 
