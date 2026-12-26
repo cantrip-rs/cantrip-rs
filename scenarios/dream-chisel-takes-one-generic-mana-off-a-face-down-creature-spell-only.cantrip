@@ -1,0 +1,45 @@
+# Dream Chisel: "Face-down creature spells you cast cost {1} less to cast" (CR 601.2f). With two mana from Sol Ring Bot1 casts
+# Spined Basher face down and the pool is empty. A face-up creature spell, Scathe Zombies, costs its full {2}{B}, which two
+# Swamps can't pay, and so does the morph cost {2}{B}, which is no cost of casting a spell (CR 702.37e).
+
+[Bot1 Deck]
+Dream Chisel
+Sol Ring
+Spined Basher
+Spined Basher
+Scathe Zombies
+Swamp x15
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Dream Chisel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Spined Basher.Cast(Ability: Morph)
+? Bot1.Mana =
+? Stack..FaceDown = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+! Bot1.Hand.Scathe Zombies.Cast(Mana: short)
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Spined Basher.Cast(Ability: Morph)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.#1.FaceDown = true
+Bot1.Battlefield.#2.FaceDown = true

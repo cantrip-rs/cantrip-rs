@@ -1,0 +1,6 @@
+{
+  "name": "Dream Chisel",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Face-down creature spells you cast cost {1} less to cast."
+}
