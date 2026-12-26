@@ -1,0 +1,60 @@
+# Waterspout Elemental: "When this creature enters, if it was kicked, return all other creatures to their owners'
+# hands and you skip your next turn." With three players Bot1 has Rograkh and the others a Memnite each; in turn 4 all
+# three go back to their owners. Bot2 and Bot3 take turns 5 and 6, Bot1's turn is skipped, they take 7 and 8, and turn
+# 9 is Bot1's.
+
+[Bot1 Deck]
+Black Lotus x2
+Waterspout Elemental
+Rograkh, Son of Rohgahh
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Bot3 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Waterspout Elemental.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Waterspout Elemental
+? Bot2.Battlefield.Count = 0
+? Bot3.Battlefield.Count = 0
+? Bot2.Hand.Count = 8
+? Bot1.Battlefield.Waterspout Elemental.Keywords = Flying
+[T5 Bot2.Main1]
+[T6 Bot3.Main1]
+[T7 Bot2.Main1]
+[T8 Bot3.Main1]
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
