@@ -1,0 +1,8 @@
+{
+  "name": "Fleecemane Lion",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Cat",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{3}{G}{W}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has hexproof and indestructible."
+}

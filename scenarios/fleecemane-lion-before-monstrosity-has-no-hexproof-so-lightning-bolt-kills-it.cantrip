@@ -1,0 +1,37 @@
+# Fleecemane Lion before any monstrosity: no hexproof or indestructible, so Bot2's Lightning Bolt may target it and kills it (3 damage to a 3/3).
+# This is the positive control for the hexproof refusal in the monstrous scenario.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Fleecemane Lion
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fleecemane Lion.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fleecemane Lion.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Fleecemane Lion)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Fleecemane Lion
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,71 @@
+# Fleecemane Lion ({G}{W}, 3/3; monstrosity {3}{G}{W}). Turn 1: Forest, Mox Jet and Sol Ring (two colourless) make three mana with no green
+# and no white, and nothing is left untapped, so the cast is refused for colour (Cost: short). Turn 3: Plains and Forest pay {G}{W} exactly and
+# the Lion is cast (pool empty). In the same turn Mox Jet, Mox Ruby, Mox Emerald and Sol Ring make five mana with no white, and that is refused
+# for monstrosity (Cost: short). Turn 5: Plains, Forest, Sol Ring and Mox Jet pay {3}{G}{W} exactly; Mox Ruby and Mox Emerald stay untapped,
+# the pool is empty, and the Lion becomes monstrous with one counter.
+
+[Bot1 Deck]
+Fleecemane Lion
+Forest
+Plains
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Fleecemane Lion.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fleecemane Lion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Fleecemane Lion.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Fleecemane Lion.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Fleecemane Lion.Power = 4
+Bot1.Battlefield.Fleecemane Lion.Toughness = 4
+Bot1.Battlefield.Fleecemane Lion.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fleecemane Lion.Monstrous = true
+Bot1.Mana =

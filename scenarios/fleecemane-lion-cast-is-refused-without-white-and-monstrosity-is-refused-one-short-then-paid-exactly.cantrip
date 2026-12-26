@@ -1,0 +1,60 @@
+# Fleecemane Lion ({G}{W}, 3/3): on turn 1 Bot1 has only Mox Emerald's green in the pool, which is refused for the cast (no white). Mox Pearl's
+# white is then added and the cast is paid exactly. On turn 3 monstrosity ({3}{G}{W}) is refused with four sources (one short), and then Forest
+# is played and the cost is paid exactly with five. The Lion becomes monstrous, a 4/4.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Fleecemane Lion
+Mox Jet
+Mox Ruby
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Fleecemane Lion.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fleecemane Lion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fleecemane Lion.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Fleecemane Lion.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Fleecemane Lion.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fleecemane Lion.Monstrous = true
+
+[Expect]
+Bot1.Battlefield.Fleecemane Lion.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fleecemane Lion.Power = 4
+Bot1.Battlefield.Fleecemane Lion.Toughness = 4
+Bot1.Mana =
