@@ -1,0 +1,37 @@
+# "When this creature becomes the target of a spell or ability, sacrifice it" (CR 603.2): Bot2's Giant Growth targets Skulking Knight
+# on turn 2. The trigger goes on the stack above the spell and sacrifices the Knight, so it goes to Bot1's graveyard with Black Lotus.
+# The Giant Growth then has no legal target and is countered on resolution, going to Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Skulking Knight
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skulking Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Skulking Knight)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Skulking Knight = (absent)
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Giant Growth
