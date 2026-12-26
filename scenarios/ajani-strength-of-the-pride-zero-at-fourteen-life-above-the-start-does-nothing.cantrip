@@ -1,0 +1,45 @@
+# 0 at 34 life, 14 above the starting total: nothing is exiled, and Ajani stays with 5 loyalty (CR 608.2c).
+
+[Life]
+Bot1: 34
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Strength of the Pride
+Memnite
+Plains x43
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Jet
+Island x44
+
+[Bot3 Deck]
+Ornithopter
+Island x46
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Strength of the Pride.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Ajani, Strength of the Pride.Activate(Ability: at least 15 life more)
+[T4 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Ajani, Strength of the Pride.Counters.Loyalty = 5
+Bot2.Battlefield.Count = 3
+Bot3.Battlefield.Count = 1

@@ -1,0 +1,33 @@
+# -2 creates a 2/2 white Cat Soldier named Ajani's Pridemate. On turn 3 the +1 gains 2 life (the token and Ajani) in one
+# event, so the token gets one +1/+1 counter (CR 111.4, 119.9; the card's ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Strength of the Pride
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Strength of the Pride.Cast
+Bot1.Battlefield.Ajani, Strength of the Pride.Activate(Ability: Create)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Ajani, Strength of the Pride.Counters.Loyalty = 3
+? Bot1.Battlefield.Ajani's Pridemate.Power = 2
+? Bot1.Battlefield.Ajani's Pridemate.Toughness = 2
+? Bot1.Battlefield.Ajani's Pridemate.Colors = White
+? Bot1.Battlefield.Ajani's Pridemate.Subtypes = Cat; Soldier
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Strength of the Pride.Activate(Ability: You gain life equal)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Ajani's Pridemate.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ajani's Pridemate.Power = 3

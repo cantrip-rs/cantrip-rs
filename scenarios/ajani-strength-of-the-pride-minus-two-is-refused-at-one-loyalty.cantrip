@@ -1,0 +1,27 @@
+# Two -2 activations take Ajani from 5 loyalty counters to 1, and the third is refused (CR 606.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Strength of the Pride
+Plains x44
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Strength of the Pride.Cast
+Bot1.Battlefield.Ajani, Strength of the Pride.Activate(Ability: Create)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Strength of the Pride.Activate(Ability: Create)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Ajani, Strength of the Pride.Activate(Ability: Create; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Ajani, Strength of the Pride.Counters.Loyalty = 1
+Bot1.Battlefield.Ajani's Pridemate#2.Power = 2
+Bot1.Battlefield.Ajani's Pridemate#3 = (absent)

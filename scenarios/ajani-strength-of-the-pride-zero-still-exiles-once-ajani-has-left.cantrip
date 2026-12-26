@@ -1,0 +1,38 @@
+# In response to the 0 Bot2 destroys Ajani with Swift End. At 35 life the ability still exiles Bot2's Memnite, and Ajani
+# stays in the graveyard (CR 113.7a, 608.2c). Murderous Rider is in exile after its Adventure.
+
+[Life]
+Bot1: 35
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani, Strength of the Pride
+Plains x44
+
+[Bot2 Deck]
+Black Lotus
+Murderous Rider
+Memnite
+Island x44
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani, Strength of the Pride.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Strength of the Pride.Activate(Ability: at least 15 life more)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murderous Rider.Cast(Ability: Swift End; Bot1.Battlefield.Ajani, Strength of the Pride)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard.Ajani, Strength of the Pride.Colors = White
+Exile = Memnite; Murderous Rider
