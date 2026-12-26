@@ -1,0 +1,35 @@
+# Crystal Ball's scry 2 puts Forest and Mountain on the bottom, so the top card afterwards is Plains.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Crystal Ball
+Island x4
+Forest
+Mountain
+Plains
+Ornithopter
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crystal Ball.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Crystal Ball.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest; Mountain)
+! Bot1.Arrange
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Library.Top = Plains
