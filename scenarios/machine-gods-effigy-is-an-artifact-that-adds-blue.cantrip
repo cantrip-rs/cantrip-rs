@@ -1,0 +1,50 @@
+# Machine God's Effigy enters as a copy of Elvish Visionary, except it's an artifact and has "{T}: Add {U}" (CR 707.9a-b):
+# no creature and no Elf, but named and green as the Visionary, and its enters ability draws a card (the ruling). It has no
+# power.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Elvish Visionary
+Machine God's Effigy
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Machine God's Effigy.Cast
+Bot1.Accept
+? Bot1.Battlefield.Elvish Visionary#2.Types = Artifact
+? Bot1.Battlefield.Elvish Visionary#2.Subtypes = (absent)
+? Bot1.Battlefield.Elvish Visionary#2.Colors = Green
+? Bot1.Battlefield.Elvish Visionary#2.Power = (absent)
+[Bot1.Main2]
+Bot1.Battlefield.Elvish Visionary#2.Activate
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 2
+Bot1.Mana = {U}
+Bot1.Battlefield.Elvish Visionary#2.ManaValue = 2
+Bot1.Battlefield.Elvish Visionary#3 = (absent)

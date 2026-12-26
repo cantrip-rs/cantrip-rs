@@ -1,0 +1,55 @@
+# Gideon, Ally of Zendikar is a creature after his +1, and Machine God's Effigy enters as a copy of him that is an
+# artifact only: it has his loyalty abilities, enters with no loyalty counters and doesn't die for having none (the
+# ruling; CR 306.5b, 704.5i). Bot1 keeps it by the legend rule and activates "0: Create a 2/2 white Knight Ally creature
+# token", once (CR 606.3).
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Gideon, Ally of Zendikar
+Machine God's Effigy
+Island x25
+
+[Bot2 Deck]
+Island x7
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Gideon, Ally of Zendikar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gideon, Ally of Zendikar.Activate(Ability: #1)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Machine God's Effigy.Cast
+Bot1.Accept
+Bot1.Choose(Bot1.Battlefield.Gideon, Ally of Zendikar#2)
+? Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.Loyalty = (absent)
+Bot1.Battlefield.Gideon, Ally of Zendikar.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gideon, Ally of Zendikar.Activate(Ability: #1)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Gideon, Ally of Zendikar.Types = Artifact
+Bot1.Battlefield.Gideon, Ally of Zendikar.Subtypes = (absent)
+Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.Loyalty = (absent)
+Bot1.Battlefield.Knight Ally Token.Power = 2
