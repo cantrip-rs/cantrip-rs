@@ -1,0 +1,52 @@
+# Hedge Troll's {W}: Regenerate this creature: Bot2's Fell destroys the 3/3 Troll on turn 8. Bot1 pays {W} from its untapped Plains in response, so the
+# shield saves it: tapped, with no damage.
+
+[Bot1 Deck]
+Hedge Troll
+Plains
+Forest x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hedge Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Hedge Troll)
+? Stack.Count = 1
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Hedge Troll.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Hedge Troll.Tapped = true
+Bot1.Battlefield.Hedge Troll.Damage = 0

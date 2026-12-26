@@ -1,0 +1,40 @@
+# Hedge Troll stays 2/2 while only Bot2 controls a Plains, and {W} cannot be paid with green and red mana. When Bot1
+# plays a Plains the Troll is 3/3.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Hedge Troll
+Plains
+Forest x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hedge Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Hedge Troll.Power = 2
+? Bot1.Battlefield.Hedge Troll.Toughness = 2
+! Bot1.Battlefield.Hedge Troll.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Hedge Troll.Power = 3
+Bot1.Battlefield.Hedge Troll.Toughness = 3
