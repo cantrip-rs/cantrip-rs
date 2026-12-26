@@ -1,0 +1,39 @@
+# Crosis's Charm's first mode returns any permanent to its owner's hand (CR 110.1): here Bot2's Forest, a land, which goes to
+# hand and not to the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Crosis's Charm
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crosis's Charm.Cast
+Bot1.Modes(Return target permanent)
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 0
+Bot2.Hand.Count = 8

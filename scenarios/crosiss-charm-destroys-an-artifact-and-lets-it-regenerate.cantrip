@@ -1,0 +1,50 @@
+# Crosis's Charm's third mode, "Destroy target artifact", says nothing about regeneration: Bot2's Forest is refused as its
+# target, and Mox Jet, with a regeneration shield from Welding Jar, regenerates and is tapped (CR 701.19a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Crosis's Charm
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Welding Jar
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Welding Jar.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crosis's Charm.Cast
+Bot1.Modes(Destroy target artifact)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Mox Jet)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Forest; Mox Jet
+Bot2.Battlefield.Mox Jet.Tapped = true
+Bot2.Graveyard = Welding Jar
