@@ -1,0 +1,40 @@
+# In Bot1's main phase the creature Bot1 takes can attack at once.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Reins of Power
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Hand.Crimson Kobolds.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reins of Power.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Crimson Kobolds; Grizzly Bears; Mox Sapphire
+? Bot2.Battlefield = Memnite
+Bot1.Attack(Grizzly Bears > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Crimson Kobolds; Grizzly Bears
+Bot1.Battlefield = Memnite; Mox Sapphire
