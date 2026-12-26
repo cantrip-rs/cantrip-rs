@@ -1,0 +1,71 @@
+# Giggling Skitterspike ({4}, 1/1 indestructible). On turn 5 Bot1 has three lands (Mountain, Forest, Plains): the cast is refused for count (four needed).
+# On turn 7 Island comes in and the cast is paid exactly with four lands. On turn 9 it attacks unblocked: its attack trigger deals 1 (its power) to Bot2,
+# and 1 combat damage follows: Bot2 goes 20 to 18.
+
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Island
+Giggling Skitterspike
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Giggling Skitterspike.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Giggling Skitterspike.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Giggling Skitterspike > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Giggling Skitterspike.Power = 1
+Bot1.Battlefield.Giggling Skitterspike.Monstrous = (absent)
+Bot1.Mana =

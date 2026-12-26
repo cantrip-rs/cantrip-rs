@@ -1,0 +1,75 @@
+# Giggling Skitterspike (1/1 indestructible) is cast on turn 7 and attacks on turn 9. Bot2 answers the attack trigger with Tragic Slip (-1/-1, no creature
+# has died this turn), paid by its Swamp. The "becomes the target of a spell" trigger deals 1 (the Skitterspike's power) to Bot2 (20 to 19), then Tragic
+# Slip makes the Skitterspike 0/0, so it dies. Its attack trigger resolves last, with last known power 0, and deals nothing: Bot2 stays at 19.
+# (A mutant that clamps a power of 0 to 1 would deal 1 more and leave Bot2 at 18.)
+
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Island
+Giggling Skitterspike
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Tragic Slip
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Giggling Skitterspike.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Giggling Skitterspike > Bot2)
+Bot1.Pass
+Bot2.Hand.Tragic Slip.Cast(Bot1.Battlefield.Giggling Skitterspike)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Graveyard = Giggling Skitterspike

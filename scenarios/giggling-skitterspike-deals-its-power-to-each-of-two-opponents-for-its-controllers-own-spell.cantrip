@@ -1,0 +1,89 @@
+# Giggling Skitterspike, three players. Its Monstrosity 5 is refused with four mana, one short, and paid with five. Bot1's
+# own Shock then targets it: "the target of a spell" is a spell of any player. The 6/6 deals 6 to Bot2 and 6 to Bot3. Walking
+# Ballista's ability targets it too, and that isn't a spell: nothing triggers.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot3: hand 1; maximum 30
+
+[Bot1 Deck]
+Giggling Skitterspike
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Jet
+Shock
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Giggling Skitterspike.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Giggling Skitterspike.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Giggling Skitterspike.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Giggling Skitterspike.Power = 6
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Giggling Skitterspike)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 14
+? Bot3.Life = 14
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Walking Ballista.Activate(Bot1.Battlefield.Giggling Skitterspike; Ability: Remove)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Turn = 1
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 14
+Bot1.Battlefield.Giggling Skitterspike.Damage = 3

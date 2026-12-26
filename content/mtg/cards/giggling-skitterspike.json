@@ -1,0 +1,11 @@
+{
+  "name": "Giggling Skitterspike",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Toy",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Indestructible\nWhenever this creature attacks, blocks, or becomes the target of a spell, it deals damage equal to its power to each opponent.\n{5}: Monstrosity 5. (If this creature isn't monstrous, put five +1/+1 counters on it and it becomes monstrous.)",
+  "keywords": [
+    "Indestructible"
+  ]
+}

@@ -1,0 +1,87 @@
+# Giggling Skitterspike, monstrosity {5}. Cast on turn 7; the monstrosity is refused the same turn with every land tapped (none untapped, five needed).
+# On turn 9 a fifth land comes in and the ability is paid exactly with five lands. It becomes 6/6 with five counters and attacks: the attack trigger deals 6
+# to Bot2 and 6 combat damage follows: Bot2 goes 20 to 8.
+
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Island
+Giggling Skitterspike
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Giggling Skitterspike.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Giggling Skitterspike.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Giggling Skitterspike.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Giggling Skitterspike > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 8
+Bot1.Battlefield.Giggling Skitterspike.Power = 6
+Bot1.Battlefield.Giggling Skitterspike.Toughness = 6
+Bot1.Battlefield.Giggling Skitterspike.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Giggling Skitterspike.Monstrous = true
+Bot1.Mana =
