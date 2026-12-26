@@ -1,0 +1,11 @@
+{
+  "name": "Quicksilver Dragon",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\n{U}: If target spell has only one target and that target is this creature, change that spell's target to another creature.\nMorph {4}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "keywords": [
+    "Flying"
+  ]
+}
