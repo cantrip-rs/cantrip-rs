@@ -1,0 +1,47 @@
+# -1 with no creature to sacrifice: Bot1 does not search or shuffle, so Forest stays on top (CR 608.2c), and he dies as his loyalty reaches 0.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk Relentless
+Island x4
+Forest
+Craw Wurm
+Island x6
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Garruk Relentless.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk Relentless.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Garruk deals 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Garruk, the Veil-Cursed.Activate(Ability: Sacrifice a creature)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Forest
+Bot1.Battlefield = Omniscience
+Bot1.Hand.Craw Wurm = (absent)
+Bot1.Library.Count = 8

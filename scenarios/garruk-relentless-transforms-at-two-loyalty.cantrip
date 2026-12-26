@@ -1,0 +1,35 @@
+# 0: Garruk deals exactly 3 damage to Ancient Crab (1/5), which survives and deals 1 back. Two loyalty counters are few enough to transform him.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk Relentless
+Island x20
+
+[Bot2 Deck]
+Ancient Crab
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ancient Crab)
+Bot1.Hand.Garruk Relentless.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk Relentless.Activate(Bot2.Battlefield.Ancient Crab; Ability: Garruk deals 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ancient Crab.Damage = 3
+Bot1.Battlefield.Garruk, the Veil-Cursed.Counters.Loyalty = 2
