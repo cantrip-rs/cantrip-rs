@@ -1,0 +1,6 @@
+{
+  "name": "Tune the Narrative",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Draw a card. You get {E}{E} (two energy counters)."
+}
