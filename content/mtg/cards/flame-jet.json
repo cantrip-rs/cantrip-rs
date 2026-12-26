@@ -1,0 +1,6 @@
+{
+  "name": "Flame Jet",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Flame Jet deals 3 damage to target player or planeswalker.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
