@@ -1,0 +1,37 @@
+# Karn's Temporal Sundering is a legendary sorcery: with no legendary creature or planeswalker it can't be cast (CR
+# 205.4e). With Rograkh it can, here with no second target ("up to one"). It is exiled and turn 2 is Bot1's.
+
+[Bot1 Deck]
+Black Lotus x2
+Rograkh, Son of Rohgahh
+Karn's Temporal Sundering
+Memnite
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Karn's Temporal Sundering.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Karn's Temporal Sundering.Cast
+Bot1.Target(Bot1)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Exile = Karn's Temporal Sundering
+? Bot1.Battlefield = Memnite; Rograkh, Son of Rohgahh
+[T2 Bot1.Main1]
+[T3 Bot2.Main1]
+
+[Expect]
+Turn = 3

@@ -1,0 +1,49 @@
+# "Target player takes an extra turn after this one. Return up to one target nonland permanent to its owner's hand."
+# In turn 4 Bot1 gives Bot3 the turn and returns Bot2's Memnite; Bot2's Swamp is a land and no target. Turn 5 is
+# Bot3's, turn 6 Bot2's.
+
+[Bot1 Deck]
+Black Lotus x2
+Rograkh, Son of Rohgahh
+Karn's Temporal Sundering
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 6
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Karn's Temporal Sundering.Cast
+Bot1.Target(Bot3)
+! Bot1.Target(Bot2.Battlefield.Swamp)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield = Swamp
+? Bot2.Hand.Count = 7
+[T5 Bot3.Main1]
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Exile = Karn's Temporal Sundering
