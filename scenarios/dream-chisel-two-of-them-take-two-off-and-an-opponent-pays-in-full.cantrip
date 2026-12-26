@@ -1,0 +1,54 @@
+# Two Dream Chisels each take {1} off (CR 601.2f): a face-down creature spell costs Bot1 one mana. "You cast": Bot2 with two
+# mana cannot cast Spined Basher face down.
+
+[Bot1 Deck]
+Dream Chisel
+Dream Chisel
+Spined Basher
+Black Lotus
+Mox Jet
+Swamp x15
+
+[Bot2 Deck]
+Spined Basher
+Sol Ring
+Mox Jet
+Swamp x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dream Chisel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dream Chisel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spined Basher.Cast(Ability: Morph)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+! Bot2.Hand.Spined Basher.Cast(Ability: Morph; Mana: short)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Spined Basher.Cast(Ability: Morph)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield..FaceDown = true
+Bot2.Battlefield..FaceDown = true
