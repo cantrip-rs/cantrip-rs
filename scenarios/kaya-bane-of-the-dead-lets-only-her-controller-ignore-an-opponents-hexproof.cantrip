@@ -1,0 +1,41 @@
+# Kaya, Bane of the Dead, with three players: Bot3 has hexproof from Leyline of Sanctity. Bot1, her controller, may target Bot3 with Shock;
+# Bot2, whose opponent Bot3 is as well, may not.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya, Bane of the Dead
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Bot3 Deck]
+Leyline of Sanctity
+Island x20
+
+[Actions]
+Bot3.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Bane of the Dead.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot3)
+[T2 Bot2.Main1]
+? Bot3.Life = 18
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Bot3)
+Bot2.Hand.Shock.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot3.Life = 18
+Bot3.Battlefield = Leyline of Sanctity

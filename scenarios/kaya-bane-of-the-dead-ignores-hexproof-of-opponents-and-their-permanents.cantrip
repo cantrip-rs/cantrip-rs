@@ -1,0 +1,57 @@
+# Kaya, Bane of the Dead: Shock may target Bot2, which has hexproof from Leyline of Sanctity, only once she is there, and her -3 exiles
+# Gladecover Scout, a creature with hexproof. Bot1's own Scout keeps its hexproof from Bot2.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya, Bane of the Dead
+Mox Ruby
+Shock
+Gladecover Scout
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Leyline of Sanctity
+Gladecover Scout
+Mox Emerald
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Bane of the Dead.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gladecover Scout.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Hand.Memnite.Cast
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gladecover Scout)
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Bane of the Dead.Activate(Bot2.Battlefield.Gladecover Scout; Ability: Exile target creature)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Gladecover Scout
+Bot1.Battlefield.Kaya, Bane of the Dead.Counters.Loyalty = 4
+Bot1.Life = 18

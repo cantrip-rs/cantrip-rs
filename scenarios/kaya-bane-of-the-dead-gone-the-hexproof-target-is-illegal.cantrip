@@ -1,0 +1,39 @@
+# The ruling for Kaya, Bane of the Dead: Bot2 answers her -3 on Gladecover Scout by destroying her, so the Scout has become an illegal target and
+# stays.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya, Bane of the Dead
+Island x20
+
+[Bot2 Deck]
+Gladecover Scout
+Mox Emerald
+Black Lotus
+Hero's Downfall
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Bane of the Dead.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Bane of the Dead.Activate(Gladecover Scout; Ability: Exile target creature)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Hero's Downfall.Cast(Kaya, Bane of the Dead)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Gladecover Scout; Memnite; Mox Emerald
+Bot1.Battlefield.Count = 0

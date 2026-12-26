@@ -1,0 +1,7 @@
+{
+  "name": "Kaya, Bane of the Dead",
+  "manaCost": "{3}{W/B}{W/B}{W/B}",
+  "type": "Legendary Planeswalker — Kaya",
+  "loyalty": 7,
+  "oracleText": "Your opponents and permanents your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.\n−3: Exile target creature."
+}
