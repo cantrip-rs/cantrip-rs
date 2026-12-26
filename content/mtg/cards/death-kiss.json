@@ -1,0 +1,8 @@
+{
+  "name": "Death Kiss",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Beholder",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Whenever a creature an opponent controls attacks one of your opponents, double its power until end of turn.\n{X}{X}{R}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, goad up to X target creatures your opponents control."
+}
