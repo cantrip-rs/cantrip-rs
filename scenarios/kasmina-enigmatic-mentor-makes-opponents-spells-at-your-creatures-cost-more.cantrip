@@ -1,0 +1,69 @@
+# Kasmina, Enigmatic Mentor: with {R} Bot2 cannot cast Shock at Bot1's Kobolds of Kher Keep or at her, but can at Bot1. With {R}{R}{R} it
+# casts Forked Bolt at both: {2} more once (the ruling). Bot1's own Shock at its Phyrexian Walker costs {R}, as does Bot2's on turn 4 at
+# Bot2's own Walker, and the ability of its Prodigal Sorcerer at her costs no mana (abilities are no spells).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Kasmina, Enigmatic Mentor
+Kobolds of Kher Keep
+Phyrexian Walker
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Forked Bolt
+Shock
+Shock
+Phyrexian Walker
+Black Lotus
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kasmina, Enigmatic Mentor.Cast
+Bot1.Hand.Kobolds of Kher Keep.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Kobolds of Kher Keep)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Shock.Cast(Kasmina, Enigmatic Mentor)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Forked Bolt.Cast
+Bot2.Divide(Kobolds of Kher Keep: 1; Kasmina, Enigmatic Mentor: 1)
+? Bot2.Mana =
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Walker)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Phyrexian Walker.Damage = 2
+[T4 Bot2.Main1]
+? Bot1.Graveyard = Shock; Kobolds of Kher Keep; Black Lotus
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Kasmina, Enigmatic Mentor)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Kasmina, Enigmatic Mentor.Counters.Loyalty = 3
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
