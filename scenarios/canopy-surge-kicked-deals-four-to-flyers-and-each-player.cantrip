@@ -1,0 +1,45 @@
+# Canopy Surge cast with its kicker {2}, four mana in all, in a three-player game. It deals 4 damage to each player and each
+# creature with flying: Bot2's and Bot3's Ornithopters 0/2 die, and Bot1's Phyrexian Walker, which doesn't fly, takes none.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire x3
+Canopy Surge
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Canopy Surge.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16
+Bot3.Life = 16
+Bot1.Battlefield.Phyrexian Walker.Damage = 0
+Bot2.Graveyard = Ornithopter
+Bot3.Graveyard = Ornithopter
