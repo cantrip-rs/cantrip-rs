@@ -1,0 +1,7 @@
+{
+  "name": "Nicol Bolas, the Deceiver",
+  "manaCost": "{5}{U}{B}{R}",
+  "type": "Legendary Planeswalker — Bolas",
+  "loyalty": 5,
+  "oracleText": "+3: Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.\n−3: Destroy target creature. Draw a card.\n−11: Nicol Bolas deals 7 damage to each opponent. You draw seven cards."
+}
