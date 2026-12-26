@@ -1,0 +1,62 @@
+# Spiked Pit Trap ({1} artifact, flash; {5}, {T}, Sacrifice this artifact: Choose target creature, then roll a d20. 1—9 | This artifact deals 5 damage to that creature.
+# 10—20 | ... Create a Treasure token.): Bot1 casts the trap on turn 1 with Mox Sapphire, then on turn 3 pays {5} with Black Lotus (3) and two moxen (2).
+# Natural 20, the top of the band: Bot2's Grizzly Bears takes 5 and dies, and Bot1 creates a Treasure token.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Spiked Pit Trap
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Island x6
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spiked Pit Trap.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Spiked Pit Trap.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Mox Jet; Treasure Token
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Graveyard = Spiked Pit Trap; Black Lotus
+Stack.Count = 0

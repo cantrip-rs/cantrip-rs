@@ -1,0 +1,74 @@
+# Spiked Pit Trap, natural 9: the trap deals 5 damage to the target creature. Bot2's Wall of Stone (8 toughness) survives with 5 damage,
+# so a 4-damage mutant is caught. No Treasure is created.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Spiked Pit Trap
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Mountain
+Mountain
+Wall of Stone
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spiked Pit Trap.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Spiked Pit Trap.Activate(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DiceRolled = d20: 9
+Bot2.Battlefield.Wall of Stone.Damage = 5
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Mox Jet
+Bot1.Graveyard = Spiked Pit Trap; Black Lotus
+Stack.Count = 0
