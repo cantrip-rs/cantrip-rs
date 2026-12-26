@@ -1,0 +1,31 @@
+# Extract Power: Bot2 has no library, so it has no top card and only Bot1's Hill Giant is exiled (CR 609.3). Bot1 doesn't
+# cast it at once; in its end step it can't, a creature spell keeping its timing (CR 601.3).
+
+[Bot1 Deck]
+Extract Power
+Black Lotus
+Black Lotus
+Island x4
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Plains x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Extract Power.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Exile.FaceDown = Hill Giant
+[T1 Bot1.End]
+! Bot1.Exile.Hill Giant.Cast
+
+[Expect]
+Turn = 1
+Bot1.Sees.Bot1.FaceDownExile = Hill Giant
+Result = InProgress
