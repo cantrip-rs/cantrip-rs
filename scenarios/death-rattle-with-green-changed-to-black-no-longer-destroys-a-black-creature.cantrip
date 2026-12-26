@@ -1,0 +1,46 @@
+# "Nongreen" names a color word (CR 612.2): Sleight of Mind changes the green of Death Rattle on the stack to black, so its target, Bot2's
+# black Bog Rats, is no longer a nonblack creature and the spell does nothing (CR 608.2b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Thought Scour
+Thought Scour
+Death Rattle
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Rattle.Cast(Bog Rats; Delve: 5)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Death Rattle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Black)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Death Rattle; Sleight of Mind; Thought Scour
+
+[Expect]
+Bot2.Battlefield = Swamp; Bog Rats
+Stack.Count = 0
