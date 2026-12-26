@@ -1,0 +1,48 @@
+# Animate Artifact, an Aura with "enchant artifact", enchants Bot1's Sol Ring. As a copy of it Mirrormade enters attached to
+# an artifact Bot1 chooses, untargeted (CR 303.4f; the ruling), the same Sol Ring here. An enchantment that is no artifact
+# can't be chosen.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Animate Artifact
+Sol Ring
+Mirrormade
+Elvish Visionary
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Animate Artifact.Cast(Bot1.Battlefield.Sol Ring)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Mirrormade.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Animate Artifact)
+! Bot1.Target(Bot1.Battlefield.Animate Artifact)
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Animate Artifact#1.AttachedTo = Sol Ring
+Bot1.Battlefield.Animate Artifact#2.AttachedTo = Sol Ring

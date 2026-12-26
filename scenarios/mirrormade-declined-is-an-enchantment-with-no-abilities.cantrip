@@ -1,0 +1,30 @@
+# "You may": declined with a Sol Ring there, Mirrormade enters as itself, a blue enchantment, and stays (the ruling).
+
+[Bot1 Deck]
+Gleemox x4
+Sol Ring
+Mirrormade
+Island x1
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Mirrormade.Cast
+Bot1.Decline
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Mirrormade.Types = Enchantment
+Bot1.Battlefield.Mirrormade.Colors = Blue

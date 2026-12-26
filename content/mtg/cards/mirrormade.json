@@ -1,0 +1,6 @@
+{
+  "name": "Mirrormade",
+  "manaCost": "{1}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "You may have this enchantment enter as a copy of any artifact or enchantment on the battlefield."
+}
