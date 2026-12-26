@@ -1,0 +1,41 @@
+# Saving Grasp, "target creature you own": Bot2 takes Bot1's Memnite with Control Magic on turn 2. On turn 3 Bot1 targets it, since it still
+# owns it, and it goes to Bot1's hand (CR 108.3, its ruling of 2011-01-22). Control Magic goes to its owner's graveyard.
+
+[Bot1 Deck]
+Saving Grasp
+Memnite
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Saving Grasp.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Saving Grasp
+Bot2.Battlefield = Mox Sapphire
+Bot2.Graveyard = Control Magic; Black Lotus
+Bot1.Hand.Count = 6
