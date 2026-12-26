@@ -1,0 +1,47 @@
+# Coffin Purge, cast from hand on turn 3 (exiling one of the three Islands Dream Twist milled), is flashed back on turn 5 for exactly {B}:
+# Mox Jet is the only source tapped. A second Island is exiled and Coffin Purge is then exiled too, leaving one Island in Bot2's graveyard.
+
+[Bot1 Deck]
+Coffin Purge
+Dream Twist
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dream Twist.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coffin Purge.Cast(Bot2.Graveyard.Island)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Coffin Purge.Cast(Bot2.Graveyard.Island; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 1
+? Exile.Count = 3
+? Bot1.Graveyard.Count = 1
+
+[Expect]
+Bot2.Graveyard = Island
+Exile = Island; Island; Coffin Purge
+Bot1.Graveyard = Dream Twist
