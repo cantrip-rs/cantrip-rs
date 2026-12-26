@@ -1,0 +1,42 @@
+# "−1: Reveal cards from the top of your library until you reveal a creature card." Island, Mox Pearl and Grizzly Bears are revealed: Grizzly
+# Bears go to hand, the others to the bottom of the library. On turn 3 no creature card is left: the whole library is revealed, no
+# card goes to hand and all of it stays in the library.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Vivien, Nature's Avenger
+Island
+Island
+Island
+Island
+Mox Pearl
+Grizzly Bears
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vivien, Nature's Avenger.Cast
+Bot1.Battlefield.Vivien, Nature's Avenger.Activate(Ability: Reveal cards)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vivien, Nature's Avenger.Counters.Loyalty = 2
+? Bot1.Revealed = Island; Mox Pearl; Grizzly Bears
+? Bot1.Hand = Forest; Island; Island; Island; Grizzly Bears
+? Bot1.Library.Count = 10
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vivien, Nature's Avenger.Activate(Ability: Reveal cards)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vivien, Nature's Avenger.Counters.Loyalty = 1
+Bot1.Hand = Forest; Island; Island; Island; Grizzly Bears; Island
+Bot1.Library.Count = 9
