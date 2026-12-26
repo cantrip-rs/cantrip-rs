@@ -1,0 +1,88 @@
+# Ravenous Leucrocota ({3}{G}, 2/4 vigilance; monstrosity {6}{G}). Turn 1: a Forest's green, Mox Jet, Mox Ruby and Mox Pearl cast it. Mox
+# Emerald stays in hand, so no second green source exists. Turn 3: the second Forest is played. Turn 5: each Forest's green casts a Sol Ring (both
+# drawn by then), and the two Sol Rings tap for four colourless. Jet, Ruby and Pearl add black, red and white: seven mana with no green. Monstrosity
+# {6}{G} is refused for colour. A mutant asking for {6}{W} would accept that pool, so this scenario kills it. Turn 7: both Forests, Jet, Ruby, Pearl
+# and one Sol Ring pay exactly seven; the pool is empty and Leucrocota is a 5/7 with three counters and vigilance.
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Ravenous Leucrocota
+Forest
+Sol Ring
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravenous Leucrocota.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Ravenous Leucrocota.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ravenous Leucrocota.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ravenous Leucrocota.Monstrous = true
+
+[Expect]
+Bot1.Battlefield.Ravenous Leucrocota.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ravenous Leucrocota.Power = 5
+Bot1.Battlefield.Ravenous Leucrocota.Toughness = 7
+Bot1.Battlefield.Ravenous Leucrocota.Keywords = Vigilance
+Bot1.Mana =

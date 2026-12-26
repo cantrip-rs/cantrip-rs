@@ -1,0 +1,55 @@
+# Ravenous Leucrocota before any monstrosity (2/4 vigilance, cast on turn 1): no counters, and it attacks Bot2 for 2 on turn 3 without
+# tapping (vigilance). Bot2 goes from 20 to 18. Its Monstrous mark is absent.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Ravenous Leucrocota
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ravenous Leucrocota.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ravenous Leucrocota.Keywords = Vigilance
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ravenous Leucrocota > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ravenous Leucrocota.Tapped = false
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Ravenous Leucrocota.Power = 2
+Bot1.Battlefield.Ravenous Leucrocota.Toughness = 4
+Bot1.Battlefield.Ravenous Leucrocota.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ravenous Leucrocota.Keywords = Vigilance
+Bot1.Battlefield.Ravenous Leucrocota.Tapped = false

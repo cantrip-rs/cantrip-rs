@@ -1,0 +1,47 @@
+# Ravenous Leucrocota ({3}{G}, 2/4). Turn 1: Plains, Mox Jet, Mox Ruby and Mox Pearl make four mana with no green, so the cast is refused
+# for colour (Cost: short), not for count. Turn 3: a Forest comes in and the Leucrocota is paid exactly with Forest (green) and Mox Jet,
+# Mox Ruby and Mox Pearl; Plains stays untapped and the pool is empty.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Ravenous Leucrocota
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Ravenous Leucrocota.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravenous Leucrocota.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ravenous Leucrocota.Power = 2
+Bot1.Battlefield.Ravenous Leucrocota.Toughness = 4
+Bot1.Mana =
