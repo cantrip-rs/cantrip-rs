@@ -1,0 +1,39 @@
+# Jaya Ballard's -8 (she entered with 10 beside Doubling Season) gives Bot1 one emblem, which stays when Bot2 shocks her away.
+
+[Bot1 Deck]
+Black Lotus x4
+Doubling Season
+Jaya Ballard
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jaya Ballard.Cast
+Bot1.Battlefield.Jaya Ballard.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jaya Ballard.Counters.Loyalty = 2
+? Bot1.Emblems.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Jaya Ballard)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Doubling Season
+Bot1.Emblems.Count = 1
+Bot2.Emblems.Count = 0

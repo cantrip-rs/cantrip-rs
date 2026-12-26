@@ -1,0 +1,43 @@
+# Jaya Ballard's first +1 adds {R}{R}{R}: it pays for Lightning Bolt and then for Shock (the ruling: among any number of such
+# spells), but not for Raging Goblin, a creature spell.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Jaya Ballard
+Lightning Bolt
+Raging Goblin
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jaya Ballard.Cast
+Bot1.Battlefield.Jaya Ballard.Activate(Ability: Add)
+? Stack = Jaya Ballard
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jaya Ballard.Counters.Loyalty = 6
+? Bot1.Mana = {R}{R}{R} (InstantOrSorcerySpells)
+! Bot1.Hand.Raging Goblin.Cast(Mana: short)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Raging Goblin.Cast(Mana: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand = Raging Goblin

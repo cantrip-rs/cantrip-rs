@@ -1,0 +1,40 @@
+# Jaya Ballard's emblem: a spell cast from the graveyard "would be put into your graveyard" when it is countered too, so Bot2's Counterspell
+# sends the Lightning Bolt to exile.
+
+[Variant]
+Bot1: emblem Jaya Ballard emblem
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Island x20
+Jaya Ballard
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: You may cast instant)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Lightning Bolt)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Exile = Lightning Bolt
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Counterspell
