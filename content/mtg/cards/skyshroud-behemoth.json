@@ -1,0 +1,8 @@
+{
+  "name": "Skyshroud Behemoth",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "Fading 2 (This creature enters with two fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\nThis creature enters tapped."
+}

@@ -1,0 +1,58 @@
+# Skyshroud Behemoth, {5}{G}{G} 10/10, fading 2 and "This creature enters tapped." (CR 614.1d, 702.32a). Cast on turn 1 for exactly
+# seven mana: Black Lotus (three green), then Mox Emerald (green), Mox Jet, Mox Pearl and Mox Sapphire. It enters tapped with two fade
+# counters. On turn 3 it has untapped in the untap step and has one counter left; on turn 5 it has none (the kind is absent); on turn 7
+# none can be removed, so it is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Skyshroud Behemoth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skyshroud Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Skyshroud Behemoth.Tapped = true
+? Bot1.Battlefield.Skyshroud Behemoth.Counters.Fade = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Skyshroud Behemoth.Counters.Fade = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Skyshroud Behemoth.Tapped = false
+? Bot1.Battlefield.Skyshroud Behemoth.Counters.Fade = 1
+? Bot1.Battlefield.Skyshroud Behemoth.Power = 10
+? Bot1.Battlefield.Skyshroud Behemoth.Toughness = 10
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Skyshroud Behemoth.Counters.Fade = (absent)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Skyshroud Behemoth; Black Lotus
