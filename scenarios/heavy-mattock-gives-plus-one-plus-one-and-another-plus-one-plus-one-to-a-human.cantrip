@@ -1,0 +1,64 @@
+# Heavy Mattock ({3}, Equip {2}): +1/+1, and another +1/+1 while the equipped creature is a Human. Turn 3 it goes on Repentant Blacksmith
+# (a Human): 3/4. Turn 5 it moves to Memnite (not a Human): 2/2 and Blacksmith drops back to 1/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plains
+Forest
+Heavy Mattock
+Repentant Blacksmith
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Heavy Mattock.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Repentant Blacksmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Heavy Mattock.Activate(Bot1.Battlefield.Repentant Blacksmith; Ability: Equip {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Repentant Blacksmith.Power = 3
+? Bot1.Battlefield.Repentant Blacksmith.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Heavy Mattock.Activate(Bot1.Battlefield.Memnite; Ability: Equip {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Repentant Blacksmith.Power = 1
+? Bot1.Battlefield.Repentant Blacksmith.Toughness = 2
