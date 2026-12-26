@@ -1,0 +1,45 @@
+# Dragon-Scarred Bear's formidable counts creatures its controller controls: Bot1's Bear (3) and Bot2's Juggernaut (5)
+# make 8 together, but Bot1 has only 3, so {1}{G} is refused with a Forest and a Mox Emerald untapped.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Dragon-Scarred Bear
+Forest x20
+
+[Bot2 Deck]
+Juggernaut
+Black Lotus
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dragon-Scarred Bear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Juggernaut.Power = 5
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dragon-Scarred Bear.Activate
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Dragon-Scarred Bear.Power = 3
+Bot1.Battlefield.Mox Emerald.Tapped = false

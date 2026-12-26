@@ -1,0 +1,77 @@
+# Dragon-Scarred Bear's formidable ({1}{G}: Regenerate this creature; activate only if creatures you control have total power 8 or greater):
+# on turn 9 Bot1 has three Grizzly Bears (2 + 2 + 2) and the Bear (3): total power 9 (8 needed). Bot2's Fell on turn 10 destroys the
+# Dragon-Scarred Bear; Bot1 pays {1}{G} from two untapped Forests, so the shield saves it: tapped, with no damage.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Dragon-Scarred Bear
+Forest x20
+
+[Bot2 Deck]
+Fell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dragon-Scarred Bear.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon-Scarred Bear.Power = 3
+[T10 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fell.Cast(Bot1.Battlefield.Dragon-Scarred Bear)
+? Stack.Count = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Dragon-Scarred Bear.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 10
+Bot1.Battlefield.Dragon-Scarred Bear.Tapped = true
+Bot1.Battlefield.Dragon-Scarred Bear.Damage = 0

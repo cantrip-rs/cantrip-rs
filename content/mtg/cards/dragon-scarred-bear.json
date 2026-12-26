@@ -1,0 +1,8 @@
+{
+  "name": "Dragon-Scarred Bear",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Bear",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Formidable — {1}{G}: Regenerate this creature. Activate only if creatures you control have total power 8 or greater."
+}
