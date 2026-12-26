@@ -1,0 +1,6 @@
+{
+  "name": "Gleam of Battle",
+  "manaCost": "{4}{R}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control attacks, put a +1/+1 counter on it."
+}
