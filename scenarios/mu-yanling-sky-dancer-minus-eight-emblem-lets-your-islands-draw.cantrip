@@ -1,0 +1,54 @@
+# Mu Yanling, Sky Dancer, "-8: You get an emblem with 'Islands you control have "{T}: Draw a card."'" Doubling Season
+# makes her enter with 4 loyalty, and two +2s make it 8. Bot1's Island draws a card, its Forest and Bot2's Island have
+# no such ability.
+
+[Bot1 Deck]
+Mu Yanling, Sky Dancer
+Doubling Season
+Black Lotus x3
+Forest
+Island x2
+Runeclaw Bear
+Grizzly Bears
+Island x13
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mu Yanling, Sky Dancer.Cast
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Ability: loses flying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Ability: loses flying)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Island.Activate(Ability: Draw a card)
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+! Bot1.Battlefield.Forest.Activate(Ability: Draw a card)
+! Bot2.Battlefield.Island.Activate(Ability: Draw a card)
+Bot1.Battlefield.Island.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island; Runeclaw Bear
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Graveyard = Mu Yanling, Sky Dancer; Black Lotus; Black Lotus; Black Lotus
+Stack.Count = 0

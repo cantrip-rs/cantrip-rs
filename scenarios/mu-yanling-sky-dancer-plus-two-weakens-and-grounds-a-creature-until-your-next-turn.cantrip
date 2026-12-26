@@ -1,0 +1,54 @@
+# Mu Yanling, Sky Dancer, "+2: Until your next turn, up to one target creature gets -2/-0 and loses flying." No target
+# on turn 1. On turn 3 Bot2's Storm Crow, 1/2 flying, becomes -1/2 without flying through Bot2's turn 4, and has both
+# back as turn 5 begins. Bot1's Runeclaw Bear, which has no flying, is a legal target too.
+
+[Bot1 Deck]
+Mu Yanling, Sky Dancer
+Runeclaw Bear
+Black Lotus x2
+Island x19
+
+[Bot2 Deck]
+Storm Crow
+Black Lotus
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mu Yanling, Sky Dancer.Cast
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Ability: loses flying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mu Yanling, Sky Dancer.Counters.Loyalty = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Storm Crow.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Bot2.Battlefield.Storm Crow; Ability: loses flying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Storm Crow.Power = -1
+? Bot2.Battlefield.Storm Crow.Toughness = 2
+? Bot2.Battlefield.Storm Crow.Keywords = (absent)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Storm Crow.Power = -1
+? Bot2.Battlefield.Storm Crow.Keywords = (absent)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Storm Crow.Power = 1
+? Bot2.Battlefield.Storm Crow.Keywords = Flying
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Bot1.Battlefield.Runeclaw Bear; Ability: loses flying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Counters.Loyalty = 8
+Bot1.Battlefield.Runeclaw Bear.Power = 0
+Stack.Count = 0

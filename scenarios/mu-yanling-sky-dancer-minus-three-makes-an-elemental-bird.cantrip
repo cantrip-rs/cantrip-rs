@@ -1,0 +1,33 @@
+# Mu Yanling, Sky Dancer, "-3: Create a 4/4 blue Elemental Bird creature token with flying." With 2 loyalty it can't be
+# activated; after a +2, 4 loyalty becomes 1.
+
+[Bot1 Deck]
+Mu Yanling, Sky Dancer
+Black Lotus
+Island x21
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mu Yanling, Sky Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Ability: Create a 4/4; Cost: short)
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Ability: loses flying)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Ability: Create a 4/4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Counters.Loyalty = 1
+Bot1.Battlefield = Mu Yanling, Sky Dancer; Elemental Bird Token
+Bot1.Battlefield.Elemental Bird Token.Power = 4
+Bot1.Battlefield.Elemental Bird Token.Toughness = 4
+Bot1.Battlefield.Elemental Bird Token.Colors = Blue
+Bot1.Battlefield.Elemental Bird Token.Keywords = Flying
+Bot1.Battlefield.Elemental Bird Token.Subtypes = Bird; Elemental
+Stack.Count = 0
