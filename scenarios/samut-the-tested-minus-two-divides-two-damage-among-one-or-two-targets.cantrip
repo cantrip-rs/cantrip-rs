@@ -1,0 +1,52 @@
+# Samut's -2: 2 damage divided as you choose among one or two targets (CR 601.2d). Turn 3: 1 to Bot2 and 1 to Memnite; three targets or none are
+# refused, and so is 0 for one of two. Turn 5: both to Hill Giant, which survives with 2 damage; Samut has no loyalty left.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Samut, the Tested
+Plains x4
+Plains x40
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x3
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Samut, the Tested.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Samut, the Tested.Activate(Ability: divided as you choose)
+! Bot1.Divide()
+! Bot1.Divide(Bot1: 1; Bot2: 1; Memnite: 1)
+! Bot1.Divide(Bot2: 0; Memnite: 2)
+Bot1.Divide(Bot2: 1; Memnite: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot2.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Samut, the Tested.Counters.Loyalty = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Samut, the Tested.Activate(Ability: divided as you choose)
+Bot1.Divide(Hill Giant: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Hill Giant.Damage = 2
+Bot1.Battlefield.Samut, the Tested = (absent)

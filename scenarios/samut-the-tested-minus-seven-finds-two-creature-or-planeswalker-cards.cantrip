@@ -1,0 +1,47 @@
+# Samut's -7, with the 8 loyalty Doubling Season gave him: up to two creature and/or planeswalker cards onto the battlefield: Grizzly Bears and
+# Sarkhan Vol, who enters with twice his 4 loyalty. Sol Ring is refused, and so are three cards.
+
+[Bot1 Deck]
+Black Lotus x3
+Doubling Season
+Mox Emerald
+Samut, the Tested
+Plains x1
+Grizzly Bears
+Sarkhan Vol
+Hill Giant
+Sol Ring
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Samut, the Tested.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Samut, the Tested.Activate(Ability: Search your library)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Grizzly Bears; Sarkhan Vol; Hill Giant)
+Bot1.Search(Grizzly Bears; Sarkhan Vol)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Sarkhan Vol.Counters.Loyalty = 8
+Bot1.Battlefield.Samut, the Tested.Counters.Loyalty = 1
+Bot1.Shuffles = 1
