@@ -1,0 +1,42 @@
+# +1: of the top five cards the two creature cards go to Bot1's hand and the other three to the bottom in the order Bot1 picks. Loyalty 4 -> 5.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Garruk, Caller of Beasts
+Island
+Island
+Island
+Grizzly Bears
+Shock
+Hill Giant
+Opt
+Murder
+Forest x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Garruk, Caller of Beasts.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Garruk, Caller of Beasts.Activate(Ability: Reveal the top five)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Murder; Shock; Opt)
+
+[Expect]
+Bot1.Battlefield.Garruk, Caller of Beasts.Counters.Loyalty = 5
+Bot1.Hand = Grizzly Bears; Hill Giant; Island; Island; Island
+Bot1.Library = Forest; Forest; Forest; Murder; Shock; Opt
+Bot1.Revealed = Grizzly Bears; Hill Giant; Murder; Opt; Shock
