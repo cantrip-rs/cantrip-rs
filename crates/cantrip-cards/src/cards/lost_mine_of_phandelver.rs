@@ -4,14 +4,6 @@ use cantrip_mechanics::{effects, targets, tokens};
 // The Lost Mine of Phandelver dungeon (CR 309): seven rooms, the arrows between them, and each room's ability, which triggers as
 // a venture marker moves into it (CR 309.4c). `Game::venture_into_the_dungeon` offers it and walks the marker (CR 701.49).
 
-/// Room 5, Fungi Cavern (CR 611.2a, 611.2b): "your next turn" is the next one of the ability's controller.
-fn fungi_cavern(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(creature) = targets::object(g, item, 0) {
-        g.add_effect(item.object, creature, EffectKind::Pump(-4, 0), Duration::UntilNextTurnOf(item.controller));
-    }
-    Ok(())
-}
-
 /// "Scry N" (CR 701.22a).
 fn scry<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::scry(g, item, N)
@@ -28,7 +20,7 @@ pub static CARD: CardDef = CardDef {
         delayed_trigger(tokens::create_a_treasure, "Create a Treasure token."),
         delayed_trigger(effects::plus_one_counter_on_target, "Put a +1/+1 counter on target creature.").targets(&[targets::CREATURE]),
         delayed_trigger(effects::each_opponent_loses_1_life_you_gain_1, "Each opponent loses 1 life and you gain 1 life."),
-        delayed_trigger(fungi_cavern, "Target creature gets -4/-0 until your next turn.").targets(&[targets::CREATURE]),
+        delayed_trigger(effects::target_creature_gets_until_your_next_turn::<-4, 0>, "Target creature gets -4/-0 until your next turn.").targets(&[targets::CREATURE]),
         delayed_trigger(|g, item| effects::draw(g, item, 1), "Draw a card."),
     ],
     labels: &[

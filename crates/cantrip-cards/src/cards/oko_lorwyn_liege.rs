@@ -22,14 +22,6 @@ fn gains_all_creature_types(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
-/// "+1: Target creature gets -2/-0 until your next turn." It lasts as long as stated (CR 611.2a): through the rest of this
-/// turn and the opponents' turns, ending as the ability's controller's next turn begins.
-fn weakens_until_your_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    g.add_effect(item.object, creature, EffectKind::Pump(-2, 0), Duration::UntilNextTurnOf(item.controller));
-    Ok(())
-}
-
 /// "-1: Mill three cards. You may put a permanent card from among them into your hand."
 fn mill_three_and_take_a_permanent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     library::mill_then_may_take_into_hand(g, item.controller, item.object, 3, "permanent", targets::is_permanent_card)?;
@@ -75,7 +67,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(triggers::YOUR_FIRST_MAIN_PHASE, pay_green, "At the beginning of your first main phase, you may pay {G}. If you do, transform Oko."),
         ability(loyalty(2), gains_all_creature_types, "+2: Up to one target creature gains all creature types. (This effect doesn't end.)").targets(&[targets::CREATURE.between(0, 1)]),
-        ability(loyalty(1), weakens_until_your_next_turn, "+1: Target creature gets -2/-0 until your next turn.").targets(&[targets::CREATURE]),
+        ability(loyalty(1), effects::target_creature_gets_until_your_next_turn::<-2, 0>, "+1: Target creature gets -2/-0 until your next turn.").targets(&[targets::CREATURE]),
     ],
     back: Some(&BACK),
     ..oracle::OKO_LORWYN_LIEGE

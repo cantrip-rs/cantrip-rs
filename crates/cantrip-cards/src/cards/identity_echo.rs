@@ -6,32 +6,10 @@ fn creature_or_planeswalker_you_control(q: &dyn Query, asker: &Asker, t: Target)
     (targets::CREATURE_OR_PLANESWALKER.filter)(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
 }
 
-fn is_creature_or_planeswalker(q: &dyn Query, card: ObjectId) -> bool {
-    let c = q.chars(card);
-    c.is(CardType::Creature) || c.is(CardType::Planeswalker)
-}
-
-/// "Exile target creature or planeswalker you control. Reveal cards from the top of your library until you reveal a
-/// creature or planeswalker card. Put that card onto the battlefield and the rest on the bottom of your library in a
-/// random order." With the target illegal as the ability resolves none of it happens (CR 608.2b). The exile and the
-/// reveal are separate steps (CR 608.2c): the card is found even when the permanent could not be exiled, and a library
-/// holding no such card is revealed whole and put back in a random order (CR 701.20, 401.4).
-fn exile_and_reveal(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
-    g.exile(target);
-    let (found, rest) = library::reveal_until(g, you, &is_creature_or_planeswalker);
-    if let Some(card) = found {
-        g.put_onto_battlefield(card, you, false)?;
-    }
-    g.bottom_in_random_order(you, &rest);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(
         cost("{3}{R}"),
-        exile_and_reveal,
+        library::exile_first_target_then_reveal_until_a_creature_or_planeswalker,
         "{3}{R}: Exile target creature or planeswalker you control. Reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. Activate only as a sorcery.",
     )
     .targets(&[target(creature_or_planeswalker_you_control)])

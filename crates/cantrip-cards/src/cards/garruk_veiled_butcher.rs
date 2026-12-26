@@ -1,17 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::replacements::OPPONENTS_CREATURES_EXILED_INSTEAD_OF_DYING;
-use cantrip_mechanics::{each_player_sacrifices, hand, targets, tokens};
+use cantrip_mechanics::{each_player_sacrifices, effects, hand, targets, tokens};
 use cantrip_oracle as oracle;
-
-/// +2: Up to one target creature gets -4/-1 until your next turn (CR 611.2a).
-fn plus_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(creature) = targets::object(g, item, 0)
-        && g.is_on_battlefield(creature)
-    {
-        g.add_effect(item.object, creature, EffectKind::Pump(-4, -1), Duration::UntilNextTurnOf(item.controller));
-    }
-    Ok(())
-}
 
 /// −2: Each player sacrifices a creature of their choice. If you sacrificed a creature this way, create a 4/4 green Beast
 /// creature token with trample. Each player chooses in turn order (CR 101.4) and the creatures are sacrificed together
@@ -51,7 +41,7 @@ fn minus_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     replacements: &[OPPONENTS_CREATURES_EXILED_INSTEAD_OF_DYING],
     abilities: &[
-        ability(loyalty(2), plus_two, "+2: Up to one target creature gets -4/-1 until your next turn.").targets(&[targets::CREATURE.optional()]),
+        ability(loyalty(2), effects::target_creature_gets_until_your_next_turn::<-4, -1>, "+2: Up to one target creature gets -4/-1 until your next turn.").targets(&[targets::CREATURE.optional()]),
         ability(loyalty(-2), minus_two, "\u{2212}2: Each player sacrifices a creature of their choice. If you sacrificed a creature this way, create a 4/4 green Beast creature token with trample."),
         ability(loyalty(-3), minus_three, "\u{2212}3: Each opponent discards two cards. For each opponent who didn't discard two nonland cards this way, you draw a card."),
     ],

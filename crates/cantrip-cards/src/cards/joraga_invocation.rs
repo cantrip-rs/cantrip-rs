@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, lasting_rules};
 use cantrip_oracle as oracle;
-
-/// "Must be blocked this turn if able" is about every creature its controller controls, as a rule of the game and not as a
-/// characteristic: a creature that comes under their control later in the turn is taken in (CR 509.1c, 611.2c).
-fn lasting_rule_0(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature) && q.controller(id) == asker.controller
-}
 
 /// "Each creature you control gets +3/+3 until end of turn and must be blocked this turn if able." Only the creatures you control
 /// as it resolves get +3/+3 (CR 611.2c); the requirement reaches the ones that arrive later.
@@ -22,7 +16,7 @@ pub static CARD: CardDef = CardDef {
     lasting_rules: &[LastingRule {
         text: "Each creature you control must be blocked this turn if able.",
         rule: LastingRuleKind::MustBeBlocked,
-        applies: lasting_rule_0,
+        applies: lasting_rules::creatures_you_control,
     }],
     ..oracle::JORAGA_INVOCATION
 };

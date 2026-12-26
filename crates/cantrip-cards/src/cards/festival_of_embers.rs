@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, replacements};
+use cantrip_mechanics::{cast_from_your_graveyard, effects, replacements};
 use cantrip_oracle as oracle;
 
 /// "During your turn, you may cast instant and sorcery spells from your graveyard by paying 1 life in addition to their other
@@ -7,15 +7,10 @@ use cantrip_oracle as oracle;
 /// The spell is cast for its mana cost with 1 life owed on top (`GrantedWay::additional`); only its controller's own cards, from
 /// their own graveyard, on their own turn; a card with no mana cost can't be cast for it (CR 118.6). The life is payable only with at least 1 (CR 119.4).
 fn instant_or_sorcery_from_your_graveyard(q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> Option<Cost> {
-    if player != asker.controller || q.state().turn.active != player || q.obj(card).owner != player {
+    if q.state().turn.active != player || q.obj(card).owner != player {
         return None;
     }
-    let c = q.chars(card);
-    if !(c.is(CardType::Instant) || c.is(CardType::Sorcery)) {
-        return None;
-    }
-    let def = q.card(c.card);
-    def.has_cost.then(|| Cost::mana(def.cost))
+    cast_from_your_graveyard::instant_or_sorcery_card(q, asker, card, player)
 }
 
 pub static CARD: CardDef = CardDef {
