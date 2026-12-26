@@ -1,0 +1,61 @@
+# The second +1 looks at four cards. On turn 1 Bot1 takes the Aura Pacifism; Glorious Anthem, an enchantment that is no
+# Aura, Shock and a second card are refused, and the rest go to the bottom as Bot1 orders them. On turn 3 the creature
+# card is taken, on turn 5 the planeswalker card, on turn 7 nothing (CR 701.20a, 401.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ajani, Mentor of Heroes
+Plains x3
+Pacifism
+Glorious Anthem
+Shock
+Swamp
+Plains
+Forest
+Runeclaw Bear
+Forest
+Ornithopter
+Plains
+Liliana of the Veil
+Island x3
+Plains
+Grizzly Bears
+Island x3
+Plains x40
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ajani, Mentor of Heroes.Cast
+Bot1.Battlefield.Ajani, Mentor of Heroes.Activate(Ability: Look at the top four)
+! Bot1.Arrange(Glorious Anthem | Pacifism; Shock; Swamp)
+! Bot1.Arrange(Shock | Pacifism; Glorious Anthem; Swamp)
+Bot1.Arrange(Pacifism | Shock; Swamp; Glorious Anthem)
+[T1 Bot1.Main2]
+? Bot1.Revealed = Pacifism
+? Bot1.Battlefield.Ajani, Mentor of Heroes.Counters.Loyalty = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ajani, Mentor of Heroes.Activate(Ability: Look at the top four)
+! Bot1.Arrange(Runeclaw Bear; Ornithopter | Forest; Forest)
+Bot1.Arrange(Runeclaw Bear | Ornithopter; Forest; Forest)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ajani, Mentor of Heroes.Activate(Ability: Look at the top four)
+Bot1.Arrange(Liliana of the Veil | Island; Island; Island)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ajani, Mentor of Heroes.Activate(Ability: Look at the top four)
+Bot1.Arrange(| Grizzly Bears; Island; Island; Island)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Liliana of the Veil; Pacifism; Plains; Plains; Plains; Plains; Runeclaw Bear

@@ -1,0 +1,53 @@
+# The first +1 divides three +1/+1 counters as announced: two on Memnite and one on Ornithopter, then one on each of
+# three creatures on turn 3, then all three on Ornithopter alone on turn 5. A total of two is refused, and so is Bot2's
+# creature (CR 601.2d, 115.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ajani, Mentor of Heroes
+Memnite
+Ornithopter
+Shield Sphere
+Plains x40
+
+[Bot2 Deck]
+Shield Sphere
+Island x46
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ajani, Mentor of Heroes.Cast
+Bot1.Battlefield.Ajani, Mentor of Heroes.Activate(Ability: Distribute three)
+! Bot1.Divide(Memnite: 1; Ornithopter: 1)
+Bot1.Divide(Memnite: 2; Ornithopter: 1)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Ajani, Mentor of Heroes.Counters.Loyalty = 5
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Mentor of Heroes.Activate(Ability: Distribute three)
+! Bot1.Divide(Bot2.Battlefield.Shield Sphere: 3)
+Bot1.Divide(Memnite: 1; Ornithopter: 1; Shield Sphere: 1)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Shield Sphere.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ajani, Mentor of Heroes.Activate(Ability: Distribute three)
+Bot1.Divide(Ornithopter: 3)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ajani, Mentor of Heroes.Counters.Loyalty = 7
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Ornithopter.Power = 5
