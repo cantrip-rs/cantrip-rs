@@ -1,0 +1,39 @@
+# Kaya, Geist Hunter: after her -2 on turn 3, Pongify gives Bot2 one Ape, not two. On turn 5 that token, not Bot1's, is refused by her +1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Kaya, Geist Hunter
+Mox Sapphire
+Pongify
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kaya, Geist Hunter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Geist Hunter.Activate(Ability: twice that many)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pongify.Cast(Memnite)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Count = 1
+? Bot2.Battlefield.Ape Token.Power = 3
+! Bot1.Battlefield.Kaya, Geist Hunter.Activate(Bot2.Battlefield.Ape Token; Ability: gain deathtouch)
+Bot1.Battlefield.Kaya, Geist Hunter.Activate(Ability: gain deathtouch)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kaya, Geist Hunter.Counters.Loyalty = 2

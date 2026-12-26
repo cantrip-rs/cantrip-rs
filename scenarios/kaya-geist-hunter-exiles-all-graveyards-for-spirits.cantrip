@@ -1,0 +1,42 @@
+# Kaya, Geist Hunter entering with 6 loyalty by Doubling Season: her -6 exiles the four Lotuses and Kaya herself, already in the graveyard, and
+# makes a Spirit for each of the five, ten with Doubling Season.
+
+[Bot1 Deck]
+Black Lotus x3
+Doubling Season
+Mox Jet
+Kaya, Geist Hunter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kaya, Geist Hunter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Geist Hunter.Activate(Ability: Exile all cards)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
+Exile.Count = 5
+Bot1.Battlefield.Spirit Token#10.Power = 1
+Bot1.Battlefield.Spirit Token#10.Toughness = 1
+Bot1.Battlefield.Spirit Token#10.Colors = White
+Bot1.Battlefield.Spirit Token#10.Keywords = Flying
+Bot1.Battlefield.Spirit Token#10.Subtypes = Spirit
+Bot1.Battlefield.Spirit Token#11 = (absent)
