@@ -1,0 +1,33 @@
+# Kor Sanctifiers {2}{W} with four mana but one white, and its kicker is {W}, so the kicked cast can't be paid. Cast unkicked
+# from the same pool, nothing triggers and Bot1's artifacts stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Kor Sanctifiers
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kor Sanctifiers.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Kor Sanctifiers.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Kor Sanctifiers; Mox Pearl
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Kor Sanctifiers.Power = 2
+Bot1.Battlefield.Kor Sanctifiers.Toughness = 3
+Bot1.Battlefield.Kor Sanctifiers.Keywords = (absent)
