@@ -1,0 +1,48 @@
+# Get the Point: Bot2 casts Grizzly Bears with Black Lotus green. On turn 3 Bot1 draws Lightning Bolt, pays {3}{B}{R} (Black Lotus black,
+# Mountain, Island) and destroys the Bears; scry 1 looks at Forest and keeps it on top.
+
+[Bot1 Deck]
+Black Lotus
+Get the Point
+Mountain
+Island x4
+Lightning Bolt
+Forest
+Ornithopter
+Plains
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Get the Point.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Graveyard = Get the Point; Black Lotus
+Bot1.Library.Top = Forest

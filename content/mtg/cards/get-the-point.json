@@ -1,0 +1,6 @@
+{
+  "name": "Get the Point",
+  "manaCost": "{3}{B}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature. Scry 1."
+}
