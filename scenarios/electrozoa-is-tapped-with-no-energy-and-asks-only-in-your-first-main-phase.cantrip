@@ -1,0 +1,49 @@
+# Electrozoa asks for {E} in Bot1's first main phase on turn 3 and Bot1 pays. It does not ask again in the second main phase,
+# nor in Bot2's first main phase on turn 4 (CR 505.1b). Bot1 pays the last {E} on turn 5. On turn 7 there is no energy, so no
+# payment is offered and Electrozoa is tapped (CR 118.3, 118.12a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Electrozoa
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Electrozoa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Electrozoa.Tapped = false
+[T3 Bot1.Main2]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Stack.Count = 0
+? Bot1.Energy = 1
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Energy = 0
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Electrozoa.Tapped = false
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield.Electrozoa.Tapped = true

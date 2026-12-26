@@ -1,0 +1,44 @@
+# Electrozoa (3/1 flash, flying) is cast on turn 1 with Black Lotus (Blue), Mox Pearl and Mox Jet ({2}{U}); it enters with two energy.
+# At the beginning of Bot1's first main phase on turn 3 it asks to pay {E}: Bot1 pays, so Electrozoa stays untapped, energy goes
+# from 2 to 1, and it attacks in the air for 3 (Bot2 17). (CR 603.2, 118.12a, 505.1a.)
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Electrozoa
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Electrozoa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Attack(Electrozoa > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Energy = 1
+Bot1.Battlefield.Electrozoa.Power = 3
+Bot1.Battlefield.Electrozoa.Keywords = Flash; Flying
+Bot1.Battlefield.Electrozoa.Tapped = true
