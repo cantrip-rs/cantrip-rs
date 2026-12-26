@@ -1,0 +1,48 @@
+# Shadow of the Second Sun: "At the beginning of each of enchanted player's postcombat main phases, there is an
+# additional beginning phase after this phase." In turn 3 Bot1 taps the Mox. By the end step it is untapped, Phyrexian
+# Arena has triggered a second time (18 life) and Bot1 has drawn two cards more.
+
+[Bot1 Deck]
+Black Lotus x3
+Shadow of the Second Sun
+Phyrexian Arena
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Arena.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shadow of the Second Sun.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main2]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = true
+[T3 Bot1.End]
+? Bot1.Battlefield.Mox Jet.Tapped = false
+? Bot1.Life = 18
+? Bot1.Hand.Count = 5
+[T4 Bot2.End]
+
+[Expect]
+Turn = 4
+Bot2.Hand.Count = 8

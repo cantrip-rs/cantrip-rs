@@ -1,0 +1,6 @@
+{
+  "name": "Shadow of the Second Sun",
+  "manaCost": "{4}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant player\nAt the beginning of each of enchanted player's postcombat main phases, there is an additional beginning phase after this phase. (The end step happens after the added untap, upkeep, and draw steps.)"
+}

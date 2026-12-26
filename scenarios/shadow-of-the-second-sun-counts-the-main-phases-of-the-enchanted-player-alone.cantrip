@@ -1,0 +1,37 @@
+# With three players Bot1 enchants Bot3: Bot2 has eight cards in the end step of turn 2 (one draw), Bot3 nine in that
+# of turn 3 (two draws) with its Swamp untapped again, and Bot1 only one draw in turn 4.
+
+[Bot1 Deck]
+Black Lotus x2
+Shadow of the Second Sun
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shadow of the Second Sun.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.End]
+? Bot2.Hand.Count = 8
+[T3 Bot3.Main1]
+? Bot3.Hand.Count = 8
+Bot3.Hand.Swamp.Play
+Bot3.Battlefield.Swamp.Activate
+[T3 Bot3.End]
+? Bot3.Hand.Count = 8
+? Bot3.Battlefield.Swamp.Tapped = false
+[T4 Bot1.End]
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 6
