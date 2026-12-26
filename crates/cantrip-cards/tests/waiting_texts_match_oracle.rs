@@ -56,6 +56,8 @@ fn keyword_abilities() -> Vec<(&'static str, &'static str)> {
         (text(blitz::DELAYED[0]), "blitz"),
         (text(blitz::DELAYED[1]), "blitz"),
         (text(encore::SACRIFICE), "encore"),
+        (text(vanishing::UPKEEP), "vanishing"),
+        (text(vanishing::LAST_REMOVED), "vanishing"),
     ]
 }
 
