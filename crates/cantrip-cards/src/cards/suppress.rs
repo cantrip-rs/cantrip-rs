@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, targets};
+use cantrip_mechanics::{hand, library, targets};
 use cantrip_oracle as oracle;
 
 /// "Target player exiles all cards from their hand face down. At the beginning of the end step of that player's next turn, that
@@ -7,8 +7,7 @@ use cantrip_oracle as oracle;
 /// the new objects they became (CR 603.7c), waiting for the end step of the target's own next turn (CR 603.7).
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
-    let hand = g.state().zone(Zone::hand(player)).to_vec();
-    let exiled = g.exile_face_down(&hand, Some(g.linked(item)));
+    let exiled = hand::exile_hand_face_down(g, item, player);
     g.delayed_trigger_about(
         DelayedWhen::StepOfNextTurn { step: Step::End, of: Some(player) },
         item.object,
