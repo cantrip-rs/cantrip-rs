@@ -1,0 +1,43 @@
+# -2 destroys target artifact (Bot1's own Sol Ring is a legal target, a creature is not): loyalty 3 -> 1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Freyalise, Llanowar's Fury
+Sol Ring
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Mind Stone)
+Bot1.Hand.Freyalise, Llanowar's Fury.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Freyalise, Llanowar's Fury.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Destroy target)
+Bot1.Battlefield.Freyalise, Llanowar's Fury.Activate(Bot2.Battlefield.Mind Stone; Ability: Destroy target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Freyalise, Llanowar's Fury.Counters.Loyalty = 1
+Bot2.Battlefield =
+Bot1.Battlefield = Freyalise, Llanowar's Fury; Grizzly Bears; Omniscience; Sol Ring
