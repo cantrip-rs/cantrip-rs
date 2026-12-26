@@ -1,0 +1,38 @@
+# Sarkhan the Mad's 0: turn 1 Bot1 gets Air Elemental and he takes 5 damage (7 - 5 = 2); turn 3 it gets Hill Giant and he takes 4, which leaves
+# him with no loyalty.
+
+[Bot1 Deck]
+Black Lotus x2
+Sarkhan the Mad
+Plains x4
+Air Elemental
+Plains
+Hill Giant
+Plains x40
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarkhan the Mad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarkhan the Mad.Activate(Ability: Reveal the top card)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sarkhan the Mad.Counters.Loyalty = 2
+? Bot1.Hand.Air Elemental.Power = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sarkhan the Mad.Activate(Ability: Reveal the top card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sarkhan the Mad = (absent)
+Bot1.Life = 20
+Bot1.Hand.Hill Giant.Power = 3

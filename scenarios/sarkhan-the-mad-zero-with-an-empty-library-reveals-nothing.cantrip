@@ -1,0 +1,31 @@
+# Sarkhan the Mad's 0 with no card in Bot1's library: nothing is revealed, he is dealt no damage and keeps his 7 loyalty, and Bot1, who drew
+# nothing, does not lose the game (CR 101.3, 704.5b).
+
+[Bot1 Deck]
+Black Lotus x2
+Sarkhan the Mad
+Plains x4
+
+[Bot2 Deck]
+Island x7
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarkhan the Mad.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+Bot1.Battlefield.Sarkhan the Mad.Activate(Ability: Reveal the top card)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Sarkhan the Mad.Counters.Loyalty = 7
+Bot1.Hand.Count = 4
+Bot1.Life = 20

@@ -1,0 +1,63 @@
+# Artificial Evolution makes Sarkhan the Mad's text say Goblin for Dragon (CR 612.1): his -4 has Bot1's Raging Goblin deal 1 to Bot2's Chandra
+# (4 to 3), and neither Bot1's Dragon Whelp nor Bot2's Raging Goblin deals anything. A creature is no legal target.
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Mox Ruby
+Raging Goblin
+Black Lotus x5
+Dragon Whelp
+Sarkhan the Mad
+Artificial Evolution
+Plains x40
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Black Lotus x2
+Chandra, Torch of Defiance
+Island x2
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarkhan the Mad.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sarkhan the Mad)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sarkhan the Mad.Activate(Bot2.Battlefield.Raging Goblin; Ability: deals damage equal)
+Bot1.Battlefield.Sarkhan the Mad.Activate(Bot2.Battlefield.Chandra, Torch of Defiance; Ability: deals damage equal)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 3
+Bot1.Battlefield.Sarkhan the Mad.Counters.Loyalty = 3
