@@ -1,0 +1,42 @@
+# "From your graveyard" is the graveyard of Dredging Claw's controller. Bot1 kills Bot2's Memnite and puts it onto the
+# battlefield under its own control with Reanimate: it comes from Bot2's graveyard, so there is no offer.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Dredging Claw
+Lightning Bolt
+Reanimate
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dredging Claw.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Stack.Count = 0
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Dredging Claw.AttachedTo = (absent)

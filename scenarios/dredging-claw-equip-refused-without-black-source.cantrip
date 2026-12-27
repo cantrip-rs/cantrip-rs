@@ -1,0 +1,36 @@
+# Dredging Claw: Plains, Mox Jet, Mox Ruby, Mox Pearl and Mox Emerald on turn 1. Jet pays for Death Cultist; Emerald and Plains
+# pay Dredging Claw's {2}. Mox Ruby and Mox Pearl stay untapped: two mana, but no black, so Equip {1}{B} is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Dredging Claw
+Death Cultist
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dredging Claw.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Dredging Claw.Activate(Bot1.Battlefield.Death Cultist; Ability: Equip; Mana: short)
+
+[Expect]
+? Stack.Count = 0
+? Bot1.Battlefield.Death Cultist.Power = 1
+? Bot1.Battlefield.Death Cultist.Keywords = (absent)

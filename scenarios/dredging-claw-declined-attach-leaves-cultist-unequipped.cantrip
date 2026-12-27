@@ -1,0 +1,53 @@
+# Dredging Claw: the same line as the accepted Zombify scenario, but Bot1 declines the offer when Death Cultist returns from the
+# graveyard. Death Cultist stays a 1/1 with no keywords, and Dredging Claw is not attached.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Dredging Claw
+Death Cultist
+Zombify
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Death Cultist.Activate(Ability: loses 1 life and you gain 1; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dredging Claw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zombify.Cast(Bot1.Graveyard.Death Cultist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+? Stack.Count = 0
+? Bot1.Battlefield.Death Cultist.Power = 1
+? Bot1.Battlefield.Death Cultist.Keywords = (absent)
