@@ -1,0 +1,62 @@
+# Wreck and Rebuild's second mode mills five cards, and Bot1 may put a land card onto the battlefield: on turn 3 it chooses
+# none. On turn 5 the flashback mills five more; Memnite, no land card, is refused, and Forest, in the graveyard since turn 1,
+# enters tapped.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Forest
+Memnite
+Mox Ruby
+Mox Emerald
+Wreck and Rebuild
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wreck and Rebuild.Cast
+Bot1.Modes(Mill five cards, then you may put a land card from your graveyard onto the battlefield tapped.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 9
+? Bot1.Battlefield.Count = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Wreck and Rebuild.Cast(Ability: Flashback)
+Bot1.Modes(Mill five cards, then you may put a land card from your graveyard onto the battlefield tapped.)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Forest)
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Exile = Wreck and Rebuild
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard.Count = 12
