@@ -1,0 +1,28 @@
+# Serum Visions ({U}, "Draw a card. Scry 2."): the draw comes first, so Bot1 draws Mox Ruby and then looks at the top two
+# (Mountain, Island). Bot1 keeps Island on top and bottoms Mountain. If the scry came first, Island would be the card drawn.
+[Bot1 Deck]
+Serum Visions
+Island
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Mox Ruby
+Mountain
+Island x12
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Serum Visions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Mountain)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Hand = Lightning Bolt; Mountain; Island; Island; Island; Mox Ruby
+Bot1.Library.Count = 13
