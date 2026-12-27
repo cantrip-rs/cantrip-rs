@@ -1,0 +1,56 @@
+# Tentative Connection: "This spell costs {3} less to cast if you control a creature with menace." Gain control of target creature until end
+# of turn, untap it, and it gains haste until end of turn (CR 601.2f, 118.7a, 613.1b, 611.2a, 702.10, 702.111). On turn 5 Bot1 casts Boggart
+# Brute (menace, {2}{R}). On turn 7 Bot1 pays one Mountain for Tentative Connection and takes the Llanowar Elves that Bot2 tapped on turn 6.
+# The Elves goes back to Bot2 at the cleanup step; the Brute stays with Bot1.
+
+[Bot1 Deck]
+Mountain x3
+Boggart Brute
+Tentative Connection
+Mountain x5
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Boggart Brute.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tentative Connection.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Tentative Connection
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Boggart Brute
+Bot2.Battlefield = Forest; Llanowar Elves
