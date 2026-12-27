@@ -4715,6 +4715,26 @@ pub fn lost_all_abilities(cards: &CardTable, state: &GameState, log: &[Record], 
     c.lost_all || c.text_lost
 }
 
+/// Whether a card in a graveyard has lost an ability given to it at the timestamp `given` (CR 613.1f, 613.7): a "loses all abilities"
+/// static ability that reaches it (Yixlid Jailer's) is newer. What gives a card in a graveyard a way to be cast - flashback, escape,
+/// harmonize - is kept beside the layers (`PlayPermission`, `GrantedWay`), and is asked this in place of their pass. The card has the
+/// ability again once the loss ends.
+pub(crate) fn given_ability_lost(cards: &CardTable, state: &GameState, log: &[Record], card: ObjectId, given: u32) -> bool {
+    if !state.statics_seen || !state.obj(card).zone.is(ZoneKind::Graveyard) || static_sources(cards, state).strippers.is_empty() {
+        return false;
+    }
+    let newer: Vec<ObjectId> = static_sources(cards, state).strippers.iter().map(|&(source, _)| source).filter(|&source| state.obj(source).timestamp > given).collect();
+    if newer.is_empty() {
+        return false;
+    }
+    let view = View::new(cards, state, log, Layer::Ability);
+    let has = chars(cards, state, log, card);
+    newer.into_iter().any(|source| {
+        statics_of(cards, state, source).any(|st| st.loses_all && st.everywhere && (st.affects)(&view, source, card, &has))
+            && !lost_all_abilities(cards, state, log, source)
+    })
+}
+
 /// Whether a static ability that functions outside the battlefield exists now (`StaticDef::everywhere`, CR 611.3a: Painter's
 /// Servant, Arcane Adaptation): the only thing that gives a card outside the battlefield or a spell an effect, beside its own
 /// static abilities - a resolved effect and an ability granted to a permanent apply to neither until the spell exists

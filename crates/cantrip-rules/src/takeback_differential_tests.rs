@@ -194,6 +194,7 @@ fn board(players: usize) -> Board {
         grant: cantrip_state::PlayGrant { expiry: Expiry::WhileControls(shared), ..cantrip_state::PlayGrant::CAST },
         by: cantrip_state::Grant::new(shared, AbilityRef::default()),
         turn: 1,
+        timestamp: 0,
     });
     let lasting = |g: &mut Game, source: ObjectId, affected: ObjectId, kind: EffectKind| {
         let timestamp = g.state.timestamp();

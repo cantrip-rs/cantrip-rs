@@ -318,7 +318,7 @@ fn a_free_cast_announces_no_x_and_still_its_kicker() {
         let (mut g, _) = game(&LAND, &[(Mana::R, 2)]);
         let card = put(&mut g, def, YOU, Zone::exile(YOU));
         let grant = PlayGrant { instead: Some(ManaCost::ZERO), ..PlayGrant::CAST };
-        g.state.permission_push(PlayPermission { what: Playable::Card(card), player: YOU, grant, by: Grant::new(card, AbilityRef::default()), turn: 0 });
+        g.state.permission_push(PlayPermission { what: Playable::Card(card), player: YOU, grant, by: Grant::new(card, AbilityRef::default()), turn: 0, timestamp: 0 });
         let came = cast(&mut g, card, 0, numbers, false);
         let spell = came.spell.expect("it is cast");
         let kicks = numbers.first().copied().unwrap_or(0);

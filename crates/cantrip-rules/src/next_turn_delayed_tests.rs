@@ -163,6 +163,7 @@ fn a_departed_players_permission_until_their_next_turn_ends_when_that_turn_would
             grant: PlayGrant { expiry: Expiry::UntilNextTurnOf(player), ..PlayGrant::CAST },
             by: Grant::new(source, AbilityRef::spell(g.state.obj(source).card)),
             turn: 10,
+            timestamp: 0,
         });
     }
     g.state.update_player(THEM, |p| p.lost = true);

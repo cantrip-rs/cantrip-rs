@@ -1582,7 +1582,7 @@ pub(crate) mod tests {
 
     /// A permission an effect gave.
     fn permission(card: ObjectId, grant: PlayGrant) -> PlayPermission {
-        PlayPermission { what: Playable::Card(card), player: ME, grant, by: Grant::new(card, AbilityRef::default()), turn: 2 }
+        PlayPermission { what: Playable::Card(card), player: ME, grant, by: Grant::new(card, AbilityRef::default()), turn: 2, timestamp: 0 }
     }
 
     /// CR 118.9, 601.2b: a Dragon in hand that no mana could pay for is offered without paying its mana cost, and only that;

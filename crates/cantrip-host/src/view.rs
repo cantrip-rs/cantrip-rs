@@ -2058,7 +2058,7 @@ impl<'a> Projector<'a> {
                 view.spent_lines.push(i as i32);
             }
         }
-        for permission in s.permissions.iter().filter(|p| s.permission_covers(p, id)) {
+        for permission in s.permissions.iter().filter(|p| s.permission_covers(p, id) && !permission_taken(game.cards, s, &game.log, p)) {
             view.play_permissions.push(PlayPermissionView {
                 seat: seat(permission.player),
                 text: self.permission_text(permission, id),
@@ -3310,7 +3310,7 @@ mod tests {
         ] {
             game.state.permissions.clear();
             let grant = PlayGrant { exile_instead, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
-            game.state.permission_push(PlayPermission { what: Playable::Card(bolt), player: you, grant, by: Grant::new(bolt, AbilityRef::default()), turn: 0 });
+            game.state.permission_push(PlayPermission { what: Playable::Card(bolt), player: you, grant, by: Grant::new(bolt, AbilityRef::default()), turn: 0, timestamp: 0 });
             let lines = text(&game);
             assert_eq!(lines.len(), 1, "{lines:?}");
             assert!(lines[0].contains(words), "{lines:?}");
@@ -3329,7 +3329,7 @@ mod tests {
             let card = game.state.push_obj(Obj::new(cards.find(name).expect("the card"), you, Zone::exile(you)));
             game.state.zone_push(Zone::exile(you), card);
             let grant = PlayGrant { more: 1, lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
-            game.state.permission_push(PlayPermission { what: Playable::Card(card), player: you, grant, by: Grant::new(card, AbilityRef::default()), turn: 0 });
+            game.state.permission_push(PlayPermission { what: Playable::Card(card), player: you, grant, by: Grant::new(card, AbilityRef::default()), turn: 0, timestamp: 0 });
             let mut handles = HandleSpace::new();
             let view = player_view(&game, you, &mut handles, &["Alice".into(), "Bob".into()], &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
             let seen = view.objects.iter().find(|o| o.handle == handles.handle(card)).expect("the card");

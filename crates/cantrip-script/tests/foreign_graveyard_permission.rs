@@ -52,6 +52,7 @@ fn setup(recipient: Option<PlayerId>, enough_mana: bool) -> (Game, ObjectId, Obj
             grant: PlayGrant { expiry: Expiry::EndOfTurn, ..PlayGrant::CAST },
             by: Grant::new(source, AbilityRef::spell(table().id_of(&PERMISSION))),
             turn: 1,
+            timestamp: 0,
         });
     }
     (game, bear, bank)

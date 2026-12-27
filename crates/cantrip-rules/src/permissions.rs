@@ -57,6 +57,13 @@ pub(crate) fn permission_stands(cx: &Cx, p: &PlayPermission, player: PlayerId) -
     !(p.grant.later_turns && p.turn == cx.s().turn.number)
         && p.grant.when.is_none_or(|when| play_condition_holds(cx, player, when))
         && cx.s().permission_lasts(p)
+        && !permission_taken(cx.cards(), cx.s(), &cx.g.log, p)
+}
+
+/// Whether `p` is an ability its card was given, flashback or harmonize (CR 702.34a, 702.180a), that a newer "loses all abilities"
+/// effect has taken from the card (CR 613.7: Yixlid Jailer after Past in Flames). A permission that is no ability of the card stays.
+pub fn permission_taken(cards: &CardTable, s: &GameState, log: &[Record], p: &PlayPermission) -> bool {
+    (p.grant.flashback || p.grant.harmonize) && p.what.card().is_some_and(|card| layers::given_ability_lost(cards, s, log, card, p.timestamp))
 }
 
 /// Whether the condition on a permission to play holds now (CR 611.2): asked of the history of this turn, which no later
@@ -208,17 +215,17 @@ pub(crate) fn reveals_cards_drawn(q: &dyn Query, cards: &CardTable, player: Play
 /// (CR 613.7): the giver linked abilities know (`layers::ability_givers`) is none for a grant by the permanent's
 /// own effect printed in its own text (CR 607.1a, Nog's), whose timestamp is still the effect's. A static ability's grant
 /// is its giver's.
-fn rule_timestamp(cx: &Cx, source: ObjectId, ability: AbilityRef) -> u32 {
-    let own = cx.s().obj(source).timestamp;
+fn rule_timestamp(cards: &CardTable, s: &GameState, log: &[Record], source: ObjectId, ability: AbilityRef) -> u32 {
+    let own = s.obj(source).timestamp;
     if !ability.is_delayed() {
         return own;
     }
-    let granted = layers::effect_grants(own, cx.s().effects.iter().filter(|e| e.affected == source), |a| a == ability);
+    let granted = layers::effect_grants(own, s.effects.iter().filter(|e| e.affected == source), |a| a == ability);
     if let Some(stamp) = granted.iter().map(|&(stamp, _, _)| stamp).max() {
         return stamp;
     }
-    let chars = cx.chars(source);
-    let givers = layers::ability_givers(cx.cards(), cx.s(), &cx.g.log, source);
+    let chars = layers::chars(cards, s, log, source);
+    let givers = layers::ability_givers(cards, s, log, source);
     chars
         .abilities
         .iter()
@@ -356,7 +363,7 @@ pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
                 }
                 _ => return,
             };
-            effects.push((rule_timestamp(cx, source, ability), says));
+            effects.push((rule_timestamp(cx.cards(), cx.s(), &cx.g.log, source, ability), says));
         });
     }
     // A stable sort: of two with one timestamp, the one found later applies later.
@@ -478,8 +485,26 @@ impl Given<GrantedWay> {
         })
     }
 
+    /// Whether this way is an ability it gives `card` in a graveyard (flashback, escape; no `GrantedWay::permission`) that a newer
+    /// "loses all abilities" effect has taken from it (CR 613.7, `layers::given_ability_lost`: Yixlid Jailer after Return the Past).
+    fn taken_from(&self, q: &dyn Query, card: ObjectId) -> bool {
+        let (cards, s, log) = (q.card_table(), q.state(), q.events());
+        if self.what.permission || !layers::given_ability_lost(cards, s, log, card, 0) {
+            return false;
+        }
+        let given = match self.words {
+            // Each resolution's effect has its own timestamp, and one still there is enough.
+            Some(_) => lasting_way_effects(s, self.what, self.grant, self.controller).into_iter().map(|(at, _)| s.effects[at].timestamp).max().unwrap_or(0),
+            None => rule_timestamp(cards, s, log, self.source, self.grant.ability),
+        };
+        layers::given_ability_lost(cards, s, log, card, given)
+    }
+
     /// The cost `player` may cast or play `card` for by this way now (`usable_cost`), in the words of its text (`reads`).
     pub(crate) fn usable_cost(&self, q: &dyn Query, card: ObjectId, player: PlayerId) -> Option<Cost> {
+        if self.taken_from(q, card) {
+            return None;
+        }
         self.reads(q, |q| usable_cost(self.what, q, &self.asker(), card, player))
     }
 }
@@ -573,7 +598,7 @@ pub(crate) fn has_granted_way(q: &dyn Query, cards: &CardTable, card: ObjectId) 
     let _others = q.others_text();
     granted_ways_of(cards, q.state(), q.events())
         .iter()
-        .any(|w| !w.what.permission && w.what.from == zone && w.reads(q, |q| (w.what.cost)(q, &w.asker(), card, obj.owner)).is_some())
+        .any(|w| !w.what.permission && w.what.from == zone && w.reads(q, |q| (w.what.cost)(q, &w.asker(), card, obj.owner)).is_some() && !w.taken_from(q, card))
 }
 
 /// `Query::has_given_flashback`: flashback a permission to cast `card` is (`PlayGrant::flashback`), or a way a permanent or an
@@ -584,12 +609,12 @@ pub(crate) fn has_given_flashback(q: &dyn Query, cards: &CardTable, card: Object
     if !obj.zone.is(ZoneKind::Graveyard) {
         return false;
     }
-    if s.permissions.iter().any(|p| p.grant.flashback && s.permission_covers(p, card) && s.permission_lasts(p)) {
+    if s.permissions.iter().any(|p| p.grant.flashback && s.permission_covers(p, card) && s.permission_lasts(p) && !permission_taken(cards, s, q.events(), p)) {
         return true;
     }
     let _others = q.others_text();
     granted_ways_of(cards, s, q.events()).iter().any(|w| {
-        w.what.kind == WayKind::Flashback && w.what.from == ZoneKind::Graveyard && w.reads(q, |q| (w.what.cost)(q, &w.asker(), card, obj.owner)).is_some()
+        w.what.kind == WayKind::Flashback && w.what.from == ZoneKind::Graveyard && w.reads(q, |q| (w.what.cost)(q, &w.asker(), card, obj.owner)).is_some() && !w.taken_from(q, card)
     })
 }
 
@@ -909,7 +934,7 @@ pub(crate) fn way_timestamp(cx: &mut Cx, way: &Given<GrantedWay>) -> u32 {
     if way.words.is_some() {
         return cx.st().timestamp();
     }
-    rule_timestamp(cx, way.source, way.grant.ability)
+    rule_timestamp(cx.cards(), cx.s(), &cx.g.log, way.source, way.grant.ability)
 }
 
 /// "[Such] spells you cast gain [ability] as you cast them" (`CardDef::spell_gains`, CR 610.5, 601.2a): `spell`, put on the

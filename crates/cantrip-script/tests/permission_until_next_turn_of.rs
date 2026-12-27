@@ -47,6 +47,7 @@ fn a_permission_held_by_the_other_player_lasts_until_the_named_players_next_turn
         grant: PlayGrant { lands: true, expiry: Expiry::UntilNextTurnOf(PlayerId(1)), ..PlayGrant::CAST },
         by: Grant::new(source, AbilityRef::spell(table().id_of(&SOURCE))),
         turn: 1,
+        timestamp: 0,
     });
     pass_until(&mut game, |g| g.state.turn.number == 1 && g.state.turn.step() == Step::End);
     assert_eq!(game.state.permissions.len(), 1, "the holder's own turn, and the turn it was given, do not end it");

@@ -3211,6 +3211,9 @@ pub struct PlayPermission {
     pub by: Grant,
     /// The turn it was granted on, for `Expiry::EndOfYourNextTurn`.
     pub turn: u32,
+    /// The timestamp of the effect that gave the card an ability by it, flashback or harmonize (CR 613.7b), which a newer "loses all
+    /// abilities" takes away. 0 for a permission that is no ability of the card.
+    pub timestamp: u32,
 }
 
 /// What a play permission lets be played (CR 601.3, 305.1).

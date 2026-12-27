@@ -586,7 +586,7 @@ use cantrip_api::*;
 use cantrip_state::{Frame, FrameKind, Mark, Rng, SecretChoice};
 
 pub use advice::{activation_alternative, activation_costs, cast_face_of, cast_total, describe, lasting_way_text, granted_cast_cost, life_for_cast, option_costs, OptionCosts, Advice, looks_payable, looks_payable_with_mana_to_spare, advice_copies, sacrifices_for_reduction, most_affordable_x, replaced_mana_yields, worked_out_mana_yields, options_with_mana_to_spare, payment_mana_options_with_mana_to_spare, spend_as_though_now};
-pub use permissions::exile_cast_texts;
+pub use permissions::{exile_cast_texts, permission_taken};
 pub use special::{mana_special_action, own_special_actions, own_special_action_cost, OwnSpecialAction, revealed_companion, special_action_costs};
 pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, first_choices, attack_targets};
 pub use turn::{counted_mulligans, eligible_companions};
@@ -3909,7 +3909,8 @@ impl Cx<'_> {
                 Foretell::ManaCostLess(_) => Grant { ability: AbilityRef::foretold_for_less(by.ability.card), ..by },
             },
         };
-        let permission = PlayPermission { what, player, grant, by, turn };
+        let timestamp = if grant.flashback || grant.harmonize { self.g.state.timestamp() } else { 0 };
+        let permission = PlayPermission { what, player, grant, by, turn, timestamp };
         // "Until you exile another card with [this]": this card is that other card, so the holder's last one from the same
         // object ends (CR 611.2a).
         if let Expiry::UntilAnotherExiledWith(_) = grant.expiry {

@@ -291,6 +291,7 @@ impl<'a> Canon<'a> {
         stamps.extend(s.zones.iter().flatten().map(|&id| s.obj(id).timestamp));
         stamps.extend(s.zones.iter().flatten().filter_map(|&id| (s.obj(id).world_since != 0).then_some(s.obj(id).world_since)));
         stamps.extend(s.effects.iter().map(|e| e.timestamp));
+        stamps.extend(s.permissions.iter().map(|p| p.timestamp).filter(|&t| t != 0));
         stamps.extend(s.counter_stamps.iter().map(|c| c.timestamp));
         // An activation retains its acquisition even when paying its cost removed that grant.
         stamps.extend(s.stack.iter().flat_map(|i| [i.instance.acquired, i.acquired]).filter(|a| a.by != AcquiredBy::Own).map(|a| a.stamp));
@@ -587,7 +588,7 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
             Playable::Card(card) => (0u8, canon.id(card)).hash(h),
             Playable::ExiledWith { by, one, owned } => (1u8, canon.id(by.object), by.text, canon.acquired(by.acquired), one, owned).hash(h),
         }
-        (p.player, grant, source, p.turn).hash(h);
+        (p.player, grant, source, p.turn, canon.rank(p.timestamp)).hash(h);
     }
     s.triggers.len().hash(h);
     for t in &s.triggers {
@@ -827,7 +828,7 @@ mod tests {
                 g.state.delayed_push(cantrip_state::Delayed { when, source: holder, controller: PlayerId(0), ability, subject: Target::None, members, since: 0, acquired, words: None, unless: None, chosen: None });
             } else if let Some((_, asks)) = asks {
                 let what = Playable::ExiledWith { by: linked(asks), one: false, owned: false };
-                g.state.permission_push(cantrip_state::PlayPermission { what, player: PlayerId(0), grant: cantrip_state::PlayGrant::CAST, by: Grant::NONE, turn: 0 });
+                g.state.permission_push(cantrip_state::PlayPermission { what, player: PlayerId(0), grant: cantrip_state::PlayGrant::CAST, by: Grant::NONE, turn: 0, timestamp: 0 });
             }
             let canon = Canon::new(&g.state);
             (fingerprint(&g.state, &canon), words(&g.state, &canon))

@@ -374,7 +374,7 @@ fn the_advice_counts_mana_the_permission_lets_be_spent() {
     pool(&mut g, &[Mana::W, Mana::W]);
     let card = put(&mut g, &ONE_BB, Zone::exile(YOU));
     let grant = PlayGrant { any_color: true, ..PlayGrant::CAST };
-    g.state.permission_push(PlayPermission { what: Playable::Card(card), player: YOU, grant, by: Grant::new(card, AbilityRef::default()), turn: 0 });
+    g.state.permission_push(PlayPermission { what: Playable::Card(card), player: YOU, grant, by: Grant::new(card, AbilityRef::default()), turn: 0, timestamp: 0 });
     assert!(offered(&mut g, card));
     let r = g.pending().cloned().expect("priority");
     let RequestKind::Priority { options } = &r.kind else { unreachable!() };
