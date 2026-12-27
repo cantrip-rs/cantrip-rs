@@ -13,9 +13,13 @@
 //! - a modal activated ability ("{X}, Remove X +1/+1 counters from Marath: Choose one -" and its modes) announces one X for the
 //!   ability as it is activated (CR 602.2b, 601.2b), so its header and its modes are read as one line where every mode says
 //!   the sentence: the ability has the flag, once. Where a mode doesn't say it, that X may be 0 and no flag covers the rest;
+//! - "If you cast this spell this way, X can't be 0." of a way whose cost takes X of something that is not mana (Light Up the
+//!   Night's "Flashback-{3}{R}, Remove X loyalty counters from among planeswalkers you control") governs the X of that way only:
+//!   the way whose text says it has a part of its cost whose X is one at least (`PayRule::least`), and the card has no flag,
+//!   since X may be 0 where it is cast for its mana cost;
 //! - any other X the sentence governs has no flag yet, and a card that prints one fails here until one is built for it:
-//!   the X of a mode of a spell or of a triggered ability ("• Put X +1/+1 counters ... X can't be 0."), the X of one way of
-//!   casting it only ("If you cast this spell this way, X can't be 0.", Light Up the Night),
+//!   the X of a mode of a spell or of a triggered ability ("• Put X +1/+1 counters ... X can't be 0."), the {X}
+//!   in the mana of one way of casting it only ("If you cast this spell this way, X can't be 0."),
 //!   an activation cost's X that is not mana ("Sacrifice X artifacts: ... X can't be 0.", Ruthless Technomancer).
 //!
 //! The other way round, no card and no ability declares the flag without saying the words.
@@ -31,6 +35,8 @@ enum Governs {
     Kicker,
     /// The X of an activated ability's mana cost.
     Ability,
+    /// The X of one way of casting it, which is no mana of its cost.
+    Way,
     /// An X no flag covers yet.
     Uncovered,
 }
@@ -82,8 +88,13 @@ fn governs(line: &str, mana_x: bool) -> Governs {
     if line.starts_with("kicker {x}") {
         return Governs::Kicker;
     }
-    if line.starts_with('\u{2022}') || line.contains("if you cast this spell this way") {
+    if line.starts_with('\u{2022}') {
         return Governs::Uncovered;
+    }
+    // One way's line: its cost before the first sentence ends.
+    if line.contains("if you cast this spell this way") {
+        let cost = line.split(". ").next().unwrap_or(line);
+        return if cost.contains(", remove x ") && !cost.contains("{x}") { Governs::Way } else { Governs::Uncovered };
     }
     // Suspend's line is the special action's (CR 702.62a, 116.2): its cost is after the dash.
     if line.starts_with("suspend") {
@@ -139,6 +150,17 @@ fn x_cant_be_zero_is_declared_exactly_where_the_oracle_text_says_it() {
         if abilities_saying != lines_for_abilities {
             wrong.push(format!("{}: {lines_for_abilities} activated abilities say \"X can't be 0\" in its Oracle text, {abilities_saying} in its file", card.name));
         }
+        let lines_for_ways = says.iter().filter(|(_, g)| *g == Governs::Way).count();
+        let mut ways_saying = 0;
+        for way in card.ways.iter().filter(|way| lines(way.text).join(" ").contains(WORDS)) {
+            ways_saying += 1;
+            if !way.cost.parts.iter().any(|part| part.x && part.rule.least > 0) {
+                wrong.push(format!("{}: the way \"{}\" has no part of its cost whose X is one at least", card.name, way.text));
+            }
+        }
+        if ways_saying != lines_for_ways {
+            wrong.push(format!("{}: {lines_for_ways} ways of casting it say \"X can't be 0\" in its Oracle text, {ways_saying} in its file", card.name));
+        }
     }
     // Thieving Skydiver says it at least: the reading finds the words at all.
     assert!(said > 0, "no Oracle text read as saying \"X can't be 0\"");
@@ -158,7 +180,8 @@ fn each_x_cant_be_zero_line_is_read_as_the_x_it_governs() {
         ("Waterbend {X}: Creatures you control have base power and toughness X/X until end of turn. X can't be 0. Activate only during your turn.", false, Governs::Ability),
         ("\u{2022} Put X +1/+1 counters on target creature. X can't be 0.", false, Governs::Uncovered),
         ("Suspend X\u{2014}{X}{W}{W}. X can't be 0.", false, Governs::Ability),
-        ("Flashback\u{2014}{3}{R}, Remove X loyalty counters from among planeswalkers you control. If you cast this spell this way, X can't be 0.", true, Governs::Uncovered),
+        ("Flashback\u{2014}{3}{R}, Remove X loyalty counters from among planeswalkers you control. If you cast this spell this way, X can't be 0.", true, Governs::Way),
+        ("Flashback {X}{R}. If you cast this spell this way, X can't be 0.", true, Governs::Uncovered),
         ("{2}{B}, Sacrifice X artifacts: Return target creature card with power X or less from your graveyard to the battlefield. X can't be 0.", false, Governs::Uncovered),
         ("Draw X cards. X can't be 0.", false, Governs::Uncovered),
     ] {
