@@ -1,0 +1,8 @@
+{
+  "name": "Salvage Drone",
+  "manaCost": "{U}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\nIngest (Whenever this creature deals combat damage to a player, that player exiles the top card of their library.)\nWhen this creature dies, you may draw a card. If you do, discard a card."
+}

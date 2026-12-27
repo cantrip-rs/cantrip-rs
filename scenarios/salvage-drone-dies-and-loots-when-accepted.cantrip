@@ -1,0 +1,46 @@
+# Salvage Drone dies to Shock on turn 1 (CR 603.10a: the dies trigger still happens). Bot1 accepts "you may draw a card": the Island
+# (the top card) is drawn, so the hand is Plains, Plains, Island; Bot1 then discards a Plains (the "if you do, discard a card").
+# Hand ends as Plains; Island. The Drone, Shock and the discarded Plains are in the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Salvage Drone
+Shock
+Plains
+Plains
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Salvage Drone.Power = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Salvage Drone)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Salvage Drone; Shock
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Accept
+? Bot1.Hand.Count = 3
+Bot1.Choose(Plains)
+? Bot1.Graveyard.Count = 3
+? Bot1.Hand = Plains; Island
+? Bot1.Hand.Count = 2
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Hand = Plains; Island
