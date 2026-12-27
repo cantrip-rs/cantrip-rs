@@ -1,0 +1,43 @@
+# Force of Despair on its controller's turn: the exile cost isn't offered (CR 118.9), so it can't be cast without mana; paid
+# {1}{B}{B} it destroys the creature that entered this turn and not the one from turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Force of Despair
+Dark Ritual
+Savannah Lions
+Mox Pearl
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Force of Despair.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Force of Despair.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Llanowar Elves; Mox Emerald; Mox Pearl
+Bot1.Graveyard = Force of Despair; Savannah Lions; Black Lotus
+Exile =
