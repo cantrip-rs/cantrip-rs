@@ -7220,6 +7220,7 @@ pub fn untap_and_borrow_tapping_it_when_lost(g: &mut dyn Game, item: &StackItem)
 
 /// "Tap it" (CR 701.26a): a delayed ability's subject (CR 603.7c). The "when you lose control of [it], tap it" of Ray of Command
 /// and Magus of the Unseen (`untap_and_borrow_tapping_it_when_lost`).
+/// Enormous Energy Blade's "tap that creature" too: the creature it became attached to, even if it is attached to another by now.
 pub fn tap_subject(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(it) = item.subject.object() {
         g.tap(it);

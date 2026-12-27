@@ -995,6 +995,12 @@ pub fn have_menace(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Menace);
 }
 
+/// "... has intimidate" (CR 702.13, layer 6) as a static ability's `StaticDef::apply`. Executioner's Hood's equipped creature
+/// and Cavern Lampad's enchanted creature have it.
+pub fn have_intimidate(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Intimidate);
+}
+
 /// "... has deathtouch" (CR 702.2, layer 6) as a static ability's `StaticDef::apply`. Bow of Nylea's attacking creatures and
 /// The Swarmweaver's delirium Insects and Spiders print it.
 pub fn have_deathtouch(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
@@ -1037,6 +1043,12 @@ pub fn have_lifelink_and_menace(_: &dyn LayerQuery, _: ObjectId, chars: &mut Cha
 /// Batterskull's equipped creature and Teysa Karlov's creature tokens have it.
 pub fn have_vigilance_and_lifelink(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Lifelink);
+}
+
+/// "... has vigilance and trample" (CR 702.20, 702.19, layer 6) as a static ability's `StaticDef::apply`. Forebear's Blade's equipped
+/// creature and Red XIII, Proud Warrior's other modified creatures have it.
+pub fn have_vigilance_and_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Trample);
 }
 
 /// "... has trample and lifelink" (CR 702.19, 702.15, layer 6) as a static ability's `StaticDef::apply`. Loxodon Warhammer's and

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::attach::{self, attached_object, equip};
+use cantrip_mechanics::attach::{attached_object, equip, may_attach_to_it};
 use cantrip_mechanics::effects::gain_life;
 use cantrip_mechanics::triggers::THIS_DEALS_COMBAT_DAMAGE;
 use cantrip_oracle as oracle;
@@ -17,12 +17,6 @@ fn ninja_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<
         }
         _ => None,
     }
-}
-
-/// "You may attach this Equipment to it" (CR 701.3a): an Equipment already attached elsewhere moves to it, with a new timestamp (CR 701.3c).
-fn may_attach_to_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(creature) = item.subject else { return Ok(()) };
-    attach::may_attach_to(g, item.controller, item.object, creature, Purpose::Attach)
 }
 
 /// "Untap it and you gain 2 life": "it" is the creature that has the ability, the source of the ability on the stack.

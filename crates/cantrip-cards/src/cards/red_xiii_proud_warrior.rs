@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::modified::is_modified_in_layers;
-use cantrip_mechanics::statics::other_creatures_you_control;
+use cantrip_mechanics::statics::{have_vigilance_and_trample, other_creatures_you_control};
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
@@ -10,11 +10,6 @@ use cantrip_oracle as oracle;
 /// modifications.
 fn other_modified_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     other_creatures_you_control(q, source, affected, so_far) && is_modified_in_layers(q, affected)
-}
-
-/// "... have vigilance and trample" (CR 702.20, 702.19, 613.1f): both in the one layer-6 effect.
-fn have_vigilance_and_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Trample);
 }
 
 /// "Target Aura or Equipment card from your graveyard" (CR 115.1, 303.4, 301.5).
