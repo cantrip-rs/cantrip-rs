@@ -1,0 +1,52 @@
+# Only the cards its caster cycled or discarded this turn count. Bot1 cycled Drannith Stinger on turn 1, and Bot2 cycles Djeru's
+# Resolve in Bot1's upkeep of turn 3: Hollow One still costs {5}, refused with four Moxes and cast once the Island makes five.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Drannith Stinger
+Hollow One
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Djeru's Resolve
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Drannith Stinger.Activate(Ability: Cycling)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Djeru's Resolve.Activate(Ability: Cycling)
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Djeru's Resolve
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Hollow One.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hollow One.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Mana =
+Bot1.Battlefield.Hollow One.Power = 4

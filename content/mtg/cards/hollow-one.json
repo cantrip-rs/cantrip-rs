@@ -1,0 +1,8 @@
+{
+  "name": "Hollow One",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Golem",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This spell costs {2} less to cast for each card you've cycled or discarded this turn.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

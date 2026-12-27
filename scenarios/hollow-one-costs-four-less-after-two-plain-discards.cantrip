@@ -1,0 +1,31 @@
+# A plain discard counts as well as a cycled card: Faithless Looting discards two Islands, so Hollow One costs {5} less {4}, and
+# the one mana of Mox Jet pays for it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Faithless Looting
+Hollow One
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island#2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hollow One.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Jet; Hollow One
+Bot1.Graveyard = Faithless Looting; Island; Island
