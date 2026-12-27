@@ -367,3 +367,22 @@ fn a_pairing_undoes_and_redoes_through_the_game_log_tree() {
     game.goto(declined);
     assert_eq!(game.paired_with(mage), None, "across the common ancestor");
 }
+
+/// "Except it loses soulbond" (CR 707.9b): the copy has neither of soulbond's abilities, keeps the rest of the text, and a
+/// copy of it is without them too.
+#[test]
+fn a_copy_that_loses_soulbond_has_the_rest_of_the_text() {
+    let (mut game, _) = game();
+    let values = Copiable::of(game.cards.id_of(&FORCEMAGE));
+    let mut made = Vec::new();
+    for copy in [values, values.without_soulbond()] {
+        let id = game.state.push_obj(Obj::new(copy.card, YOU, Zone::BATTLEFIELD));
+        game.state.update_obj(id, |o| { o.token = true; o.copy = Some(copy); });
+        game.state.zone_push(Zone::BATTLEFIELD, id);
+        made.push(id);
+    }
+    let abilities = |id| game.chars(id).abilities.iter().flatten().count();
+    assert_eq!((abilities(made[0]), abilities(made[1])), (2, 0));
+    assert_eq!(game.chars(made[1]).name, FORCEMAGE.name);
+    assert!(game.copiable_values(made[1]).has_no_soulbond() && !game.copiable_values(made[0]).has_no_soulbond());
+}

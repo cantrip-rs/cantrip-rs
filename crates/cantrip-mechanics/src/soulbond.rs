@@ -102,14 +102,16 @@ pub const WHEN_THIS_ENTERS: AbilityDef = triggered(
     pair_this_with_another,
     "Soulbond — When this creature enters, if you control both this creature and another creature and both are unpaired, you may pair this creature with another unpaired creature you control for as long as both remain creatures on the battlefield under your control.",
 )
-.condition(you_control_it_and_another_creature_both_unpaired);
+.condition(you_control_it_and_another_creature_both_unpaired)
+.soulbond();
 
 /// Soulbond's second ability (CR 702.95a).
 pub const WHENEVER_ANOTHER_ENTERS: AbilityDef = triggered(
     when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters_both_unpaired),
     pair_that_with_this,
     "Soulbond — Whenever another creature you control enters, if you control both that creature and this one and both are unpaired, you may pair that creature with this creature for as long as both remain creatures on the battlefield under your control.",
-);
+)
+.soulbond();
 
 /// Soulbond (CR 702.95a): both of its abilities, a card's `abilities`.
 pub const SOULBOND: [AbilityDef; 2] = [WHEN_THIS_ENTERS, WHENEVER_ANOTHER_ENTERS];
