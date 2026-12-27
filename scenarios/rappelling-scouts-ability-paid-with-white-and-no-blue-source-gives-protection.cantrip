@@ -1,0 +1,56 @@
+# Rappelling Scouts ({2}{W}: "This creature gains protection from the color of your choice until end of turn."): Scouts is cast on turn 3
+# with Plains, Plains, Mox Ruby and Mox Jet. No blue source is in play, so the ability is payable only because its cost is {2}{W}
+# (a {2}{U} cost would be refused). On turn 5 it is paid with Plains, Mox Ruby and Mox Jet, and Bot1 chooses Green.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Jet
+Rappelling Scouts
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rappelling Scouts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Rappelling Scouts.Activate(Ability: #1)
+Bot1.Colors(Green)
+? Stack.Count = 0
+? Bot1.Battlefield.Rappelling Scouts.ProtectionFrom = Green
+
+[Expect]
+Turn = 5

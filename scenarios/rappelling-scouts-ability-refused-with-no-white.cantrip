@@ -1,0 +1,55 @@
+# Rappelling Scouts ({2}{W}: this creature gains protection from the color of your choice until end of turn): on turn 5 Bot1 casts the Scouts
+# with three Plains and Mox Ruby, leaving Mox Jet, Mox Sapphire and Mox Emerald untapped: three mana and no white, so the ability's
+# {2}{W} can't be paid and its activation is refused.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Rappelling Scouts
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rappelling Scouts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Rappelling Scouts.Activate(Ability: #1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
