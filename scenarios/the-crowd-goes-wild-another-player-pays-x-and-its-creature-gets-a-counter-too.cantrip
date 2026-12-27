@@ -1,0 +1,60 @@
+# The Crowd Goes Wild's assist: "Another player can pay up to {X} of this spell's cost." (CR 702.132a). Bot1 announces
+# X = 2, so three targets are refused (CR 701.41a: "up to X target creatures"), and it names its own Memnite and
+# Bot2's. Bot2 pays {2} with Black Lotus and Bot1 pays {G}. Each of the two creatures gets one +1/+1 counter and
+# trample, though Bot2 controls one of them. Bot1's Ornithopter has no counter and gains nothing. On turn 4 the
+# trample has ended and the counters stay (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+The Crowd Goes Wild
+Memnite
+Ornithopter
+Forest x15
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.The Crowd Goes Wild.Cast(X: 2)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite; Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite)
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot2.PayCost(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+? Bot2.Mana = {R}
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Keywords = Trample
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 0
