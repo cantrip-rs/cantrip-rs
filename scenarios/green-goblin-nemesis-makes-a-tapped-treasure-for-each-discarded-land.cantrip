@@ -1,0 +1,56 @@
+# Green Goblin, Nemesis ({2}{B}{R}, 3/3 flying): "Whenever you discard a land card, create a tapped Treasure token." Turn 1 Bot1 plays Swamp,
+# casts Black Lotus and pays Green Goblin with the Lotus's three red and the Swamp's black. On turn 6 Bot2 (three lands: two Swamps and an Island,
+# since Heartless Pillage costs {2}{B}) casts Heartless Pillage on Bot1, and Bot1
+# discards two Mountains (chosen by Bot1). Each land discard makes one tapped Treasure: two Treasures, both tapped (CR 111.10a).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Green Goblin, Nemesis
+Mountain x3
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Swamp x2
+Heartless Pillage
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Green Goblin, Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Heartless Pillage.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Mountain; Mountain)
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Treasure Token#1.Tapped = true
+Bot1.Battlefield.Treasure Token#2.Tapped = true
+Bot1.Battlefield.Green Goblin, Nemesis.Counters.PlusOnePlusOne = (absent)

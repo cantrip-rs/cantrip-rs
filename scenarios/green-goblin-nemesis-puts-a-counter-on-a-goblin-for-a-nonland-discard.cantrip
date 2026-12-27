@@ -1,0 +1,56 @@
+# Green Goblin, Nemesis: "Whenever you discard a nonland card, put a +1/+1 counter on target Goblin you control. Whenever you discard a land card,
+# create a tapped Treasure token." Same setup as the land case. On turn 6 Bot2 (three lands, since Heartless Pillage costs {2}{B}) casts Heartless Pillage on Bot1, and Bot1 discards Memnite (a nonland
+# card) and a Mountain. The Goblin gets one +1/+1 counter (4/4) and one tapped Treasure appears.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Green Goblin, Nemesis
+Mountain x3
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Swamp x2
+Heartless Pillage
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Green Goblin, Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Heartless Pillage.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Memnite; Mountain)
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Battlefield.Green Goblin, Nemesis.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Green Goblin, Nemesis.Power = 4
+Bot1.Battlefield.Green Goblin, Nemesis.Toughness = 4
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
