@@ -1,0 +1,12 @@
+{
+  "name": "Dimensional Infiltrator",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Eldrazi",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\nFlash\nFlying\n{1}{C}: Target opponent exiles the top card of their library. If it's a land card, you may return this creature to its owner's hand. ({C} represents colorless mana.)",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
