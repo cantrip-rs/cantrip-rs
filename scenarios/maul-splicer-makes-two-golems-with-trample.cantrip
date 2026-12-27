@@ -1,0 +1,64 @@
+# Maul Splicer ({6}{G}) with seven sources (five Moxen and two Forests): its enters trigger makes two 3/3 Phyrexian Golem tokens,
+# and "Golem creatures you control have trample" gives both of them trample while Maul Splicer, not a Golem, has none.
+# Exactly two golems are made: no third one (the count is two, not three).
+
+[Bot1 Deck]
+Maul Splicer
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Maul Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Maul Splicer.Power = 1
+Bot1.Battlefield.Maul Splicer.Toughness = 1
+Bot1.Battlefield.Maul Splicer.Keywords = (absent)
+Bot1.Battlefield.Phyrexian Golem Token#1.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token#1.Toughness = 3
+Bot1.Battlefield.Phyrexian Golem Token#1.Keywords = Trample
+Bot1.Battlefield.Phyrexian Golem Token#2.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token#2.Toughness = 3
+Bot1.Battlefield.Phyrexian Golem Token#2.Keywords = Trample
+Bot1.Battlefield.Phyrexian Golem Token#3 = (absent)
+Bot1.Mana =
