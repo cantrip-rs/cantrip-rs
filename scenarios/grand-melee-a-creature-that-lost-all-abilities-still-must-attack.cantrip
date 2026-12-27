@@ -1,0 +1,46 @@
+# Grand Melee, then Turn to Frog on Bot2's Memnite in Bot2's own turn: "All creatures attack each combat if able" is a rule of Grand
+# Melee's and no ability the creature has (CR 613.11, 508.1d), so the Frog, 1/1 with no abilities (CR 613.1f), must still attack: an
+# attack with no creatures is refused, and it deals 1.
+
+[Bot1 Deck]
+Black Lotus
+Grand Melee
+Mox Sapphire
+Turn to Frog
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grand Melee.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Turn to Frog.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Subtypes = Frog
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Mountain; Mox Sapphire; Grand Melee
