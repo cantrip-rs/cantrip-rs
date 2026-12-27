@@ -1,0 +1,38 @@
+# Evolution Charm, mode three: "Target creature gains flying until end of turn." An opponent's creature may be the target: Bot2's
+# Memnite has flying, Bot1's doesn't, and on turn 2 the flying is gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Evolution Charm
+Memnite
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolution Charm.Cast(Ability: Without paying)
+Bot1.Modes(3)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Memnite.Keywords = (absent)

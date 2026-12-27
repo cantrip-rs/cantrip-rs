@@ -1,0 +1,42 @@
+# Evolution Charm, mode two: "Return target creature card from your graveyard to your hand." After Wrath of God, Memnite in
+# Bot2's graveyard and the noncreature card Wrath of God are refused as targets; Phyrexian Walker comes back and Bot1's Memnite
+# stays.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Wrath of God
+Evolution Charm
+Memnite
+Phyrexian Walker
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Wrath of God.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolution Charm.Cast(Ability: Without paying)
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Wrath of God)
+Bot1.Target(Bot1.Graveyard.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand = Phyrexian Walker
+Bot1.Graveyard = Evolution Charm; Wrath of God; Memnite; Show and Tell; Black Lotus
+Bot2.Graveyard = Memnite
