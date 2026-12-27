@@ -102,6 +102,19 @@ fn arrange_the_top_two(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Resul
     g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| g.ask(item.controller, ask.clone()).map(drop))
 }
 
+/// "Each player puts each creature they control on their choice of the top or bottom of their library."
+fn each_player_puts_their_creatures_on_top_or_bottom(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| {
+        for p in g.state().apnap().collect::<Vec<_>>() {
+            let cards = creatures(&*g, p);
+            let pile = |kind| Destination { kind, min: 0, max: u32::MAX, eligible: cards.clone() };
+            let destinations = vec![pile(DestinationKind::LibraryTop), pile(DestinationKind::LibraryBottom)];
+            g.ask(p, RequestKind::DistributeCards { source: item.object, cards: cards.clone(), destinations, may_shuffle: false })?;
+        }
+        Ok(())
+    })
+}
+
 /// "Secretly choose Human or Goblin." A creature type chosen is not published, even asked among the players' turns (A
 /// Killer Among Us chooses one in secret).
 fn choose_a_creature_type(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
@@ -173,6 +186,7 @@ const MAY_ABOUT_A_HAND_CARD: u8 = 6;
 const YOU_SACRIFICE: u8 = 7;
 const SECRET_NUMBERS: u8 = 8;
 const SECRET_VOTES: u8 = 9;
+const TOP_OR_BOTTOM: u8 = 10;
 
 static SOURCE: CardDef = CardDef {
     name: "Choice Publication Test Source",
@@ -188,6 +202,7 @@ static SOURCE: CardDef = CardDef {
         ability(cost("{0}"), you_sacrifice_a_creature, "{0}: Sacrifice a creature."),
         ability(cost("{0}"), each_player_secretly_chooses_a_number, "{0}: Each player secretly chooses a number from 0 to 3. Then those numbers are revealed, and each player loses that much life."),
         ability(cost("{0}"), each_player_secretly_votes_for_a_player, "{0}: Each player secretly votes for a player, then those votes are revealed. Each player loses 1 life for each vote they got. Then each player sacrifices a creature of their choice."),
+        ability(cost("{0}"), each_player_puts_their_creatures_on_top_or_bottom, "{0}: Each player puts each creature they control on their choice of the top or bottom of their library."),
     ],
     ..CardDef::BLANK
 };
@@ -394,6 +409,29 @@ fn a_hidden_arrangement_and_a_you_may_about_a_hidden_card_are_not_published() {
     g.answer(r.id, YOU, Answer::No).expect("a legal answer");
     g.run();
     assert!(chose(&g).is_empty(), "a \"you may\" about a card in a hand is not published");
+}
+
+/// Which end of a library each permanent goes to is published as the next player chooses (CR 101.4b), in the order they were
+/// offered: the order they are put there in is told to no one (CR 401.4).
+#[test]
+fn the_end_of_a_library_each_permanent_goes_to_is_published_without_the_order() {
+    for order in [[0, 1], [1, 0]] {
+        let Position { mut g, source, yours, .. } = position();
+        let r = activate_and_resolve(&mut g, source, TOP_OR_BOTTOM);
+        let top = order.map(|i| yours[i]).to_vec();
+        g.answer(r.id, YOU, Answer::Placements { placements: vec![top, Vec::new()], shuffle: false }).expect("a legal answer");
+        assert_eq!(next(&mut g).player, THEM);
+        let told = yours.map(|id| (YOU, source, ChoiceMade::Object(id), ChosenTo::PutOnTop)).to_vec();
+        assert_eq!(chose(&g), told);
+    }
+    let Position { mut g, source, yours, .. } = position();
+    let r = activate_and_resolve(&mut g, source, TOP_OR_BOTTOM);
+    g.answer(r.id, YOU, Answer::Placements { placements: vec![vec![yours[1]], vec![yours[0]]], shuffle: false }).expect("a legal answer");
+    assert_eq!(next(&mut g).player, THEM);
+    assert_eq!(chose(&g), vec![
+        (YOU, source, ChoiceMade::Object(yours[0]), ChosenTo::PutOnBottom),
+        (YOU, source, ChoiceMade::Object(yours[1]), ChosenTo::PutOnTop),
+    ]);
 }
 
 /// A creature type chosen among the turns is published as anything else chosen there is (CR 101.4b).

@@ -1956,9 +1956,10 @@ fn who_makes_it(source: ObjectId, candidates: Vec<PlayerId>) -> RequestKind {
 /// what kind of answer it takes - for labelled options the card label each one is (none for a label that is no card's words:
 /// a pile, a face, what the action that follows shows). Published are the objects and players chosen (nothing, of a choice
 /// that allowed none) and the cards a search found, a card's labelled options, a color, a card name, a subtype, a number, a
-/// "you may" answered, the effect that applies first and the event effects apply to first. Not published are where cards
-/// arranged on a library go (`DistributeCards`: hidden, CR 401.4; a graveyard's order is seen in the graveyard, arranged once
-/// they are there), and a "you may" about a card in a hidden zone, whose answer would say what the card is (CR 101.4a) - but
+/// "you may" answered, the effect that applies first and the event effects apply to first, and which end of a library each of
+/// several things all players can see is to go to (`DistributeCards`), never their order there (CR 401.4). Not published are where
+/// cards looked at in a hidden zone go (`DistributeCards`; a graveyard's order is seen in the graveyard, arranged once they are
+/// there), and a "you may" about a card in a hidden zone, whose answer would say what the card is (CR 101.4a) - but
 /// one asked as that card enters, which is no choice of the card: that is known, the card itself is not. A question among the
 /// turns whose meaning rests on a hidden card is asked unannounced (`cantrip_mechanics::players::unannounced`). A payment is
 /// published by the payment (`pay::resolution::pay_during_resolution`), and counters removed as a permanent enters
@@ -1984,6 +1985,9 @@ pub(crate) enum Shape {
     /// choice is told to nobody (`replace::effects_chosen`).
     Effects(Vec<Option<(ChoiceMade, Option<u32>)>>),
     Events(Vec<ReplacementOccurrence>),
+    /// Things all players can see, put on the top or the bottom of a library: which end each goes to, in the order they were
+    /// offered, so that nothing says the order they are put there in (CR 401.4).
+    LibraryEnds(Vec<ObjectId>),
 }
 
 /// Every answer the question of a choice made in secret takes: one option, one player, one card. No printed choice that is made
@@ -2024,6 +2028,12 @@ pub(crate) fn publishes(state: &GameState, kind: &RequestKind) -> Option<Publish
         RequestKind::ChooseNumber { source, .. } => (*source, ChosenTo::Choose, Shape::Number),
         RequestKind::ChooseColors { source, .. } | RequestKind::ChooseName { source, .. } | RequestKind::ChooseSubtype { source, .. } => {
             (*source, ChosenTo::Choose, Shape::Quality)
+        }
+        RequestKind::DistributeCards { source, cards, destinations, .. }
+            if matches!(destinations.as_slice(), [top, bottom] if top.kind == DestinationKind::LibraryTop && bottom.kind == DestinationKind::LibraryBottom)
+                && !cards.iter().any(|&card| hidden(card)) =>
+        {
+            (*source, ChosenTo::Choose, Shape::LibraryEnds(cards.clone()))
         }
         RequestKind::OrderReplacementOccurrences { occurrences } => (ObjectId::NONE, ChosenTo::ApplyFirst, Shape::Events(occurrences.clone())),
         RequestKind::May { source, purpose } => {
@@ -2658,6 +2668,12 @@ impl<'a> Cx<'a> {
                     if let Some(n) = value {
                         chose(self, ChoiceMade::Number(n));
                     }
+                }
+            }
+            (Shape::LibraryEnds(cards), Answer::Placements { placements, .. }) => {
+                for &card in cards {
+                    let to = if placements[0].contains(&card) { ChosenTo::PutOnTop } else { ChosenTo::PutOnBottom };
+                    self.tell_choice(Event::Chose { player, source, choice: ChoiceMade::Object(card), to });
                 }
             }
             (Shape::Events(events), Answer::CostPayment(i)) => {

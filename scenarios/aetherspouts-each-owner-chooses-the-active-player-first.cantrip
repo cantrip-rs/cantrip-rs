@@ -1,5 +1,5 @@
 # Aetherspouts with attackers of two owners (CR 108.3, 101.4): Bot1 attacks with its own Memnite and with Bot2's Ornithopter, taken with Act of
-# Treason. Bot1, the active player, chooses first and puts the Memnite on the bottom; nothing moves yet. Then Bot2, who owns the Ornithopter but
+# Treason. Bot1, the active player, chooses first and puts the Memnite on the bottom; nothing moves yet, and Bot2 is told (CR 101.4b). Then Bot2, who owns the Ornithopter but
 # does not control it, puts it on top of Bot2's library.
 
 [Bot1 Deck]
@@ -53,6 +53,7 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Arrange( | Memnite)
 ? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Chose = Memnite
 Bot2.Arrange(Ornithopter | )
 
 [Expect]
