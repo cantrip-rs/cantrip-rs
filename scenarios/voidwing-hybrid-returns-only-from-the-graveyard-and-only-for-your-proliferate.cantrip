@@ -1,0 +1,52 @@
+# Voidwing Hybrid: "When you proliferate, return this card from your graveyard to your hand" works only in the graveyard (CR 113.6m). On
+# turn 1 Bot1 proliferates with the Hybrid on the battlefield, and it stays there. Lightning Bolt puts it into the graveyard; on turn 2
+# Bot2 proliferates, and it stays there too.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Voidwing Hybrid
+Steady Progress
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Steady Progress
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Voidwing Hybrid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Steady Progress.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Voidwing Hybrid.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Voidwing Hybrid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Steady Progress.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Steady Progress; Black Lotus
+Bot1.Graveyard = Voidwing Hybrid; Lightning Bolt; Steady Progress; Black Lotus
+Stack.Count = 0

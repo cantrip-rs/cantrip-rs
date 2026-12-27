@@ -1,0 +1,54 @@
+# Voidwing Hybrid ({U}{B}, 2/1 flier with toxic 1) is cast on turn 1 and destroyed by Spread the Sickness on turn 3 targeting
+# itself. The spell's proliferate chooses the Everflowing Chalice (charge 1 to 2), and the Voidwing in the graveyard
+# triggers on "When you proliferate" and returns to Bot1's hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Everflowing Chalice
+Island
+Voidwing Hybrid
+Spread the Sickness
+Island x20
+
+[Bot2 Deck]
+Forest x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Voidwing Hybrid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spread the Sickness.Cast(Bot1.Battlefield.Voidwing Hybrid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot1.Battlefield.Voidwing Hybrid = (absent)
+Bot1.Graveyard = Spread the Sickness
+Bot1.Hand.Voidwing Hybrid.Power = 2
+Stack.Count = 0
