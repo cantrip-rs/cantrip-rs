@@ -4386,6 +4386,14 @@ pub fn destroy_first_target_and_gain_life<const N: i32>(g: &mut dyn Game, item: 
     gain_life(g, item, N)
 }
 
+/// "Destroy target [thing]. Create a Treasure token." (CR 701.8, 111.10a): the Treasure is made whether or not the target was
+/// destroyed (indestructible, regenerated); with its only target illegal the spell does neither (CR 608.2b). Crack Open, Deadly Derision
+/// and Grim Bounty print it.
+pub fn destroy_first_target_and_create_a_treasure(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    destroy_first_target(g, item)?;
+    crate::tokens::create_a_treasure(g, item)
+}
+
 /// "Destroy target [thing]. Scry N" (CR 701.8, 701.22, 608.2c): the scry follows whether or not the target was destroyed (indestructible,
 /// regenerated); with its only target illegal the spell does neither (CR 608.2b). Get the Point and Expose to Daylight (one), Guiding
 /// Bolt and Artisan's Sorrow (two) print it.
