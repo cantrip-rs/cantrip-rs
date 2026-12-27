@@ -10,7 +10,7 @@ use crate::activate::{activation_available, granted_by, ability_text, ability_wo
 use crate::cast::announce::{at_least_x, x_only_zero};
 use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
-use crate::cast::cost::{cast_changes, cost_addition_sources, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value};
+use crate::cast::cost::{cast_changes, cost_addition_sources, mana_more, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value};
 use crate::cast::payable::{cast_looks_covered, LooksCast, raised_x, spell_may_tap, x_available, x_payable};
 use crate::cast::as_cast::as_though_flash;
 use crate::permissions::{flash_cost_needed, judging_cast};
@@ -315,6 +315,13 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
         let x_cost = def.cost.mana.x > 0;
         let payment = activation_payment(cx, source, &chars, def, x_cost);
         let any = activation_any_of(cx, player, source, def, x_cost, instance);
+        // What the cost takes may add its mana cost to it (`PayRule::more_mana`): one of them is chosen, and what changes the total
+        // meets it all (CR 601.2f).
+        if option.paid_by.is_none() && def.cost.parts.adds_mana() {
+            let of = |base: ManaCost| ActivationRow::of(cx, advice, player, source, option.index, ability, def, base).total(&[]);
+            let with: Vec<(ManaCost, u32)> = mana_more(cx, asker, paid, &def.cost).iter().map(|more| of(def.cost.mana.plus(more))).collect();
+            return some_cost_covered(cx, player, paid, &with, def.x_cant_be_zero, &mana_covered(a, &payment, any));
+        }
         let totals = totals(&costs);
         ways.iter().any(|way| {
             let with: Vec<(ManaCost, u32)> = totals.iter().map(|&(mana, life)| (mana.plus(way), life)).collect();

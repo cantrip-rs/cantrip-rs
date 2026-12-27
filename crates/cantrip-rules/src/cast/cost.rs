@@ -1503,6 +1503,25 @@ pub(crate) fn mana_less(cx: &Cx, player: PlayerId, card: ObjectId, cost: &Cost) 
     each
 }
 
+/// Each different mana cost a part of `cost`, that of the ability `asker` is, could add to its total with one of what it may take
+/// now (`PayRule::more_mana`), an {X} of it 0 (CR 107.3g): a total the player can pay with one is what makes the activation look
+/// payable (advice).
+pub(crate) fn mana_more(cx: &Cx, asker: Asker, paid: Option<CostFor>, cost: &Cost) -> Vec<ManaCost> {
+    let mut each: Vec<ManaCost> = Vec::new();
+    for part in cost.parts.iter() {
+        let Some(more) = part.rule.more_mana else { continue };
+        let paying = pay::Payment::of(asker, None, &part, &[]);
+        let take = crate::pay::bans::takes(cx, paid, &paying, part.rule);
+        for c in take.rule.among.unwrap_or(take.from) {
+            let mana = ManaCost { x: 0, ..more(cx, &paying, &[c]) };
+            if !each.contains(&mana) {
+                each.push(mana);
+            }
+        }
+    }
+    each
+}
+
 /// Whether a part of `cost` takes mana of each type off the total (`PayRule::less_mana`).
 pub(crate) fn lessens_mana(cost: &Cost) -> bool {
     cost.parts.lessening().any(|(_, p)| p.rule.less_mana.is_some())

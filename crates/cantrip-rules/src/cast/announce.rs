@@ -1204,27 +1204,34 @@ impl Lessened {
             _ => ManaCost::ZERO,
         }
     }
+
+    /// The mana it adds to the total of the ability `asker` is (`PayRule::more_mana`), an {X} of it 0 (CR 107.3g).
+    pub(crate) fn adds(&self, cx: &Cx, asker: Asker) -> ManaCost {
+        match self.part.rule.more_mana {
+            Some(more) if !self.objects.is_empty() => ManaCost { x: 0, ..more(cx, &pay::Payment::of(asker, None, &self.part, &[]), &self.objects) },
+            _ => ManaCost::ZERO,
+        }
+    }
 }
 
-/// Chooses what the parts of `cost` that take something off the total take (`PayRule::less`), as `player` announces they will
-/// pay it (CR 601.2b: emerge's permanent, CR 702.119c; harmonize's creature, 702.180b; the cards a March exiles), before X and
-/// the targets, so that the total is determined knowing them (CR 601.2f). Nothing moves yet. A part with nothing it may take
-/// asks nothing and takes nothing, but one that must take something can't be paid then, and the cast is taken back (CR 601.2h,
-/// 734.1). `settled`: the generic mana the total will have, where nothing announced after this could change it - what a question
-/// that shows each object's worth says tapping it takes off (`Purpose::TapToReduce`: its worth but never more than that, CR
-/// 118.7a) - or `None`, where it says "up to".
-pub(crate) fn announce_less(cx: &mut Cx, player: PlayerId, spell: ObjectId, origin: CostOrigin, cost: &Cost, settled: &mut dyn FnMut(&mut Cx) -> Option<u32>, out: &mut Vec<Lessened>) -> R<()> {
-    let asker = Asker::spell(spell, player);
-    for (place, part) in cost.parts.lessening() {
-        let Some(less) = part.rule.less else { continue };
+/// Chooses what the parts of `cost` that take something off the total, or add to it, take (`PayRule::less`, `PayRule::more_mana`), as the
+/// controller of `asker` - the spell or the ability whose cost it is, `paid` for - announces they will pay it (CR 601.2b: emerge's
+/// permanent, CR 702.119c; harmonize's creature, 702.180b; the cards a March exiles), before X and the targets, so that the total is
+/// determined knowing them (CR 601.2f). Nothing moves yet. A part with nothing it may take asks nothing and takes nothing, but one that
+/// must take something can't be paid then, and the cast is taken back (CR 601.2h, 734.1). `settled`: the generic mana the total will have,
+/// where nothing announced after this could change it - what a question that shows each object's worth says tapping it takes off
+/// (`Purpose::TapToReduce`: its worth but never more than that, CR 118.7a) - or `None`, where it says "up to".
+pub(crate) fn announce_less(cx: &mut Cx, asker: Asker, paid: Option<CostFor>, origin: CostOrigin, cost: &Cost, settled: &mut dyn FnMut(&mut Cx) -> Option<u32>, out: &mut Vec<Lessened>) -> R<()> {
+    let (player, source) = (asker.controller, asker.source);
+    for (place, part) in cost.parts.iter().enumerate().filter(|(_, p)| p.rule.announced()) {
         let mut taken: Vec<ObjectId> = out.iter().flat_map(|l| l.objects.iter().copied()).collect();
         taken.sort_unstable();
         let paying = pay::Payment::of(asker, None, &part, &taken);
         if !(part.rule.able)(cx, &paying) {
             return Err(Stop::Cancel);
         }
-        let take = crate::pay::bans::takes(cx, Some(CostFor::Spell), &paying, part.rule);
-        if !cantrip_api::select::reachable(cx, &take.rule, player, spell, &take.from) {
+        let take = crate::pay::bans::takes(cx, paid, &paying, part.rule);
+        if !cantrip_api::select::reachable(cx, &take.rule, player, source, &take.from) {
             return Err(Stop::Cancel);
         }
         let could = take.rule.among.clone().unwrap_or_else(|| take.from.clone());
@@ -1233,15 +1240,15 @@ pub(crate) fn announce_less(cx: &mut Cx, player: PlayerId, spell: ObjectId, orig
         } else if crate::pay::executor::part_kind(part.rule).1 == Purpose::TapToReduce {
             // What each would take off, as the question shows it: exactly, where the total is settled, otherwise up to that.
             let most = settled(cx);
-            let worth = |cx: &Cx, c: ObjectId| (less.by)(cx, &paying, &[c]);
+            let worth = |cx: &Cx, c: ObjectId| part.rule.less.map_or(0, |less| (less.by)(cx, &paying, &[c]));
             let powers = could.iter().map(|&c| most.map_or(worth(cx, c), |most| worth(cx, c).min(most)) as i32).collect();
-            let ask = RequestKind::TapToReduce { source: spell, cards: could.clone(), powers, up_to: most.is_none() };
+            let ask = RequestKind::TapToReduce { source, cards: could.clone(), powers, up_to: most.is_none() };
             match cx.ask_core(player, ask, true)? {
                 Answer::Cards(cards) => cards,
                 _ => return Err(Stop::Cancel),
             }
         } else {
-            crate::pay::executor::choose_part(cx, Some(CostFor::Spell), &paying, &part)?
+            crate::pay::executor::choose_part(cx, paid, &paying, &part)?
         };
         out.push(Lessened { origin, place, part, objects, could });
     }
