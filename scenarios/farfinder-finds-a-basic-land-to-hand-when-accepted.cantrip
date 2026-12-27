@@ -1,0 +1,37 @@
+# Farfinder, {3} creature: "When this creature enters, you may search your library for a basic land card, reveal it, put it into
+# your hand, then shuffle." (CR 603.6a, 701.23). Paid with Black Lotus (three green). Bot1 accepts; the Tropical Island is a
+# nonbasic land and refused (CR 205.4a); the Forest is found into the hand, and the library is shuffled once. The ability triggers once.
+
+[Bot1 Deck]
+Black Lotus
+Farfinder
+Plains x5
+Forest
+Tropical Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Farfinder.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Tropical Island)
+! Bot1.Search(Forest; Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Farfinder
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Forest
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Forest

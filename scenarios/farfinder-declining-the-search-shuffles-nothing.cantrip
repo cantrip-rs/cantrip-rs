@@ -1,0 +1,26 @@
+# Farfinder's enters trigger is a "may": Bot1 declines, so no basic land is searched and the library is not shuffled (CR 701.23).
+
+[Bot1 Deck]
+Black Lotus
+Farfinder
+Plains x5
+Forest
+Tropical Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Farfinder.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Farfinder
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot1.Library.Count = 13
+Bot1.Shuffles = 0

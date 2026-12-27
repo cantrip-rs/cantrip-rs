@@ -1,0 +1,24 @@
+# Farfinder: Bot1 accepts with only nonbasic lands in the library, so the search finds none, and the library is still shuffled (CR 701.23b).
+
+[Bot1 Deck]
+Black Lotus
+Farfinder
+Plains x5
+Tropical Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Farfinder.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield = Farfinder
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1

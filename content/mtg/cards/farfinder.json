@@ -1,0 +1,11 @@
+{
+  "name": "Farfinder",
+  "manaCost": "{3}",
+  "type": "Creature — Fox",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Vigilance\nWhen this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
