@@ -1,0 +1,33 @@
+# Mage's Guile ({1}{U} instant) gives target creature shroud until end of turn. Bot1 casts it on its own Memnite, paying with
+# Mox Sapphire and Island, and Memnite has Shroud once the spell resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Mage's Guile
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mage's Guile.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Keywords = Shroud
+Bot1.Graveyard = Mage's Guile

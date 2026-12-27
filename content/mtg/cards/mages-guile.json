@@ -1,0 +1,6 @@
+{
+  "name": "Mage's Guile",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Target creature gains shroud until end of turn. (It can't be the target of spells or abilities.)\nCycling {U} ({U}, Discard this card: Draw a card.)"
+}
