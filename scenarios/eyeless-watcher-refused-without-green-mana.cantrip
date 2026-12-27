@@ -1,0 +1,28 @@
+# Eyeless Watcher costs {3}{G} (CR 107.4, 118.3). Bot1 floats four mana, none of it green: the cast is refused, and no
+# Scion is made.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Eyeless Watcher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Eyeless Watcher.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Eyeless Watcher.Colors =

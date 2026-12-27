@@ -1,0 +1,8 @@
+{
+  "name": "Eyeless Watcher",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\nWhen this creature enters, create two 1/1 colorless Eldrazi Scion creature tokens. They have \"Sacrifice this token: Add {C}.\""
+}
