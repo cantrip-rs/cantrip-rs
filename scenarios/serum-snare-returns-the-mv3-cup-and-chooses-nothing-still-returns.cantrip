@@ -1,0 +1,55 @@
+# Serum Snare {1}{U}: Bot2's Braidwood Cup has mana value 3, so it is returned to Bot2's hand. Bot1 chooses no permanent to proliferate,
+# and its Chalice stays at one charge counter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Island
+Serum Snare
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Braidwood Cup
+Arcane Spyglass
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Braidwood Cup.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Serum Snare.Cast(Bot2.Battlefield.Braidwood Cup)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+
+[Expect]
+Bot2.Battlefield.Braidwood Cup = (absent)
+Bot2.Hand.Count = 4
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Stack.Count = 0
