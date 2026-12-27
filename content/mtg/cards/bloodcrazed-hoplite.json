@@ -1,0 +1,8 @@
+{
+  "name": "Bloodcrazed Hoplite",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.\nWhenever a +1/+1 counter is put on this creature, remove a +1/+1 counter from target creature an opponent controls."
+}
