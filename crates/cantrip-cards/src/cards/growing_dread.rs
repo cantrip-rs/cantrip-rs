@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// opponent turns up is not it (`Event::TurnedFaceUp`'s `player`).
 fn you_turn_a_permanent_face_up(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match *event {
-        Event::TurnedFaceUp { permanent, player } if player == me.controller => Some(Fired { subject: Target::Object(permanent), data: [0; 2] }),
+        Event::TurnedFaceUp { permanent, player, .. } if player == me.controller => Some(Fired { subject: Target::Object(permanent), data: [0; 2] }),
         _ => None,
     }
 }

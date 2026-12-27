@@ -1,0 +1,51 @@
+# The Cyber-Controller is cast with X = 2, and with its enters ability on the stack Cyber Conversion turns it face down and Ixidor turns
+# it face up again. The X of the ability is the X of the spell it was (CR 107.3m), whatever has been done to the permanent since:
+# Bot2 mills two cards (library 11 to 9). No cost was paid to turn it face up, so that has no X to give (CR 702.37f).
+
+[Bot1 Deck]
+The Cyber-Controller
+Ixidor, Reality Sculptor
+Cyber Conversion
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island x11
+
+[Bot2 Deck]
+Island x7
+Memnite x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ixidor, Reality Sculptor.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Cyber-Controller.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cyber Conversion.Cast(Bot1.Battlefield.The Cyber-Controller)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Ixidor, Reality Sculptor.Activate(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Library.Count = 9
+Bot1.Battlefield.The Cyber-Controller.Power = 3

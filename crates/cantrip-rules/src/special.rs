@@ -206,8 +206,9 @@ pub(crate) fn special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, in
     // activation's are (CR 601.2g-h by way of 602.2b); its mana is `printed`.
     let whole = Cost { mana: ManaCost::ZERO, ..special_action_whole_cost(&*cx, cx.cards(), source, ability, def) };
     // An X in a morph or disguise cost is chosen as the special action is taken (CR 702.37f, 702.168e, 107.3a): announced
-    // first - from 1 where "X can't be 0", as a suspend cost's (CR 702.62a) - and kept on the object for its abilities to read,
-    // the action itself included.
+    // first - from 1 where "X can't be 0", as a suspend cost's (CR 702.62a) - and the action's own, as an activated ability's is: the
+    // action reads it (`StackItem::x`), and turning a permanent face up hands it to the abilities that trigger on that
+    // (`Event::TurnedFaceUp`). The object's own X is another (`Obj::x`, CR 107.3m).
     let mut x = None;
     if printed.x > 0 {
         let paid = untargeted_x(printed, XCosted::SpecialAction(ability));
@@ -227,11 +228,8 @@ pub(crate) fn special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, in
     let helpers = Helpers { purpose: special_action_paying(cx, source, ability, def), life: life + whole.life(), ..Helpers::NONE };
     let scope = PaymentScope::SpecialAction { asker: Asker::ability(source, player, instance, by) };
     pay_bill(cx, &Bill { life, x: x.unwrap_or(0), ..Bill::of(player, source, scope, &whole, mana, &helpers) })?;
-    // Turned face up for a cost with no X, an X chosen for the permanent before - as it was cast, say - is not this cost's.
-    if let Some(n) = x.or_else(|| cx.cards().turn_up(ability).map(|_| 0)) {
-        cx.st().update_obj(source, |o| o.x = n);
-    }
     let mut item = stack_item(StackKind::Activated, source, ability, player, about);
+    item.x = x.unwrap_or(0);
     // How the source acquired the ability (CR 607.5): what its effect is linked by.
     item.acquired = by.map_or_else(|| cx.s().copy_acquired(source, cx.cards().linked_card(ability.card)), |by| by.acquired);
     // A special action's effect is done at once; a question it asked would have nowhere to be answered.

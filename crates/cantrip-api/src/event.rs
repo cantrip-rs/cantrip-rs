@@ -472,8 +472,10 @@ pub enum Event {
     Entered { permanent: ObjectId, controller: PlayerId, types: TypeSet, known: u32 },
     /// A face-down permanent was turned face up (CR 708.7, 708.8) by `player`: the player who took the special action
     /// (CR 116.2b, 701.40b, 701.58b), or the controller of the spell or ability whose effect turned it up. The same
-    /// object, now with its normal characteristics.
-    TurnedFaceUp { permanent: ObjectId, player: PlayerId },
+    /// object, now with its normal characteristics. `x` is the X chosen for the cost that special action paid (CR 107.3d), which
+    /// X is in the permanent's abilities (CR 702.37f, 702.168e): 0 for a cost with none and for an effect, which has no cost paid. It
+    /// is not the X of the spell the permanent was (`Obj::x`), whose enters abilities may still be waiting to resolve (CR 107.3m).
+    TurnedFaceUp { permanent: ObjectId, player: PlayerId, x: u32 },
     /// A permanent phased out (CR 702.26b), directly or `indirect`ly with what it is attached to (CR 702.26g), under
     /// `controller`'s control. No zone change (CR 702.26d): the same object, which nothing sees until it phases in.
     PhasedOut { permanent: ObjectId, controller: PlayerId, indirect: bool },

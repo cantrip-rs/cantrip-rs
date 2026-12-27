@@ -43,10 +43,3 @@ pub fn turn_this_face_down(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     turn_face_down(g, &[item.object]);
     Ok(())
 }
-
-/// X in "when this creature is turned face up", for `AbilityDef::counted_by`: the X chosen as its morph cost was paid (CR 107.3d,
-/// 702.37f), 0 if an effect turned it face up. Read as the ability is put on the stack, `StackItem::counted` as it resolves.
-/// Bane of the Living and Warbreak Trumpeter print it.
-pub fn x_paid_to_turn_it_up(q: &dyn Query, asker: &Asker) -> u32 {
-    q.obj(asker.source).x.max(0) as u32
-}

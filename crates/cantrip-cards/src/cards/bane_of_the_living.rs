@@ -13,6 +13,6 @@ fn all_creatures_get_minus_x(g: &mut dyn Game, item: &StackItem) -> Result<(), S
 pub static CARD: CardDef = CardDef {
     ways: &[morph::way(Cost::mana(mana("{X}{B}{B}")), "Morph {X}{B}{B}")],
     abilities: &[triggered(triggers::THIS_TURNED_FACE_UP, all_creatures_get_minus_x, "When this creature is turned face up, all creatures get -X/-X until end of turn.")
-        .counted_by(morph::x_paid_to_turn_it_up)],
+        .counted_by_amount()],
     ..oracle::BANE_OF_THE_LIVING
 };

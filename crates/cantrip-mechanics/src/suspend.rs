@@ -68,10 +68,9 @@ pub const fn ability(cost: ManaCost, text: &'static str) -> AbilityDef {
         .special_action()
 }
 
-/// The X announced for the action is kept on the card (`GameState`'s `Obj::x`), read before the card changes zones.
+/// The X announced for the action (CR 107.3d).
 fn suspend_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = g.obj(item.object).x as i32;
-    exile_with_that_many_time_counters(g, item.object, x);
+    exile_with_that_many_time_counters(g, item.object, item.x as i32);
     Ok(())
 }
 

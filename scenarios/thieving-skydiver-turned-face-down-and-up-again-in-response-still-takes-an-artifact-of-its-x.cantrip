@@ -1,0 +1,59 @@
+# Thieving Skydiver is kicked with X = 2 and its enters ability targets Bot2's Mind Stone (mana value 2). In response Cyber Conversion
+# turns the Skydiver face down and Ixidor turns it face up again. As the ability resolves its target is judged again (CR 608.2b) by the
+# X of the spell the Skydiver was (CR 107.3m), still 2, so Bot1 gains control of the Mind Stone.
+
+[Bot1 Deck]
+Thieving Skydiver
+Ixidor, Reality Sculptor
+Cyber Conversion
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island x11
+
+[Bot2 Deck]
+Island
+Mind Stone
+Black Lotus
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ixidor, Reality Sculptor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mind Stone.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thieving Skydiver.Cast(Kicked: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cyber Conversion.Cast(Bot1.Battlefield.Thieving Skydiver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Ixidor, Reality Sculptor.Activate(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thieving Skydiver.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Ixidor, Reality Sculptor; Thieving Skydiver; Mind Stone
+Bot2.Battlefield.Count = 0

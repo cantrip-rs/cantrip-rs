@@ -5805,10 +5805,12 @@ pub const THIS_ENTERS_OR_TRANSFORMS: Trigger = when(EventMask(EventMask::ZONE_CH
 
 /// "When this creature is turned face up" (CR 708.8, 702.168d, 701.58b, 603.2): the face-down permanent that is turned up is this one, whoever turns
 /// it. Its face-up abilities exist from the moment it is turned up (CR 708.8), so the ability triggers on that event. A creature that
-/// enters face up has not been turned up. Aurelia's Vindicator, Essence of Antiquity and Forum Familiar print it.
+/// enters face up has not been turned up. `data[0]` is the X chosen for the cost paid to turn it up (CR 107.3d, 702.37f, 702.168e), 0
+/// if an effect turned it up, which `.counted_by_amount()` makes the ability's X (`StackItem::counted`): Bane of the Living and
+/// Warbreak Trumpeter. Aurelia's Vindicator, Essence of Antiquity and Forum Familiar print it.
 fn this_turned_face_up(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::TurnedFaceUp { permanent, .. } if *permanent == source => Fired::PLAIN,
+        Event::TurnedFaceUp { permanent, x, .. } if *permanent == source => Some(Fired { subject: Target::None, data: [*x, 0] }),
         _ => None,
     }
 }

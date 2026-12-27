@@ -9,12 +9,6 @@ fn other_creature_or_creature_card_in_a_graveyard(q: &dyn Query, asker: &Asker, 
     targets::other_creature_filter(q, asker, t) || targets::card_in_graveyard(q, t, &[CardType::Creature])
 }
 
-/// X in the abilities of a permanent turned face up by a disguise cost with an {X} is the X chosen as the special action was
-/// taken (CR 702.168e, 107.3d), the one the engine keeps on the permanent: the most targets the ability may have.
-fn x_chosen_for_the_disguise_cost(q: &dyn Query, asker: &Asker) -> u32 {
-    q.obj(asker.source).x as u32
-}
-
 /// "Exile up to X other target creatures from the battlefield and/or creature cards from graveyards" (CR 607.2a, 608.2b): the
 /// targets still legal are exiled together and remembered as exiled with this creature, for its leaves ability. They stay
 /// exiled when this creature has already left (the ruling: that ability found nothing to return).
@@ -36,7 +30,8 @@ pub static CARD: CardDef = CardDef {
             "When this creature is turned face up, exile up to X other target creatures from the battlefield and/or creature cards from graveyards.",
         )
         .targets(&[target(other_creature_or_creature_card_in_a_graveyard).between(0, TargetSpec::COUNTED)])
-        .counted_by(x_chosen_for_the_disguise_cost),
+        // X is the one chosen for its disguise cost (CR 702.168e, 107.3d).
+        .counted_by_amount(),
         triggered(
             THIS_LEAVES,
             effects::return_exiled_to_hand,

@@ -11,7 +11,7 @@ fn x_goblins(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     ways: &[morph::way(Cost::mana(mana("{X}{X}{R}")), "Morph {X}{X}{R}")],
     abilities: &[triggered(triggers::THIS_TURNED_FACE_UP, x_goblins, "When this creature is turned face up, create X 1/1 red Goblin creature tokens.")
-        .counted_by(morph::x_paid_to_turn_it_up)],
+        .counted_by_amount()],
     ..oracle::WARBREAK_TRUMPETER
 };
 

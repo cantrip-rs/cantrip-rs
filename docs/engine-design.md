@@ -226,7 +226,7 @@ asks it, moved to `cantrip_mechanics::history` when a second printed card asks i
 records events; no per-turn counter answers a history question, the layers' included: a static ability's condition reads
 the history through `LayerQuery::history` (below). A state that changes in place is recorded as it changes, so the
 history can answer for it afterwards: a permanent entering face down is `EnteredFaceDown` (with its controller then) and
-turning one face up is `TurnedFaceUp` (with the player who did it, CR 708.8), as the face-down status itself is gone
+turning one face up is `TurnedFaceUp` (with the player who did it and the X they paid, CR 708.8, 702.37f), as the face-down status itself is gone
 once it is turned up; a `Damage` record carries its source's controller and colors as it dealt the damage, which
 neither a later change of control or color nor the source leaving can alter.
 
@@ -852,8 +852,8 @@ searches only the values those players have. An activated ability's defined X is
   that pass apart. "Loses all abilities" (Humility, Turn to Frog) thus leaves no morph action, while a manifested or cloaked
   creature card is still turned up for its mana cost - a rules action, no ability of its card (Whisperwood Elemental's
   ruling). Its cost is the way's `turn_up`, a whole `Cost` paid as an
-  activation's is (`special_action_whole_cost`: "Morph—Pay 5 life", a discard, a return), X announced and kept on the
-  permanent (702.37f); megamorph's +1/+1 counter is put by `ops::turn_face_up_as` before `TurnedFaceUp` is recorded
+  activation's is (`special_action_whole_cost`: "Morph—Pay 5 life", a discard, a return), X announced and carried by
+  `TurnedFaceUp` (702.37f; `Obj::x` stays the spell's, 107.3m); megamorph's +1/+1 counter is put by `ops::turn_face_up_as` before `TurnedFaceUp` is recorded
   (702.37b, 708.11), only for that action. "Can't be turned face up" (101.2) is another permanent's static ability
   (`CardDef::face_up_bans`: Unable to Scream, Karlov Watchdog), read by `static_rules::cant_be_turned_face_up` where the
   special actions are offered (`activated_options`, so the ones `layers::turn_face_up_actions` gives back are vetoed too)

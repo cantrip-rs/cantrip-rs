@@ -1675,20 +1675,18 @@ pub(crate) fn can_be_turned_face_down(cx: &Cx, id: ObjectId) -> bool {
 
 /// `player` turns a face-down permanent face up (CR 701.40b, 708.2): it is the card it is, the same object (CR 708.8).
 /// Nothing happens where a static ability says it can't be turned face up (CR 101.2, `CardDef::face_up_bans`).
-/// `player` is the controller of the effect that turns it up; a special action, which keeps the X chosen for its cost, is
-/// `turn_face_up_as`. An effect's: no cost was paid to turn it up, so an X its abilities read is 0 (CR 107.3i, 702.37f), whatever was
+/// `player` is the controller of the effect that turns it up; a special action, which has the X chosen for its cost, is
+/// `turn_face_up_as`. An effect's: no cost was paid to turn it up, so the X of this turning up is 0 (CR 107.3i, 702.37f), whatever was
 /// chosen for it earlier - as it was cast, or as its morph cost was paid before it was turned face down again.
 pub fn turn_face_up(cx: &mut Cx, id: ObjectId, player: PlayerId) {
-    if live(cx.s(), id) && cx.s().obj(id).face_down && cx.s().obj(id).x != 0 {
-        cx.st().update_obj(id, |o| o.x = 0);
-    }
-    turn_face_up_as(cx, id, player, false);
+    turn_face_up_as(cx, id, player, false, 0);
 }
 
 /// `turn_face_up`, with a +1/+1 counter put on the permanent as it is turned face up where `megamorph` - its megamorph cost was
 /// paid to turn it up (CR 702.37b) - applied while it is turned face up, not afterward (CR 708.11): what triggers on its being
-/// turned face up sees the counter on it.
-pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: bool) {
+/// turned face up sees the counter on it. `x` is the X chosen for the cost paid to turn it up (CR 702.37f), which the event carries:
+/// `Obj::x` stays the X of the spell it was, for an enters ability of it that has yet to resolve (CR 107.3m).
+pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: bool, x: u32) {
     if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) || !cx.s().obj(id).face_down {
         return;
     }
@@ -1748,7 +1746,7 @@ pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: b
         let controller = cx.s().obj(id).controller;
         counters::put(cx, id, CounterKind::PlusOne, 1, controller, counters::How::Effect);
     }
-    cx.emit(Event::TurnedFaceUp { permanent: id, player });
+    cx.emit(Event::TurnedFaceUp { permanent: id, player, x });
 }
 
 /// CR 406.3a: a card exiled face down that is played is turned face up just before the player announces it (CR 601.2) or

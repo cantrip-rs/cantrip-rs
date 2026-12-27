@@ -162,7 +162,9 @@ pub struct ObjRow {
     /// The Aura it was put onto the battlefield with and attached to (Animate Dead's "enchant creature put onto the
     /// battlefield with this Aura").
     pub entered_with: Option<ObjectId>,
-    /// The X its spell was cast with (CR 107.3m), carried to the permanent: an enters trigger that reads X.
+    /// The X its spell was cast with (CR 107.3m), carried to the permanent for its enters abilities, which read it however long they
+    /// wait and whatever happens to the permanent: nothing changes it once it has entered. 0 for one that was not cast, or that entered
+    /// as a copy of another (CR 107.3j). The X of a cost paid to turn it face up is another (`Event::TurnedFaceUp`).
     pub x: u32,
     /// Designations and choices a permanent carries that no counter or characteristic holds.
     pub marks: Marks,

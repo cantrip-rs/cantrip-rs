@@ -2629,7 +2629,7 @@ pub trait Game: Query {
     fn put_all_onto_battlefield_face_down_under(&mut self, objects: &[(ObjectId, PlayerId)], how: FaceDown) -> Result<Vec<Option<ObjectId>>, Suspend>;
     /// `player` turns a face-down permanent face up (CR 701.40b, 708.2, 708.8): the player taking the special action, or
     /// the controller of the effect that turns it up. Recorded as `Event::TurnedFaceUp`. Nothing if it is not one. An effect's: no
-    /// cost was paid, so the X of the permanent's abilities is 0 (CR 702.37f).
+    /// cost was paid, so the X its turning face up has is 0 (CR 702.37f).
     fn turn_face_up(&mut self, permanent: ObjectId, player: PlayerId);
     /// Turns permanents face down together (CR 708.2a): each stays the object it is, with its counters, what is attached to it and
     /// its controller, and is while face down what `values` (`Query::card_id`) lists, a definition that is `CardDef::face_down`:
@@ -2640,8 +2640,8 @@ pub trait Game: Query {
     /// `turn_face_up` by the special action of morph or disguise (CR 702.37e, 702.168d), with a +1/+1 counter put on it as it
     /// is turned face up where `megamorph` (its megamorph cost was paid to turn it up, CR 702.37b, 708.11): the rules' own
     /// (`intrinsic`), never a card's. That action, or paying a manifested or cloaked creature card's mana cost (CR 701.40b, 701.58b),
-    /// keeps the X chosen for its cost (CR 702.37f).
-    fn turn_face_up_as(&mut self, permanent: ObjectId, player: PlayerId, megamorph: bool);
+    /// gives the X chosen for its cost, `x` (CR 702.37f, `Event::TurnedFaceUp`).
+    fn turn_face_up_as(&mut self, permanent: ObjectId, player: PlayerId, megamorph: bool, x: u32);
     /// "[These permanents] phase out" (CR 702.26b), all at once: each one still on the battlefield, and indirectly what is
     /// attached to it (CR 702.26g). They phase in during the untap step of the player who controlled them (CR 502.1).
     fn phase_out(&mut self, permanents: &[ObjectId]);

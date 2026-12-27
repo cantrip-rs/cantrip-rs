@@ -4377,8 +4377,8 @@ impl cantrip_api::Game for Cx<'_> {
         ops::turn_face_down(self, permanents, values)
     }
 
-    fn turn_face_up_as(&mut self, permanent: ObjectId, player: PlayerId, megamorph: bool) {
-        ops::turn_face_up_as(self, permanent, player, megamorph);
+    fn turn_face_up_as(&mut self, permanent: ObjectId, player: PlayerId, megamorph: bool, x: u32) {
+        ops::turn_face_up_as(self, permanent, player, megamorph, x);
     }
 
     fn phase_out(&mut self, permanents: &[ObjectId]) {

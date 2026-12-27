@@ -82,7 +82,7 @@ fn an_effect_turns_a_cloaked_creature_face_up_as_its_controller() {
     assert!(!game.state.obj(permanent).face_down);
     assert_eq!(game.name(permanent), "Llanowar Elves");
     let turned: Vec<PlayerId> = game.log.iter().filter_map(|r| match r.event {
-        Event::TurnedFaceUp { permanent: p, player } if p == permanent => Some(player),
+        Event::TurnedFaceUp { permanent: p, player, .. } if p == permanent => Some(player),
         _ => None,
     }).collect();
     assert_eq!(turned, [PlayerId(0)]);

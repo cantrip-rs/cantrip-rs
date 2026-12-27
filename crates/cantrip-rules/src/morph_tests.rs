@@ -92,6 +92,29 @@ static SWELLER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn gain_the_spells_x(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let x = g.obj(item.object).x;
+    g.gain_life(item.controller, x as i32);
+    Ok(())
+}
+fn gain_ten_times_the_morphs_x(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.gain_life(item.controller, 10 * item.counted as i32);
+    Ok(())
+}
+/// "When this creature enters, you gain X life. / When this creature is turned face up, you gain ten times X life. / Morph {X}{G}": a
+/// 2/2 for {X}{G}.
+static HERALD: CardDef = CardDef {
+    name: "Morph Test Herald",
+    cost: mana("{X}{G}"),
+    text: "When this creature enters, you gain X life.\nWhen this creature is turned face up, you gain ten times X life.\nMorph {X}{G}",
+    abilities: &[
+        triggered(cantrip_mechanics::triggers::THIS_ENTERS, gain_the_spells_x, "When this creature enters, you gain X life."),
+        triggered(cantrip_mechanics::triggers::THIS_TURNED_FACE_UP, gain_ten_times_the_morphs_x, "When this creature is turned face up, you gain ten times X life.")
+            .counted_by_amount(),
+    ],
+    ..SWELLER
+};
+
 /// "Morph {1}{U} / As this creature is turned face up, it becomes your choice of 5/1 or 1/5.": Aquamorph Entity's shape, a */*. The
 /// choice is asked in the middle of the special action or effect that turns it up.
 fn five_one_or_one_five(g: &mut dyn cantrip_api::Game, asker: &Asker) {
@@ -329,7 +352,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 
 /// Your main phase with priority and an empty stack.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SKYWARDEN, &GROWER, &MASK, &CUTTHROAT, &SWELLER, &BIRD_FLASH, &CREATURE_FLASH, &COLORLESS_FROM_TOP, &WHITE_FROM_TOP, &CREATURE_FROM_TOP, &INSTANT_FROM_TOP, &LANDS_FROM_TOP, &CAVERN, &HUSH, &PRAYERS, &NO_WHITE, &NO_COLORLESS, &CASTER, &BEAR, &HUMBLER, &SHROUDER, &WATCHER, &BUBBLER, &REDUCER, &DOOM, &STEEL, &PUP, &HALF, &OTHER_HALF, &SHIFTER, &UNVEIL])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SKYWARDEN, &GROWER, &MASK, &CUTTHROAT, &SWELLER, &BIRD_FLASH, &CREATURE_FLASH, &COLORLESS_FROM_TOP, &WHITE_FROM_TOP, &CREATURE_FROM_TOP, &INSTANT_FROM_TOP, &LANDS_FROM_TOP, &CAVERN, &HUSH, &PRAYERS, &NO_WHITE, &NO_COLORLESS, &CASTER, &BEAR, &HUMBLER, &SHROUDER, &WATCHER, &BUBBLER, &REDUCER, &DOOM, &STEEL, &PUP, &HALF, &OTHER_HALF, &SHIFTER, &UNVEIL, &HERALD])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -410,6 +433,34 @@ fn cast_face_down(g: &mut Game, card: ObjectId) -> ObjectId {
     let spell = g.state.stack.last().expect("the spell is on the stack").object;
     assert_eq!(g.state.obj(card).became, Some(spell));
     spell
+}
+
+/// Turns `permanent` face up for its morph cost, announcing `x` for the {X} in it.
+fn turn_up_for_x(g: &mut Game, permanent: ObjectId, x: u32) {
+    let option = turn_up_option(g, permanent, TurnUp::Morph).expect("turning it face up is offered");
+    let r = next(g);
+    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+    let mut announced = false;
+    loop {
+        let r = next(g);
+        let RequestKind::PayCosts { options, announcing, .. } = &r.kind else { break };
+        if *announcing {
+            g.answer(r.id, r.player, Answer::Announce(x)).expect("that X is legal");
+            announced = true;
+            continue;
+        }
+        let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("the pool pays").clone();
+        g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+    }
+    assert!(announced, "X is announced");
+}
+
+/// The X chosen for the cost that last turned `permanent` face up (`Event::TurnedFaceUp`).
+fn turned_up_x(g: &Game, permanent: ObjectId) -> Option<u32> {
+    g.log.iter().rev().find_map(|r| match r.event {
+        Event::TurnedFaceUp { permanent: p, x, .. } if p == permanent => Some(x),
+        _ => None,
+    })
 }
 
 /// Passes priority until the stack is empty.
@@ -524,7 +575,7 @@ fn a_morph_is_turned_face_up_for_its_morph_cost_by_its_controller() {
     assert_eq!((c.name, c.power, c.toughness), ("Morph Test Skywarden", Some(4), Some(5)));
     assert!(c.has(Keyword::Flying));
     assert_eq!(g.state.obj(permanent).counters(CounterKind::PlusOne), 0, "morph puts no counter");
-    assert!(g.log.iter().any(|r| matches!(r.event, Event::TurnedFaceUp { permanent: p, player } if p == permanent && player == YOU)));
+    assert!(g.log.iter().any(|r| matches!(r.event, Event::TurnedFaceUp { permanent: p, player, .. } if p == permanent && player == YOU)));
 }
 
 /// CR 702.37b, 708.11: turned face up for its megamorph cost it gets a +1/+1 counter as it is turned face up.
@@ -790,9 +841,9 @@ fn face_down_copy_resolved(def: &'static CardDef) -> (Game, ObjectId) {
 }
 
 /// CR 702.37e-f, 107.3a: an X in a morph cost is announced as the special action is taken, paid as that much generic mana,
-/// and kept on the permanent for its other abilities to read.
+/// and carried by its turning face up for its other abilities to read.
 #[test]
-fn an_x_in_a_morph_cost_is_announced_paid_and_kept() {
+fn an_x_in_a_morph_cost_is_announced_paid_and_carried() {
     let mut g = game();
     let card = put(&mut g, &SWELLER, Zone::hand(YOU));
     add(&mut g, Mana::C, 3);
@@ -801,30 +852,15 @@ fn an_x_in_a_morph_cost_is_announced_paid_and_kept() {
     let permanent = g.state.obj(spell).became.expect("it resolved");
     add(&mut g, Mana::G, 1);
     add(&mut g, Mana::C, 3);
-    let option = turn_up_option(&mut g, permanent, TurnUp::Morph).expect("turning it face up is offered");
-    let r = next(&mut g);
-    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
-    let mut announced = false;
-    loop {
-        let r = next(&mut g);
-        let RequestKind::PayCosts { options, announcing, .. } = &r.kind else { break };
-        if *announcing {
-            g.answer(r.id, r.player, Answer::Announce(2)).expect("X = 2 is legal");
-            announced = true;
-            continue;
-        }
-        let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("the pool pays").clone();
-        g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
-    }
-    assert!(announced, "X is announced");
+    turn_up_for_x(&mut g, permanent, 2);
     assert!(!g.state.obj(permanent).face_down);
     assert_eq!(g.state.player(YOU).pool.total(), 1, "X = 2 paid {{2}}{{G}} of the four");
-    assert_eq!(g.state.obj(permanent).x, 2, "the X chosen is kept (CR 702.37f)");
+    assert_eq!(turned_up_x(&g, permanent), Some(2), "the X chosen is what its abilities read (CR 702.37f)");
 }
 
 /// CR 107.3i, 702.37f: the X an ability of a permanent turned face up reads is the one chosen as its morph cost was paid. Turned up
-/// by an effect, or for a cost that has no X, nothing was chosen, and an X left from before (it was turned face down since) is not
-/// read.
+/// by an effect, or for a cost that has no X, nothing was chosen, and the X its spell was cast with is another, which stays for its
+/// enters abilities (CR 107.3m).
 #[test]
 fn a_permanent_turned_up_without_an_x_cost_has_no_x_from_before() {
     let mut g = game();
@@ -832,14 +868,58 @@ fn a_permanent_turned_up_without_an_x_cost_has_no_x_from_before() {
     g.state.update_obj(by_effect, |o| o.x = 3);
     cantrip_api::Game::turn_face_up(&mut cx(&mut g), by_effect, YOU);
     assert!(!g.state.obj(by_effect).face_down);
-    assert_eq!(g.state.obj(by_effect).x, 0, "turned up by an effect");
+    assert_eq!((turned_up_x(&g, by_effect), g.state.obj(by_effect).x), (Some(0), 3), "turned up by an effect");
     let for_mana_cost = manifest(&mut g, &SWELLER);
     g.state.update_obj(for_mana_cost, |o| o.x = 3);
     add(&mut g, Mana::G, 2);
     let option = turn_up_option(&mut g, for_mana_cost, TurnUp::ManaCost).expect("its mana cost turns it up");
     take(&mut g, &option);
     assert!(!g.state.obj(for_mana_cost).face_down);
-    assert_eq!(g.state.obj(for_mana_cost).x, 0, "turned up for {{1}}{{G}}");
+    assert_eq!((turned_up_x(&g, for_mana_cost), g.state.obj(for_mana_cost).x), (Some(0), 3), "turned up for {{1}}{{G}}");
+}
+
+/// CR 107.3m, 702.37f: an enters ability has the X of the spell the permanent was, though the permanent is turned face down and up
+/// again while it waits - by an effect, or for a morph cost whose own X is only its turning face up's. Cast with X = 3, and, the
+/// second time, turned up for X = 2.
+#[test]
+fn an_enters_ability_keeps_the_spells_x_while_its_permanent_is_turned_down_and_up() {
+    for (by_morph, gained) in [(false, [0, 3]), (true, [20, 23])] {
+        let mut g = game();
+        let spell = put(&mut g, &HERALD, Zone::STACK);
+        g.state.update_obj(spell, |o| o.x = 3);
+        let ability = AbilityRef { card: g.cards.id_of(&HERALD), index: u8::MAX };
+        g.state.stack_push(StackItem { x: 3, ..crate::actions::stack_item(StackKind::Spell, spell, ability, YOU, &[]) });
+        reoffer(&mut g);
+        while g.state.stack.last().is_none_or(|i| i.kind != StackKind::Triggered) {
+            let r = next(&mut g);
+            g.answer(r.id, r.player, Answer::Pass).expect("a legal answer");
+            g.run();
+        }
+        let permanent = g.state.stack[0].object;
+        cantrip_mechanics::morph::turn_face_down(&mut cx(&mut g), &[permanent]);
+        assert!(g.state.obj(permanent).face_down);
+        let life = g.state.player(YOU).life;
+        if by_morph {
+            add(&mut g, Mana::G, 3);
+            turn_up_for_x(&mut g, permanent, 2);
+        } else {
+            cantrip_api::Game::turn_face_up(&mut cx(&mut g), permanent, YOU);
+            reoffer(&mut g);
+        }
+        assert!(!g.state.obj(permanent).face_down);
+        g.run();
+        let mut after = Vec::new();
+        while !g.state.stack.is_empty() {
+            let waiting = g.state.stack.len();
+            while g.state.stack.len() == waiting {
+                let r = next(&mut g);
+                g.answer(r.id, r.player, Answer::Pass).expect("a legal answer");
+                g.run();
+            }
+            after.push(g.state.player(YOU).life - life);
+        }
+        assert_eq!(after, gained, "ten for each X of its turning up, then one for each X of its spell");
+    }
 }
 
 /// Answers the choice SHIFTER asks as it is turned face up, which waits with the permanent still face down.
@@ -1287,7 +1367,7 @@ fn an_effect_does_not_turn_up_a_permanent_that_cant_be_turned_face_up() {
         unshroud(&mut g, aura);
         crate::ops::turn_face_up(&mut cx(&mut g), permanent, THEM);
         assert!(!g.state.obj(permanent).face_down, "{how:?}");
-        assert!(g.log.iter().any(|r| matches!(r.event, Event::TurnedFaceUp { permanent: p, player } if p == permanent && player == THEM)));
+        assert!(g.log.iter().any(|r| matches!(r.event, Event::TurnedFaceUp { permanent: p, player, .. } if p == permanent && player == THEM)));
     }
 }
 

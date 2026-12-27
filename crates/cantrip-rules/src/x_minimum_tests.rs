@@ -51,7 +51,7 @@ static DOZER: CardDef = CardDef {
 };
 
 fn sleep_for_x(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = g.obj(item.object).x;
+    let x = item.x;
     let exiled = g.exile(item.object);
     g.add_counters(exiled, CounterKind::Time, x as i32);
     Ok(())

@@ -376,7 +376,7 @@ pub const RIOT_HASTE: u8 = 1;
 /// time its controller has priority, by paying its mana cost. A special action (CR 116.2): no stack. The cost is the card's
 /// own, which the rules read off the permanent (`special::special_action`), not off this ability.
 fn turn_face_up(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.turn_face_up_as(item.object, item.controller, false);
+    g.turn_face_up_as(item.object, item.controller, false, item.x);
     Ok(())
 }
 
@@ -395,13 +395,13 @@ fn can_turn_face_up(q: &dyn Query, asker: &Asker) -> bool {
 /// permanent gets a +1/+1 counter as it is turned face up (CR 702.37b, 708.11).
 fn turn_face_up_for_morph(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let megamorph = g.turn_up_way(item.object, TurnUp::Morph).is_some_and(|w| w.kind == WayKind::Megamorph);
-    g.turn_face_up_as(item.object, item.controller, megamorph);
+    g.turn_face_up_as(item.object, item.controller, megamorph, item.x);
     Ok(())
 }
 
 /// "Turn it face up for its disguise cost" (CR 702.168d, 116.2b), as morph's (CR 701.40d, 701.58d).
 fn turn_face_up_for_disguise(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.turn_face_up_as(item.object, item.controller, false);
+    g.turn_face_up_as(item.object, item.controller, false, item.x);
     Ok(())
 }
 
