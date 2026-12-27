@@ -1571,6 +1571,7 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
                     EffectKind::ProtectionFromMulticolored => given.protection_multicolored = true,
                     EffectKind::ProtectionFromSnow => given.protection_snow = true,
+                    EffectKind::ProtectionFromCorrupted => given.protection_corrupted = true,
                     EffectKind::ProtectionFromEverything => given.protection_everything = true,
                     EffectKind::ProtectionFromPlayer(p) => given.protection_players |= 1 << p.0,
                     _ => {}

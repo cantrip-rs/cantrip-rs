@@ -304,6 +304,11 @@ fn protection_from_corrupted_permanents_follows_their_counters_and_what_they_las
     let warded = put(&mut game, &WARDED, 0);
     let lost = put(&mut game, &WARDED, 0);
     grant(&mut game, lost, EffectKind::LoseAllAbilities);
+    // The same protection, granted by an effect (Concerted Effort), is an ability it can lose too.
+    let granted = put(&mut game, &PLAIN_CREATURE, 0);
+    grant(&mut game, granted, EffectKind::ProtectionFromCorrupted);
+    grant(&mut game, lost, EffectKind::ProtectionFromCorrupted);
+    grant(&mut game, lost, EffectKind::LoseAllAbilities);
     let sources = [0, 1, 2].map(|_| put(&mut game, &PLAIN_CREATURE, 1));
     let mut cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: Some(PlayerId(0)), producing: None, reached: None };
     let judged = |q: &dyn Query, by: ObjectId| sources.map(|source| q.chars(by).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
@@ -312,6 +317,7 @@ fn protection_from_corrupted_permanents_follows_their_counters_and_what_they_las
     g.add_counters(sources[0], CounterKind::Corruption, 1);
     g.add_counters(sources[1], CounterKind::Charge, 1);
     assert_eq!(judged(&cx, warded), [true, false, false], "only the one with a corruption counter is covered");
+    assert_eq!(judged(&cx, granted), [true, false, false], "granted, it covers the same");
     assert_eq!(judged(&cx, lost), [false; 3], "CR 613.1f: the protection is lost with every ability");
     let g: &mut dyn cantrip_api::Game = &mut cx;
     g.exile(sources[0]);

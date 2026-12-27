@@ -2022,6 +2022,9 @@ pub enum EffectKind {
     ProtectionFromMulticolored,
     /// Protection from snow (CR 702.16a), in layer 6 (`Chars::protection_snow`): what Concerted Effort gives where a creature has it.
     ProtectionFromSnow,
+    /// Protection from permanents with corruption counters on them (CR 702.16a), in layer 6 (`Chars::protection_corrupted`): what
+    /// Concerted Effort gives where a creature has it (Geyadrone Dihada, animated).
+    ProtectionFromCorrupted,
     /// Gains riot (CR 702.136a), in layer 6 (`Chars::riot`), one instance each (CR 702.136b): what mana does to the creature spell it is
     /// spent on (`MANA_GIVES_RIOT`), and so to the permanent that becomes (CR 400.7a).
     GainRiot,
