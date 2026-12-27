@@ -1,0 +1,54 @@
+# Drowner of Hope's "Sacrifice an Eldrazi Scion: Tap target creature." (CR 701.21a for the sacrifice, CR 115.1 for the target). Bot1 casts the Drowner on
+# turn 1 as in the enters scenario. On turn 3 Bot1 sacrifices one Scion to tap Bot2's Grizzly Bears (a creature, so it is a legal target), and the second
+# Scion stays on the battlefield. No mana is needed for the ability.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island
+Drowner of Hope
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drowner of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Drowner of Hope.Activate(Bot2.Battlefield.Grizzly Bears; Sacrifice: Eldrazi Scion Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot1.Battlefield.Drowner of Hope.Power = 5
