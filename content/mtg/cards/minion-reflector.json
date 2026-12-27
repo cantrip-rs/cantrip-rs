@@ -1,0 +1,6 @@
+{
+  "name": "Minion Reflector",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "Whenever a nontoken creature you control enters, you may pay {2}. If you do, create a token that's a copy of that creature, except it has haste and \"At the beginning of the end step, sacrifice this permanent.\""
+}
