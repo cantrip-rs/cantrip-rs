@@ -1,0 +1,8 @@
+{
+  "name": "Tidal Terror",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Octopus",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Whenever this creature attacks, you may tap two other untapped creatures you control. If you do, this creature can't be blocked this turn.\nIslandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)"
+}
