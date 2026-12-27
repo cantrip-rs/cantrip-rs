@@ -1,0 +1,54 @@
+# A Clone that copies Eldrazi Repurposer (CR 707.2) was cast as Clone, so no cast trigger of the Repurposer happens for
+# it, and entering makes nothing. When the Clone dies on turn 5 it was a Repurposer on the battlefield (CR 603.10a), and
+# it makes the second Spawn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Eldrazi Repurposer
+Island
+Clone
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eldrazi Repurposer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Clone.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Eldrazi Repurposer)
+? Stack.Count = 0
+? Bot1.Battlefield.Eldrazi Repurposer#2.Power = 3
+? Bot1.Battlefield.Eldrazi Spawn Token#2 = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Eldrazi Repurposer#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Clone; Lightning Bolt
+Bot1.Battlefield.Eldrazi Spawn Token#2.Toughness = 1
+Bot1.Battlefield.Eldrazi Spawn Token#3 = (absent)

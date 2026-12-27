@@ -1,0 +1,52 @@
+# Eldrazi Repurposer dies in combat (CR 700.4): Bot2's Alpine Grizzly (4/2, cast with Black Lotus mana) blocks it on turn 3. The Repurposer takes 4 and
+# dies, and the Alpine Grizzly dies to 3 damage too. The dies trigger makes a second Spawn, so two Spawns sit beside the three Moxes.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Eldrazi Repurposer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Alpine Grizzly
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eldrazi Repurposer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Eldrazi Repurposer > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Alpine Grizzly > Eldrazi Repurposer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Eldrazi Repurposer = (absent)
+Bot2.Battlefield.Alpine Grizzly = (absent)
+Bot1.Battlefield.Eldrazi Spawn Token#1.Toughness = 1
+Bot1.Battlefield.Eldrazi Spawn Token#2.Toughness = 1
+Bot1.Battlefield.Count = 5

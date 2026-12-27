@@ -1,0 +1,43 @@
+# Eldrazi Repurposer: "When you cast this spell" makes its Spawn even if the spell is then countered (CR 601.2i, 603.3).
+# A countered spell goes from the stack to the graveyard and has not died (CR 700.4), so there is no second Spawn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Eldrazi Repurposer
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eldrazi Repurposer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Eldrazi Repurposer)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Eldrazi Repurposer
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
