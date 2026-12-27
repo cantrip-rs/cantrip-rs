@@ -1,0 +1,48 @@
+# Ebonblade Reaper (Morph {3}{B}{B}, CR 702.37a): on turn 3 Mox Jet, Mox Pearl, Mox Sapphire, Mox Ruby and Mox Emerald make five
+# mana, the right amount, but only one of it is black and the cost needs two. So it can't be turned face up (CR 702.37e) and stays
+# a face-down 2/2 (CR 708.2a).
+
+[Bot1 Deck]
+Black Lotus
+Ebonblade Reaper
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ebonblade Reaper.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Toughness = 2

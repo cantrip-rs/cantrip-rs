@@ -1,0 +1,32 @@
+# Ebonblade Reaper cast face up for {2}{B} on turn 1 (Black Lotus gives three black). On turn 3 it attacks Bot2, which has no
+# creatures. The attack trigger makes Bot1 lose half of 20, rounded up: 10. The 1 combat damage then takes Bot2 to 19, and the
+# damage trigger makes Bot2 lose half of 19, rounded up (10): 9.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Ebonblade Reaper
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ebonblade Reaper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ebonblade Reaper > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 9

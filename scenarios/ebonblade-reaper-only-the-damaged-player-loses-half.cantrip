@@ -1,0 +1,26 @@
+# Ebonblade Reaper attacks Bot2 on turn 4 of a three-player game: Bot1 loses half its life (20 to 10). It deals 1 combat damage to
+# Bot2, and "that player" loses half of the 19 left, rounded up (CR 107.1a): 10, to 9. Bot3 loses nothing.
+
+[Bot1 Deck]
+Black Lotus
+Ebonblade Reaper
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ebonblade Reaper.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Ebonblade Reaper > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 9
+Bot3.Life = 20
