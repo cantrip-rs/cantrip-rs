@@ -1,0 +1,34 @@
+# Explosive Vegetation's "up to two" (CR 701.23b): three basic Forests are in the library, so a search for three is refused, and a
+# search for one finds exactly one of them; the other two stay in the library. The Forest enters tapped and the library is shuffled once.
+# Paid with Black Lotus (three green) and Mox Emerald's {G}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Explosive Vegetation
+Plains x4
+Forest x3
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Explosive Vegetation.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest#1; Forest#2; Forest#3)
+Bot1.Search(Forest#1)
+? Bot1.Battlefield.Forest.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Emerald
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Explosive Vegetation; Black Lotus
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1

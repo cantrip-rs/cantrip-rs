@@ -1,0 +1,43 @@
+# Explosive Vegetation, {3}{G} sorcery: "Search your library for up to two basic land cards, put them onto the battlefield tapped, then
+# shuffle." (CR 701.23, 701.24). Paid with Black Lotus (three green) and Mox Emerald's {G}: exactly four, so the pool is empty after the
+# cast. Tropical Island is a nonbasic land, refused (CR 205.4a), and so is Azorius Guildgate. Forest and Island are found and enter tapped; Bot1's library is shuffled
+# once after the search, and Bot2's library is not touched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Explosive Vegetation
+Plains x4
+Forest
+Tropical Island
+Azorius Guildgate
+Island
+Plains x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Explosive Vegetation.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+! Bot1.Search(Azorius Guildgate)
+Bot1.Search(Forest; Island)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Island; Mox Emerald
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Graveyard = Explosive Vegetation; Black Lotus
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
