@@ -1,0 +1,11 @@
+{
+  "name": "Vanguard Suppressor",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Astartes Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)\nFlying\nSuppressing Fire — Whenever this creature deals combat damage to a player, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

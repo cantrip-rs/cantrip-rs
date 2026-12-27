@@ -1,0 +1,52 @@
+# Vanguard Suppressor, {3}{U} 3/2 flying: "Whenever this creature deals combat damage to a player, draw a card." Cast on turn 7 with
+# four Islands, it attacks on turn 9 and Bot2 has no creature to block the flier. The drawn card is the Sol Ring at the top of
+# Bot1's library, which was not in hand before combat.
+
+[Bot1 Deck]
+Island x4
+Vanguard Suppressor
+Island x3
+Island
+Island
+Island
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Vanguard Suppressor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Vanguard Suppressor#1 > Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 5
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 5
+Bot1.Battlefield = Island; Island; Island; Island; Island; Vanguard Suppressor; Sol Ring
+Bot1.Battlefield.Vanguard Suppressor.Keywords = Flying
