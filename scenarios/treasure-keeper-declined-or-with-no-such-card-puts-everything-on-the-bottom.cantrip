@@ -1,0 +1,66 @@
+# Treasure Keeper dies and Bot1 declines to cast the revealed Grizzly Bears: it goes to the bottom with Forest, under the Swamp. A second Keeper dies on turn 5 with
+# no nonland card of mana value 3 or less but the Bears left: Bot1 casts them this time.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Treasure Keeper
+Treasure Keeper
+Lightning Bolt
+Lightning Bolt
+Mountain
+Forest
+Grizzly Bears
+Swamp
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Treasure Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Treasure Keeper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Library.Count = 4
+? Bot1.Library.Top = Swamp
+? Bot1.Battlefield = Black Lotus; Gleemox
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Treasure Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Treasure Keeper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Mountain; Grizzly Bears
+Bot1.Hand = Swamp
