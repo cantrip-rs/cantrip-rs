@@ -1,0 +1,32 @@
+# Universal Automaton (1/1) is every creature type, so it is an Ally: it is 3/3 this turn, 1/1 on the next, and Bot1 scries 2.
+[Variant]
+Bot1: hand 4; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Stand United
+Forest
+Swamp
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stand United.Cast(Bot1.Battlefield.Universal Automaton)
+Bot1.Arrange(Swamp | Forest)
+? Bot1.Battlefield.Universal Automaton.Power = 3
+? Bot1.Battlefield.Universal Automaton.Toughness = 3
+? Bot1.Library.Top = Swamp
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Universal Automaton.Power = 1
+Bot1.Battlefield.Universal Automaton.Toughness = 1

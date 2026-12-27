@@ -1,0 +1,40 @@
+# Stand United on Bot2's Cliffside Lookout, an Ally (1/1 for {W}). It gets +2/+2 (power 3) and, being an Ally, scry 2: the top two cards are
+# both Island, so both go to the bottom.
+[Bot1 Deck]
+Plains
+Stand United
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+[Bot2 Deck]
+Plains
+Cliffside Lookout
+Island x18
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Cliffside Lookout.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stand United.Cast(Bot2.Battlefield.Cliffside Lookout)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island; Island)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Battlefield.Cliffside Lookout.Power = 3
+Bot1.Hand.Count = 5
