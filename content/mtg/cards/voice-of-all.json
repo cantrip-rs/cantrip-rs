@@ -1,0 +1,11 @@
+{
+  "name": "Voice of All",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nAs this creature enters, choose a color.\nThis creature has protection from the chosen color.",
+  "keywords": [
+    "Flying"
+  ]
+}
