@@ -1,0 +1,11 @@
+{
+  "name": "Ascending Aven",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Bird Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.\nMorph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "keywords": [
+    "Flying"
+  ]
+}
