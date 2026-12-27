@@ -1,0 +1,58 @@
+# Dawning Purist deals combat damage to Bot2 in a three-player game. The target is an enchantment "that player controls" (CR
+# 603.3d): Bot3's Fastbond, Bot1's own Fastbond and Bot2's Memnite are refused. Bot1 accepts, and one of Bot2's two enchantments,
+# the Fastbond, is destroyed (CR 701.8a).
+
+[Bot1 Deck]
+Black Lotus
+Dawning Purist
+Mox Emerald
+Fastbond
+Island x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Memnite
+Mox Emerald
+Wild Growth
+Island x20
+
+[Bot3 Deck]
+Forest
+Fastbond
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dawning Purist.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fastbond.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Fastbond.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Dawning Purist > Bot2)
+! Bot1.Target(Bot3.Battlefield.Fastbond)
+! Bot1.Target(Bot1.Battlefield.Fastbond)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Fastbond)
+Bot1.Accept
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Fastbond
+Bot2.Battlefield = Forest; Memnite; Mox Emerald; Wild Growth
+Bot1.Battlefield.Fastbond.Tapped = false
+Bot3.Battlefield = Fastbond; Forest
