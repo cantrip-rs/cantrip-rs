@@ -1,0 +1,6 @@
+{
+  "name": "Rage of Purphoros",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Rage of Purphoros deals 4 damage to target creature. It can't be regenerated this turn. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}

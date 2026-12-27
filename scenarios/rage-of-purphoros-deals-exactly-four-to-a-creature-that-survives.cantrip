@@ -1,0 +1,30 @@
+# Wall of Stone (0/8) survives with 4 damage marked on it, and the scry still comes: Forest stays on top.
+[Variant]
+Bot1: hand 5; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rage of Purphoros
+Wall of Stone
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wall of Stone.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rage of Purphoros.Cast(Bot1.Battlefield.Wall of Stone)
+Bot1.Arrange(Forest | )
+
+[Expect]
+Bot1.Battlefield.Wall of Stone.Damage = 4
+Bot1.Library.Top = Forest

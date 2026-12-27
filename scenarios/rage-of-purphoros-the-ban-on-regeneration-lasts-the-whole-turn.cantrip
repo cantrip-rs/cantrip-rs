@@ -1,0 +1,59 @@
+# "It can't be regenerated this turn" holds after the spell has resolved. Two Giant Growths make Bot2's Drudge Skeletons 7/7, so the 4 damage
+# doesn't kill them; Bot2 then makes a regeneration shield, and Lightning Bolt's 3 more damage destroys them all the same (CR 701.19c).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain
+Rage of Purphoros
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Drudge Skeletons
+Mox Emerald
+Mox Emerald
+Giant Growth
+Giant Growth
+Island x13
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rage of Purphoros.Cast(Bot2.Battlefield.Drudge Skeletons)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Drudge Skeletons)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Drudge Skeletons)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot2.Battlefield.Drudge Skeletons.Damage = 4
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Drudge Skeletons)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Mox Emerald; Mox Emerald

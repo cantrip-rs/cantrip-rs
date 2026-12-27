@@ -1,0 +1,46 @@
+# Rage of Purphoros ({4}{R}) on Bot1's turn 3: Plains, two moxen and Mox Jet (all paid on turn 1), plus Mountain played on turn 3, make five
+# mana. Its 4 damage kills Bot2's 0/2 Ornithopter; the scry 1 sees Island (card 9), which goes to the bottom.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mountain
+Rage of Purphoros
+Lightning Bolt
+Forest
+Island x12
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rage of Purphoros.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Rage of Purphoros
+Bot1.Hand = Lightning Bolt; Forest
