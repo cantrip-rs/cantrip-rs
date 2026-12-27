@@ -1,0 +1,54 @@
+# Kindred Charge, Goblin chosen as it resolves: Goblin Piker and a Goblin token are copied, not Grizzly Bears and not Bot2's Raging
+# Goblin. The copies have haste, attack for 2 and 1, and are exiled at the next end step.
+
+[Variant]
+Bot2: hand 2; maximum 7
+Bot1: hand 9; maximum 14
+
+[Bot1 Deck]
+Black Lotus x5
+Kindred Charge
+Goblin Piker
+Grizzly Bears
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kindred Charge.Cast
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Goblin Piker#2.ManaValue = 2
+? Bot1.Battlefield.Goblin Piker#3 = (absent)
+? Bot1.Battlefield.Goblin Token#4.ManaValue = 0
+? Bot1.Battlefield.Goblin Token#5 = (absent)
+? Bot1.Battlefield.Grizzly Bears.ManaValue = 2
+? Bot1.Battlefield.Raging Goblin = (absent)
+? Bot1.Battlefield.Goblin Piker#2.Keywords = Haste
+? Bot1.Battlefield.Goblin Piker#1.Keywords = (absent)
+? Bot1.Battlefield.Goblin Token#4.Keywords = Haste
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Goblin Piker; Goblin Token; Goblin Token; Grizzly Bears
