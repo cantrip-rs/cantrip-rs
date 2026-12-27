@@ -1,0 +1,52 @@
+# Jan Jansen, Chaos Crafter: the first ability sacrifices an artifact creature; the second sacrifices a noncreature artifact for two Constructs.
+# On turn 5 Black Lotus (a noncreature artifact) is the only artifact Bot1 controls, so Jan's artifact-creature ability is refused. Then
+# the noncreature ability sacrifices the Lotus for exactly two Constructs, not three (CR 111.4).
+
+[Bot1 Deck]
+Mountain
+Plains
+Swamp
+Black Lotus
+Jan Jansen, Chaos Crafter
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Jan Jansen, Chaos Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jan Jansen, Chaos Crafter.Activate(Ability: an artifact creature; Cost: short)
+Bot1.Battlefield.Jan Jansen, Chaos Crafter.Activate(Ability: noncreature artifact)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Construct Token#1.Power = 1
+Bot1.Battlefield.Construct Token#2.Power = 1
+Bot1.Battlefield.Construct Token#3 = (absent)
+Bot1.Battlefield.Treasure Token = (absent)
