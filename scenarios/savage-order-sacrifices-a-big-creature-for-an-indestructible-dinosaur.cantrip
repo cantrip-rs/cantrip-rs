@@ -1,0 +1,86 @@
+# Savage Order: the cost is a creature with power 4 or greater (Elvish Ranger, 4/1; Centaur Courser, 3/3, is refused); the Dinosaur creature
+# card found enters and gains indestructible until your next turn - it survives a Terror on the opponent's turn, has lost it
+# as your next turn begins, and a later Terror destroys it (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Elvish Ranger
+Savage Order
+Centaur Courser
+Island
+Island
+Raptor Companion
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Terror
+Terror
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Ranger.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Savage Order.Cast
+! Bot1.Choose(Centaur Courser)
+Bot1.Pass
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Raptor Companion)
+? Bot1.Battlefield.Raptor Companion.Keywords = Indestructible
+? Bot1.Shuffles = 1
+? Bot1.Graveyard = Savage Order; Elvish Ranger; Black Lotus; Black Lotus
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Raptor Companion)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Raptor Companion.Keywords = Indestructible
+[T7 Bot1.Upkeep]
+? Bot1.Battlefield.Raptor Companion.Power = 3
+? Bot1.Battlefield.Raptor Companion.Keywords = (absent)
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Raptor Companion)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Raptor Companion = (absent)
+Bot1.Battlefield.Centaur Courser.Power = 3
