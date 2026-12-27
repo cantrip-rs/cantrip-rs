@@ -1,0 +1,56 @@
+# Marshaling Cry hand-cast on Turn 5 (Grizzly Bears 3/3 until end of turn). With all three lands tapped the flashback {3}{W} is
+# refused (mana short). On Turn 7 it is flashed back with four lands: Grizzly Bears, 2/2 again since the last turn, gets +1/+1
+# once more, and Marshaling Cry is exiled.
+
+[Bot1 Deck]
+Plains
+Forest
+Grizzly Bears
+Marshaling Cry
+Plains
+Plains
+Forest
+Plains x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Marshaling Cry.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Marshaling Cry.Cast(Ability: Flashback; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Marshaling Cry.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Exile = Marshaling Cry
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
