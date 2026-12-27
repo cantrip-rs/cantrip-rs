@@ -1,0 +1,11 @@
+{
+  "name": "Diregraf Captain",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Zombie Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nOther Zombie creatures you control get +1/+1.\nWhenever another Zombie you control dies, target opponent loses 1 life.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
