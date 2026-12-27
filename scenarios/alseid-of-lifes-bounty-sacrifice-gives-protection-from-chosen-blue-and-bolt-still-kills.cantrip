@@ -1,0 +1,54 @@
+# Alseid of Life's Bounty: "{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the
+# color of your choice until end of turn." Turn 3: Bot1 pays {1} by tapping a Plains and sacrifices Alseid to give its own
+# Ornithopter protection from blue. Bot2's Unsummon (blue) is refused; its
+# Lightning Bolt (red) can still target and kills the 0/2 Ornithopter. Bot1 cannot target Bot2's Ornithopter (refused).
+
+[Bot1 Deck]
+Plains
+Plains
+Alseid of Life's Bounty
+Ornithopter
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Unsummon
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alseid of Life's Bounty.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Alseid of Life's Bounty.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Alseid of Life's Bounty.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Blue
+? Bot1.Battlefield.Alseid of Life's Bounty = (absent)
+Bot1.Pass
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Ornithopter; Alseid of Life's Bounty
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Mox Ruby; Mox Sapphire; Ornithopter
