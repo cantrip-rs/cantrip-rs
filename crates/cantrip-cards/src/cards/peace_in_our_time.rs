@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, lasting_rules, triggers};
 use cantrip_oracle as oracle;
 
 const MAY_DRAW: Question = Question::new(
@@ -25,12 +25,6 @@ fn draw_for_peace(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "That player can't attack this turn" (CR 508.1c): the creatures of the player the effect is about.
-fn that_players_creatures(q: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
-    let Target::Player(player) = about else { return false };
-    q.chars(id).is(CardType::Creature) && q.controller(id) == player
-}
-
 /// "At the beginning of your upkeep, if this enchantment has twelve or more peace counters on it, you win the game." The
 /// intervening "if" is read as the ability triggers and again as it resolves (CR 603.4).
 fn twelve_peace(q: &dyn Query, asker: &Asker) -> bool {
@@ -54,7 +48,7 @@ pub static CARD: CardDef = CardDef {
     lasting_rules: &[LastingRule {
         text: "That player can't attack this turn.",
         rule: LastingRuleKind::CantAttack,
-        applies: that_players_creatures,
+        applies: lasting_rules::creatures_that_player_controls,
     }],
     ..oracle::PEACE_IN_OUR_TIME
 };
