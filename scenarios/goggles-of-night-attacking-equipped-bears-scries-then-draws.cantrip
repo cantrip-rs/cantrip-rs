@@ -1,0 +1,66 @@
+# Goggles of Night, Equip {2}: on turn three the Grizzly Bears (2/2) carries the Goggles. Attacking Bot2 with no blockers deals
+# 2 combat damage to a player, so the trigger scries 1 then draws a card (CR 510.2, 701.22). Opening hand: Mox Sapphire, Mox
+# Ruby, Grizzly Bears, Goggles, Island, Forest, Plains. Turn one: Forest, both moxes, Bears cast. Turn three: draw Plains,
+# Island played, four sources paid for the Goggles (2) and the equip (2). Scry puts a Plains on the bottom, then the draw. Hand:
+# 7 - 4 (turn one) = 3; draw 1 = 4; Island played and Goggles cast = 2; scry-draw = 3. Library 20 - 7 - 1 - 1 = 11. Bot2 20 ->
+# 18.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Grizzly Bears
+Goggles of Night
+Island
+Forest
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goggles of Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goggles of Night.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Goggles of Night.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 18
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 11
