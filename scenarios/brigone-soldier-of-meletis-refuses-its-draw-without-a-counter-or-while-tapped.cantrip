@@ -1,0 +1,45 @@
+# Brigone: "{T}, Remove a +1/+1 counter from Brigone: Draw a card." With no counter the cost can't be paid (CR 118.3).
+# Hunger of the Howlpack then gives a heroic counter and one of its own; Brigone draws once, and with a counter left
+# but tapped it can't be activated again (CR 107.5).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Brigone, Soldier of Meletis
+Forest
+Hunger of the Howlpack
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Brigone, Soldier of Meletis.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Brigone, Soldier of Meletis.Activate(Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Brigone, Soldier of Meletis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brigone, Soldier of Meletis.Counters.PlusOnePlusOne = 2
+? Bot1.Hand.Count = 9
+Bot1.Battlefield.Brigone, Soldier of Meletis.Activate
+? Bot1.Battlefield.Brigone, Soldier of Meletis.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Brigone, Soldier of Meletis.Tapped = true
+! Bot1.Battlefield.Brigone, Soldier of Meletis.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 10
+Bot1.Battlefield.Brigone, Soldier of Meletis.Counters.PlusOnePlusOne = 1

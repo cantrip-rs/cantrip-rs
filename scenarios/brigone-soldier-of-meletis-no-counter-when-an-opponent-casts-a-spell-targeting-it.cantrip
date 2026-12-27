@@ -1,0 +1,35 @@
+# Brigone says "targets Brigone" for its controller only: Bot2's Brute Force on Brigone on T2 makes it 5/5 until end of turn with no
+# counter on it, so it is 2/2 + 3/3 only, not 6/6 (CR 603.2).
+
+[Bot1 Deck]
+Brigone, Soldier of Meletis
+Black Lotus
+Mountain x12
+
+[Bot2 Deck]
+Brute Force
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Brigone, Soldier of Meletis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Brute Force.Cast(Bot1.Battlefield.Brigone, Soldier of Meletis)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Brigone, Soldier of Meletis.Power = 5
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Brigone, Soldier of Meletis.Power = 5
+Bot1.Battlefield.Brigone, Soldier of Meletis.Toughness = 5
