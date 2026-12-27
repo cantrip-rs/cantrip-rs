@@ -1,0 +1,8 @@
+{
+  "name": "Locke, Treasure Hunter",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Locke can't be blocked by creatures with greater power.\nMug — Whenever Locke attacks, each player mills a card. If a land card was milled this way, create a Treasure token. Until end of turn, you may cast a spell from among those cards."
+}

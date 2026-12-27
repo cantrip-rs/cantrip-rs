@@ -1,0 +1,62 @@
+# Locke, Treasure Hunter: no land card is milled, so there is no Treasure. Bot1 may cast "a spell from among those
+# cards" and must pay for it: Lightning Bolt can't be cast without {R}. Once it is cast, Bot2's Shock, milled with it,
+# can't be.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Locke, Treasure Hunter
+Mox Ruby
+Black Lotus
+Island
+Island
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Locke, Treasure Hunter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Locke, Treasure Hunter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Mana: short)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+! Bot1.Graveyard.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Graveyard.Shock.Cast(Bot2)
+
+[Expect]
+Turn = 3
+Bot1.Mana = {R}{R}
+Bot2.Life = 15
+Bot2.Graveyard = Shock; Island
+Bot1.Battlefield.Treasure Token = (absent)

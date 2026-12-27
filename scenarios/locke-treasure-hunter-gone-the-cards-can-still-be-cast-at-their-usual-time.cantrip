@@ -1,0 +1,56 @@
+# Locke, Treasure Hunter dies to Bot1's own Lightning Bolt after the ability resolved; the permission stays. Bot2's
+# Memnite, a creature card, can't be cast in combat, but in the main phase it can, and Bot1 controls it. Then its own
+# milled Ornithopter can't be cast.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Locke, Treasure Hunter
+Lightning Bolt
+Island
+Island
+Island
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Locke, Treasure Hunter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Locke, Treasure Hunter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Locke, Treasure Hunter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Graveyard.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Ornithopter.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Locke, Treasure Hunter; Lightning Bolt; Ornithopter
+Bot2.Graveyard = Island
