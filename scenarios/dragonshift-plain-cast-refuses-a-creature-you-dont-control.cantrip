@@ -1,0 +1,41 @@
+# Dragonshift's target is a creature you control (CR 115.1). Bot2's Memnite is on the battlefield with its mana available for {1}{U}{R},
+# so only the target can refuse the cast; Memnite stays a 1/1 and Ornithopter is unchanged.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Ornithopter
+Dragonshift
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Dragonshift.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 0

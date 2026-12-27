@@ -1,0 +1,56 @@
+# Overloaded Dragonshift ({3}{U}{U}{R}{R}, paid by Black Lotus for three red, Mox Sapphire, Island, Mox Emerald and Llanowar Elves) makes
+# each creature Bot1 controls a blue and red 4/4 Dragon with flying (CR 702.96a, 611.2c). Memnite, which Bot1 does not control, is unchanged.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Island
+Llanowar Elves
+Ornithopter
+Dragonshift
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Dragonshift.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 4
+Bot1.Battlefield.Llanowar Elves.Toughness = 4
+Bot1.Battlefield.Llanowar Elves.Subtypes = Dragon
+Bot1.Battlefield.Llanowar Elves.Colors = Blue; Red
+Bot1.Battlefield.Llanowar Elves.Keywords = Flying
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Ornithopter.Subtypes = Dragon
+Bot1.Battlefield.Ornithopter.Colors = Blue; Red
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard.Count = 2
