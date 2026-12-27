@@ -323,3 +323,40 @@ fn protection_from_corrupted_permanents_follows_their_counters_and_what_they_las
     g.exile(sources[0]);
     assert_eq!(judged(&cx, warded), [true, false, false], "CR 608.2h: it is as it last was");
 }
+
+/// Protection from Ring-bearers (CR 702.16a, 701.54b): any player's Ring-bearer is covered for as long as it has the designation,
+/// printed or granted, and one that left the battlefield is as it last was there (CR 608.2h).
+#[test]
+fn protection_from_ring_bearers_follows_the_designation_and_what_they_last_were() {
+    fn from_ring_bearers(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+        chars.protection_ring_bearers = true;
+    }
+    static WARDED: CardDef = CardDef {
+        name: "Ring-bearer Warded Test Creature",
+        statics: &[static_ability(Layer::Ability, itself, from_ring_bearers, "Protection from Ring-bearers")],
+        ..PLAIN_CREATURE
+    };
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&PLAIN_CREATURE, &WARDED])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let warded = put(&mut game, &WARDED, 0);
+    let granted = put(&mut game, &PLAIN_CREATURE, 0);
+    grant(&mut game, granted, EffectKind::ProtectionFromRingBearers);
+    let lost = put(&mut game, &WARDED, 0);
+    grant(&mut game, lost, EffectKind::ProtectionFromRingBearers);
+    grant(&mut game, lost, EffectKind::LoseAllAbilities);
+    // One of its controller's own, one of an opponent's, and one that is none.
+    let sources = [0, 1, 1].map(|player| put(&mut game, &PLAIN_CREATURE, player));
+    let mut cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: Some(PlayerId(0)), producing: None, reached: None };
+    let judged = |q: &dyn Query, by: ObjectId| sources.map(|source| q.chars(by).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
+    assert_eq!(judged(&cx, warded), [false; 3], "nothing is a Ring-bearer yet");
+    for bearer in &sources[..2] {
+        cx.st().update_obj(*bearer, |o| o.marks.ring_bearer = true);
+    }
+    assert_eq!(judged(&cx, warded), [true, true, false], "either player's Ring-bearer is covered");
+    assert_eq!(judged(&cx, granted), [true, true, false], "granted, it covers the same");
+    assert_eq!(judged(&cx, lost), [false; 3], "CR 613.1f: the protection is lost with every ability");
+    cx.st().update_obj(sources[0], |o| o.marks.ring_bearer = false);
+    let g: &mut dyn cantrip_api::Game = &mut cx;
+    g.exile(sources[1]);
+    assert_eq!(judged(&cx, warded), [false, true, false], "the first is none any more; CR 608.2h: the second is as it last was");
+}

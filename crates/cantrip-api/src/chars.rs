@@ -62,6 +62,11 @@ pub struct Chars {
     pub corrupted: bool,
     /// "Protection from permanents with corruption counters on them" (CR 702.16a): Geyadrone Dihada.
     pub protection_corrupted: bool,
+    /// A permanent with the Ring-bearer designation (CR 701.54b, `Query::is_ring_bearer`), any player's, or one that had it as it
+    /// last was: what protection from Ring-bearers is about. Of the object, not of its values, as `corrupted` is.
+    pub ring_bearer: bool,
+    /// "Protection from Ring-bearers" (CR 702.16a, 701.54b): Lord of the Nazgûl gives it.
+    pub protection_ring_bearers: bool,
     /// Protection from everything (CR 702.16e): from every source, whatever it is.
     pub protection_everything: bool,
     /// Protection from objects with this name (CR 702.16a, 201.2a): "protection from the chosen card name" (Runed Halo). One
@@ -374,6 +379,8 @@ impl Chars {
         protection_snow: false,
         corrupted: false,
         protection_corrupted: false,
+        ring_bearer: false,
+        protection_ring_bearers: false,
         protection_everything: false,
         protection_name: None,
         hexproof_from: HexproofFrom::NONE,
@@ -436,6 +443,8 @@ impl Chars {
         self.protection_snow = last.protection_snow;
         self.corrupted = last.corrupted;
         self.protection_corrupted = last.protection_corrupted;
+        self.ring_bearer = last.ring_bearer;
+        self.protection_ring_bearers = last.protection_ring_bearers;
         self.protection_everything = last.protection_everything;
         self.protection_name = last.protection_name;
         self.hexproof_from = last.hexproof_from;
@@ -472,7 +481,7 @@ impl Chars {
     }
 
     /// Whether it has any protection (CR 702.16a) - a quality `protected_from` or `protected_from_by` reads: from a color,
-    /// colorless, a player, a card type, a subtype, creatures without one, a mana value, snow, corruption counters, colored spells or everything.
+    /// colorless, a player, a card type, a subtype, creatures without one, a mana value, snow, corruption counters, Ring-bearers, colored spells or everything.
     pub fn has_protection(&self) -> bool {
         self.protection_reads_source() || self.protection_players != 0 || self.protection_everything
     }
@@ -492,6 +501,7 @@ impl Chars {
             || self.protection_multicolored
             || self.protection_snow
             || self.protection_corrupted
+            || self.protection_ring_bearers
     }
 
     /// Whether its protection covers every source `controller` controls, whatever its characteristics: from everything (CR
@@ -501,7 +511,7 @@ impl Chars {
     }
 
     /// Whether its protection covers a source with these characteristics (CR 702.16a): a color it is protected
-    /// from, colorless, a card type, a subtype, creatures without one, a mana value, snow, or corruption counters. `mana_value` is the source's,
+    /// from, colorless, a card type, a subtype, creatures without one, a mana value, snow, corruption counters, or being a Ring-bearer. `mana_value` is the source's,
     /// worked out only when the protection reads it.
     pub fn protected_from(&self, source: &Chars, mana_value: impl FnOnce() -> u32) -> bool {
         self.covers(self.protection_colors(), self.protection_card_types(), source, mana_value)
@@ -521,6 +531,7 @@ impl Chars {
             || (self.protection_multicolored && source.colors.iter().count() >= 2)
             || (self.protection_snow && source.supertypes.snow)
             || (self.protection_corrupted && source.corrupted)
+            || (self.protection_ring_bearers && source.ring_bearer)
     }
 
     /// Whether its protection covers a source with these characteristics controlled by `controller` (CR 702.16a):
@@ -581,6 +592,7 @@ impl Chars {
         self.protection_multicolored = false;
         self.protection_snow = false;
         self.protection_corrupted = false;
+        self.protection_ring_bearers = false;
         self.protection_everything = false;
         self.protection_name = None;
         self.hexproof_from = HexproofFrom::NONE;

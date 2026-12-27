@@ -38,6 +38,7 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_colored_spells |= theirs.protection_colored_spells;
     chars.protection_snow |= theirs.protection_snow;
     chars.protection_corrupted |= theirs.protection_corrupted;
+    chars.protection_ring_bearers |= theirs.protection_ring_bearers;
     chars.protection_multicolored |= theirs.protection_multicolored;
     chars.protection_everything |= theirs.protection_everything;
     chars.protect_from_mana_values(theirs.protection_mana_values);
@@ -183,6 +184,12 @@ pub fn from_permanents_with_corruption_counters_apply(_: &dyn LayerQuery, _: Obj
 /// The permanent's own "protection from permanents with corruption counters on them" (CR 702.16a): Geyadrone Dihada prints it.
 pub const fn from_permanents_with_corruption_counters(text: &'static str) -> StaticDef {
     static_ability(Layer::Ability, itself, from_permanents_with_corruption_counters_apply, text)
+}
+
+/// "Protection from Ring-bearers" (CR 702.16a, 701.54b, layer 6) as a static ability's `StaticDef::apply`: from every source that is
+/// any player's Ring-bearer, or was one as it last was on the battlefield (`Chars::ring_bearer`). Lord of the Nazgûl prints it.
+pub fn from_ring_bearers_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.protection_ring_bearers = true;
 }
 
 /// "Enchanted creature has protection from [color]. This effect doesn't remove this Aura." (CR 702.16n, layer 6) as a static

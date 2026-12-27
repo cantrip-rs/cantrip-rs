@@ -1125,6 +1125,10 @@ impl StateDump {
                     if c.protection_corrupted {
                         d.set(format!("{key}.ProtectionFromCorrupted"), true);
                     }
+                    // Its protection from Ring-bearers (CR 702.16a, 701.54b).
+                    if c.protection_ring_bearers {
+                        d.set(format!("{key}.ProtectionFromRingBearers"), true);
+                    }
                     if c.is(CardType::Creature) {
                         d.set(format!("{key}.Power"), c.power.unwrap_or(0));
                         d.set(format!("{key}.Toughness"), c.toughness.unwrap_or(0));
@@ -1344,6 +1348,7 @@ const PERMANENT_KEYS: &[&str] = &[
     "ProtectionFromMulticolored",
     "ProtectionFromSnow",
     "ProtectionFromCorrupted",
+    "ProtectionFromRingBearers",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
     "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
 ];

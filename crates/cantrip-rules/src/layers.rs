@@ -964,6 +964,7 @@ impl ObjCtx<'_> {
         };
         chars.spell = self.spell;
         chars.corrupted = self.obj.zone.is(ZoneKind::Battlefield) && self.obj.became.is_none() && self.obj.counters(CounterKind::Corruption) > 0;
+        chars.ring_bearer = self.obj.marks.ring_bearer && self.obj.zone.is(ZoneKind::Battlefield) && self.obj.became.is_none();
         if self.room {
             doors(cards, self.card, self.obj.marks.doors, self.copy, &mut chars);
         }
@@ -1898,6 +1899,8 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_snow: false,
         corrupted: false,
         protection_corrupted: false,
+        ring_bearer: false,
+        protection_ring_bearers: false,
         protection_everything: false,
         hexproof_from: worded_hexproof(def.hexproof_from, words),
         must_attack: 0,
@@ -3332,7 +3335,7 @@ fn fields(c: &Chars) -> [(&'static str, Field); 24] {
         ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
         ("protection from mana values", bits(c.protection_mana_values.bits())),
         // The card name (CR 702.16a) as a hash.
-        ("protection from players, snow, corruption and a name", Field::Bits(vec![u64::from(c.protection_players) | u64::from(c.protection_snow) << 8 | u64::from(c.protection_corrupted) << 9, name_bits(c.protection_name)])),
+        ("protection from players, snow, corruption, Ring-bearers and a name", Field::Bits(vec![u64::from(c.protection_players) | u64::from(c.protection_snow) << 8 | u64::from(c.protection_corrupted) << 9 | u64::from(c.protection_ring_bearers) << 10, name_bits(c.protection_name)])),
         ("hexproof from", bits(c.hexproof_from.0.into())),
         ("abilities", Field::Abilities(c.abilities.iter().flatten().copied().collect())),
         ("name", plain(&|h| c.name.hash(h))),
@@ -3352,7 +3355,7 @@ fn fields(c: &Chars) -> [(&'static str, Field); 24] {
         // Its instances of riot (CR 702.136b), a count as `must_attack` is.
         ("riot", Field::Number(Some(i32::from(c.riot)))),
         ("losses", bits(u64::from(c.lost_all) | u64::from(c.text_lost) << 1)),
-        ("marks", bits(u64::from(c.spell) | u64::from(c.no_cost) << 1 | u64::from(c.name_set) << 2 | u64::from(c.corrupted) << 3)),
+        ("marks", bits(u64::from(c.spell) | u64::from(c.no_cost) << 1 | u64::from(c.name_set) << 2 | u64::from(c.corrupted) << 3 | u64::from(c.ring_bearer) << 4)),
         ("card", plain(&|h| c.card.hash(h))),
     ]
 }
@@ -3498,6 +3501,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protection_multicolored = !c.protection_multicolored);
     vary(&|c| c.protection_snow = true);
     vary(&|c| c.protection_corrupted = true);
+    vary(&|c| c.protection_ring_bearers = true);
     vary(&|c| c.protection_everything = !c.protection_everything);
     vary(&|c| c.must_attack += 1);
     vary(&|c| c.toxic += 1);
@@ -3508,6 +3512,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     // the rest
     vary(&|c| c.spell = !c.spell);
     vary(&|c| c.corrupted = !c.corrupted);
+    vary(&|c| c.ring_bearer = !c.ring_bearer);
     vary(&|c| c.no_cost = !c.no_cost);
     vary(&|c| c.name_set = !c.name_set);
     pairs
@@ -4132,6 +4137,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::ProtectionFromMulticolored
         | EffectKind::ProtectionFromSnow
         | EffectKind::ProtectionFromCorrupted
+        | EffectKind::ProtectionFromRingBearers
         | EffectKind::GainRiot
         | EffectKind::HexproofFrom(_)
         | EffectKind::ProtectionFromEverything
@@ -4292,6 +4298,7 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::ProtectionFromMulticolored) => chars.protection_multicolored = true,
             (Layer::Ability, EffectKind::ProtectionFromSnow) => chars.protection_snow = true,
             (Layer::Ability, EffectKind::ProtectionFromCorrupted) => chars.protection_corrupted = true,
+            (Layer::Ability, EffectKind::ProtectionFromRingBearers) => chars.protection_ring_bearers = true,
             (Layer::Ability, EffectKind::GainRiot) => chars.riot += 1,
             (Layer::Ability, EffectKind::HexproofFrom(qualities)) => chars.hexproof_from = chars.hexproof_from.and(qualities),
             (Layer::Ability, EffectKind::ProtectionFromEverything) => chars.protection_everything = true,
@@ -5048,6 +5055,8 @@ mod tests {
             protection_snow: false,
             corrupted: false,
             protection_corrupted: false,
+            ring_bearer: false,
+            protection_ring_bearers: false,
             protection_everything: false,
             hexproof_from: HexproofFrom::NONE,
             must_attack: 0,

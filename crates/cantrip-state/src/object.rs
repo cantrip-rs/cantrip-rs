@@ -2129,6 +2129,9 @@ pub enum EffectKind {
     /// Protection from permanents with corruption counters on them (CR 702.16a), in layer 6 (`Chars::protection_corrupted`): what
     /// Concerted Effort gives where a creature has it (Geyadrone Dihada, animated).
     ProtectionFromCorrupted,
+    /// Protection from Ring-bearers (CR 702.16a, 701.54b), in layer 6 (`Chars::protection_ring_bearers`): what Concerted Effort gives
+    /// where a creature has it (a Wraith beside Lord of the Nazgûl).
+    ProtectionFromRingBearers,
     /// Gains riot (CR 702.136a), in layer 6 (`Chars::riot`), one instance each (CR 702.136b): what mana does to the creature spell it is
     /// spent on (`MANA_GIVES_RIOT`), and so to the permanent that becomes (CR 400.7a).
     GainRiot,
@@ -3663,6 +3666,9 @@ pub struct LastKnown {
     /// Whether it was a permanent with a corruption counter on it (`Chars::corrupted`), and its protection from those.
     pub corrupted: bool,
     pub protection_corrupted: bool,
+    /// Whether it was a Ring-bearer (`Chars::ring_bearer`, CR 701.54b), and its protection from those.
+    pub ring_bearer: bool,
+    pub protection_ring_bearers: bool,
     pub protection_everything: bool,
     pub hexproof_from: HexproofFrom,
     pub must_attack: u32,

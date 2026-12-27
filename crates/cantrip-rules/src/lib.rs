@@ -1697,6 +1697,8 @@ impl Game {
                     protection_snow: c.protection_snow,
                     corrupted: c.corrupted,
                     protection_corrupted: c.protection_corrupted,
+                    ring_bearer: c.ring_bearer,
+                    protection_ring_bearers: c.protection_ring_bearers,
                     protection_everything: c.protection_everything,
                     hexproof_from: c.hexproof_from,
                     must_attack: c.must_attack,
