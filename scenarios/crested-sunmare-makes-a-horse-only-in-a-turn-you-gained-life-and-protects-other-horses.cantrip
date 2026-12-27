@@ -1,0 +1,60 @@
+# Crested Sunmare: "At the beginning of each end step, if you gained life this turn" (CR 603.4): Healing Salve on turn 1,
+# before the Sunmare is there (a ruling), makes a 5/5 Horse at Bot1's end step, Bot2's Salve on Bot1 another at Bot2's, and turn 3,
+# with no life gained, none. "Other Horses you control have indestructible": the Horse survives a
+# Lightning Bolt and then a Tarpan is safe; the Sunmare itself has none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Crested Sunmare
+Healing Salve
+Tarpan
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Lightning Bolt
+Mox Pearl
+Healing Salve
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Crested Sunmare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tarpan.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Horse Token.Power = 5
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Tarpan)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Crested Sunmare; Horse Token; Horse Token; Tarpan
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Crested Sunmare; Horse Token; Horse Token; Tarpan
+Bot1.Battlefield.Tarpan.Keywords = Indestructible
+Bot1.Battlefield.Horse Token#1.Keywords = Indestructible
+Bot1.Battlefield.Crested Sunmare.Keywords = (absent)
+Bot1.Life = 26

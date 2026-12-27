@@ -1,0 +1,8 @@
+{
+  "name": "Crested Sunmare",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Horse",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Other Horses you control have indestructible.\nAt the beginning of each end step, if you gained life this turn, create a 5/5 white Horse creature token."
+}
