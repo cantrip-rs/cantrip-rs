@@ -38,7 +38,7 @@ static SPOILS: CardDef = CardDef { name: "X Paid Test Spoils", x_rule: Some(XRul
 
 /// Your precombat main phase with priority, nothing anywhere but the libraries.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BLAST, &VOID_BLAST, &KICKED_BLAST, &SPOILS, &CONVOKED, &BEAR, &DELVED, &ASSISTED, &BENT, &ASSISTED_SPOILS, &BREACH, &STAR, &CHEAPER, &HELM, &AIMED, &OVERLOADED, &CAPPED, &RED_LIFE, &LIFE_BAN, &SACRIFICED, &MODAL, &SNOW_LAND, &EITHER, &PEAKS, &WITCH, &BURN, &AIMED_BURN, &SEARING, &OWN_BURN, &HUSHED, &LEAST_ONE, &LEAST_ONE_AIMED, &LEAST_ONE_OVERLOADED, &GREAT_WITCH, &SMALL_BAN, &BESTOWER, &BESTOWED, &LESS_BESTOWER, &LESS_BESTOWED, &CAT, &VOID_BEAR])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BLAST, &VOID_BLAST, &KICKED_BLAST, &SPOILS, &CONVOKED, &BEAR, &DELVED, &ASSISTED, &PETAL, &BENT, &ASSISTED_SPOILS, &BREACH, &STAR, &CHEAPER, &HELM, &AIMED, &OVERLOADED, &CAPPED, &RED_LIFE, &LIFE_BAN, &SACRIFICED, &MODAL, &SNOW_LAND, &EITHER, &PEAKS, &WITCH, &BURN, &AIMED_BURN, &SEARING, &OWN_BURN, &HUSHED, &LEAST_ONE, &LEAST_ONE_AIMED, &LEAST_ONE_OVERLOADED, &GREAT_WITCH, &SMALL_BAN, &BESTOWER, &BESTOWED, &LESS_BESTOWER, &LESS_BESTOWED, &CAT, &VOID_BEAR])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -169,6 +169,9 @@ static DELVED: CardDef = CardDef {
 
 static ASSISTED: CardDef = CardDef { name: "X Paid Test Assisted", pay_with: PayWith { assist: true, ..PayWith::NONE }, ..BLAST };
 
+/// "Sacrifice this artifact: Add {C}."
+static PETAL: CardDef = CardDef { name: "X Paid Test Petal", types: TypeSet::of(&[CardType::Artifact]), abilities: &[mana_ability(SACRIFICE_THIS, cantrip_api::add(Mana::C), "Sacrifice this artifact: Add {C}.")], ..CardDef::BLANK };
+
 /// "As an additional cost to cast this spell, waterbend {X}": Crashing Wave's.
 static BENT: CardDef = CardDef { name: "X Paid Test Bent", cost: mana("{R}"), additional_cost: Some(Cost::waterbend(0, 1)), ..BLAST };
 
@@ -252,6 +255,18 @@ fn a_defined_x_is_not_raised_to_the_mana_value_limited_mana_asks_for() {
     let card = defined(&mut g, &SPOILS, Zone::hand(YOU), 1);
     add(&mut g, YOU, Mana::R, 4, FOUR_OR_MORE);
     assert!(!offered(&mut g, card), "mana value 2, with mana for 4 or greater alone");
+}
+
+/// CR 702.132a, 601.2g: what a permanent another player sacrifices for the mana they assist with may let the caster make is not
+/// worked out, so X isn't bounded there and the most of it that could be paid isn't told - and it is found out at once, not
+/// by asking about every number there is.
+#[test]
+fn the_most_x_is_not_told_where_an_assisting_player_may_sacrifice_for_mana() {
+    let mut g = game();
+    let card = put(&mut g, &ASSISTED, YOU, Zone::hand(YOU));
+    put(&mut g, &PETAL, THEM, Zone::BATTLEFIELD);
+    add(&mut g, YOU, Mana::R, 1, None);
+    assert_eq!(most_x(&mut g, card, 0), None);
 }
 
 static ASSISTED_SPOILS: CardDef = CardDef { name: "X Paid Test Assisted Spoils", pay_with: PayWith { assist: true, ..PayWith::NONE }, ..SPOILS };

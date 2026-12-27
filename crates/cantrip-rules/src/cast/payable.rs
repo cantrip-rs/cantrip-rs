@@ -1332,10 +1332,10 @@ fn looks_covered(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, face:
 fn covers_assisted(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: ManaCost, exiled: u32, any: AnyMana, share: Share, x_cost: bool, x: u32, taking: &dyn Fn() -> bool) -> bool {
     let covers = |cx: &Cx, a: &Available, paid: u32| covers_spell(cx, a, player, card, def, cost, exiled, any, share, x_cost, x, taking, Some(paid));
     let pays = |cx: &Cx, helper: PlayerId, a: &Available, over: u32| assist_could_pay(cx, a, helper, card, def, over..=cost.generic, x_cost, x);
-    let (mut most, mut takes) = (0, false);
+    let (mut most, mut takes) = (0u32, false);
     for helper in helpers(cx, player) {
         let by = available_in_public(cx, helper, player);
-        most = most.max(pays(cx, helper, &by, most + 1));
+        most = most.max(pays(cx, helper, &by, most.saturating_add(1)));
         takes |= unsure::may_take(cx, helper, &by);
     }
     // Or once a permanent of the helper's has left for their mana (they activate theirs before the caster does), which is not
@@ -1465,5 +1465,24 @@ fn helpers(cx: &Cx, caster: PlayerId) -> impl Iterator<Item = PlayerId> {
 fn assist_could_pay(cx: &Cx, a: &Available, helper: PlayerId, card: ObjectId, def: &CardDef, of: std::ops::RangeInclusive<u32>, x_cost: bool, x: u32) -> u32 {
     let kind = spell_kind(cx, a, helper, card, def, x_cost, x);
     let hidden = count_u32(cx.s().zone(Zone::hand(helper)).len());
-    of.rev().find(|&n| a.covers_for(&ManaCost { generic: n.saturating_sub(hidden), ..ManaCost::ZERO }, &kind)).unwrap_or(0)
+    let pays = |n: u32| a.covers_for(&ManaCost { generic: n.saturating_sub(hidden), ..ManaCost::ZERO }, &kind);
+    // Who can pay an amount of generic mana can pay any less, so the most is found by halving: at an X nothing bounds
+    // (`x_bound`) the amounts are too many to ask one by one.
+    let (mut most, mut left) = (0, of);
+    while !left.is_empty() {
+        let n = left.start() + (left.end() - left.start()) / 2;
+        if pays(n) {
+            most = n;
+            if n == *left.end() {
+                break;
+            }
+            left = n + 1..=*left.end();
+        } else {
+            if n == *left.start() {
+                break;
+            }
+            left = *left.start()..=n - 1;
+        }
+    }
+    most
 }

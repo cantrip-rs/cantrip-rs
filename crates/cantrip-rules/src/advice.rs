@@ -7,7 +7,7 @@ use cantrip_state::{XCost, XCosted};
 use crate::{Cx, static_rules};
 use crate::actions::priority_options;
 use crate::activate::{activation_available, granted_by, ability_text, ability_words, activated, activation_cost, activation_total_waits, cost_asker, instance_nth, restriction_of_activation};
-use crate::cast::announce::{at_least_x, x_only_zero};
+use crate::cast::announce::{at_least_x, most_x, x_only_zero};
 use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
 use crate::cast::cost::{cast_changes, cost_addition_sources, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value};
@@ -725,7 +725,7 @@ pub fn sacrifices_for_reduction(advice: &Advice, spell: ObjectId, player: Player
 /// applied as they are once the targets are announced (CR 601.2c, 601.2f), at some legal announcement of them. The total
 /// keeps what restricts the mana that pays X ("Spend only black mana on X", `ManaCost::x_mana`), so the mana that could
 /// pay either X or the rest is split between them as the payment would split it. Every X it answers was judged payable, so
-/// it never says more could be paid than can.
+/// it never says more could be paid than can. `None` where no X could be paid, and where the most can't be told.
 pub fn most_affordable_x(advice: &Advice, player: PlayerId, source: ObjectId, paid: &XCost, least: u32, most: u32) -> Option<u32> {
     if paid.per == 0 {
         return None;
@@ -775,7 +775,9 @@ fn most_affordable_x_in(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XCos
     let mut bad = loop {
         let next = good.saturating_add(step).min(most);
         if next == good {
-            return Some(good);
+            // Every X looks payable, up to the one no payment reaches (`most_x`): how much could be paid is not told.
+            let nothing_bounds = most_x(paid.kicker.map_or(paid.base, |k| paid.base.plus(&k)), paid.per);
+            return (good < nothing_bounds).then_some(good);
         }
         if !pays(next) {
             break next;
