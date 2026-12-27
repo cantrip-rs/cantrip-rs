@@ -1,0 +1,38 @@
+# Noble's Purse: "{T}, Remove a coin counter from this artifact: Create a Treasure token." Turn 5 Bot1 untaps the Purse, removes one of its
+# three coin counters and makes a Treasure, which enters untapped (CR 602.2, 118.3). The Purse is tapped and keeps two counters.
+
+[Bot1 Deck]
+Noble's Purse
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Noble's Purse.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Noble's Purse.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Noble's Purse.Tapped = true
+Bot1.Battlefield.Noble's Purse.Counters.Coin = 2
+Bot1.Battlefield.Treasure Token.Tapped = false

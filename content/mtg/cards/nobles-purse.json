@@ -1,0 +1,6 @@
+{
+  "name": "Noble's Purse",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters tapped and with three coin counters on it.\n{T}, Remove a coin counter from this artifact: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
