@@ -1,0 +1,47 @@
+# Savage Alliance with modes 2 and 3 costs {2}{R} plus escalate {1}: four mana. Black Lotus (Color: Red) gives three and the Mountain the
+# fourth, so the payment is exact. Mode 2 deals 2 to Ancient Crab; mode 3 deals 1 to each creature Bot2 controls, so the Crab ends
+# with 3 damage and Bot2's Llanowar Elves (1/1) dies.
+
+[Bot1 Deck]
+Savage Alliance
+Black Lotus
+Mountain
+Plains x18
+
+[Bot2 Deck]
+Ancient Crab
+Black Lotus
+Llanowar Elves
+Forest
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancient Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Savage Alliance.Cast
+Bot1.Modes(2; 3)
+Bot1.Target(Ancient Crab)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ancient Crab.Damage = 3
+Bot2.Graveyard = Llanowar Elves; Black Lotus
+Stack.Count = 0
+Bot1.Graveyard = Savage Alliance; Black Lotus
