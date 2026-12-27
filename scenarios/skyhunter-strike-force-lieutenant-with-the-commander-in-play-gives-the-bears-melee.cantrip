@@ -1,0 +1,73 @@
+# Skyhunter Strike Force, lieutenant (CR 903.3d, 613.1f): "As long as you control your commander, other creatures you control have melee."
+# Commander format: Llanowar Elves is the commander, in the command zone at the start (40 life). On turn 1 Grizzly Bears is cast with
+# Forest and Mox Jet. On turn 3 the Elves is cast from the command zone for {G} and Skyhunter Strike Force for {2}{W}. On turn 5 Skyhunter
+# (2/2 flying, its own melee: 3/3) and the Bears attack Bot2. With the commander on the battlefield the Bears has melee and attacks as a 3/3:
+# Bot2 takes 3 + 3 = 6 (40 to 34).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Llanowar Elves
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Skyhunter Strike Force
+Forest
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Command.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skyhunter Strike Force.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Skyhunter Strike Force > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 34
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Skyhunter Strike Force.Keywords = Flying

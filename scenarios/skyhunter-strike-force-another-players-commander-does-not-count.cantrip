@@ -1,0 +1,62 @@
+# Skyhunter Strike Force, lieutenant (CR 903.3d): "As long as you control your commander". Bot2's commander, Llanowar
+# Elves, is on Bot2's battlefield, and Bot1's commander, Elvish Mystic, is still in the command zone. Memnite attacks
+# beside Skyhunter and has no melee: Bot2 takes 3 + 1 (40 to 36). On turn 5 Bot1 has cast its commander, and the same
+# attack deals 3 + 2 (36 to 31).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Elvish Mystic
+
+[Bot2 Commander]
+Llanowar Elves
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Skyhunter Strike Force
+Memnite
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Skyhunter Strike Force.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Command.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skyhunter Strike Force > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 36
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Skyhunter Strike Force > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 31
