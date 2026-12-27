@@ -1,0 +1,40 @@
+# Jaded Sell-Sword: Clone enters as a copy of it with the ability, which asks what was spent on Clone itself (CR 707.5,
+# 603.4). Clone's {3}{U} was paid with a Treasure, so the copy gains first strike and haste; the original, paid for
+# without one, has neither.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mox Ruby
+Black Lotus
+Strike It Rich
+Jaded Sell-Sword
+Clone
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jaded Sell-Sword.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Treasure Token.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Jaded Sell-Sword#1.Keywords = (absent)
+Bot1.Battlefield.Jaded Sell-Sword#2.Keywords = FirstStrike; Haste

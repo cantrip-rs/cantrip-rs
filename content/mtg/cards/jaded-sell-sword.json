@@ -1,0 +1,8 @@
+{
+  "name": "Jaded Sell-Sword",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Dragon Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, if mana from a Treasure was spent to cast it, it gains first strike and haste until end of turn."
+}

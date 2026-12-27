@@ -1,0 +1,35 @@
+# Jaded Sell-Sword paid for with a Treasure gains first strike and haste. Cloudshift then exiles it and returns it: a
+# new object that was not cast at all (CR 400.7), so nothing was spent on it and it gains neither.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Strike It Rich
+Jaded Sell-Sword
+Mox Pearl
+Cloudshift
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Hand.Jaded Sell-Sword.Cast
+Bot1.Hand.Mox Pearl.Cast
+? Bot1.Battlefield.Jaded Sell-Sword.Keywords = FirstStrike; Haste
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Jaded Sell-Sword)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Jaded Sell-Sword.Keywords = (absent)
+Bot1.Battlefield.Jaded Sell-Sword.SummoningSick = true

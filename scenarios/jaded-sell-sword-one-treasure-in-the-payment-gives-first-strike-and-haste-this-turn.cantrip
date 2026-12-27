@@ -1,0 +1,48 @@
+# Jaded Sell-Sword {3}{R} 4/3: one Treasure and a Black Lotus pay for it, which is "mana from a Treasure" (CR 106.3,
+# 601.2h), so it gains first strike and haste until end of turn and attacks at once for 4. On turn 3 both are gone:
+# Lowland Giant, a 4/3, blocks and the two kill each other (CR 510.2).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Strike It Rich
+Jaded Sell-Sword
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Lowland Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Hand.Jaded Sell-Sword.Cast
+? Bot1.Mana =
+[T1 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Jaded Sell-Sword.Keywords = FirstStrike; Haste
+Bot1.Attack(Jaded Sell-Sword)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Jaded Sell-Sword.Keywords = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lowland Giant.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jaded Sell-Sword)
+Bot2.Block(Lowland Giant > Jaded Sell-Sword)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Graveyard = Jaded Sell-Sword; Strike It Rich; Black Lotus
+Bot2.Graveyard = Lowland Giant; Black Lotus
