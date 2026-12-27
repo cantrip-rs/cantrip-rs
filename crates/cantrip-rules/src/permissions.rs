@@ -485,11 +485,11 @@ impl Given<GrantedWay> {
         })
     }
 
-    /// Whether this way is an ability it gives `card` in a graveyard (flashback, escape; no `GrantedWay::permission`) that a newer
+    /// Whether this way is an ability it gives `card` in a graveyard (flashback, escape: `GrantedWay::gives_ability`) that a newer
     /// "loses all abilities" effect has taken from it (CR 613.7, `layers::given_ability_lost`: Yixlid Jailer after Return the Past).
     fn taken_from(&self, q: &dyn Query, card: ObjectId) -> bool {
         let (cards, s, log) = (q.card_table(), q.state(), q.events());
-        if self.what.permission || !layers::given_ability_lost(cards, s, log, card, 0) {
+        if !self.what.gives_ability() || !layers::given_ability_lost(cards, s, log, card, 0) {
             return false;
         }
         let given = match self.words {
@@ -580,7 +580,7 @@ fn usable_cost(way: &GrantedWay, q: &dyn Query, asker: &Asker, card: ObjectId, p
     (way.cost)(q, asker, card, player)
 }
 
-/// `Query::has_granted_way`: a way a permanent or an emblem gives `card` that is no permission (`GrantedWay::permission`),
+/// `Query::has_granted_way`: a way a permanent or an emblem gives `card` that is an ability of the card's (`GrantedWay::gives_ability`),
 /// from the zone the card is in, whose cost the card has there - asked with its owner as the one who would cast it, as "your
 /// graveyard" and "your hand" are its owner's (CR 404.1, 402.1). Of a spell, the one it was cast by (CR 400.7g,
 /// `EffectKind::GivenWay`), or an alternative cost given to it as the spell its caster cast (`spell_has_given_alternative`).
@@ -598,7 +598,7 @@ pub(crate) fn has_granted_way(q: &dyn Query, cards: &CardTable, card: ObjectId) 
     let _others = q.others_text();
     granted_ways_of(cards, q.state(), q.events())
         .iter()
-        .any(|w| !w.what.permission && w.what.from == zone && w.reads(q, |q| (w.what.cost)(q, &w.asker(), card, obj.owner)).is_some() && !w.taken_from(q, card))
+        .any(|w| w.what.gives_ability() && w.what.from == zone && w.reads(q, |q| (w.what.cost)(q, &w.asker(), card, obj.owner)).is_some() && !w.taken_from(q, card))
 }
 
 /// `Query::has_given_flashback`: flashback a permission to cast `card` is (`PlayGrant::flashback`), or a way a permanent or an
@@ -838,12 +838,12 @@ pub(crate) fn way_changes_spell(q: &dyn Query, cards: &CardTable, g: Grant, play
 }
 
 /// Whether the way `g` names that `player` casts a card by is an ability the card was given (CR 400.7g): a way a permanent or
-/// an effect gives that is no permission (`GrantedWay::permission`), and a retrace the card does not print (Wrenn and Six).
+/// an effect gives as one (`GrantedWay::gives_ability`), and a retrace the card does not print (Wrenn and Six).
 fn way_given_to_card(q: &dyn Query, cards: &CardTable, g: Grant, player: PlayerId) -> bool {
     if g.ability.is_retrace() {
         return !cards.get(g.ability.card).printed_keywords().has(Keyword::Retrace);
     }
-    named_way(q, cards, g, player).is_some_and(|w| !w.what.permission)
+    named_way(q, cards, g, player).is_some_and(|w| w.what.gives_ability())
 }
 
 /// The way `by` names that `player` casts by, where the spell has something of it: what it makes the spell

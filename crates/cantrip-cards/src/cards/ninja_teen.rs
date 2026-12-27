@@ -58,7 +58,7 @@ pub static CARD: CardDef = CardDef {
     ],
     granted_ways: &[
         GrantedWay { text: "Sneak {3}{B}", ..sneak::granted(ZoneKind::Graveyard, granted_sneak_cost) },
-        GrantedWay { text: "Sneak (own cost)", ..sneak::granted(ZoneKind::Graveyard, own_sneak_cost) },
+        GrantedWay { text: "Sneak (own cost)", by_own_ability: true, ..sneak::granted(ZoneKind::Graveyard, own_sneak_cost) },
     ],
     ..oracle::NINJA_TEEN
 };

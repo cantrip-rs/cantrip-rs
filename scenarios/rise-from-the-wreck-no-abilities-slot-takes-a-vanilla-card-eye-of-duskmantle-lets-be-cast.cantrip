@@ -1,0 +1,43 @@
+# Rise from the Wreck's "up to one target creature card with no abilities" finds a vanilla creature card Eye of Duskmantle lets be cast
+# for life: that is the Eye's permission, no ability of the card (CR 113.6, 601.3), as Underworld Breach's escape would be. Grizzly
+# Bears, surveilled this turn, is taken for "target creature card" and for the no-abilities slot (CR 115.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Eye of Duskmantle
+Consider
+Rise from the Wreck
+Black Lotus
+Island
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eye of Duskmantle.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rise from the Wreck.Cast
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Grizzly Bears.Colors = Green

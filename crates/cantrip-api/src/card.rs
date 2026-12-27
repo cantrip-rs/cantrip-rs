@@ -2694,7 +2694,7 @@ pub type TargetedCost = fn(&dyn Query, &Asker, &[Target]) -> Cost;
 /// may not be: asked of the granting permanent (`Asker`), the card (as the face being cast) and the player casting it.
 /// Underworld Breach's escape is the card's mana cost and exiling three other cards; mayhem is its mana cost; a way for
 /// nothing would be `Cost::NONE`, "without paying its mana cost". For a way that is an ability the permanent gives the card
-/// (not `GrantedWay::permission`), `Some` says the card has it - asked with the card's owner as its caster,
+/// (`GrantedWay::gives_ability`), `Some` says the card has it - asked with the card's owner as its caster,
 /// `Query::has_granted_way` - so when it may be used is no part of it but the way's `condition`, as a card's own way has
 /// its own (`WayDef::condition`).
 ///
@@ -2736,6 +2736,9 @@ pub struct GrantedWay {
     /// by it as it would be by any permission - for its mana cost or an alternative cost another object gives or the card
     /// has (CR 118.9: Primal Prayers' energy, evoke), every additional cost owed - rather than only for `cost`.
     pub permission: bool,
+    /// The way lets the card be cast by a keyword's cost it has itself: "you may cast creature spells from your graveyard using their
+    /// sneak abilities" (Ninja Teen). The spell's own ability, which functions on the stack (CR 702.190a), and none the way gives the card.
+    pub by_own_ability: bool,
     /// Which keyword's way this is, as `WayDef::kind` is for a card's own: set by the keyword's constructor
     /// (`cantrip_mechanics::escape::granted` for Underworld Breach's escape), so a spell cast by it is known to have been cast
     /// with that keyword whatever gave it (CR 702.138b: "cast from a graveyard with an escape ability").
@@ -2797,6 +2800,7 @@ impl GrantedWay {
         gains: None,
         flashback: false,
         permission: false,
+        by_own_ability: false,
         kind: WayKind::Other,
         spell_replacement: None,
         instant_speed: false,
@@ -2807,6 +2811,15 @@ impl GrantedWay {
         additional_choice: &[],
         spell_effects: &[],
     };
+
+    /// Whether the way is an ability it gives the card (CR 113.6, 604.1): a keyword's - escape, mayhem, flashback, beam me up - which
+    /// the card has where it is, the spell cast by it has too (CR 400.7g), and a "loses all abilities" effect takes away (CR 613.1f).
+    /// Not where it is the permanent's own say-so that the card may be cast, for the card's costs (`permission`) or for one it names
+    /// ("you pay life equal to its mana value rather than paying its mana cost": Eye of Duskmantle), nor by an ability the card has
+    /// itself (`by_own_ability`).
+    pub const fn gives_ability(&self) -> bool {
+        !self.permission && !self.by_own_ability && (self.flashback || !matches!(self.kind, WayKind::Other))
+    }
 }
 
 /// A static ability by which spells gain an ability as they are cast (CR 610.5, 601.2a): "Elemental permanent spells you cast

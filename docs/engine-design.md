@@ -3190,8 +3190,11 @@ way's is found through the cast's `Cast::by`, so it happens whether or not the g
 a copy of the spell becomes gets the card's own (its `cast_way` is the original's, CR 707.10) and never a granted way's (a
 copy has only copiable values, CR 707.2). One that is a permission (`GrantedWay::permission`: Lurrus, Serra Paragon, The Holodeck's from a
 graveyard or from outside the game) is a route: the card
-is cast by it for its mana cost or any alternative cost, as by any permission. Any other is an ability the permanent gives
-the card (CR 113.6): its cost says which cards have it, and its `condition` when it may be used (mayhem's discard this
+is cast by it for its mana cost or any alternative cost, as by any permission. One with a cost the permanent's own text names (Eye of
+Duskmantle's life) or by a keyword the card has itself (`GrantedWay::by_own_ability`: Ninja Teen's "using their sneak abilities") is
+no ability of the card either, so Yixlid Jailer takes none of these away. Any other is an ability the permanent gives
+the card (`GrantedWay::gives_ability`, CR 113.6), lost to a "loses all abilities" newer than what gave it (CR 613.7,
+`layers::given_ability_lost`, as flashback and harmonize a play permission gives are, by `PlayPermission::timestamp`): its cost says which cards have it, and its `condition` when it may be used (mayhem's discard this
 turn, sneak's declare blockers step), so a card has it whether or not it may be used now - what "a card with no abilities"
 reads (`Query::has_granted_way`, Rise from the Wreck, Fang-Druid Summoner). It is the one alternative cost of that
 cast (CR 118.9a); additional costs and cost increases still apply to it (CR 118.9d). Whether X is announced follows from the
@@ -3217,7 +3220,7 @@ the first two (`ops::as_cast`). Evoke given so is two things: the cost, a `Grant
 ability, a `SpellGain` - a spell cast for its mana cost has evoke too, which "a creature with no abilities" can tell.
 
 The way itself, where it is an ability the card was given - Underworld Breach's escape, Tannuk's warp, retrace, a miracle or a
-suspend it was given, and no permission (`GrantedWay::permission`: Lurrus) - is the spell's too, cast that way (CR 400.7g): an
+suspend it was given, and no way that only lets it be cast (`GrantedWay::gives_ability`: not Lurrus's) - is the spell's too, cast that way (CR 400.7g): an
 effect on it (`EffectKind::GivenWay`), which no layer applies, so the permanent does not keep it (CR 400.7b) and a copy does
 not have it. `Query::has_granted_way` is the question (Jasmine Boreal of the Seven's "spells with no abilities",
 `targets::has_no_abilities`). It is true only of a spell cast that way: a card Underworld Breach gives escape, cast by

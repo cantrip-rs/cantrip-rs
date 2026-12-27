@@ -1,0 +1,46 @@
+# Eye of Duskmantle's "you may ... cast spells from among cards in your graveyard you've surveilled this turn" is a permission of the
+# Eye's, and paying life a cost it names: no ability of the card (CR 113.6, 601.3). So Yixlid Jailer, newer than the Eye, takes
+# nothing away (its 2021-03-19 ruling: a spell or ability that allows you to cast a spell from your graveyard still does): Consider
+# surveils Lightning Strike, and it is cast from the graveyard for 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Eye of Duskmantle
+Consider
+Yixlid Jailer
+Black Lotus
+Island
+Lightning Strike
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eye of Duskmantle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Consider.Cast(Spend: U)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Lightning Strike)
+Bot1.Graveyard.Lightning Strike.Cast(Bot2; Ability: You may play lands)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 17

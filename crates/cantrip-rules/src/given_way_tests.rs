@@ -8,12 +8,12 @@ use cantrip_api::*;
 
 const YOU: PlayerId = PlayerId(0);
 
-/// "Cards in your graveyard have flashback {0}": a way that is no permission, so `Query::has_granted_way` reads it.
+/// "Cards in your graveyard have flashback {0}": a way that gives an ability, so `Query::has_granted_way` reads it.
 fn for_nothing(q: &dyn Query, asker: &Asker, card: ObjectId, _: PlayerId) -> Option<Cost> {
     (q.state().obj(card).owner == asker.controller).then_some(Cost::NONE)
 }
 
-const WAY: GrantedWay = GrantedWay { text: "Given way test", cost: for_nothing, ..GrantedWay::CAST };
+const WAY: GrantedWay = GrantedWay { text: "Given way test", cost: for_nothing, flashback: true, ..GrantedWay::CAST };
 
 /// A creature that lists the way to give itself.
 static HOLDER: CardDef = CardDef {
@@ -130,6 +130,22 @@ fn a_way_a_static_ability_gives_has_its_givers_timestamp() {
     assert!(card_has_the_way(&mut game, card), "given by a newer static ability (CR 613.7a)");
     effect(&mut game, bear, bear, EffectKind::LoseAllAbilities);
     assert!(!card_has_the_way(&mut game, card), "a loss newer than the giver takes it");
+}
+
+/// A way that is the permanent's own say-so - a permission, a cost it names itself, or an ability the card has itself - gives the card no
+/// ability; a keyword's does (CR 113.6, 601.3).
+#[test]
+fn a_way_that_only_lets_a_card_be_cast_gives_it_no_ability() {
+    let named = GrantedWay { flashback: false, ..WAY };
+    for (way, gives) in [
+        (WAY, true),
+        (GrantedWay { kind: WayKind::Escape, ..named }, true),
+        (named, false),
+        (GrantedWay { permission: true, ..named }, false),
+        (GrantedWay { kind: WayKind::Sneak, by_own_ability: true, ..named }, false),
+    ] {
+        assert_eq!(way.gives_ability(), gives, "{:?}", way.kind);
+    }
 }
 
 /// A `Grant` naming the given way names the way the card lists, as one naming a printed way does.

@@ -1,0 +1,85 @@
+# Ninja Teen level 3: "You may cast creature spells from your graveyard using their sneak abilities" is Ninja Teen's permission, and a
+# spell's own sneak functions while it is on the stack (CR 702.190a, 113.6d). So Yixlid Jailer, newer than Ninja Teen, stops only the
+# sneak {3}{B} Ninja Teen gives the card in the graveyard (CR 613.7), and Oroku Saki, Shredder Rising is still cast from there for his
+# own sneak cost {1}{B} (the Jailer's 2021-03-19 ruling: the spell's alternative costs may be applied).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Ninja Teen
+Ornithopter
+Oroku Saki, Shredder Rising
+Yixlid Jailer
+Swamp x13
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ninja Teen.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ninja Teen.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Ninja Teen.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Oroku Saki, Shredder Rising.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Oroku Saki, Shredder Rising)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ornithopter > Bot2)
+[T7 Bot1.DeclareBlockers]
+! Bot1.Graveyard.Oroku Saki, Shredder Rising.Cast(Ability: Sneak {3}{B})
+Bot1.Graveyard.Oroku Saki, Shredder Rising.Cast(Ability: Sneak (own cost))
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Oroku Saki, Shredder Rising > Bot2
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 19
+Bot1.Battlefield.Oroku Saki, Shredder Rising.Tapped = true
