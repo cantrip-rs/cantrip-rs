@@ -1,0 +1,54 @@
+# "Deals combat damage to a creature" names a recipient, so Giant's Skewer triggers once for each creature its bearer damages
+# (CR 603.2c). Bot1's Phyrexian Walker with the Skewer is 2/4; Bot2's two Memnites (1/1) block, it deals 1 to each, and Bot1 gets
+# two Food tokens.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Giant's Skewer
+Phyrexian Walker
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Giant's Skewer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Giant's Skewer.Activate(Bot1.Battlefield.Phyrexian Walker; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot2.Block(Memnite#1 > Phyrexian Walker; Memnite#2 > Phyrexian Walker)
+[T3 Bot1.CombatDamage]
+Bot1.AssignDamage(Phyrexian Walker > Memnite#1: 1; Phyrexian Walker > Memnite#2: 1)
+? Bot2.Graveyard = Memnite; Memnite
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Jet; Mox Emerald; Mox Sapphire; Giant's Skewer; Phyrexian Walker; Food Token; Food Token
