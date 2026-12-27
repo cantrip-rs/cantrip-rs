@@ -1,0 +1,47 @@
+# Phyrexian Espionage ({2}{U}, kicker {1}{B}): with {R}{G}{W} in the pool, as much mana as it costs and none of it blue,
+# the cast is refused. With Mox Sapphire and an Island there is {R}{G}{W}{U}{U}, as much as both costs and none of it
+# black: the kicked cast can't be paid for and is taken back (CR 702.33a, 601.2h), and the plain one is cast.
+
+[Bot1 Deck]
+Phyrexian Espionage
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Phyrexian Espionage.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Phyrexian Espionage.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Phyrexian Espionage.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
+Bot1.Graveyard = Phyrexian Espionage

@@ -1,0 +1,41 @@
+# Phyrexian Espionage kicked, {2}{U} and {1}{B} from Black Lotus, Mox Jet and Mox Ruby, the pool empty after. Bot1 draws
+# two cards; then Bot2, the one opponent, chooses a card and discards it: one of its seven, on Bot1's own turn, so not
+# at cleanup (CR 702.33d, 701.9a). Bot1 discards nothing.
+
+[Bot1 Deck]
+Phyrexian Espionage
+Black Lotus
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Phyrexian Espionage.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Phyrexian Espionage; Black Lotus
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Memnite

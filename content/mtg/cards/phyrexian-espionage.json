@@ -1,0 +1,6 @@
+{
+  "name": "Phyrexian Espionage",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {1}{B} (You may pay an additional {1}{B} as you cast this spell.)\nDraw two cards. If this spell was kicked, each opponent discards a card."
+}

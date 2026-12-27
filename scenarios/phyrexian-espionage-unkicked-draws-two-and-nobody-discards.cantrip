@@ -1,0 +1,37 @@
+# Phyrexian Espionage for {2}{U} alone, the pool empty after: Bot1 draws two cards, and as the spell was not kicked Bot2
+# keeps its seven cards (CR 702.33d).
+
+[Bot1 Deck]
+Phyrexian Espionage
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Phyrexian Espionage.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
+Bot2.Graveyard =
+Bot1.Graveyard = Phyrexian Espionage
