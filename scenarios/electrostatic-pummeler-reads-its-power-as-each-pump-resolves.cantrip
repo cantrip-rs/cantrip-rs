@@ -1,0 +1,45 @@
+# Electrostatic Pummeler: "gets +X/+X until end of turn, where X is its power" (CR 608.2h). Three counters from entering and three from
+# Galvanic Discharge, none of them paid for it, buy two activations, both on the stack on turn 3. The first to resolve reads power 1 and
+# makes a 2/2; the second reads power 2 and makes a 4/4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Electrostatic Pummeler
+Galvanic Discharge
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Electrostatic Pummeler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(0)
+? Bot1.Energy = 6
+Bot1.Battlefield.Electrostatic Pummeler.Activate(Ability: #2)
+Bot1.Battlefield.Electrostatic Pummeler.Activate(Ability: #2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Electrostatic Pummeler.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Energy = 0
+Bot1.Battlefield.Electrostatic Pummeler.Power = 4
+Bot1.Battlefield.Electrostatic Pummeler.Toughness = 4

@@ -1,0 +1,44 @@
+# Electrostatic Pummeler: "Pay {E}{E}{E}: This creature gets +X/+X until end of turn, where X is its power." (CR 611.2a, 608.2h). The
+# Pummeler is 1/1, so X is 1: one activation on turn 7 spends all three counters and makes it 2/2; on turn 9 it is back to 1/1, since
+# the pump lasted only until the end of turn 7.
+
+[Bot1 Deck]
+Electrostatic Pummeler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Electrostatic Pummeler.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Electrostatic Pummeler.Activate(Ability: #2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot1.Battlefield.Electrostatic Pummeler.Power = 2
+? Bot1.Battlefield.Electrostatic Pummeler.Toughness = 2
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Electrostatic Pummeler.Power = 1
+? Bot1.Battlefield.Electrostatic Pummeler.Toughness = 1
+
+[Expect]
+Turn = 9
+Bot1.Energy = 0
+Bot1.Battlefield.Electrostatic Pummeler.Power = 1
