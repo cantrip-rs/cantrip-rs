@@ -1,0 +1,39 @@
+# Phalanx Leader, "whenever you cast a spell that targets this creature, put a +1/+1 counter on each creature you control" (CR 603.2, 601.2c):
+# Bot1 casts Brute Force at its Leader. The counter goes on the Leader and on Eager Cadet (2/2), then Brute Force makes the Leader 5/5.
+
+[Bot1 Deck]
+Phalanx Leader
+Black Lotus
+Eager Cadet
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phalanx Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Phalanx Leader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phalanx Leader.Power = 5
+Bot1.Battlefield.Phalanx Leader.Toughness = 5
+Bot1.Battlefield.Eager Cadet.Power = 2
+Bot1.Battlefield.Eager Cadet.Toughness = 2

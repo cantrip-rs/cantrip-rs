@@ -1,0 +1,38 @@
+# Phalanx Leader says "this creature": Bot1 casts Brute Force at Eager Cadet. No counter is put on anything; Cadet is 4/4 and Leader stays 1/1 (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Phalanx Leader
+Black Lotus
+Eager Cadet
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phalanx Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Eager Cadet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phalanx Leader.Power = 1
+Bot1.Battlefield.Phalanx Leader.Toughness = 1
+Bot1.Battlefield.Eager Cadet.Power = 4
+Bot1.Battlefield.Eager Cadet.Toughness = 4

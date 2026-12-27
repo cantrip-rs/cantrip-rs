@@ -1,0 +1,41 @@
+# Phalanx Leader says "you cast": Bot2 Bolts the 1/1 Leader on Bot2's turn. Eager Cadet gets no counter (CR 603.2).
+
+[Bot1 Deck]
+Phalanx Leader
+Black Lotus
+Eager Cadet
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phalanx Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phalanx Leader)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Eager Cadet.Power = 1
+Bot1.Battlefield.Eager Cadet.Toughness = 1
