@@ -1,0 +1,92 @@
+# Fugitive of the Judoon. I: a 1/1 white Human with ward {2}, which counters the Shock Bot2 can't pay for with {R} left, and a 4/4 white Alien Rhino. II: a Clue. III:
+# Bot1 exiles the Human Token and the Clue, not Elite Vanguard, another Human, nor the Rhino, and puts The Tenth Doctor from its library onto the battlefield. Grizzly Bears is no Doctor.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Fugitive of the Judoon
+Island
+Island
+Island
+Elite Vanguard
+Island
+Island
+The Tenth Doctor
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Shock
+The Tenth Doctor
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Fugitive of the Judoon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Fugitive of the Judoon; Human Token; Alien Rhino Token
+? Bot1.Battlefield.Human Token.Power = 1
+? Bot1.Battlefield.Human Token.Toughness = 1
+? Bot1.Battlefield.Human Token.Colors = White
+? Bot1.Battlefield.Alien Rhino Token.Power = 4
+? Bot1.Battlefield.Alien Rhino Token.Toughness = 4
+? Bot1.Battlefield.Alien Rhino Token.Colors = White
+? Bot1.Battlefield.Alien Rhino Token.Subtypes = Alien; Rhino
+? Bot1.Battlefield.Alien Rhino Token.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Human Token)
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+Bot2.Decline
+? Bot2.Graveyard = Shock
+? Bot1.Battlefield.Human Token.Damage = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Fugitive of the Judoon; Human Token; Alien Rhino Token; Clue Token
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Alien Rhino Token)
+Bot1.Choose(Human Token)
+Bot1.Choose(Clue Token)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(The Tenth Doctor)
+? Bot1.Shuffles = 1
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.The Tenth Doctor.Tapped = false
+Bot1.Battlefield = Gleemox; Gleemox; Alien Rhino Token; Elite Vanguard; The Tenth Doctor
+Bot1.Graveyard = Fugitive of the Judoon; Black Lotus

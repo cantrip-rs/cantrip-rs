@@ -1,0 +1,68 @@
+# Fugitive of the Judoon, chapter III. Bot1 may keep the Human and the artifacts: then nothing is exiled and no library is searched. Ward {2}:
+# on turn 6 Bot2 pays {2} for its Shock, and the Human dies.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Fugitive of the Judoon
+Island x6
+The Tenth Doctor
+Island x10
+
+[Bot2 Deck]
+Thraben Inspector
+Gleemox
+Gleemox
+Gleemox
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Fugitive of the Judoon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield = Gleemox; Gleemox; Human Token; Alien Rhino Token; Clue Token
+[T6 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Human Token)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Gleemox; Gleemox; Alien Rhino Token; Clue Token
+Exile =
+Bot1.Searches = 0
