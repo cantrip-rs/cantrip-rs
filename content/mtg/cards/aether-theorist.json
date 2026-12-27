@@ -1,0 +1,8 @@
+{
+  "name": "Aether Theorist",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Vedalken Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you get {E}{E}{E} (three energy counters).\n{T}, Pay {E}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}

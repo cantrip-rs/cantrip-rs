@@ -1,0 +1,44 @@
+# Aether Theorist {1}{U}: it enters with {E}{E}{E} and is summoning sick, so its "{T}, Pay {E}" ability is refused on turn 3 and spends no
+# counter. The energy stays at 3 (CR 302.6, 602.2, 107.14).
+
+[Bot1 Deck]
+Island
+Island
+Aether Theorist
+Island
+Island
+Island
+Island
+Plains
+Forest
+Mountain
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aether Theorist.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+! Bot1.Battlefield.Aether Theorist.Activate(Ability: #2; Cost: short)
+? Bot1.Energy = 3
+? Bot1.Battlefield.Aether Theorist.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Energy = 3
+Bot1.Battlefield.Aether Theorist.Tapped = false
