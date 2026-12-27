@@ -1,0 +1,41 @@
+# Ecologist's Terrarium ({2}, {T}, Sacrifice this artifact: put a +1/+1 counter on target creature; sorcery speed). Bot1 declines the
+# turn-1 search, then on turn 3 casts Grizzly Bears (Forest and Mox Ruby) and sacrifices the Terrarium (Forest and Mox Jet) to make it 3/3.
+
+[Bot1 Deck]
+Ecologist's Terrarium
+Mox Jet
+Mox Ruby
+Forest
+Grizzly Bears
+Forest
+Island
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ecologist's Terrarium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ecologist's Terrarium.Activate(Bot1.Battlefield.Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Graveyard = Ecologist's Terrarium
