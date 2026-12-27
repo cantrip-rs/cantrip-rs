@@ -1,0 +1,44 @@
+# Lagonna-Band Trailblazer says "this creature": Bot1 casts Mighty Leap at Eager Cadet, not at the Trailblazer. The Trailblazer stays
+# 0/4 with no counter, and the Cadet is 1 + 2 = 3 power (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Lagonna-Band Trailblazer
+Eager Cadet
+Mox Pearl
+Black Lotus
+Mighty Leap
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lagonna-Band Trailblazer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mighty Leap.Cast(Bot1.Battlefield.Eager Cadet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Eager Cadet.Power = 3
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Lagonna-Band Trailblazer.Power = 0
+Bot1.Battlefield.Lagonna-Band Trailblazer.Toughness = 4
+Bot1.Battlefield.Eager Cadet.Power = 3
