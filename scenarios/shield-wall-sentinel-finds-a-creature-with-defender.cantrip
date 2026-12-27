@@ -1,0 +1,49 @@
+# Shield-Wall Sentinel: "When this creature enters, you may search your library for a creature card with defender, reveal it,
+# put it into your hand, then shuffle." Bot1 accepts. Grizzly Bears is refused: it is a creature without defender. Lightning
+# Bolt is refused: it is not a creature card. Alabaster Wall is a creature card with defender, so it is found. The search is
+# for one card: Alabaster Wall and a second one together are refused. It is revealed and put into the hand, and the library is
+# shuffled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Shield-Wall Sentinel
+Island
+Island
+Grizzly Bears
+Lightning Bolt
+Alabaster Wall
+Alabaster Wall
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shield-Wall Sentinel.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Alabaster Wall; Alabaster Wall)
+Bot1.Search(Alabaster Wall)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Alabaster Wall
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Pearl; Mox Jet; Shield-Wall Sentinel
+Bot1.Revealed = Alabaster Wall
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
