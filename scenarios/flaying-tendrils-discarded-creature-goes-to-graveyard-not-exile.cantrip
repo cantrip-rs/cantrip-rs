@@ -1,0 +1,52 @@
+# Flaying Tendrils' replacement is about creatures that would die (battlefield to graveyard, CR 700.4). On turn 3, after Flaying Tendrils
+# resolves, Bot1's Inquisition of Kozilek makes Bot2 discard its Memnite from hand. A discard is not dying, so Memnite goes to Bot2's
+# graveyard, not into exile. A break that also replaces any move from hand into a graveyard would exile it instead.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Swamp
+Flaying Tendrils
+Inquisition of Kozilek
+Swamp
+Swamp
+Swamp x10
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Flaying Tendrils.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Flaying Tendrils
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Inquisition of Kozilek.Cast(Bot2)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Graveyard = Memnite
+? Exile.Count = 0
+? Bot1.Graveyard = Inquisition of Kozilek; Flaying Tendrils
+
+[Expect]
+Bot2.Graveyard = Memnite
+Exile.Count = 0
+Bot1.Graveyard = Inquisition of Kozilek; Flaying Tendrils

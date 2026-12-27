@@ -1,0 +1,54 @@
+# Flaying Tendrils ({1}{B}{B}) gives all creatures -2/-2 until end of turn. Bot1's Wall of Omens (0/4) survives as -2/2, so its power
+# is -2 and its toughness is 2. A break that gives -2/-1 would leave the Wall at power -1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Jet
+Mox Emerald
+Wall of Omens
+Flaying Tendrils
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Wall of Omens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Flaying Tendrils.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Omens.Power = -2
+? Bot1.Battlefield.Wall of Omens.Toughness = 2
+? Bot1.Graveyard = Flaying Tendrils
+
+[Expect]
+Bot1.Battlefield.Wall of Omens.Power = -2
+Bot1.Battlefield.Wall of Omens.Toughness = 2
