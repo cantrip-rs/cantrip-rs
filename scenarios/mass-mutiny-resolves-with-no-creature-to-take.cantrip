@@ -1,0 +1,36 @@
+# Mass Mutiny: "For each opponent, gain control of up to one target creature ..." (CR 115.1d): the slot is "up to one", so with Bot2 controlling
+# no creature the spell is cast with no target and resolves, doing nothing; Bot2 keeps its Forests.
+
+[Bot1 Deck]
+Mountain x6
+Mass Mutiny
+Mountain x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mass Mutiny.Cast()
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Mass Mutiny
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Life = 20
+Bot1.Life = 20

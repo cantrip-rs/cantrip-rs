@@ -1,0 +1,53 @@
+# Mass Mutiny: "For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those
+# creatures. They gain haste until end of turn." (CR 613.1b, 611.2a, 702.10). Bot2 taps Llanowar Elves on turn 8, so it is tapped on
+# turn 9. Bot1 has five Mountains (five mana, CR 601.2h) and takes the Elves: it is untapped and has haste on turn 9.
+# On turn 10 the control has ended (CR 514.2) and the Elves is Bot2's again.
+
+[Bot1 Deck]
+Mountain x6
+Mass Mutiny
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mass Mutiny.Cast()
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Mass Mutiny
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Forest; Llanowar Elves
+Bot2.Life = 20
+Bot1.Life = 20

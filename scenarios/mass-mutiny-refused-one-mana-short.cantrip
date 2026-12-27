@@ -1,0 +1,36 @@
+# Mass Mutiny costs {3}{R}{R} (CR 601.2h, 601.2f): with four Mountains Bot1 has four mana, one short, so the spell is refused and stays
+# in hand even though Bot2 controls a creature. Llanowar Elves stays with Bot2.
+
+[Bot1 Deck]
+Mountain x6
+Mass Mutiny
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Mass Mutiny.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 20
+Bot1.Life = 20

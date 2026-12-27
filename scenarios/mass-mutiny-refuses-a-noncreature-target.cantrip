@@ -1,0 +1,47 @@
+# Mass Mutiny: "... gain control of up to one target creature that player controls ..." (CR 115.1, 601.2c): a Forest Bot2 controls is not a
+# creature, so it is refused at the target question. Bot1 then chooses Bot2's Llanowar Elves, which it takes until the end of turn.
+
+[Bot1 Deck]
+Mountain x6
+Mass Mutiny
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mass Mutiny.Cast()
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Mass Mutiny
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Forest; Llanowar Elves
+Bot2.Life = 20
+Bot1.Life = 20
