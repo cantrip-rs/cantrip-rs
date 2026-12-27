@@ -370,6 +370,13 @@ pub const CREATURE_WITH_POWER_4_OR_GREATER: TargetSpec = target(creature_with_po
 pub fn creature_with_power_at_most<const N: i32>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|v| v <= N))
 }
+/// "Target creature with power less than or equal to [a number the game gives]" (CR 115.1, 208.1): `creature_with_power_at_most` for a
+/// `limit` counted as it is asked, so it is judged against the number then as it is chosen and again as the ability resolves (CR
+/// 608.2b). Beguiler of Wills (your creatures), Nihiloor (the tapped creature's power) and Simic Manipulator (the counters removed)
+/// print it.
+pub fn creature_with_power_no_more_than(q: &dyn Query, asker: &Asker, t: Target, limit: i32) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|v| v <= limit))
+}
 /// "Target creature with toughness `N` or less" (CR 115.1, 208.1) as the layers give the toughness now, judged as it is chosen and
 /// again as the spell or ability resolves (CR 608.2b). A creature with no toughness cannot be one. Errant Doomsayers (2),
 /// Strangling Soot (3) and Unidentified Hovership (5) print it.
