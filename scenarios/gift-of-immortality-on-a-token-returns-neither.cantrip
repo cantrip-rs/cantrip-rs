@@ -1,0 +1,46 @@
+# Gift of Immortality on a Goblin token: when Lightning Bolt kills it, neither the token nor, at the next end step, the Gift
+# returns, though another creature is there to enchant (the 2013-09-15 ruling, CR 111.7, 303.4i).
+
+[Bot1 Deck]
+Gift of Immortality
+Dragon Fodder
+Lightning Bolt
+Black Lotus
+Mox Ruby
+Mox Jet
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gift of Immortality.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gift of Immortality.AttachedTo = Goblin Token
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Gift of Immortality = (absent)
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard = Gift of Immortality; Lightning Bolt; Black Lotus; Dragon Fodder

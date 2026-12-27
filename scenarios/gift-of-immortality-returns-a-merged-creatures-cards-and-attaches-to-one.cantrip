@@ -1,0 +1,59 @@
+# A mutated Gemrazer over Grizzly Bears enchanted by Gift of Immortality dies: both cards return, and at the next end
+# step Bot1 chooses which of the two creatures the Gift returns attached to (CR 731.3c, 303.4d).
+
+[Bot1 Deck]
+Grizzly Bears
+Gemrazer
+Gift of Immortality
+Go for the Throat
+Mox Emerald
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gemrazer.Cast(Ability: Mutate; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gift of Immortality.Cast(Bot1.Battlefield.Gemrazer)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Go for the Throat.Cast(Bot1.Battlefield.Gemrazer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gemrazer.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Gift of Immortality.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Gemrazer.Power = 4
