@@ -1,0 +1,74 @@
+# Lava-Field Overlord, {7}{R}{R} 5/4 Flying: when it enters it deals 4 damage to target creature an opponent controls. Bot2 casts
+# Desperate Futurescribe (3/4) on turn 2 with Black Lotus (three White) and Mox Sapphire (Blue), and Llanowar Elves with a Forest. Turn 3
+# Bot1 pays nine (Mountain, Island, four Moxes, Black Lotus for three Red). The trigger has two legal targets, the 3/4 and the Elves, so
+# Bot1 is asked. Four damage kills the 3/4 (CR 120.3); three would leave it alive. Bot1's own Lava-Field is refused as a target: while it
+# is on the battlefield it is a creature Bot1 controls (CR 115.1, 603.1).
+
+[Bot1 Deck]
+Mountain
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Lava-Field Overlord
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Desperate Futurescribe
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Desperate Futurescribe.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava-Field Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Lava-Field Overlord)
+Bot1.Target(Desperate Futurescribe)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Desperate Futurescribe; Black Lotus
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Lava-Field Overlord.Power = 5
+Bot1.Battlefield.Lava-Field Overlord.Toughness = 4
+Bot1.Battlefield.Lava-Field Overlord.Keywords = Flying
