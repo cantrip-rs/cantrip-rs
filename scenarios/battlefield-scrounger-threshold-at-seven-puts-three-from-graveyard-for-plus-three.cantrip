@@ -1,0 +1,58 @@
+# Battlefield Scrounger at seven cards in Bot1's graveyard: its ability costs three cards from the graveyard put on the bottom of the
+# library and gives it +3/+3 until end of turn (CR 118.3, 602.2b, 401.4). Bot1 casts the Scrounger on turn 1 with two Black Lotuses
+# for green, sacrifices five Lotuses, and sacrifices one more on turns 3 and 5, so seven cards are in the graveyard when the ability is
+# activated. Three of them are chosen as the cost, leaving four: the Scrounger is 6/6 and the graveyard has four cards.
+
+[Bot1 Deck]
+Battlefield Scrounger
+Black Lotus x5
+Forest
+Black Lotus x2
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Battlefield Scrounger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Battlefield Scrounger.Activate
+Bot1.Choose(Black Lotus; Black Lotus; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Battlefield Scrounger.Power = 6
+Bot1.Battlefield.Battlefield Scrounger.Toughness = 6
+Bot1.Graveyard.Count = 4

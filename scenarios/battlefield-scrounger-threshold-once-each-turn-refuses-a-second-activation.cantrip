@@ -1,0 +1,79 @@
+# Battlefield Scrounger's threshold ability is "Activate only once each turn" (CR 602.5b). Bot1 builds its graveyard one Lotus a
+# turn until turn 9, when there are ten cards: the first activation costs three of them and leaves seven, so the threshold still
+# holds and a second activation in the same turn would be payable. The refusal line is therefore refused by the once-each-turn rule
+# alone. The deck has ten Black Lotuses: six in the opening hand and one drawn on each of turns 3, 5, 7 and 9.
+[Bot1 Deck]
+Battlefield Scrounger
+Black Lotus x10
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Battlefield Scrounger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 8
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 9
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 10
+Bot1.Battlefield.Battlefield Scrounger.Activate
+Bot1.Choose(Black Lotus; Black Lotus; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+! Bot1.Battlefield.Battlefield Scrounger.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Battlefield Scrounger.Power = 6
+Bot1.Battlefield.Battlefield Scrounger.Toughness = 6
+Bot1.Graveyard.Count = 7
