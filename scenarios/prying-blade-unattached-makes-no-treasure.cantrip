@@ -1,0 +1,26 @@
+# Prying Blade not attached to anything: Memnite attacks Bot2 for its own 1 damage and no Treasure is made.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Prying Blade
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prying Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Treasure Token = (absent)

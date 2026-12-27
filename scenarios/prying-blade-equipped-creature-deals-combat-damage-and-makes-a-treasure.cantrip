@@ -1,0 +1,30 @@
+# Prying Blade ({1}, Equip {2}): "Equipped creature gets +1/+0. Whenever equipped creature deals combat damage to a player, create a
+# Treasure token." A Black Lotus pays {1} for the Blade and its {2} equip on turn 1; Memnite, equipped, attacks Bot2 on turn 3 for
+# 2 and makes one Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Prying Blade
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prying Blade.Cast
+Bot1.Battlefield.Prying Blade.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Memnite.Toughness = 1
