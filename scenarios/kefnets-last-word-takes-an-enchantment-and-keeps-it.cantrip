@@ -1,0 +1,50 @@
+# Kefnet's Last Word {2}{U}{U}: "Gain control of target artifact, creature, or enchantment. Lands you control don't untap during
+# your next untap step." Bot2 casts Pacifism on its Memnite on turn 4; on turn 7 Bot1 takes the enchantment (CR 613.1b, 205.1b),
+# which is a permanent of the enchantment type and no artifact or creature. Bot2 keeps the pacified Memnite and its two Plains.
+
+[Bot1 Deck]
+Kefnet's Last Word
+Island x6
+Island x14
+
+[Bot2 Deck]
+Memnite
+Pacifism
+Plains x5
+Plains x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Kefnet's Last Word.Cast(Bot2.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Pacifism
+Bot1.Graveyard = Kefnet's Last Word
+Bot2.Battlefield = Memnite; Plains; Plains

@@ -1,0 +1,6 @@
+{
+  "name": "Kefnet's Last Word",
+  "manaCost": "{2}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of target artifact, creature, or enchantment. Lands you control don't untap during your next untap step."
+}
