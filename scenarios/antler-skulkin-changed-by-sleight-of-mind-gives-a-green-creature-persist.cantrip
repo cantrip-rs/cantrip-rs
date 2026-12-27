@@ -1,0 +1,71 @@
+# "Target white creature" is read through Antler Skulkin's own text (CR 612.2). Before the change green Grizzly Bears is refused
+# as a target; after Sleight of Mind turns white into green, White Knight is refused and the Bears get persist and come back. The
+# ability costs {2}: with a single mana it can't be paid.
+
+[Variant]
+Bot1: hand 10; maximum 14
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Antler Skulkin
+White Knight
+Grizzly Bears
+Mox Jet
+Mox Ruby
+Sleight of Mind
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Antler Skulkin.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.White Knight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Antler Skulkin.Activate(Bot1.Battlefield.White Knight; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Antler Skulkin.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Antler Skulkin; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Green)
+! Bot1.Battlefield.Antler Skulkin.Activate(Bot1.Battlefield.White Knight)
+Bot1.Battlefield.Antler Skulkin.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Mana =
+Bot1.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
