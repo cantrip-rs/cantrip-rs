@@ -1,0 +1,25 @@
+# Trelasarra stays in Bot1's hand (its {G}{W} is not paid), so Blessed Wine's life gain on turn 1 has no Trelasarra on the battlefield to
+# trigger. No trigger goes on the stack, so there is no scry and no Arrange; Bot1 ends at 21 life with Trelasarra and three Islands in hand.
+[Bot1 Deck]
+Mox Pearl
+Forest
+Trelasarra, Moon Dancer
+Blessed Wine
+Island
+Island
+Island
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Blessed Wine.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Trelasarra, Moon Dancer; Island; Island; Island
+Bot1.Life = 21
+Bot1.Graveyard = Blessed Wine

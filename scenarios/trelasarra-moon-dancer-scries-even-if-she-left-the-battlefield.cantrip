@@ -1,0 +1,43 @@
+# Trelasarra is sacrificed with her ability on the stack: no counter can be put on her, and Bot1 still scries 1. Swamp stays on top.
+[Variant]
+Bot1: hand 7; maximum 20
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Trelasarra, Moon Dancer
+Healing Salve
+Black Lotus
+Goblin Bombardment
+Mox Pearl
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trelasarra, Moon Dancer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2)
+Bot1.Choose(Trelasarra, Moon Dancer)
+Bot1.Arrange(Swamp | )
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 19
+Bot1.Graveyard = Trelasarra, Moon Dancer; Healing Salve; Black Lotus
+Bot1.Library.Top = Swamp

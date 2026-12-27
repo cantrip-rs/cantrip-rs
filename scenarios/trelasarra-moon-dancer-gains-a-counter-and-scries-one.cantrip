@@ -1,0 +1,35 @@
+# Trelasarra ({G}{W}) comes down on turn 1 with Forest and Mox Pearl. On turn 3 Blessed Wine gains Bot1 1 life, which triggers Trelasarra:
+# a +1/+1 counter, then scry 1 bottoms the Lightning Bolt. Bot1 ends at 21 life.
+[Bot1 Deck]
+Forest
+Mox Pearl
+Trelasarra, Moon Dancer
+Blessed Wine
+Island
+Plains
+Mountain
+Swamp
+Lightning Bolt
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Trelasarra, Moon Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Blessed Wine.Cast
+Bot1.Arrange( | Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Plains; Mountain; Swamp
+Bot1.Life = 21
+Bot1.Battlefield.Trelasarra, Moon Dancer.Counters.PlusOnePlusOne = 1
