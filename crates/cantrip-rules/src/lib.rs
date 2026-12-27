@@ -4373,8 +4373,8 @@ impl cantrip_api::Game for Cx<'_> {
         ops::turn_face_up(self, permanent, player);
     }
 
-    fn turn_face_down(&mut self, permanent: ObjectId) {
-        ops::turn_face_down(self, permanent);
+    fn turn_face_down(&mut self, permanents: &[ObjectId], values: CardId) -> Vec<ObjectId> {
+        ops::turn_face_down(self, permanents, values)
     }
 
     fn turn_face_up_as(&mut self, permanent: ObjectId, player: PlayerId, megamorph: bool) {

@@ -14,7 +14,8 @@ fn face_down_creature_spells_cost_less(q: &dyn Query, source: ObjectId, player: 
 /// "Turn this enchantment face down. (It becomes a 2/2 creature.)" (CR 708.2a): it has no morph cost, so nothing of its own turns
 /// it face up again (the ruling).
 fn turn_this_face_down(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.turn_face_down(item.object);
+    let bare = g.card_id(&intrinsic::MORPHED);
+    g.turn_face_down(&[item.object], bare);
     Ok(())
 }
 

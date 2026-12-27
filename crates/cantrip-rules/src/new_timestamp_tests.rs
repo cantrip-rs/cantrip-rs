@@ -211,14 +211,15 @@ fn a_permanent_turned_face_down_is_a_plain_two_two_with_a_new_timestamp() {
     assert!(flies(&cx, bear));
     let was = cx.s().obj(giver).timestamp;
     let mark = cx.s().mark();
-    ops::turn_face_down(&mut cx, giver);
+    let morphed = cx.cards().id_of(&intrinsic::MORPHED);
+    ops::turn_face_down(&mut cx, &[giver], morphed);
     let c = cx.chars(giver);
     assert_eq!((c.name, c.power, c.toughness, cx.cards().get(c.card).has_cost), ("", Some(3), Some(3), false));
     assert!(c.is(CardType::Creature) && cx.cards().get(c.card).text.is_empty());
     assert!(!flies(&cx, bear), "its text is gone, and the grant with it");
     let down = cx.s().obj(giver).timestamp;
     assert!(cx.s().obj(giver).face_down && down > was);
-    ops::turn_face_down(&mut cx, giver);
+    ops::turn_face_down(&mut cx, &[giver], morphed);
     assert_eq!(cx.s().obj(giver).timestamp, down, "nothing happens to a face-down permanent");
     ops::turn_face_up(&mut cx, giver, YOU);
     assert!(!cx.s().obj(giver).face_down && cx.chars(giver).name == "Timestamp Test Giver");
@@ -235,12 +236,13 @@ fn a_double_faced_permanent_is_not_turned_face_down() {
     let mut cx = cx(&mut game);
     let dfc = onto_battlefield(&mut cx, &FRONT, &[]);
     let was = cx.s().obj(dfc).timestamp;
-    ops::turn_face_down(&mut cx, dfc);
+    let morphed = cx.cards().id_of(&intrinsic::MORPHED);
+    ops::turn_face_down(&mut cx, &[dfc], morphed);
     assert!(!cx.s().obj(dfc).face_down && cx.s().obj(dfc).timestamp == was);
     ops::transform(&mut cx, dfc, None).expect("nothing is asked");
-    ops::turn_face_down(&mut cx, dfc);
+    ops::turn_face_down(&mut cx, &[dfc], morphed);
     assert!(!cx.s().obj(dfc).face_down);
     let card = in_hand(&mut cx, &GIVER);
-    ops::turn_face_down(&mut cx, card);
+    ops::turn_face_down(&mut cx, &[card], morphed);
     assert!(!cx.s().obj(card).face_down);
 }

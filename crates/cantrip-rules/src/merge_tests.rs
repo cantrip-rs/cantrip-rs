@@ -1132,3 +1132,48 @@ fn a_hook_of_a_card_under_another_asks_as_its_own_rule() {
     assert_eq!(asker.by, g.cards.link_of_text(&g.state, taxer, card), "asked with the Taxer's own link");
     assert!(asker.by.is_some(), "a component's text under another has a link of its own");
 }
+
+/// CR 731.2e-g: a merged permanent turned face down is a 2/2 as a whole, whatever of it is on top, and turned face up it is
+/// everything it was; one that a face-down permanent's merging left face down inside is face up as a whole then too (CR 731.2f),
+/// so turned down once more and up it still has both cards' text.
+#[test]
+fn a_merged_permanent_turns_face_down_and_up_as_a_whole() {
+    let mut g = game();
+    let card = put(&mut g, &BEAR, YOU, Zone::hand(YOU));
+    let manifested = cantrip_api::Game::put_onto_battlefield_face_down(&mut cx(&mut g), card, YOU, FaceDown::Manifested, false)
+        .expect("nothing is asked")
+        .expect("it entered");
+    let beast = put(&mut g, &BEAST, YOU, Zone::hand(YOU));
+    add(&mut g, Mana::G, 2);
+    cast_mutating(&mut g, beast, manifested);
+    resolve_all(&mut g, true);
+    let morphed = g.cards.id_of(&cantrip_api::intrinsic::MORPHED);
+    if g.state.obj(manifested).face_down {
+        crate::ops::turn_face_up(&mut cx(&mut g), manifested, YOU);
+    }
+    assert_eq!(cantrip_api::Game::turn_face_down(&mut cx(&mut g), &[manifested], morphed), vec![manifested]);
+    let c = g.chars(manifested);
+    assert_eq!((c.name, c.power, c.toughness), ("", Some(2), Some(2)));
+    assert!(!c.has(Keyword::Trample));
+    crate::ops::turn_face_up(&mut cx(&mut g), manifested, YOU);
+    let c = g.chars(manifested);
+    assert_eq!(c.name, BEAST.name);
+    assert!(c.has(Keyword::Trample));
+    assert!(!g.state.obj(manifested).face_down);
+}
+
+/// CR 731.2j: a merged permanent that contains a double-faced card can't be turned face down, on top of it or not.
+#[test]
+fn a_merged_permanent_with_a_double_faced_part_cannot_be_turned_face_down() {
+    for on_top in [true, false] {
+        let mut g = game();
+        let moth = put(&mut g, &MOTH_FRONT, YOU, Zone::BATTLEFIELD);
+        let beast = put(&mut g, &BEAST, YOU, Zone::hand(YOU));
+        add(&mut g, Mana::G, 2);
+        cast_mutating(&mut g, beast, moth);
+        resolve_all(&mut g, on_top);
+        let morphed = g.cards.id_of(&cantrip_api::intrinsic::MORPHED);
+        assert!(cantrip_api::Game::turn_face_down(&mut cx(&mut g), &[moth], morphed).is_empty(), "on top: {on_top}");
+        assert!(!g.state.obj(moth).face_down);
+    }
+}

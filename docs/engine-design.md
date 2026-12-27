@@ -611,7 +611,7 @@ searches only the values those players have. An activated ability's defined X is
   (613.7c).
   It names no ability: what the permanent's static abilities give others is what they gave before ("Exiled with [this]",
   below).
-  No permanent is turned face down on the battlefield yet; the instruction that does it will give one too (613.7f).
+  A permanent turned face down on the battlefield (`ops::turn_face_down`) receives one too (613.7f).
 - **Timestamps received at once (613.7m)** go through `timestamp_order::chosen`, whatever order the objects are listed in: the
   active player's first, then each other player's in turn order, and each player's in the order they choose. What enters a
   zone together asks as the last question of its event, before anything of it happens (`move_together_entering_moves`,
