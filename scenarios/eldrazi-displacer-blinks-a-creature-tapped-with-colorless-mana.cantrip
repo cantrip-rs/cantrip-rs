@@ -1,0 +1,63 @@
+# Eldrazi Displacer ({2}{C}) with Wastes's colorless mana and two Plains exiles Bot2's Wall of Omens and returns it tapped under Bot2's
+# control; the Wall's enters-the-battlefield draw then resolves for Bot2. The Displacer is refused as its own target ("another" creature).
+
+[Bot1 Deck]
+Plains
+Plains
+Wastes
+Eldrazi Displacer
+Plains x20
+
+[Bot2 Deck]
+Plains
+Wall of Omens
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wall of Omens.Power = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Wastes.Activate
+? Bot1.Hand.Eldrazi Displacer.Colors =
+Bot1.Hand.Eldrazi Displacer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Eldrazi Displacer.Activate(Bot1.Battlefield.Eldrazi Displacer)
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Eldrazi Displacer.Activate(Bot2.Battlefield.Wall of Omens)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Wall of Omens.Tapped = true
+? Bot2.Battlefield.Wall of Omens.Power = 0
+? Bot1.Battlefield.Eldrazi Displacer.Power = 3
