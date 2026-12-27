@@ -1,0 +1,37 @@
+# "It can't be regenerated this turn": Bot2 answers the spell by regenerating Drudge Skeletons, but the shield does nothing (CR 701.19c) and the
+# Skeletons die.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Rage of Purphoros
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Drudge Skeletons
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rage of Purphoros.Cast(Bot2.Battlefield.Drudge Skeletons)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Jet
+Bot2.Graveyard = Drudge Skeletons; Black Lotus
