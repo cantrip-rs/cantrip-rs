@@ -1,0 +1,35 @@
+# Infectious Inquiry: you draw two and lose 2, and each opponent gets a poison counter (CR 122.1f). Three players, so "each
+# opponent" is told apart from "target opponent" and the caster gets none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Infectious Inquiry
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Infectious Inquiry.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 6
+Bot1.Poison = 0
+Bot2.Poison = 1
+Bot3.Poison = 1

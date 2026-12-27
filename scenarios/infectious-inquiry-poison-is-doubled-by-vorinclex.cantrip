@@ -1,0 +1,36 @@
+# The 2023-02-04 ruling of the toxic cards: a replacement that changes how many counters a player gets applies to poison from a
+# spell too. With Bot1's Vorinclex, Monstrous Raider each opponent gets two counters from Infectious Inquiry.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Vorinclex, Monstrous Raider
+Infectious Inquiry
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infectious Inquiry.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Poison = 2
+Bot1.Poison = 0
