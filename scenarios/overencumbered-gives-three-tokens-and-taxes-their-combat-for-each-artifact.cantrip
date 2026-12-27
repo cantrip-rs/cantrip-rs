@@ -1,0 +1,73 @@
+# Overencumbered enchants Bot2, who creates a Clue, a Food and a Junk token. At Bot2's combat on turn 4 Bot2 pays {3}, {1} for each of its three
+# artifacts, and Savannah Lions attacks. On turn 6 Bot2 doesn't pay and may not attack. Bot1's own creature attacks on turn 7 with nothing asked.
+[Bot1 Deck]
+Gleemox
+Plains
+Overencumbered
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ancient Tomb
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Overencumbered.Cast(Bot1)
+Bot1.Hand.Overencumbered.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Overencumbered.AttachedTo = Bot2
+? Bot2.Battlefield = Clue Token; Food Token; Junk Token
+? Bot1.Battlefield = Gleemox; Memnite; Plains; Overencumbered
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ancient Tomb.Play
+[T4 Bot2.BeginCombat]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Ancient Tomb.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+? Bot2.Life = 18
+? Bot2.Battlefield.Plains.Tapped = true
+? Bot2.Battlefield.Ancient Tomb.Tapped = true
+[T6 Bot2.BeginCombat]
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Ancient Tomb.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot2.Battlefield.Savannah Lions.LastingRules = Creatures can't attack this combat.
+? Bot1.Battlefield.Memnite.LastingRules = Creatures can't attack this combat.
+[T6 Bot2.Main2]
+? Bot1.Life = 18
+? Bot2.Battlefield.Savannah Lions.LastingRules = (absent)
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 15
