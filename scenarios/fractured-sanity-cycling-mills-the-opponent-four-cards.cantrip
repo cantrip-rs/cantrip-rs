@@ -1,0 +1,36 @@
+# Fractured Sanity's cycling ({1}{U}, discard: draw a card) triggers "each opponent mills four cards". Bot1 pays {1}{U} with Mox Sapphire
+# and Island, draws a card, and Bot2's library goes from 13 to 9 as the trigger resolves; the card is in the graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Fractured Sanity
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fractured Sanity.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Fractured Sanity
+Bot2.Library.Count = 9
+Bot1.Library.Count = 16

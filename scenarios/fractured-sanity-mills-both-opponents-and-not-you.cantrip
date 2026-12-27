@@ -1,0 +1,39 @@
+# In a three-player game Fractured Sanity mills fourteen cards from Bot2 and from Bot3. A second one, cycled for {1}{U}, mills
+# each of them four more; Bot1 only draws, once for the turn and once for the cycling.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Fractured Sanity
+Fractured Sanity
+Island x22
+
+[Bot2 Deck]
+Island x27
+
+[Bot3 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fractured Sanity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Library.Count = 6
+? Bot3.Library.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fractured Sanity.Activate(Ability: Cycling)
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 18
+Bot2.Library.Count = 2
+Bot3.Library.Count = 2
+Bot1.Graveyard = Fractured Sanity; Fractured Sanity; Black Lotus

@@ -1,0 +1,33 @@
+# Fractured Sanity ({U}{U}{U}) is cast from hand: three Mox Sapphires pay the cost, and the opponent's library goes from 23 to 9
+# (fourteen milled). The spell is in the graveyard afterward.
+
+[Bot1 Deck]
+Mox Sapphire x3
+Fractured Sanity
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Fractured Sanity.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Library.Count = 9
+Bot1.Graveyard = Fractured Sanity
