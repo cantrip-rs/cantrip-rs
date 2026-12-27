@@ -740,7 +740,7 @@ mod attraction_lights_tests {
         if card["attractionLights"].is_null() {
             card.as_object_mut().unwrap().remove("attractionLights");
         }
-        std::panic::catch_unwind(|| face_fields(card.as_object().unwrap(), false, "probe.json", &HashSet::new()).unwrap())
+        std::panic::catch_unwind(|| face_fields(card.as_object().unwrap(), false, "probe.json", &HashSet::from(["Attraction".to_string()])).unwrap())
     }
 
     #[test]
