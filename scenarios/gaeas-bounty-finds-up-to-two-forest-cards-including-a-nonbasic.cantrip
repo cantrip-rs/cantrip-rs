@@ -1,0 +1,33 @@
+# Gaea's Bounty, {2}{G} sorcery: "Search your library for up to two Forest cards, reveal those cards, put them into your hand, then
+# shuffle." (CR 701.23, 205.3i). Paid with Black Lotus (three green). Three Forests are refused (up to two); a Forest card is a card with
+# the Forest subtype, so Breeding Pool (a nonbasic Forest) is found along with a basic Forest; the Island is refused.
+
+[Bot1 Deck]
+Black Lotus
+Gaea's Bounty
+Plains x5
+Forest x3
+Breeding Pool
+Island
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Bounty.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest#1; Forest#2; Forest#3)
+! Bot1.Search(Island)
+Bot1.Search(Forest#1; Breeding Pool)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Forest; Breeding Pool
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Breeding Pool; Forest

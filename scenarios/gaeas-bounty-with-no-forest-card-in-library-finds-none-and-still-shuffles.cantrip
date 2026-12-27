@@ -1,0 +1,25 @@
+# Gaea's Bounty: with no Forest card in the library the search finds none, and the library is still shuffled (CR 701.23b).
+
+[Bot1 Deck]
+Black Lotus
+Gaea's Bounty
+Plains x5
+Island x3
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Bounty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
