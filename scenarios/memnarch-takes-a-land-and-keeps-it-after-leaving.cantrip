@@ -1,0 +1,52 @@
+# In one turn Memnarch makes Bot2's Forest an artifact and takes it. Bot2 exiles Memnarch with Swords to Plowshares:
+# Forest is still an artifact land, still Bot1's, and still taps for {G}.
+
+[Bot1 Deck]
+Black Lotus x4
+Mox Sapphire
+Memnarch
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Swords to Plowshares
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memnarch.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Memnarch.Activate(Bot2.Battlefield.Forest; Ability: becomes an artifact)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Memnarch.Activate(Bot2.Battlefield.Forest; Ability: Gain control)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Types = Land; Artifact
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnarch)
+Bot2.Pass
+Bot1.Pass
+? Exile = Memnarch
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Forest.Types = Land; Artifact
