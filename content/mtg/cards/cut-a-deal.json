@@ -1,0 +1,6 @@
+{
+  "name": "Cut a Deal",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent draws a card, then you draw a card for each opponent who drew a card this way."
+}

@@ -1,0 +1,63 @@
+# Cut a Deal in four players, cast on Bot2's turn (Leyline of Anticipation). Bot1 controls Narset, Parter of Veils ("Your
+# opponents can't draw more than one card each turn"). Bot2 has drawn in its draw step, so it can't draw (CR 101.2): it drew no
+# card this way, though it drew one this turn. Bot3 draws one. Bot4's library is empty, so it draws none (CR 121.4) and loses at
+# the next state-based check (CR 704.5b). Only Bot3 drew this way: Bot1 draws one card.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Narset, Parter of Veils
+Cut a Deal
+Swamp x24
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Island x20
+
+[Bot4 Deck]
+Forest x7
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narset, Parter of Veils.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+? Bot2.Library.Count = 12
+? Bot3.Library.Count = 13
+? Bot4.Library.Count = 0
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cut a Deal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 22
+Bot2.Library.Count = 12
+Bot3.Library.Count = 12
+Bot4.Status = Lost
+Bot4.LostTo = EmptyLibrary

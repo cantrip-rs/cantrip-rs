@@ -1,0 +1,92 @@
+# Cut a Deal in three players, cast on Bot3's turn as though it had flash (Leyline of Anticipation). The opponents draw in turn
+# order from the active player (CR 121.2c, 101.4): Bot3 first, then Bot2. Bot3 has Thought Reflection ("draw two cards instead")
+# and Bot2 answers with Words of Wind (its next draw: each player returns a permanent instead). Bot3 draws two cards, then Bot2's
+# draw is replaced and Bot3 returns Thought Reflection; were Bot2's draw made first, Bot3 would draw one card (18 left, not 17).
+# Bot1 draws one card: Bot3 drew two and counts once, and Bot2, whose draw was replaced, not at all (rulings, 2022-06-10).
+
+[Bot1 Deck]
+Leyline of Anticipation
+Mox Pearl
+Mox Jet
+Mox Ruby
+Cut a Deal
+Swamp x24
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Words of Wind
+Plains x20
+
+[Bot3 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Thought Reflection
+Plains x23
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Words of Wind.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Thought Reflection.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Library.Count = 19
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cut a Deal.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Words of Wind.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Choose(Thought Reflection)
+Bot1.Choose(Leyline of Anticipation)
+Bot2.Choose(Words of Wind)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 20
+Bot2.Library.Count = 15
+Bot3.Library.Count = 17
+Bot3.Battlefield.Thought Reflection = (absent)

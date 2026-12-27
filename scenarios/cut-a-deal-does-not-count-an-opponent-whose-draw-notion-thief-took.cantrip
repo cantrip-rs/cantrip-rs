@@ -1,0 +1,71 @@
+# Cut a Deal, a white sorcery costing {2}{W}, in three players: "Each opponent draws a card, then you draw a card for each opponent
+# who drew a card this way." Bot2 controls Notion Thief ("instead that player skips that draw and you draw a card"), so Bot3's
+# draw is replaced and Bot2 draws it: Bot2 draws two cards and is one opponent who drew, Bot3 drew none. Then Bot1 is to draw one
+# card, not two (one for each opponent, or one for each card drawn; rulings, 2022-06-10), and Notion Thief takes that draw too:
+# Bot2 has drawn three cards in all (four if Bot1 were to draw two) and Bot1 none.
+# Bot1's cost: refused with {B}{R}{G} in the pool and no white source, and paid once Mox Pearl's {W} is added.
+# On turn 2 it is refused in Bot2's main phase with the Moxen untapped: a sorcery (CR 307.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Cut a Deal
+Swamp x22
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Notion Thief
+Plains x20
+
+[Bot3 Deck]
+Plains x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Cut a Deal.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Notion Thief.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Cut a Deal.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Library.Count = 18
+? Bot2.Library.Count = 15
+? Bot3.Library.Count = 19
+Bot1.Hand.Cut a Deal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Library.Count = 18
+Bot2.Library.Count = 12
+Bot3.Library.Count = 19
+Bot1.Graveyard = Cut a Deal
+Bot1.Graveyard.Cut a Deal.Colors = White
