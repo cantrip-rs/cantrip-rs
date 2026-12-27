@@ -1,0 +1,64 @@
+# Wasteland Strangler: Bot1 declines "you may put a card an opponent owns from exile into that player's graveyard". Nothing is
+# put anywhere and nothing is targeted for -3/-3, so the Lightning Bolt the Salvage Drone exiled stays in exile and Salvage Drone
+# (Bot1's only creature, the would-be target) survives as a 1/1.
+
+[Bot1 Deck]
+Salvage Drone
+Island
+Island
+Mox Jet
+Mox Pearl
+Wasteland Strangler
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Salvage Drone > Bot2)
+[T3 Bot1.Main2]
+? Exile = Lightning Bolt
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Hand.Wasteland Strangler.Colors =
+Bot1.Hand.Wasteland Strangler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Salvage Drone)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Exile = Lightning Bolt
+? Bot1.Battlefield.Salvage Drone.Power = 1
+? Bot2.Graveyard = Island
+
+
+[Expect]
+Bot2.Life = 19
+Exile = Lightning Bolt
+Bot1.Battlefield.Salvage Drone.Power = 1
+Bot2.Graveyard = Island

@@ -1,0 +1,75 @@
+# Wasteland Strangler's target gets -3/-3 (CR 608.2c, 611.1): Bot2's Wall of Omens (0/4) survives with toughness 1, so a -2/-2 would leave
+# toughness 2 and is caught. Salvage Drone's ingest exiles Bot2's Lightning Bolt on turn 3, and the Strangler puts it into Bot2's graveyard
+# (CR 603.6a, 608.2c). Bot2 casts Wall of Omens on turn 2 with two Moxen (CR 601.2h). The Strangler's -3/-3 is the only change to the Wall.
+
+[Bot1 Deck]
+Salvage Drone
+Island
+Island
+Mox Jet
+Mox Pearl
+Wasteland Strangler
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Wall of Omens
+Island x6
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Salvage Drone > Bot2)
+[T3 Bot1.Main2]
+? Exile = Lightning Bolt
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Wasteland Strangler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Wall of Omens)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Omens.Power = -3
+? Bot2.Battlefield.Wall of Omens.Toughness = 1
+? Exile.Count = 0
+? Bot2.Graveyard = Lightning Bolt
+
+[Expect]
+Bot2.Battlefield.Wall of Omens.Toughness = 1
+Exile.Count = 0
+Bot2.Graveyard = Lightning Bolt

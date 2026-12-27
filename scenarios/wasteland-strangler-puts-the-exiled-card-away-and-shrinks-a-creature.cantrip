@@ -1,0 +1,65 @@
+# Wasteland Strangler (3/2 devoid, {2}{B}): "When this creature enters, you may put a card an opponent owns from exile into that
+# player's graveyard. If you do, target creature gets -3/-3" (CR 603.6a, 608.2c). Salvage Drone's ingest on turn 3 exiles Bot2's
+# Lightning Bolt (the top card); the Strangler then takes it into Bot2's graveyard and gives Salvage Drone (Bot1's only creature,
+# the target) -3/-3, so it dies. Bot2 goes 20 to 19 from the drone's hit. Bot1 declines the Drone's own
+# "When this creature dies, you may draw a card. If you do, discard a card."
+
+[Bot1 Deck]
+Salvage Drone
+Island
+Island
+Mox Jet
+Mox Pearl
+Wasteland Strangler
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Salvage Drone > Bot2)
+[T3 Bot1.Main2]
+? Exile = Lightning Bolt
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Wasteland Strangler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Salvage Drone)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Life = 19
+? Exile.Count = 0
+? Bot2.Graveyard.Count = 2
+? Bot1.Graveyard = Salvage Drone
+
+[Expect]
+Bot2.Life = 19
+Exile.Count = 0
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Salvage Drone
