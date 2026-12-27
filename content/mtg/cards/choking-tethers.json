@@ -1,0 +1,6 @@
+{
+  "name": "Choking Tethers",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Tap up to four target creatures.\nCycling {1}{U} ({1}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, you may tap target creature."
+}
