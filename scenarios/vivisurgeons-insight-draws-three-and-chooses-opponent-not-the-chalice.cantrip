@@ -1,0 +1,68 @@
+# Vivisurgeon's Insight {3}{U}{U}: draws three, then proliferates. Bot1 chooses only Bot2 (poison). Both Chalices stay at one.
+# The 5 mana is four Moxen plus the Island played on turn 3 ({U} and {U} from Mox Sapphire and the Island).
+# Hand count 4: two cards in hand on turn 5 (the Insight and an Island), one after casting, plus three drawn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Plague Myr
+Vivisurgeon's Insight
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plague Myr.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Plague Myr > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vivisurgeon's Insight.Cast
+Bot1.Target(Bot2)
+
+[Expect]
+
+Bot2.Poison = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Vivisurgeon's Insight
