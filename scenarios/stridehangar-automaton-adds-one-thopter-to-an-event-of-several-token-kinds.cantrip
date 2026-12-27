@@ -1,0 +1,36 @@
+# Stridehangar Automaton beside Academy Manufactor: Bot1 applies Manufactor first (CR 616.1), so the one investigation is
+# one event creating a Clue, a Food and a Treasure - and "those tokens plus an additional Thopter" adds one Thopter, not one
+# for each kind (CR 614.1a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Stridehangar Automaton
+Academy Manufactor
+Thraben Inspector
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stridehangar Automaton.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Academy Manufactor.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Academy Manufactor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Academy Manufactor; Clue Token; Food Token; Mox Pearl; Stridehangar Automaton; Thopter Token; Thraben Inspector; Treasure Token

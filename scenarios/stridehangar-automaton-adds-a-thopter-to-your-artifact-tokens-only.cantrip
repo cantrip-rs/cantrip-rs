@@ -1,0 +1,53 @@
+# Stridehangar Automaton: investigating makes a Clue plus one Thopter (CR 614.1a), 2/2 with flying under "Thopters you control
+# get +1/+1". Krenko's Command's Goblins are no artifacts, so nothing is added, and Bot2's investigation gets no Thopter.
+# Ornithopter is a Thopter too.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Stridehangar Automaton
+Thraben Inspector
+Ornithopter
+Krenko's Command
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Thraben Inspector
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stridehangar Automaton.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thopter Token.Power = 2
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Krenko's Command.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Clue Token; Goblin Token; Goblin Token; Mox Pearl; Mox Ruby; Ornithopter; Stridehangar Automaton; Thopter Token; Thraben Inspector
+Bot1.Battlefield.Thopter Token.Toughness = 2
+Bot1.Battlefield.Thopter Token.Keywords = Flying
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Stridehangar Automaton.Power = 1
+Bot2.Battlefield = Clue Token; Mox Pearl; Thraben Inspector

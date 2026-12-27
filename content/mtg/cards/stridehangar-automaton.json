@@ -1,0 +1,8 @@
+{
+  "name": "Stridehangar Automaton",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Thopters you control get +1/+1.\nIf one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead."
+}
