@@ -1,0 +1,42 @@
+# Brood Monitor ({4}{G}{G}, devoid CR 702.114a): when it enters, create three 1/1 colorless Eldrazi Scions as one event (CR 111.1). Bot1 pays the six mana
+# on turn 1 with Forest and five Moxes (Mox Emerald is the second green). Ten permanents are then on the battlefield: the six mana permanents, the Monitor,
+# and three Scions (the third is labelled #3 because three share the name).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Brood Monitor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Brood Monitor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Eldrazi Scion Token#3.Power = 1
+Bot1.Battlefield.Brood Monitor.Colors = (absent)
+Bot2.Life = 20
