@@ -1,0 +1,11 @@
+{
+  "name": "Gloomfang Mauler",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Nightmare",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Swampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)\nBackup 2 (When this creature enters, put two +1/+1 counters on target creature. If that's another creature, it gains the following ability until end of turn.)\nMenace",
+  "keywords": [
+    "Menace"
+  ]
+}
