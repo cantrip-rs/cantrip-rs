@@ -1,0 +1,45 @@
+# King of the Pride: "Other Cats you control get +2/+1." Bot1's Savannah Lions (2/1, a Cat) is 4/2; the King (a Cat) is
+# not "other" and stays 2/1; Bot1's Grizzly Bears (no Cat) and Bot2's Silvercoat Lion (not Bot1's) get nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+King of the Pride
+Savannah Lions
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Silvercoat Lion
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.King of the Pride.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Silvercoat Lion.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.King of the Pride.Power = 2
+Bot1.Battlefield.King of the Pride.Toughness = 1
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Silvercoat Lion.Power = 2
+Bot2.Battlefield.Silvercoat Lion.Toughness = 2

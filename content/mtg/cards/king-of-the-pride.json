@@ -1,0 +1,8 @@
+{
+  "name": "King of the Pride",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Other Cats you control get +2/+1."
+}
