@@ -1,0 +1,62 @@
+# Bot2's Memnite, Bot1's Lightning Bolt and its Ulamog's Nullifier are on the stack as Bot1 pays: both are copied, Bot2's
+# Memnite is not (CR 707.10). Bot1 says which copy goes onto the stack first (CR 405.3): the Nullifier's, so the Bolt's, aimed
+# at Bot1 itself, resolves before it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sol Ring
+Ulalek, Fused Atrocity
+Lightning Bolt
+Ulamog's Nullifier
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulalek, Fused Atrocity.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulamog's Nullifier.Cast
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.PayCost
+Bot1.Target(Stack.Ulamog's Nullifier)
+Bot1.Target(Bot1)
+? Stack.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Stack.Count = 4
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot2.Battlefield = Memnite

@@ -792,15 +792,22 @@ pub fn copy_for_each_it_could_target(
 ) -> Result<(), Suspend> {
     let mut others = g.things_it_could_target(original);
     others.retain(|&t| counts(&*g, t));
+    let ordered = in_the_order_copied(g, item, others, "target of the next copy, the last one resolving first")?;
+    g.copy_targeting_each(original, item.controller, &ordered)
+}
+
+/// `things`, one for each copy the resolving `item` makes, in the order its controller says the copies are put onto the stack, the last
+/// one resolving first (CR 405.3, 608.2f; Display of Power's ruling: "you can put the copies on the stack in any order"): asked for each
+/// but the last, `label` saying what is chosen. Ulalek, Fused Atrocity orders the spells and the abilities it copies by it.
+pub fn in_the_order_copied(g: &mut dyn Game, item: &StackItem, mut things: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
     let mut ordered = Vec::new();
-    while others.len() > 1 {
-        let label = "target of the next copy, the last one resolving first";
-        let Some(next) = crate::choose::one_target(g, item.controller, item.object, others.clone(), label)? else { break };
-        others.retain(|&t| t != next);
+    while things.len() > 1 {
+        let Some(next) = crate::choose::one_target(g, item.controller, item.object, things.clone(), label)? else { break };
+        things.retain(|&t| t != next);
         ordered.push(next);
     }
-    ordered.append(&mut others);
-    g.copy_targeting_each(original, item.controller, &ordered)
+    ordered.append(&mut things);
+    Ok(ordered)
 }
 
 /// "Copy target [...] spell you control", where the text gives no new targets: the copy keeps those of the spell, target 0 (CR 707.10,

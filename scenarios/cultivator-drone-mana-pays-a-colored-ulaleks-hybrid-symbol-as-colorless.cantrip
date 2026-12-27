@@ -1,0 +1,47 @@
+# Painter's Servant makes Ulalek a blue spell, but its {C/W} is announced and paid as {C}, and its cost then contains {C}:
+# Cultivator Drone's mana pays it (CR 106.6, 107.4e, 601.2b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Painter's Servant
+Cultivator Drone
+Ulalek, Fused Atrocity
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cultivator Drone.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Cultivator Drone.Activate
+Bot1.Hand.Ulalek, Fused Atrocity.Cast
+? Bot1.Mana =
+? Stack = Ulalek, Fused Atrocity
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ulalek, Fused Atrocity.Colors = Blue
