@@ -4041,15 +4041,15 @@ pub type CoinFlipRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 pub type CoinDoubler = fn(&dyn Query, &Asker, PlayerId) -> bool;
 
 /// A static ability that lets a player reroll a die they rolled (CR 706.2b, 706.6), always "once each turn": Monitor Monitor's "once
-/// each turn, you may pay {1} to reroll one or more dice you rolled". It is asked of each die as it is rolled, before anything
-/// modifies the result and before the roll is recorded, so an ability that triggers on a roll sees only the last one.
+/// each turn, you may pay {1} to reroll one or more dice you rolled". It is asked once of the dice rolled together, before anything
+/// modifies a result and before the rolls are recorded, so an ability that triggers on a roll sees only the last one.
 #[derive(Clone, Copy)]
 pub struct RerollRule {
     /// Whether it lets the player reroll now: "you" is the ability's controller.
     pub applies: fn(&dyn Game, &Asker, PlayerId) -> bool,
-    /// Asks the player whether to pay the cost, given what the die shows: `Ok(true)` once they have, and the die is rolled
-    /// again.
-    pub pay: fn(&mut dyn Game, &Asker, u32) -> Result<bool, Suspend>,
+    /// Asks the player whether to pay the cost, once for any number of the dice rolled together, given what each shows: the places
+    /// of those to roll again, once they have paid; none where they keep every one.
+    pub pay: fn(&mut dyn Game, &Asker, &[u32]) -> Result<Vec<usize>, Suspend>,
 }
 
 /// A static ability that says a player can't lose life (CR 119.8): true for `player`. Platinum Emperion's "your life total

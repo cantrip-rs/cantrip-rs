@@ -2136,6 +2136,12 @@ pub trait Game: Query {
     /// left: `player` has rolled that one die, and the ignored ones never happened. `dice` is one or more; an effect that
     /// says to roll none doesn't call this. Iron Mastiff.
     fn roll_and_keep_highest(&mut self, player: PlayerId, sides: u32, dice: u32, modifier: i32) -> Roll;
+    /// "Roll [`dice` dice with `sides` sides]" (CR 706.1, 706.2) as one roll, each die with a result of its own, in the order rolled;
+    /// none are rolled for 0. An effect that has the player roll one more and ignore the lowest applies once to them all (CR 706.6),
+    /// and one that lets them reroll dice is paid once for any of them (`CardDef::rerolls`); all of them are seen before a result
+    /// is changed (CR 706.2b). The rolls are recorded together, so "whenever you roll one or more dice" triggers once for them
+    /// and "whenever you roll a die" once for each (CR 603.2c). Clown Car.
+    fn roll_dice(&mut self, player: PlayerId, sides: u32, dice: u32) -> Vec<Roll>;
     /// "Each player rolls a die" (CR 608.2e): each of `players`, in turn order, rolls one die with this many sides, all of them at one
     /// time. Every natural result is seen before anybody decides whether to reroll or change their own, which they do one after
     /// another, each knowing what the players before them made of theirs (CR 101.4, 101.4b, 706.2a-b). The rolls are recorded

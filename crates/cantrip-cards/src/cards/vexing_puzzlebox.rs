@@ -2,7 +2,8 @@ use cantrip_api::*;
 use cantrip_mechanics::{library, triggers};
 use cantrip_oracle as oracle;
 
-/// "Put a number of charge counters on this artifact equal to the result." (CR 706.2, 122.1).
+/// "Put a number of charge counters on this artifact equal to the result." (CR 706.2, 122.1): of dice rolled together, every die
+/// not ignored, the result being "only what wasn't ignored" (the ruling of 2022-06-10), added up (`sums_per_subject`).
 fn charge_with_the_result(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.is_on_battlefield(item.object) {
         g.add_counters(item.object, CounterKind::Charge, item.data[0] as i32);
@@ -26,7 +27,7 @@ pub static CARD: CardDef = CardDef {
             charge_with_the_result,
             "Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the result.",
         )
-        .once_per_batch(),
+        .sums_per_subject(),
         mana_ability(TAP, add_any_color(1).by(add_one_and_roll), "{T}: Add one mana of any color. Roll a d20."),
         ability(
             TAP.and(remove_counters(CounterKind::Charge, 100)),

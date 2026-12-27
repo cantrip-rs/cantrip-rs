@@ -5292,8 +5292,10 @@ owns in `Zone::COMMAND`. A token or a copy of a card has no such card back.
 
 Three things wait for a roll. `Game::phase_out_until_visit_roll` phases a permanent out until its player rolls a 3 or less to
 visit (Ferris Wheel, CR 610.4): `Phased::until_visit_roll` keeps it out of every untap step. `Duration::EndOfTurnOrRolled(n)`
-ends an effect as any player's die comes to n (Drop Tower). `CardDef::rerolls` is asked of a die before its result is modified
-or recorded (Monitor Monitor), so a die rolled again leaves no trace in the history. `DelayedWhen::WatchingOnBattlefield` is a
+ends an effect as any player's die comes to n (Drop Tower). `CardDef::rerolls` is asked of the dice rolled together before a result
+is modified or recorded (Monitor Monitor), so a die rolled again leaves no trace in the history. `Game::roll_dice` rolls several dice
+as one roll (CR 706.1, Clown Car): one extra die and one lowest ignored for them all, one payment to reroll any of them, and a batch of
+`Event::DieRolled`, which triggers "one or more dice" once and "a die" once for each. `DelayedWhen::WatchingOnBattlefield` is a
 delayed ability that triggers any number of times for as long as its subject stays on the battlefield (Myra the Magnificent).
 "Claim the prize!" (CR 702.159b) is `attractions::claim_the_prize`, which records `Event::PrizeClaimed` once the prize is done.
 

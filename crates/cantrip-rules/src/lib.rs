@@ -3106,21 +3106,47 @@ impl<'a> Cx<'a> {
         start
     }
 
-    /// The natural result of `dice` dice `player` rolls, all but the highest ignored, with the dice an effect has them roll besides
-    /// (CR 706.6, `static_rules::extra_dice`). An ignored roll never happened, so only this one is ever recorded.
-    fn highest_rolled(&mut self, player: PlayerId, sides: u32, dice: u32) -> u32 {
-        let extra = static_rules::extra_dice(self, self.cards(), player);
-        (0..dice + extra).map(|_| self.roll_face(sides)).max().expect("one die at least is rolled")
+    /// The natural results of `dice` dice `player` rolls together, with the dice an effect has them roll besides, as many of the
+    /// lowest ignored (CR 706.6, `static_rules::extra_dice`). An ignored roll never happened, so only these are ever recorded.
+    fn natural_results(&mut self, player: PlayerId, sides: u32, dice: usize) -> Vec<u32> {
+        let extra = static_rules::extra_dice(self, self.cards(), player) as usize;
+        let mut naturals: Vec<u32> = (0..dice + extra).map(|_| self.roll_face(sides)).collect();
+        for _ in 0..extra {
+            let lowest = (0..naturals.len()).min_by_key(|&i| naturals[i]).expect("the dice an effect adds were rolled");
+            naturals.remove(lowest);
+        }
+        naturals
     }
 
-    /// What the die `player` rolled, which shows `natural`, shows once they have had it rolled again (`rerolls`). The die rolled
-    /// again was not rolled before (CR 706.2b, 706.6), so nothing sees the first result; rolling it again is a roll of one die, which
-    /// an effect that has them roll more dice applies to as well (CR 614.1a).
-    fn rerolled(&mut self, player: PlayerId, sides: u32, mut natural: u32) -> u32 {
-        while self.rerolls(player, natural) {
-            natural = self.highest_rolled(player, sides, 1);
+    /// `natural_results` of `dice` dice, one or more, all but the highest ignored.
+    fn highest_rolled(&mut self, player: PlayerId, sides: u32, dice: u32) -> u32 {
+        self.natural_results(player, sides, dice as usize).into_iter().max().expect("one die at least is rolled")
+    }
+
+    /// What the dice `player` rolled together, which show `naturals`, show once they have had some rolled again (`rerolls`). A die
+    /// rolled again was not rolled before (CR 706.2b, 706.6), so nothing sees its first result; rolling them again is a roll of that
+    /// many dice, which an effect that has them roll more dice applies to as well (CR 614.1a).
+    fn rerolled(&mut self, player: PlayerId, sides: u32, mut naturals: Vec<u32>) -> Vec<u32> {
+        loop {
+            let again = self.rerolls(player, &naturals);
+            if again.is_empty() {
+                return naturals;
+            }
+            let fresh = self.natural_results(player, sides, again.len());
+            for (die, natural) in again.into_iter().zip(fresh) {
+                naturals[die] = natural;
+            }
         }
-        natural
+    }
+
+    /// Records the dice rolled at one time (CR 603.2c), each with the player who rolled it, and ends what lasts until such a result.
+    fn record_rolls(&mut self, sides: u32, rolls: &[(PlayerId, Roll)]) {
+        let events: Vec<Event> =
+            rolls.iter().map(|&(player, roll)| Event::DieRolled { player, sides: sides as u8, natural: roll.natural as u8, result: roll.result }).collect();
+        self.emit_batch(&events, None);
+        for (_, roll) in rolls {
+            self.end_effects_until_rolled(roll.result);
+        }
     }
 
     /// Tells every player what the die `player` rolled shows, or comes to, before the roll is recorded: known to those who decide
@@ -3130,20 +3156,22 @@ impl<'a> Cx<'a> {
         self.record_only(Event::Chose { player, source, choice: ChoiceMade::Die(shown), to: ChosenTo::Choose });
     }
 
-    /// Whether `player` has the die they just rolled, which shows `natural`, rolled again (`CardDef::rerolls`): "once each turn, you
-    /// may pay [cost] to reroll one or more dice you rolled". Each such ability not yet used this turn asks once, in timestamp
-    /// order, before any modifier and before the roll is recorded, so what triggers on a roll sees only the last one. With a
-    /// question unanswered the die stands, and the run is replayed with the answer (see `ask_core`).
-    fn rerolls(&mut self, player: PlayerId, natural: u32) -> bool {
+    /// Which of the dice `player` just rolled together, which show `naturals`, they have rolled again (`CardDef::rerolls`): "once
+    /// each turn, you may pay [cost] to reroll one or more dice you rolled". Each such ability not yet used this turn asks once, in
+    /// timestamp order, before any modifier and before the rolls are recorded, so what triggers on a roll sees only the last one.
+    /// With a question unanswered the dice stand, and the run is replayed with the answer (see `ask_core`).
+    fn rerolls(&mut self, player: PlayerId, naturals: &[u32]) -> Vec<usize> {
         for (rule, by) in static_rules::rerolls(self, self.cards(), player) {
-            if let Ok(true) = (rule.pay)(self, &by, natural) {
+            if let Ok(again) = (rule.pay)(self, &by, naturals)
+                && !again.is_empty()
+            {
                 if let Some(this) = by.instance() {
                     self.record_by(Event::Done { source: by.source, ability: this.ability, player }, this.acquisition);
                 }
-                return true;
+                return again;
             }
         }
-        false
+        Vec::new()
     }
 
     /// Ends the effects that last "until any player rolls" `result` (`Duration::EndOfTurnOrRolled`), as that is rolled.
@@ -4818,11 +4846,29 @@ impl cantrip_api::Game for Cx<'_> {
     fn roll_and_keep_highest(&mut self, player: PlayerId, sides: u32, dice: u32, modifier: i32) -> Roll {
         debug_assert!(dice > 0, "an effect that rolls no dice rolls nothing");
         let natural = self.highest_rolled(player, sides, dice);
-        let natural = self.rerolled(player, sides, natural);
+        let natural = self.rerolled(player, sides, vec![natural])[0];
         let result = self.modified_result(player, natural as i32 + modifier);
-        self.emit(Event::DieRolled { player, sides: sides as u8, natural: natural as u8, result });
-        self.end_effects_until_rolled(result);
-        Roll { natural, result }
+        let roll = Roll { natural, result };
+        self.record_rolls(sides, &[(player, roll)]);
+        roll
+    }
+
+    fn roll_dice(&mut self, player: PlayerId, sides: u32, dice: u32) -> Vec<Roll> {
+        if dice == 0 {
+            return Vec::new();
+        }
+        let shown = self.natural_results(player, sides, dice as usize);
+        let naturals = self.rerolled(player, sides, shown);
+        // Every die is known before one is changed; otherwise the rolls recorded below say it all.
+        if dice > 1 && !static_rules::roll_modifiers(self, self.cards(), player).is_empty() {
+            for &natural in &naturals {
+                self.tell_die(player, natural as i32);
+            }
+        }
+        let rolls: Vec<Roll> = naturals.into_iter().map(|natural| Roll { natural, result: self.modified_result(player, natural as i32) }).collect();
+        let rolled: Vec<(PlayerId, Roll)> = rolls.iter().map(|&roll| (player, roll)).collect();
+        self.record_rolls(sides, &rolled);
+        rolls
     }
 
     fn roll_die_each(&mut self, players: &[PlayerId], sides: u32) -> Vec<Roll> {
@@ -4838,23 +4884,15 @@ impl cantrip_api::Game for Cx<'_> {
         }
         let mut rolls = Vec::with_capacity(players.len());
         for (&player, &shown) in players.iter().zip(&naturals) {
-            let natural = self.rerolled(player, sides, shown);
+            let natural = self.rerolled(player, sides, vec![shown])[0];
             let result = self.modified_result(player, natural as i32);
             if result != shown as i32 {
                 self.tell_die(player, result);
             }
-            rolls.push(Roll { natural, result });
+            rolls.push((player, Roll { natural, result }));
         }
-        let events: Vec<Event> = players
-            .iter()
-            .zip(&rolls)
-            .map(|(&player, roll)| Event::DieRolled { player, sides: sides as u8, natural: roll.natural as u8, result: roll.result })
-            .collect();
-        self.emit_batch(&events, None);
-        for roll in &rolls {
-            self.end_effects_until_rolled(roll.result);
-        }
-        rolls
+        self.record_rolls(sides, &rolls);
+        rolls.into_iter().map(|(_, roll)| roll).collect()
     }
 
     fn choose_at_random(&mut self, count: usize) -> usize {

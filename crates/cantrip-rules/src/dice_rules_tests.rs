@@ -198,6 +198,24 @@ fn all_but_the_highest_of_several_dice_are_ignored() {
     }
 }
 
+/// "Roll X six-sided dice" is one roll of X dice (CR 706.1), recorded together: one die more and one lowest ignored for them all
+/// (CR 706.6), each result changed by itself, all of them seen first (CR 706.2b); none are rolled for 0.
+#[test]
+fn several_dice_are_one_roll() {
+    let results = |relics: &[&'static CardDef], faces: &[u8], answers: &[u8], dice: u32| -> (Vec<i32>, Vec<i32>, Vec<i32>) {
+        let mut game = game_with(relics, faces, answers);
+        let rolls = cantrip_api::Game::roll_dice(&mut cx(&mut game), YOU, 6, dice);
+        let told = game.log.iter().filter_map(|r| if let Event::Chose { choice: ChoiceMade::Die(shown), .. } = r.event { Some(shown) } else { None }).collect();
+        let recorded = game.log.iter().filter_map(|r| if let Event::DieRolled { result, .. } = r.event { Some(result) } else { None }).collect();
+        (rolls.iter().map(|r| r.result).collect(), recorded, told)
+    };
+    assert_eq!(results(&[], &[2, 5, 6], &[], 3), (vec![2, 5, 6], vec![2, 5, 6], vec![]));
+    assert_eq!(results(&[&DICE], &[4, 2, 5, 2], &[], 3).0, [4, 5, 2], "one of the two lowest is ignored");
+    assert_eq!(results(&[&DICE, &DICE], &[4, 2, 5, 3], &[], 2).0, [4, 5]);
+    assert_eq!(results(&[&SHIFT], &[1, 6], &[0, 1], 2), (vec![1, 7], vec![1, 7], vec![1, 6]), "the second alone is changed");
+    assert_eq!(results(&[&DICE], &[4], &[], 0), (vec![], vec![], vec![]));
+}
+
 /// Each of several players rolls one die at one time (CR 608.2e): the first to decide has seen every die, and the next what the one
 /// before made of theirs (CR 101.4b). The rolls are recorded together, with the results they have in the end; nothing is told
 /// where nobody can change one.

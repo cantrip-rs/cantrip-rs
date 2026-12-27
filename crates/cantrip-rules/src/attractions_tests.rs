@@ -205,9 +205,9 @@ fn yours(_: &dyn cantrip_api::Game, me: &Asker, player: PlayerId) -> bool {
     player == me.controller
 }
 
-/// Pays nothing, for a die that shows less than 4.
-fn low(_: &mut dyn cantrip_api::Game, _: &Asker, natural: u32) -> Result<bool, Suspend> {
-    Ok(natural < 4)
+/// Pays nothing, for the dice that show less than 4.
+fn low(_: &mut dyn cantrip_api::Game, _: &Asker, naturals: &[u32]) -> Result<Vec<usize>, Suspend> {
+    Ok((0..naturals.len()).filter(|&i| naturals[i] < 4).collect())
 }
 
 static REROLLER: CardDef = CardDef {
@@ -237,6 +237,19 @@ fn a_die_is_rerolled_once_each_turn_by_each_ability_and_only_the_last_roll_is_re
     assert_eq!(rolls(1, A, &[5, 1, 2, 3], 3), [5, 2, 3], "5 is kept, 1 rolled again, 3 no more");
     assert_eq!(rolls(2, A, &[1, 2, 3], 1), [3], "each of two once");
     assert_eq!(rolls(1, B, &[1], 1), [1]);
+}
+
+/// "One or more dice you rolled": one use rolls any of the dice rolled together again (the ruling of 2022-10-07), as one roll.
+#[test]
+fn one_reroll_is_of_any_of_the_dice_rolled_together() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&REROLLER])));
+    let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    put(&mut g, &REROLLER, A, false);
+    g.state.see_statics();
+    g.state.force_rolls(&[1, 5, 3, 2, 6]);
+    let rolls = cantrip_api::Game::roll_dice(&mut cx(&mut g), A, 6, 3);
+    assert_eq!(rolls.iter().map(|r| r.natural).collect::<Vec<_>>(), [2, 5, 6]);
+    assert_eq!(g.log.iter().filter(|r| matches!(r.event, Event::DieRolled { .. })).count(), 3);
 }
 
 static ROLLED_A_FOUR: CardDef = CardDef {
