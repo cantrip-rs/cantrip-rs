@@ -1,0 +1,37 @@
+# Treacherous Terrain with three players: "deals damage to each opponent equal to the number of lands that player controls." Bot2
+# controls two lands and takes 2, Bot3 controls one and takes 1, and Bot1, with a land of its own, takes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Treacherous Terrain
+Forest
+Memnite
+Memnite
+Memnite x10
+
+[Bot2 Deck]
+Island x16
+
+[Bot3 Deck]
+Swamp x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot3.Choose(Swamp)
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Treacherous Terrain.Cast(Ability: Without paying)
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 19
