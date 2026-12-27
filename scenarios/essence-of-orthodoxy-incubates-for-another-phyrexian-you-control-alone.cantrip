@@ -1,0 +1,45 @@
+# Essence of Orthodoxy: "Whenever this creature or another Phyrexian you control enters, incubate 2." It triggers for
+# itself and for Bot1's Phyrexian Battleflies; Bot1's Memnite, no Phyrexian, and Bot2's Phyrexian Walker don't trigger it.
+# Bot1 has three Gleemoxes, three creatures and two Incubators.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Essence of Orthodoxy
+Phyrexian Battleflies
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Essence of Orthodoxy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Phyrexian Battleflies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Phyrexian Walker
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Incubator Token#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Incubator Token#2.Counters.PlusOnePlusOne = 2
