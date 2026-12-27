@@ -1,0 +1,53 @@
+# Cast face down for {3}, turned face up for its morph cost {U}{U}, it deals combat damage to Bot2: Bot1 sacrifices it
+# and gains control of target creature Bot2 controls. Bot1's own Memnite and Bot2's Mox Emerald are no legal targets.
+
+[Bot1 Deck]
+Black Lotus
+Riptide Entrancer
+Mox Sapphire
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Riptide Entrancer.Cast(Ability: Morph)
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+? Bot1.Battlefield.Riptide Entrancer.Power = 1
+Bot1.Attack(Riptide Entrancer > Bot2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Graveyard = Riptide Entrancer; Black Lotus
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Memnite.Power = 1
