@@ -2186,8 +2186,8 @@ pub fn create_a_vampire_2_2_with_flying(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
-/// The 4/3 white and black Vampire Demon creature token with flying (CR 111.4). Vito, Fanatic of Aclazotz, Canonized in Blood and
-/// Promise of Aclazotz make it.
+/// The 4/3 white and black Vampire Demon creature token with flying (CR 111.4). Vito, Fanatic of Aclazotz, Canonized in Blood,
+/// Promise of Aclazotz and Clavileño, First of the Blessed make it.
 pub static VAMPIRE_DEMON: CardDef = CardDef {
     colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Black).0)),
     types: TypeSet::of(&[CardType::Creature]),
