@@ -1,0 +1,48 @@
+# Eldrazi Aggressor: a creature with a color is not colorless. On turn 1 Bot1 casts a Goblin Assailant (red) beside a Black Lotus
+# and a Mox Jet; on turn 3 the Aggressor is cast with the Mountain, the Swamp and the Mox. The Assailant is Bot1's own creature
+# but has a color, so the Aggressor has no haste and may not attack (refused); the Assailant, not sick, attacks for 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Goblin Assailant
+Eldrazi Aggressor
+Mountain
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Assailant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eldrazi Aggressor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Eldrazi Aggressor > Bot2)
+Bot1.Attack(Goblin Assailant > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Eldrazi Aggressor.Keywords = (absent)
