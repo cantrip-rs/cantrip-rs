@@ -1,0 +1,11 @@
+{
+  "name": "Nyx Weaver",
+  "manaCost": "{1}{B}{G}",
+  "type": "Enchantment Creature — Spider",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reach\nAt the beginning of your upkeep, mill two cards. (Put the top two cards of your library into your graveyard.)\n{1}{B}{G}, Exile this creature: Return target card from your graveyard to your hand.",
+  "keywords": [
+    "Reach"
+  ]
+}

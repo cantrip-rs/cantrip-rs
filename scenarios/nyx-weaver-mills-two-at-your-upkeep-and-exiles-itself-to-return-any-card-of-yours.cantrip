@@ -1,0 +1,57 @@
+# Nyx Weaver: reach; at Bot1's turn 3 upkeep it mills Grizzly Bears and Lightning Bolt. For {1}{B}{G} and exiling itself it returns
+# the Bolt, an instant ("target card"), and not Bot2's discarded Grizzly Bears ("your graveyard").
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Nyx Weaver
+Island
+Island
+Island
+Grizzly Bears
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nyx Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nyx Weaver.Keywords = Reach
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Lightning Bolt; Grizzly Bears
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Nyx Weaver.Activate(Bot2.Graveyard.Grizzly Bears)
+Bot1.Battlefield.Nyx Weaver.Activate(Bot1.Graveyard.Lightning Bolt)
+? Bot1.Mana =
+? Stack.Count = 1
+? Exile = Nyx Weaver
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Nyx Weaver
+Bot1.Graveyard = Grizzly Bears
+Bot1.Hand = Island; Island; Island; Island; Lightning Bolt
+Bot2.Graveyard = Grizzly Bears
