@@ -1,0 +1,44 @@
+# Order of the Stars (0/1 Defender): on turn 3 Order of the Stars can't attack, so the attack is refused. Turn 1 Bot1 casts it for {W}
+# and chooses Black. Bot1's Memnite, cast the same turn, attacks alone and Bot2 drops from 20 to 19.
+
+[Bot1 Deck]
+Plains
+Order of the Stars
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Order of the Stars.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Order of the Stars > Bot2)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
