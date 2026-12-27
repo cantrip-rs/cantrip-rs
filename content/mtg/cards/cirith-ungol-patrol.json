@@ -1,0 +1,8 @@
+{
+  "name": "Cirith Ungol Patrol",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Orc Soldier",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "{1}, {T}, Sacrifice another creature: Draw a card, then create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")"
+}
