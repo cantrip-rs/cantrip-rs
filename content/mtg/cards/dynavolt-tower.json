@@ -1,0 +1,6 @@
+{
+  "name": "Dynavolt Tower",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever you cast an instant or sorcery spell, you get {E}{E} (two energy counters).\n{T}, Pay {E}{E}{E}{E}{E}: This artifact deals 3 damage to any target."
+}

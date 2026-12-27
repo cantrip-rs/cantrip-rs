@@ -1,0 +1,42 @@
+# Dynavolt Tower: "{T}, Pay {E}{E}{E}{E}{E}: This artifact deals 3 damage to any target." (CR 602.2, 118.3). Two Lightning Bolts give four
+# counters, one short of five: on turn 5 the untapped Tower's ability is refused on its cost alone, so Bot2 stays on 14.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Dynavolt Tower
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Dynavolt Tower.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+? Bot1.Battlefield.Dynavolt Tower.Tapped = false
+! Bot1.Battlefield.Dynavolt Tower.Activate(Ability: #2; Bot2; Cost: short)
+
+[Expect]
+Turn = 5
+Bot1.Energy = 4
+Bot2.Life = 14
+Bot1.Battlefield.Dynavolt Tower.Tapped = false
