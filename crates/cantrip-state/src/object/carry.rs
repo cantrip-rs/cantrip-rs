@@ -15,7 +15,7 @@ use super::*;
 trait Thing: PartialEq + Copy {}
 impl<T: Thing> Thing for Option<T> {}
 macro_rules! things { ($($T:ty),+ $(,)?) => { $(impl Thing for $T {})+ } }
-things!(bool, PlayerId, ObjectId, CardId, Zone, ZoneKind, Copiable, ExileLink, TokenFaces, Choices, Phased, DayNight, Step);
+things!(bool, PlayerId, ObjectId, CardId, FaceDownAs, Zone, ZoneKind, Copiable, ExileLink, TokenFaces, Choices, Phased, DayNight, Step);
 
 /// The value after the part if the part changed it, else the value here.
 fn set<T: Thing>(from: T, to: T, here: T) -> T {

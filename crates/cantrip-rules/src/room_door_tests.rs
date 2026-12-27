@@ -319,7 +319,7 @@ fn a_face_down_rooms_doors_do_nothing() {
     let down = table.id_of(&BEAR);
     game.state.update_obj(room, |o| {
         o.face_down = true;
-        o.marks.face_down_as = Some(down);
+        o.marks.face_down_as = Some(down.into());
     });
     assert_eq!(game.state.obj(room).marks.doors, DOOR_LEFT);
     assert_eq!(table.texts(&game.state, game.state.obj(room)).collect::<Vec<_>>(), [down]);

@@ -57,7 +57,7 @@ fn a_copy_in_exile_of_a_face_down_permanent_has_its_face_down_values() {
     let hidden = put(&mut game, table.id_of(&BEAST), Zone::BATTLEFIELD);
     game.state.update_obj(hidden, |o| {
         o.face_down = true;
-        o.marks.face_down_as = Some(table.id_of(&SHAPESHIFTER));
+        o.marks.face_down_as = Some(table.id_of(&SHAPESHIFTER).into());
     });
     let mut cx = cx(&mut game);
     let copy = ops::copy_card_into(&mut cx, hidden, YOU, Zone::exile(YOU)).unwrap();

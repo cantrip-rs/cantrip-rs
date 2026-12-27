@@ -110,7 +110,7 @@ pub(crate) fn merge(cx: &mut Cx, item: &StackItem, target: ObjectId) -> R<()> {
         // as turned face up, and its own card stays face down under it, and so does every other that was turned face down with
         // it (`MergedPart::face_down`).
         if permanent.marks.face_down_as.is_some() {
-            merge.own_face_down = permanent.marks.face_down_as;
+            merge.own_face_down = permanent.face_down_values();
         }
         cx.st().update_obj(target, |o| {
             o.token = part.token;

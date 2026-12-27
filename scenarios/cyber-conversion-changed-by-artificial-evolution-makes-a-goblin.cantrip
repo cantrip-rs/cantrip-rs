@@ -1,0 +1,56 @@
+# Cyber Conversion with Artificial Evolution changing Cyberman to Goblin in its text on the stack (CR 612.1): "It's a 2/2 Goblin
+# artifact creature" is what Hill Giant is face down (CR 708.2a). Those are its copiable values, so a Clone of it is a 2/2 Goblin
+# artifact creature too, face up (CR 707.2).
+
+[Bot1 Deck]
+Hill Giant
+Cyber Conversion
+Artificial Evolution
+Clone
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cyber Conversion.Cast(Bot1.Battlefield.Hill Giant)
+[T1 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Cyber Conversion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cyberman)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Subtypes = Goblin
+? Bot1.Battlefield..Types = Artifact; Creature
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.#1.FaceDownName = Hill Giant
+Bot1.Battlefield.#1.Subtypes = Goblin
+Bot1.Battlefield.#2.FaceDown = (absent)
+Bot1.Battlefield.#2.Subtypes = Goblin
+Bot1.Battlefield.#2.Power = 2

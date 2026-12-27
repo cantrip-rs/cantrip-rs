@@ -732,7 +732,7 @@ fn move_together_entering_moves(
         // but the battlefield arrives face up (CR 708.9), a new object (CR 400.7).
         if to.is(ZoneKind::Stack) && let Some(values) = turned_face_down(cx, &old) {
             new.face_down = true;
-            new.marks.face_down_as = Some(values);
+            new.marks.face_down_as = Some(values.into());
         }
         // Whether all players can see it as it moves (CR 603.10a), decided now, before anything moves.
         let seen_by_all = (to.is(ZoneKind::Hand) || to.is(ZoneKind::Library)) && seen_by_all(cx, m.id, change.reveal || m.revealed);
@@ -1574,7 +1574,7 @@ pub fn put_onto_battlefield_face_down_as(cx: &mut Cx, id: ObjectId, controller: 
 }
 
 fn put_all_onto_battlefield_face_down_as(cx: &mut Cx, under: &[(ObjectId, PlayerId)], values: CardId, tapped: bool) -> R<Vec<Option<ObjectId>>> {
-    let values = Copiable::of(values);
+    let values = Copiable { words: face_down_words(cx, values), ..Copiable::of(values) };
     // CR 708.2b: a face-down permanent can't be turned face down; an object that changed zones is no longer the one
     // chosen (CR 400.7).
     let moving: Vec<(ObjectId, PlayerId, Option<Copiable>)> = under
@@ -1619,12 +1619,13 @@ pub fn turn_face_down(cx: &mut Cx, ids: &[ObjectId], values: CardId) -> Vec<Obje
     if turning.is_empty() {
         return turning;
     }
+    let down = FaceDownAs::worded(values, face_down_words(cx, values));
     cx.instruction(
         |cx| {
             for &id in &turning {
                 cx.st().update_obj(id, |o| {
                     o.face_down = true;
-                    o.marks.face_down_as = Some(values);
+                    o.marks.face_down_as = Some(down);
                 });
                 // CR 731.2f: each face-up component of a merged permanent is turned face down with it.
                 if let Some(mut merge) = cx.s().merge_of(id).cloned() {
@@ -1639,6 +1640,19 @@ pub fn turn_face_down(cx: &mut Cx, ids: &[ObjectId], values: CardId) -> Vec<Obje
         |_| true,
     );
     turning
+}
+
+/// The words of the text making something face down as `values` (CR 612.1, 708.2a), where they change a subtype it says the object is;
+/// printed otherwise, the values having no other word. Of a definition's one subtype it is only that change, whatever else was changed.
+fn face_down_words(cx: &Cx, values: CardId) -> Words {
+    let says = cx.card(values).subtypes;
+    let words = creating_words(cx, None);
+    let mut each = says.iter();
+    match (each.next(), each.next()) {
+        _ if words.subtypes(says) == says => Words::NONE,
+        (Some(one), None) => Words::NONE.changed(Word::Subtype(one), Word::Subtype(words.subtype(one))),
+        _ => words,
+    }
 }
 
 /// Whether an effect can turn the object face down: a face-up permanent, but no double-faced one (CR 712.13), no meld card (CR
@@ -2788,7 +2802,9 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     // CR 708.3: it has the face-down values in layer 1b (CR 613.2b), over the copy effects it is turned face up with (CR 708.8).
     if let Some(values) = turned_face_down(cx, &was) {
         new.face_down = true;
-        new.marks.face_down_as = Some(values);
+        // A token's is on it already, a card's the copiable values it was given (`turned_face_down`).
+        let words = was.copy.filter(|_| !was.token).map_or(Words::NONE, |c| c.words);
+        new.marks.face_down_as = Some(FaceDownAs::worded(values, words));
     }
     if arrival == Arrival::Judged {
         counters::hypothetical(&mut new, &counters);
@@ -4756,7 +4772,7 @@ fn each_token_entry(
         // It is face down before it enters, so its entry is the face-down permanent's (CR 708.3): nothing its card says of how
         // it enters applies (`prepare_entry`), and it is no Aura, no battle and no instant.
         token.face_down = face_down.is_some();
-        token.marks.face_down_as = face_down;
+        token.marks.face_down_as = face_down.map(FaceDownAs::from);
         // The token a copy of a permanent spell becomes has what that spell hands on, as a card's permanent does, and its entry
         // is judged with it (CR 614.12).
         if let Some(spell) = spell {

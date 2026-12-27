@@ -1032,10 +1032,14 @@ fn object<'a>(cards: &CardTable, state: &'a GameState, id: ObjectId) -> Object<'
     // The copiable values (CR 707.2): a copy effect's (layer 1a) under a face-down permanent's face-down values (layer 1b,
     // CR 613.2b), or the face of the card that is up (CR 711.2).
     // The face-down values are a card's own printed values (no exceptions), so a face-down permanent starts from that card
-    // as an object with no copy effect does. A face-down permanent judged as it would be face up (`Query::chars_if_face_up`) has
+    // as an object with no copy effect does - but under the changed words of the text that made it face down (`face_down_copy`). A face-down permanent judged as it would be face up (`Query::chars_if_face_up`) has
     // its normal copiable values, under the effects that apply to it (CR 708.8).
-    let face_down_as = obj.marks.face_down_as.filter(|_| state.judged_face_up.get() != Some(id));
-    let copy: Option<&Copiable> = if face_down_as.is_some() || judged_as.is_some() { None } else { obj.copy.as_ref() };
+    let face_down_as = obj.face_down_values().filter(|_| state.judged_face_up.get() != Some(id));
+    let copy: Option<&Copiable> = match (judged_as, face_down_as) {
+        (Some(_), _) => None,
+        (None, Some(_)) => obj.face_down_copy(),
+        (None, None) => obj.copy.as_ref(),
+    };
     // A double-faced token's own copy values (CR 707.8a) are its card's faces, the one up, under its exceptions.
     let card = match (judged_as, face_down_as, copy) {
         // Judged as it would be cast bestowed, it is the card, with bestow's effects on it (CR 702.103b).
@@ -1574,7 +1578,7 @@ fn intrinsic_keyword_abilities(cards: &CardTable, chars: &mut Chars) {
 /// Down) does not take it (Whisperwood Elemental's ruling). Its face-down values carry each one it may be turned up by
 /// (`CardTable::turn_up`), which layer 6 may have removed: they are given back once layer 6 is done.
 fn turn_face_up_actions(cards: &CardTable, obj: &Obj, chars: &mut Chars) {
-    let Some(values) = obj.marks.face_down_as else { return };
+    let Some(values) = obj.face_down_values() else { return };
     for index in 0..cards.get(values).abilities.len() as u8 {
         let action = AbilityRef { card: values, index };
         if !cards.turns_face_up(action) || chars.abilities.contains(&Some(action)) {

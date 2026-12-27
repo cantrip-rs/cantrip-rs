@@ -217,7 +217,7 @@ fn spell_of(g: &mut RulesGame, card: CardId, cast: Cast) -> ObjectId {
     if cast == Cast::FaceDown {
         let values = g.cards.face_down_values(FaceDown::Bare);
         g.state.update_obj(spell, |o| {
-            (o.copy, o.face_down, o.marks.face_down_as) = (None, true, Some(values));
+            (o.copy, o.face_down, o.marks.face_down_as) = (None, true, Some(values.into()));
             o.cast_way = 0;
         });
         item.way = 0;

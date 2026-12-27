@@ -2765,7 +2765,7 @@ mod tests {
         let bolt = put(&mut game, "Lightning Bolt", Zone::STACK);
         let bears = put(&mut game, "Grizzly Bears", Zone::BATTLEFIELD);
         let manifested = cards.face_down_values(FaceDown::Manifested);
-        game.state.update_obj(bears, |o| { o.face_down = true; o.marks.face_down_as = Some(manifested); });
+        game.state.update_obj(bears, |o| { o.face_down = true; o.marks.face_down_as = Some(manifested.into()); });
         game.state.see_statics();
         let turn_up = game.chars(bears).abilities().position(|a| cards.turn_up(a).is_some()).expect("a manifested creature card turns face up") as u8;
         let paying = |game: &mut Game, kind: ActionKind, source: ObjectId, index: u8, asked: ObjectId| {
@@ -3659,7 +3659,7 @@ mod tests {
         let hidden = game.state.push_obj(Obj::new(printed, seat, Zone::BATTLEFIELD));
         game.state.zone_push(Zone::BATTLEFIELD, hidden);
         let values = game.cards.face_down_values(FaceDown::Manifested);
-        game.state.update_obj(hidden, |o| { o.face_down = true; o.marks.face_down_as = Some(values); });
+        game.state.update_obj(hidden, |o| { o.face_down = true; o.marks.face_down_as = Some(values.into()); });
         let PromptPayload::ChooseModesPromptMessage(p) = prompt(&game, &ask(vec![renamed], vec![hidden]), &mut handles).expect("a prompt").0 else { panic!("piles") };
         assert_eq!(p.modes, ["First pile: Renamed permanent", "Second pile: Face-down permanent"]);
         // Cards face down in exile (CR 406.3): named to a player who looked at them, and to no other.

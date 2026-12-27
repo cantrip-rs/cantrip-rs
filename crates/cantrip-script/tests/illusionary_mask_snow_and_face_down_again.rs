@@ -136,7 +136,7 @@ Bot1.Battlefield.Caelorna, Coral Tyrant.Tapped = true
     let morphed = game.cards.id_of(&cantrip_api::intrinsic::MORPHED);
     game.state.update_obj(creature, |o| {
         o.face_down = true;
-        o.marks.face_down_as = Some(morphed);
+        o.marks.face_down_as = Some(morphed.into());
     });
     // Face down again, but turned face up since it entered: none applies still.
     assert_eq!(applies(&game), [false; 3]);

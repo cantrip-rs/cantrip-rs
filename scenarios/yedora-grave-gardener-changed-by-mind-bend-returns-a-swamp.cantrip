@@ -1,0 +1,50 @@
+# Yedora, Grave Gardener with Mind Bend changing Forest to Swamp in her text (CR 612.1): "It's a Swamp land" is what the returned
+# Memnite is face down (CR 708.2a), so its one ability is "{T}: Add {B}" (CR 305.6). Those are its copiable values.
+
+[Bot1 Deck]
+Yedora, Grave Gardener
+Mind Bend
+Memnite
+Shock
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yedora, Grave Gardener.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mind Bend.Cast(Bot1.Battlefield.Yedora, Grave Gardener)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a basic land type)
+Bot1.Modes(Forest)
+Bot1.Modes(Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield..FaceDownName = Memnite
+? Bot1.Battlefield..Subtypes = Swamp
+Bot1.Battlefield..Activate
+
+[Expect]
+Turn = 3
+Bot1.Mana = {B}

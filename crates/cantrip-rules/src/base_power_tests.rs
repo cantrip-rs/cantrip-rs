@@ -520,7 +520,7 @@ fn a_face_up_query_recovers_the_copy_exceptions_cda() {
     let down = g.cards.id_of(&BEAR);
     g.state.update_obj(copy, |o| {
         o.face_down = true;
-        o.marks.face_down_as = Some(down);
+        o.marks.face_down_as = Some(down.into());
     });
     assert_eq!(pt_and_base(&g, copy), (Some(2), Some(2), Some(2)));
     let up = cantrip_api::Query::chars_if_face_up(&g, copy);

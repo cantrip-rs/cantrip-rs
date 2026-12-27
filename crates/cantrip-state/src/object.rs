@@ -292,8 +292,63 @@ pub struct Marks {
     pub phased: Option<Phased>,
     /// The face-down values of a face-down permanent (CR 708.2a; a cloaked one's ward {2}, CR 701.58a): the intrinsic card
     /// whose values its face-down status gives it in layer 1b, over its copy effects (CR 613.2b). Set as it enters face
-    /// down or is turned face down, gone as it is turned face up.
-    pub face_down_as: Option<CardId>,
+    /// down or is turned face down, gone as it is turned face up. With the words of the text that made it so (`FaceDownAs`).
+    pub face_down_as: Option<FaceDownAs>,
+}
+
+/// The face-down values under changed words that `FaceDownAs` names (entry `n - 2` for `words` `n`), each once and for the life of the process, as a `Words`'s
+/// interned changes are, so that the layers can borrow one as they do an object's own copy values.
+static CHANGED_FACE_DOWN: std::sync::RwLock<Vec<&'static Copiable>> = std::sync::RwLock::new(Vec::new());
+
+/// What a face-down permanent is (CR 708.2a): the definition, and the words of the text that made it face down where a text change
+/// makes it name another subtype (CR 612.1: "it's a Forest land" of a Yedora whose Forest is changed to Swamp). They are part of its
+/// face-down values, and so copied with them (CR 707.2). An `Option` of it is four bytes, as every object has one: the words are 1
+/// for printed text, which never touches the shared table, else name an entry there. Equal values are always equal here. There are
+/// only as many entries as definitions that name a subtype (a handful) times subtypes it can be changed to, so two bytes hold them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FaceDownAs {
+    pub card: CardId,
+    words: std::num::NonZeroU16,
+}
+
+impl From<CardId> for FaceDownAs {
+    /// As printed.
+    fn from(card: CardId) -> FaceDownAs {
+        FaceDownAs { card, words: std::num::NonZeroU16::MIN }
+    }
+}
+
+impl FaceDownAs {
+    /// `card` under `words`: those that change a subtype it names, and no others.
+    pub fn worded(card: CardId, words: Words) -> FaceDownAs {
+        if words.is_printed() {
+            return card.into();
+        }
+        let values = Copiable { words, ..Copiable::of(card) };
+        let at = |n: usize| FaceDownAs { card, words: std::num::NonZeroU16::MIN.saturating_add(n as u16 + 1) };
+        let place = |made: &[&'static Copiable]| made.iter().position(|c| **c == values).map(at);
+        if let Some(one) = place(&CHANGED_FACE_DOWN.read().unwrap_or_else(|e| e.into_inner())) {
+            return one;
+        }
+        let mut made = CHANGED_FACE_DOWN.write().unwrap_or_else(|e| e.into_inner());
+        place(&made).unwrap_or_else(|| {
+            made.push(Box::leak(Box::new(values)));
+            at(made.len() - 1)
+        })
+    }
+
+    /// Its values under changed words. None as printed.
+    fn changed(self) -> Option<&'static Copiable> {
+        let n = self.words.get().checked_sub(2)?;
+        CHANGED_FACE_DOWN.read().unwrap_or_else(|e| e.into_inner()).get(n as usize).copied()
+    }
+}
+
+impl std::hash::Hash for FaceDownAs {
+    /// As the words themselves, never the entry's place, so that a hash is the same in every process.
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        (self.card, self.changed().map(|c| c.words)).hash(state);
+    }
 }
 
 /// The choices an object keeps with the ability that made each (`Kept`): names chosen by different abilities of it as they
@@ -1047,8 +1102,8 @@ impl Obj {
     /// permanent that becomes a copy is still a nameless 2/2, and the copy once turned face up (CR 708.10). What every
     /// reader of what an object is reads; `copy` alone is what it is once turned face up.
     pub fn copiable(&self) -> Option<Copiable> {
-        match self.face_down_values() {
-            Some(card) => Some(Copiable::of(card)),
+        match self.marks.face_down_as {
+            Some(values) => Some(values.changed().copied().unwrap_or(Copiable::of(values.card))),
             None => self.copy,
         }
     }
@@ -1057,7 +1112,13 @@ impl Obj {
     /// down or is turned face down, cleared as it is turned face up, and a new object starts with none, so a card exiled face down
     /// (which has no characteristics at all) never has them.
     pub fn face_down_values(&self) -> Option<CardId> {
-        self.marks.face_down_as
+        self.marks.face_down_as.map(|v| v.card)
+    }
+
+    /// A face-down permanent's face-down values where the text that made it face down was changed (`FaceDownAs`), as the
+    /// definition with those words. None for one with the printed values, which `face_down_values` names.
+    pub fn face_down_copy(&self) -> Option<&'static Copiable> {
+        self.marks.face_down_as?.changed()
     }
 
     /// The card whose values it has from its copy effects and face-down status (layers 1a and 1b), if not its own card:
@@ -1067,7 +1128,7 @@ impl Obj {
     /// its card, as a double-faced card's are, and its exceptions apply to whichever is up (`layers`), so it has none here.
     pub fn copied_card(&self) -> Option<CardId> {
         match self.marks.face_down_as {
-            Some(card) => Some(card),
+            Some(values) => Some(values.card),
             None => self.copy.as_ref().filter(|c| !self.own_faces(c)).map(|c| c.card),
         }
     }

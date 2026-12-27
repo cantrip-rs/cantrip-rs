@@ -190,7 +190,7 @@ fn the_index_follows_each_write_alone_and_each_step_through_the_tree() {
     let plain_card = table.id_of(&PLAIN);
     g.state.update_obj(warden, |o| {
         o.face_down = true;
-        o.marks.face_down_as = Some(plain_card);
+        o.marks.face_down_as = Some(plain_card.into());
     });
     same_as_the_walk(&g);
     assert!(cast_rules(&g).is_empty());

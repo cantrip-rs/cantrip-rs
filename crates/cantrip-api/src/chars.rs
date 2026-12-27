@@ -112,7 +112,7 @@ pub fn words(cards: &CardTable, state: &GameState, id: ObjectId) -> Words {
 /// Current words for projected characteristics, separate from a phased-out source's expected-zone information.
 pub fn current_words(cards: &CardTable, state: &GameState, id: ObjectId) -> Words {
     let obj = state.obj(id);
-    let copy = if obj.face_down_values().is_some() { None } else { obj.copy.as_ref() };
+    let copy = if obj.face_down_values().is_some() { obj.face_down_copy() } else { obj.copy.as_ref() };
     let base = copy.map_or(Words::NONE, |c| c.words);
     if !state.text_changed {
         return base;
@@ -291,7 +291,7 @@ pub fn resolving_item(state: &GameState) -> Option<&StackItem> {
 /// (`text_changes`). Other old-zone text changes do not affect the new object.
 pub fn words_for_entry(cards: &CardTable, state: &GameState, entering: &crate::Entering) -> Words {
     let obj = state.obj(entering.object);
-    let copy = if obj.face_down_values().is_some() { None } else { entering.copy.or(obj.copy) };
+    let copy = if obj.face_down_values().is_some() { obj.face_down_copy().copied() } else { entering.copy.or(obj.copy) };
     let base = copy.map_or(Words::NONE, |c| c.words);
     if !state.text_changed || state.effects.is_empty() || !enters_as_spell(state, entering.object) {
         return base;

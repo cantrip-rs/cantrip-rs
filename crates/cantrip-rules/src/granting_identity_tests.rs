@@ -310,7 +310,7 @@ fn a_permanent_turned_face_up_again_gives_new_abilities() {
     let found = finds_after(&mut g, bear, |g| {
         let values = g.cards.face_down_values(FaceDown::Bare);
         g.state.give_new_timestamp(lord);
-        g.state.update_obj(lord, |o| (o.face_down, o.marks.face_down_as) = (true, Some(values)));
+        g.state.update_obj(lord, |o| (o.face_down, o.marks.face_down_as) = (true, Some(values.into())));
         cx(g).state_changed();
         assert!(given(g, bear).is_empty());
         ops::turn_face_up(&mut cx(g), lord, PlayerId(0));
