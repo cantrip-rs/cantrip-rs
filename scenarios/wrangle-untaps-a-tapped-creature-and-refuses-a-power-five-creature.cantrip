@@ -1,0 +1,63 @@
+# Wrangle targets a creature with power 4 or less (CR 115.1). Juggernaut is a 5/3 artifact creature, one above the limit, and is refused
+# with the mana ready. Bot2 taps Forest, Forest, Forest and the Elves to cast Juggernaut for {4} on turn 6 (CR 601.2h), so the Elves is
+# still tapped on turn 7 (its controller's untap step has not come). Wrangle takes the Elves, untaps it (CR 701.26), gives it haste
+# and it attacks Bot2 for 1 (CR 302.6). The control effect ends at the cleanup step (CR 514.2).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Wrangle
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Juggernaut
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Wrangle.Cast(Bot2.Battlefield.Juggernaut)
+Bot1.Hand.Wrangle.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Wrangle
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Forest; Forest; Juggernaut; Llanowar Elves
+Bot2.Life = 19
+Bot1.Life = 20
