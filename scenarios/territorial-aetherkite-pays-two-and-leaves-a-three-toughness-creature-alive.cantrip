@@ -1,0 +1,86 @@
+# Territorial Aetherkite: "you get {E}{E}. Then you may pay one or more {E}. When you do, this creature deals that much damage to each other
+# creature" (CR 603.6a, 107.14, 608.2d, 120.3). On turn 7 Bot1 pays two, so each other creature takes exactly two damage. Bot1's Memnite and
+# Bot2's Memnite (1/1) die, but Bot2's Janjeet Sentry (2/3, cast on turn 6) survives with two damage. A deal of three would kill it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain
+Territorial Aetherkite
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Janjeet Sentry
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Janjeet Sentry.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Energy = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Territorial Aetherkite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+
+[Expect]
+Turn = 7
+Bot1.Energy = 0
+Bot1.Battlefield.Territorial Aetherkite.Power = 6
+Bot1.Battlefield.Territorial Aetherkite.Damage = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Janjeet Sentry.Toughness = 3
+Bot2.Battlefield.Janjeet Sentry.Damage = 2

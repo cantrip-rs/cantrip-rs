@@ -1,0 +1,64 @@
+# Territorial Aetherkite: "When this creature enters, you get {E}{E}. Then you may pay one or more {E}. When you do, this creature
+# deals that much damage to each other creature" (CR 603.6a, 107.14, 608.2d, 120.3). Same board as the two-energy scenario: Bot1 casts
+# it on turn 3 for six mana. It gains two energy and pays only one: one damage to each other creature, both players'. Both Memnites
+# (1/1) die, the Aetherkite is not damaged by its own trigger, and the one unpaid energy is kept.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain
+Territorial Aetherkite
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Territorial Aetherkite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Battlefield.Territorial Aetherkite.Power = 6
+Bot1.Battlefield.Territorial Aetherkite.Damage = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)
