@@ -1,0 +1,43 @@
+# Ascending Aven (Morph {2}{U}, CR 702.37a): Black Lotus pays {3} for the face-down 2/2 on turn 1. On turn 3 two moxen are refused
+# for {2}{U} (CR 702.37e); Island is played, then Mox Sapphire, Mox Jet and Island pay it. Printed 3/2 with flying, so the face-up
+# Aven is 3/2.
+
+[Bot1 Deck]
+Black Lotus
+Ascending Aven
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ascending Aven.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ascending Aven.Power = 3
+Bot1.Battlefield.Ascending Aven.Toughness = 2
