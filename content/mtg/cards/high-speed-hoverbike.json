@@ -1,0 +1,12 @@
+{
+  "name": "High-Speed Hoverbike",
+  "manaCost": "{2}",
+  "type": "Artifact — Vehicle",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nFlying\nWhen this Vehicle enters, tap up to one target creature.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
