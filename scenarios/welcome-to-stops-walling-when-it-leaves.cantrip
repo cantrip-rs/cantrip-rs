@@ -1,0 +1,50 @@
+# The Mox that Welcome to . . . made a Wall is a creature "for as long as you control this Saga" (CR 611.2b): once
+# Bot2's Naturalize destroys the Saga it is an artifact and nothing else again.
+
+[Bot1 Deck]
+Black Lotus
+Welcome to . . .
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Forest
+Naturalize
+Island
+Island
+Island
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Welcome to . . ..Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Ruby.Types = Artifact; Creature
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Naturalize.Cast(Welcome to . . .)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Mox Ruby.Types = Artifact
+Bot2.Battlefield.Mox Ruby.Power = (absent)
+Bot2.Battlefield.Mox Ruby.Keywords = (absent)
+Bot1.Battlefield.Count = 0

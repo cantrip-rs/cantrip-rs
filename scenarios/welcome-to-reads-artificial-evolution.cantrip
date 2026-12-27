@@ -1,0 +1,83 @@
+# With "Wall" made "Goblin" (CR 612.2) chapter III destroys all Goblins and Bot2's Wall of Omens stays; with
+# Jurassic Park's "Dinosaur" made "Elf" it gives the Elvish Mystic in the graveyard escape, and adds {G}{G} for two
+# Elvish Mystics and nothing for its Dinosaur.
+
+[Bot1 Deck]
+Black Lotus
+Welcome to . . .
+Artificial Evolution
+Artificial Evolution
+Mox Sapphire
+Mox Emerald
+Elvish Mystic
+Elvish Mystic
+Forest
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Wall of Omens
+Mountain
+Goblin Piker
+Shock
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Welcome to . . ..Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Welcome to . . .)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wall)
+Bot1.Modes(Goblin)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Elvish Mystic)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mountain; Mox Ruby; Wall of Omens
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Jurassic Park)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Elvish Mystic.Cast(Ability: Escape)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jurassic Park.Activate
+
+[Expect]
+Bot1.Mana = {G}{G}
+Bot1.Battlefield.Dinosaur Token.Power = 3
