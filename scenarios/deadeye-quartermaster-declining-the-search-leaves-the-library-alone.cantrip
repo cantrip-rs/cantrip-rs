@@ -1,0 +1,28 @@
+# Deadeye Quartermaster: Bot1 declines the "may" search, so no Equipment or Vehicle is found and the library is not shuffled (CR 701.23).
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Deadeye Quartermaster
+Island x4
+Bone Sabres
+Pacifism
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Deadeye Quartermaster.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Deadeye Quartermaster
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 7
+Bot1.Shuffles = 0

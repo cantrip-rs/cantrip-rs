@@ -1,0 +1,36 @@
+# Deadeye Quartermaster, {3}{U} creature: "When this creature enters, you may search your library for an Equipment or Vehicle card,
+# reveal it, put it into your hand, then shuffle." (CR 603.6a, 701.23). Paid with Mox Pearl (one) and Black Lotus (three blue). Bot1
+# accepts; Pacifism (an Aura, neither Equipment nor Vehicle) is refused, and Bone Sabres (Equipment) is found.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Deadeye Quartermaster
+Island x4
+Bone Sabres
+Sky Skiff
+Pacifism
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Deadeye Quartermaster.Cast
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Pacifism)
+! Bot1.Search(Bone Sabres; Sky Skiff)
+Bot1.Search(Bone Sabres)
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Deadeye Quartermaster
+Bot1.Hand = Island; Island; Island; Island; Bone Sabres
+Bot1.Library.Count = 7
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Bone Sabres

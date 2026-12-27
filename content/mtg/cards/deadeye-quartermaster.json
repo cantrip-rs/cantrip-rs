@@ -1,0 +1,8 @@
+{
+  "name": "Deadeye Quartermaster",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may search your library for an Equipment or Vehicle card, reveal it, put it into your hand, then shuffle."
+}
