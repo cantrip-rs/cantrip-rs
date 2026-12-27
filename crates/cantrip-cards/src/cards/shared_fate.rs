@@ -9,13 +9,14 @@ fn a_player_would_draw(_: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
 }
 
 /// "That player exiles the top card of one of their opponents' libraries face down instead" (CR 614.6, 406.3): the player who would
-/// have drawn chooses any of their opponents, one whose library is empty too: then nothing is exiled and the draw is still
-/// replaced (CR 614.6, and the ruling of 2004-12-01). The player may look at the card they exiled; it is the only look this
+/// have drawn chooses among their opponents with a card in their library, since an impossible option can't be chosen (CR 608.2d,
+/// 101.3); where every library is empty nothing is exiled and the draw is still replaced (CR 614.6, and the ruling of
+/// 2004-12-01). The player may look at the card they exiled; it is the only look this
 /// enchantment gives at it, so the card itself tells who exiled it (`they_exiled_it`).
 fn exile_the_top_card_of_an_opponents_library(g: &mut dyn Game, asker: &Asker, replaced: &[Replaced]) -> Vec<Together> {
     let [Replaced { before: Proposal::Draw(draw), .. }] = replaced else { return Vec::new() };
     let player = draw.player;
-    let opponents: Vec<PlayerId> = g.state().opponents(player).collect();
+    let opponents: Vec<PlayerId> = g.state().opponents(player).filter(|&p| !top_of_library(g, p, 1).is_empty()).collect();
     let opponent = match opponents.len() {
         0 | 1 => opponents.first().copied(),
         _ => choose::player(g, player, asker.source, opponents, "has the top card of their library exiled", 0).ok().flatten(),
