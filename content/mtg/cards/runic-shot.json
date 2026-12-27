@@ -1,0 +1,6 @@
+{
+  "name": "Runic Shot",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {U} (You may pay an additional {U} as you cast this spell.)\nDestroy target tapped creature. If this spell was kicked, scry 2."
+}
