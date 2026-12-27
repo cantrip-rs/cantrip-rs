@@ -1,0 +1,49 @@
+# "Each opponent" and "draw a card" are the controller's (CR 109.5). Bot2 copies Bot1's Prologue to Phyresis with Fork: the copy,
+# Bot2's, poisons Bot1 and Bot3 and draws Bot2 a card; then Bot1's own poisons Bot2 and Bot3. Bot3 ends with two.
+
+[Bot1 Deck]
+Black Lotus
+Prologue to Phyresis
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Fork
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fork.Cast(Stack.Prologue to Phyresis)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 2
+? Bot2.Hand.Count = 6
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Poison = 1
+? Bot2.Poison = 0
+? Bot3.Poison = 1
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Poison = 1
+Bot2.Poison = 1
+Bot3.Poison = 2

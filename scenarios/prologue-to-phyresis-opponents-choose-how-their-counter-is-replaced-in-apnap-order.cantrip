@@ -1,0 +1,77 @@
+# The opponents get their poison counters at once, so their choices are made in APNAP order (CR 101.4). Vorinclex, Monstrous Raider
+# on each side: Bot1's doubles what Bot1 puts and Bot2's halves it, rounded down, and the player getting the counter chooses which
+# applies first (CR 616.1). Bot1 casts Prologue to Phyresis on Bot3's turn: Bot3, the active player, chooses first (halving first,
+# so no counter), then Bot2 (doubling first: two, halved to one).
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Prologue to Phyresis
+Mox Pearl
+Forest x12
+
+[Bot2 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Forest x15
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Vorinclex, Monstrous Raider.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Replace(half)
+Bot2.Replace(twice)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Poison = 0
+Bot2.Poison = 1
+Bot3.Poison = 0

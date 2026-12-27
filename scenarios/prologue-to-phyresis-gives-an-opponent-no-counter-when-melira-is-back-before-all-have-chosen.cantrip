@@ -1,0 +1,80 @@
+# The opponents get their poison counters at the same time, once each has chosen how theirs is replaced (CR 101.4). Vorinclex,
+# Monstrous Raider on Bot1's and Bot3's side: Bot1's doubles, Bot3's halves, rounded down. Bot2's Melira, Sylvok Outcast ("You can't
+# get poison counters") has lost her abilities to Bot4's Kenrith's Transformation. Bot2 chooses doubling first, which leaves one
+# counter; as Bot3 is asked, Bot4 concedes, and the Aura leaves with them (CR 800.4a). As the counters are put, Bot2 can't get one
+# (CR 101.2); Bot3, doubling first too, gets one.
+
+[Bot1 Deck]
+Black Lotus x2
+Vorinclex, Monstrous Raider
+Mox Sapphire
+Mox Pearl
+Prologue to Phyresis
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Melira, Sylvok Outcast
+Island x18
+
+[Bot3 Deck]
+Black Lotus x2
+Vorinclex, Monstrous Raider
+Island x17
+
+[Bot4 Deck]
+Black Lotus
+Kenrith's Transformation
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Melira, Sylvok Outcast.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Vorinclex, Monstrous Raider.Cast
+Bot3.Pass
+[T4 Bot4.Main1]
+Bot4.Hand.Black Lotus.Cast
+Bot4.Pass
+Bot4.Battlefield.Black Lotus.Activate(Color: Green)
+Bot4.Hand.Kenrith's Transformation.Cast(Bot2.Battlefield.Melira, Sylvok Outcast)
+Bot4.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot2.Replace(twice)
+Bot4.Concede
+Bot3.Replace(twice)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Poison = 0
+Bot3.Poison = 1
+Bot4.Status = Lost

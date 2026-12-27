@@ -1,0 +1,6 @@
+{
+  "name": "Prologue to Phyresis",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Each opponent gets a poison counter.\nDraw a card."
+}

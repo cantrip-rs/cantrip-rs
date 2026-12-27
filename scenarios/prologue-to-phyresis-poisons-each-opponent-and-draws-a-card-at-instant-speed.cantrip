@@ -1,0 +1,51 @@
+# Prologue to Phyresis {1}{U}, an instant: each opponent gets a poison counter, then its controller draws a card. Three players.
+# Turn 1: with only Mox Jet and Mox Ruby ({B}{R}) it is refused, the blue being unpaid. On Bot2's turn Bot1 casts it with exactly
+# {U}{W} (Island and Mox Pearl): Bot2 and Bot3 each get one poison counter, Bot1 none, and Bot1 alone draws.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island
+Prologue to Phyresis
+Island x2
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Prologue to Phyresis.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+? Bot1.Mana =
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Poison = 0
+Bot2.Poison = 1
+Bot3.Poison = 1
+Bot1.Graveyard = Prologue to Phyresis
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 7
