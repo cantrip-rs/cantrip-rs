@@ -1,0 +1,9 @@
+{
+  "name": "Observed Stasis",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature an opponent controls\nWhen this Aura enters, remove enchanted creature from combat. Then draw a card for each tapped creature its controller controls.\nEnchanted creature loses all abilities and can't attack or block.",
+  "keywords": [
+    "Flash"
+  ]
+}
