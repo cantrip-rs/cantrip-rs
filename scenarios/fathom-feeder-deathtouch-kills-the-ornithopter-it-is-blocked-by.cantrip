@@ -1,0 +1,48 @@
+# Fathom Feeder (1/1, deathtouch) attacks on turn 3 and Bot2's Ornithopter (0/2) blocks it. The Feeder's 1 damage would not kill a
+# 0/2 without deathtouch; with deathtouch the Ornithopter dies. The Ornithopter deals no damage, so the Feeder survives and Bot2
+# takes nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Fathom Feeder
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fathom Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fathom Feeder > Bot2)
+Bot2.Block(Ornithopter > Fathom Feeder)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot2.Life = 20
+? Bot1.Battlefield.Fathom Feeder.Damage = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Life = 20
+Bot1.Battlefield.Fathom Feeder.Damage = 0
