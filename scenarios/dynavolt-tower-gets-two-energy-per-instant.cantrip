@@ -1,0 +1,41 @@
+# Dynavolt Tower: "Whenever you cast an instant or sorcery spell, you get {E}{E}" (CR 603.2, 107.14). Three Mountains cast the Tower on
+# turn 5. On turn 7 a fourth Mountain pays {R} for Lightning Bolt at Bot2; the Tower's trigger goes on the stack above the Bolt and
+# resolves first, leaving two counters, and then the Bolt resolves for 3 (Bot2 to 17).
+
+[Bot1 Deck]
+Dynavolt Tower
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dynavolt Tower.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Turn = 7
+Bot1.Energy = 2
+Bot2.Life = 17
