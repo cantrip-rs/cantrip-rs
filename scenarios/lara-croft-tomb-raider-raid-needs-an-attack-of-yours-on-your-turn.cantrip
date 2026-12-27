@@ -1,0 +1,70 @@
+# Lara Croft, Tomb Raider's raid ability: on turn 3 Memnite alone attacks, and Bot1 creates a Treasure as combat ends. On Bot2's turn 4 Bot2 attacks and combat ends too: none. On
+# turn 5 Bot1 doesn't attack: none. Her reach stops Bot2's flying Ornithopter, and first strike kills Bot2's Savannah Lions before it deals damage.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lara Croft, Tomb Raider
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Savannah Lions
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lara Croft, Tomb Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Memnite; Lara Croft, Tomb Raider; Treasure Token
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1; Ornithopter > Bot1)
+Bot1.Block(Lara Croft, Tomb Raider > Ornithopter)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+? Bot2.Battlefield = Gleemox; Savannah Lions
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Memnite; Lara Croft, Tomb Raider; Treasure Token
+[T5 Bot1.Main2]
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Memnite; Lara Croft, Tomb Raider; Treasure Token
+[T6 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block(Lara Croft, Tomb Raider > Savannah Lions)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 18
+Bot2.Graveyard = Savannah Lions; Ornithopter
+Bot1.Battlefield.Lara Croft, Tomb Raider.Damage = 0
