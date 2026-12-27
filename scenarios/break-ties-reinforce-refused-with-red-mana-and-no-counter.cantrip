@@ -1,0 +1,22 @@
+# Break Ties's "Reinforce 1—{W}" costs {W}: three red mana from Black Lotus is the wrong colour, so the activation is refused
+# and nothing is discarded or countered. The three red stay in the pool, so the refusal did not spend them.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Break Ties
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Break Ties.Activate(Bot1.Battlefield.Memnite; Mana: short)
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Mana = {R}{R}{R}

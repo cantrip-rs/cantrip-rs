@@ -1,0 +1,30 @@
+# Break Ties, third mode: "Exile target card from a graveyard" is any graveyard. Bot2's Lightning Bolt, cast on turn
+# 2, is exiled from Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Break Ties
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Break Ties.Cast
+Bot1.Modes(Exile target card from a graveyard)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Graveyard.Count = 0
