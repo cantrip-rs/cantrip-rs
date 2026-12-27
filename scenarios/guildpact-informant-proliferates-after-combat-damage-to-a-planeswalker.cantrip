@@ -1,0 +1,48 @@
+# Guildpact Informant: "a player or planeswalker". On turn 3 it attacks Bot2's Jace Beleren (loyalty 3) and deals 1 combat damage to it,
+# so Jace is at 2, Bot2 stays at 20, and the trigger proliferates. Bot1 chooses its Chalice, not Jace.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Everflowing Chalice
+Black Lotus
+Guildpact Informant
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Guildpact Informant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Guildpact Informant > Jace Beleren)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 2
+Bot2.Life = 20
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Stack.Count = 0
