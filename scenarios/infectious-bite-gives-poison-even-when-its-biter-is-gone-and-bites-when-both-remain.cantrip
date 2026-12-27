@@ -1,0 +1,77 @@
+# Infectious Bite, three players. First Bot2 kills the biting Bears in response: no damage is dealt, but the Bite still
+# resolves for its legal target and each opponent gets a poison counter (CR 608.2b). Then a second Bite with both legal
+# deals 2 damage from Bot1's Bears to Bot2's Hill Giant (3 toughness) and gives each opponent another counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Infectious Bite
+Infectious Bite
+Swamp x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Shock
+Hill Giant
+Island x16
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Infectious Bite.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Poison = 1
+? Bot3.Poison = 1
+? Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Infectious Bite.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Poison = 2
+Bot3.Poison = 2
+Bot1.Poison = 0
+Bot2.Battlefield.Hill Giant.Damage = 2
