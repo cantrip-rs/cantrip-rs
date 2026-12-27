@@ -1,0 +1,6 @@
+{
+  "name": "Infernal Rebirth",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "Return one or two target creature cards from your graveyard to your hand.\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)"
+}

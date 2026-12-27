@@ -1,0 +1,61 @@
+# Infernal Rebirth ({3}{B}): "Return one or two target creature cards from your graveyard to your hand." Bot1 puts Cragsmasher Yeti, Gloomfang
+# Mauler and Eternal Dragon into its graveyard by basic landcycling (Yeti and Mauler on turn 1, Dragon on turn 3), so three creature cards are
+# there on turn 5. Choosing all three is refused; choosing Yeti and Mauler returns those two. Infernal Rebirth is in the opening hand, so it is
+# not drawn; the basic lands are found by cycling searches and the draws are only Islands or unused basics.
+
+[Bot1 Deck]
+Infernal Rebirth
+Cragsmasher Yeti
+Gloomfang Mauler
+Eternal Dragon
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mountain
+Swamp
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cragsmasher Yeti.Activate(Ability: Mountaincycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gloomfang Mauler.Activate(Ability: Swampcycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Eternal Dragon.Activate(Ability: Plainscycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Infernal Rebirth.Cast
+! Bot1.Target(Bot1.Graveyard.Cragsmasher Yeti; Bot1.Graveyard.Gloomfang Mauler; Bot1.Graveyard.Eternal Dragon)
+Bot1.Target(Bot1.Graveyard.Cragsmasher Yeti; Bot1.Graveyard.Gloomfang Mauler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Infernal Rebirth; Eternal Dragon
+Bot1.Battlefield.Count = 6

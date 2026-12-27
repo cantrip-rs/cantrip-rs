@@ -1,0 +1,51 @@
+# Infernal Rebirth ({3}{B}): "Return one or two target creature cards from your graveyard to your hand." Bot1 puts Cragsmasher Yeti and
+# Gloomfang Mauler into its graveyard by cycling them on turn 1 (mountaincycling and swampcycling, each {2}), then on turn 3 returns both.
+# Each cycling search shuffles the library, but only Islands are left in it, so the turn-3 draw is an Island either way.
+
+[Bot1 Deck]
+Infernal Rebirth
+Cragsmasher Yeti
+Gloomfang Mauler
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Mountain
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cragsmasher Yeti.Activate(Ability: Mountaincycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gloomfang Mauler.Activate(Ability: Swampcycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Infernal Rebirth.Cast
+Bot1.Target(Bot1.Graveyard.Cragsmasher Yeti; Bot1.Graveyard.Gloomfang Mauler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Infernal Rebirth
+Bot1.Hand = Cragsmasher Yeti; Gloomfang Mauler; Island; Swamp
+Bot1.Battlefield.Count = 5
