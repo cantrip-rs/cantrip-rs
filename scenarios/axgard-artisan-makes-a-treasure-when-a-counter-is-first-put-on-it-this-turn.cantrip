@@ -1,0 +1,40 @@
+# Axgard Artisan ({1}{R}, 2/1): Biosynthic Burst puts a +1/+1 counter on it on turn 3. That is the first counter put on it this turn,
+# so one Treasure is created; the Artisan becomes 3/2. Turn 1 Black Lotus pays for the Artisan's {1}{R}.
+
+[Bot1 Deck]
+Black Lotus
+Axgard Artisan
+Biosynthic Burst
+Mountain
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Axgard Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Biosynthic Burst.Cast(Bot1.Battlefield.Axgard Artisan)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Axgard Artisan.Power = 3
+Bot1.Battlefield.Axgard Artisan.Toughness = 2
+Bot1.Battlefield.Treasure Token.Tapped = false

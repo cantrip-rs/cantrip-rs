@@ -1,0 +1,8 @@
+{
+  "name": "Axgard Artisan",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dwarf Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever one or more +1/+1 counters are put on this creature for the first time each turn, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
