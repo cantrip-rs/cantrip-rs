@@ -1,0 +1,56 @@
+# Traitor's Clutch flashback ({1}{B}): Turn 7 Bot1 casts it from hand on Grizzly Bears for {4}{B} (as in the other scenario), and on Turn 9
+# casts it from the graveyard on the Bears for {1}{B} with Mox Jet and one Forest. The Bears are 3/2 black with shadow that turn and back to
+# 2/2 green on Bot2's turn; then the card is in exile, not the graveyard. A Mox is refused as the target of the flashback.
+
+[Bot1 Deck]
+Mox Jet
+Grizzly Bears
+Traitor's Clutch
+Forest x10
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Traitor's Clutch.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Graveyard.Traitor's Clutch.Cast(Bot1.Battlefield.Mox Jet; Ability: Flashback)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Graveyard.Traitor's Clutch.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Colors = Black
+[T10 Bot2.Upkeep]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Colors = Green
+
+[Expect]
+Exile = Traitor's Clutch
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Colors = Green
+Bot1.Graveyard.Count = 0

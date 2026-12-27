@@ -1,0 +1,52 @@
+# Traitor's Clutch ({4}{B}, sorcery): "Target creature gets +1/+0, becomes black, and gains shadow until end of turn." Turn 7 Bot1 has five
+# sources (Mox Jet and four Forests) and casts it on Grizzly Bears (2/2 green): the Bears are 3/2 black with shadow until the turn ends,
+# then 2/2 green again on Bot2's turn. A Mox is not a creature, so that target is refused.
+
+[Bot1 Deck]
+Mox Jet
+Grizzly Bears
+Traitor's Clutch
+Forest x10
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Traitor's Clutch.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Traitor's Clutch.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Colors = Black
+? Bot1.Battlefield.Grizzly Bears.Keywords = Shadow
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+[T8 Bot2.Upkeep]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Colors = Green
+
+[Expect]
+Bot1.Graveyard = Traitor's Clutch
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Colors = Green
