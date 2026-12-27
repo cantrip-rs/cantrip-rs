@@ -1,0 +1,60 @@
+# Hero's Blade: "+3/+2. Whenever a legendary creature you control enters, you may attach this Equipment to it. Equip {4}"
+# (CR 701.3a). The Blade is on the Memnite (equip {4} from two Lotuses; the pool is checked after). Bot2's Isamaru entering
+# asks nothing. Bot1's own Isamaru enters and Bot1 says yes: the Blade moves, Isamaru is a 5/4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Memnite
+Hero's Blade
+Isamaru, Hound of Konda
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Hero's Blade.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Hero's Blade.Activate(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hero's Blade.AttachedTo = Isamaru, Hound of Konda
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+Bot1.Battlefield.Memnite.Power = 1
