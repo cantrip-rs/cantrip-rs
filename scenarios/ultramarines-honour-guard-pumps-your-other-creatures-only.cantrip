@@ -1,0 +1,40 @@
+# Ultramarines Honour Guard: "Other creatures you control get +1/+1." Bot1's Memnite is 2/2; the Guard itself stays
+# 2/2 and Bot2's Memnite stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ultramarines Honour Guard
+Memnite
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ultramarines Honour Guard.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Ultramarines Honour Guard.Power = 2
+Bot2.Battlefield.Memnite.Power = 1
