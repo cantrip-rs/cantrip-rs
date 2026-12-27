@@ -1,0 +1,55 @@
+# "Pay 2 life and exile it" is one offer: with the graveyard exiled in response there is nothing to exile, so nothing is asked and no
+# life is paid. Bot2's creature dying makes nothing trigger.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 8; maximum 13
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Kinzu of the Bleak Coven
+Memnite
+Shock x2
+Tormod's Crypt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kinzu of the Bleak Coven.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Kinzu of the Bleak Coven; Mox Ruby
