@@ -1,0 +1,42 @@
+# Flitwing, Lyev Detective and Witch's Oven: the two Foods for Aegis Turtle (toughness 5) are created together, so Bot1 is asked once and creates two
+# Clue tokens.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Flitwing, Lyev Detective
+Aegis Turtle
+Witch's Oven
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flitwing, Lyev Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Witch's Oven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Witch's Oven.Activate(Sacrifice: Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Gleemox; Flitwing, Lyev Detective; Island; Witch's Oven; Clue Token; Clue Token
