@@ -1,0 +1,8 @@
+{
+  "name": "Myr Galvanizer",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Myr",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Myr creatures you control get +1/+1.\n{1}, {T}: Untap each other Myr you control."
+}

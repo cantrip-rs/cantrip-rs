@@ -1,0 +1,50 @@
+# Myr is a word of Myr Galvanizer's text (CR 612.2): with Artificial Evolution changing it to Bear, its ability untaps the
+# other Bears, and Copper Myr stays tapped and 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Myr Galvanizer
+Copper Myr
+Grizzly Bears
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Myr Galvanizer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Copper Myr.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Myr Galvanizer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Myr)
+Bot1.Modes(Bear)
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Copper Myr.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Copper Myr.Activate
+Bot1.Battlefield.Myr Galvanizer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Copper Myr.Tapped = true
