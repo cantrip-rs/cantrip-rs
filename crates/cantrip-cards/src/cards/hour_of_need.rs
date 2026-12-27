@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{strive, targets};
+use cantrip_mechanics::{strive, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// The 4/4 blue Sphinx creature token with flying it makes (CR 111.4).
@@ -14,19 +14,9 @@ pub static SPHINX_4_4: CardDef = CardDef {
 };
 
 /// "Exile any number of target creatures. For each creature exiled this way, its controller creates a 4/4 blue Sphinx creature token with
-/// flying." (CR 406.2, 608.2b, 608.2h, 111.2): the creatures still legal targets are exiled together, then for each that did reach exile,
-/// a token creature too, the player who last controlled it creates a Sphinx, all the Sphinxes at once.
+/// flying."
 fn sphinxes_for_the_exiled(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let creatures = targets::legal_objects(g, item);
-    let exiled = g.exile_all(&creatures);
-    let sphinx = g.card_id(&SPHINX_4_4);
-    let sphinxes: Vec<(CardId, PlayerId)> = creatures
-        .into_iter()
-        .filter(|&creature| g.obj(creature).became.is_some_and(|card| exiled.contains(&card)))
-        .map(|creature| (sphinx, g.controller(creature)))
-        .collect();
-    g.create_tokens_together(&sphinxes)?;
-    Ok(())
+    tokens::exile_targets_each_controller_creates(g, item, &SPHINX_4_4)
 }
 
 pub static CARD: CardDef = CardDef {

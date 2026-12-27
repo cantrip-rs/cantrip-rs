@@ -2475,6 +2475,31 @@ pub static CADET: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// The 2/2 green Boar creature token (CR 111.1). Contraband Livestock and Curse of the Swine make it.
+pub static BOAR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Boar)
+};
+
+/// "Exile [the target creatures]. For each creature exiled this way, its controller creates a [`token`]" (CR 406.2, 608.2b,
+/// 608.2h, 111.2): the creatures still legal targets are exiled together, then for each that did reach exile, a token creature
+/// too, the player who last controlled it creates the token, all of them at once. Hour of Need and Curse of the Swine print it.
+pub fn exile_targets_each_controller_creates(g: &mut dyn Game, item: &StackItem, token: &'static CardDef) -> Result<(), Suspend> {
+    let creatures = crate::targets::legal_objects(g, item);
+    let exiled = g.exile_all(&creatures);
+    let token = g.card_id(token);
+    let tokens: Vec<(CardId, PlayerId)> = creatures
+        .into_iter()
+        .filter(|&creature| g.obj(creature).became.is_some_and(|card| exiled.contains(&card)))
+        .map(|creature| (token, g.controller(creature)))
+        .collect();
+    g.create_tokens_together(&tokens)?;
+    Ok(())
+}
+
 /// The 0/1 white Goat creature token (CR 111.1). Woe Strider's enters ability and Trading Post's second ability make it.
 pub static GOAT: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),

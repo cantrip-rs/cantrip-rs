@@ -11,15 +11,6 @@ pub static OX: CardDef = CardDef {
     ..token!(Ox)
 };
 
-/// A 2/2 green Boar creature token (CR 111.4, 205.3m).
-pub static BOAR: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Green)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    ..token!(Boar)
-};
-
 /// "Exile target creature, then roll a d20." Its controller is read before the exile, as the creature leaves (CR 608.2h):
 /// the token goes to the player who controlled the creature. An illegal target when the spell resolves means nothing happens,
 /// no roll included (CR 608.2b). 1—9 makes a 4/4 green Ox, 10—19 a 2/2 green Boar, 20 a 0/1 white Goat.
@@ -31,7 +22,7 @@ fn exile_then_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     }
     match g.roll_die(item.controller, 20).result {
         1..=9 => tokens::create(g, its_controller, &OX, 1),
-        10..=19 => tokens::create(g, its_controller, &BOAR, 1),
+        10..=19 => tokens::create(g, its_controller, &tokens::BOAR, 1),
         20 => tokens::create(g, its_controller, &tokens::GOAT, 1),
         _ => return Ok(()),
     }
@@ -43,4 +34,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::CONTRABAND_LIVESTOCK
 };
 
-pub static EXTRA: &[&CardDef] = &[&OX, &BOAR, &tokens::GOAT];
+pub static EXTRA: &[&CardDef] = &[&OX, &tokens::BOAR, &tokens::GOAT];
