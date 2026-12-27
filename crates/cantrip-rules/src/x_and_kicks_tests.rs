@@ -74,6 +74,14 @@ static SHOAL: CardDef = CardDef {
     ..KICKED
 };
 
+/// {X}{R}, or {R} and discard X cards.
+static DISCARDS_X: CardDef = CardDef {
+    name: "X And Kicks Test Discards X",
+    ways: &[way(cost("{R}").and(discard_x_cards()), ZoneKind::Hand, "{R}, Discard X cards")],
+    kicker: None,
+    ..KICKED
+};
+
 static TWO: CardDef = CardDef { name: "X And Kicks Test Two", cost: mana("{2}"), kicker: None, ..KICKED };
 static FOUR: CardDef = CardDef { name: "X And Kicks Test Four", cost: mana("{4}"), ..TWO };
 
@@ -92,7 +100,7 @@ fn six_or_more(q: &dyn Query, _: &Asker, _: PlayerId, spell: ObjectId) -> bool {
 /// Your precombat main phase with priority, `card` the only card in your hand, and these mana in your pool.
 fn game(card: &'static CardDef, pool: &[(Mana, u32)]) -> (Game, ObjectId) {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&LAND, &KICKED, &MULTIKICKED, &AND_OR, &KICKED_WITH_X, &BLACK_X, &SHOAL, &TWO, &FOUR, &BAN_FOUR, &BAN_FIVE])));
+        Box::leak(Box::new(CardTable::new([&LAND, &KICKED, &MULTIKICKED, &AND_OR, &KICKED_WITH_X, &BLACK_X, &SHOAL, &DISCARDS_X, &TWO, &FOUR, &BAN_FOUR, &BAN_FIVE])));
     let deck = || vec![table.id_of(&LAND); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     g.verify = true;
@@ -161,8 +169,9 @@ fn cast(g: &mut Game, card: ObjectId, index: u8, numbers: &[u32], second: bool) 
             }
             RequestKind::ChooseModes { .. } => Answer::Modes(vec![u8::from(second)]),
             RequestKind::ChooseCards { cards, .. } => {
-                let fits = cards.iter().map(|&card| Answer::Cards(vec![card])).find(|answer| crate::check_answer(g, &r, answer).is_ok());
-                fits.expect("a card to exile")
+                let some = cards.iter().map(|&card| vec![card]).chain((2..=cards.len()).map(|n| cards[..n].to_vec()));
+                let fits = some.map(Answer::Cards).find(|answer| crate::check_answer(g, &r, answer).is_ok());
+                fits.expect("cards to exile or discard")
             }
             RequestKind::PayCosts { options, .. } => {
                 let pay = [ActionKind::ConfirmCasting, ActionKind::AssignMana, ActionKind::CancelCasting]
@@ -264,6 +273,23 @@ fn an_alternative_cost_that_measures_x_announces_it() {
         assert_eq!(came.spell.as_ref().map(|s| (s.x, s.way)), exiled.map(|_| (x, 1)), "X {x}");
         let kept: Vec<bool> = hand.iter().map(|id| g.state.zone(Zone::hand(YOU)).contains(id)).collect();
         assert_eq!(kept, [exiled != Some(0), exiled != Some(1)], "X {x}");
+    }
+}
+
+/// CR 107.3a, 118.9, 601.2b: "{R}, discard X cards" announces X, up to the other cards in the hand, and discards that many, its mana
+/// paid once whatever X is; X may be 0, with an empty hand too.
+#[test]
+fn an_alternative_cost_that_discards_x_cards_announces_how_many() {
+    for (held, x) in [(2, 0), (2, 1), (2, 2), (0, 0)] {
+        let (mut g, card) = game(&DISCARDS_X, &[(Mana::R, 3)]);
+        for _ in 0..held {
+            put(&mut g, &TWO, YOU, Zone::hand(YOU));
+        }
+        let came = cast(&mut g, card, 1, &[x], false);
+        assert_eq!(came.asked, [(true, held)], "X, as far as the hand goes");
+        assert_eq!(came.spell.as_ref().map(|s| (s.x, s.way)), Some((x, 1)), "X {x} of {held}");
+        assert_eq!(came.left, 2, "one {{R}}, whatever X is");
+        assert_eq!((g.state.zone(Zone::hand(YOU)).len(), g.state.zone(Zone::graveyard(YOU)).len()), ((held - x) as usize, x as usize), "X {x} of {held}");
     }
 }
 

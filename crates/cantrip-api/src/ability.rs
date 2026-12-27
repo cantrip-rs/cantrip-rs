@@ -169,6 +169,14 @@ pub const fn discard_cards(n: u32) -> Cost {
     part(&crate::pay::chosen::DISCARD, n)
 }
 
+/// "Discard X cards" (CR 701.9, 107.3a): X announced as the spell is cast or the ability activated, up to the cards there are to
+/// discard, then that many discarded (`pay::chosen::DISCARD` with X as its number, `PayPart::measures_x`). The effect reads X as
+/// `StackItem::x`. It names no characteristic of the cards (CR 701.9c), so it is not a `measured` cost with a filter. Gix, Yawgmoth
+/// Praetor's ability and Conflagrate's flashback cost print it.
+pub const fn discard_x_cards() -> Cost {
+    Cost { parts: crate::pay::PayParts::one_x(&crate::pay::chosen::DISCARD), ..Cost::NONE }
+}
+
 /// "Discard N [kind of] cards" (CR 701.9): only cards that pass the filter, a cost that specifies a characteristic of them
 /// (CR 701.9c) - a filter that passes every card would still be read as naming one, so "discard N cards" is `discard_cards`.
 pub const fn discard(n: u32, filter: ObjectFilter) -> Cost {

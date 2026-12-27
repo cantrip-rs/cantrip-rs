@@ -1,4 +1,3 @@
-use cantrip_api::pay::{chosen, Act, Does, PayParts, PayRule, Payment, Zones};
 use cantrip_api::*;
 use cantrip_mechanics::play_during_resolution::{self, Play};
 use cantrip_mechanics::{choose, select, targets, top_of_library, triggers};
@@ -20,19 +19,6 @@ fn its_controller_may_pay_life_to_draw(g: &mut dyn Game, item: &StackItem) -> Re
     }
     Ok(())
 }
-
-/// "Discard X cards" as a cost (CR 701.9, 107.3a, 602.2b): X is announced with the activation, up to the cards in the payer's hand
-/// (the source apart), and that many are discarded as the cost is paid (CR 601.2h). X may be 0, which discards nothing. The cards
-/// are chosen as the cost is paid, from the hand the payer has then. Same rule as `chosen::DISCARD`, with X as its number.
-static DISCARD_X: PayRule = PayRule {
-    does: Does::new(Act::Remove, Zones::HAND, Zones::GRAVEYARD).counting().adding(),
-    takes: chosen::of_hand,
-    pay: chosen::DISCARD.pay,
-    words: |_, p: &Payment| format!("Discard {} cards", p.n),
-    governs: "the number of cards you discard",
-    most: PayRule::COUNTS,
-    ..PayRule::NOTHING
-};
 
 /// "Exile the top X cards of target opponent's library. You may play lands and cast spells from among cards exiled this way without
 /// paying their mana costs." (CR 107.3, 608.2c, 118.9, 305.1, 601.2): the top X cards of the target opponent's library leave together,
@@ -78,7 +64,7 @@ pub static CARD: CardDef = CardDef {
             "Whenever a creature deals combat damage to one of your opponents, its controller may pay 1 life. If they do, they draw a card.",
         ),
         ability(
-            cost("{4}{B}{B}{B}").and(Cost { parts: PayParts::one_x(&DISCARD_X), ..Cost::NONE }),
+            cost("{4}{B}{B}{B}").and(discard_x_cards()),
             exile_x_and_play_free,
             "{4}{B}{B}{B}, Discard X cards: Exile the top X cards of target opponent's library. You may play lands and cast spells from among cards exiled this way without paying their mana costs.",
         )
