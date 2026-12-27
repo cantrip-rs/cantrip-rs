@@ -2619,7 +2619,7 @@ pub trait Game: Query {
     /// same time"). For each object, in the order given, the permanent it became, or None if it did not enter face down.
     fn put_all_onto_battlefield_face_down_under(&mut self, objects: &[(ObjectId, PlayerId)], how: FaceDown) -> Result<Vec<Option<ObjectId>>, Suspend>;
     /// `player` turns a face-down permanent face up (CR 701.40b, 708.2, 708.8): the player taking the special action, or
-    /// the controller of the effect that turns it up. Recorded as `Event::TurnedFaceUp`. Nothing if it is not one.
+    /// the controller of the effect that turns it up. Recorded as `Event::TurnedFaceUp`. Nothing if it is not one..
     fn turn_face_up(&mut self, permanent: ObjectId, player: PlayerId);
     /// Turns permanents face down together (CR 708.2a): each stays the object it is, with its counters, what is attached to it and
     /// its controller, and is while face down what `values` (`Query::card_id`) lists, a definition that is `CardDef::face_down`:
