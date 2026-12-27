@@ -1,0 +1,49 @@
+# Traumatic Visions ({3}{U}{U}) counters Bot2's Duress on turn 4. Bot1 holds Mox Ruby back, so Duress has a noncreature card to take.
+# Bot1's five sources on Bot2's turn: two Islands and three moxes (Sapphire makes a blue pip, the others pay generic).
+# Visions resolves first and counters Duress, so Mox Ruby stays in hand. If the counter did nothing, Duress would discard it.
+
+[Bot1 Deck]
+Traumatic Visions
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x3
+Island x10
+
+[Bot2 Deck]
+Swamp
+Duress
+5 Swamp
+10 Swamp
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+? Stack = Duress
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Traumatic Visions.Cast(Duress)
+? Stack = Traumatic Visions; Duress
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot2
+Stack.Count = 0
+Bot1.Graveyard = Traumatic Visions
+Bot2.Graveyard = Duress
+Bot1.Hand.Count = 2
+Bot1.Hand = Island; Mox Ruby
