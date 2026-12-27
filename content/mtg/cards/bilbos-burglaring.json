@@ -1,0 +1,6 @@
+{
+  "name": "Bilbo's Burglaring",
+  "manaCost": "{4}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "For each opponent, gain control of up to one target artifact that player controls."
+}
