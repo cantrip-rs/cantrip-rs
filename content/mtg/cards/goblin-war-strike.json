@@ -1,0 +1,6 @@
+{
+  "name": "Goblin War Strike",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Goblin War Strike deals damage to target player or planeswalker equal to the number of Goblins you control."
+}

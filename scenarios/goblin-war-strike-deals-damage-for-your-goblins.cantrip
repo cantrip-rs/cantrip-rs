@@ -1,0 +1,47 @@
+# Goblin War Strike deals damage equal to the number of Goblins you control: two here. Bot1's Memnite is no Goblin and Bot2's
+# Goblin is not counted (CR 608.2h).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mons's Goblin Raiders
+Mons's Goblin Raiders
+Memnite
+Goblin War Strike
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mons's Goblin Raiders
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin War Strike.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
