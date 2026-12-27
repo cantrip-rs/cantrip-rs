@@ -1,0 +1,67 @@
+# Éomer enters with a +1/+1 counter for each other Human Bot1 controls (two Eager Cadets, not Grizzly Bears
+# nor Bot2's Cadet), making him 4/4; his enters ability makes Bot1 the monarch and deals 4 damage to Bot2.
+
+[Bot1 Deck]
+Éomer, King of Rohan
+Black Lotus
+Black Lotus
+Eager Cadet
+Eager Cadet
+Grizzly Bears
+Mox Pearl
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Eager Cadet
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Eager Cadet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Éomer, King of Rohan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Éomer, King of Rohan.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Éomer, King of Rohan.Power = 4
+Monarch = Bot1
+Bot1.Life = 20
+Bot2.Life = 16
