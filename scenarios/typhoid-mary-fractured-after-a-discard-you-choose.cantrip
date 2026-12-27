@@ -1,0 +1,52 @@
+# Typhoid Mary, Fractured: Bot1 discards one card on turn 3, the cost of Tormenting Voice, so on that turn it chooses
+# the mode, the second: draw a card. On turn 5, without a discard, the mode is random again, a Treasure.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Typhoid Mary, Fractured
+Tormenting Voice
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Typhoid Mary, Fractured.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tormenting Voice.Cast
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 4
+Bot1.Attack(Typhoid Mary, Fractured)
+Bot1.Modes(Draw a card)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Treasure Token = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Typhoid Mary, Fractured)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)

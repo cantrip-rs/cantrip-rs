@@ -1,0 +1,8 @@
+{
+  "name": "Typhoid Mary, Fractured",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Creature — Mutant Villain",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever Typhoid Mary attacks, choose one at random. If you discarded a card this turn, you choose one instead.\n• Mary — Create a Treasure token.\n• Typhoid Mary — Draw a card.\n• Bloody Mary — Each opponent loses 2 life and you gain 2 life."
+}
