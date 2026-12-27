@@ -1,0 +1,43 @@
+# Frenzied Tilling on Darksteel Citadel, an indestructible land Bot2 controls (CR 702.12b): the land stays, and the search still
+# happens. Savannah, a nonbasic land, is refused, and so are two basic lands; Bot1 then finds nothing (CR 701.23b), and the library is
+# shuffled. The five mana are {3}{R}{G} exactly.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Black Lotus
+Frenzied Tilling
+Island x4
+Savannah
+Plains
+Swamp
+Island x9
+
+[Bot2 Deck]
+Darksteel Citadel
+Island x19
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Frenzied Tilling.Cast(Bot2.Battlefield.Darksteel Citadel)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Savannah)
+! Bot1.Search(Plains; Swamp)
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald
+Bot2.Battlefield = Darksteel Citadel
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
