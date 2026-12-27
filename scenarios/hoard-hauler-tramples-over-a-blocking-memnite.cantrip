@@ -1,0 +1,59 @@
+# Hoard Hauler has trample, so a 5/5 crewed attacker blocked by a 1/1 Memnite assigns 1 to it and 4 to the player. Bot1 crews with Plundering
+# Barbarian and Memnite on turn 3. Bot2 casts Mox Sapphire and Memnite on turn 2 and blocks with Memnite. Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Black Lotus x2
+Hoard Hauler
+Plundering Barbarian
+Memnite
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hoard Hauler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plundering Barbarian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pry It Open)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hoard Hauler.Activate(Ability: Crew)
+Bot1.Choose(Plundering Barbarian; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hoard Hauler > Bot2)
+Bot2.Block(Memnite > Bot1.Battlefield.Hoard Hauler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 16
+Bot2.Battlefield.Memnite = (absent)

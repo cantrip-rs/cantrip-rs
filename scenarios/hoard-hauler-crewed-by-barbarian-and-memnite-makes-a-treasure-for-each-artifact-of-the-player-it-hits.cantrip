@@ -1,0 +1,57 @@
+# Hoard Hauler (5/5 trample Vehicle, crew 3): cast turn 1 off a Black Lotus and a Mountain. On turn 3 Plundering Barbarian (2 power) and a
+# Memnite (1 power) crew it, and it hits Bot2, which controls one artifact, a Mox Sapphire cast on turn 2. The Barbarian's "Pry It Open"
+# makes the first Treasure, and the Hauler's trigger makes one Treasure for the Mox, a second. Bot2 goes from 20 to 15.
+
+[Bot1 Deck]
+Black Lotus x2
+Hoard Hauler
+Plundering Barbarian
+Memnite
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hoard Hauler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plundering Barbarian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pry It Open)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hoard Hauler.Activate(Ability: Crew)
+! Bot1.Choose(Plundering Barbarian)
+Bot1.Choose(Plundering Barbarian; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hoard Hauler > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 15
+Bot1.Battlefield.Hoard Hauler.Tapped = true
+Bot1.Battlefield.Treasure Token#2.Tapped = false
