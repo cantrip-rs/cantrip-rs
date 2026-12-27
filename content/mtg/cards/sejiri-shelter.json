@@ -1,0 +1,12 @@
+{
+  "name": "Sejiri Shelter",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Target creature you control gains protection from the color of your choice until end of turn.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Sejiri Glacier",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {W}."
+  }
+}

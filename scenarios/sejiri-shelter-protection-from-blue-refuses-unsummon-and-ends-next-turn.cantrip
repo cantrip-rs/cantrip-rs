@@ -1,0 +1,79 @@
+# Sejiri Shelter ("Target creature you control gains protection from the color of your choice until end of turn", CR 115.1, 702.16a).
+# Bot1 holds the instant and two spare Plains. On Turn 6 (Bot2's turn) Bot1 casts it in Bot2's main phase, targeting its 0/2 Ornithopter,
+# and chooses Blue. Bot2's blue Unsummon is refused on Turn 6. On Turn 8 the protection has ended and
+# Unsummon bounces the Ornithopter.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Plains
+Sejiri Shelter
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sejiri Shelter.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Blue
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = (absent)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 8
+Bot2.Graveyard = Unsummon

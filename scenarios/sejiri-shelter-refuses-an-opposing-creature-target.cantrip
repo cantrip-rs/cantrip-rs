@@ -1,0 +1,41 @@
+# Sejiri Shelter ({1}{W} instant, "Target creature you control gains protection from the color of your choice until end of turn"): on
+# turn 3 Bot2's Memnite is on the battlefield next to Bot1's Ornithopter. Casting the Shelter on the Memnite is refused; cast on the
+# Ornithopter it resolves and Bot1 chooses Black.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Plains
+Sejiri Shelter
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Sejiri Shelter.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Sejiri Shelter.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Black
+
+[Expect]
+Turn = 3

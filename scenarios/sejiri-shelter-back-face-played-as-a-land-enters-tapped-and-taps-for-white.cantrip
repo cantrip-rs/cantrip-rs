@@ -1,0 +1,21 @@
+# Sejiri Shelter is a modal double-faced card (CR 712.3): played as a land it is its back face, Sejiri Glacier. It enters tapped (CR 614.1d)
+# and taps for {W}. Bot1 plays it on turn 1 and it is a land, not the instant: no spell is cast and no target is asked for.
+
+[Bot1 Deck]
+Sejiri Shelter
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sejiri Shelter.Play
+? Bot1.Battlefield.Sejiri Glacier.Tapped = true
+! Bot1.Battlefield.Sejiri Glacier.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sejiri Glacier.Activate
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sejiri Glacier.Types = Land
