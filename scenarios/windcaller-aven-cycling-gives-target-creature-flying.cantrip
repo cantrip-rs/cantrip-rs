@@ -1,0 +1,29 @@
+# Windcaller Aven's cycling ({U}, discard: draw a card) triggers "target creature gains flying until end of turn". Bot1 pays U from a
+# Mox Sapphire, and the only creature on the battlefield, Bot2's Memnite (1/1, no keywords), gains Flying.
+
+[Bot1 Deck]
+Mox Sapphire
+Windcaller Aven
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Windcaller Aven.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Windcaller Aven
+Bot2.Battlefield.Memnite.Keywords = Flying

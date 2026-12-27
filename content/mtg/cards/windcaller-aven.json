@@ -1,0 +1,11 @@
+{
+  "name": "Windcaller Aven",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nCycling {U} ({U}, Discard this card: Draw a card.)\nWhen you cycle this card, target creature gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
