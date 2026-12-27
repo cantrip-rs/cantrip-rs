@@ -1,0 +1,44 @@
+# Reject Imperfection {1}{U}{U}: Bot2's Expansion Algorithm ({X}{U}{U}) cast with X = 2 has mana value 4 on the stack (CR 202.3e), so it
+# is countered and nothing proliferates: Bot1 is asked nothing and its Chalice keeps its one charge counter.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Everflowing Chalice
+Black Lotus
+Reject Imperfection
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Expansion Algorithm
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Expansion Algorithm.Cast(X: 2)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reject Imperfection.Cast(Target: Stack.Expansion Algorithm)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Expansion Algorithm; Black Lotus
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Stack.Count = 0
