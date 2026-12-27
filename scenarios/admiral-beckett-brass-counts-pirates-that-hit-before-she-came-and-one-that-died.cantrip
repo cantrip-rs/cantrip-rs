@@ -1,0 +1,62 @@
+# Changeling Outcast, Universal Automaton and Kitesail Corsair, Pirates all, damage Bot2 before Admiral Beckett Brass is
+# cast, and Shock kills the Automaton before the end step: Bot2 was still dealt combat damage by three Pirates (the
+# ruling), and Bot1 takes Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Changeling Outcast
+Universal Automaton
+Kitesail Corsair
+Island
+Admiral Beckett Brass
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kitesail Corsair.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Kitesail Corsair > Bot2; Changeling Outcast > Bot2; Universal Automaton > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Admiral Beckett Brass.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Universal Automaton)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Universal Automaton = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)

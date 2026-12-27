@@ -1,0 +1,51 @@
+# Admiral Beckett Brass, Changeling Outcast and Universal Automaton (every creature type, so Pirates) each deal combat
+# damage to Bot2: 3 + 2 + 2, the other two with +1/+1. At Bot1's end step a nonland permanent of Bot2 may be taken:
+# Bot2's Island and Bot1's own Mox are no legal targets. The control has no duration (CR 611.2a): it is still there on
+# Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Admiral Beckett Brass
+Changeling Outcast
+Universal Automaton
+Island x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Admiral Beckett Brass.Cast
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Admiral Beckett Brass.Power = 3
+? Bot1.Battlefield.Changeling Outcast.Power = 2
+? Bot1.Battlefield.Changeling Outcast.Toughness = 2
+Bot1.Attack(Admiral Beckett Brass > Bot2; Changeling Outcast > Bot2; Universal Automaton > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+! Bot1.Target(Bot2.Battlefield.Island)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Island.Tapped = false
