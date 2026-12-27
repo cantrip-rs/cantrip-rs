@@ -1,0 +1,48 @@
+# Furnace Reins: "Gain control of target creature until end of turn. Untap that creature. Until end of turn, it gains haste and "Whenever
+# this creature deals combat damage to a player or battle, create a Treasure token."" (CR 611.2a, 613.1b, 702.10, 510.2, 111.10a). Bot1
+# pays {2}{R} on turn 5 with three Mountains and takes Bot2's Llanowar Elves, which Bot2 tapped on turn 4. The Elves is untapped, can
+# attack at once, and its combat damage to Bot2 makes Bot1 a Treasure. On turn 6 control has ended (CR 514.2) and the Elves is back.
+# A land is refused first, with the same mana in the pool that then pays for the legal cast (CR 115.1).
+
+[Bot1 Deck]
+Mountain x3
+Furnace Reins
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Furnace Reins.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Furnace Reins.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T5 Bot1.CombatDamage]
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Furnace Reins
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Battlefield = Mountain; Mountain; Mountain; Treasure Token
+Bot2.Battlefield = Llanowar Elves; Forest; Forest
+Bot2.Life = 19
+Bot1.Life = 20

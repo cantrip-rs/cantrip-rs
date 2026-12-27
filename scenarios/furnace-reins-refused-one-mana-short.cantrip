@@ -1,0 +1,30 @@
+# Furnace Reins costs {2}{R} (CR 601.2h, 601.2f): on turn 3 Bot1 has two Mountains, one short, so the sorcery is refused and stays in
+# hand even though Bot2's Llanowar Elves is a legal target. The Elves stays with Bot2.
+
+[Bot1 Deck]
+Mountain x3
+Furnace Reins
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Furnace Reins.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain
+Bot1.Hand = Mountain; Furnace Reins; Island; Island; Island; Island
+Bot2.Battlefield = Llanowar Elves; Forest
+Bot2.Life = 20
+Bot1.Life = 20
