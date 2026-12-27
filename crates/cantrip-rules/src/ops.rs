@@ -263,7 +263,7 @@ fn being_cast(g: &crate::Game, item: &StackItem) -> bool {
 /// Whether `ability`, of `source` and about `subject`, was triggered by revealing `card`, which stays revealed until the
 /// ability leaves the stack, or isn't put on it the next time a player would receive priority (CR 701.20a). Two kinds are:
 /// miracle's, by revealing its own card (CR 702.94a), and "whenever you reveal a [kind] card this way" beside "reveal the
-/// first card you draw each turn" (`PlayRule::RevealFirstDraw`), an ability of a card with that rule that triggers on the
+/// first card you draw each turn" (`PlayRule::RevealFirstDraw`, or `MayRevealFirstDraw`, "you may"), an ability of a card with that rule that triggers on the
 /// draw and is about the card drawn. No card's triggered ability listens for `Event::Revealed`
 /// (`cantrip-cards/tests/no_reveal_triggers.rs` holds the card table to that). The first that does records what it was
 /// triggered by and is asked of here.
@@ -273,7 +273,7 @@ fn triggered_by_revealing(cards: &CardTable, ability: AbilityRef, source: Object
     }
     subject == Target::Object(card)
         && cards.any_play_rules
-        && cards.get(ability.card).play_rules.iter().any(|rule| matches!(rule, PlayRule::RevealFirstDraw))
+        && cards.get(ability.card).play_rules.iter().any(|rule| matches!(rule, PlayRule::RevealFirstDraw | PlayRule::MayRevealFirstDraw))
         && matches!(cards.ability(ability), AbilityDef::Triggered(t) if t.listens.intersects(EventMask::DREW))
 }
 
@@ -5920,15 +5920,34 @@ fn draw_with_receipt(cx: &mut Cx, player: PlayerId) -> Option<ObjectId> {
 
 /// "Reveal the first card you draw each turn" (CR 121.2, 701.20a, `PlayRule::RevealFirstDraw`): `card`, just drawn, is
 /// revealed as it is drawn if it is the player's first this turn and a permanent of theirs says so - once, however many do.
-/// The history doesn't have this draw yet (`Event::Drew` follows).
+/// "You may reveal" it (`PlayRule::MayRevealFirstDraw`) is asked of the player alone, who has seen the card, once for each
+/// permanent that says so, whether or not the card is revealed already: it may be revealed again (CR 701.20c), and an
+/// ability about revealing it "this way" counts only what its own permanent's rule did (CR 607.2h). Each yes is in the
+/// history as `Event::Revealed` and then as that rule's `Event::Done`. The history doesn't have this draw yet
+/// (`Event::Drew` follows).
 fn reveal_first_draw(cx: &mut Cx, player: PlayerId, card: ObjectId) {
+    static MAY_REVEAL: Question = Question::new("Reveal", "reveal the card you drew?", "", "Reveal it", "Keep it hidden").no_default();
     if cx.s().turn.number == 0 || cx.s().obj(card).zone != Zone::hand(player) {
         return;
     }
-    let mut says = false;
-    crate::permissions::each_play_rule_named(&*cx, cx.cards(), player, |_, _, rule| says |= matches!(rule, PlayRule::RevealFirstDraw));
-    if says && crate::loops::settled_read(cx, |h| h.drawn(player) == 0, |&first| !first) {
+    let (mut says, mut may) = (false, Vec::new());
+    crate::permissions::each_play_rule_named(&*cx, cx.cards(), player, |source, ability, rule| match rule {
+        PlayRule::RevealFirstDraw => says = true,
+        PlayRule::MayRevealFirstDraw => may.push((source, ability)),
+        _ => {}
+    });
+    if (!says && may.is_empty()) || !crate::loops::settled_read(cx, |h| h.drawn(player) == 0, |&first| !first) {
+        return;
+    }
+    if says {
         cx.emit(Event::Revealed { player, card });
+    }
+    for (source, ability) in may {
+        let Ok(answer) = cx.ask_core(player, RequestKind::May { source, purpose: Purpose::Ask(&MAY_REVEAL) }, false) else { return };
+        if answer == Answer::Yes && cx.s().obj(card).zone == Zone::hand(player) {
+            cx.emit(Event::Revealed { player, card });
+            cx.emit(Event::Done { source, ability, player });
+        }
     }
 }
 

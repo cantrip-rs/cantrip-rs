@@ -4753,6 +4753,12 @@ pub enum PlayRule {
     /// `cantrip_mechanics::first_draw_reveal` makes: the card stays revealed until that ability leaves the stack. Rowen and
     /// Primitive Etchings print it.
     RevealFirstDraw,
+    /// "You may reveal the first card you draw each turn as you draw it" (CR 121.2, 701.20a): `RevealFirstDraw` as a choice,
+    /// made of the card once the player has seen it and before anything else happens, by a question put to them alone. Each such
+    /// rule asks for itself, of a card something else has just revealed too (CR 701.20c), and a yes is recorded as its
+    /// `Event::Done`. "Whenever you reveal a [kind] card this way" is `cantrip_mechanics::first_draw_reveal`'s. Inquisitor
+    /// Eisenhorn prints it.
+    MayRevealFirstDraw,
     /// "While voting, you may vote an additional time" (CR 701.38): how many more votes the rule's controller may cast, at the
     /// time of their own (`Game::additional_votes`, read by `cantrip_mechanics::vote`). Several add up. Tivit, Seller of
     /// Secrets prints it.

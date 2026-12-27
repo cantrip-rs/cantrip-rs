@@ -684,7 +684,8 @@ pub enum Event {
     /// chosen" asks of the history, and what "whenever you face a dilemma" triggers on (CR 700.17,
     /// `cantrip_mechanics::history::faced_a_dilemma`).
     ModesChosen { player: PlayerId, source: ObjectId, ability: AbilityRef, modes: u32 },
-    /// The player did what an ability says they may do only once each turn (CR 603.2h: "do this only once each turn").
+    /// The player did what an ability says they may do only once each turn (CR 603.2h: "do this only once each turn"), or
+    /// revealed the first card they drew because `ability`, a `PlayRule::MayRevealFirstDraw`, let them (CR 607.2h).
     Done { source: ObjectId, ability: AbilityRef, player: PlayerId },
     /// An effect ended the turn (CR 725.1) of `player`, the player whose turn it was: recorded as the stack is exiled.
     TurnEnded { player: PlayerId },
