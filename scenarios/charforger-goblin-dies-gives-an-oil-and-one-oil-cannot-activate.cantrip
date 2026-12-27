@@ -1,0 +1,46 @@
+# Charforger: its enters goblin dies to Gut Shot paid with 2 life (Bot1 20 -> 18). Another creature you control went to the graveyard from
+# the battlefield, so Charforger gets one oil counter (CR 700.4, 603.2). With one oil counter, its "Remove three oil counters" ability
+# can't be paid, so it is refused (CR 602.2, 118.3).
+
+[Bot1 Deck]
+Charforger
+Gut Shot
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Charforger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gut Shot.Cast(Bot1.Battlefield.Phyrexian Goblin Token)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Charforger.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Phyrexian Goblin Token = (absent)
+Bot1.Battlefield.Charforger.Counters.Oil = 1
+Bot1.Graveyard = Gut Shot

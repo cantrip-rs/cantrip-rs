@@ -1,0 +1,81 @@
+# Charforger: Arcbound Ravager sacrifices Mox Jet, Mox Ruby and Mox Pearl, three noncreature artifacts, one at a time, so Charforger gets three oil
+# counters (CR 700.4, 603.2). With two it is refused (CR 602.2, 118.3); with three its "Remove three oil counters" ability is paid, and no oil is left.
+# The top card of the library, Memnite, is exiled, and Bot1 casts it from exile this turn (CR 611.2a).
+
+[Bot1 Deck]
+Charforger
+Arcbound Ravager
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Charforger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arcbound Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Arcbound Ravager.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Arcbound Ravager.Activate
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charforger.Counters.Oil = 2
+! Bot1.Battlefield.Charforger.Activate(Cost: short)
+Bot1.Battlefield.Arcbound Ravager.Activate
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charforger.Counters.Oil = 3
+Bot1.Battlefield.Charforger.Activate
+? Bot1.Battlefield.Charforger.Counters.Oil = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Memnite.Power = 1
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Mox Pearl; Mox Ruby; Mox Jet
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Charforger.Counters.Oil = (absent)
+Bot1.Graveyard = Mox Pearl; Mox Ruby; Mox Jet

@@ -1,0 +1,38 @@
+# Charforger ({1}{B}{R}, 2/3): cast with Mox Jet (B), Mox Ruby (R) and Mox Pearl. Its enters trigger makes a 1/1 red Phyrexian Goblin token.
+
+[Bot1 Deck]
+Charforger
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Charforger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Charforger.Power = 2
+Bot1.Battlefield.Charforger.Toughness = 3
+Bot1.Battlefield.Phyrexian Goblin Token.Power = 1
+Bot1.Battlefield.Phyrexian Goblin Token.Toughness = 1
+Bot1.Battlefield.Phyrexian Goblin Token.Colors = Red
+Bot1.Battlefield.Charforger.Counters.Oil = (absent)
