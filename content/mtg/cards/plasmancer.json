@@ -1,0 +1,11 @@
+{
+  "name": "Plasmancer",
+  "manaCost": "{2}{B}{B}",
+  "type": "Artifact Creature — Necron Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nDynastic Advisor — When this creature enters, search your library for a basic Swamp card, reveal it, put it into your hand, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}

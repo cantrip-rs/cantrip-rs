@@ -1,0 +1,47 @@
+# Plasmancer: "Dynastic Advisor — When this creature enters, search your library for a basic Swamp card, reveal it, put it
+# into your hand, then shuffle." Badlands is refused: it is a Swamp, but not basic. Island is refused: it is basic, but no
+# Swamp. Swamp is a basic Swamp card, so it is found. The search is for one card: Swamp and Snow-Covered Swamp together are
+# refused. It is revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plasmancer
+Island
+Island
+Badlands
+Island
+Swamp
+Snow-Covered Swamp
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plasmancer.Cast
+? Bot1.Mana =
+! Bot1.Search(Badlands)
+! Bot1.Search(Island)
+! Bot1.Search(Swamp; Snow-Covered Swamp)
+Bot1.Search(Swamp)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Swamp
+Bot1.Battlefield = Swamp; Mox Jet; Mox Sapphire; Mox Ruby; Plasmancer
+Bot1.Revealed = Swamp
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
