@@ -1,0 +1,64 @@
+# Can't Stay Away {W}{B} takes a creature card with mana value 3 or less from its caster's graveyard: Hill Giant (mana value 4),
+# Entomb and Bot2's Grizzly Bears are refused. Bot1's Grizzly Bears, put there by Entomb, are returned with "If this creature
+# would die, exile it instead", so Lightning Bolt has them exiled and not put into the graveyard (CR 614.1a, 700.4).
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Entomb x2
+Can't Stay Away
+Tome Scour
+Lightning Bolt
+Island x2
+Grizzly Bears
+Hill Giant
+Island x30
+
+[Bot2 Deck]
+Forest x7
+Grizzly Bears x5
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Can't Stay Away.Cast(Bot1.Graveyard.Hill Giant)
+! Bot1.Hand.Can't Stay Away.Cast(Bot1.Graveyard.Entomb)
+! Bot1.Hand.Can't Stay Away.Cast(Bot2.Graveyard.Grizzly Bears)
+Bot1.Hand.Can't Stay Away.Cast(Bot1.Graveyard.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Graveyard = Lightning Bolt; Can't Stay Away; Tome Scour; Entomb; Hill Giant; Entomb
+Bot1.Battlefield.Count = 7
