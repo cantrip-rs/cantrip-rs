@@ -1,0 +1,6 @@
+{
+  "name": "Collective Resistance",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Escalate {G} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Target creature gains hexproof and indestructible until end of turn."
+}

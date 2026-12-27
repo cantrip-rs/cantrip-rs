@@ -1,0 +1,39 @@
+# Collective Resistance with two modes costs {1}{G}{G}: three mana. Bot1 has Mox Emerald and one Forest, both activated, so only two green
+# is available: the escalate payment is short, the cast is refused and cancelled, and Bot2's Memnite survives.
+
+[Bot1 Deck]
+Collective Resistance
+Mox Emerald
+Forest
+Ornithopter
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Collective Resistance.Cast
+Bot1.Modes(1; 3)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
