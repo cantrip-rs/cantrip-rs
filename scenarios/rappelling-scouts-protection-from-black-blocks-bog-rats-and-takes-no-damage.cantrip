@@ -1,0 +1,83 @@
+# Rappelling Scouts ({2}{W}: protection from the color of your choice until end of turn, CR 702.16a, 608.2d). Turn 2 Bot2 casts a 1/1
+# black Bog Rats. Turn 3 Bot1 casts the 1/4 flier with two Plains and two Moxen. On Turn 6 (Bot2's turn) Bot1 pays {2}{W} in Bot2's
+# main phase and chooses Black. Bog Rats attacks, Scouts blocks, and the Rats' 1 damage is prevented
+# because it is black. Scouts' 1 power kills the 1/1 Rats.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Rappelling Scouts
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rappelling Scouts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Rappelling Scouts.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Bot1.Battlefield.Rappelling Scouts.ProtectionFrom = Black
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Bog Rats > Bot1)
+Bot1.Block(Rappelling Scouts > Bog Rats)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Bog Rats
+Bot1.Battlefield.Rappelling Scouts.Damage = 0
+Prevented = 1 Bog Rats > Rappelling Scouts by Rappelling Scouts

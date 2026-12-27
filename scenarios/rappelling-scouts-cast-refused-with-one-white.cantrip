@@ -1,0 +1,30 @@
+# Rappelling Scouts ({2}{W}{W}, 1/4 Flying): on turn 1 Bot1 has four mana (one Plains and three Moxes) but only one white source. The cast
+# needs two white, so it is refused. The refusal is for the {W}{W} part of the cost: with two Plains it would be payable.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Rappelling Scouts
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Rappelling Scouts.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
