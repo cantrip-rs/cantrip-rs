@@ -1,0 +1,56 @@
+# Lord of the Accursed: "Other Zombies you control get +1/+1." and "{1}{B}, {T}: All Zombies gain menace until end of turn."
+# (CR 611.2c): every Zombie there is, Bot2's and the Lord too; a Zombie that arrives afterwards has none, and it ends with
+# the turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lord of the Accursed
+Walking Corpse
+Walking Corpse
+Mox Jet
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Jet
+Walking Corpse
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lord of the Accursed.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse#1.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Walking Corpse.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Battlefield.Walking Corpse.Power = 3
+? Bot2.Battlefield.Walking Corpse.Power = 2
+? Bot1.Battlefield.Lord of the Accursed.Power = 2
+Bot1.Battlefield.Lord of the Accursed.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Keywords = Menace
+? Bot2.Battlefield.Walking Corpse.Keywords = Menace
+? Bot1.Battlefield.Lord of the Accursed.Keywords = Menace
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse#2.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Walking Corpse#1.Keywords = (absent)
+Bot2.Battlefield.Walking Corpse.Keywords = (absent)
