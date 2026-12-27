@@ -1,0 +1,58 @@
+# Sudden Storm ({3}{U}, instant): "Tap up to two target creatures. They don't untap during their controllers' next untap steps.
+# Scry 1." Bot1 pays with Island ({U}), Sol Ring ({C}{C}) and Mox Jet ({B}). Bot2's Memnite and Triton Shorethief are both tapped and
+# still tapped at Bot2's next untap step (turn 4). The top card, Forest, goes to the bottom, so the scry prompt needs an Arrange.
+
+[Bot1 Deck]
+Island
+Island
+Sol Ring
+Mox Jet
+Sudden Storm
+Island
+Island
+Plains
+Forest
+Island x13
+
+[Bot2 Deck]
+Island
+Memnite
+Triton Shorethief
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sudden Storm.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Triton Shorethief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Triton Shorethief.Tapped = true
+Bot1.Graveyard = Sudden Storm
+Bot1.Hand.Count = 4
