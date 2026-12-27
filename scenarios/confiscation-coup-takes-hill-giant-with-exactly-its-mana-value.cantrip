@@ -1,0 +1,75 @@
+# Confiscation Coup: "Choose target artifact or creature. You get {E}{E}{E}{E}, then you may pay an amount of {E} equal to that permanent's mana
+# value. If you do, gain control of it" (CR 107.14, 608.2d, 202.3e). Target: Hill Giant, mana value 4. The Coup gains exactly four energy,
+# so paying the four is an exact match that leaves zero: the Giant changes control, and Bot1's energy is 0.
+
+[Bot1 Deck]
+Confiscation Coup
+Island x26
+
+[Bot2 Deck]
+Hill Giant
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Confiscation Coup.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Energy = 0
+? Bot1.Battlefield.Hill Giant.Power = 3
+
+[Expect]
+Turn = 9
+Bot1.Energy = 0
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant = (absent)

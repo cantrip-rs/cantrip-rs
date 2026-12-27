@@ -1,0 +1,62 @@
+# Confiscation Coup: "you may pay an amount of {E} equal to that permanent's mana value. If you do, gain control of it" (CR 608.2d).
+# Same board as the pay scenario (Grizzly Bears, mana value 2). Bot1 declines the payment: the four counters gained stay,
+# and the Bears stay with Bot2. The Bears are also still on Bot2's battlefield (not Bot1's) at the end.
+
+[Bot1 Deck]
+Confiscation Coup
+Island x26
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Mox Jet
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Confiscation Coup.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Energy = 4
+
+[Expect]
+Bot1.Energy = 4
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears = (absent)

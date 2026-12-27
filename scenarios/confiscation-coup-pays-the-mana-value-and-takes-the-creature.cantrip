@@ -1,0 +1,66 @@
+# Confiscation Coup: "Choose target artifact or creature. You get {E}{E}{E}{E}, then you may pay an amount of {E} equal to that
+# permanent's mana value. If you do, gain control of it" (CR 107.14, 608.2d, 202.3e). Target: Grizzly Bears, mana value 2.
+# Turn 9: five Islands pay {3}{U}{U}; the spell gains four energy, then the controller accepts and pays 2 of them to take the Bears.
+# Energy 4 - 2 = 2 and the Bears are on Bot1's battlefield, gone from Bot2's. A land is not
+# a legal target (CR 115.1).
+
+[Bot1 Deck]
+Confiscation Coup
+Island x26
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Mox Jet
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+! Bot1.Hand.Confiscation Coup.Cast(Bot2.Battlefield.Forest#1)
+Bot1.Hand.Confiscation Coup.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Energy = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears = (absent)
