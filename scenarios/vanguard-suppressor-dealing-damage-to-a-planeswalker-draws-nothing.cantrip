@@ -1,0 +1,44 @@
+# Vanguard Suppressor's Suppressing Fire needs combat damage to a player. On turn 3 it attacks Bot2's Jace Beleren,
+# whose last 3 loyalty go, and Bot1 draws nothing: the only cards that left its library are its turn draws.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Vanguard Suppressor
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vanguard Suppressor.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Library.Count = 10
+Bot1.Attack(Vanguard Suppressor > Jace Beleren)
+[T3 Bot1.Main2]
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Jace Beleren; Black Lotus
+Bot1.Library.Count = 10
+Bot2.Life = 20
