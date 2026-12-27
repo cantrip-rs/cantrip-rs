@@ -1,0 +1,69 @@
+# Rise of the Ants is cast from hand on turn 5 with six mana (Forest, Forest, Island, Mox Emerald, Mox Jet, Mox Ruby); two green Insects, Bot1 to 22.
+# On turn 9 the flashback {6}{G}{G} is paid exactly by four Forests, Island, Mox Emerald, Mox Jet and Mox Ruby (8 mana). No white source is ever on the battlefield.
+# It makes two more green Insects and gains 2 (22 to 24), and Rise of the Ants is exiled.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Rise of the Ants
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Rise of the Ants.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Insect Token#1.Colors = Green
+? Bot1.Battlefield.Insect Token#2.Colors = Green
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Graveyard.Rise of the Ants.Cast(Ability: Flashback)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 24
+? Bot1.Battlefield.Insect Token#3.Colors = Green
+? Bot1.Battlefield.Insect Token#4.Colors = Green
+
+[Expect]
+Exile = Rise of the Ants
+Bot1.Life = 24

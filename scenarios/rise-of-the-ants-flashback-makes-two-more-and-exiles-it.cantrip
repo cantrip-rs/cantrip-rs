@@ -1,0 +1,65 @@
+# Rise of the Ants is cast from hand on turn 5 (two 3/3 Insects; Bot1 to 22). On turn 7 the two Insects attack for 6 (Bot2 to 14).
+# After combat the flashback {6}{G}{G} is paid exactly by four Forests and Mox Emerald, Mox Jet, Mox Ruby and Mox Pearl (8 mana).
+# It makes two more Insects and gains 2 (22 to 24), and Rise of the Ants is exiled.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Rise of the Ants
+Mox Pearl
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Rise of the Ants.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Insect Token#1 > Bot2; Insect Token#2 > Bot2)
+[T7 Bot1.Main2]
+Bot1.Graveyard.Rise of the Ants.Cast(Ability: Flashback)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 24
+
+[Expect]
+Exile = Rise of the Ants
+Bot2.Life = 14
+Bot1.Life = 24

@@ -1,0 +1,56 @@
+# Rise of the Ants: "Create two 3/3 green Insect creature tokens. You gain 2 life." Cast from hand on turn 5 for {4}{G}{G}, paid
+# exactly by three Forests, Mox Emerald, Mox Jet and Mox Ruby. Bot1 gains 2 (20 to 22). On turn 7 the two Insects (3 power each)
+# attack an empty Bot2 board, so Bot2 drops from 20 to 14.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Rise of the Ants
+Mox Pearl
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Rise of the Ants.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 22
+? Bot1.Battlefield.Insect Token#1.Power = 3
+? Bot1.Battlefield.Insect Token#2.Toughness = 3
+? Bot1.Battlefield.Insect Token#3 = (absent)
+? Bot1.Battlefield.Insect Token#1.Colors = Green
+? Bot1.Battlefield.Insect Token#2.Colors = Green
+[T7 Bot1.Main1]
+Bot1.Attack(Insect Token#1 > Bot2; Insect Token#2 > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 22
