@@ -1,0 +1,35 @@
+# Swell of Courage's "Reinforce X—{X}{W}{W}" (CR 702.77a) with X = 1 from hand: the card is discarded and Bot1's Mosquito Guard gets
+# one +1/+1 counter (1/1 becomes 2/2). First, with one untapped Plains (one mana) the activation is refused: {1}{W}{W} needs three. Then
+# Black Lotus's three white pay exactly three, and the pool is empty afterwards. The Swell goes to the graveyard, and its +2/+2
+# does not happen (Mosquito Guard is 2/2, not 4/4).
+[Bot1 Deck]
+Plains
+Plains
+Mosquito Guard
+Black Lotus
+Swell of Courage
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mosquito Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Swell of Courage.Activate(Bot1.Battlefield.Mosquito Guard; X: 1; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swell of Courage.Activate(Bot1.Battlefield.Mosquito Guard; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Mosquito Guard.Power = 2
+Bot1.Battlefield.Mosquito Guard.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Swell of Courage = (absent)
+Bot1.Mana =
