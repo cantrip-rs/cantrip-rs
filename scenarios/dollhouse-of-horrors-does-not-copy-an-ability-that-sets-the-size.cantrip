@@ -1,0 +1,36 @@
+# Tarmogoyf's own ability defines its power and toughness, and the copy with a set size doesn't have it (CR 707.9d): with artifact,
+# creature and sorcery cards in the graveyards the token is a 0/0 with +1/+1 for itself.
+
+[Variant]
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x3
+Dollhouse of Horrors
+Buried Alive
+Memnite
+Island
+Tarmogoyf
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Tarmogoyf; Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dollhouse of Horrors.Cast
+Bot1.Battlefield.Dollhouse of Horrors.Activate
+Bot1.Choose(Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tarmogoyf.Power = 1
+? Bot1.Battlefield.Tarmogoyf.Toughness = 1
+? Bot1.Battlefield.Tarmogoyf.Subtypes = Construct; Lhurgoyf

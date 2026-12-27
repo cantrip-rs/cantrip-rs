@@ -1,0 +1,47 @@
+# Artificial Evolution changes Dollhouse of Horrors' text, Construct to Bear (CR 612.2): Hill Giant's token is a Bear, not a Construct.
+# Memnite, a Construct, is there from the start.
+
+[Variant]
+Bot1: hand 9; maximum 14
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Dollhouse of Horrors
+Buried Alive
+Memnite
+Artificial Evolution
+Mox Jet
+Hill Giant
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Hill Giant; Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dollhouse of Horrors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Dollhouse of Horrors)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+Bot1.Modes(Bear)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dollhouse of Horrors.Activate
+Bot1.Choose(Hill Giant)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Subtypes = Bear; Giant
