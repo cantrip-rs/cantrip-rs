@@ -1,0 +1,6 @@
+{
+  "name": "Temporary Insanity",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Untap target creature with power less than the number of cards in your graveyard and gain control of it until end of turn. That creature gains haste until end of turn."
+}

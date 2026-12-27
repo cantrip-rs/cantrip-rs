@@ -1,0 +1,53 @@
+# Temporary Insanity: the target must have power less than the cards in your graveyard (CR 115.1, 608.2b). On turn 7 Bot1 has four
+# Mountains for the {3}{R} cost but only one card in its graveyard, and Bot2's Llanowar Elves has power 1, which is not less than 1,
+# so the spell is not offered for the Elves and stays in hand.
+
+[Bot1 Deck]
+Mountain x4
+Ancestors' Aid
+Temporary Insanity
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Temporary Insanity.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Ancestors' Aid
+? Bot1.Hand = Island; Island; Island; Island; Temporary Insanity
+? Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Treasure Token
+? Bot2.Battlefield = Llanowar Elves; Forest
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Ancestors' Aid
+Bot1.Hand = Island; Island; Island; Island; Temporary Insanity
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Treasure Token
+Bot2.Battlefield = Llanowar Elves; Forest
+Bot2.Life = 20
+Bot1.Life = 20
