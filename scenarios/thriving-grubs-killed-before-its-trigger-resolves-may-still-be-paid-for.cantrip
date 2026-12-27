@@ -1,0 +1,46 @@
+# Thriving Grubs (2/1) attacks with two energy, and Bot2 kills it with Lightning Bolt while its trigger is on the stack. The trigger
+# still resolves without it (CR 113.7a) and the payment is still offered, as paying {E}{E} is possible (CR 118.3, 118.12): Bot1 pays,
+# the energy is spent, and no counter goes on the card in the graveyard (CR 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Thriving Grubs
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thriving Grubs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thriving Grubs)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Thriving Grubs)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Energy = 0
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Thriving Grubs; Black Lotus
