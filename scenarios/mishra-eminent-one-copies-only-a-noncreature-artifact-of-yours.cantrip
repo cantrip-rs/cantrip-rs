@@ -1,0 +1,58 @@
+# Refused as targets: Memnite (a creature), Bot2's Sol Ring and Bot1's Glorious Anthem (no artifact). Darksteel Citadel is accepted: the
+# Warform is a land too, and keeps indestructible.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Mishra, Eminent One
+Memnite
+Glorious Anthem
+Darksteel Citadel
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Sol Ring
+Island x5
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Darksteel Citadel.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Mishra, Eminent One.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Memnite)
+! Bot1.Target(Bot2.Battlefield.Sol Ring)
+! Bot1.Target(Glorious Anthem)
+Bot1.Target(Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mishra's Warform.Types = Artifact; Land; Creature
+Bot1.Battlefield.Mishra's Warform.Subtypes = Construct
+Bot1.Battlefield.Mishra's Warform.Keywords = Haste; Indestructible
+Bot1.Battlefield.Mishra's Warform.Power = 5
