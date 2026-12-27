@@ -1,0 +1,46 @@
+# Dynacharge, plain cast: the +2/+0 holds for the rest of Turn 3 and is gone on Turn 4 (CR 611.2a): Raging Goblin is 3/1 after
+# the spell resolves, and 1/1 again when Bot2's turn 4 begins. Llanowar Elves stays 1/1 throughout.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Raging Goblin
+Dynacharge
+Goblin Piker
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dynacharge.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Raging Goblin.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Power = 1
