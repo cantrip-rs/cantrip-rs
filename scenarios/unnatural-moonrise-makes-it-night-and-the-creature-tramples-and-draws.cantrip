@@ -1,0 +1,75 @@
+# Unnatural Moonrise {R}{G}: it becomes night (CR 732.1), and Bot1's Grizzly Bears are 3/2 with trample until end of turn.
+# Unblocked they deal 3 to Bot2, and Bot1 draws a card. On turn 5 the flashback {2}{R}{G} does it again: blocked by Memnite the
+# Bears trample over for 2, and Bot1 draws again. Memnite's own damage is dealt too. After that turn the Bears are 2/2 with
+# neither ability.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Grizzly Bears
+Unnatural Moonrise
+Island x30
+
+[Bot2 Deck]
+Memnite
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? DayNight = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Unnatural Moonrise.Cast(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? DayNight = Night
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+? Bot1.Hand.Count = 9
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Hand.Count = 10
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Graveyard.Unnatural Moonrise.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+Bot1.AssignDamage(Grizzly Bears > Memnite: 1; Grizzly Bears > Bot2: 2)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Hand.Count = 12
+[T6 Bot2.Main1]
+
+[Expect]
+Exile = Unnatural Moonrise
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Graveyard = Memnite
