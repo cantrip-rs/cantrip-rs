@@ -1,0 +1,49 @@
+# Ritual of the Machine: "As an additional cost to cast this spell, sacrifice a creature. Gain control of target nonartifact,
+# nonblack creature." (CR 118.8, 701.21a, 613.1b). On turn 5 Bot1 pays {2}{B}{B} with Mox Jet and three Swamps, sacrifices its
+# Hired Hexblade (its only creature, so nothing to choose), and takes Bot2's green Llanowar Elves. No duration is printed, so the
+# Elves stays under Bot1's control after the turn ends.
+
+[Bot1 Deck]
+Mox Jet
+Swamp x4
+Hired Hexblade
+Ritual of the Machine
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hired Hexblade.Cast()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ritual of the Machine.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Graveyard = Ritual of the Machine; Hired Hexblade
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Ritual of the Machine; Hired Hexblade
+Bot1.Battlefield = Mox Jet; Swamp; Swamp; Swamp; Llanowar Elves
+Bot2.Battlefield = Forest
+Bot2.Life = 20
+Bot1.Life = 20
