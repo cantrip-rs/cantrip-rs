@@ -1,0 +1,36 @@
+# Blinding Drone: "Tap target creature" (CR 115.1). On turn 3 Bot1 has the {C} from Wastes and an untapped Drone. Bot2's
+# Forest, a land, is refused as the target, and Bot1's own Memnite is a legal one and is tapped.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Blinding Drone
+Wastes
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blinding Drone.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+! Bot1.Battlefield.Blinding Drone.Activate(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Blinding Drone.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Blinding Drone.Tapped = true
