@@ -1,0 +1,81 @@
+# Taste of Death ({4}{B}{B}): Bot1 has exactly three creatures (three Ornithopters), so all three go. Bot2 has four Ornithopters and
+# chooses three to sacrifice, keeping one. Bot1 makes three Foods. (A count of four would empty Bot2's battlefield.)
+
+[Bot1 Deck]
+Taste of Death
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Swamp x2
+Plains
+Forest x2
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Taste of Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter; Ornithopter; Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Food Token; Food Token; Food Token; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Swamp; Swamp
+Bot2.Battlefield = Ornithopter

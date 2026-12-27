@@ -1,0 +1,71 @@
+# Taste of Death ({4}{B}{B}): each player sacrifices three creatures of their choice, and Bot1 makes three Foods. Bot1 has exactly three
+# creatures (three Ornithopters), so all three go; the Expect checks Bot1's side (Bot2's lone Ornithopter is not asserted).
+
+[Bot1 Deck]
+Taste of Death
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Swamp x2
+Plains
+Forest x2
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Taste of Death.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Food Token; Food Token; Food Token; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Swamp; Swamp
