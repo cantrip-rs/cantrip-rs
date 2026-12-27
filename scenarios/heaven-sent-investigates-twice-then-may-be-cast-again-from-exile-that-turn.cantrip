@@ -1,0 +1,60 @@
+# Heaven Sent. I and II: Bot1 investigates. III: 1 damage to Bot2, who has 2 life left, and 1 on turn 9: the Saga is exiled, and Bot1 may cast it this turn. It pays
+# {U}{R} and the Saga starts over with a third Clue. When it is exiled again on turn 9 Bot1 leaves it: on turn 11 it may not be cast any more.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Heaven Sent
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot2: 3
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Heaven Sent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Heaven Sent; Clue Token
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Heaven Sent; Clue Token; Clue Token
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 2
+? Exile = Heaven Sent
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Exile.Heaven Sent.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Heaven Sent; Clue Token; Clue Token; Clue Token
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 1
+? Exile = Heaven Sent
+[T11 Bot1.Main1]
+! Bot1.Exile.Heaven Sent.Cast
+
+[Expect]
+Turn = 11
+Exile = Heaven Sent

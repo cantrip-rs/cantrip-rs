@@ -1,0 +1,60 @@
+# Heaven Sent is destroyed by Bot2's Disenchant with chapter III on the stack. The chapter still deals its damage; the card in the graveyard is
+# a new object (CR 400.7), so it isn't exiled and Bot1 may not cast it.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Heaven Sent
+Forest x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Heaven Sent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Heaven Sent)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+! Bot1.Graveyard.Heaven Sent.Cast
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Exile =
+Bot1.Graveyard = Heaven Sent
+Bot1.Battlefield = Gleemox; Gleemox; Clue Token; Clue Token

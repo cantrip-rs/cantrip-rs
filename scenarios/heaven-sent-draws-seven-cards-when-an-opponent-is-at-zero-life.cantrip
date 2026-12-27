@@ -1,0 +1,47 @@
+# Heaven Sent, chapter III, with three players: 1 damage to each opponent, Bot2 to 19 and Bot3 to 0. Bot3 is still in the game as the Saga looks (state-based
+# actions wait), so Bot1 draws seven cards; the Saga isn't exiled and is put into the graveyard after its last chapter.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Heaven Sent
+Forest x30
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Life]
+Bot3: 1
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Heaven Sent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 19
+Bot1.Hand.Count = 14
+Bot1.Graveyard = Heaven Sent
+Exile =
