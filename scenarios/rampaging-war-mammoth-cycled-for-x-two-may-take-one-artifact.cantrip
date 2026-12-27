@@ -1,0 +1,42 @@
+# "Up to X": with X = 2 paid, Bot1 names only Bot2's Memnite, an artifact creature, and Bot2's Sol Ring is left alone.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Ruby
+Mox Jet
+Rampaging War Mammoth
+Island x20
+
+[Bot2 Deck]
+Island
+Sol Ring
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rampaging War Mammoth.Activate(Ability: Cycling; X: 2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Island; Sol Ring
+Bot1.Battlefield = Island; Mox Ruby; Mox Jet
