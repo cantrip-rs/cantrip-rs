@@ -1,0 +1,8 @@
+{
+  "name": "Pack Leader",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Dogs you control get +1/+1.\nWhenever this creature attacks, prevent all combat damage that would be dealt this turn to Dogs you control."
+}

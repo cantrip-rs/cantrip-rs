@@ -1,0 +1,61 @@
+# Pack Leader's prevention is of damage to whatever is a Dog you control as the damage would be dealt (CR 611.2c: it changes no
+# object's characteristics or controller): with the attack trigger resolved, Mirror Entity makes the attacking Grizzly Bears a Dog.
+# Bot2's Alpine Watchdog blocks it: the Bears (2/2, 3/3 with the Leader) take no damage, and the Watchdog, a Dog of Bot2's, dies.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Pack Leader
+Mirror Entity
+Grizzly Bears
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Alpine Watchdog
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mirror Entity.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pack Leader.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Alpine Watchdog.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Attack(Pack Leader > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mirror Entity.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Alpine Watchdog > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Alpine Watchdog = (absent)
+Bot2.Life = 18

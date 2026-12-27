@@ -1,0 +1,73 @@
+# Pack Leader: "Other Dogs you control get +1/+1. Whenever this creature attacks, prevent all combat damage that would be
+# dealt this turn to Dogs you control." With the attack trigger resolved, Bot2 bolts the Leader (ruling 2020-06-23: the
+# prevention goes on). The Watchdog and the Bears attack into two Trained Armodons: the Watchdog, now 2/2, takes nothing,
+# the Bears die, and a bolt after combat still kills the Watchdog, since only combat damage is prevented.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Pack Leader
+Alpine Watchdog
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Trained Armodon
+Trained Armodon
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pack Leader.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alpine Watchdog.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Alpine Watchdog.Power = 3
+? Bot1.Battlefield.Alpine Watchdog.Toughness = 3
+? Bot1.Battlefield.Pack Leader.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pack Leader > Bot2; Alpine Watchdog > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pack Leader)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pack Leader = (absent)
+Bot2.Block(Trained Armodon#1 > Alpine Watchdog; Trained Armodon#2 > Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Alpine Watchdog.Damage = 0
+? Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Alpine Watchdog)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Alpine Watchdog = (absent)
