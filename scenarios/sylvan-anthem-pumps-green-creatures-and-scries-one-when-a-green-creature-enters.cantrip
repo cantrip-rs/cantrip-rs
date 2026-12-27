@@ -1,0 +1,48 @@
+# Sylvan Anthem: "Green creatures you control get +1/+1. Whenever a green creature you control enters, scry 1." Turn 1 Bot1 plays
+# Forest and casts Llanowar Elves. Turn 3 Bot1 plays a second Forest, casts Sylvan Anthem with {G}{G} from the two Forests, and a
+# second Llanowar Elves (paid with the Elves' mana) enters green after it: both Elves are 2/2 and the entering Elves scries one.
+# Turn 3's draw is the Island on card 8, so the scry sees the Forest on card 9 and bottoms it.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Sylvan Anthem
+Forest
+Llanowar Elves
+Memnite
+Island
+Island
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Sylvan Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+
+[Expect]
+Bot1.Battlefield.Sylvan Anthem.Types = Enchantment
+Bot1.Battlefield.Llanowar Elves#1.Power = 2
+Bot1.Battlefield.Llanowar Elves#1.Toughness = 2
+Bot1.Battlefield.Llanowar Elves#2.Power = 2
+Bot1.Battlefield.Llanowar Elves#2.Toughness = 2

@@ -1,0 +1,43 @@
+# Sleight of Mind changes "green" to "red" in Sylvan Anthem (CR 612.1), in both abilities: Kobolds of Kher Keep (red, 0/1) is 1/2 and sets off the
+# scry; Llanowar Elves is 1/1 and doesn't.
+[Variant]
+Bot1: hand 7; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Sylvan Anthem
+Sleight of Mind
+Kobolds of Kher Keep
+Llanowar Elves
+Forest
+Swamp
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sylvan Anthem.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Sylvan Anthem; Spend: U)
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+Bot1.Hand.Kobolds of Kher Keep.Cast
+Bot1.Arrange( | Forest)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Kobolds of Kher Keep.Power = 1
+Bot1.Battlefield.Kobolds of Kher Keep.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Library.Top = Swamp
