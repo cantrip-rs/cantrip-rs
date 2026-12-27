@@ -1,0 +1,44 @@
+# Bill Ferny, Bree Swindler {1}{U}: "Whenever Bill Ferny becomes blocked" triggers once, however many creatures block it
+# (CR 509.3c), here two. Without a Horse the other mode has no target and can't be chosen (CR 603.3c), so Bot1 creates a
+# Treasure without being asked. {W}{R} doesn't cast Bill Ferny.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Bill Ferny, Bree Swindler
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Armored Warhorse
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Bill Ferny, Bree Swindler.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bill Ferny, Bree Swindler.Cast(Spend: R)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bill Ferny, Bree Swindler)
+Bot2.Block(Ornithopter > Bill Ferny, Bree Swindler; Phyrexian Walker > Bill Ferny, Bree Swindler)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Bill Ferny, Bree Swindler.Power = 2
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
