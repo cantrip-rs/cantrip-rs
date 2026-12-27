@@ -1,0 +1,54 @@
+# Marut {8} 7/7 trample: paid with {C}{C}{C}{C}{C}{C} from three Mana Crypts and the mana of two Treasures (CR 106.3,
+# 601.2h), it creates two Treasures, one for each mana from a Treasure, not one for each mana spent. The Lotus's {R} is
+# left over.
+
+[Bot1 Deck]
+Mana Crypt
+Mana Crypt
+Mana Crypt
+Black Lotus
+Strike It Rich
+Strike It Rich
+Marut
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Marut.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Strike It Rich#1.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Treasure Token#1.Tapped = false
+? Bot1.Battlefield.Treasure Token#2.Tapped = false
+? Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Battlefield.Mana Crypt#3.Activate
+Bot1.Battlefield.Treasure Token#1.Activate(Color: White)
+Bot1.Battlefield.Treasure Token.Activate(Color: Blue)
+Bot1.Hand.Marut.Cast(Spend: W Treasure, U Treasure)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Marut.Keywords = Trample
+Bot1.Battlefield.Marut.Power = 7
+Bot1.Battlefield.Marut.Toughness = 7
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)

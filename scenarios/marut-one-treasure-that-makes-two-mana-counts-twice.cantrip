@@ -1,0 +1,49 @@
+# Marut: it counts mana, not Treasures. Goldspan Dragon gives Bot1's Treasures "Add two mana of any one color", so the
+# one Treasure from its attack makes two of the eight mana (CR 106.3), and Marut creates two Treasures.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Goldspan Dragon
+Mana Crypt
+Mana Crypt
+Mana Crypt
+Marut
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goldspan Dragon.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goldspan Dragon)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Battlefield.Mana Crypt#3.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Blue; Ability: two mana)
+? Bot1.Mana = {U}{U}{C}{C}{C}{C}{C}{C}
+Bot1.Hand.Marut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
