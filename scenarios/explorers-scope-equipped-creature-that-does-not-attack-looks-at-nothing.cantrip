@@ -1,0 +1,46 @@
+# Explorer's Scope {1}, Equip {1}: Memnite is equipped on turn 3 and does not attack. "Whenever equipped creature attacks" does not
+# trigger, so nothing is looked at: the Island stays on top of the library and nothing enters the battlefield.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Memnite
+Explorer's Scope
+Plains
+Plains
+Plains
+Plains
+Island
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Explorer's Scope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Explorer's Scope.Activate(Ability: Equip; Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Explorer's Scope.AttachedTo = Memnite
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Island = (absent)
+Bot1.Library.Top = Island
+Bot1.Battlefield.Explorer's Scope.AttachedTo = Memnite
