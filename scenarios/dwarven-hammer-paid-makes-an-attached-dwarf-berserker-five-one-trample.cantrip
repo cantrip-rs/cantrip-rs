@@ -1,0 +1,50 @@
+# Dwarven Hammer: Bot1 casts it with three of five Moxen, then pays {2} with the two left in the pool when the enters trigger
+# resolves (CR 603.1, 118.1). The 2/1 Dwarf Berserker token is made and the Hammer attaches to it: +3/+0 and trample, so 5/1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Dwarven Hammer
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dwarven Hammer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dwarf Berserker Token.Token = true
+Bot1.Battlefield.Dwarf Berserker Token.Power = 5
+Bot1.Battlefield.Dwarf Berserker Token.Toughness = 1
+Bot1.Battlefield.Dwarf Berserker Token.Colors = Red
+Bot1.Battlefield.Dwarf Berserker Token.Subtypes = Berserker; Dwarf
+Bot1.Battlefield.Dwarf Berserker Token.Keywords = Trample
+Bot1.Battlefield.Dwarven Hammer.AttachedTo = Dwarf Berserker Token
