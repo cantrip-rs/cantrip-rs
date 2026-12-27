@@ -1,0 +1,36 @@
+# Baru's grandeur creates an X/X Wurm, X being the number of lands Bot1 controls as the ability resolves (CR 608.2h):
+# with one Island the Wurm is 1/1, and it is still 1/1 when Bot1 has a second land on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Baru, Fist of Krosa x2
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Baru, Fist of Krosa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Baru, Fist of Krosa.Activate(Ability: Grandeur)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wurm Token.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Island#2.Tapped = false
+Bot1.Battlefield.Wurm Token.Power = 1
+Bot1.Battlefield.Wurm Token.Toughness = 1

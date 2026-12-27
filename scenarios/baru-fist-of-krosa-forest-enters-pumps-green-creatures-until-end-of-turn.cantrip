@@ -1,0 +1,56 @@
+# Baru, Fist of Krosa: "Whenever a Forest enters, green creatures you control get +1/+1 and gain trample until end of turn." Turn 1 Black
+# Lotus and a Forest; Ornithopter (colorless 0/2) is cast too. Turn 3 Black Lotus (GGG) plus two Forests pay for Baru. On turn 4 Bot2
+# plays a Forest: Baru's trigger, controlled by Bot1, pumps Bot1's green creatures, so Baru is 5/5 and the colorless Ornithopter stays
+# 0/2. The pump ends at cleanup of turn 4 (Baru is 4/4 on turn 5), and Bot1's own Forest on turn 5 pumps Baru again.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Baru, Fist of Krosa
+Forest
+Forest
+Forest
+Forest
+Island x13
+
+[Bot2 Deck]
+Forest x7
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Baru, Fist of Krosa.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Baru, Fist of Krosa.Power = 5
+? Bot1.Battlefield.Baru, Fist of Krosa.Toughness = 5
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Baru, Fist of Krosa.Power = 4
+? Bot1.Battlefield.Baru, Fist of Krosa.Toughness = 4
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baru, Fist of Krosa.Power = 5
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Baru, Fist of Krosa.Power = 5
+Bot1.Battlefield.Baru, Fist of Krosa.Toughness = 5
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
