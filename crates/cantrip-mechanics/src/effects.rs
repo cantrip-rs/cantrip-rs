@@ -4010,6 +4010,24 @@ pub fn damage_target_exile_if_it_would_die<const N: u32>(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "[Source] deals `n` damage to any target. If a creature dealt damage this way would die this turn, exile it instead." The replacement is
+/// the spell's own effect (CR 611.2c, 614.1a) on the permanent actually dealt damage by it (CR 120.3): none when the damage was prevented
+/// or `n` is 0, and the one a redirection sent it to (CR 614.9). The recipient must be a creature when it would die, even if it was a
+/// planeswalker when damaged. The card lists `replacements::CREATURE_EXILED_INSTEAD_OF_DYING` first among its `granted_replacements`.
+/// Demonfire (X) and Touch of the Void (3) print it.
+pub fn damage_any_target_exile_a_creature_that_would_die(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    let before = g.history().head() as usize;
+    crate::damage_target(g, item, 0, n);
+    let dealt = crate::history::permanents_dealt_damage_by(g.history(), item.object, before);
+    g.end_sentence();
+    instruction(g, |g| {
+        for creature in dealt {
+            crate::replacements::exile_if_it_would_die(g, item, 0, creature);
+        }
+    });
+    Ok(())
+}
+
 /// "[Source] deals `A` damage to any target and `B` damage to any other target" (CR 120.3, 608.2b): the first two targets are dealt
 /// their amounts together, each only if it is still legal as the spell resolves. Which targets are allowed is the card's own.
 /// Arc Trail and Boulder Dash (2 and 1) and Explosive Welcome (5 and 3) print it.
