@@ -1,0 +1,44 @@
+# Two Faerie Artisans, and later Parallel Lives. Bot2's Memnite makes one token with each, and neither exiles the other's (the card's
+# ruling). With Parallel Lives each makes two copies of Ornithopter together and exiles only its Memnite.
+
+[Variant]
+Bot2: hand 2; maximum 7
+Bot1: hand 8; maximum 13
+
+[Bot1 Deck]
+Black Lotus x5
+Faerie Artisans x2
+Parallel Lives
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Faerie Artisans.Cast
+Bot1.Hand.Faerie Artisans.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Memnite#2.ManaValue = 0
+? Bot1.Battlefield.Memnite#3 = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Parallel Lives.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Ornithopter#4.ManaValue = 0
+? Bot1.Battlefield.Ornithopter#5 = (absent)
