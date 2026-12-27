@@ -1,0 +1,78 @@
+# Bag of Devouring exiles a card it finds in the graveyard only: with Rest in Peace on the battlefield the sacrificed Ornithopter is
+# exiled by that instead, so it is no card exiled with the Bag (ruling 2021-07-23). On turn 5 the roll of 10 can return the Memnite
+# sacrificed before Rest in Peace came, and not the Ornithopter.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 5
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Bag of Devouring
+Rest in Peace
+Ornithopter
+Memnite
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bag of Devouring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bag of Devouring.Activate(Ability: #2)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Exile = Memnite
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bag of Devouring.Activate(Ability: #2)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bag of Devouring.Activate(Ability: #3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d10: 10
+Exile = Ornithopter; Bag of Devouring

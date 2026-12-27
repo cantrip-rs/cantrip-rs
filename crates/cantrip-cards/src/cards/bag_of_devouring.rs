@@ -14,11 +14,11 @@ fn you_sacrifice_another_nontoken_artifact_or_creature(q: &dyn Query, me: &Asker
     }
 }
 
-/// "Exile it" (CR 400.7e, 607.2a): the sacrificed card, found where its move put it (it is in its owner's graveyard), is exiled
-/// with this artifact. Nothing is exiled if the card is no longer there.
+/// "Exile it" (CR 400.7e, 607.2a): the sacrificed card, found in its owner's graveyard, is exiled with this artifact. A card that
+/// is anywhere else - exiled instead by Rest in Peace, say - is not exiled with it (ruling 2021-07-23).
 fn exile_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(card) = item.subject else { return Ok(()) };
-    let cards = g.found_all_after_move(card);
+    let cards: Vec<ObjectId> = g.found_all_after_move(card).into_iter().filter(|&c| g.obj(c).zone.is(ZoneKind::Graveyard)).collect();
     g.exile_with(&cards, g.linked(item), false);
     Ok(())
 }
