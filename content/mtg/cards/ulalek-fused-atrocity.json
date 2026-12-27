@@ -1,0 +1,8 @@
+{
+  "name": "Ulalek, Fused Atrocity",
+  "manaCost": "{C/W}{C/U}{C/B}{C/R}{C/G}",
+  "type": "Legendary Creature — Eldrazi",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Devoid (This card has no color.)\nWhenever you cast an Eldrazi spell, you may pay {C}{C}. If you do, copy all spells you control, then copy all other activated and triggered abilities you control. You may choose new targets for the copies. (Mana abilities can't be copied.)"
+}

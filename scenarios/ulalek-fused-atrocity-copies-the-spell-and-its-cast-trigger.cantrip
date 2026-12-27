@@ -1,0 +1,68 @@
+# Bot1 casts Petrifying Meddler, whose cast trigger targets Memnite, and pays {C}{C} for Ulalek's: the Meddler is copied
+# and becomes a token, and its trigger is copied with the new target Ornithopter. The copies aren't cast and trigger
+# nothing (CR 707.10, 707.10c).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mana Crypt
+Ulalek, Fused Atrocity
+Petrifying Meddler
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulalek, Fused Atrocity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Petrifying Meddler.Cast
+Bot1.Triggers(Petrifying Meddler; Ulalek, Fused Atrocity)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.PayCost
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Petrifying Meddler; Petrifying Meddler; Ulalek, Fused Atrocity
+Bot2.Battlefield.Memnite.Counters.Stun = 1
+Bot2.Battlefield.Ornithopter.Counters.Stun = 1
+Stack.Count = 0
