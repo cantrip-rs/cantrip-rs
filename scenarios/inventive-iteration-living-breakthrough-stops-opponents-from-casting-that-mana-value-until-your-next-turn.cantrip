@@ -1,0 +1,119 @@
+# Living Breakthrough, three players. Bot1 casts Fireball with X = 1, mana value 2 (CR 202.3e). Until the trigger
+# resolves an opponent may cast a spell of that mana value, and that spell still resolves; then neither opponent may
+# cast Lightning Strike, on Bot1's turn or their own, while Shock, of mana value 1, and Bot1's own Lightning Strike
+# are free. As Bot1's next turn begins it is over.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Inventive Iteration
+Mox Ruby
+Fireball
+Lightning Strike
+Memnite
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Lightning Strike
+Lightning Strike
+Shock
+Island
+Island x12
+
+[Bot3 Deck]
+Mox Ruby
+Mountain
+Lightning Strike
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Inventive Iteration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Mox Ruby.Cast
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Living Breakthrough.Transformed = true
+[T10 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+? Stack = Living Breakthrough; Fireball
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Strike.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack = Fireball
+Bot1.Pass
+! Bot2.Hand.Lightning Strike.Cast(Bot1)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 15
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 16
+[T11 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Strike.Cast(Bot1)
+[T12 Bot3.Main1]
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Mountain.Activate
+! Bot3.Hand.Lightning Strike.Cast(Bot1)
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Strike.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 12
