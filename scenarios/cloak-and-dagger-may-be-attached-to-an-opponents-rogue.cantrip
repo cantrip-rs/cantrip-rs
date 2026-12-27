@@ -1,0 +1,38 @@
+# "Whenever a Rogue creature enters" is any player's Rogue, and attaching it this way needs no target and no creature you
+# control. Bot2 casts Ali Baba (a Human Rogue, 1/1); Bot1 is offered the attach and accepts, and Bot2's Ali Baba is 3/1 with
+# shroud.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Cloak and Dagger
+Plains x17
+
+[Bot2 Deck]
+Mox Ruby
+Ali Baba
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cloak and Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ali Baba.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Cloak and Dagger.AttachedTo = Ali Baba
+Bot2.Battlefield.Ali Baba.Power = 3
+Bot2.Battlefield.Ali Baba.Keywords = Shroud

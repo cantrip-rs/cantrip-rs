@@ -1,0 +1,6 @@
+{
+  "name": "Cloak and Dagger",
+  "manaCost": "{2}",
+  "type": "Kindred Artifact — Rogue Equipment",
+  "oracleText": "Equipped creature gets +2/+0 and has shroud. (It can't be the target of spells or abilities.)\nWhenever a Rogue creature enters, you may attach this Equipment to it.\nEquip {3}"
+}

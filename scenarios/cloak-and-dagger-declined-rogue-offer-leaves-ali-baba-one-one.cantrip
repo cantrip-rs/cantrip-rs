@@ -1,0 +1,40 @@
+# The same Ali Baba entry as the attach scenario, but Bot1 declines the "you may attach" offer: Cloak and Dagger stays unattached
+# and Ali Baba keeps its printed 1/1 with no keywords.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Cloak and Dagger
+Ali Baba
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cloak and Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ali Baba.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Ali Baba.Power = 1
+? Bot1.Battlefield.Ali Baba.Toughness = 1
+? Bot1.Battlefield.Ali Baba.Keywords = (absent)
+? Bot1.Battlefield.Cloak and Dagger.AttachedTo = (absent)

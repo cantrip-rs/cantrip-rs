@@ -1,0 +1,40 @@
+# Cloak and Dagger cast on turn 1 for two Moxes. On turn 3 Ali Baba (a 1/1 Human Rogue) is cast with Mox Ruby; it enters, and the
+# "Whenever a Rogue creature enters" trigger offers the Equipment, which Bot1 accepts. Ali Baba is then 3/1 with shroud.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Cloak and Dagger
+Ali Baba
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cloak and Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ali Baba.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Bot1.Battlefield.Ali Baba.Power = 3
+? Bot1.Battlefield.Ali Baba.Toughness = 1
+? Bot1.Battlefield.Ali Baba.Keywords = Shroud
+? Bot1.Battlefield.Cloak and Dagger.AttachedTo = Ali Baba
