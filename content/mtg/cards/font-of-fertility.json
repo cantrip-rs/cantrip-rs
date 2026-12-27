@@ -1,0 +1,6 @@
+{
+  "name": "Font of Fertility",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "{1}{G}, Sacrifice this enchantment: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+}

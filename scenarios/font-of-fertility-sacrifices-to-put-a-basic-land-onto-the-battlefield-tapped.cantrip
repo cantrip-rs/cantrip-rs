@@ -1,0 +1,43 @@
+# Font of Fertility, {G} enchantment: "{1}{G}, Sacrifice this enchantment: Search your library for a basic land card, put it onto the
+# battlefield tapped, then shuffle." (CR 701.23, 602.1a). The Forest pays for the enchantment; Mox Emerald and Mox Pearl pay {1}{G}
+# exactly. Bot1 finds the Island (the Tropical Island is refused), which enters tapped; the Font goes to the graveyard.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Font of Fertility
+Plains x3
+Tropical Island
+Island
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Font of Fertility.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Font of Fertility.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+Bot1.Search(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Island
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Graveyard = Font of Fertility
+Bot1.Hand = Plains; Plains; Plains
+Bot1.Library.Count = 6
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
