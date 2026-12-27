@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::library;
+use cantrip_mechanics::{library, select};
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
@@ -14,8 +14,7 @@ const ASK: Question = Question::new(
 /// "You may search your library for a card named Screaming Seahawk, reveal it, put it into your hand, then shuffle" (CR
 /// 701.23). The card is named by its own printed name, so the search finds a copy of this card; the "may" is asked first.
 fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let card = g.card_id(&CARD);
-    library::may_search_named_to_hand(g, item.controller, item.object, card, &ASK)
+    library::may_search_for_cards_named_to_hand(g, item, &CARD, select::up_to(1), &ASK)
 }
 
 pub static CARD: CardDef = CardDef {

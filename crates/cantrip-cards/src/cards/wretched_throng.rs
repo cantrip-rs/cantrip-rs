@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, triggers};
+use cantrip_mechanics::{library, select, triggers};
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new(
@@ -14,8 +14,7 @@ const ASK: Question = Question::new(
 /// hand, then shuffle" (CR 701.23): asked first; declining skips the search and the shuffle. The card is the one that
 /// died, so a copy in the library is found, not this one (it is in the graveyard by then).
 fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let card = g.card_id(&CARD);
-    library::may_search_named_to_hand(g, item.controller, item.object, card, &ASK)
+    library::may_search_for_cards_named_to_hand(g, item, &CARD, select::up_to(1), &ASK)
 }
 
 pub static CARD: CardDef = CardDef {

@@ -372,8 +372,8 @@ pub fn may_search_for_a_merfolk_card_to_top(g: &mut dyn Game, item: &StackItem) 
 }
 
 /// "You may search your library for [`count`] cards named [`card`], reveal them, put them into your hand, then shuffle" (CR 701.23,
-/// 201.2a): `may_search_to_hand` for cards with that name, fewer or none of which may be found (CR 701.23b). Avarax, Daru Cavalier
-/// and Embermage Goblin print it of one, Howling Wolf of up to three, Battalion Foot Soldier and Legion Conquistador of any number.
+/// 201.2a): `may_search_to_hand` for cards with that name, fewer or none of which may be found (CR 701.23b). Avarax, Daru Cavalier,
+/// Embermage Goblin and Tempest Hawk print it of one, Howling Wolf of up to three, Battalion Foot Soldier and Legion Conquistador of any number.
 pub fn may_search_for_cards_named_to_hand(
     g: &mut dyn Game,
     item: &StackItem,
@@ -575,18 +575,6 @@ pub fn may_search_for_a_creature_onto_the_battlefield(g: &mut dyn Game, item: &S
     if ask_may_search(g, item.controller, item.object, &SEARCH_FOR_A_CREATURE_ONTO_THE_BATTLEFIELD)? {
         find_to_battlefield(g, item.controller, item.object, crate::select::CREATURE_CARD, false)?;
     }
-    Ok(())
-}
-
-/// "You may search your library for a card named [name], reveal it, put it into your hand, then shuffle" (CR 701.23): asked
-/// first with `ask`, and declining skips the search and the shuffle. `card` is the card that has the name (`g.card_id(&CARD)`).
-/// Tempest Hawk, Wretched Throng and Welkin Hawk print it, each for its own name.
-pub fn may_search_named_to_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, card: CardId, ask: &'static Question) -> Result<(), Suspend> {
-    if !ask_may_search(g, player, source, ask)? {
-        return Ok(());
-    }
-    let rule = crate::select::cards(crate::select::up_to(1)).with(crate::select::named(card));
-    find_to_hand(g, player, source, rule, true)?;
     Ok(())
 }
 
