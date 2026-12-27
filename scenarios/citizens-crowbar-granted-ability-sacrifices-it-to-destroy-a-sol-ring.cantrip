@@ -1,0 +1,45 @@
+# Citizen's Crowbar gives the attached Citizen "{W}, {T}, Sacrifice Citizen's Crowbar: Destroy target artifact or enchantment."
+# The Citizen made on turn one can use it on turn three (CR 302.6, 602.5a). Bot2's Island is refused (CR 115.1: artifact or
+# enchantment only); Sol Ring is destroyed, the Crowbar goes to the graveyard and the Citizen is a 1/1 tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Citizen's Crowbar
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island
+Sol Ring
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Citizen's Crowbar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Citizen Token.Activate(Bot2.Battlefield.Island)
+Bot1.Battlefield.Citizen Token.Activate(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Sol Ring
+Bot1.Graveyard = Citizen's Crowbar
+Bot1.Battlefield.Citizen Token.Power = 1
+Bot1.Battlefield.Citizen Token.Toughness = 1
+Bot1.Battlefield.Citizen Token.Tapped = true

@@ -1,0 +1,37 @@
+# Citizen's Crowbar, cast for {1}{W} with Mox Pearl and Mox Sapphire: its enters trigger makes a 1/1 green and white Citizen
+# token and attaches the Crowbar to it, so the Citizen is 2/2 (CR 603.6a, 701.3). The trigger is not optional.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Citizen's Crowbar
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Citizen's Crowbar.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Citizen Token.Power = 2
+? Bot1.Battlefield.Citizen Token.Toughness = 2
+? Bot1.Battlefield.Citizen Token.Colors = Green; White
+? Bot1.Battlefield.Citizen Token.Token = true
+? Bot1.Battlefield.Citizen's Crowbar.AttachedTo = Citizen Token
+
+[Expect]
+Bot1.Battlefield.Citizen's Crowbar.AttachedTo = Citizen Token
+Bot1.Battlefield.Citizen Token.Power = 2
+Bot1.Battlefield.Citizen Token.Toughness = 2
+Bot1.Battlefield.Citizen Token.Colors = Green; White

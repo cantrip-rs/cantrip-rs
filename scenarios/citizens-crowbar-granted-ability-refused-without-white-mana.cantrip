@@ -1,0 +1,40 @@
+# The granted ability costs {W}. Bot1 spends Mox Pearl's white on Elite Vanguard, so only Mox Sapphire is untapped and the
+# ability is refused (CR 602.2b, 118.3): the Crowbar and Bot2's Sol Ring stay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Citizen's Crowbar
+Elite Vanguard
+Island x16
+
+[Bot2 Deck]
+Island
+Sol Ring
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Citizen's Crowbar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Citizen Token.Activate(Bot2.Battlefield.Sol Ring; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Citizen's Crowbar.AttachedTo = Citizen Token
+Bot1.Battlefield.Citizen Token.Tapped = false
+Bot2.Battlefield.Sol Ring.Types = Artifact
