@@ -1,0 +1,39 @@
+# Hero of Iroas, heroic: Bot1 casts Brute Force (+3/+3) at its own Hero. The trigger resolves first, so the Hero is 2/2 + counter + 3/3 = 6/6
+# until end of turn (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Hero of Iroas
+Mox Pearl
+Mox Ruby
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hero of Iroas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Hero of Iroas)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Hero of Iroas.Power = 6
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hero of Iroas.Power = 6
+Bot1.Battlefield.Hero of Iroas.Toughness = 6
