@@ -49,6 +49,7 @@ Bot2.Pass
 Bot1.Pass
 Bot2.Choose(Hired Claw)
 Bot2.Replace(Valley Flamecaller)
+Bot2.Number(2)
 Bot2.Replace(Valley Flamecaller)
 [T3 Bot1.Main2]
 

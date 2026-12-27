@@ -1920,7 +1920,11 @@ left it (CR 616.1f). There are three kinds besides protection's (CR 702.16e, `re
   `damage_together`), its player or controller chooses whose damage the shield prevents first (CR 615.7,
   `ops::order_for_shields`, a `ChooseCards` of the sources with `Purpose::PreventDamageFrom(left)`), asked whenever the
   shield would not cover all of it as assigned or a damage replacement on the board might make it more (Valley Flamecaller);
-  the assignments then meet the shield in that order;
+  the assignments then meet the shield in that order. Each 1 damage is that player's choice, not each source: of the source
+  chosen first a `ChooseNumber` says how much an effect takes, from 1 (or what the others' damage can't make up for) to all it
+  could, wherever that leaves a choice (`replace::Recipients::share_of_source`), and where an effect has left some of it that
+  another might take, the source is chosen anew for each next effect (`next_source`: Outrider en-Kor's ruling of 2021-03-19).
+  Redirections of a number (`GrantedReplacementDef::counted`) are asked about the same way;
 - a shield of a number over whatever its source would damage (`Target::None`: Refraction Trap's "the next 3 damage that a
   source of your choice would deal to you and/or permanents you control") may reach several recipients of one event: its
   controller chooses how much of the damage to each is prevented (CR 615.7, the card's ruling of 2010-03-01,

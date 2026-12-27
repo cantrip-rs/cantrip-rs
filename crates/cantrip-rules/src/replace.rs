@@ -3823,7 +3823,8 @@ struct PreventionReceipt {
 #[derive(Clone, Default)]
 pub(crate) struct DamageContext {
     receipts: Vec<PreventionReceipt>,
-    /// How much of the damage about to meet a divided shield it prevents (`DividedShields`), taken as the shield applies.
+    /// How much of the damage about to meet a shield it prevents, where that was chosen (`DividedShields`, `share_of_source`),
+    /// taken as the shield applies.
     share: Option<u32>,
 }
 impl DamageContext {
@@ -4159,10 +4160,18 @@ impl DamagePlan {
 /// "the next 3 damage that a source of your choice would deal to you and/or permanents you control"; or a redirection of as much
 /// (Harm's Way).
 fn shield_over_several(cx: &Cx, c: Candidate) -> Option<(ContinuousEffect, Numbered)> {
+    numbered_candidate(cx, c).filter(|(_, n)| n.to == Target::None)
+}
+
+/// The effect of a number of damage that `c` is, if it is one (`numbered`).
+fn numbered_candidate(cx: &Cx, c: Candidate) -> Option<(ContinuousEffect, Numbered)> {
     let (Origin::GrantedPrevention(timestamp) | Origin::Granted(timestamp)) = c.origin else { return None };
     let e = *cx.s().effects.iter().find(|e| e.timestamp == timestamp)?;
-    numbered(cx, &e).filter(|n| n.to == Target::None).map(|n| (e, n))
+    numbered(cx, &e).map(|n| (e, n))
 }
+
+/// A player left the game before a question about the event, which its participants are to be worked out again for.
+struct Conceded;
 
 /// The recipients of one damage event as `damage_event_inner` has them now.
 struct Recipients<'a> {
@@ -4180,6 +4189,89 @@ impl Recipients<'_> {
     fn divider(&self, cx: &Cx, at: usize, by: Candidate) -> Option<PlayerId> {
         let (e, _) = shield_over_several(cx, by)?;
         self.order.iter().any(|&i| i != at && self.meets(cx, i, by)).then_some(e.controller)
+    }
+    /// The effects of a number of damage that apply to the damage at `at` and have yet to.
+    fn numbered_at(&self, cx: &Cx, at: usize) -> Vec<Candidate> {
+        formed_candidates(cx, self.parts, &self.grouped[at]).into_iter().filter(|&c| numbered_candidate(cx, c).is_some()).collect()
+    }
+    /// How much of the damage at `at` the numbered effect `by` could take.
+    fn covered(&self, cx: &Cx, at: usize, by: Candidate) -> u32 {
+        let Some((e, _)) = numbered_candidate(cx, by) else { return 0 };
+        part_covered(cx, &e, &aggregate(self.parts, &eligibility(cx, self.parts, &self.grouped[at], (by.source, by.index, by.origin))).event)
+    }
+    /// How much of the damage at `at` the numbered effect `by` takes, where other sources would deal its recipient damage it
+    /// applies to at the same time: "the player or the controller of the permanent chooses which damage the shield prevents",
+    /// each 1 of it (CR 615.7), so some of one source's and some of another's. The source at `at` has been chosen for it, so 1
+    /// at the least, and what the others can't make up for. None where there is nothing to choose; `Conceded` where a
+    /// concession has changed who there is.
+    fn share_of_source(&self, cx: &mut Cx, at: usize, by: Candidate) -> Result<Option<u32>, Conceded> {
+        let Some((_, Numbered { left, redirects, .. })) = numbered_candidate(cx, by) else { return Ok(None) };
+        let to = self.events[at].target;
+        let others: u32 = self.order.iter()
+            .filter(|&&i| i != at && self.events[i].target == to && self.meets(cx, i, by))
+            .map(|&i| self.covered(cx, i, by))
+            .sum();
+        let most = self.covered(cx, at, by).min(left);
+        if others == 0 || most < 2 {
+            return Ok(None);
+        }
+        // The others' damage may yet become more or less: then what they can take isn't known, and what they turn out not to
+        // take is this damage's again (`DividedShields::reopen`).
+        let least = if damage_may_change(cx) { 1 } else { (left - others.min(left)).clamp(1, most) };
+        if least == most {
+            return Ok(None);
+        }
+        if cx.concessions_here() {
+            return Err(Conceded);
+        }
+        let heading = if redirects {
+            "Redirect how much of this source's damage? The rest is redirected from the other sources' damage"
+        } else {
+            "Prevent how much of this source's damage? The rest of the shield is for the other sources' damage"
+        };
+        let chooser = affected(cx, &Proposal::Damage(self.events[at]));
+        // Unanswered yet, the run goes on with the most and is replayed with the answer (`Cx::ask_core`).
+        Ok(Some(match cx.ask_told(chooser, RequestKind::ChooseNumber { source: self.events[at].source, least, most, heading }) {
+            Ok(Answer::Announce(n)) => n,
+            _ => most,
+        }))
+    }
+    /// Which damage of `to` its numbered effects take next, its player or controller choosing the source (CR 615.7) wherever
+    /// two sources' damage meets the same effect and the effects might not take it all. The damage at `at` where nothing is
+    /// to choose.
+    fn next_source(&self, cx: &mut Cx, at: usize) -> Result<usize, Conceded> {
+        let to = self.events[at].target;
+        let met: Vec<(usize, Vec<Candidate>)> =
+            self.order.iter().filter(|&&i| self.events[i].target == to).map(|&i| (i, self.numbered_at(cx, i))).collect();
+        let shared = |c: &Candidate| met.iter().filter(|(_, its)| its.contains(c)).count() > 1;
+        let rivals: Vec<&(usize, Vec<Candidate>)> = met.iter().filter(|(_, its)| its.iter().any(shared)).collect();
+        let mut effects: Vec<Candidate> = Vec::new();
+        for &c in rivals.iter().flat_map(|(_, its)| its) {
+            if !effects.contains(&c) {
+                effects.push(c);
+            }
+        }
+        let numbers: Vec<Numbered> = effects.iter().filter_map(|&c| Some(numbered_candidate(cx, c)?.1)).collect();
+        let left: u32 = numbers.iter().map(|n| n.left).sum();
+        let covered = rivals.iter().all(|(_, its)| its.len() == effects.len())
+            && rivals.iter().map(|&&(i, _)| self.events[i].amount).sum::<u32>() <= left
+            && !damage_may_change(cx);
+        let mut sources: Vec<ObjectId> = Vec::new();
+        for &&(i, _) in &rivals {
+            if !sources.contains(&self.events[i].source) {
+                sources.push(self.events[i].source);
+            }
+        }
+        if covered || sources.len() < 2 {
+            return Ok(at);
+        }
+        if cx.concessions_here() {
+            return Err(Conceded);
+        }
+        let chooser = affected(cx, &Proposal::Damage(self.events[at]));
+        let shields = Shields { by: effects[0].source, left, redirect: numbers.iter().all(|n| n.redirects) };
+        let first = crate::ops::first_damage_source(cx, chooser, &shields, sources);
+        Ok(rivals.iter().find(|&&&(i, _)| Some(self.events[i].source) == first).unwrap_or(&rivals[0]).0)
     }
 }
 
@@ -4355,7 +4447,7 @@ impl DividedShields {
     fn reopen(&mut self, cx: &Cx, parts: &mut [PendingDamage]) -> bool {
         let mut any = false;
         for (scope, by) in std::mem::take(&mut self.short) {
-            if shield_over_several(cx, by).is_none() {
+            if numbered_candidate(cx, by).is_none() {
                 continue;
             }
             for p in parts.iter_mut().filter(|p| p.part.event.amount > 0 && DamageScope::of(&p.part.event) == scope) {
@@ -4401,6 +4493,10 @@ fn damage_event_inner(
     let mut divided = DividedShields::default();
     // The redirections players have chosen to come first on all the damage dealt them and theirs (`redirection_first`).
     let mut first_sent: Vec<(PlayerId, Candidate)> = Vec::new();
+    // The recipients whose numbered effects have taken some of one source's damage and left some they might take, each with
+    // the damage chosen to be next (CR 615.7): it is chosen anew for each such effect (Outrider en-Kor's ruling of 2021-03-19),
+    // so the order of the plan isn't theirs any more.
+    let mut turns: Vec<(Target, Option<DamageScope>)> = Vec::new();
     loop {
         for p in &mut parts {
             if let Some(&id) = shielded
@@ -4446,6 +4542,10 @@ fn damage_event_inner(
                 // theirs they may take on whoever's damage. A player's own choices stay in the order of the plan.
                 let asks = |at: usize, found: &[Candidate]| {
                     current.unsourced(cx, &events[at])
+                        .or_else(|| {
+                            let unchosen = turns.iter().any(|&(to, next)| to == events[at].target && next.is_none());
+                            (unchosen && found.iter().any(|&c| numbered_candidate(cx, c).is_some())).then(|| affected(cx, &Proposal::Damage(events[at])))
+                        })
                         .or_else(|| asked_of(cx, &parts, &grouped[at], &events[at], found))
                         .or_else(|| found.iter().find_map(|&c| to.divider(cx, at, c)))
                 };
@@ -4470,17 +4570,43 @@ fn damage_event_inner(
                         }
                     }
                 }
+                let taking_turns = turns.iter().position(|&(to, _)| to == events[at].target);
+                if let Some(turn) = taking_turns
+                    && current.unsourced(cx, &events[at]).is_none()
+                    && found.iter().any(|&c| numbered_candidate(cx, c).is_some())
+                {
+                    let next = turns[turn].1.and_then(|next| order.iter().copied().find(|&i| DamageScope::of(&events[i]) == next));
+                    match next.filter(|&i| !to.numbered_at(cx, i).is_empty()) {
+                        Some(i) if i != at => (at, found) = (i, formed_candidates(cx, &parts, &grouped[i])),
+                        Some(_) => {}
+                        None => {
+                            match to.next_source(cx, at) {
+                                Ok(next) => turns[turn].1 = Some(DamageScope::of(&events[next])),
+                                Err(Conceded) => unasked = true,
+                            }
+                            sourced = !unasked;
+                            break;
+                        }
+                    }
+                }
                 let open: Vec<usize> = order.iter().copied().filter(|&i| divided.met.is_empty() || !divided.holds_back(cx, &to, i)).collect();
                 let mut rivals = Vec::new();
                 if let Some(first) = redirection_first(cx, &to, &open, &first_sent, at, &found) {
                     (at, found, rivals) = (first.at, first.found, first.rivals);
                 }
                 if let Some(player) = current.unsourced(cx, &events[at]) {
-                    current.order_sources(cx, &events, player);
+                    // Damage no such effect has yet to apply to is no choice, nor what is chosen for each effect anew.
+                    let mut choices = events.clone();
+                    for (i, d) in choices.iter_mut().enumerate() {
+                        if turns.iter().any(|&(to, _)| to == d.target) || to.numbered_at(cx, i).is_empty() {
+                            d.amount = 0;
+                        }
+                    }
+                    current.order_sources(cx, &choices, player);
                     sourced = true;
                     break;
                 }
-                if !current.established.contains(&DamageScope::of(&events[at])) {
+                if taking_turns.is_none() && !current.established.contains(&DamageScope::of(&events[at])) {
                     unasked = true;
                     break;
                 }
@@ -4561,6 +4687,33 @@ fn damage_event_inner(
         if candidate_optional(cx, candidate) && cx.concessions_here() {
             plan = None;
             continue;
+        }
+        if numbered_candidate(cx, candidate).is_some()
+            && cx.damage.as_ref().is_none_or(|c| c.share.is_none())
+            && let Some(at) = grouped.iter().position(|g| *g == group)
+            && order.iter().any(|&i| i != at && events[i].target == events[at].target)
+        {
+            let to = Recipients { parts: &parts, grouped: &grouped, events: &events, order: &order };
+            let Ok(share) = to.share_of_source(cx, at, candidate) else {
+                plan = None;
+                continue;
+            };
+            let scope = DamageScope::of(&events[at]);
+            if let Some(share) = share {
+                if share < to.covered(cx, at, candidate) {
+                    divided.short.push((scope, candidate));
+                }
+                if let Some(context) = cx.damage.as_mut() {
+                    context.share = Some(share);
+                }
+            }
+            // Some of it is left where this effect, or the player, has not taken it all: what comes next is chosen then.
+            let taken = share.or_else(|| Some(numbered_candidate(cx, candidate)?.1.left)).unwrap_or(0);
+            if let Some(turn) = turns.iter_mut().find(|(to, _)| *to == scope.target) {
+                turn.1 = None;
+            } else if taken < events[at].amount {
+                turns.push((scope.target, None));
+            }
         }
         if let Origin::Granted(timestamp) = candidate.origin
             && granted(cx, timestamp).is_some_and(|(_, d)| d.once)

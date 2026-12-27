@@ -57,6 +57,7 @@ Bot2.Pass
 Bot1.Pass
 Bot2.Pass
 Bot1.Choose(Preacher of the Schism)
+Bot1.Number(2)
 [T3 Bot1.Main2]
 
 [Expect]

@@ -6125,6 +6125,21 @@ pub(crate) struct DamageSourceOrder {
     pub order: Vec<usize>,
     pub established: Vec<usize>,
 }
+/// The source of `sources` whose damage `chooser` has the shields or redirections take first (CR 615.7). None while unanswered:
+/// the run goes on with the first and is replayed with the answer (`Cx::ask_core`).
+pub(crate) fn first_damage_source(cx: &mut Cx, chooser: PlayerId, shields: &replace::Shields, sources: Vec<ObjectId>) -> Option<ObjectId> {
+    let ask = if shields.redirect {
+        let first = Selection::new(Count::Exactly(1)).called("source whose damage is redirected first").by_rule();
+        RequestKind::ChooseCards { source: shields.by, purpose: Purpose::Choose, cards: sources, rule: Box::new(first) }
+    } else {
+        RequestKind::choose_cards(shields.by, Purpose::PreventDamageFrom(shields.left), sources.clone(), sources, 1, false, "")
+    };
+    match cx.ask_told(chooser, ask) {
+        Ok(Answer::Cards(c)) if c.len() == 1 => Some(c[0]),
+        _ => None,
+    }
+}
+
 /// `chooser`'s part of it (`order_for_shields`): for each recipient that is theirs, asked as their turn comes among the players
 /// with something to choose about the event (CR 101.4, `replace::damage_event`).
 pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: PlayerId, plan: &mut DamageSourceOrder) {
@@ -6187,20 +6202,8 @@ pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: Pl
             if sources.len() < 2 {
                 break;
             }
-            let ask = if redirect {
-                let first = Selection::new(Count::Exactly(1)).called("source whose damage is redirected first").by_rule();
-                RequestKind::ChooseCards { source: by, purpose: Purpose::Choose, cards: sources, rule: Box::new(first) }
-            } else {
-                RequestKind::choose_cards(by, Purpose::PreventDamageFrom(left), sources.clone(), sources, 1, false, "")
-            };
-            // Unanswered yet, the run goes on with the first and is replayed with the answer (`Cx::ask_core`).
-            let pick = match cx.ask_told(chooser, ask) {
-                Ok(Answer::Cards(c)) if c.len() == 1 => rest
-                    .iter()
-                    .position(|&i| hits[i].source == c[0])
-                    .unwrap_or(0),
-                _ => 0,
-            };
+            let first = first_damage_source(cx, chooser, &replace::Shields { by, left, redirect }, sources);
+            let pick = rest.iter().position(|&i| Some(hits[i].source) == first).unwrap_or(0);
             let i = rest.remove(pick);
             left -= hits[i].amount.min(left);
             chosen.push(i);

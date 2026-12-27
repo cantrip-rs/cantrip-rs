@@ -167,16 +167,51 @@ fn it_is_spent_across_several_events() {
 /// 616.1, as for a prevention shield, 615.7).
 #[test]
 fn of_two_sources_at_once_the_player_dealt_damage_chooses_whose_comes_first() {
-    for (first, by) in [(0, [2, 0]), (1, [1, 1])] {
+    // Of the 3 from the first, 1 or 2; of the 1 from the other, 1.
+    for (first, share, by) in [(0, Some(2), [2, 0]), (0, Some(1), [1, 1]), (1, None, [1, 1])] {
         let Table { mut game, source, other, mine, .. } = table();
-        let mut cx = cx(&mut game, &[Answer::Cards(vec![[source, other][first]])]);
+        let answers: Vec<Answer> = std::iter::once(Answer::Cards(vec![[source, other][first]])).chain(share.map(Answer::Announce)).collect();
+        let mut cx = cx(&mut game, &answers);
         redirect(&mut cx, NAMED, mine, ME, Target::Object(mine), 2);
         damage_together(&mut cx, &[(source, ME, 3), (other, ME, 1)]);
-        assert_eq!(cx.cursor, 1);
+        assert_eq!(cx.cursor, answers.len());
         assert_eq!((lost(&cx), marked(&cx, mine)), (2, 2));
         let redirected = |from| dealt(&cx).iter().filter(|d| (d.0, d.1) == (from, Target::Object(mine))).map(|d| d.2).sum::<u32>();
         assert_eq!([redirected(source), redirected(other)], by);
     }
+}
+
+/// "If Outrider en-Kor's ability has resolved more than once that turn, you may choose a different source for each redirection
+/// effect" (its ruling of 2021-03-19): two of four take one source's damage and two the other's, in any order.
+#[test]
+fn a_different_source_is_chosen_for_each_effect() {
+    let Table { mut game, source, other, mine, second, .. } = table();
+    let [a, b] = [source, other].map(|id| Answer::Cards(vec![id]));
+    // A source, and which of the effects left takes of its damage, until one is left.
+    let which = Answer::Index(0);
+    let mut cx = cx(&mut game, &[a.clone(), which.clone(), b.clone(), which.clone(), a, which, b]);
+    for _ in 0..4 {
+        redirect(&mut cx, NAMED, mine, Target::Object(mine), Target::Object(second), 1);
+    }
+    damage_together(&mut cx, &[(source, Target::Object(mine), 3), (other, Target::Object(mine), 3)]);
+    assert_eq!((cx.cursor, marked(&cx, mine), marked(&cx, second)), (7, 2, 4));
+    let to_second = |from| dealt(&cx).iter().filter(|d| (d.0, d.1) == (from, Target::Object(second))).map(|d| d.2).sum::<u32>();
+    assert_eq!([to_second(source), to_second(other)], [2, 2]);
+    assert!(left(&cx).is_empty());
+}
+
+/// A shield of 3 prevents 1 of one source's 2 damage and 2 of the other's 3: each 1 damage is chosen (CR 615.7).
+#[test]
+fn a_prevention_shield_takes_some_of_each_sources_damage() {
+    let Table { mut game, source, other, mine, .. } = table();
+    let mut cx = cx(&mut game, &[Answer::Cards(vec![source]), Answer::Announce(1)]);
+    let card = cx.cards().id_of(&SHIFT);
+    let kind = EffectKind::Prevention { card, index: 0, to: ME, shield: Shield::Next(3) };
+    cantrip_api::Game::add_effect(&mut cx, mine, mine, kind, Duration::EndOfTurn);
+    damage_together(&mut cx, &[(source, ME, 2), (other, ME, 3)]);
+    assert_eq!((cx.cursor, lost(&cx)), (2, 2));
+    let from = |id| dealt(&cx).iter().filter(|d| d.0 == id).map(|d| d.2).sum::<u32>();
+    assert_eq!([from(source), from(other)], [1, 1]);
 }
 
 #[test]

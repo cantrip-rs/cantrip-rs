@@ -49,6 +49,7 @@ Bot1.Pass
 ? Client.Bot1.Prompt.Title = Healing Salve: choose the source whose damage the shield prevents first
 ? Client.Bot1.Prompt.Detail = It has 3 damage left to prevent; what it can't prevent of the others' damage is dealt  ·  click them on the battlefield
 Bot1.Choose(Guerrilla Gorilla)
+Bot1.Number(2)
 [T4 Bot2.Main2]
 
 [Expect]
