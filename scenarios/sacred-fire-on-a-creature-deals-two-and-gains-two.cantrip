@@ -1,0 +1,39 @@
+# Sacred Fire on Phyrexian Walker (0/3) deals it 2 damage, which it survives, and Bot1 gains 2 life. Two Mountains don't pay
+# {R}{W}.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Pearl
+Sacred Fire
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Sacred Fire.Cast(Bot2.Battlefield.Phyrexian Walker; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sacred Fire.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Life = 22
+Bot2.Life = 20

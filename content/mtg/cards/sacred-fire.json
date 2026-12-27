@@ -1,0 +1,6 @@
+{
+  "name": "Sacred Fire",
+  "manaCost": "{R}{W}",
+  "type": "Instant",
+  "oracleText": "Sacred Fire deals 2 damage to any target and you gain 2 life.\nFlashback {4}{R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
