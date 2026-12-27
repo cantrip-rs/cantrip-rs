@@ -1,0 +1,25 @@
+# Orchard Strider's basic landcycling costs {1}{G}. With only two Plains (white mana, no green) the cycling is refused: the Strider stays
+# in hand, and no basic land is fetched.
+
+[Bot1 Deck]
+Orchard Strider
+Plains x6
+Forest x4
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Orchard Strider.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Plains
