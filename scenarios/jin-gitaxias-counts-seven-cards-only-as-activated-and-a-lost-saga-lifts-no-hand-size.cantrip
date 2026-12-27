@@ -1,0 +1,84 @@
+# Seven cards in hand in Bot2's turn are not enough: only as a sorcery. The 2023-04-14 rulings: Jin-Gitaxias's seven
+# cards are counted only as the ability is activated, so with Shock cast in response, six left, it still returns
+# transformed. The Great Synthesis is destroyed in response to its first chapter: Bot1 draws six anyway, but the maximum
+# hand size is not changed and Bot1 discards to seven.
+
+[Bot1 Deck]
+Black Lotus
+Jin-Gitaxias
+Mox Sapphire
+Mox Jet
+Island
+Mox Ruby
+Shock
+Island x12
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Disenchant
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jin-Gitaxias.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Main1]
+? Bot1.Hand.Count = 6
+[T15 Bot1.Main1]
+? Bot1.Hand.Count = 7
+[T16 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Jin-Gitaxias.Activate(Ability: Exile Jin-Gitaxias)
+[T17 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Jin-Gitaxias.Activate(Ability: Exile Jin-Gitaxias)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Great Synthesis.Transformed = true
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(The Great Synthesis)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 12
+[T18 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Life = 18
+Bot1.Battlefield = Island; Island; Island; Mox Sapphire; Mox Jet; Mox Ruby

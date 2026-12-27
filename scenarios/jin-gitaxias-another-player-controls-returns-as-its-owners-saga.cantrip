@@ -1,0 +1,64 @@
+# Bot2 takes Bot1's Jin-Gitaxias with Confiscate, paying ward {2}, and activates its last ability with seven cards
+# in its own hand. "Under its owner's control": The Great Synthesis is Bot1's, and Bot1 draws the cards.
+
+[Bot1 Deck]
+Black Lotus
+Jin-Gitaxias
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island x12
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Confiscate
+Black Lotus
+Island
+Island x12
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jin-Gitaxias.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Jin-Gitaxias)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana = {U}
+Bot2.Pass
+Bot1.Pass
+[T14 Bot2.Main1]
+? Bot2.Hand.Count = 7
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Jin-Gitaxias.Activate(Ability: Exile Jin-Gitaxias)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.The Great Synthesis.Transformed = true

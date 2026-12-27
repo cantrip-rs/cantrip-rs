@@ -1,0 +1,82 @@
+# Bot2 takes The Great Synthesis with Confiscate after its second chapter. The third is Bot2's ability, and as its text names no owner,
+# Jin-Gitaxias enters front face up under the control of that player and not of its owner (CR 110.2a).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Jin-Gitaxias
+Ancestral Recall
+Ancestral Recall
+Ancestral Recall
+Black Lotus
+Island x12
+Island x12
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Black Lotus
+Mox Sapphire
+Confiscate
+Island x12
+Island x12
+Island x12
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jin-Gitaxias.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Jin-Gitaxias.Activate(Ability: Exile Jin-Gitaxias)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 14
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Confiscate.Cast(The Great Synthesis)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.The Great Synthesis.Counters.Lore = 2
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Jin-Gitaxias.Power = 5
+Bot2.Battlefield.The Great Synthesis = (absent)
+Bot1.Battlefield.Jin-Gitaxias = (absent)
