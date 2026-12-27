@@ -2193,7 +2193,7 @@ pub fn target_player_draws_and_loses_life<const CARDS: u32, const LIFE: i32>(g: 
 }
 
 /// "[Some] target players each draw `N` cards" (CR 121.1, 115.3): the targets still legal as it resolves draw, in turn order from the
-/// active player (CR 121.2c). Gleaming Splendor (two players, a card) and Jace, Memory Adept (any number, twenty) print it.
+/// active player (CR 121.2c). Gleaming Splendor and Huddle Up (two players, a card) and Jace, Memory Adept (any number, twenty) print it.
 pub fn target_players_each_draw<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let players = crate::targets::legal_players(g, item);
     let ordered: Vec<PlayerId> = g.state().apnap().filter(|p| players.contains(p)).collect();
@@ -4883,7 +4883,7 @@ pub fn untap_all_nonland_permanents_you_control(g: &mut dyn Game, item: &StackIt
 
 /// "Put a +1/+1 counter on each of up to N target creatures" (CR 122.1, 601.2c, 608.2b): on every target of the ability that is still
 /// legal as it resolves, put on together (CR 101.4), so a "one or more" ability triggers once. Agent Bishop, Man in Black, White
-/// Widow, Free Agent and Predictive Preparations (one or two targets) print it.
+/// Widow, Free Agent and Predictive Preparations (one or two targets) print it, and The Crowd Goes Wild as "support X".
 pub fn plus_one_counter_on_each_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::counters::one_on_each_target::<{ CounterKind::PlusOne as usize }>(g, item)
 }
