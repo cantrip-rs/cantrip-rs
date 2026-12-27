@@ -1,0 +1,31 @@
+# Mosquito Guard's first strike (CR 702.7b): the 1/1 Mosquito Guard, blocked by Bot2's 1/1 Memnite, deals its damage in the
+# first-strike step, so Memnite dies before it can strike back. Mosquito Guard survives with power 1 and no damage marked.
+# Bot1 casts Mosquito Guard on turn 1 with the Lotus, Bot2 casts Memnite on turn 2, and Bot1 attacks on turn 3.
+[Bot1 Deck]
+Black Lotus
+Mosquito Guard
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mosquito Guard.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mosquito Guard > Bot2)
+Bot2.Block(Memnite > Mosquito Guard)
+[T3 Bot1.Main2]
+? Bot2.Graveyard.Memnite.Power = 1
+[Expect]
+Bot1.Battlefield.Mosquito Guard.Power = 1
+Bot2.Graveyard.Memnite.Power = 1
