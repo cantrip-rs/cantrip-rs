@@ -1,0 +1,46 @@
+# Overloaded Chemister's Trick on Bot2's turn 4 gives Bot2's Memnite -2/-0 and leaves Bot1's Ornithopter at power 0. Memnite must attack
+# that turn (CR 508.1d); on turn 6 the effect is over (CR 514.2), it is 1/1 again and Bot2 may attack with nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Chemister's Trick
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chemister's Trick.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = -1
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.DeclareAttackers]
+? Bot2.Battlefield.Memnite.Power = 1
+Bot2.Attack()
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.Tapped = false

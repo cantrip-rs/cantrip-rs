@@ -1,0 +1,6 @@
+{
+  "name": "Chemister's Trick",
+  "manaCost": "{U}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature you don't control gets -2/-0 until end of turn and attacks this turn if able.\nOverload {3}{U}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")"
+}

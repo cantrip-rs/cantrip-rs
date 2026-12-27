@@ -1,0 +1,36 @@
+# Chemister's Trick's plain cast costs {U}{R}: with only Mox Ruby (R) on Turn 4 the cast is refused (`!`, Mana: short), and Memnite keeps
+# its power and need not attack.
+
+[Bot1 Deck]
+Mox Ruby
+Chemister's Trick
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Chemister's Trick.Cast(Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack()
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.Power = 1
