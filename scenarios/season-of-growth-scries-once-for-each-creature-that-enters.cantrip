@@ -1,0 +1,31 @@
+# Dragon Fodder's two Goblins enter at the same time: the ability triggers twice (CR 603.2c), and Bot1 scries 1 two times.
+[Variant]
+Bot1: hand 4; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Season of Growth
+Dragon Fodder
+Swamp
+Forest
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Season of Growth.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Triggers(Season of Growth; Season of Growth)
+Bot1.Arrange( | Swamp)
+Bot1.Arrange( | Forest)
+
+[Expect]
+Bot1.Library.Top = Mountain
+Stack.Count = 0

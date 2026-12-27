@@ -1,0 +1,39 @@
+# The ability is on the stack above Giant Growth: Bot1's own Counterspell, which targets a spell and draws nothing, counters Giant Growth, and the
+# card is still drawn.
+[Variant]
+Bot1: hand 6; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Season of Growth
+Giant Growth
+Memnite
+Counterspell
+Swamp
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Season of Growth.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Counterspell.Cast(Giant Growth)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Counterspell; Giant Growth; Black Lotus; Black Lotus

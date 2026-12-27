@@ -1,0 +1,38 @@
+# Fireball targets both of Bot1's creatures: one spell, one card. The ability resolves first, so the card is in hand while Fireball is still on the
+# stack.
+[Variant]
+Bot1: hand 6; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Season of Growth
+Fireball
+Memnite
+Ornithopter
+Swamp
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Season of Growth.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fireball.Cast(X: 2)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand = Swamp
+
+[Expect]
+Bot1.Hand = Swamp
+Bot1.Battlefield = Ornithopter; Season of Growth
