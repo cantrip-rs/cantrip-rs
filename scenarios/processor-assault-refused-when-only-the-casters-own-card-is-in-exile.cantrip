@@ -1,0 +1,51 @@
+# Processor Assault's additional cost needs a card an OPPONENT owns in exile. Bot1 exiles its own Adrenaline Jockey with Transgress the
+# Mind targeting itself (turn 3). On turn 5 the mana is there (Mountain and Swamp), Bot2's Llanowar Elves is a legal target, yet the
+# cast is refused: the only card in exile is Bot1's own, which does not serve (CR 118.8, 601.2b).
+
+[Bot1 Deck]
+Swamp
+Transgress the Mind
+Processor Assault
+Adrenaline Jockey
+Mountain
+Swamp
+Mountain
+Swamp x10
+Mountain x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Transgress the Mind.Cast(Bot1)
+Bot1.Choose(Adrenaline Jockey)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Hand.Processor Assault.Cast(Bot2.Battlefield.Llanowar Elves; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 5
+? Exile = Adrenaline Jockey
+? Bot2.Battlefield = Forest; Llanowar Elves
+? Bot1.Hand.Count = 4

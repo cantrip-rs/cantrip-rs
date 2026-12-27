@@ -1,0 +1,6 @@
+{
+  "name": "Processor Assault",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Devoid (This card has no color.)\nAs an additional cost to cast this spell, put a card an opponent owns from exile into that player's graveyard.\nProcessor Assault deals 5 damage to target creature."
+}
