@@ -1,0 +1,52 @@
+# Savage Stomp targeting Bot1's own Frenzied Raptor (4/2), a Dinosaur, costs {G} (CR 601.2c, 601.2f): the pool is empty after
+# the cast off Mox Emerald alone. The Raptor gets the +1/+1 counter first (5/3, CR 608.2c) and fights Bot2's Grizzly Bears (2/2),
+# which dies; the Raptor is dealt 2 damage and lives because of the counter (a 4/2 would die).
+
+[Bot1 Deck]
+Savage Stomp
+Black Lotus
+Frenzied Raptor
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Frenzied Raptor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Savage Stomp.Cast(Mana: short)
+Bot1.Target(Bot1.Battlefield.Frenzied Raptor)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Frenzied Raptor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Frenzied Raptor.Power = 5
+Bot1.Battlefield.Frenzied Raptor.Damage = 2
+Bot2.Graveyard = Grizzly Bears

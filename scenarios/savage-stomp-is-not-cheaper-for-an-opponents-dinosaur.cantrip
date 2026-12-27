@@ -1,0 +1,65 @@
+# Bot1's Grizzly Bears is no Dinosaur and Bot2's Frenzied Raptor is not Bot1's: with only {G} floating Savage Stomp can't be
+# paid aimed at them (CR 601.2f). Paid in full it puts the counter first (3/3) and the Bears fights Bot2's Hill Giant (3/3):
+# both die, which only the counter makes possible.
+
+[Bot1 Deck]
+Savage Stomp
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Frenzied Raptor
+Hill Giant
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Frenzied Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Savage Stomp.Cast(Mana: short)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Frenzied Raptor)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Savage Stomp.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Hill Giant; Black Lotus; Black Lotus
+Bot2.Battlefield.Frenzied Raptor.Damage = 0

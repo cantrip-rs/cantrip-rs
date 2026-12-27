@@ -1,0 +1,6 @@
+{
+  "name": "Savage Stomp",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {2} less to cast if it targets a Dinosaur you control.\nPut a +1/+1 counter on target creature you control. Then that creature fights target creature you don't control. (Each deals damage equal to its power to the other.)"
+}
