@@ -1,0 +1,54 @@
+# Fugitive Wizard is blue: on turn 3 Bot1 makes a copy with trample and the same ability, so on turn 5 there are two triggers. Bot1 accepts
+# one and declines the other: three Sergeants. Nothing happens in Bot2's upkeep.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Mirror-Sigil Sergeant
+Fugitive Wizard
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Hand.Mirror-Sigil Sergeant.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mirror-Sigil Sergeant#2 = (absent)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Mirror-Sigil Sergeant#2.Token = true
+? Bot1.Battlefield.Mirror-Sigil Sergeant#2.Keywords = Trample
+[T5 Bot1.Upkeep]
+Bot1.Triggers(Mirror-Sigil Sergeant; Mirror-Sigil Sergeant)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Mirror-Sigil Sergeant#3.Token = true
+Bot1.Battlefield.Mirror-Sigil Sergeant#4 = (absent)
