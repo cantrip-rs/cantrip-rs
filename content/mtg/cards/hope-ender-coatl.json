@@ -1,0 +1,12 @@
+{
+  "name": "Hope-Ender Coatl",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Eldrazi Snake",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\nFlash\nWhen you cast this spell, counter target spell an opponent controls unless they pay {1}.\nFlying",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
