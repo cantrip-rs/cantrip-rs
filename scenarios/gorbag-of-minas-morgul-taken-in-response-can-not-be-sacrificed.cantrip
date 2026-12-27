@@ -1,0 +1,55 @@
+# Gorbag of Minas Morgul deals combat damage; with its trigger on the stack Bot2 gains control of it with Ray of
+# Command. A player can't sacrifice what they don't control (CR 701.21a), so Bot1 isn't asked as the trigger resolves:
+# Gorbag stays, no card and no Treasure.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Gorbag of Minas Morgul
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Ray of Command
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gorbag of Minas Morgul.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gorbag of Minas Morgul)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Gorbag of Minas Morgul)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Gorbag of Minas Morgul.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Gorbag of Minas Morgul.Tapped = false
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 5
+Bot2.Life = 18
+Bot1.Battlefield.Treasure Token = (absent)

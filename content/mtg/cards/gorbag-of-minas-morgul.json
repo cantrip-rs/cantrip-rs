@@ -1,0 +1,8 @@
+{
+  "name": "Gorbag of Minas Morgul",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Creature — Orc Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a Goblin or Orc you control deals combat damage to a player, you may sacrifice it. When you do, choose one —\n• Draw a card.\n• Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
