@@ -1,0 +1,11 @@
+{
+  "name": "Eternal Dragon",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Dragon Spirit",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\n{3}{W}{W}: Return this card from your graveyard to your hand. Activate only during your upkeep.\nPlainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)",
+  "keywords": [
+    "Flying"
+  ]
+}

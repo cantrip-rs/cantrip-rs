@@ -1,0 +1,45 @@
+# Eternal Dragon: "Activate only during your upkeep." Bot1 has five mana or more with white in it in Bot2's upkeep and again in
+# its own main phase, and the ability is refused both times.
+
+[Bot1 Deck]
+Eternal Dragon
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Hand.Eternal Dragon.Activate(Ability: Plainscycling)
+Bot1.Search(Plains)
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Graveyard.Eternal Dragon.Activate(Ability: #1)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+! Bot1.Graveyard.Eternal Dragon.Activate(Ability: #1)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Black Lotus; Eternal Dragon; Black Lotus

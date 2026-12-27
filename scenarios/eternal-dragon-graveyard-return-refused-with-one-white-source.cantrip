@@ -1,0 +1,45 @@
+# Eternal Dragon's graveyard ability costs {3}{W}{W}. Turn 1 Bot1 plainscycles the Dragon (Mox Jet and Mox Ruby pay {2}), leaving it in the
+# graveyard. In turn 3's upkeep Bot1 has five mana but only one white source (Mox Pearl; the fetched Plains is still in hand), so the return is
+# refused. A {3}{W} mutant would accept it.
+
+[Bot1 Deck]
+Eternal Dragon
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eternal Dragon.Activate(Ability: Plainscycling)
+Bot1.Pass
+Bot1.Search(Plains)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Eternal Dragon.Activate(Ability: #1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Eternal Dragon
+Bot1.Hand = Plains; Plains; Plains
+Bot1.Battlefield.Count = 5
+Bot1.Life = 20
