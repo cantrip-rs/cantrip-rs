@@ -6092,13 +6092,14 @@ pub fn damage_result(cx: &mut Cx, source: ObjectId, target: Target, amount: u32,
 
 /// `damage_together`, telling what each recipient was dealt by all of `hits`, each recipient once. What a replacement effect added
 /// from another source (Eye for an Eye) is not theirs, but was dealt at the same time, so it counts toward lethal damage first
-/// (CR 120.4a): their part of the recipient's excess is at most what they dealt it.
+/// (CR 120.4a, `DamageRecipient::excess_of`).
 fn damage_together_result(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat: bool) -> DamageResult {
     cx.instruction(|cx| {
-        let (outcomes, events, _) = damage_batch(cx, hits, combat);
+        let (outcomes, events, batch) = damage_batch(cx, hits, combat);
         let mut dealt: Vec<DamageTo> = Vec::new();
-        for (at, amount) in outcomes.into_iter().flat_map(|o| o.parts) {
-            let Event::Damage { target, recipient_excess, kind, .. } = events[at] else { unreachable!("the original assignment's damage") };
+        let parts: Vec<(usize, u32)> = outcomes.into_iter().flat_map(|o| o.parts).collect();
+        for &(at, amount) in &parts {
+            let Event::Damage { target, kind, .. } = events[at] else { unreachable!("the original assignment's damage") };
             let to = match dealt.iter().position(|to| to.target == target) {
                 Some(i) => &mut dealt[i],
                 None => {
@@ -6107,7 +6108,17 @@ fn damage_together_result(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat:
                 }
             };
             to.amount += amount;
-            to.excess = recipient_excess.min(to.amount);
+        }
+        for to in &mut dealt {
+            let Target::Object(id) = to.target else { continue };
+            let recipient = batch.dealt.iter().find(|r| r.object == id).expect("a permanent dealt damage is a recipient of the event");
+            // Whether any of what others dealt it was from deathtouch: any is lethal damage already.
+            let touched = || events.iter().enumerate().any(|(at, event)| {
+                let theirs: u32 = parts.iter().filter(|part| part.0 == at).map(|part| part.1).sum();
+                matches!(*event, Event::Damage { target, amount, known, .. }
+                    if target == to.target && amount > theirs && cx.s().last_known[known as usize].keywords.has(Keyword::Deathtouch))
+            });
+            to.excess = recipient.excess_of(to.amount, touched);
         }
         DamageResult { dealt }
     }, |_| true)
@@ -6437,6 +6448,22 @@ impl DamageRecipient {
         });
         let lethal = creature.into_iter().chain(self.other_lethal).min();
         lethal.map_or(0, |lethal| self.amount - lethal.min(self.amount))
+    }
+
+    /// The excess of `amount` of the event's damage to it, what the rest of the event dealt it counted toward lethal damage first
+    /// (CR 120.4a); `touched`: whether any of the rest was from deathtouch.
+    fn excess_of(&self, amount: u32, touched: impl Fn() -> bool) -> u32 {
+        let others = self.amount - amount;
+        if others == 0 {
+            return self.excess();
+        }
+        let creature = self.creature_toughness.map(|toughness| {
+            let left = toughness.saturating_sub(self.prior_marked).saturating_sub(others);
+            // Any damage from deathtouch is lethal: the others' if theirs was, else the first of `amount`.
+            if !self.deathtouch { left } else if touched() { 0 } else { left.min(1) }
+        });
+        let lethal = creature.into_iter().chain(self.other_lethal.map(|lethal| lethal.saturating_sub(others))).min();
+        lethal.map_or(0, |lethal| amount - lethal.min(amount))
     }
 }
 

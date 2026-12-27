@@ -47,6 +47,18 @@ static PART_TAKER: CardDef = CardDef {
     replacements: &[replacement(ReplacementKind::Damage, to_another, all_but_two, "two of it to this").with_damage(two_to_this)],
     ..WALKER
 };
+/// Two more damage to the same permanent at the same time, from this: Eye for an Eye's damage, moved by a second redirection.
+fn unchanged(_: &dyn Query, _: &Asker, _: &mut Proposal) {}
+fn two_from_this(_: &dyn Query, a: &Asker, before: &DamageEvent, _: &DamageEvent) -> Vec<DamageComponent> {
+    vec![DamageComponent::Additional(DamageEvent { source: a.source, amount: 2, ..*before })]
+}
+static ADDER: CardDef = CardDef {
+    name: "Excess Adder",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::Damage, to_another, unchanged, "two from this too").with_damage(two_from_this)],
+    ..CardDef::BLANK
+};
+static TOUCH_ADDER: CardDef = CardDef { name: "Excess Touch Adder", keywords: Keywords::of(&[Keyword::Deathtouch]), ..ADDER };
 fn to_self_proposed(_: &dyn Query, a: &Asker, p: &Proposal) -> bool {
     matches!(p, Proposal::Damage(d) if d.target == Target::Object(a.source))
 }
@@ -113,6 +125,8 @@ fn game(defs: &[&'static CardDef]) -> (Game, Vec<ObjectId>) {
         &IMMUNE,
         &REDIRECTOR,
         &PART_TAKER,
+        &ADDER,
+        &TOUCH_ADDER,
         &DOUBLER,
         &ASCENDANT,
         &REDIRECTING_ASCENDANT,
@@ -210,6 +224,18 @@ fn excess_damage_of_a_part_dealt_elsewhere_is_each_recipients_own() {
         assert_eq!(result.excess_to(Target::Object(ids[1])), on_bear);
         assert_eq!(result.excess_to(Target::Object(ids[2])), 1);
         assert_eq!(result.excess_to_a_creature(), on_bear > 0, "a planeswalker's excess is no creature's");
+    }
+}
+/// What another source dealt at the same time counts toward lethal damage first, and only what the instruction's own source dealt
+/// above the rest of it is dealt this way (CR 120.4a): from deathtouch, all but 1 of it where the other left something to deal.
+#[test]
+fn excess_damage_beside_another_sources_is_what_its_own_source_dealt_above_lethal() {
+    for (source, adder, amount, excess) in
+        [(&BEAR, &ADDER, 4, 2), (&TOUCH, &ADDER, 4, 3), (&TOUCH, &ADDER, 1, 0), (&BEAR, &TOUCH_ADDER, 4, 4), (&TOUCH, &TOUCH_ADDER, 4, 4)]
+    {
+        let (mut g, ids) = game(&[source, &BEAR, adder]);
+        let result = hit(&mut g, ids[0], ids[1], amount);
+        assert_eq!(result, DamageResult { dealt: vec![to(Target::Object(ids[1]), amount, excess)] }, "{} beside {}", source.name, adder.name);
     }
 }
 /// CR 120.4a: damage beyond 1 from a source with deathtouch is excess, noncombat damage as much as combat.

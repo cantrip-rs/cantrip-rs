@@ -1,0 +1,80 @@
+# Windswift Slice has Craw Wurm, which has deathtouch from Basilisk Collar, deal 6 damage to Bot2's Yoked Ox (0/4). Bot2's Harm's
+# Way has 2 of it dealt to Bot2 instead, so Bot2's Eye for an Eye deals 2 to Bot1, which Bot1's Harm's Way has dealt to the Ox at
+# the same time. Eye for an Eye's 2 leave the Ox short of lethal damage, so the first of the Wurm's 4 is lethal and the other 3 are
+# in excess (CR 120.4a): three Elf Warriors.
+
+[Bot1 Deck]
+Windswift Slice
+Black Lotus x2
+Craw Wurm
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Harm's Way
+Forest
+Basilisk Collar
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Plains
+Yoked Ox
+Black Lotus
+Eye for an Eye
+Harm's Way
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Craw Wurm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Hand.Black Lotus.Cast
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip; Craw Wurm)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Windswift Slice.Cast
+Bot1.Target(Bot1.Battlefield.Craw Wurm)
+Bot1.Target(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Eye for an Eye.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Bot1.Battlefield.Craw Wurm)
+Bot1.Pass
+Bot2.Hand.Harm's Way.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Bot1.Battlefield.Craw Wurm)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Eye for an Eye)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 18
+Bot2.Battlefield = Island; Plains
+Bot1.Battlefield = Basilisk Collar; Craw Wurm; Elf Warrior Token; Elf Warrior Token; Elf Warrior Token; Forest; Mox Emerald; Mox Pearl; Mox Ruby
