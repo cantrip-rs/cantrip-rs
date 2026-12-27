@@ -1,0 +1,35 @@
+# Sticky Fingers: Boomerang returns the enchanted Memnite to its owner's hand. It left the battlefield but did not die
+# (CR 700.4): the Aura goes to the graveyard and no card is drawn.
+
+[Bot1 Deck]
+Mox Ruby
+Sticky Fingers
+Memnite
+Mox Sapphire
+Mox Sapphire
+Boomerang
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sticky Fingers.Cast(Memnite)
+Bot1.Hand.Mox Sapphire#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+? Bot1.Battlefield.Memnite.Keywords = Menace
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Boomerang.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand = Memnite; Mountain
+Bot1.Graveyard = Sticky Fingers; Boomerang

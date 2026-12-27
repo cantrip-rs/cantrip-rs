@@ -1,0 +1,46 @@
+# Sticky Fingers on Bot2's Memnite: the quoted ability is the creature's, so Bot2 creates the Treasure when it connects
+# (CR 113.8). When it dies, the Aura's own ability draws the card for Bot1, who controls the Aura (CR 603.10a).
+
+[Bot1 Deck]
+Mox Ruby
+Sticky Fingers
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sticky Fingers.Cast(Memnite)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Battlefield.Treasure Token.Tapped = false
+? Bot2.Battlefield.Treasure Token#2 = (absent)
+? Bot1.Battlefield.Treasure Token = (absent)
+? Bot1.Hand.Count = 5
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 8
+Bot1.Graveyard = Sticky Fingers; Shock
+Bot2.Graveyard = Memnite
