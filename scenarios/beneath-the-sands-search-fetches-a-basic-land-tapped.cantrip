@@ -1,0 +1,36 @@
+# Beneath the Sands ({2}{G} sorcery): search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+# Bot1 pays {2}{G} with Mox Emerald, Mox Sapphire and Island, and the search fetches the only Forest in its library.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Beneath the Sands
+Island x3
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Beneath the Sands.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Beneath the Sands
