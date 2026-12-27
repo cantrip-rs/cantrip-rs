@@ -1,0 +1,11 @@
+{
+  "name": "Eldrazi Skyspawner",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\nFlying\nWhen this creature enters, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\"",
+  "keywords": [
+    "Flying"
+  ]
+}
