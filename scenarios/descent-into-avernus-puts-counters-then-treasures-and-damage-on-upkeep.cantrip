@@ -1,0 +1,38 @@
+# Descent into Avernus ({2}{R}): "At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure
+# tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment." Turn 1 Black Lotus
+# pays for it with three red. On Bot1's turn 3 upkeep the counters go to two, so X is 2: each player gets two Treasures and takes two damage.
+
+[Bot1 Deck]
+Mountain x5
+Black Lotus
+Descent into Avernus
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Descent into Avernus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Battlefield.Descent into Avernus.Counters.Descent = 2
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot2.Battlefield.Treasure Token#1.Tapped = false
+Bot2.Battlefield.Treasure Token#2.Tapped = false

@@ -1,0 +1,47 @@
+# Descent into Avernus over two upkeeps: the counters stay on the enchantment. Turn 3 puts them at two (two Treasures and two damage each), and
+# turn 5 adds two more, so X is 4 (four Treasures and four damage each). Each player goes from 20 to 14 (CR 122.1).
+
+[Bot1 Deck]
+Mountain x5
+Black Lotus
+Descent into Avernus
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Descent into Avernus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 14
+Bot2.Life = 14
+Bot1.Battlefield.Descent into Avernus.Counters.Descent = 4
+Bot1.Battlefield.Treasure Token#6.Tapped = false
+Bot1.Battlefield.Treasure Token#7 = (absent)
+Bot2.Battlefield.Treasure Token#6.Tapped = false
+Bot2.Battlefield.Treasure Token#7 = (absent)

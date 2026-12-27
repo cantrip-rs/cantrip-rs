@@ -1,0 +1,6 @@
+{
+  "name": "Descent into Avernus",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment."
+}
