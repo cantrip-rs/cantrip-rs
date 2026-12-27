@@ -1,0 +1,6 @@
+{
+  "name": "Wash Away",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Cleave {1}{U}{U} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)\nCounter target spell [that wasn't cast from its owner's hand]."
+}
