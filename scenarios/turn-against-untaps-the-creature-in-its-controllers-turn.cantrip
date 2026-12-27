@@ -1,0 +1,53 @@
+# Turn Against is an instant: cast in Bot2's second main phase at the Memnite that attacked, it untaps it (CR 701.26b).
+# It may also target its caster's own creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Turn Against
+Turn Against
+Black Lotus
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Turn Against.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T5 Bot1.DeclareAttackers]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Ornithopter > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Turn Against.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
