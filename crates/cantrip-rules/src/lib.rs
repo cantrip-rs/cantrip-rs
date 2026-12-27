@@ -434,6 +434,8 @@ mod hexproof_from_abilities_tests;
 #[cfg(test)]
 mod player_hexproof_from_tests;
 #[cfg(test)]
+mod player_shroud_tests;
+#[cfg(test)]
 mod player_protection_tests;
 #[cfg(test)]
 mod mana_cost_change_tests;

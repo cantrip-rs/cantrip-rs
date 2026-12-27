@@ -4504,6 +4504,7 @@ pub fn can_target_with_x(cards: &CardTable, state: &GameState, log: &[Record], a
                 match e.kind {
                     EffectKind::PlayerProtectionFromEverything => return false,
                     EffectKind::PlayerProtectionFromPlayer(from) if from == asker.controller => return false,
+                    EffectKind::PlayerShroud => return false,
                     EffectKind::PlayerHexproof if opponent => hexproof = true,
                     EffectKind::PlayerHexproofFrom(qualities) if opponent => hexproof_from = hexproof_from.and(qualities),
                     _ => {}
