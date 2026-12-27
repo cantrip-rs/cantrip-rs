@@ -1,0 +1,90 @@
+# Kami of the Painted Road (Spirit, 3/3; "Whenever you cast a Spirit or Arcane spell, this creature gains protection from the color of
+# your choice until end of turn." CR 603.1, 702.16a, 608.2d). Turn 5: Kami is cast for five mana (Plains x3 and two Mox Pearls). Turn 7
+# (Bot1's turn): Bot1 casts Angelic Curator, an Angel Spirit, and the trigger chooses Blue. Bot2's blue
+# Unsummon is refused on Turn 7. On Turn 8 (Bot2's turn) the protection has ended and Unsummon bounces Kami.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Kami of the Painted Road
+Angelic Curator
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kami of the Painted Road.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Angelic Curator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Kami of the Painted Road.ProtectionFrom = Blue
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Kami of the Painted Road)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Kami of the Painted Road)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kami of the Painted Road = (absent)
+
+[Expect]
+Turn = 8
+Bot2.Graveyard = Unsummon
