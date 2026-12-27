@@ -1,0 +1,75 @@
+# Doubling Season lets Wrenn and Realmbreaker enter with 8 loyalty and use its -7 at once. With the emblem Bot1 casts Black Lotus from
+# its graveyard; Lightning Bolt, no permanent spell, stays there, and Evolving Wilds waits, the turn's land being played (CR 305.2).
+# On Bot2's turn Bot1 can cast no Lotus from there, nor Bot2 from its own. On turn 3 Wrenn, which the Bolt had destroyed, is cast from
+# the graveyard and makes a second emblem; the Wilds is played from there.
+
+[Bot1 Deck]
+Black Lotus x3
+Evolving Wilds
+Doubling Season
+Wrenn and Realmbreaker
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wrenn and Realmbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wrenn and Realmbreaker.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems = Wrenn and Realmbreaker emblem
+! Bot1.Graveyard.Evolving Wilds.Play
+Bot1.Graveyard.Black Lotus.Cast(Ability: You may play lands)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wrenn and Realmbreaker)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: You may play lands)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot2.Graveyard.Black Lotus.Cast(Ability: You may play lands)
+Bot2.Pass
+! Bot1.Graveyard.Black Lotus.Cast(Ability: You may play lands)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Graveyard.Black Lotus.Cast(Ability: You may play lands)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Graveyard.Wrenn and Realmbreaker.Cast(Ability: You may play lands)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wrenn and Realmbreaker.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Evolving Wilds.Play
+
+[Expect]
+Turn = 3
+Bot1.Emblems = Wrenn and Realmbreaker emblem; Wrenn and Realmbreaker emblem
+Bot1.Battlefield.Evolving Wilds.Tapped = false
+Bot2.Life = 20

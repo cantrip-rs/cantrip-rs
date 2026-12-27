@@ -1,0 +1,50 @@
+# Bot1's Mountain has "{T}: Add one mana of any color" from Wrenn and Realmbreaker, and Bot2's hasn't. The +1 makes it a 3/3 Elemental
+# with vigilance, hexproof and haste: it attacks at once, stays untapped, makes blue mana, and Bot2's Lightning Bolt can't target it.
+# It is a creature through Bot2's turn and only a land again on turn 3, when the +1 is used with no target.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Wrenn and Realmbreaker
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wrenn and Realmbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wrenn and Realmbreaker.Activate(Bot1.Battlefield.Mountain; Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mountain > Bot2)
+[Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Mountain.Activate(Color: Blue; Ability: any color)
+? Bot1.Mana = {U}
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Battlefield.Mountain.Activate(Color: Blue)
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mountain)
+? Bot1.Battlefield.Mountain.Types = Land; Creature
+? Bot1.Battlefield.Mountain.Subtypes = Elemental; Mountain
+? Bot1.Battlefield.Mountain.Power = 3
+? Bot1.Battlefield.Mountain.Toughness = 3
+? Bot1.Battlefield.Mountain.Keywords = Haste; Hexproof; Vigilance
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mountain.Types = Land
+Bot1.Battlefield.Wrenn and Realmbreaker.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wrenn and Realmbreaker.Counters.Loyalty = 6
+Bot1.Battlefield.Mountain.Types = Land

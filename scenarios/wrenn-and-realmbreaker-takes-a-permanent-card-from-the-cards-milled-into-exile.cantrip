@@ -1,0 +1,46 @@
+# The -2 mills three cards, which Rest in Peace exiles instead: they are still the milled cards (CR 701.17c), and Bot1 takes the
+# Memnite among them. Lightning Bolt is no permanent card. A second use on turn 3 is declined.
+
+[Bot1 Deck]
+Black Lotus x2
+Rest in Peace
+Wrenn and Realmbreaker
+Swamp x3
+Lightning Bolt
+Memnite
+Forest
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wrenn and Realmbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wrenn and Realmbreaker.Activate(Ability: Mill three)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Memnite)
+? Bot1.Hand = Swamp; Swamp; Swamp; Memnite
+? Bot1.Battlefield.Wrenn and Realmbreaker.Counters.Loyalty = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wrenn and Realmbreaker.Activate(Ability: Mill three)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield = Rest in Peace
+Bot1.Hand = Swamp; Swamp; Swamp; Memnite; Ornithopter
