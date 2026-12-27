@@ -1,0 +1,46 @@
+# Hour of Eternity with X = 2 costs {2}{2}{U}{U}{U}. Llanowar Elves and Grizzly Bears are exiled and each is copied as a 4/4 black
+# Zombie; Memnite stays in the graveyard. Buried Alive is no creature card.
+
+[Variant]
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x4
+Hour of Eternity
+Buried Alive
+Island
+Llanowar Elves
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Llanowar Elves; Grizzly Bears; Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hour of Eternity.Cast(X: 2)
+! Bot1.Target(Buried Alive)
+Bot1.Target(Llanowar Elves; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Memnite.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Colors = Black
+? Bot1.Battlefield.Llanowar Elves.Subtypes = Zombie
+? Bot1.Battlefield.Llanowar Elves.Power = 4
+? Bot1.Battlefield.Llanowar Elves.Toughness = 4
+? Bot1.Battlefield.Llanowar Elves.Token = true
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+
+[Expect]
+Exile = Grizzly Bears; Llanowar Elves
+Bot1.Battlefield = Grizzly Bears; Llanowar Elves
