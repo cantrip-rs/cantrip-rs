@@ -1,0 +1,11 @@
+{
+  "name": "Kinzu of the Bleak Coven",
+  "manaCost": "{4}{B}",
+  "type": "Legendary Creature — Phyrexian Vampire",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever another nontoken creature you control dies, you may pay 2 life and exile it. If you do, create a token that's a copy of that creature, except it's 1/1 and has toxic 1. (Players dealt combat damage by it also get a poison counter.)",
+  "keywords": [
+    "Flying"
+  ]
+}
