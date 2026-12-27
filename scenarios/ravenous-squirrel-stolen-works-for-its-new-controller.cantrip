@@ -1,0 +1,76 @@
+# "You" is the Squirrel's controller, and a permanent you control but don't own is yours to sacrifice (CR 701.21a). On turn 2 Bot2
+# takes the Squirrel with Act of Treason (the Lotus sacrificed to pay for it came before, so nothing). A second Black Lotus Bot2
+# sacrifices while controlling it gives a counter. Bot1, its owner, then sacrifices its own Black Lotus: nothing triggers. Bot2
+# sacrifices Bot1's Memnite, taken by a second Act of Treason, to the Squirrel's ability: another counter, and Bot2 gains the life
+# and draws. The Squirrel returns to Bot1 with both counters.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Ravenous Squirrel
+Memnite
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Black Lotus
+Black Lotus
+Act of Treason
+Act of Treason
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ravenous Squirrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ravenous Squirrel)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ravenous Squirrel.Power = 1
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ravenous Squirrel.Power = 2
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 0
+? Bot1.Graveyard = Black Lotus
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Ravenous Squirrel.Activate
+Bot2.Choose(Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ravenous Squirrel.Power = 3
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 21
+Bot1.Life = 20
+Bot2.Library.Count = 11
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Ravenous Squirrel.Power = 3
+Bot1.Battlefield.Ravenous Squirrel.Toughness = 3

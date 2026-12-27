@@ -1,0 +1,77 @@
+# Ravenous Squirrel: "Whenever you sacrifice an artifact or creature, put a +1/+1 counter on this creature." Turn 2 Bot2 sacrifices its
+# own Black Lotus for mana: that is not Bot1's sacrifice, nothing triggers. On turn 5 Pitiless Carnage sacrifices an artifact creature
+# (Ornithopter: one trigger, not two), a creature that is no artifact (Grizzly Bears), an artifact that is no creature (Mox Pearl) and
+# a land (Island: no trigger) at once, so there are three triggers, one for each (CR 603.2c), and the Squirrel is a 4/4. It is a 1/1
+# Squirrel creature, cast with green for its hybrid {B/G}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Ravenous Squirrel
+Ornithopter
+Grizzly Bears
+Island
+Pitiless Carnage
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ravenous Squirrel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ravenous Squirrel.Power = 1
+? Bot1.Battlefield.Ravenous Squirrel.Toughness = 1
+? Bot1.Battlefield.Ravenous Squirrel.Types = Creature
+? Bot1.Battlefield.Ravenous Squirrel.Subtypes = Squirrel
+? Bot1.Battlefield.Ravenous Squirrel.Colors = Black; Green
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 0
+? Bot2.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Battlefield.Ravenous Squirrel.Power = 1
+Bot1.Hand.Pitiless Carnage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Grizzly Bears; Mox Pearl; Island)
+Bot1.Triggers(Ravenous Squirrel; Ravenous Squirrel; Ravenous Squirrel)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ravenous Squirrel.Power = 4
+Bot1.Battlefield.Ravenous Squirrel.Toughness = 4
+Bot1.Battlefield.Ravenous Squirrel.Counters.PlusOnePlusOne = 3

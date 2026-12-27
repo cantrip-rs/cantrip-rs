@@ -1,0 +1,64 @@
+# Ravenous Squirrel reads what was sacrificed as it last existed on the battlefield (CR 603.10a): Mutavault, animated into a 2/2
+# creature, is sacrificed to the Squirrel's ability and triggers it, though the card in the graveyard is only a land. Unanimated it
+# is no creature and can't pay the cost.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Ravenous Squirrel
+Mutavault
+Mox Ruby
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ravenous Squirrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ravenous Squirrel.Activate
+! Bot1.Choose(Mutavault)
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ravenous Squirrel.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ravenous Squirrel.Activate
+Bot1.Choose(Mutavault)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mutavault; Mox Ruby
+Bot1.Battlefield.Ravenous Squirrel.Power = 3
+Bot1.Life = 22
