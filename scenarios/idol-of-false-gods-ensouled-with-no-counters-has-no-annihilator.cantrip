@@ -1,0 +1,60 @@
+# Ensoul Artifact makes Idol of False Gods a 5/5 creature while it has no +1/+1 counters: its own effect doesn't apply, so it has no
+# annihilator. It attacks without a trigger, and Bot2 keeps Ornithopter and takes 5. Black and red mana don't pay the {C} of its
+# other ability.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Idol of False Gods
+Mox Jet
+Mox Ruby
+Ensoul Artifact
+Mass Hysteria
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Idol of False Gods.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Idol of False Gods.Activate(Mana: short)
+Bot1.Hand.Ensoul Artifact.Cast(Bot1.Battlefield.Idol of False Gods; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mass Hysteria.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Idol of False Gods.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Idol of False Gods.Power = 5
+Bot1.Attack(Idol of False Gods > Bot2)
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Idol of False Gods.Toughness = 5
