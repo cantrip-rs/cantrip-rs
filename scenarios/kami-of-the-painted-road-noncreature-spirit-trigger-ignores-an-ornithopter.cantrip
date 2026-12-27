@@ -1,0 +1,78 @@
+# Kami of the Painted Road ("Whenever you cast a Spirit or Arcane spell ..." CR 603.1, 702.16a). Kami is cast on Turn 5. On Turn 7 Bot1
+# casts Ornithopter, an artifact creature that is not a Spirit or an Arcane spell, so the trigger does not happen: Kami has no protection,
+# and Bot2's blue Unsummon bounces it on the same turn.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Kami of the Painted Road
+Ornithopter
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kami of the Painted Road.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kami of the Painted Road.ProtectionFrom = (absent)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Kami of the Painted Road)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kami of the Painted Road = (absent)
+
+[Expect]
+Turn = 7
+Bot2.Graveyard = Unsummon

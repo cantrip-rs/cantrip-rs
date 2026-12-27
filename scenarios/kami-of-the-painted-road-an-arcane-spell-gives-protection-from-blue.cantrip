@@ -1,0 +1,54 @@
+# Kami of the Painted Road, "Whenever you cast a Spirit or Arcane spell": on turn 3 Bot1 casts Reach Through Mists, an instant with the
+# subtype Arcane (CR 205.3k). The trigger resolves first and Bot1 chooses blue, so Bot2's Unsummon can't target the Kami that turn; it can
+# target Bot1's Ornithopter.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Kami of the Painted Road
+Reach Through Mists
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kami of the Painted Road.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reach Through Mists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Kami of the Painted Road.ProtectionFrom = Blue
+? Stack = Reach Through Mists
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Kami of the Painted Road)
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Unsummon

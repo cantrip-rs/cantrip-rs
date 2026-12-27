@@ -1,0 +1,8 @@
+{
+  "name": "Kami of the Painted Road",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, this creature gains protection from the color of your choice until end of turn."
+}
