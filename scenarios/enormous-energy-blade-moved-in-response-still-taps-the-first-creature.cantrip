@@ -1,0 +1,57 @@
+# "Tap that creature" is the creature this Equipment became attached to, not the one it is attached to when the trigger
+# resolves. With the trigger for Memnite on the stack, Bot1 moves the Blade to Ornithopter with Stolen Uniform. That is a second
+# trigger, so Ornithopter is tapped, and then Memnite is tapped too.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Memnite
+Ornithopter
+Enormous Energy Blade
+Stolen Uniform
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Enormous Energy Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Enormous Energy Blade.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stolen Uniform.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Enormous Energy Blade)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Enormous Energy Blade.AttachedTo = Ornithopter
