@@ -1,0 +1,38 @@
+# "You may reveal a creature card": with two creature cards among the three, both together and the land are refused, and Bot1
+# declines. All three go to the graveyard, and nothing was revealed.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x2
+Tapping at the Window
+Island x11
+Grizzly Bears
+Memnite
+Forest
+Swamp
+Island x30
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Tapping at the Window.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+! Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Choose()
+
+[Expect]
+Bot1.Revealed = (absent)
+Bot1.Looked = Grizzly Bears; Memnite; Forest
+Bot1.Graveyard.Count = 4
+Bot1.Hand.Count = 11
+Bot1.Library.Top = Swamp

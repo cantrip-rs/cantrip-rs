@@ -1,0 +1,46 @@
+# Tapping at the Window {1}{G} hand-cast on Turn 3 with two Forests: Bot1 looks at the top three (Grizzly Bears, Island, Island)
+# and takes the Grizzly Bears into hand. The two Islands go to the graveyard, with the spell itself (three cards); the library top is a Swamp.
+
+[Bot1 Deck]
+Forest
+Forest
+Tapping at the Window
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Island
+Island
+Swamp
+Grizzly Bears
+Island
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Tapping at the Window.Cast
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Revealed = Grizzly Bears
+Bot1.Looked = Grizzly Bears; Island; Island
+Bot1.Library.Top = Swamp
+Bot1.Graveyard.Count = 3
