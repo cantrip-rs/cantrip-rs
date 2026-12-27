@@ -1,0 +1,6 @@
+{
+  "name": "Visions of Ruin",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent sacrifices an artifact. For each artifact sacrificed this way, you create a Treasure token.\nFlashback {8}{R}{R}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

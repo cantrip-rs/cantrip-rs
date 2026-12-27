@@ -1,0 +1,77 @@
+# Visions of Ruin {3}{R}: each opponent sacrifices an artifact of their choice (CR 701.21a). Bot2 has two and sacrifices
+# Memnite, Bot3 has none and sacrifices nothing: one Treasure for Bot1, whose own artifacts stay. With Juggernaut (mana value 4)
+# in the command zone the flashback costs {4}{R}{R}. Both opponents then have an artifact: two Treasures more. The Treasures are
+# not spent.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: maximum 30
+Bot3: maximum 30
+
+[Bot1 Commander]
+Juggernaut
+
+[Bot1 Deck]
+Gleemox x5
+Visions of Ruin
+Gleemox
+Island x40
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x40
+
+[Bot3 Deck]
+Darksteel Citadel
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Visions of Ruin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Bot1.Battlefield.Gleemox)
+Bot2.Choose(Memnite)
+? Bot2.Battlefield = Ornithopter
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+[T6 Bot3.Main1]
+Bot3.Hand.Darksteel Citadel.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Visions of Ruin.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile = Visions of Ruin
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot1.Battlefield.Treasure Token#4 = (absent)
+Bot2.Graveyard = Ornithopter; Memnite
+Bot3.Graveyard = Darksteel Citadel
