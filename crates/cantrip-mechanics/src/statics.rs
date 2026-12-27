@@ -1663,6 +1663,13 @@ pub fn spells_you_cast(_: &dyn Query, asker: &Asker, _: ObjectId, caster: Player
     caster == asker.controller
 }
 
+/// "You may cast creature spells as though they had flash" (CR 702.8a, 601.3) as a `CardDef::flash_rules` entry: each creature spell
+/// the source's controller casts, from whatever zone, judged as the card that would be cast; a noncreature spell is not affected and
+/// no opponent's spell is. Prophet of Kruphix and Vivien, Champion of the Wilds print it.
+pub fn creature_spells_you_cast(q: &dyn Query, asker: &Asker, card: ObjectId, caster: PlayerId) -> bool {
+    caster == asker.controller && q.chars(card).is(CardType::Creature)
+}
+
 /// "Your opponents can't cast spells with the chosen name" (CR 101.2, 601.3) as a `CardDef::spell_rules` entry: a spell cast by a
 /// player other than the permanent's controller is barred when it, as it would be cast, has the name (`library::object_has_name`),
 /// so half of a split card is judged by its own name and a face-down spell has none (CR 708.2a). With no name chosen it stops
