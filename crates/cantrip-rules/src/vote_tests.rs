@@ -1,0 +1,161 @@
+//! A vote (CR 701.38) with three players: "while voting, you may vote an additional time" (`PlayRule::AdditionalVotes`) and what
+//! each voter is told once every vote is cast (`Event::VotingFinished`). Test-only cards: a permanent with an ability that holds
+//! a vote for "red" or "blue", and one that gives its controller an additional vote.
+
+use crate::{Game, Setup};
+use cantrip_api::*;
+use cantrip_mechanics::vote;
+use cantrip_state::{Frame, FrameKind};
+
+const YOU: PlayerId = PlayerId(0);
+const LEFT: PlayerId = PlayerId(1);
+const RIGHT: PlayerId = PlayerId(2);
+
+fn council(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let [aye, nay] = vote::for_options::<2>(g, item, &COUNCIL)?;
+    g.add_counters(item.object, CounterKind::PlusOne, aye.len() as i32);
+    g.add_counters(item.object, CounterKind::Charge, nay.len() as i32);
+    Ok(())
+}
+
+/// Marks what its controller's trigger is told: a counter for each opponent of a kind.
+fn finished(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let with = vote::opponents_with_your_vote(g, item).len() as i32;
+    g.add_counters(item.object, CounterKind::PlusOne, with);
+    g.add_counters(item.object, CounterKind::Charge, vote::opponents_with_another_vote(item) as i32);
+    Ok(())
+}
+
+static COUNCIL: CardDef = CardDef {
+    name: "Vote Test Council",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(Cost::NONE, council, "Each player votes for aye or nay.")],
+    labels: &["aye", "nay"],
+    ..CardDef::BLANK
+};
+static AGAIN: CardDef = CardDef {
+    name: "Vote Test Second Voice",
+    types: TypeSet::of(&[CardType::Artifact]),
+    play_rules: &[PlayRule::AdditionalVotes(1)],
+    ..CardDef::BLANK
+};
+static LISTENER: CardDef = CardDef {
+    name: "Vote Test Listener",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(vote::PLAYERS_FINISH_VOTING, finished, "Whenever players finish voting, mark who voted how.")],
+    ..CardDef::BLANK
+};
+static FILLER: CardDef = CardDef { name: "Vote Test Filler", types: TypeSet::of(&[CardType::Land]), has_cost: false, ..CardDef::BLANK };
+
+fn put(g: &mut Game, def: &'static CardDef, player: PlayerId) -> ObjectId {
+    let mut obj = Obj::new(g.cards.id_of(def), player, Zone::BATTLEFIELD);
+    obj.timestamp = g.state.timestamp();
+    let id = g.state.push_obj(obj);
+    g.state.zone_push(Zone::BATTLEFIELD, id);
+    g.state.see_statics();
+    id
+}
+
+/// Three players at your first main phase, a council under your control.
+fn game() -> (Game, ObjectId) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&COUNCIL, &AGAIN, &LISTENER, &FILLER])));
+    let deck = || vec![table.id_of(&FILLER); 20];
+    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck(), deck()], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    let council = put(&mut g, &COUNCIL, YOU);
+    (g, council)
+}
+
+/// Holds the vote and plays the stack out. `votes` answers each question of the vote in order: who is asked, and "aye", "nay", or
+/// "again" / "enough" to an additional vote; every one is asked, and no other.
+fn hold(g: &mut Game, council: ObjectId, votes: &[(PlayerId, &str)]) -> Vec<(PlayerId, u32, u32)> {
+    let start = g.log.len();
+    g.run();
+    let r = g.pending().cloned().expect("a question");
+    let RequestKind::Priority { options } = &r.kind else { panic!("unexpected {:?}", r.kind) };
+    let option = options.iter().find(|o| o.kind == ActionKind::ActivateAbility && o.source == Some(council)).expect("the ability is offered");
+    g.answer(r.id, r.player, Answer::Act(Action::of(option))).unwrap();
+    let mut votes = votes.iter();
+    for _ in 0..40 {
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let answer = match &r.kind {
+            RequestKind::Priority { .. } if g.state.stack.is_empty() => break,
+            RequestKind::Priority { .. } => Answer::Pass,
+            kind => {
+                let &(player, vote) = votes.next().unwrap_or_else(|| panic!("nobody else is asked, but {:?} is: {kind:?}", r.player));
+                assert_eq!(r.player, player);
+                match (kind, vote) {
+                    (RequestKind::May { .. }, "again") => Answer::Yes,
+                    (RequestKind::May { .. }, "enough") => Answer::No,
+                    (RequestKind::ChooseModes { .. }, "aye") => Answer::Modes(vec![0]),
+                    (RequestKind::ChooseModes { .. }, "nay") => Answer::Modes(vec![1]),
+                    other => panic!("unexpected {other:?}"),
+                }
+            }
+        };
+        g.answer(r.id, r.player, answer).unwrap();
+    }
+    assert!(votes.next().is_none(), "a vote was not asked for");
+    g.log[start..].iter().filter_map(|r| if let Event::VotingFinished { player, with, against } = r.event { Some((player, with, against)) } else { None }).collect()
+}
+
+fn marks(g: &Game, id: ObjectId) -> (i32, i32) {
+    (g.state.obj(id).counters(CounterKind::PlusOne), g.state.obj(id).counters(CounterKind::Charge))
+}
+
+#[test]
+fn each_voter_is_told_who_agreed_and_who_did_not() {
+    let (mut g, council) = game();
+    let finished = hold(&mut g, council, &[(YOU, "aye"), (LEFT, "nay"), (RIGHT, "aye")]);
+    assert_eq!(finished, vec![(YOU, 0b100, 0b010), (LEFT, 0, 0b101), (RIGHT, 0b001, 0b010)]);
+    assert_eq!(marks(&g, council), (2, 1));
+}
+
+/// The additional votes are made with the first, before the next player votes, one for each such permanent, and any may be
+/// declined, which ends that player's voting; nobody else gets one.
+#[test]
+fn additional_votes_add_up_and_may_be_declined() {
+    let (mut g, council) = game();
+    put(&mut g, &AGAIN, YOU);
+    put(&mut g, &AGAIN, YOU);
+    hold(&mut g, council, &[(YOU, "aye"), (YOU, "again"), (YOU, "nay"), (YOU, "again"), (YOU, "nay"), (LEFT, "aye"), (RIGHT, "aye")]);
+    assert_eq!(marks(&g, council), (3, 2));
+
+    let (mut g, council) = game();
+    put(&mut g, &AGAIN, YOU);
+    put(&mut g, &AGAIN, YOU);
+    hold(&mut g, council, &[(YOU, "aye"), (YOU, "enough"), (LEFT, "nay"), (RIGHT, "nay")]);
+    assert_eq!(marks(&g, council), (1, 2));
+}
+
+/// An opponent who voted for both is among those who voted for your choice and those who voted for another (Erestor's ruling), and is
+/// told of each other voter once.
+#[test]
+fn a_player_with_two_votes_can_agree_and_disagree() {
+    let (mut g, council) = game();
+    put(&mut g, &AGAIN, LEFT);
+    let listener = put(&mut g, &LISTENER, YOU);
+    let finished = hold(&mut g, council, &[(YOU, "aye"), (LEFT, "aye"), (LEFT, "again"), (LEFT, "nay"), (RIGHT, "nay")]);
+    assert_eq!(finished, vec![(YOU, 0b010, 0b110), (LEFT, 0b101, 0), (RIGHT, 0b010, 0b011)]);
+    assert_eq!(marks(&g, listener), (1, 2), "one opponent with your vote, two with another");
+}
+
+/// The trigger is for its controller's own vote: an opponent's listener hears of theirs, once a vote.
+#[test]
+fn the_trigger_is_told_of_its_controllers_vote() {
+    let (mut g, council) = game();
+    let yours = put(&mut g, &LISTENER, YOU);
+    let theirs = put(&mut g, &LISTENER, LEFT);
+    hold(&mut g, council, &[(YOU, "aye"), (LEFT, "nay"), (RIGHT, "aye")]);
+    assert_eq!(marks(&g, yours), (1, 1));
+    assert_eq!(marks(&g, theirs), (0, 2));
+}
