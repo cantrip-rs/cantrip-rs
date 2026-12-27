@@ -1,0 +1,47 @@
+# Two creatures sacrificed at the same time are two sacrifices (CR 603.2c): Bankrupt in Blood's additional cost sacrifices two Memnites,
+# so Smothering Abomination triggers twice, above the spell. Library: 20 after the opening hand, 19 after the draw step of turn 3, 17
+# after the two triggers, 14 after Bankrupt in Blood's own three.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Mox Jet
+Smothering Abomination
+Memnite
+Memnite
+Bankrupt in Blood
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Smothering Abomination.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 19
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Bankrupt in Blood.Cast
+Bot1.Choose(Memnite; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack = Bankrupt in Blood
+? Bot1.Library.Count = 17
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 14
+? Bot1.Battlefield.Smothering Abomination.Power = 4
