@@ -1254,17 +1254,16 @@ fn mana_spent_on(records: &[Record], end: usize, source: ObjectId) -> ManaPool {
 /// `mana_spent_on`, each part by type and by whether it came from a snow source (CR 107.4h; each `Event::ManaSpent` is all
 /// snow mana or none): how much of each, a type that none was spent of included at 0.
 fn mana_units_spent_on(records: &[Record], end: usize, source: ObjectId) -> Vec<(Mana, u32, bool)> {
-    let mut spent = Vec::new();
-    for r in records[..end].iter().rev() {
-        match r.event {
-            Event::ManaSpent { on, cast: false, mana, kinds, .. } if on == source => {
-                spent.extend(Mana::ALL.map(|m| (m, mana.get(m), kinds.has(SourceKind::Snow))));
-            }
-            Event::AbilityActivated { .. } | Event::Resolved { .. } => break,
-            _ => {}
-        }
-    }
-    spent
+    records_spent_on(records, end, source).flat_map(|(mana, kinds)| Mana::ALL.map(|m| (m, mana.get(m), kinds.has(SourceKind::Snow)))).collect()
+}
+
+/// The payments `mana_spent_on` reads, the latest first: the mana of each and the kinds of what made it.
+fn records_spent_on(records: &[Record], end: usize, source: ObjectId) -> impl Iterator<Item = (ManaTally, SourceKinds)> + '_ {
+    let ours = records[..end].iter().rev().take_while(|r| !matches!(r.event, Event::AbilityActivated { .. } | Event::Resolved { .. }));
+    ours.filter_map(move |r| match r.event {
+        Event::ManaSpent { on, cast: false, mana, kinds, .. } if on == source => Some((mana, kinds)),
+        _ => None,
+    })
 }
 
 /// "The mana you spent on {X}" of an activated ability of `source` whose activation is the `AbilityActivated` record at `end`
@@ -1273,6 +1272,22 @@ fn mana_units_spent_on(records: &[Record], end: usize, source: ObjectId) -> Vec<
 /// is, and how much of it was X's, the asking card says. Illusionary Mask asks it; Ice Cauldron reads the same walk.
 pub fn mana_spent_activating(q: &dyn Query, end: usize, source: ObjectId) -> Vec<(Mana, u32, bool)> {
     mana_units_spent_on(q.history().all(), end, source)
+}
+
+/// How much of the mana spent to pay the activation at `end` of an ability of `source` (`mana_spent_activating`) came from a
+/// permanent that was a `kind` as it made the mana (CR 106.3, 601.2h by way of 602.2b). Vazi, Keen Negotiator asks it of an
+/// activation that has just been paid for; `spent::mana_from_a_treasure_spent_to_activate` of the ability resolving.
+pub fn mana_from_spent_activating(q: &dyn Query, end: usize, source: ObjectId, kind: SourceKind) -> u32 {
+    records_spent_on(q.history().all(), end, source).filter(|(_, kinds)| kinds.has(kind)).map(|(mana, _)| mana.total()).sum()
+}
+
+/// Where the activation that put `item` on the stack ended, its `AbilityActivated` record in `q.history().all()`: the first
+/// activation of this ability recorded after the item was put there, as a later one may be waiting above it or may have
+/// resolved already. `None` for a copy, whose cost was not paid (CR 707.10). Protective Sphere, Forsworn Paladin and Jetmir's
+/// Fixer ask what was spent on it.
+pub fn activated_at(q: &dyn Query, item: &StackItem) -> Option<usize> {
+    let own = |r: &Record| r.serial >= item.since && matches!(r.event, Event::AbilityActivated { source, ability, .. } if source == item.object && ability == item.ability);
+    q.history().all().iter().position(own).filter(|_| !item.copied)
 }
 
 /// The mana spent on the cumulative upkeep of `permanent` that has just been paid (CR 702.24a, 106.1b), by type, whatever it was

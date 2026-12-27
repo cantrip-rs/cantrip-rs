@@ -6,11 +6,9 @@ use cantrip_oracle as oracle;
 const PREVENT: &str = "Prevent all damage that would be dealt to you this turn by a source of your choice that shares a color with the mana spent on this activation cost. (Colorless mana prevents no damage.)";
 
 /// The colors of the mana spent on the activation `item` (CR 105.1, 601.2h by way of 602.2b); colorless mana has none (CR 105.2c).
-/// Its own activation is the first of this ability recorded after it was put on the stack: a later one may be waiting above it, or
-/// may have resolved already. A copy's cost was not paid, so nothing was spent on it (CR 707.10).
+/// A copy's cost was not paid, so nothing was spent on it (CR 707.10).
 fn colors_spent(q: &dyn Query, item: &StackItem) -> ColorSet {
-    let own = |r: &Record| r.serial >= item.since && matches!(r.event, Event::AbilityActivated { source, ability, .. } if source == item.object && ability == item.ability);
-    let Some(paid) = q.history().all().iter().position(own).filter(|_| !item.copied) else { return ColorSet(0) };
+    let Some(paid) = history::activated_at(q, item) else { return ColorSet(0) };
     let spent = history::mana_spent_activating(q, paid, item.object);
     spent.into_iter().filter(|&(_, amount, _)| amount > 0).filter_map(|(mana, ..)| mana.color()).fold(ColorSet(0), ColorSet::with)
 }
