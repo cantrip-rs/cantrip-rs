@@ -139,6 +139,14 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     for &id in cx.s().zone(Zone::graveyard(player)) {
         by_way(id, ZoneKind::Graveyard, options);
     }
+    // The land cards in exile, whoever owns them (CR 406.1): "you may play a card from exile with a discovery counter on it".
+    for zone in cx.s().seats().map(Zone::exile) {
+        for &id in cx.s().zone(zone) {
+            if !cx.s().obj(id).card_copy {
+                by_way(id, ZoneKind::Exile, options);
+            }
+        }
+    }
     // The land cards outside the game that a way a permanent gives lets this player play (CR 400.11b, 604.1): The Holodeck's
     // "you may play a permanent card you own from outside the game". The sideboard holds nothing the rules let one play from
     // (CR 400.11a), so only such a way reaches it, and only what the player has outside the game (`Query::outside_the_game`).
