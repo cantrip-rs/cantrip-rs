@@ -5117,6 +5117,15 @@ pub fn you_scry_or_surveil(q: &dyn Query, me: &Asker, event: &Event) -> Option<F
     you_scry(q, me, event).or_else(|| you_surveil(q, me, event))
 }
 
+/// "Whenever you proliferate" (CR 701.34a, 603.2): its controller proliferated, once for each proliferate carried out, whatever
+/// was chosen, including nothing (CR 701.34a). Ezuri, Stalker of Spheres, Scheming Aspirant and Voidwing Hybrid print it.
+pub fn you_proliferate(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::Proliferated { player, .. } if player == me.controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever a creature you control connives" (CR 701.50, 603.2): each connive on its own, once it has been carried out, even if some
 /// or all of it was impossible (CR 701.50f), and never for connive 0 (CR 701.50e). The creature is the trigger's subject
 /// (`Fired::about`), as it last was if it has left the battlefield (CR 701.50b). Glorious Purpose and Ultron, Unlimited print it.
@@ -5347,6 +5356,7 @@ pub const ENCHANTMENT_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_C
 pub const YOU_SCRY: Trigger = when_asked(EventMask::SCRIED, you_scry);
 pub const YOU_SURVEIL: Trigger = when_asked(EventMask::SURVEILLED, you_surveil);
 pub const YOU_SCRY_OR_SURVEIL: Trigger = when_asked(EventMask(EventMask::SCRIED.0 | EventMask::SURVEILLED.0), you_scry_or_surveil);
+pub const YOU_PROLIFERATE: Trigger = when_asked(EventMask::PROLIFERATED, you_proliferate);
 pub const CREATURE_YOU_CONTROL_CONNIVES: Trigger = when_asked(EventMask::CONNIVED, creature_you_control_connives);
 pub const CREATURE_YOU_CONTROL_EXPLORES: Trigger = when_asked(EventMask::EXPLORED, creature_you_control_explores);
 pub const CREATURE_YOU_CONTROL_EXPLORES_A_LAND_CARD: Trigger = when_asked(EventMask::EXPLORED, creature_you_control_explores_a_land_card);

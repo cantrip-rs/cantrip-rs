@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{protection, targets};
+use cantrip_mechanics::{effects, protection, targets};
 use cantrip_oracle as oracle;
 
 /// "Put a -1/-1 counter on up to one target creature and draw a card." (CR 122.1, 121.1.) One sentence, so both are one
@@ -18,11 +18,6 @@ fn counter_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Proliferate." (CR 701.34a): the ability's controller chooses any number of permanents and players with a counter.
-fn proliferate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.proliferate(item.controller, item.object)
-}
-
 /// "Protection from Humans" (CR 702.16a): the subtype Human, read as a subtype of the source.
 pub static CARD: CardDef = CardDef {
     statics: &[protection::from_subtype::<{ Subtype::Human as u16 }>("Protection from Humans")],
@@ -35,7 +30,7 @@ pub static CARD: CardDef = CardDef {
         .targets(&[targets::CREATURE.optional()]),
         ability(
             cost("{B}{B}").and(discard_cards(1)),
-            proliferate,
+            effects::proliferate,
             "{B}{B}, Discard a card: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
         ),
     ],

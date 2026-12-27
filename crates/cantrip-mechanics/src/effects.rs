@@ -567,6 +567,15 @@ pub fn target_creature_gets_and_gains_then_draw_a_card(g: &mut dyn Game, item: &
     draw(g, item, 1)
 }
 
+/// "Target creature gets +`P`/+`T` until end of turn. Proliferate." (CR 611.2a, 701.34a): two sentences, the creature being the spell's
+/// first target; if it is no longer a legal target as the spell resolves, the spell does not resolve and nothing, the proliferate
+/// included, happens (CR 608.2b). Drown in Ichor (-4/-4) and Whisper of the Dross (-1/-1) print it.
+pub fn target_creature_gets_then_proliferate<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_creature_gets::<P, T>(g, item)?;
+    g.end_sentence();
+    proliferate(g, item)
+}
+
 /// "Target creature gets +`P`/+`T` until end of turn. Scry `N`." (CR 611.2a, 701.22a): two sentences, the creature being the spell's first
 /// target; if it is no longer a legal target as the spell resolves, the spell does not resolve and nothing, the scry included, happens
 /// (CR 608.2b). Battlewise Valor (+2/+2, scry 1), Ferocious Charge (+4/+4, scry 2) and Lose Hope (-1/-1, scry 2) print it.
@@ -1857,6 +1866,21 @@ pub fn flip_until_you_lose(g: &mut dyn Game, player: PlayerId) -> u32 {
         won += 1;
     }
     won
+}
+
+/// "Proliferate." (CR 701.34a): the ability's controller chooses any number of permanents and players with a counter, and each
+/// chosen one gets another counter of each kind already there; choosing none still proliferates. Cankerbloom, Evolution
+/// Sage and Karn's Bastion print it.
+pub fn proliferate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.proliferate(item.controller, item.object)
+}
+
+/// "Proliferate. Draw a card." (CR 701.34a, 121.1): two sentences, followed in the order written (CR 608.2c); the card is drawn
+/// whatever was chosen, nothing included. Contentious Plan and Steady Progress print it.
+pub fn proliferate_then_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    proliferate(g, item)?;
+    g.end_sentence();
+    draw(g, item, 1)
 }
 
 /// "Draw N cards" (CR 121.1). Chromatic Star and Mind Stone print "draw a card"; Coveted Jewel and Bankrupt in Blood draw
