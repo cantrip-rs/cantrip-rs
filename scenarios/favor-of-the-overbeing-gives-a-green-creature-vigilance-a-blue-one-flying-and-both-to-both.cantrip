@@ -1,0 +1,66 @@
+# One Favor of the Overbeing on each of a green creature (Grizzly Bears), a blue one (Merfolk of the Pearl Trident) and
+# a green and blue one (Coiling Oracle), which gets both bonuses (the 2008-08-01 ruling).
+
+[Bot1 Deck]
+Favor of the Overbeing
+Favor of the Overbeing
+Merfolk of the Pearl Trident
+Grizzly Bears
+Mox Sapphire
+Mox Emerald
+Island
+Island
+Coiling Oracle
+Favor of the Overbeing
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Favor of the Overbeing.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Favor of the Overbeing.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Coiling Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Favor of the Overbeing.Cast(Bot1.Battlefield.Coiling Oracle)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = Vigilance
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 2
+Bot1.Battlefield.Merfolk of the Pearl Trident.Keywords = Flying
+Bot1.Battlefield.Coiling Oracle.Power = 3
+Bot1.Battlefield.Coiling Oracle.Toughness = 3
+Bot1.Battlefield.Coiling Oracle.Keywords = Flying; Vigilance
