@@ -1,0 +1,82 @@
+# Journey to Eternity enchants a creature its controller controls, not another's. When Memnite dies both return, and
+# the Aura is Atzal, Cave of Eternity, a land. Atzal adds one mana of any color, or for {3}{B}{G} returns a creature
+# card from its controller's graveyard to the battlefield, not an artifact card or another player's creature card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Memnite
+Journey to Eternity
+Faithless Looting
+Mox Ruby
+Hill Giant
+Ornithopter
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Memnite
+Faithless Looting
+Grizzly Bears
+Walking Corpse
+Island
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Journey to Eternity.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Journey to Eternity.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Journey to Eternity; Memnite; Black Lotus
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Atzal, Cave of Eternity; Memnite; Mox Jet; Mox Emerald
+? Bot1.Battlefield.Atzal, Cave of Eternity.Transformed = true
+? Bot1.Battlefield.Atzal, Cave of Eternity.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Atzal, Cave of Eternity.Activate(Ability: Add; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant; Ornithopter)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Grizzly Bears; Walking Corpse)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Atzal, Cave of Eternity.Activate(Ability: Return; Bot2.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Atzal, Cave of Eternity.Activate(Ability: Return; Bot1.Graveyard.Black Lotus#1)
+Bot1.Battlefield.Atzal, Cave of Eternity.Activate(Ability: Return; Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Atzal, Cave of Eternity; Memnite; Mox Jet; Mox Emerald; Mox Ruby; Hill Giant

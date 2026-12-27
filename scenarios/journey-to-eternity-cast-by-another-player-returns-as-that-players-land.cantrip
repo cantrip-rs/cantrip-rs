@@ -1,0 +1,60 @@
+# Bot2 casts Bot1's Journey to Eternity through Gonti, Lord of Luxury and enchants its own Memnite. "Under your
+# control" is the controller of the ability, not the owner (CR 109.5, 110.2a): both Memnite and Atzal, Cave of
+# Eternity come back as Bot2's.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Journey to Eternity
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Gonti, Lord of Luxury
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Memnite
+Lightning Bolt
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gonti, Lord of Luxury.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Journey to Eternity)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Exile.Journey to Eternity.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Journey to Eternity.AttachedTo = Memnite
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Atzal, Cave of Eternity.Transformed = true
+Bot2.Battlefield.Memnite.Power = 1
