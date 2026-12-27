@@ -1,0 +1,44 @@
+# Purphoros, God of the Forge, returned while Bot1's devotion to red is less than five, isn't a creature on the battlefield: it has no
+# power, though the card in the graveyard had 6, and deals no damage (CR 208.3, the ruling of 2023-06-16).
+
+[Bot1 Deck]
+Too Greedily, Too Deep
+Entomb
+Swamp
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain x20
+Purphoros, God of the Forge
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Purphoros, God of the Forge)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Too Greedily, Too Deep.Cast(Bot1.Graveyard.Purphoros, God of the Forge)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment
+Bot2.Battlefield.Memnite.Damage = 0

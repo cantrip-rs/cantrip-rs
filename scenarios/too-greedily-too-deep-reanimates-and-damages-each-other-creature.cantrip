@@ -1,0 +1,63 @@
+# Too Greedily, Too Deep puts Bot2's Hill Giant, bolted into the graveyard, onto the battlefield under Bot1's control, and it
+# deals 3 damage to each other creature: Bot1's Ornithopter and Bot2's Memnite die, and it takes none itself (CR 608.2c, 120.3).
+
+[Bot1 Deck]
+Too Greedily, Too Deep
+Lightning Bolt
+Black Lotus
+Black Lotus
+Mox Ruby
+Ornithopter
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Memnite
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Too Greedily, Too Deep.Cast(Bot2.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Hill Giant.Damage = 0
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield = Hill Giant; Mox Jet; Mox Ruby
