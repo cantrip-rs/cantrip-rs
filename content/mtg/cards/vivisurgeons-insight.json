@@ -1,0 +1,6 @@
+{
+  "name": "Vivisurgeon's Insight",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw three cards. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+}
