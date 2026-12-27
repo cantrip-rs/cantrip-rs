@@ -1,0 +1,11 @@
+{
+  "name": "Aethertide Whale",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Whale",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you get six {E} (energy counters).\nPay {E}{E}{E}{E}: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

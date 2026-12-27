@@ -1,0 +1,44 @@
+# Aethertide Whale: "When this creature enters, you get six {E}" (CR 603.6a, 107.14). Cast on turn 11 with six Islands for {4}{U}{U},
+# its enters trigger leaves six counters and the Whale stays on the battlefield beside the six lands (seven permanents).
+
+[Bot1 Deck]
+Aethertide Whale
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aethertide Whale.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 6
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Turn = 11
+Bot1.Energy = 6
+Bot1.Battlefield.Aethertide Whale.Power = 6
+Bot1.Battlefield.Aethertide Whale.Toughness = 4
+Bot1.Battlefield.Aethertide Whale.Keywords = Flying

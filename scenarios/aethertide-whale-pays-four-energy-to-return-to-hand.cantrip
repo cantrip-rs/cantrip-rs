@@ -1,0 +1,50 @@
+# Aethertide Whale: "Pay {E}{E}{E}{E}: Return this creature to its owner's hand." (CR 602.2, 400.3). With six counters from entering,
+# on turn 13 the ability spends exactly four (leaving two) and the Whale leaves the battlefield, so only the six Islands remain.
+
+[Bot1 Deck]
+Aethertide Whale
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aethertide Whale.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 6
+[T13 Bot1.Main1]
+Bot1.Battlefield.Aethertide Whale.Activate(Ability: #2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+? Bot1.Battlefield.Count = 6
+? Bot1.Battlefield.Aethertide Whale = (absent)
+? Bot1.Hand.Aethertide Whale.Power = 6
+
+[Expect]
+Turn = 13
+Bot1.Energy = 2
+Bot1.Battlefield.Count = 6
