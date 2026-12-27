@@ -1,0 +1,47 @@
+# Cragsmasher Yeti ({4}{R}{R}) enters as a 4/2 and its backup trigger puts two +1/+1 counters on target creature. Targeted at itself
+# it is a 6/4. Its trample is printed, so it has trample either way; the "another creature" clause does not apply to itself.
+# The only legal target is the Yeti, so the engine chooses it without a prompt.
+# On turn 5 Bot1 has three Mountains and three moxes (six mana): Mox Ruby and a Mountain make the two red pips.
+
+[Bot1 Deck]
+Cragsmasher Yeti
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain x3
+Mountain x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cragsmasher Yeti.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cragsmasher Yeti.Power = 6
+Bot1.Battlefield.Cragsmasher Yeti.Toughness = 4
+Bot1.Battlefield.Cragsmasher Yeti.Keywords = Trample

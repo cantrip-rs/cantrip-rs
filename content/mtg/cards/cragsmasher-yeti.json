@@ -1,0 +1,11 @@
+{
+  "name": "Cragsmasher Yeti",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Yeti",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)\nBackup 2 (When this creature enters, put two +1/+1 counters on target creature. If that's another creature, it gains the following ability until end of turn.)\nTrample",
+  "keywords": [
+    "Trample"
+  ]
+}

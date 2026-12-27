@@ -1,0 +1,33 @@
+# Cragsmasher Yeti's mountaincycling (CR 702.29): the search finds a land card with the type; Tropical Island does not have the type, so it is refused.
+
+[Bot1 Deck]
+Cragsmasher Yeti
+Mountain x2
+Island x4
+Mountain
+Tropical Island
+Mountain x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Cragsmasher Yeti.Activate(Ability: Mountaincycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Cragsmasher Yeti.Activate(Ability: Mountaincycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Tropical Island)
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Graveyard = Cragsmasher Yeti
+Bot1.Hand = Island; Island; Island; Island; Mountain; Mountain
+Bot1.Shuffles = 1
+Bot1.Searches = 1
