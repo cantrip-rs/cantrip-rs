@@ -1,0 +1,43 @@
+# Evolution Charm ({1}{G}): mode three, "Target creature gains flying until end of turn." Bot1 casts Grizzly Bears on turn 3 and gives it flying
+# with the Charm on turn 5.
+
+[Bot1 Deck]
+Evolution Charm
+Grizzly Bears
+Forest
+Forest
+Island
+Island
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Evolution Charm.Cast
+Bot1.Modes(3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Evolution Charm
+Bot1.Battlefield.Grizzly Bears.Keywords = Flying

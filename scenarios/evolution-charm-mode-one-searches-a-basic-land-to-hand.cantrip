@@ -1,0 +1,35 @@
+# Evolution Charm ({1}{G}): mode one, "Search your library for a basic land card, reveal it, put it into your hand, then shuffle." Bot1 casts the
+# Charm on turn 3 with two Forests and fetches an Island.
+
+[Bot1 Deck]
+Evolution Charm
+Forest
+Forest
+Island
+Island
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Evolution Charm.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Evolution Charm
+Bot1.Hand = Island; Island; Island; Island; Island; Mountain
+Bot1.Battlefield.Count = 2
+Bot1.Revealed = Island
+Bot1.Shuffles = 1
