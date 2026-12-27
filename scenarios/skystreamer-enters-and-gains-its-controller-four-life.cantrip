@@ -1,0 +1,37 @@
+# Skystreamer, {4}{W} 3/2 flying: "When this creature enters, target player gains 4 life." Cast on turn 9 with five Plains, its
+# trigger targets Bot1 itself, which goes from 20 to 24 life (CR 119.3, 603.3).
+
+[Bot1 Deck]
+Plains x5
+Skystreamer
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Skystreamer.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Skystreamer.Power = 3
+Bot1.Battlefield.Skystreamer.Keywords = Flying
