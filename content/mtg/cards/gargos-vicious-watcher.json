@@ -1,0 +1,11 @@
+{
+  "name": "Gargos, Vicious Watcher",
+  "manaCost": "{3}{G}{G}{G}",
+  "type": "Legendary Creature — Hydra",
+  "power": 8,
+  "toughness": 7,
+  "oracleText": "Vigilance\nHydra spells you cast cost {4} less to cast.\nWhenever a creature you control becomes the target of a spell, Gargos fights up to one target creature you don't control.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

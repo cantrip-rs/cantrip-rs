@@ -1,0 +1,45 @@
+# With Gargos on the battlefield, Voracious Hydra cast with X = 4 costs {G}{G}: the {4} comes off generic mana only, X stays 4
+# (CR 601.2f, 107.3). Its two modes are then only the double one, Bot2 having no creature.
+
+[Bot1 Deck]
+Gargos, Vicious Watcher
+Black Lotus
+Black Lotus
+Voracious Hydra
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Gargos, Vicious Watcher.Cast(Mana: short)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Gargos, Vicious Watcher.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Voracious Hydra.Cast(X: 4)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gargos, Vicious Watcher.Types = Creature
+Bot1.Battlefield.Gargos, Vicious Watcher.Subtypes = Hydra
+Bot1.Battlefield.Gargos, Vicious Watcher.Supertypes = Legendary
+Bot1.Battlefield.Gargos, Vicious Watcher.Power = 8
+Bot1.Battlefield.Gargos, Vicious Watcher.Toughness = 7
+Bot1.Battlefield.Voracious Hydra.Counters.PlusOnePlusOne = 8
+Bot1.Battlefield.Gargos, Vicious Watcher.Keywords = Vigilance
