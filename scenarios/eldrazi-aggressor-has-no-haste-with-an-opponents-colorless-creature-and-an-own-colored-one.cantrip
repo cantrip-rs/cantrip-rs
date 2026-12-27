@@ -1,0 +1,49 @@
+# Eldrazi Aggressor: "as long as you control another colorless creature". On turn 3 Bot1 casts the Aggressor beside its own red
+# Goblin Assailant (colored, so not colorless) while Bot2 controls a colorless Ornithopter, which Bot1 does not control. The
+# Aggressor is summoning sick and has no haste, so it may not attack (refused); the Goblin, which is not sick, attacks.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Goblin Assailant
+Eldrazi Aggressor
+Mountain
+Swamp x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Assailant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eldrazi Aggressor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Eldrazi Aggressor > Bot2)
+Bot1.Attack(Goblin Assailant > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Eldrazi Aggressor.Keywords = (absent)

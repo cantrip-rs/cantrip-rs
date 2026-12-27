@@ -1,0 +1,8 @@
+{
+  "name": "Eldrazi Aggressor",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nThis creature has haste as long as you control another colorless creature."
+}
