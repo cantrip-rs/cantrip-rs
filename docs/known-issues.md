@@ -120,6 +120,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-194](#ki-194-the-client-no-longer-shows-which-tokens-dance-of-many-made) | The client no longer shows which tokens Dance of Many made | Pri-2 | Open |
 | [KI-195](#ki-195-a-question-about-putting-more-than-255-counters-says-255) | A question about putting more than 255 counters says 255 | Pri-3 | Open |
 | [KI-197](#ki-197-a-freely-chosen-amount-of-damage-is-at-most-10000000) | A freely chosen amount of damage is at most 10,000,000 | Pri-3 | Won't fix: beyond practical scale |
+| [KI-198](#ki-198-nihiloors-question-doesnt-say-which-opponent-the-creature-is-tapped-for) | Nihiloor's question doesn't say which opponent the creature is tapped for | Pri-2 | Open |
 
 ## Issues
 
@@ -1505,6 +1506,17 @@ theirs the same way. Display only.
 **Notes.** `Purpose::PutCounters(CounterKind, u8)` carries the number the question shows, so past 255 the caption says 255 (Yuna,
 Vastwood Hydra, Soulstinger, bolster, amass). Every counter is put on: the effect has its own number. The fix is a 32-bit number in
 the purpose and what the host sends. Display only.
+
+### KI-198: Nihiloor's question doesn't say which opponent the creature is tapped for
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | protocol (`crates/cantrip-state/src/decision.rs`, `RequestKind::ChooseCards`) | 2026-12-28, review of Nihiloor |
+
+**Notes.** "For each opponent, tap up to one untapped creature you control" asks once for each opponent, in turn order, and which
+creature is tapped for whom matters: its power bounds what is taken from that opponent. `ChooseCards` names no player, as `ChooseTarget`
+does with `slot_player`, so with several opponents the same question comes several times and only the turn order tells them apart.
+The fix is a player in the request that the host sends and the client's caption names. Display only.
 
 ### KI-197: A freely chosen amount of damage is at most 10,000,000
 
