@@ -1,0 +1,32 @@
+# Grinning Demon cast face up for {2}{B}{B} on turn 1 (a Swamp and Black Lotus pay four black). At the beginning of Bot1's upkeep on
+# turn 3 it makes Bot1 lose 2 life (20 -> 18). Its 6/6 body is unchanged.
+
+[Bot1 Deck]
+Black Lotus
+Grinning Demon
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grinning Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Grinning Demon.Power = 6
+Bot1.Battlefield.Grinning Demon.Toughness = 6

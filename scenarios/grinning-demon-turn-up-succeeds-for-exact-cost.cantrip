@@ -1,0 +1,46 @@
+# Grinning Demon: turn 3 mana is exactly the printed cost, so the turn-up succeeds (CR 702.37a) and the face-up card has its
+# printed power and toughness.
+
+[Bot1 Deck]
+Black Lotus
+Grinning Demon
+Mox Jet
+Swamp
+Mox Emerald
+Mox Sapphire
+Island x10
+Swamp x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grinning Demon.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grinning Demon.Power = 6
+Bot1.Battlefield.Grinning Demon.Toughness = 6
