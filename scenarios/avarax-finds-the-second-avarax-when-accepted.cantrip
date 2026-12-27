@@ -1,0 +1,33 @@
+# Avarax, {3}{R}{R} 3/3 haste: "When this creature enters, you may search your library for a card named Avarax, reveal it, put it into
+# your hand, then shuffle." Paid with Mox Ruby, a Mountain and Black Lotus (five red). Bot1 accepts and finds the second Avarax.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Avarax
+Island x3
+Avarax
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avarax.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Avarax)
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby; Avarax
+Bot1.Hand = Island; Island; Island; Avarax
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Avarax

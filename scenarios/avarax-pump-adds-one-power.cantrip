@@ -1,0 +1,46 @@
+# Avarax, {3}{R}{R} 3/3: "{1}{R}: This creature gets +1/+0 until end of turn." Cast on turn 1 with Mox Ruby, Mountain and Black Lotus (red);
+# declined search. On turn 3 Mox Ruby and Mountain pay {1}{R} and Avarax is 4/3 for that turn; on turn 4 it is 3/3 again.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Avarax
+Island x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avarax.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Avarax.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Avarax.Power = 4
+? Bot1.Battlefield.Avarax.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby; Avarax
+Bot1.Battlefield.Avarax.Power = 3
+Bot1.Battlefield.Avarax.Toughness = 3
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0

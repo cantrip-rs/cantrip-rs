@@ -1,0 +1,42 @@
+# Avarax: Bot1 accepts the search. Hill Giant has another name and is refused (CR 201.2a), and so are two copies of Avarax. Bot1 then
+# finds nothing although copies are there (CR 701.23b): nothing is revealed, and the library is still shuffled.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Avarax
+Island x3
+Avarax
+Avarax
+Hill Giant
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avarax.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Hill Giant)
+! Bot1.Search(Avarax#1; Avarax#2)
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 11
+Bot1.Revealed = (absent)
+Bot1.Searches = 1
+Bot1.Shuffles = 1
