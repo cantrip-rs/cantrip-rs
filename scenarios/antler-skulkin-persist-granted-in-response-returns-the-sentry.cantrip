@@ -1,0 +1,75 @@
+# Antler Skulkin: "{2}: Target white creature gains persist until end of turn" (CR 611.2a, 702.79a). Bot1 makes the Skulkin on turn 1
+# with Black Lotus and two Moxen, and casts Kinscaer Sentry (a white 2/2) on turn 3, keeping Plains and Mox Pearl untapped for the {2}.
+# On Bot2's turn 4 Bot2 casts Lightning Bolt at the Sentry; in response Bot1 pays {2} for the Skulkin ability aimed at it. The Sentry
+# gains persist before the Bolt resolves, so it returns as a 1/1 with a -1/-1 counter instead of staying dead.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Antler Skulkin
+Kinscaer Sentry
+Plains
+Plains x11
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Antler Skulkin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Kinscaer Sentry.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kinscaer Sentry)
+Bot2.Pass
+Bot1.Battlefield.Antler Skulkin.Activate(Bot1.Battlefield.Kinscaer Sentry)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Kinscaer Sentry.Power = 1
+Bot1.Battlefield.Kinscaer Sentry.Toughness = 1
+Bot1.Battlefield.Kinscaer Sentry.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Antler Skulkin.Power = 3
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Lightning Bolt

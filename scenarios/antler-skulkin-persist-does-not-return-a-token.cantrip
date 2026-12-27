@@ -1,0 +1,59 @@
+# A token that has died can't come back (CR 111.8): Quasiduplicate makes a token copy of White Knight, Antler Skulkin gives the
+# token persist and Lightning Bolt kills it. Persist triggers, but only the card stays on the battlefield, without a counter.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Antler Skulkin
+White Knight
+Quasiduplicate
+Sol Ring
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Antler Skulkin.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.White Knight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Quasiduplicate.Cast(Bot1.Battlefield.White Knight; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.White Knight#2.Power = 2
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Antler Skulkin.Activate(Bot1.Battlefield.White Knight#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.White Knight#2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.White Knight#2 = (absent)
+Bot1.Battlefield.White Knight.Counters.MinusOneMinusOne = (absent)
+Bot1.Graveyard = Lightning Bolt; Quasiduplicate; Show and Tell; Black Lotus

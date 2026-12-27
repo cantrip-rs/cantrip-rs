@@ -1,0 +1,89 @@
+# Antler Skulkin's {2} ability targets a white creature of any controller (CR 115.1, 611.2a). Bot1 makes the Skulkin on turn 1 and
+# casts Kinscaer Sentry on turn 3. Then, with Bot1's own Sentry and the colorless Skulkin both in play, Bot1 tries to aim the ability at
+# the Skulkin itself: it is refused, since the Skulkin is no white creature. On Bot2's turn 4 Bot2 casts its own Kinscaer Sentry and
+# Lightning Bolts it; in response Bot1 pays {2} for the ability aimed at Bot2's Sentry. Bot2's Sentry gains persist and returns under
+# Bot2's control as a 1/1 with a -1/-1 counter, while Bot1's Sentry is untouched.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Antler Skulkin
+Kinscaer Sentry
+Plains
+Plains x11
+
+[Bot2 Deck]
+Plains
+Kinscaer Sentry
+Mox Ruby
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Antler Skulkin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Kinscaer Sentry.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Antler Skulkin.Activate(Bot1.Battlefield.Antler Skulkin)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Kinscaer Sentry.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Kinscaer Sentry)
+Bot2.Pass
+Bot1.Battlefield.Antler Skulkin.Activate(Bot2.Battlefield.Kinscaer Sentry)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Kinscaer Sentry.Power = 1
+Bot2.Battlefield.Kinscaer Sentry.Toughness = 1
+Bot2.Battlefield.Kinscaer Sentry.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Kinscaer Sentry.Power = 2
+Bot1.Battlefield.Antler Skulkin.Power = 3
+Bot2.Graveyard = Lightning Bolt
