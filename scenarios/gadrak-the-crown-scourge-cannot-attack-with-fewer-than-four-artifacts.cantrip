@@ -1,0 +1,41 @@
+# Gadrak, the Crown-Scourge ({2}{R}, 5/4 flying): "Gadrak can't attack unless you control four or more artifacts." Turn 1 Black Lotus pays
+# for Gadrak with its three red, and the Lotus is sacrificed, so Bot1 controls only Memnite (one artifact) on turn 3. The attack is refused.
+# Memnite is a second creature that can attack, so the declare-attackers question is offered and the refusal is checked against it.
+# No creature died this turn, so Gadrak's end-step trigger makes no Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Gadrak, the Crown-Scourge
+Memnite
+Mountain x5
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gadrak, the Crown-Scourge.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Attack(Gadrak, the Crown-Scourge > Bot2)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Battlefield.Treasure Token = (absent)

@@ -1,0 +1,44 @@
+# Gadrak, the Crown-Scourge: "can't attack unless you control four or more artifacts." Turn 1 Bot1 casts Mox Pearl, Mox Sapphire, Black Lotus
+# and Memnite (all artifacts) and sacrifices the Lotus for three red to cast Gadrak. Three artifacts remain (Pearl, Sapphire, Memnite), so
+# on turn 3 the attack by Gadrak is refused. Memnite attacks as well, for 1 (20 to 19). The Lotus is gone, so no Treasure appears.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Memnite
+Gadrak, the Crown-Scourge
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gadrak, the Crown-Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Gadrak, the Crown-Scourge > Bot2)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Battlefield.Treasure Token = (absent)
