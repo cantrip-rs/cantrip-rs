@@ -1,0 +1,66 @@
+# Bill the Pony: "Sacrifice a Food: Until end of turn, target creature you control assigns combat damage equal to its toughness rather
+# than its power" (CR 510.1a, 611.2a). Bill (1/4) attacks on turn 5 and Bot1 sacrifices one of its two Food tokens to make Bill assign
+# 4 damage; Bot2 goes from 20 to 16. On turn 7 the effect is over (CR 514.2) and Bill attacks for 1. The Grizzly Bears beside it is a second legal target, so the target is chosen, not taken.
+
+[Bot1 Deck]
+Bill the Pony
+Grizzly Bears
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Plains
+Plains
+Forest
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bill the Pony.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bill the Pony > Bot2)
+Bot1.Battlefield.Bill the Pony.Activate(Bot1.Battlefield.Bill the Pony)
+Bot1.Choose(Food Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Bill the Pony > Bot2)
+[T7 Bot1.Main2]
+[Expect]
+Turn = 7
+Bot2.Life = 15
+Bot1.Battlefield = Bill the Pony; Food Token; Grizzly Bears; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Plains; Forest
