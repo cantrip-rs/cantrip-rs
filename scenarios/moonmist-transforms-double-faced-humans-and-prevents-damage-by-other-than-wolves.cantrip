@@ -1,0 +1,72 @@
+# Moonmist (CR 701.27a, 701.27d, 615.1; rulings 2011-09-22), cast in Bot2's main phase: both players' Delvers of Secrets (double-faced
+# Humans) transform; Bot2's Thraben Inspector, a Human with one face, doesn't. Bot2 then casts Raging Goblin, which wasn't on the
+# battlefield as Moonmist resolved: its combat damage is prevented all the same, and Young Wolf's is not: Bot1 ends at 19.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Delver of Secrets
+Moonmist
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Young Wolf
+Thraben Inspector
+Delver of Secrets
+Raging Goblin
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Delver of Secrets.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Young Wolf.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Delver of Secrets.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Moonmist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Insectile Aberration.Power = 3
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin > Bot1; Young Wolf > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Insectile Aberration.Transformed = true
+Bot2.Battlefield.Insectile Aberration.Transformed = true
+Bot2.Battlefield.Thraben Inspector.Power = 1
