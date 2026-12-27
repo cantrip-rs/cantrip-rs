@@ -1,0 +1,59 @@
+# Akroan Line Breaker: "this creature gets +2/+0 and gains intimidate until end of turn." When the trigger has
+# resolved it is 4/1 with intimidate. Bot2's green Grizzly Bears can't block it; an artifact creature and a red
+# creature can (CR 702.13b). On Bot2's turn it is a plain 2/1 again.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Akroan Line Breaker
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Black Lotus x2
+Grizzly Bears
+Memnite
+Mons's Goblin Raiders
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Akroan Line Breaker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Akroan Line Breaker)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Akroan Line Breaker.Power = 4
+? Bot1.Battlefield.Akroan Line Breaker.Toughness = 1
+? Bot1.Battlefield.Akroan Line Breaker.Keywords = Intimidate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Akroan Line Breaker > Bot2)
+! Bot2.Block(Grizzly Bears > Akroan Line Breaker)
+Bot2.Block(Memnite > Akroan Line Breaker; Mons's Goblin Raiders > Akroan Line Breaker)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Akroan Line Breaker.Damage = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Akroan Line Breaker.Power = 2
+Bot1.Battlefield.Akroan Line Breaker.Toughness = 1
+Bot1.Battlefield.Akroan Line Breaker.Keywords = (absent)

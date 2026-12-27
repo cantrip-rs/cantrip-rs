@@ -1,0 +1,46 @@
+# Akroan Line Breaker triggers on a spell its controller casts that targets it (CR 603.2). Bot1's Brute Force on
+# Memnite and Bot2's Brute Force on the Line Breaker each go on the stack alone; the latter makes it 5/4, without
+# intimidate.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Akroan Line Breaker
+Memnite
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Mountain
+Brute Force
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Akroan Line Breaker.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akroan Line Breaker.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Brute Force.Cast(Bot1.Battlefield.Akroan Line Breaker)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Akroan Line Breaker.Power = 5
+Bot1.Battlefield.Akroan Line Breaker.Toughness = 4
+Bot1.Battlefield.Akroan Line Breaker.Keywords = (absent)
