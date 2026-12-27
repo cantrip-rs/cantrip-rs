@@ -1,0 +1,36 @@
+# Memnite is returned to hand in response to the −1: its only target is illegal, so the ability doesn't resolve and there is no scry (CR 608.2b).
+[Variant]
+Bot1: hand 6; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Samut, Tyrant Smasher
+Memnite
+Unsummon
+Mox Sapphire
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Samut, Tyrant Smasher.Cast
+Bot1.Battlefield.Samut, Tyrant Smasher.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot1.Hand = Memnite
+Bot1.Battlefield.Samut, Tyrant Smasher.Counters.Loyalty = 4
