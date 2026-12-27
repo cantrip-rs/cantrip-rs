@@ -1,0 +1,45 @@
+# Guardian Shield-Bearer (Megamorph {3}{G}, CR 702.37b): Black Lotus pays {3} face down on turn 1, and Bot1 casts a Memnite. On
+# turn 3 a second Black Lotus and a Forest pay {3}{G} to turn it up: it gets its own +1/+1 counter (megamorph) and its trigger
+# puts a +1/+1 counter on the only other creature Bot1 controls, the Memnite. Shield-Bearer 2/1 becomes 3/2; Memnite 1/1 becomes
+# 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Guardian Shield-Bearer
+Memnite
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Guardian Shield-Bearer.Cast(Ability: Morph)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Guardian Shield-Bearer.Power = 3
+Bot1.Battlefield.Guardian Shield-Bearer.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2

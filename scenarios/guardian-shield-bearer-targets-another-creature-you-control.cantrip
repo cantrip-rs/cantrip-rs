@@ -1,0 +1,44 @@
+# Guardian Shield-Bearer, turned face up for {3}{G} on turn 3: "another target creature you control" (CR 115.1) is neither the
+# Shield-Bearer nor Bot2's Memnite. Bot1's Ornithopter gets the counter (1/3), its Memnite none.
+
+[Bot1 Deck]
+Black Lotus
+Guardian Shield-Bearer
+Black Lotus
+Mox Emerald
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Guardian Shield-Bearer.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = 
+! Bot1.Target(Bot1.Battlefield.Guardian Shield-Bearer)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Guardian Shield-Bearer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 1
