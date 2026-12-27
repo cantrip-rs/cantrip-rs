@@ -1,0 +1,79 @@
+# Aetherwind Basker: "Trample" (keyword, CR 702.19) and "Whenever this creature enters or attacks, you get {E} for each creature you control"
+# (CR 603.2, 107.14). Basker (7/7) attacks on turn 9. Bot2's Grizzly Bears (2/2) blocks: with trample only two of the seven damage is needed
+# for lethal to the Bears, so five tramples over (Bot2 20 to 15) and the Bears die. The attack trigger counts Basker alone: energy 1 to 2.
+
+[Bot1 Deck]
+Black Lotus
+Aetherwind Basker
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Aetherwind Basker.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Aetherwind Basker > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot2.Block(Grizzly Bears > Aetherwind Basker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Energy = 2
+Bot1.Battlefield.Aetherwind Basker.Keywords = Trample
+Bot2.Life = 15
+Bot2.Battlefield.Grizzly Bears = (absent)

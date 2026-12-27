@@ -1,0 +1,11 @@
+{
+  "name": "Aetherwind Basker",
+  "manaCost": "{4}{G}{G}{G}",
+  "type": "Creature — Lizard",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nWhenever this creature enters or attacks, you get {E} (an energy counter) for each creature you control.\nPay {E}: This creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
