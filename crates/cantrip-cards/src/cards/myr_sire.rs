@@ -6,18 +6,9 @@ use cantrip_oracle as oracle;
 /// for the controller of the dead creature as the ability resolves. The creature is no longer on the battlefield, so the token
 /// is not linked to it.
 fn create_phyrexian_myr(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &PHYREXIAN_MYR, 1)?;
+    tokens::create(g, item.controller, &tokens::PHYREXIAN_MYR, 1)?;
     Ok(())
 }
-
-/// The 1/1 colorless Phyrexian Myr artifact creature token that Myr Sire makes (CR 111.1). Only Myr Sire prints this token.
-static PHYREXIAN_MYR: CardDef = CardDef {
-    colors: Some(ColorSet::NONE),
-    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    ..token!(Phyrexian Myr)
-};
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
@@ -28,4 +19,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::MYR_SIRE
 };
 
-pub static EXTRA: &[&CardDef] = &[&PHYREXIAN_MYR];
+pub static EXTRA: &[&CardDef] = &[&tokens::PHYREXIAN_MYR];

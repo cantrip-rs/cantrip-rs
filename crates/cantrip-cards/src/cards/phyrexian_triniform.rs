@@ -2,17 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{encore, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "When this creature dies, create three 3/3 colorless Phyrexian Golem artifact creature tokens" (CR 603.6c, 111.1): three, all
-/// made at once under its controller. An encore token dying makes three of its own.
-fn create_three_golems(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::PHYREXIAN_GOLEM, 3).map(drop)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             triggers::THIS_DIES,
-            create_three_golems,
+            tokens::create_phyrexian_golems::<3>,
             "When this creature dies, create three 3/3 colorless Phyrexian Golem artifact creature tokens.",
         ),
         encore::ability(

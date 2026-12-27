@@ -721,13 +721,14 @@ fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     attach_this_to_the_token(g, item, &made)
 }
 
-/// The token "it" is in "create [a creature token], then attach this Equipment to it", of the tokens `made`. When a replacement
+/// The token "it" is in "create [a creature token], then attach `equipment` to it", of the tokens `made`. When a replacement
 /// effect made more than one creature token of it, the ability's controller chooses which (Field-Tested Frying Pan's 2023-06-16
 /// ruling): two alike under Doubling Season, or Chatterfang's Squirrel, to which all the effect says of the token applies too
 /// (its 2021-06-18 ruling). None when the Equipment has left the battlefield or no creature token is there (CR 701.3b, 301.5c).
-/// Cori-Steel Cutter may attach to it; everything that does so without a choice calls `attach_this_to_the_token`.
-pub fn the_token_to_equip(g: &mut dyn Game, item: &StackItem, made: &[ObjectId]) -> Result<Option<ObjectId>, Suspend> {
-    if !targets::permanent(g, item.object) {
+/// Cori-Steel Cutter may attach to it, and Grip of Phyresis attaches the Equipment it targets; an Equipment that attaches itself
+/// without a choice calls `attach_this_to_the_token`.
+pub fn the_token_to_equip(g: &mut dyn Game, item: &StackItem, equipment: ObjectId, made: &[ObjectId]) -> Result<Option<ObjectId>, Suspend> {
+    if !targets::permanent(g, equipment) {
         return Ok(None);
     }
     let tokens: Vec<ObjectId> = made.iter().copied().filter(|&token| targets::permanent(g, token) && g.chars(token).is(CardType::Creature)).collect();
@@ -740,7 +741,7 @@ pub fn the_token_to_equip(g: &mut dyn Game, item: &StackItem, made: &[ObjectId])
 /// "... then attach this Equipment to it" (CR 701.3a), of the tokens `made`: `the_token_to_equip`, and the Equipment attached to
 /// it. Living weapon, job select, For Mirrodin! and Auxiliary Boosters do it.
 pub fn attach_this_to_the_token(g: &mut dyn Game, item: &StackItem, made: &[ObjectId]) -> Result<(), Suspend> {
-    if let Some(token) = the_token_to_equip(g, item, made)? {
+    if let Some(token) = the_token_to_equip(g, item, item.object, made)? {
         g.attach(item.object, token);
     }
     Ok(())

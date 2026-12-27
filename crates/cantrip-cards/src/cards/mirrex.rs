@@ -8,12 +8,6 @@ fn entered_this_turn(q: &dyn Query, asker: &Asker) -> bool {
     history::entered_this_turn(q.history(), asker.source)
 }
 
-/// "Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and 'This token can't block.'"
-fn make_mite(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::PHYREXIAN_MITE, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         mana_ability(TAP, add(Mana::C), "{T}: Add {C}."),
@@ -21,7 +15,7 @@ pub static CARD: CardDef = CardDef {
             .condition(entered_this_turn),
         ability(
             cost("{3}, {T}"),
-            make_mite,
+            tokens::create_phyrexian_mites::<1>,
             "{3}, {T}: Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\" (Players dealt combat damage by it also get a poison counter.)",
         ),
     ],

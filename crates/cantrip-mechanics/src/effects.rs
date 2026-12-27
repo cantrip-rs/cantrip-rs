@@ -6052,6 +6052,15 @@ pub fn return_first_target_to_hand_then_plus_one_counter_on_this(g: &mut dyn Gam
     Ok(())
 }
 
+/// "Exile target card from a graveyard. Draw a card." (CR 406.2, 121.1) as a spell's, mode's or ability's whole effect. The draw does
+/// not ask whether the card was exiled: with its only target illegal the object does not resolve at all (CR 608.2b), so nothing is
+/// drawn then. Consecrate, Glorious Decay, Phyrexian Furnace and Test of Loyalty print it.
+pub fn exile_first_target_then_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    exile_first_target(g, item)?;
+    g.end_sentence();
+    draw(g, item, 1)
+}
+
 /// "Exile [up to one] target [object]" (CR 701.13a, 608.2b): Sela, Tal Shiar Paradox, Exorcise, Devourer of Destiny and Soul-Guide
 /// Lantern.
 pub fn exile_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

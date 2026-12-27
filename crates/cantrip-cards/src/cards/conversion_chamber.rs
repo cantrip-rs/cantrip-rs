@@ -16,20 +16,13 @@ fn exile_artifact_then_add_charge_counter(g: &mut dyn Game, item: &StackItem) ->
     Ok(())
 }
 
-/// "Create a 3/3 colorless Phyrexian Golem artifact creature token" (CR 111.1). The {2}, {T}, and charge counter removal are paid as
-/// the ability is activated (CR 602.2b).
-fn create_a_golem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::PHYREXIAN_GOLEM, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(cost("{2}, {T}"), exile_artifact_then_add_charge_counter, "{2}, {T}: Exile target artifact card from a graveyard. Put a charge counter on this artifact.")
             .targets(&[target(artifact_card)]),
         ability(
             cost("{2}, {T}").and(remove_counters(CounterKind::Charge, 1)),
-            create_a_golem,
+            tokens::create_phyrexian_golems::<1>,
             "{2}, {T}, Remove a charge counter from this artifact: Create a 3/3 colorless Phyrexian Golem artifact creature token.",
         ),
     ],

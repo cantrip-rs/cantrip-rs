@@ -20,12 +20,6 @@ fn put_an_oil_counter_on_target(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
-/// "{2}, {T}: Create a 1/1 red Phyrexian Goblin creature token" (CR 111.1).
-fn create_a_goblin(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::PHYREXIAN_GOBLIN, 1)?;
-    Ok(())
-}
-
 /// Whether an oil counter was removed this turn from `permanent` while `player` controlled it (CR 608.2h): walking back from its
 /// controller now, or as it last was on the battlefield, each change of control hands it back to the player it came from.
 fn oil_removed_while_controlled_by(q: &dyn Query, permanent: ObjectId, player: PlayerId) -> bool {
@@ -64,7 +58,7 @@ pub static CARD: CardDef = CardDef {
         .targets(&[ANOTHER_NONTOKEN_ARTIFACT_OR_CREATURE_YOU_CONTROL]),
         ability(
             cost("{2}, {T}"),
-            create_a_goblin,
+            tokens::create_phyrexian_goblins::<1>,
             "{2}, {T}: Create a 1/1 red Phyrexian Goblin creature token. Activate only if an oil counter was removed from a permanent you controlled this turn or a permanent with an oil counter on it was put into a graveyard this turn.",
         )
         .condition(oil_removed_from_your_permanent_or_oiled_permanent_died),
