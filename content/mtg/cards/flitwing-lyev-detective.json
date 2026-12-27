@@ -1,0 +1,11 @@
+{
+  "name": "Flitwing, Lyev Detective",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Faerie Detective",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nIf you would create one or more tokens, you may create that many Clue tokens instead. (They're artifacts with \"{2}, Sacrifice this token: Draw a card.\")",
+  "keywords": [
+    "Flying"
+  ]
+}

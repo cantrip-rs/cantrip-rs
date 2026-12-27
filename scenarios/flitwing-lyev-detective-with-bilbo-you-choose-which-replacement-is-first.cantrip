@@ -1,0 +1,55 @@
+# Flitwing, Lyev Detective and Bilbo, Fellow Conspirator both would replace Gilded Goose's Food (CR 616.1): Bot1 chooses. Flitwing first: one Clue, and with
+# no Food left Bilbo has nothing to replace. Bilbo first, on turn 3: a Food and a Treasure, two tokens, which Flitwing turns into two Clues.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Flitwing, Lyev Detective
+Bilbo, Fellow Conspirator
+Gilded Goose
+Gilded Goose
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flitwing, Lyev Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bilbo, Fellow Conspirator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Flitwing, Lyev Detective)
+Bot1.Accept
+? Bot1.Battlefield = Gleemox; Flitwing, Lyev Detective; Bilbo, Fellow Conspirator; Gilded Goose; Clue Token
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Bilbo, Fellow Conspirator)
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Gleemox; Flitwing, Lyev Detective; Bilbo, Fellow Conspirator; Gilded Goose; Gilded Goose; Clue Token; Clue Token; Clue Token
