@@ -1,0 +1,55 @@
+# Eye of Nidhogg on Bot2's Isamaru, a white legendary 2/2 Dog, makes it a black 4/2 Dragon with flying and deathtouch that
+# is goaded and still legendary (the 2025-06-06 rulings). Disenchant destroys the Eye, which returns to its owner's hand (CR 613, 701.15).
+
+[Bot1 Deck]
+Eye of Nidhogg
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Isamaru, Hound of Konda
+Disenchant
+Black Lotus
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eye of Nidhogg.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot2.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+? Bot2.Battlefield.Isamaru, Hound of Konda.Colors = Black
+? Bot2.Battlefield.Isamaru, Hound of Konda.Subtypes = Dragon
+? Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = Deathtouch; Flying
+? Bot2.Battlefield.Isamaru, Hound of Konda.Supertypes = Legendary
+? Bot2.Battlefield.Isamaru, Hound of Konda.GoadedBy = Bot1
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Eye of Nidhogg)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Eye of Nidhogg.Colors.Count = 1
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot2.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog
+Bot2.Battlefield.Isamaru, Hound of Konda.Colors = White
+Bot2.Battlefield.Isamaru, Hound of Konda.GoadedBy = (absent)
