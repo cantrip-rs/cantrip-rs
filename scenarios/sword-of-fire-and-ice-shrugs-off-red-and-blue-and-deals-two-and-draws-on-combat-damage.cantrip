@@ -1,0 +1,83 @@
+# Sword of Fire and Ice on a Memnite: 3/3 with protection from red and blue, so the red Mons's Goblin Raiders and the blue Merfolk
+# can't block it, and Lightning Bolt and Unsummon can't target it (CR 702.16). The hit of 3 triggers: 2 damage kills the Goblin
+# and its controller's Sword draws a card (CR 608.2c). Cast ({3}) and equip ({2}) use the five Moxen exactly.
+# With Basilisk Collar on it too, Bot1 gains 3 life, for the Memnite's damage and not the 2 the Sword deals (CR 702.15b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sword of Fire and Ice
+Memnite
+Basilisk Collar
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Mons's Goblin Raiders
+Merfolk of the Pearl Trident
+Lightning Bolt
+Unsummon
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sword of Fire and Ice.Cast
+Bot1.Battlefield.Sword of Fire and Ice.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.ProtectionFrom = Blue; Red
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Basilisk Collar.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Mons's Goblin Raiders > Memnite)
+! Bot2.Block(Merfolk of the Pearl Trident > Memnite)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Mons's Goblin Raiders
+Bot1.Hand = Island
+Bot1.Life = 23
