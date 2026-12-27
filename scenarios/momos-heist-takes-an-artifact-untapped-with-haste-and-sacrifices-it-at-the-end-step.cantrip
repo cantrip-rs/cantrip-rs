@@ -1,0 +1,50 @@
+# Momo's Heist: "Gain control of target artifact. Untap it. It gains haste. At the beginning of the next end step, sacrifice it."
+# Bot2 casts Mox Ruby on turn 2 and taps it for mana, so it is tapped. On turn 5 Bot1 has three Mountains and casts Momo's Heist at it:
+# Bot1 gains control, the Mox untaps and has haste, and at the beginning of Bot1's end step it is sacrificed. Its owner's graveyard gets it.
+# Bot2 has eight cards in hand at its end of turn 4 (it plays no land), so it discards an Island to its graveyard beside the Mox.
+
+[Bot1 Deck]
+Mountain x3
+Momo's Heist
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Momo's Heist.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Keywords = Haste
+? Stack.Count = 0
+[T5 Bot1.End]
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain
+Bot1.Graveyard = Momo's Heist
+Bot2.Graveyard = Mox Ruby; Island

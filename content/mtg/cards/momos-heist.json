@@ -1,0 +1,6 @@
+{
+  "name": "Momo's Heist",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of target artifact. Untap it. It gains haste. At the beginning of the next end step, sacrifice it."
+}

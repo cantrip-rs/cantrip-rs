@@ -1,0 +1,63 @@
+# Momo's Heist: "Gain control of target artifact. Untap it. It gains haste. At the beginning of the next end step, sacrifice it."
+# With the sacrifice trigger on the stack Bot2 takes its Sol Ring back with Word of Seizing until end of turn. Bot1 can't sacrifice
+# what it does not control (CR 701.21a), so the Ring stays; when Word ends at the cleanup step the Heist's control, which has no end
+# (CR 611.2a), holds again, and so does its haste.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Momo's Heist
+Island x20
+
+[Bot2 Deck]
+Mountain
+Sol Ring
+Mox Ruby
+Mox Emerald
+Black Lotus
+Word of Seizing
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Momo's Heist.Cast(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Word of Seizing.Cast(Bot1.Battlefield.Sol Ring)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Sol Ring.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Sol Ring.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Word of Seizing; Black Lotus
+? Bot1.Battlefield.Sol Ring.Tapped = false
+? Bot1.Battlefield.Sol Ring.Keywords = Haste
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Emerald; Sol Ring
+Bot1.Battlefield.Sol Ring.Keywords = Haste
+Bot2.Graveyard = Word of Seizing; Black Lotus
