@@ -1,0 +1,38 @@
+# Charge of the Mites, mode 2: "Create two 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and 'This token can't block.'"
+# Cast for {2}{W} with Mox Pearl (W), Mox Jet and Mox Ruby, it leaves two Mites with the Mite keywords and no creature hit.
+
+[Bot1 Deck]
+Charge of the Mites
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Charge of the Mites.Cast
+Bot1.Modes(Create two)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Phyrexian Mite Token; Phyrexian Mite Token
+Bot1.Battlefield.Phyrexian Mite Token#1.Keywords = CantBlock
+Bot1.Battlefield.Phyrexian Mite Token#2.Keywords = CantBlock
+Bot1.Battlefield.Phyrexian Mite Token#1.Toxic = 1
+Bot1.Battlefield.Phyrexian Mite Token#2.Toxic = 1
+Bot1.Graveyard = Charge of the Mites

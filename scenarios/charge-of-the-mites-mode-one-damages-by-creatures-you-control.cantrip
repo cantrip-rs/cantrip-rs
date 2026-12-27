@@ -1,0 +1,48 @@
+# Charge of the Mites, mode 1: "deals damage equal to the number of creatures you control to target creature or planeswalker." Bot1
+# controls two creatures (Ornithopter 0/2 flying, Crawling Chorus 1/1), so 2 damage: it kills the Ornithopter and not the Chorus.
+
+[Bot1 Deck]
+Ornithopter
+Crawling Chorus
+Charge of the Mites
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crawling Chorus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Charge of the Mites.Cast
+Bot1.Modes(Charge of the Mites deals damage)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Crawling Chorus.Power = 1
