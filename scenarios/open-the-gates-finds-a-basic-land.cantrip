@@ -1,0 +1,37 @@
+# Open the Gates: "Search your library for a basic land card or Gate card, reveal it, put it into your hand, then shuffle."
+# Taiga is refused: it is a land, but neither basic nor a Gate. Mountain is a basic land card, so it is found. It is revealed
+# and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Forest
+Open the Gates
+Air Elemental
+Air Elemental
+Air Elemental
+Air Elemental
+Air Elemental
+Taiga
+Mountain
+Air Elemental x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Open the Gates.Cast
+? Bot1.Mana =
+! Bot1.Search(Taiga)
+Bot1.Search(Mountain)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Air Elemental; Air Elemental; Air Elemental; Air Elemental; Air Elemental; Mountain
+Bot1.Battlefield = Forest
+Bot1.Graveyard = Open the Gates
+Bot1.Revealed = Mountain
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
