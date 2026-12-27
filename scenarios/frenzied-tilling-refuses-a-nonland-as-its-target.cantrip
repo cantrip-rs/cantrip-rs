@@ -1,0 +1,28 @@
+# Frenzied Tilling destroys target land, so Mox Emerald (an artifact, not a land) is refused as its target and the spell stays in hand.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Black Lotus
+Frenzied Tilling
+Island x3
+Plains x5
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Frenzied Tilling.Cast(Bot1.Battlefield.Mox Emerald)
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald
+Bot1.Hand = Frenzied Tilling; Island; Island; Island
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0

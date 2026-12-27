@@ -1,0 +1,6 @@
+{
+  "name": "Frenzied Tilling",
+  "manaCost": "{3}{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+}
