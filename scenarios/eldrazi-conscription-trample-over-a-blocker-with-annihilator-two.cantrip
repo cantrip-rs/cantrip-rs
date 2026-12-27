@@ -1,0 +1,69 @@
+# Eldrazi Conscription on Bot1's Memnite, as in the pump scenario. Bot2 keeps Ornithopter (0/2) as its one blocker after annihilator 2
+# takes Mox Sapphire and Mox Pearl. The 11/11 Memnite has trample (CR 702.19): 2 is assigned to the Ornithopter, which dies, and the
+# other 9 reach Bot2, which ends at 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Memnite
+Eldrazi Conscription
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eldrazi Conscription.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Memnite > Bot2)
+Bot2.Choose(Mox Sapphire; Mox Pearl)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot2.Battlefield = Island
+Bot2.Battlefield.Ornithopter = (absent)
