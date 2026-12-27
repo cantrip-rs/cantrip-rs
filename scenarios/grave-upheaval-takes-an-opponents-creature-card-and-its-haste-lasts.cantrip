@@ -1,0 +1,39 @@
+# Grave Upheaval: "Put target creature card from a graveyard onto the battlefield under your control. It gains haste." The card
+# may be in an opponent's graveyard: Bot1 gets Bot2's Grizzly Bears, which attack at once for 2. No duration is given, so the
+# haste is still there on turn 3 (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Grave Upheaval
+Murder
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Grizzly Bears
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Murder.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grave Upheaval.Cast(Bot2.Graveyard.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield = Grizzly Bears; Omniscience
+Bot1.Battlefield.Grizzly Bears.Keywords = Haste
