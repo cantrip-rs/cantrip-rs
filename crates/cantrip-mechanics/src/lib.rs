@@ -1258,6 +1258,14 @@ pub fn counter_unless_pays_else_exile(g: &mut dyn Game, item: &StackItem, slot: 
     Ok(())
 }
 
+/// "Counter [`spell`]. If that spell is countered this way, exile it instead of putting it into its owner's graveyard" (CR 701.6a,
+/// 614.1a), for what the text goes on to say of the exiled card: the card in exile (CR 400.7), or none if the spell could not be
+/// countered or something put it elsewhere. Kheru Spellsnatcher, Thranduil's Decree and Transcendent Dragon print it.
+pub fn counter_into_exile(g: &mut dyn Game, spell: ObjectId) -> Option<ObjectId> {
+    g.counter_to(spell, CounterTo::Exile);
+    g.found_after_move(spell).filter(|&card| g.obj(card).zone.is(ZoneKind::Exile))
+}
+
 /// Exiles the targeted permanent until `source` leaves the battlefield (CR 610.3, 400.7): a returning card is a new
 /// object. The permanent that was exiled, if the target was still legal. Aang's Iceberg and Conclave Tribunal print it
 /// (Portable Hole and Sheltered by Ghosts as well).

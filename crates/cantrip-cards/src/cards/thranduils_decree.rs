@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{counter_into_exile, targets};
 use cantrip_oracle as oracle;
 
 /// "Counter target spell. If a permanent spell is countered this way, exile it instead of putting it into its owner's
@@ -13,10 +13,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         g.counter(spell);
         return Ok(());
     }
-    g.counter_to(spell, CounterTo::Exile);
-    if let Some(card) = g.found_after_move(spell)
-        && g.obj(card).zone.is(ZoneKind::Exile)
-    {
+    if let Some(card) = counter_into_exile(g, spell) {
         g.allow_play(card, item.controller, PlayGrant { instead: Some(ManaCost::ZERO), expiry: Expiry::Never, ..PlayGrant::CAST });
     }
     Ok(())
