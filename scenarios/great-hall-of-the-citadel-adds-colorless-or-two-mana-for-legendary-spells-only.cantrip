@@ -1,0 +1,62 @@
+# Great Hall of the Citadel: "{T}: Add {C}" and "{1}, {T}: Add two mana in any combination of colors. Spend this mana only
+# to cast legendary spells" (CR 106.1a, 106.6, 205.4a). Turn 1 the Hall alone can't pay the {1} of its own second ability.
+# Turn 3 the Mox Pearl's {W} pays it and the pool is exactly {W}{G}, restricted: it casts no Llanowar Elves and pays no
+# activation (the second Hall's {1}), but casts Gaddock Teeg, a legendary creature. Turn 5 one Hall's {C} pays the other's
+# {1}, and {U}{R} casts Krark's Thumb, a legendary artifact. Turn 7 the same adds {B}{B}, one color twice: over the three
+# turns every one of the five colors is chosen. Both Halls are tapped by their abilities.
+
+[Bot1 Deck]
+Great Hall of the Citadel
+Great Hall of the Citadel
+Mox Pearl
+Gaddock Teeg
+Llanowar Elves
+Krark's Thumb
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Great Hall of the Citadel.Play
+! Bot1.Battlefield.Great Hall of the Citadel.Activate(Ability: Spend this mana; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Great Hall of the Citadel.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Great Hall of the Citadel#1.Activate(Ability: Spend this mana)
+Bot1.Colors(Green; White)
+? Bot1.Mana = {W} (LegendarySpells) {G} (LegendarySpells)
+! Bot1.Battlefield.Great Hall of the Citadel#2.Activate(Ability: Spend this mana; Mana: short)
+! Bot1.Hand.Llanowar Elves.Cast(Mana: short)
+Bot1.Hand.Gaddock Teeg.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Great Hall of the Citadel#1.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Battlefield.Great Hall of the Citadel#2.Activate(Ability: Spend this mana)
+Bot1.Colors(Blue; Red)
+? Bot1.Mana = {U} (LegendarySpells) {R} (LegendarySpells)
+Bot1.Hand.Krark's Thumb.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Battlefield.Great Hall of the Citadel#1.Activate(Ability: Add {C})
+Bot1.Battlefield.Great Hall of the Citadel#2.Activate(Ability: Spend this mana)
+Bot1.Colors(Black; Black)
+
+[Expect]
+Turn = 7
+Bot1.Mana = {B}{B} (LegendarySpells)
+Bot1.Battlefield = Gaddock Teeg; Great Hall of the Citadel; Great Hall of the Citadel; Krark's Thumb; Mox Pearl
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Great Hall of the Citadel#1.Tapped = true
+Bot1.Battlefield.Great Hall of the Citadel#2.Tapped = true
+Bot1.Battlefield.Great Hall of the Citadel#1.Types = Land
+Bot1.Battlefield.Great Hall of the Citadel#1.Supertypes = (absent)
+Bot1.Battlefield.Great Hall of the Citadel#1.Subtypes = (absent)

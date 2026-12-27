@@ -1,0 +1,5 @@
+{
+  "name": "Great Hall of the Citadel",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add two mana in any combination of colors. Spend this mana only to cast legendary spells."
+}
