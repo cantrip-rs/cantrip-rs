@@ -1,0 +1,6 @@
+{
+  "name": "Slice and Dice",
+  "manaCost": "{4}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Slice and Dice deals 4 damage to each creature.\nCycling {2}{R} ({2}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, you may have it deal 1 damage to each creature."
+}
