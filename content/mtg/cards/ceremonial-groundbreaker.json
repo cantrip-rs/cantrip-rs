@@ -1,0 +1,6 @@
+{
+  "name": "Ceremonial Groundbreaker",
+  "manaCost": "{1}{G}{W}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +2/+1 and has trample.\nEquip Citizen {1}\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+}

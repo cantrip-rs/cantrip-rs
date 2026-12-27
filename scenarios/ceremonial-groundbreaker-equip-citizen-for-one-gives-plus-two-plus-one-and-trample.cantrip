@@ -1,0 +1,47 @@
+# Civil Servant (a Cat Citizen, 2/3) cast on turn 1. On turn 3 Ceremonial Groundbreaker is cast with three Moxes and equipped to
+# the Citizen for "Equip Citizen {1}", paid with the fourth Mox: the Citizen is 4/4 with trample, and the Groundbreaker is
+# attached to it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Civil Servant
+Ceremonial Groundbreaker
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Civil Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ceremonial Groundbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Ceremonial Groundbreaker.Activate(Bot1.Battlefield.Civil Servant; Ability: Equip Citizen)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Civil Servant.Power = 4
+? Bot1.Battlefield.Civil Servant.Toughness = 4
+? Bot1.Battlefield.Civil Servant.Keywords = Trample
+? Bot1.Battlefield.Ceremonial Groundbreaker.AttachedTo = Civil Servant
