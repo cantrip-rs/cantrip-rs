@@ -3799,15 +3799,6 @@ pub fn that_player_discards_a_card_at_random(g: &mut dyn Game, item: &StackItem)
     Ok(())
 }
 
-/// "That player sacrifices a creature of their choice" (CR 701.21a): the player the trigger is about (`Fired::about`) chooses among
-/// the creatures they control, is not asked when they control one, and sacrifices nothing when they control none. Demon of
-/// Loathing and Cabal Executioner (the player dealt combat damage) print it.
-pub fn that_player_sacrifices_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(player) = item.subject.player() else { return Ok(()) };
-    crate::sacrifice_chosen(g, player, item.object, 1, |chars| chars.is(CardType::Creature))?;
-    Ok(())
-}
-
 /// "Defending player discards a card" (CR 508.5, 701.9): the defending player of the ability's source, the creature that
 /// attacked (`Query::defending_player`), chooses and discards one card; nothing is asked of an empty hand. Slate Street
 /// Ruffian and Alley Grifters (when it becomes blocked), Abyssal Nightstalker (when it attacks and isn't blocked) and
@@ -5238,7 +5229,8 @@ pub fn each_player_sacrifices_creatures<const N: u8>(g: &mut dyn Game, item: &St
 /// "That player sacrifices a [permanent] of their choice" (CR 701.21a): the player the trigger is about (`StackItem::subject`), whoever
 /// controls the ability, sacrifices one permanent they control with at least one of the card types `TYPES` (`card_types`). They
 /// choose among several, and nothing is asked with one or none. Mana Vortex (a land), Molder Slug (an artifact),
-/// Sheoldred, Whispering One and Kuon's Essence (a creature) and Braids, Cabal Minion (an artifact, creature, or land) print it.
+/// Sheoldred, Whispering One, Kuon's Essence, Demon of Loathing and Cabal Executioner (a creature) and Braids, Cabal Minion (an artifact,
+/// creature, or land) print it.
 pub fn that_player_sacrifices<const TYPES: u16>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = item.subject.player() else { return Ok(()) };
     crate::sacrifice_chosen(g, player, item.object, 1, |chars| chars.types.0 & TYPES != 0).map(drop)
