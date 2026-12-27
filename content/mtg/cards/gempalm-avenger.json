@@ -1,0 +1,8 @@
+{
+  "name": "Gempalm Avenger",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Cycling {2}{W} ({2}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, Soldier creatures get +1/+1 and gain first strike until end of turn."
+}
