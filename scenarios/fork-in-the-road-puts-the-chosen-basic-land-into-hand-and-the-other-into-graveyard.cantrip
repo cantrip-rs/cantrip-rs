@@ -1,0 +1,43 @@
+# Fork in the Road ({1}{G}): "Search your library for up to two basic land cards and reveal them. Put one into your hand and the other into your
+# graveyard. Then shuffle." Bot1 finds a Forest and an Island (the nonbasic Tropical Island is refused) and chooses the Island for the hand; the
+# Forest goes to the graveyard. The library is shuffled afterwards.
+
+[Bot1 Deck]
+Forest
+Forest
+Fork in the Road
+Island
+Tropical Island
+Plains
+Mountain
+Island
+Forest
+Island
+Island
+Tropical Island
+Opt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Fork in the Road.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+Bot1.Search(Forest; Island)
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Graveyard = Fork in the Road; Forest
+Bot1.Revealed = Forest; Island
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1
