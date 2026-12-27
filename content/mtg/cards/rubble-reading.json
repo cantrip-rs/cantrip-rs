@@ -1,0 +1,6 @@
+{
+  "name": "Rubble Reading",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Scry 2."
+}

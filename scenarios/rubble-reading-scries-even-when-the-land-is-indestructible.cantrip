@@ -1,0 +1,31 @@
+# Darksteel Citadel is a legal target and can't be destroyed (CR 702.12b); the scry comes all the same. Memnite is no land and is refused.
+[Variant]
+Bot1: hand 5; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Rubble Reading
+Darksteel Citadel
+Memnite
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Darksteel Citadel.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Rubble Reading.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Rubble Reading.Cast(Bot1.Battlefield.Darksteel Citadel)
+Bot1.Arrange(Swamp; Forest | )
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Memnite; Darksteel Citadel
+Bot1.Library.Top = Swamp

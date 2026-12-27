@@ -1,0 +1,31 @@
+# Rubble Reading costs {3}{R} (four mana, CR 601.2f, 118.3): on turn 3 Bot1 has only three sources (Mountain, Mox Ruby, Mox Jet), so the cast
+# on Bot2's Island is refused, and the Island and the card in hand stay where they are.
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Rubble Reading
+Lightning Bolt
+Island
+Island
+Island
+Island x12
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Rubble Reading.Cast(Bot2.Battlefield.Island; Mana: short)
+
+[Expect]
+Bot2.Battlefield = Island
+Bot1.Hand = Rubble Reading; Lightning Bolt; Island; Island; Island
+Bot1.Graveyard.Count = 0
