@@ -1,0 +1,48 @@
+# Janjeet Sentry: "When this creature enters, you get {E}{E}" (CR 603.6a, 107.14). Its ability "{T}, Pay {E}{E}: You may tap or untap target
+# artifact or creature" (CR 602.2) targets Mind Stone on turn 7, an artifact. Bot1 chooses Tap (CR 701.26a), so the Stone is tapped,
+# Janjeet is tapped as the cost, and the two counters are spent. Targeting an artifact has to be legal.
+
+[Bot1 Deck]
+Janjeet Sentry
+Mind Stone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Janjeet Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Janjeet Sentry.Activate(Ability: #2; Bot1.Battlefield.Mind Stone)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot1.Energy = 0
+? Bot1.Battlefield.Mind Stone.Tapped = true
+
+[Expect]
+Turn = 7
+Bot1.Energy = 0
+Bot1.Battlefield.Mind Stone.Tapped = true
+Bot1.Battlefield.Janjeet Sentry.Tapped = true

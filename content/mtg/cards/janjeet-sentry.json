@@ -1,0 +1,8 @@
+{
+  "name": "Janjeet Sentry",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Vedalken Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\n{T}, Pay {E}{E}: You may tap or untap target artifact or creature."
+}

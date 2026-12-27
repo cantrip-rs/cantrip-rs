@@ -1,0 +1,41 @@
+# Janjeet Sentry: "When this creature enters, you get {E}{E}" (CR 603.6a, 107.14). Cast on turn 5 with three Islands, it leaves two
+# counters. On turn 7 its {T} and {E}{E} are its cost (CR 602.2): it taps, and as the ability resolves its controller may choose Untap
+# (CR 701.26b), targeting itself. It is untapped again with no counters left.
+
+[Bot1 Deck]
+Janjeet Sentry
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Janjeet Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Janjeet Sentry.Activate(Ability: #2; Bot1.Battlefield.Janjeet Sentry)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Energy = 0
+? Bot1.Battlefield.Janjeet Sentry.Tapped = false
+
+[Expect]
+Turn = 7
+Bot1.Energy = 0
+Bot1.Battlefield.Janjeet Sentry.Tapped = false
