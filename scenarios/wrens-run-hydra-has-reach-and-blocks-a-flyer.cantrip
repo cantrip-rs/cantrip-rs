@@ -1,0 +1,39 @@
+# Wren's Run Hydra's Reach (CR 702.17b): cast on turn 1 with X = 2 (Black Lotus's green pays {2}{G}), the 2/2 Hydra can block Bot2's
+# Ornithopter, a flyer (0/2), on turn 4. The block is legal only because of reach: the Ornithopter takes 2 and dies, and the Hydra takes nothing.
+
+[Bot1 Deck]
+Wren's Run Hydra
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wren's Run Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+Bot1.Block(Wren's Run Hydra > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Wren's Run Hydra.Power = 2
+Bot2.Graveyard = Ornithopter

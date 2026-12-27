@@ -1,0 +1,30 @@
+# Wren's Run Hydra's reinforce {X}{G}{G} with X = 2 needs two green. Black Lotus's three white and a Plains (four mana, all white) are
+# enough in total but not in colour, so the activation is refused. The Mosquito Guard stays 1/1, and the four white stay in the pool.
+[Bot1 Deck]
+Plains
+Plains
+Mosquito Guard
+Black Lotus
+Wren's Run Hydra
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mosquito Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Wren's Run Hydra.Activate(Bot1.Battlefield.Mosquito Guard; X: 2; Mana: short)
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Mosquito Guard.Power = 1
+Bot1.Mana = {W}{W}{W}{W}
