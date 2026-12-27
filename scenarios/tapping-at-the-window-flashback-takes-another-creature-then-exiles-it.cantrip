@@ -1,0 +1,58 @@
+# Tapping at the Window hand-cast on Turn 3 (Grizzly Bears to hand, two Islands to the graveyard). On Turn 5, with three lands
+# (Forest, Forest, Swamp) for {2}{G}, it is flashed back: the next three (Grizzly Bears, Island, Island) are looked at, the Bears taken,
+# the Islands go to the graveyard, and the spell is exiled. The graveyard then holds four cards.
+
+[Bot1 Deck]
+Forest
+Forest
+Tapping at the Window
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Island
+Island
+Swamp
+Grizzly Bears
+Island
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Tapping at the Window.Cast
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Tapping at the Window.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Tapping at the Window.Cast(Ability: Flashback)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Tapping at the Window
+Bot1.Revealed = Grizzly Bears; Grizzly Bears
+Bot1.Looked = Grizzly Bears; Island; Island; Grizzly Bears; Island; Island
+Bot1.Library.Top = Swamp
+Bot1.Graveyard.Count = 4

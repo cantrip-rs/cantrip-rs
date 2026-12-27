@@ -1,0 +1,29 @@
+# With no card in the library there is nothing to look at (CR 609.3): nobody is asked, and Bot1 has not lost, as looking is not
+# drawing.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x2
+Tapping at the Window
+Island x11
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+? Bot1.Library.Count = 0
+Bot1.Hand.Tapping at the Window.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Looked = (absent)
+Bot1.Graveyard = Tapping at the Window
+Bot1.Hand.Count = 10

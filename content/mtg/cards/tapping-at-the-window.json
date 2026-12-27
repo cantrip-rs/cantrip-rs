@@ -1,0 +1,6 @@
+{
+  "name": "Tapping at the Window",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Look at the top three cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest into your graveyard.\nFlashback {2}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
