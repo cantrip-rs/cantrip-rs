@@ -1,0 +1,76 @@
+# Executioner's Hood on Bot1's Grizzly Bears (green) gives intimidate, so a creature that is neither an artifact nor green
+# cannot block it (CR 702.13b). Turn 3: Bot2's Ornithopter (colourless artifact) blocks the Bears and dies (Bot2 stays at 20,
+# one card in the graveyard). Turn 5: Bot2's Coral Eel (blue, not an artifact) is refused as a blocker, and the Bears deal 2
+# (Bot2 20 to 18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Executioner's Hood
+Grizzly Bears
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Coral Eel
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Executioner's Hood.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Executioner's Hood.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Grizzly Bears.Keywords = Intimidate
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot2.Graveyard.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Coral Eel.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Coral Eel > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Executioner's Hood.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Keywords = Intimidate
+Bot2.Life = 18
+Bot2.Graveyard.Count = 1
