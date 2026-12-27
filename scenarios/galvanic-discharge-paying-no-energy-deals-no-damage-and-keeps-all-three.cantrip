@@ -1,4 +1,4 @@
-# Galvanic Discharge: "you may pay any amount of {E}" includes none. Bot1 gets {E}{E}{E} and declines the first counter: no
+# Galvanic Discharge: "you may pay any amount of {E}" includes none. Bot1 gets {E}{E}{E} and pays 0: no
 # damage is dealt to Bot2's Llanowar Elves, which lives, and all three energy counters stay with Bot1 (CR 122.1).
 
 [Bot1 Deck]
@@ -23,7 +23,7 @@ Bot2.Hand.Llanowar Elves.Cast
 Bot1.Hand.Mountain.Play
 Bot1.Battlefield.Mountain.Activate
 Bot1.Hand.Galvanic Discharge.Cast(Llanowar Elves)
-Bot1.Decline
+Bot1.Number(0)
 [T3 Bot1.Main2]
 
 [Expect]

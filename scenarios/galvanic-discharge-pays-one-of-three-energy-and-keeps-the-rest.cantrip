@@ -1,5 +1,5 @@
-# Energy counters (CR 107.14, 122.1): Galvanic Discharge gives {E}{E}{E} before anything is paid, then asks one counter at
-# a time whether to pay it. Bot1 pays one and stops, so Llanowar Elves takes 1 damage and dies, and two counters stay.
+# Energy counters (CR 107.14, 122.1): Galvanic Discharge gives {E}{E}{E} before anything is paid, then asks how many
+# to pay. Bot1 pays one, so Llanowar Elves takes 1 damage and dies, and two counters stay.
 
 [Bot1 Deck]
 Mountain
@@ -23,8 +23,7 @@ Bot2.Hand.Llanowar Elves.Cast
 Bot1.Hand.Mountain.Play
 Bot1.Battlefield.Mountain.Activate
 Bot1.Hand.Galvanic Discharge.Cast(Llanowar Elves)
-Bot1.Accept
-Bot1.Decline
+Bot1.Number(1)
 [Bot1.Main2]
 ? Stack.Count = 0
 

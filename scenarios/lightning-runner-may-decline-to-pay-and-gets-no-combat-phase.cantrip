@@ -35,7 +35,7 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Galvanic Discharge.Cast(Bot1.Battlefield.Memnite)
 Bot1.Pass
 Bot2.Pass
-Bot1.Decline
+Bot1.Number(0)
 ? Bot1.Energy = 5
 Bot1.Attack(Lightning Runner)
 Bot1.Pass

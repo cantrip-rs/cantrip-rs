@@ -1,5 +1,5 @@
 # Galvanic Discharge "target creature or planeswalker": the first, aimed at Bot2's Narset, Parter of Veils, pays all three
-# energy (3 damage, loyalty 5 to 2) and is not asked a fourth time with none left (! Accept after the third). The second
+# energy (3 damage, loyalty 5 to 2) and cannot pay a fourth (! Number(4)). The second
 # gains three more and pays two: loyalty 0, Narset dies, and one energy remains.
 
 [Bot1 Deck]
@@ -25,16 +25,12 @@ Bot1.Hand.Mountain.Play
 Bot1.Battlefield.Mountain#1.Activate
 Bot1.Battlefield.Mountain#2.Activate
 Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Narset, Parter of Veils)
-Bot1.Accept
-Bot1.Accept
-Bot1.Accept
-! Bot1.Accept
+! Bot1.Number(4)
+Bot1.Number(3)
 ? Bot1.Energy = 0
 ? Bot2.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 2
 Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Narset, Parter of Veils)
-Bot1.Accept
-Bot1.Accept
-Bot1.Decline
+Bot1.Number(2)
 [T3 Bot1.Main2]
 
 [Expect]
