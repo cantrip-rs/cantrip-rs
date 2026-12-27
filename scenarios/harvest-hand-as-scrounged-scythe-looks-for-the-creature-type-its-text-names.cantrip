@@ -1,0 +1,70 @@
+# Artificial Evolution changes Human to Goblin in Scrounged Scythe's text (CR 612.2): Raging Goblin has menace from
+# it, and Elite Vanguard, a Human, no longer does.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Harvest Hand
+Elite Vanguard
+Raging Goblin
+Mox Sapphire
+Artificial Evolution
+Black Lotus
+Black Lotus
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Harvest Hand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Harvest Hand)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Scrounged Scythe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Scrounged Scythe.Activate(Bot1.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste; Menace
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Scrounged Scythe.Activate(Bot1.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elite Vanguard.Power = 3
+Bot1.Battlefield.Elite Vanguard.Keywords = (absent)
+Bot1.Battlefield.Raging Goblin.Keywords = Haste
