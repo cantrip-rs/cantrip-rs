@@ -1,0 +1,57 @@
+# Thornbite Staff: any Shaman creature entering lets its controller attach the Staff (CR 603.6a, the 2008-04-01 ruling), an
+# opponent's too; the creature's controller then has "{2}, {T}: This creature deals 1 damage to any target" and "Whenever a
+# creature dies, untap this creature." Bot2's Orochi Leafcaller takes it, pings Bot1's Memnite with {2} exactly, and is
+# untapped by that death.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Memnite
+Thornbite Staff
+Island x16
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Orochi Leafcaller
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thornbite Staff.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Orochi Leafcaller.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Thornbite Staff.AttachedTo = Orochi Leafcaller
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Orochi Leafcaller.Activate(Bot1.Battlefield.Memnite; Ability: damage)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot2.Battlefield.Orochi Leafcaller.Tapped = false
