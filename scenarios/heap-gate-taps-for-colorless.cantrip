@@ -1,0 +1,20 @@
+# Heap Gate: "{T}: Add {C}." Turn 1 Bot1 plays Heap Gate and taps it for one colorless mana; the mana is {C} and nothing else.
+
+[Bot1 Deck]
+Heap Gate
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Heap Gate.Play
+Bot1.Battlefield.Heap Gate.Activate(Ability: {T})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Heap Gate.Tapped = true

@@ -1,0 +1,5 @@
+{
+  "name": "Heap Gate",
+  "type": "Land — Gate",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{1}, {T}, Tap an untapped Gate you control: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
