@@ -1,0 +1,11 @@
+{
+  "name": "Emberwilde Djinn",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Djinn",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of each player's upkeep, that player may pay {R}{R} or 2 life. If the player does, they gain control of this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
