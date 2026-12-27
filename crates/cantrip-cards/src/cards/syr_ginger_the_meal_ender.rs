@@ -24,14 +24,6 @@ fn another_artifact_you_control_to_graveyard(q: &dyn Query, me: &Asker, event: &
     }
 }
 
-/// "Put a +1/+1 counter on Syr Ginger and scry 1" (CR 122.1, 701.22a, 608.2c): two instructions, followed in order, the scry made
-/// whatever became of the counter's target.
-fn counter_and_scry(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::plus_one_counter_on_this(g, item)?;
-    g.end_sentence();
-    effects::scry(g, item, 1)
-}
-
 /// "You gain life equal to its power" (CR 119.3, 113.7a): the power Syr Ginger had on the battlefield, as it was sacrificed
 /// as a cost; nothing for a power of zero or less, or for none (a noncreature permanent has no power, CR 208.3).
 fn gain_life_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -49,7 +41,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::ZONE_CHANGE, another_artifact_you_control_to_graveyard),
-            counter_and_scry,
+            effects::plus_one_counter_on_this_and_scry::<1>,
             "Whenever another artifact you control is put into a graveyard from the battlefield, put a +1/+1 counter on Syr Ginger and scry 1.",
         ),
         ability(cost("{2}").and(TAP).and(SACRIFICE_THIS), gain_life_equal_to_its_power, "{2}, {T}, Sacrifice Syr Ginger: You gain life equal to its power."),
