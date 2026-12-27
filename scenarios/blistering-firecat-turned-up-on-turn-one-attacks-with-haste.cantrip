@@ -1,0 +1,41 @@
+# Blistering Firecat (Morph {R}{R}, printed 7/1 with haste and trample, CR 702.37a): Black Lotus pays {3} for the face-down 2/2 on
+# turn 1. Mox Ruby and a Mountain pay {R}{R} to turn it face up on turn 1, so it attacks at once only if it has haste (CR
+# 702.10a). Bot2 takes 7.
+
+[Bot1 Deck]
+Black Lotus
+Blistering Firecat
+Mox Ruby
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blistering Firecat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Blistering Firecat > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
