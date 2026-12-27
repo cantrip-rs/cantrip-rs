@@ -1,0 +1,29 @@
+# Fowl Strike's target must have flying: Bot2's Memnite (1/1, no flying) is refused, and Bot2's Ornithopter (0/2, flying) is the
+# legal target in the same position. The refused cast leaves the mana in the pool, so the Ornithopter cast uses it. The Memnite is
+# not destroyed and the Ornithopter is.
+[Bot1 Deck]
+Black Lotus
+Fowl Strike
+Island x20
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Fowl Strike.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Fowl Strike.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter = (absent)
