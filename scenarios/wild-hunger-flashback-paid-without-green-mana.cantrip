@@ -1,0 +1,57 @@
+# Wild Hunger's flashback {3}{R} is paid on turn 5 by Mountain (R) and three non-green Moxes (Jet, Pearl, Sapphire), with no
+# green mana in the pool. The hand cast on turn 3 uses two Forests and Mox Jet to pay {2}{G}, and Memnite becomes 4/2 with
+# trample until end of turn. On turn 5 the flashback gives Memnite 4/2 and trample again, and Wild Hunger is exiled (CR
+# 702.34a).
+
+[Bot1 Deck]
+Memnite
+Forest
+Forest
+Mountain
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Wild Hunger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Wild Hunger.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wild Hunger.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Trample
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Wild Hunger.Cast(Bot1.Battlefield.Memnite; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Keywords = Trample
+[T5 Bot1.Main2]
+! Bot1.Exile.Wild Hunger.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Wild Hunger
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Keywords = Trample

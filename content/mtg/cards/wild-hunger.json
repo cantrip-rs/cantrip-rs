@@ -1,0 +1,6 @@
+{
+  "name": "Wild Hunger",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +3/+1 and gains trample until end of turn.\nFlashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
