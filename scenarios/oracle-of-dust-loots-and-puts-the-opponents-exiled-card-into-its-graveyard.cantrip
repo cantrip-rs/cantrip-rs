@@ -1,0 +1,63 @@
+# Oracle of Dust ({4}{U}, then {2} + processor cost): Black Lotus (three blue) with Island and Swamp casts the Oracle on turn 5 for exactly five.
+# Transgress the Mind on turn 3 exiled Bot2's Adrenaline Jockey, an opponent-owned card. On turn 7 the {2} and the cost paid
+# (CR 602.2b): the Jockey goes to Bot2's graveyard, Bot1 draws then discards an Island (CR 121.1). The Oracle is not tapped.
+# Bot2 also has an Island in its graveyard before the activation: its cleanup discard at the end of turn 6 (eight cards, hand size seven).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Transgress the Mind
+Oracle of Dust
+Swamp
+Island
+Island
+Lightning Bolt
+Island x10
+Swamp x10
+
+[Bot2 Deck]
+Adrenaline Jockey
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Transgress the Mind.Cast(Bot2)
+Bot1.Choose(Adrenaline Jockey)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Hand.Oracle of Dust.Colors =
+Bot1.Hand.Oracle of Dust.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Oracle of Dust.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+? Turn = 7
+? Exile.Count = 0
+? Bot2.Graveyard = Adrenaline Jockey; Island
+? Bot1.Hand.Count = 4
+? Bot1.Graveyard.Count = 3
+? Bot1.Battlefield.Oracle of Dust.Tapped = false
+? Bot1.Mana =

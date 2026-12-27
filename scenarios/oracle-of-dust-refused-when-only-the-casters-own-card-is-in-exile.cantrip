@@ -1,0 +1,53 @@
+# Oracle of Dust's processor cost needs a card an OPPONENT owns in exile. Transgress the Mind targets Bot1 itself on turn 3 and Bot1 exiles its
+# own Adrenaline Jockey (mana value 3; Oracle of Dust, mana value 5, is the other choice and stays in hand). On turn 7 the Oracle is on the battlefield
+# with mana to spare (Island, Swamp, Island), but its ability is refused: the only card in exile is Bot1's own (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Transgress the Mind
+Oracle of Dust
+Swamp
+Island
+Adrenaline Jockey
+Lightning Bolt
+Island x10
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Transgress the Mind.Cast(Bot1)
+Bot1.Choose(Adrenaline Jockey)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Oracle of Dust.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Oracle of Dust.Activate(Cost: short)
+
+? Turn = 7
+? Exile = Adrenaline Jockey
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Oracle of Dust.Tapped = false
