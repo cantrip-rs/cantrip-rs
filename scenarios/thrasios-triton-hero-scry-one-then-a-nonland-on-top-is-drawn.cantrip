@@ -1,0 +1,51 @@
+# Thrasios, Triton Hero (Partner) on turn 3 pays {4} with Sol Ring, Mox Ruby and Mox Emerald, scries Lightning Bolt onto the top, and
+# the revealed card is not a land, so Bot1 draws it into hand and nothing enters the battlefield.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Emerald
+Thrasios, Triton Hero
+Sol Ring
+Swamp
+Forest
+Mountain
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thrasios, Triton Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Thrasios, Triton Hero.Activate
+Bot1.Arrange(Lightning Bolt | )
+
+[Expect]
+Turn = 3
+Bot1.Hand = Swamp; Mountain; Lightning Bolt
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Library.Count = 12
