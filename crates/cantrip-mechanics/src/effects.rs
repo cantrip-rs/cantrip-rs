@@ -1468,6 +1468,16 @@ pub fn plus_one_counter_on_this_and_draw_a_card(g: &mut dyn Game, item: &StackIt
     draw(g, item, 1)
 }
 
+/// "Put a +1/+1 counter on [this creature], then scry N" and "... and scry N" (CR 122.1, 701.22, 608.2c). The counter goes on only while
+/// the source is still the permanent that triggered (CR 400.7), the scry is done whatever became of it. Tenth District Legionnaire,
+/// Trelasarra, Moon Dancer, Neva, Stalked by Nightmares, Syr Ginger, the Meal Ender, Colleen Wing, Street Samurai, Falcon, Joaquin
+/// Torres, Battlewise Hoplite, Warden of the Inner Sky and Poised Practitioner (one each) print it.
+pub fn plus_one_counter_on_this_and_scry<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    plus_one_counter_on_this(g, item)?;
+    g.end_sentence();
+    scry(g, item, N)
+}
+
 /// "You may put a [kind] counter on [this permanent]" (CR 122.1, 608.2d), `KIND` being `CounterKind::X as usize`: asked of the
 /// ability's controller as it resolves, and only while the source is still the permanent that triggered; once it has left the
 /// battlefield it is a new object (CR 400.7), so nothing is asked and nothing is put. Mold Adder and Taurean Mauler (+1/+1),
@@ -1910,12 +1920,27 @@ pub fn gain_life_then_draw<const LIFE: i32, const CARDS: u32>(g: &mut dyn Game, 
     draw(g, item, CARDS)
 }
 
+/// "You gain LIFE life and scry N" (CR 119.3, 701.22, 608.2c): the controller gains the life, then scries. Kutzil's Flanker and Senu,
+/// Keen-Eyed Protector (two and two), Holy Cow (two and one) and Compassionate Healer, Fleshtaker, Samite Herbalist and Wakandan Tusker
+/// (one and one) print it.
+pub fn gain_life_and_scry<const LIFE: i32, const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    gain_life(g, item, LIFE)?;
+    scry(g, item, N)
+}
+
 /// "You draw a card and gain N life" (CR 121.1, 119.1, 608.2c): one sentence, so the draw and the life gain are done in turn.
 /// Tam, Observant Sequencer's Deep Sight (one life), Spider-UK and Surgical Precision (two) and Vigorbloom Charm (three) print it.
 pub fn draw_a_card_and_gain_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     draw(g, item, 1)?;
     g.end_sentence();
     gain_life(g, item, N)
+}
+
+/// "Draw a card, then scry N" and "Draw a card. Scry N" (CR 121.1, 701.22, 608.2c): the card drawn is not among those looked at. Serum
+/// Visions, Serum Sovereign and Serum Visionary (two each) print it.
+pub fn draw_a_card_then_scry<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    draw(g, item, 1)?;
+    scry(g, item, N)
 }
 
 /// "Draw a card" (CR 121.1) as the whole of an ability: one card for its controller. Ellivere of the Wild Court, Teferi's Imp, the Clue
@@ -3271,6 +3296,14 @@ pub fn return_first_target_to_hand_then_surveil<const N: usize>(g: &mut dyn Game
     g.return_to_hand(&[permanent]);
     g.end_sentence();
     surveil(g, item, N)
+}
+
+/// "Return target [permanent] to its owner's hand. Scry N" (CR 701.22, 608.2c), for its first target: the scry follows whether or not the
+/// permanent really moved; with its only target illegal the spell does neither (CR 608.2b). Voyage's End, Select for Inspection
+/// and Nobody (one each) print it.
+pub fn return_first_target_to_hand_then_scry<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    return_first_target_to_hand(g, item)?;
+    scry(g, item, N)
 }
 
 /// "Return target [permanent] to its owner's hand. If this spell was kicked, draw a card" (CR 702.33e, 608.2c). A spell whose

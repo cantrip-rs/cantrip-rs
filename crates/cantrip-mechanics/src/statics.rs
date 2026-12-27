@@ -42,6 +42,13 @@ pub fn colored_legendary_creatures_you_control<const COLOR: u8>(q: &dyn LayerQue
         && so_far.colors.has(q.words(source).color(Color::ALL[COLOR as usize]))
 }
 
+/// "[Color] creatures you control" (CR 604.1, 613.4c): `your_creatures` that are `COLOR` (`Color::Green as u8` and so on) as the
+/// earlier layers made them, the color word read through the source's text (CR 612.2). Kaysa, Jacques le Vert and Sylvan Anthem
+/// (green) and Honor of the Pure (white) print it.
+pub fn colored_creatures_you_control<const COLOR: u8>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    your_creatures(q, source, affected, so_far) && so_far.colors.has(q.words(source).color(Color::ALL[COLOR as usize]))
+}
+
 /// "Creatures your opponents control" (CR 613.1f, layer 6): every creature, as the earlier layers made it, under the control of
 /// a player other than the source's controller (CR 102.2), both read through the view (`LayerQuery::controller`, CR 613.1b). M.O.D.O.K.,
 /// Melira, Sylvok Outcast and Mindwhisker use it as `StaticDef::affects`.
