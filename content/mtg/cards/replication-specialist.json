@@ -1,0 +1,11 @@
+{
+  "name": "Replication Specialist",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Moonfolk Artificer",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever a nontoken artifact you control enters, you may pay {1}{U}. If you do, create a token that's a copy of that artifact.",
+  "keywords": [
+    "Flying"
+  ]
+}
