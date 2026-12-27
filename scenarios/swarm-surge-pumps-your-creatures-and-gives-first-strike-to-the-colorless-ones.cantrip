@@ -1,0 +1,77 @@
+# Swarm Surge (sorcery, devoid, {2}{B}): "Creatures you control get +2/+0 until end of turn. Colorless creatures you control also gain
+# first strike until end of turn." Bot1 has Salvage Drone (1/1, colorless by devoid) and Savannah Lions (2/1, white). Bot2's Ornithopter
+# (0/2, colorless) must not change. After the Surge: Salvage Drone 3/1 first strike, Savannah Lions 4/1 with no first strike, the
+# Ornithopter 0/2 with just flying. On turn 4 (Bot2's turn) the pump and first strike have ended (CR 514.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Salvage Drone
+Savannah Lions
+Swarm Surge
+Swamp
+Swamp
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+? Bot1.Hand.Swarm Surge.Colors =
+Bot1.Hand.Swarm Surge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+? Bot1.Battlefield.Salvage Drone.Power = 3
+? Bot1.Battlefield.Salvage Drone.Toughness = 1
+? Bot1.Battlefield.Salvage Drone.Keywords = FirstStrike
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Salvage Drone.Power = 1
+? Bot1.Battlefield.Salvage Drone.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Salvage Drone.Power = 1
+Bot1.Battlefield.Salvage Drone.Keywords = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Keywords = Flying
