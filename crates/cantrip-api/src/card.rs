@@ -2849,7 +2849,9 @@ pub struct GrantedWay {
     /// What the way is called, which a scenario's `Ability:` names it by and a menu row shows beside the cast.
     pub text: &'static str,
     pub cost: GrantedCost,
-    /// The zone of the caster's own the way casts cards from (CR 601.3): their graveyard (Lurrus, escape, mayhem) or their
+    /// A `permission` may also be from exile, a zone all players share (CR 406.1): `cost` says which cards there, whoever owns
+    /// them ("a card from exile with a discovery counter on it", Lara Croft, Tomb Raider). Otherwise it is
+    /// the zone of the caster's own the way casts cards from (CR 601.3): their graveyard (Lurrus, escape, mayhem) or their
     /// hand (a way given only to cards in a hand). Another zone's rule or permission does not open it. An alternative cost
     /// for spells cast from wherever (Omniscience's, Dracogenesis's, the web-slinging Amazing Spider-Man gives) is a
     /// `SpellAlternative` instead.
@@ -2862,6 +2864,7 @@ pub struct GrantedWay {
     /// The way also lets a land card in the graveyard be played (CR 305.1) rather than cast: `cost` is asked of the land
     /// card too, and any `Some` allows the play (the land has no cost). It uses the land drop, and the history marks the
     /// use as it marks a cast's, so "once during each of your turns" is shared between the play and the casts. Serra Paragon.
+    /// With `from` exile it is a land card there (Lara Croft, Tomb Raider).
     pub lands: bool,
     /// "If you do, it gains [ability]": the index in the granting card's `delayed` abilities of the ability the spell cast or
     /// the land played this way has from then on (CR 611.3d): the spell gains it as it is put on the stack (CR 601.2a), and the

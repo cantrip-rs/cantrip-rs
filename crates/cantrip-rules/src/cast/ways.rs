@@ -599,6 +599,11 @@ impl<'a> Ways<'a> {
                 }
             }
         }
+        // Such a way from exile reaches a card whoever owns it (CR 406.1: Lara Croft, Tomb Raider), but not the copy a prepared
+        // permanent makes there, which is no card.
+        if zone.is(ZoneKind::Exile) && !obj.card_copy {
+            routes.extend(self.granted().iter().filter(|way| way.what.permission && way.what.from == ZoneKind::Exile).map(Route::granted));
+        }
         // A permission to play it from where it is (CR 601.3), each its own.
         if !zone.is(ZoneKind::Hand) && !cx.s().permissions.is_empty() {
             routes.extend(permissions_for(cx, card, player).map(|p| Route::permission(Some(p.by), p.grant)));

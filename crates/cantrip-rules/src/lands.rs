@@ -2,6 +2,8 @@
 
 use cantrip_api::*;
 
+use std::cell::OnceCell;
+
 use crate::{Cx, ops, R};
 use crate::cast::as_cast::QueryAsFace;
 use crate::cast::ways::outside_reached;
@@ -111,8 +113,9 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     // their turns, say. Looked for only when the graveyard holds a land card.
     // A modal double-faced card whose back face is a land is played as that face (CR 712.9) by such a way as well, the way
     // judging the card as that face (CR 712.6a: "play a land" asks of the face that is played).
-    let mut granted: Option<Vec<Given<GrantedWay>>> = None;
-    let mut by_way = |id: ObjectId, from: ZoneKind, options: &mut Vec<ActionOption>| {
+    let granted: OnceCell<Vec<Given<GrantedWay>>> = OnceCell::new();
+    let granted = || granted.get_or_init(|| granted_ways_of(cx.cards(), cx.s(), &cx.g.log));
+    let by_way = |id: ObjectId, from: ZoneKind, options: &mut Vec<ActionOption>| {
         if (!bans.is_empty() && crate::static_rules::enter_banned(cx, &bans, id)) || crate::static_rules::play_forbidden(cx, cx.cards(), id, player) {
             return;
         }
@@ -122,7 +125,7 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
         if !front && back.is_none() {
             return;
         }
-        for way in granted.get_or_insert_with(|| granted_ways_of(cx.cards(), cx.s(), &cx.g.log)).iter() {
+        for way in granted() {
             if !way.what.lands || way.what.from != from {
                 continue;
             }
@@ -138,6 +141,18 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     };
     for &id in cx.s().zone(Zone::graveyard(player)) {
         by_way(id, ZoneKind::Graveyard, options);
+    }
+    // The land cards in exile, whoever owns them (CR 406.1): "you may play a card from exile with a discovery counter on it".
+    // Its cards are looked at only while such a way is there.
+    for zone in cx.s().seats().map(Zone::exile) {
+        for &id in cx.s().zone(zone) {
+            if !granted().iter().any(|way| way.what.lands && way.what.from == ZoneKind::Exile) {
+                break;
+            }
+            if !cx.s().obj(id).card_copy {
+                by_way(id, ZoneKind::Exile, options);
+            }
+        }
     }
     // The land cards outside the game that a way a permanent gives lets this player play (CR 400.11b, 604.1): The Holodeck's
     // "you may play a permanent card you own from outside the game". The sideboard holds nothing the rules let one play from

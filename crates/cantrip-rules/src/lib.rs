@@ -168,6 +168,8 @@ mod permission_caption_tests;
 #[cfg(test)]
 mod sideboard_tests;
 #[cfg(test)]
+mod exile_way_tests;
+#[cfg(test)]
 mod morph_tests;
 #[cfg(test)]
 mod new_timestamp_tests;
