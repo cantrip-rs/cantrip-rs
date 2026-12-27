@@ -1,0 +1,55 @@
+# Whisper of the Dross {B}: "Target creature gets -1/-1 until end of turn. Proliferate." Bot1's Grizzly Bears is a 3/3 with a +1/+1
+# counter. The first sentence makes it a 2/2, and Endangered Armodon's "When you control a creature with toughness 2 or less, sacrifice
+# this creature" triggers at that moment (CR 603.8). The proliferate then makes the Bears a 3/3 again, and the Armodon is sacrificed all
+# the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Grizzly Bears
+Courage in Crisis
+Endangered Armodon
+Whisper of the Dross
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Courage in Crisis.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Endangered Armodon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whisper of the Dross.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Endangered Armodon = (absent)
+Stack.Count = 0
