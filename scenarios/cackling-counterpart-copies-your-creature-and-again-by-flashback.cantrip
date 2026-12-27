@@ -1,0 +1,53 @@
+# Cackling Counterpart: "target creature you control" refuses Bot2's Memnite. The Grizzly Bears it copies are 5/5 for the turn, the token
+# a 2/2 (CR 707.2). Flashback costs {5}{U}{U}: not payable with six mana, with seven it is, and the card is exiled.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 9; maximum 14
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Black Lotus x3
+Mox Sapphire
+Grizzly Bears
+Cackling Counterpart
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Cackling Counterpart.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Cackling Counterpart.Cast(Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears#1.Power = 5
+? Bot1.Battlefield.Grizzly Bears#2.Power = 2
+? Bot1.Battlefield.Grizzly Bears#2.Token = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.Cackling Counterpart.Cast(Grizzly Bears#1; Mana: short; Ability: Flashback)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Cackling Counterpart.Cast(Grizzly Bears#1; Ability: Flashback)
+[T3 Bot1.End]
+? Bot1.Mana =
+
+[Expect]
+Exile = Cackling Counterpart
+Bot1.Battlefield = Grizzly Bears; Grizzly Bears; Grizzly Bears; Mox Emerald; Mox Sapphire
