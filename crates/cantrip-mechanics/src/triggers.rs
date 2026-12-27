@@ -3720,7 +3720,8 @@ pub fn another_creature_you_control_with_power_between_enters<const MIN: i32, co
 }
 
 /// "Whenever a legendary creature you control enters" (CR 603.6a): any legendary creature, this one included, under your
-/// control as it entered. The Irencrag and Tinybones Joins Up print it.
+/// control as it entered. The entering creature is the trigger's subject, "it". The Irencrag,
+/// Tinybones Joins Up, Kellan Joins Up, Crown of Gondor and Hero's Blade print it.
 pub fn legendary_creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.controller(*new) == me.controller && {
@@ -3728,7 +3729,7 @@ pub fn legendary_creature_you_control_enters(q: &dyn Query, me: &Asker, event: &
             c.is(CardType::Creature) && c.supertypes.legendary
         } =>
         {
-            Fired::PLAIN
+            Fired::about(Target::Object(*new))
         }
         _ => None,
     }
