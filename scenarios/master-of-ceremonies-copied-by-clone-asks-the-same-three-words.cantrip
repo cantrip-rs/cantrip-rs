@@ -1,0 +1,60 @@
+# Clone as a copy of Master of Ceremonies asks its own question with the same three choices. Bot1's upkeep of turn 5 has
+# both triggers: Bot2 chooses secrets, then friends.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Master of Ceremonies
+Clone
+Mox Sapphire
+Mana Crypt
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Master of Ceremonies.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Money)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Upkeep]
+Bot1.Triggers(Mana Crypt; Master of Ceremonies; Master of Ceremonies)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Secrets)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Friends)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Hand.Count = 8
+Bot1.Battlefield.Citizen Token.Tapped = false
+Bot1.Battlefield.Citizen Token#2 = (absent)
+Bot2.Battlefield.Citizen Token.Tapped = false
+Bot2.Battlefield.Citizen Token#2 = (absent)
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot2.Battlefield.Treasure Token.Tapped = false
+Bot2.Battlefield.Treasure Token#2 = (absent)

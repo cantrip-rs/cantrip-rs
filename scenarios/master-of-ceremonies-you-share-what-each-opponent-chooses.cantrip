@@ -1,0 +1,65 @@
+# Master of Ceremonies {3}{W} 3/4: at Bot1's upkeep Bot2 chooses money and Bot3 secrets, in turn order (CR 101.4): Bot1
+# gets a Treasure and a card, each of them their one gift. On turn 7 both choose friends: Bot1 creates two Citizens, one
+# for each of them. {R}{R}{R}{B} doesn't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Master of Ceremonies
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Master of Ceremonies.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Master of Ceremonies.Cast(Spend: R, R, R)
+[T4 Bot1.Upkeep]
+? Bot1.Hand.Count = 4
+? Bot3.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(Money)
+Bot3.Modes(Secrets)
+? Stack.Count = 0
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 8
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+? Bot2.Battlefield.Treasure Token.Tapped = false
+? Bot2.Battlefield.Treasure Token#2 = (absent)
+? Bot3.Battlefield.Treasure Token = (absent)
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(Friends)
+Bot3.Modes(Friends)
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Citizen Token#1.Tapped = false
+Bot1.Battlefield.Citizen Token#2.Tapped = false
+Bot1.Battlefield.Citizen Token#3 = (absent)
+Bot2.Battlefield.Citizen Token.Tapped = false
+Bot2.Battlefield.Citizen Token#2 = (absent)
+Bot3.Battlefield.Citizen Token.Tapped = false
+Bot3.Battlefield.Citizen Token#2 = (absent)
+Bot1.Battlefield.Citizen Token#1.Power = 1
+Bot1.Battlefield.Citizen Token#1.Toughness = 1
+Bot1.Battlefield.Citizen Token#1.Colors = Green; White
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
