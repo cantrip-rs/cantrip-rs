@@ -1,0 +1,8 @@
+{
+  "name": "Lucky the Pizza Dog",
+  "manaCost": "{1}{G}",
+  "type": "Legendary Creature — Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a Cat, Dog, or Hero spell, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nAt the beginning of each end step, if you gained life this turn, put a +1/+1 counter on Lucky."
+}
