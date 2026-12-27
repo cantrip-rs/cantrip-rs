@@ -1,0 +1,11 @@
+{
+  "name": "Vanguard of Brimaz",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Cat Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nHeroic — Whenever you cast a spell that targets this creature, create a 1/1 white Cat Soldier creature token with vigilance.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
