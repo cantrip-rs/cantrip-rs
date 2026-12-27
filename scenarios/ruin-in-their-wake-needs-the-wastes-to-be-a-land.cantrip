@@ -1,0 +1,43 @@
+# "A land named Wastes": with Nature's Revolt a creature, and as such under Kenrith's Transformation an Elk creature and
+# no other card type, Bot1's Wastes is no land any more (CR 205.1a), so the Forest goes to the hand unasked.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Wastes
+Nature's Revolt
+Kenrith's Transformation
+Ruin in Their Wake
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nature's Revolt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kenrith's Transformation.Cast(Bot1.Battlefield.Wastes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wastes.Types = Creature
+Bot1.Hand.Ruin in Their Wake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+! Bot1.Accept
+
+[Expect]
+Bot1.Hand = Forest; Swamp
