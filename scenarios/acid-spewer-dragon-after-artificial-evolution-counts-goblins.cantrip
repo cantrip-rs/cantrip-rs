@@ -1,0 +1,65 @@
+# Artificial Evolution changes Dragon to Goblin in the text of the face-down Acid-Spewer Dragon (CR 612.2). Turned face up on turn
+# 3 for {5}{B}{B}, it puts a +1/+1 counter on Bot1's Raging Goblin (1/1, now 2/2) and none on Bot1's Dragon Hatchling (0/1).
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Acid-Spewer Dragon
+Black Lotus x2
+Mox Jet
+Mox Ruby
+Mountain
+Mox Ruby
+Raging Goblin
+Dragon Hatchling
+Island
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Acid-Spewer Dragon.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 2
+Bot1.Battlefield.Dragon Hatchling.Power = 0
+Bot1.Battlefield.Acid-Spewer Dragon.Counters.PlusOnePlusOne = 1

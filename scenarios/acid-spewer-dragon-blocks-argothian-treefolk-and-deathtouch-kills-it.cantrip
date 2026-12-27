@@ -1,0 +1,86 @@
+# Acid-Spewer Dragon (Deathtouch, Megamorph {5}{B}{B}, CR 702.37b): turned up on turn 3 for exactly its cost, so it is a 4/4 with
+# its counter. On turn 6 Bot2's Argothian Treefolk (3/5, no flying) attacks and Acid blocks. Acid deals 4 damage to a 5-toughness
+# creature, which only kills it with deathtouch: any nonzero damage from a deathtouch source is lethal (CR 702.2b). Treefolk dies;
+# Acid takes 3 and survives as a 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Acid-Spewer Dragon
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Island
+Mox Emerald
+Mox Jet
+Mox Ruby
+Argothian Treefolk
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Acid-Spewer Dragon.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Argothian Treefolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Argothian Treefolk > Bot1)
+Bot1.Block(Acid-Spewer Dragon > Argothian Treefolk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Argothian Treefolk = (absent)
+Bot1.Battlefield.Acid-Spewer Dragon.Power = 4
+Bot1.Battlefield.Acid-Spewer Dragon.Toughness = 4
