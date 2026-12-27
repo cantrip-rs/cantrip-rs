@@ -1,0 +1,33 @@
+# Idyllic Tutor, {2}{W} sorcery: "Search your library for an enchantment card, reveal it, put it into your hand, then shuffle."
+# (CR 701.23). Paid with Black Lotus (three white). The Island is refused; Absolute Grace (a nonAura enchantment) is found.
+
+[Bot1 Deck]
+Black Lotus
+Idyllic Tutor
+Plains x5
+Absolute Grace
+Pacifism
+Island
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Idyllic Tutor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Absolute Grace; Pacifism)
+Bot1.Search(Absolute Grace)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Absolute Grace
+Bot1.Library.Count = 7
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Graveyard = Idyllic Tutor; Black Lotus
+Bot1.Revealed = Absolute Grace
