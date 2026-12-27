@@ -1,0 +1,8 @@
+{
+  "name": "Cultivator Drone",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\n{T}: Add {C}. Spend this mana only to cast a colorless spell, activate an ability of a colorless permanent, or pay a cost that contains {C}. ({C} represents colorless mana.)"
+}
