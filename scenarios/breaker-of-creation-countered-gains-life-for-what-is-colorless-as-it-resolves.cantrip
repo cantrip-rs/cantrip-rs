@@ -1,0 +1,61 @@
+# Breaker of Creation's cast trigger resolves although the spell is countered, and counts then (CR 608.2h): Bot1 casts it with
+# Memnite, Ornithopter and Sol Ring in play, counters the Breaker and Shatters its own Memnite in response, and gains 2 life. Blue
+# Omniscience isn't counted.
+
+[Variant]
+Bot1: hand 10; maximum 14
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Ornithopter
+Sol Ring
+Breaker of Creation
+Shatter
+Counterspell
+Opt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Breaker of Creation.Cast(Ability: Without paying)
+? Stack.Count = 2
+Bot1.Hand.Counterspell.Cast(Bot1.Stack.Breaker of Creation; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot1.Battlefield = Omniscience; Ornithopter; Sol Ring
