@@ -1,0 +1,32 @@
+# Cabaretti Courtyard: "When you do" (CR 603.12) needs the sacrifice. Bot1 returns the land to its owner's hand with Boomerang while
+# its trigger is on the stack; it can't be sacrificed, so there is no search, no shuffle and no life.
+
+[Bot1 Deck]
+Cabaretti Courtyard
+Black Lotus
+Boomerang
+Island x4
+Forest
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cabaretti Courtyard.Play
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Cabaretti Courtyard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Hand = Cabaretti Courtyard; Island; Island; Island; Island
+Bot1.Life = 20
+Bot1.Searches = 0
+Bot1.Shuffles = 0
