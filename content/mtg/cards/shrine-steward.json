@@ -1,0 +1,8 @@
+{
+  "name": "Shrine Steward",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Construct",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may search your library for an Aura or Shrine card, reveal it, put it into your hand, then shuffle."
+}
