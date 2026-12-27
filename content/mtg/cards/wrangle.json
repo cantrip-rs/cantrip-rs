@@ -1,0 +1,6 @@
+{
+  "name": "Wrangle",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of target creature with power 4 or less until end of turn. Untap that creature. It gains haste until end of turn."
+}

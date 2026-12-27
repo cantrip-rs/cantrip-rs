@@ -1,0 +1,62 @@
+# Wrangle: "Gain control of target creature with power 4 or less until end of turn. Untap that creature. It gains haste until end of
+# turn." (CR 613.1b, 611.2a, 702.10, 115.1). Alpine Grizzly is a 4/2, exactly at the limit, so it is a legal target. Bot2 casts it on
+# turn 4 with two Forests and the Elves, which it taps for mana. On turn 7 Bot1 pays {1}{R} with two Mountains (CR 601.2h), takes the
+# Grizzly, which is tapped from its attack on turn 6, untaps it, gives it haste and attacks Bot2 with it for 4 (CR 302.6). The control
+# effect ends at the cleanup step (CR 514.2) and the Grizzly is Bot2's again.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Wrangle
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Alpine Grizzly
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Attack(Alpine Grizzly > Bot1)
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Alpine Grizzly.Tapped = true
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wrangle.Cast(Bot2.Battlefield.Alpine Grizzly)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alpine Grizzly.Tapped = false
+? Bot1.Battlefield.Alpine Grizzly.Keywords = Haste
+Bot1.Attack(Alpine Grizzly > Bot2)
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Alpine Grizzly.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Wrangle
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Alpine Grizzly; Forest; Forest; Llanowar Elves
+Bot2.Life = 16
+Bot1.Life = 16
