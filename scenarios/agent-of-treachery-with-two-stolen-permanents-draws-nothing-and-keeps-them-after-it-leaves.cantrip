@@ -1,0 +1,61 @@
+# Two permanents Bot1 doesn't own are not three, so nothing is drawn at its end step. The control has no duration (CR
+# 611.2a): Bot2 returns Agent of Treachery to its owner's hand with Unsummon and Bot1 keeps both permanents.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mox Pearl
+Agent of Treachery
+Cloudshift
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Memnite
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Agent of Treachery.Cast
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Agent of Treachery)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 2
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Agent of Treachery)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
