@@ -1,0 +1,38 @@
+# Flame Blitz deals 5 damage to each planeswalker at Bot1's end step. Bot2's Ashiok, Dream Render (loyalty 5, cast with Mox Sapphire, Mox Jet and
+# Mox Pearl on turn 2) takes all five and goes to its graveyard. A version dealing four would leave Ashiok at one loyalty.
+
+[Bot1 Deck]
+Mox Ruby
+Flame Blitz
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ashiok, Dream Render
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flame Blitz.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ashiok, Dream Render.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Ashiok, Dream Render

@@ -1,0 +1,46 @@
+# Flame Blitz deals 5 damage to each planeswalker at Bot1's end step. Bot2's Chandra, Awakened Inferno (loyalty 6, {4}{R}{R}, cast with four
+# Moxes and Black Lotus on turn 2) takes five and keeps one loyalty. A version dealing six would remove all six and kill it.
+
+[Bot1 Deck]
+Mox Ruby
+Flame Blitz
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Chandra, Awakened Inferno
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flame Blitz.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Chandra, Awakened Inferno.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Chandra, Awakened Inferno.Counters.Loyalty = 1

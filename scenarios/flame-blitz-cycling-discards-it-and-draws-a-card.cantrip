@@ -1,0 +1,30 @@
+# Flame Blitz's cycling ({2}, discard: draw a card): Bot1 pays {2} from two floating Moxes, so Flame Blitz goes to the graveyard.
+# The 23-card library loses one card to the turn 3 draw and one to the cycle, leaving 14.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Flame Blitz
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Flame Blitz.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Flame Blitz
+Bot1.Library.Count = 14

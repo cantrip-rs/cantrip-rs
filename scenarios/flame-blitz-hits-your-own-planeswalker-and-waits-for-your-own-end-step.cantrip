@@ -1,0 +1,43 @@
+# Flame Blitz deals 5 to each planeswalker, its controller's too: Bot1's Liliana (loyalty 3) dies in Bot1's end step. Bot2's
+# Liliana, cast on turn 2, comes through Bot2's own end step untouched.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Liliana of the Veil
+Flame Blitz
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flame Blitz.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+[T2 Bot2.Main1]
+? Bot1.Graveyard = Liliana of the Veil; Black Lotus
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
