@@ -198,7 +198,7 @@ pub(crate) fn cast(
     by: CastBy,
     resolving: bool,
 ) -> R<()> {
-    let CastTerms { instead, any_type, any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
+    let CastTerms { instead, any_type, any_color, colorless_as_any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
     // An {X} the cost paid instead defines (`ManaCost::x_defined`, CR 107.3c: Hama, the Bloodbender's "where X is its mana
     // value"), or the alternative cost another object gives does (Kentaro, the Smiling Cat's), is announced by no one: the cast
     // pays the generic mana it comes to, and the total contains {X} (below).
@@ -314,7 +314,7 @@ pub(crate) fn cast(
         o.controller = player;
         o.cast_from = Some(from);
     });
-    cx.g.casting = Some(crate::Casting { player, spell });
+    cx.g.casting = Some(crate::Casting { player, spell, colorless_as_any_color });
     cx.g.offered.set(None);
     cx.g.flashback_cast.set(Some(crate::FlashbackCast { spell, for_its_cost: for_flashback, had: had_flashback }));
     // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8): the other permissions are

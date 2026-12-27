@@ -128,6 +128,10 @@ pub struct Available {
     /// Sunglasses of Urza, `static_rules::spend_as_though`). All zero, and never read, unless such an ability is in force:
     /// then each unit pays as any of them (`spend_as_though`), found as a flow.
     pub(crate) as_though: [u8; 6],
+    /// Colorless mana may be spent as though it were mana of any color to cast the one spell this is judged for (CR 609.4b,
+    /// `CastTerms::colorless_as_any_color`), and for nothing else: not on the cost of a mana ability activated to pay for it
+    /// (`Available::as_though_for`).
+    pub(crate) colorless_casts: bool,
     /// Mana that comes in groups of one type chosen once, by the mana types it may be and how many: a tap whose type the
     /// player chooses (Shivan Reef's {U} or {R}) and the "one mana of any type that land produced" it triggers (Mana Flare)
     /// are one choice, {U}{U} or {R}{R} and never {U}{R} (CR 106.12a, 605.1b). Empty unless such a trigger waits.
@@ -160,6 +164,25 @@ pub struct Available {
     /// What only a board with gangs or sacrifices after a tap has (`More`): `None` on nearly every board, so what an ordinary
     /// board's judgment copies is no larger for it.
     pub(crate) more: Option<Box<More>>,
+}
+
+impl Available {
+    /// The same mana, colorless mana spent as though it were mana of any color to cast a spell (CR 609.4b): what a spell whose
+    /// permission says so (`CastTerms::colorless_as_any_color`) is judged against before it is cast.
+    pub(crate) fn colorless_as_any_color(&self) -> Available {
+        Available { colorless_casts: true, ..self.clone() }
+    }
+
+    /// `again`, the same player's mana worked out anew, for the same spell: colorless mana pays for it as here.
+    pub(super) fn cast_as(&self, again: Available) -> Available {
+        Available { colorless_casts: self.colorless_casts, ..again }
+    }
+
+    /// What each type may be spent as though it were on `payment` (CR 609.4b): what the board lets every payment do, and for
+    /// the spell being cast what the permission it is cast by says of colorless mana.
+    pub(super) fn as_though_for(&self, payment: Option<&ManaPayment>) -> [u8; 6] {
+        static_rules::colorless_as_any_color(self.as_though, self.colorless_casts && matches!(payment, Some(ManaPayment::Spell { .. })))
+    }
 }
 
 /// What `Available` holds besides on a board that has it, kept out of its inline layout.
@@ -457,7 +480,7 @@ impl Available {
             })
         });
         let skip = (self.skip != ObjectId::NONE).then_some(self.skip);
-        shared.then(|| available_judged(cx, player, skip, ManaWindow::Payment, true, None, Untold::Anything, claims))
+        shared.then(|| self.cast_as(available_judged(cx, player, skip, ManaWindow::Payment, true, None, Untold::Anything, claims)))
     }
 
     /// Whether some of it may be made by sacrificing `id`, a permanent of `player`'s, and none by tapping it: its own mana ability
@@ -493,7 +516,7 @@ impl Available {
 
     /// The same worked out of `cx`'s board, `skip` left out of it.
     pub(crate) fn again(&self, cx: &Cx, player: PlayerId, skip: Option<ObjectId>) -> Available {
-        available_judged(cx, player, skip, ManaWindow::Payment, false, self.tap(), Untold::Anything, self.claims())
+        self.cast_as(available_judged(cx, player, skip, ManaWindow::Payment, false, self.tap(), Untold::Anything, self.claims()))
     }
 
     /// What may be tapped for the waterbend cost it was worked out for (`tap_cap`).
@@ -1315,6 +1338,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                     any: AnyMana::No,
                     spenders: Vec::new(),
                     as_though: [0; 6],
+                    colorless_casts: false,
                     linked,
                     complex: Vec::new(),
                     spent: Vec::new(),
@@ -1745,6 +1769,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
         restricted,
         any: static_rules::spend_any_mana_always(cx, &spenders, player),
         as_though: if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, &SpendingAsked { player, source: None, purpose: SpendingFor::Other }, [0; 6]) },
+        colorless_casts: cx.g.casting.is_some_and(|c| c.colorless_as_any_color && c.player == player),
         spenders,
         linked,
         complex,
@@ -2553,6 +2578,7 @@ pub(crate) mod tests {
             any: AnyMana::No,
             spenders: Vec::new(),
             as_though: [0; 6],
+            colorless_casts: false,
             linked: Vec::new(),
             complex,
             spent: Vec::new(),

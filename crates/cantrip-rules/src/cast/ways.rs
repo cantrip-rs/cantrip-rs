@@ -987,6 +987,7 @@ impl Way {
             less: less.unwrap_or(0),
             any_type: route.terms.any_type,
             any_color: route.terms.any_color,
+            colorless_as_any_color: route.terms.colorless_as_any_color,
             more: u32::from(route.terms.more),
             // A flashback a permission gives (Snapcaster Mage, CR 702.34a).
             flashback: route.terms.flashback,
