@@ -4467,6 +4467,12 @@ pub fn live(state: &GameState, id: ObjectId) -> bool {
 /// The rules' half of target legality (CR 115.4, 702.11, 702.16): the target still exists where it was, and nothing
 /// about it forbids `asker` - the spell, or the ability of its source (`Asker::spell`) - from targeting it.
 pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &Asker, target: Target) -> bool {
+    can_target_with_x(cards, state, log, asker, target, None)
+}
+
+/// `can_target` for a spell on the stack judged with `x` announced for its {X} (CR 601.2b-c, 202.3e) rather than the X the
+/// state has for it, where one is given: what an X not yet announced would let it target.
+pub fn can_target_with_x(cards: &CardTable, state: &GameState, log: &[Record], asker: &Asker, target: Target, x: Option<u32>) -> bool {
     match target {
         Target::None => false,
         // An ability on the stack can be targeted while it is there (CR 115.1, 115.5).
@@ -4505,7 +4511,7 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
             // on everything that does not read its characteristics.
             let source = state.obj(asker.source);
             let cast = !asker.is_spell() || source.zone.is(ZoneKind::Battlefield) || source.zone.is(ZoneKind::Stack);
-            if player_statics_forbid_targeting(cards, state, log, p, asker, cast) {
+            if player_statics_forbid_targeting(cards, state, log, p, asker, cast, x) {
                 return false;
             }
             if hexproof_from == HexproofFrom::NONE || !cast {
@@ -4556,7 +4562,7 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
                 {
                     return false;
                 }
-                if target_chars.protected_from_by(&source_chars, || mana_value_of(&|card| cards.get(card), state, asker.source, &source_chars), asker.controller) {
+                if target_chars.protected_from_by(&source_chars, || source_mana_value(cards, state, asker.source, &source_chars, x), asker.controller) {
                     return false;
                 }
             }
@@ -4596,6 +4602,16 @@ pub fn targeting_readers(cards: &CardTable, state: &GameState, log: &[Record]) -
         )
         .collect();
     (!some.is_empty()).then_some(Readers::Some(some))
+}
+
+/// Whether the mana value of the spell or ability targeting it decides whether some permanent or player may be targeted: a
+/// protection from mana values (CR 702.16a) is on the battlefield. The X announced for a spell with {X} in its mana cost is then
+/// part of what makes a target legal (CR 202.3e, 601.2b-c). No `TargetingRuleKind::Forbid` reads a mana value.
+pub fn targeting_reads_mana_value(cards: &CardTable, state: &GameState, log: &[Record]) -> bool {
+    let reads = |c: &Chars| !c.protection_mana_values.is_empty();
+    state.battlefield().iter().any(|&id| reads(&chars(cards, state, log, id)))
+        || state.battlefield().iter().any(|&id| gives_players_abilities(cards, state, id))
+            && state.seats().any(|p| player_static_protection(cards, state, log, p).is_some_and(|given| reads(&given)))
 }
 
 /// The targets whose legality reads the spell or ability targeting them (`targeting_readers`).
@@ -4822,11 +4838,14 @@ pub fn player_has(cards: &CardTable, state: &GameState, log: &[Record], player: 
 /// one look at the battlefield: shroud (CR 702.18a), hexproof against an opponent (CR 702.11c), or protection from the spell
 /// or the ability's source (CR 702.16b, `gives_player_protection_from`). `cast` is false for a spell not yet cast, whose
 /// characteristics are not those of the card where it is: a protection that reads them says nothing of it here.
-fn player_statics_forbid_targeting(cards: &CardTable, state: &GameState, log: &[Record], player: PlayerId, asker: &Asker, cast: bool) -> bool {
+fn player_statics_forbid_targeting(cards: &CardTable, state: &GameState, log: &[Record], player: PlayerId, asker: &Asker, cast: bool, x: Option<u32>) -> bool {
     let view = View::new(cards, state, log, Layer::Ability);
     let opponent = player != asker.controller;
     let read = std::cell::OnceCell::new();
-    let source_read = || cast.then(|| *read.get_or_init(|| source_and_mana_value(cards, state, asker.source, source_chars(cards, state, log, asker.source))));
+    let source_read = || cast.then(|| *read.get_or_init(|| {
+        let chars = source_chars(cards, state, log, asker.source);
+        (chars, source_mana_value(cards, state, asker.source, &chars, x))
+    }));
     state.battlefield().iter().any(|&source| {
         gives_players_abilities(cards, state, source)
             && (cards.texts(state, state.obj(source)).any(|card| {
@@ -4850,9 +4869,11 @@ fn gives_players_abilities(cards: &CardTable, state: &GameState, source: ObjectI
     cards.texts(state, state.obj(source)).any(|card| cards.player_keywords[card.0 as usize])
 }
 
-/// A source's characteristics with its mana value, what a protection from a quality reads of it (CR 702.16a).
-fn source_and_mana_value(cards: &CardTable, state: &GameState, source: ObjectId, chars: Chars) -> (Chars, u32) {
-    (chars, mana_value_of(&|card| cards.get(card), state, source, &chars))
+/// The mana value of the source `source` with characteristics `chars`, which a protection from mana values reads (CR 702.16a),
+/// with `x` for its X where one is given (`can_target_with_x`).
+fn source_mana_value(cards: &CardTable, state: &GameState, source: ObjectId, chars: &Chars, x: Option<u32>) -> u32 {
+    let card = |card| cards.get(card);
+    x.map_or_else(|| mana_value_of(&card, state, source, chars), |x| mana_value_with_x(&card, state, source, chars, x))
 }
 
 /// Adds to `given` the protection the static abilities of the permanent `source` give `player` (`CardDef::player_protection`),

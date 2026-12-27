@@ -225,6 +225,8 @@ pub(crate) fn cast(
     let def = cast_face(whole, way);
     // The card's own id where it is cast as itself; a face's is looked up.
     let face = if std::ptr::eq(def, whole) { printed } else { cx.card_id(def) };
+    // Whether its target was announced with the action, judged in the position it was offered in.
+    let with_the_cast = targets_with_way(cx, printed, def, way);
     // The cost of the way it is cast by and what every cast by it owes besides (CR 601.2b-f, 118.8, 118.9), as the menu row
     // reckons them (`cast_way_costs`): what is paid rather than the mana cost, and the life paid with it.
     let Some(WayCosts { instead, life, cost: way_cost, extra: owed }) =
@@ -358,7 +360,6 @@ pub(crate) fn cast(
     item.flashback = flashback;
     // Overload (CR 702.96a): "each" for "target", so nothing is targeted. Awaken (CR 702.113b): a land after its own targets.
     let specs: &[TargetSpec] = cx.cards().spell_targets_by_way(printed, def, way);
-    let with_the_cast = targets_with_way(cx.cards(), printed, def, way);
     // CR 118.8: an additional cost is owed with every way of casting it; its mana joins the total.
     // What the permission adds (CR 118.8): a permanent's permission's, retrace's discard (CR 702.81a).
     // Preserve the independently announced costs before their totals are combined.

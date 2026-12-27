@@ -286,10 +286,15 @@ pub(crate) fn targets_with_cast(cards: &CardTable, def: &'static CardDef) -> boo
     def.modal.is_none() && !def.late_targets && def.gift.is_none() && def.divide.is_none() && targets_with_action(specs) && specs[0].if_paid.is_none()
 }
 
-/// `targets_with_cast` of the card `card` cast as `def` by its way `way`: a spell cast for its awaken cost has its land too (CR
-/// 702.113b), so its targets are asked slot by slot, whatever its own are.
-pub(crate) fn targets_with_way(cards: &CardTable, card: CardId, def: &'static CardDef, way: u8) -> bool {
-    !cards.awakens(card, way) && targets_with_cast(cards, def)
+/// `targets_with_cast` of the card `card` cast as `def` by its way `way`, in the position as the cast begins: a spell cast for
+/// its awaken cost has its land too (CR 702.113b), so its targets are asked slot by slot, whatever its own are; and one with
+/// {X} in its mana cost chooses its target after X (CR 601.2b-c) where the mana value X gives it (CR 202.3e) decides what it
+/// may target (`layers::targeting_reads_mana_value`: Mistmeadow Skulk's protection). Nothing else announced before the targets
+/// changes what a spell is (its mana value, colors or types): the face it is cast as is its way's.
+pub(crate) fn targets_with_way(cx: &Cx, card: CardId, def: &'static CardDef, way: u8) -> bool {
+    !cx.cards().awakens(card, way)
+        && targets_with_cast(cx.cards(), def)
+        && !(def.cost.x > 0 && crate::layers::targeting_reads_mana_value(cx.cards(), cx.s(), &cx.g.log))
 }
 
 /// Fills in a spell option's targets, or checks that its modes and targets could be announced: a modal spell needs

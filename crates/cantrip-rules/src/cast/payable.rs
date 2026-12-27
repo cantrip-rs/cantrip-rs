@@ -212,7 +212,11 @@ impl Query for Announcing<'_> {
         self.q.events()
     }
 
+    /// The spell's targets are judged with the X announced (CR 601.2c, 202.3e: protection from a mana value).
     fn can_target(&self, asker: &Asker, target: Target) -> bool {
+        if asker.is_spell() && asker.source == self.spell {
+            return crate::layers::can_target_with_x(self.card_table(), self.state(), self.events(), asker, target, Some(self.obj.x));
+        }
         self.q.can_target(asker, target)
     }
 

@@ -1,0 +1,40 @@
+# A spell of several target slots is offered where some X lets them be filled (CR 601.2b-c, 202.3e). Bot1's own Lavabrink Venturer
+# (3/3), odd chosen, is the only creature they control: Primal Might ({X}{G}) has mana value 1 with X = 0 and can't target it (CR
+# 702.16b), but with X = 1 its mana value is 2 and it can. The Venturer, a 4/4, fights Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Lavabrink Venturer
+Primal Might
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lavabrink Venturer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Odd)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Primal Might.Cast(X: 1)
+Bot1.Target(Lavabrink Venturer)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lavabrink Venturer.Power = 4
+Bot1.Battlefield.Lavabrink Venturer.Damage = 1
+Bot2.Graveyard = Memnite

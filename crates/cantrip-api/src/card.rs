@@ -3621,7 +3621,8 @@ pub enum TargetingRuleKind {
     NoNewAuras,
 }
 
-/// The rule of a `TargetingRuleKind::Forbid`: asked of the static ability's source, the spell or ability that would
+/// The rule of a `TargetingRuleKind::Forbid` (one that reads the spell's mana value has to be told to
+/// `layers::targeting_reads_mana_value`, as an {X} may decide it, CR 202.3e): asked of the static ability's source, the spell or ability that would
 /// target (`Asker::spell` tells which; `Asker::controller` controls it), and the characteristics of its source - the spell
 /// itself, or the ability's source as it is now or as it last existed (CR 608.2b, 113.7a) - read as the targets are chosen
 /// and again as it resolves. True when it can't target. A color word it reads is read through the words of the static

@@ -694,6 +694,28 @@ fn allowed_with_some_x_as_cast(cx: &Cx, player: PlayerId, card: ObjectId, def: &
         .any(|n| if n == 0 { at_zero } else { allowed(&WithX { q: cx, spell: card, more: per * n, read: std::cell::Cell::new(false) }) })
 }
 
+/// Whether `legal` holds of `card`, a spell `player` begins to cast as `def` (on the stack for the question, `ops::as_cast`),
+/// with some X its proposal could announce (`x`): its modes and targets are chosen once X is (CR 601.2b-c), so where the mana
+/// value X gives it decides what it may target (CR 202.3e, `layers::targeting_reads_mana_value`), it may be begun if any X makes
+/// an announcement legal. Whether that X could be paid for is not asked: the payment finds it (CR 601.2h). The X's tried end at a mana
+/// value of `MOST_MANA_VALUE_TRIED`, past every one a protection printed tells from the ones below it.
+pub(super) fn legal_with_some_x(cx: &mut Cx, player: PlayerId, card: ObjectId, def: &CardDef, x: AnnouncedX, legal: &mut dyn FnMut(&mut Cx) -> bool) -> bool {
+    let per = u32::from(cx.mana_cost(card).x);
+    if x == AnnouncedX::NONE || per == 0 || !layers::targeting_reads_mana_value(cx.cards(), cx.s(), &cx.g.log) {
+        return legal(cx);
+    }
+    let most = MOST_MANA_VALUE_TRIED.saturating_sub(cx.mana_value(card)) / per;
+    let most = if x.mana { most } else { most.min(x.measured) };
+    let values = crate::x_rules::values(cx, &Asker::spell(card, player), def.x_rule, &[], least_x(def.x_cant_be_zero), most);
+    for n in values {
+        cx.st().update_obj(card, |o| o.x = n);
+        if legal(cx) {
+            return true;
+        }
+    }
+    false
+}
+
 /// The X its mana value reads that the cast `o` of `card` by `player` announces (CR 107.3a, 202.3e): the face it casts has
 /// {X} in its mana cost, and the cost its way pays has an X to announce (`cast_parts`), {X} or what it measures - none where it
 /// is cast without paying its mana cost or for an alternative cost with no X, its X 0 (CR 107.3b) - or its text defines X (CR
@@ -728,7 +750,9 @@ pub(crate) fn terms_announce_x(terms: &CastTerms) -> bool {
 /// there, and what may be targeted is judged on that spell (`ops::as_cast`). The offer judged the card where it is on
 /// everything that does not read it (`layers::can_target`); where something on the board reads the spell that would target
 /// it (`layers::targeting_readers`), each cast with targets is judged again there: its targets announced with it
-/// are those both judgements allow, and one with no legal announcement there is not offered.
+/// are those both judgements allow, and one with no legal announcement there is not offered. A cast that announces an X its
+/// targets' legality turns on is offered where some X allows an announcement (`legal_with_some_x`), its target chosen after X
+/// rather than with the cast (`targets_with_way`).
 pub(crate) fn casts_judged_on_the_stack(cx: &mut Cx, player: PlayerId, options: &mut Vec<ActionOption>) {
     // Overload (CR 702.96a) has "each" for "target": nothing is targeted.
     let judged = |o: &ActionOption, cx: &Cx| {
@@ -753,16 +777,20 @@ pub(crate) fn casts_judged_on_the_stack(cx: &mut Cx, player: PlayerId, options: 
             let whole = cx.card(cx.s().obj(card).card);
             let face = cast_face(whole, o.index);
             let face_id = (!std::ptr::eq(face, whole)).then(|| cx.card_id(face));
-            let (way, announced) = (o.index, targets_with_way(cx.cards(), cx.s().obj(card).card, face, o.index));
+            let (way, announced) = (o.index, targets_with_way(cx, cx.s().obj(card).card, face, o.index));
             // Targets announced with the cast, none of which anything refuses for the spell targeting it, are its own there.
             if announced && !o.target_candidates.iter().any(|&t| readers.read_by(t)) {
                 kept.push(o);
                 continue;
             }
             let by = way_of_spell(cx, cx.cards(), o.granted_by, player);
+            let x = announced_x_of(cx, player, &o, card);
             let (legal, candidates) = ops::as_cast(cx, card, face_id, by, player, |cx| {
                 let mut there = ActionOption::on(ActionKind::CastSpell, card, way);
-                let legal = offer_begun(cx, &Asker::spell(card, player), face, &mut there);
+                let legal = legal_with_some_x(cx, player, card, face, x, &mut |cx| {
+                    there = ActionOption::on(ActionKind::CastSpell, card, way);
+                    offer_begun(cx, &Asker::spell(card, player), face, &mut there)
+                });
                 (legal, there.target_candidates)
             });
             if !legal {
@@ -773,6 +801,10 @@ pub(crate) fn casts_judged_on_the_stack(cx: &mut Cx, player: PlayerId, options: 
                 if o.target_candidates.is_empty() && !o.targets_optional {
                     continue;
                 }
+            } else {
+                // A target chosen after X is asked for then, not named with the cast.
+                (o.targets_required, o.targets_optional) = (0, false);
+                o.target_candidates.clear();
             }
         }
         kept.push(o);
@@ -1377,6 +1409,67 @@ mod view_text_tests {
                     assert_eq!(goblin(), Subtype::Elf, "{name}: its own");
                 }
                 assert_eq!(goblin(), Subtype::Goblin, "{name}: the ability's again");
+            }
+        });
+    }
+
+    fn a_creature(q: &dyn Query, _: &Asker, t: Target) -> bool {
+        matches!(t, Target::Object(id) if q.is_on_battlefield(id) && q.chars(id).is(CardType::Creature))
+    }
+
+    fn from_three_or_less(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+        chars.protect_from_mana_values(ManaValueSet::at_least(4).others());
+    }
+
+    fn itself(_: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+        source == affected
+    }
+
+    /// "{X}{R}: target creature", its target its only one.
+    static X_INSTANT: CardDef = CardDef {
+        name: "X Target Test Instant",
+        cost: mana("{X}{R}"),
+        types: TypeSet::of(&[CardType::Instant]),
+        spell: spell(&[target(a_creature)], nothing),
+        ..CardDef::BLANK
+    };
+
+    /// "Protection from mana value 3 or less" (Reaver Titan's).
+    static SHIELDED: CardDef = CardDef {
+        name: "X Target Test Shielded",
+        types: TypeSet::of(&[CardType::Creature]),
+        power: Some(2),
+        toughness: Some(2),
+        statics: &[static_ability(Layer::Ability, itself, from_three_or_less, "Protection from mana value 3 or less")],
+        ..CardDef::BLANK
+    };
+
+    /// CR 601.2b-c, 202.3e, 702.16b: the target of a spell with {X} is named with its cast, but where a protection from mana
+    /// values is on the battlefield; then it is offered where some X could target it - with no mana to pay for any - and
+    /// chosen after X, and each X is judged with the mana value it makes.
+    #[test]
+    fn a_target_waits_for_x_only_where_its_mana_value_could_matter() {
+        let mut g = game_with(&[&X_INSTANT, &SHIELDED]);
+        let (bear, card) = (put(&mut g, &BEAR), put_in(&mut g, &X_INSTANT, Zone::hand(YOU)));
+        to_priority(&mut g);
+        let offer = |g: &mut crate::Game| {
+            crate::actions::priority_options(&mut cx(g), YOU).into_iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(card))
+        };
+        let ordinary = offer(&mut g).expect("offered at the Bear");
+        assert_eq!((ordinary.targets_required, &ordinary.target_candidates[..]), (1, &[Target::Object(bear)][..]), "named with the cast");
+        g.state.zone_remove(Zone::BATTLEFIELD, bear);
+        let shielded = put(&mut g, &SHIELDED);
+        let waiting = offer(&mut g).expect("offered, as an X of 3 or more may target it");
+        assert_eq!((waiting.targets_required, waiting.target_candidates.len()), (0, 0), "chosen after X");
+        let mut c = cx(&mut g);
+        ops::as_cast(&mut c, card, None, None, YOU, |cx| {
+            let asker = Asker::spell(card, YOU);
+            assert!(!cx.can_target(&asker, Target::Object(shielded)), "X is 0 until it is announced");
+            for x in 0..6 {
+                let mut obj = cx.s().obj(card).clone();
+                obj.x = x;
+                let view = Announcing { q: cx, spell: card, obj };
+                assert_eq!(view.can_target(&asker, Target::Object(shielded)), x >= 3, "X = {x}");
             }
         });
     }

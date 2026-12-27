@@ -1,0 +1,49 @@
+# A spell may be begun where some X makes a target legal (CR 601.2b-c, 202.3e). Lavabrink Venturer, odd chosen, is the only creature:
+# Enrage ({X}{R}) has mana value 1 with X = 0 and can't target it (CR 702.16b), but with X = 1 its mana value is 2 and it can.
+# With an Ornithopter there too, X = 2 (mana value 3) leaves only the Ornithopter to target.
+
+[Bot1 Deck]
+Black Lotus
+Lavabrink Venturer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Enrage
+Enrage
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lavabrink Venturer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Odd)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Enrage.Cast(X: 1)
+Bot2.Target(Lavabrink Venturer)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Lavabrink Venturer.Power = 4
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Enrage.Cast(X: 2)
+! Bot2.Target(Lavabrink Venturer)
+Bot2.Target(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Lavabrink Venturer.Power = 4
+Bot2.Battlefield.Ornithopter.Power = 2

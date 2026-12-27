@@ -1,0 +1,70 @@
+# X is announced before a spell's targets are chosen (CR 601.2b-c), and counts in the spell's mana value on the stack (CR 202.3e).
+# Mistmeadow Skulk has protection from mana value 3 or greater (CR 702.16b): Enrage ({X}{R}) with X = 2 has mana value 3 and can't
+# target it, so Bot2 gives the Ornithopter +2/+0; with X = 1 its mana value is 2 and it can. Shock, with no {X}, is aimed as it is cast.
+# An activated ability's source has X = 0 on the battlefield: Walking Ballista, cast with X = 2 (mana value 4 as a spell), may
+# remove a counter to deal the Skulk 1 damage, which kills it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mistmeadow Skulk
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Enrage
+Enrage
+Walking Ballista
+Mox Pearl
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mistmeadow Skulk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Enrage.Cast(X: 2)
+! Bot2.Target(Mistmeadow Skulk)
+Bot2.Target(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Enrage.Cast(X: 1)
+Bot2.Target(Mistmeadow Skulk)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mistmeadow Skulk.Power = 2
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Walking Ballista.Activate(Mistmeadow Skulk; Ability: Remove)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Mistmeadow Skulk
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Mistmeadow Skulk
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1

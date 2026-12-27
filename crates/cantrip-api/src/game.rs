@@ -347,7 +347,8 @@ pub fn mana_value_as_permanent(card: &dyn Fn(CardId) -> &'static CardDef, state:
     mana_value_with_x(card, state, id, c, 0)
 }
 
-fn mana_value_with_x(card: &dyn Fn(CardId) -> &'static CardDef, state: &GameState, id: ObjectId, c: &Chars, x: u32) -> u32 {
+/// `mana_value_of` with `x` for the X announced for it (CR 202.3e), whatever X the state has for it yet.
+pub fn mana_value_with_x(card: &dyn Fn(CardId) -> &'static CardDef, state: &GameState, id: ObjectId, c: &Chars, x: u32) -> u32 {
     let obj = state.obj(id);
     // CR 713.5c, 202.3c: a melded permanent with its combined back face's characteristics has the sum of its cards' front
     // faces' mana values; a copy of it has its values' alone, 0 - another permanent, or the melded permanent itself once a

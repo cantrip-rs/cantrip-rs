@@ -1,0 +1,58 @@
+# "Tap X target creatures" ({X}{W}): each of several targets is judged with the X announced (CR 601.2b-c, 202.3e). The die gives
+# Haktos the Unscarred 3, so he has protection from each other mana value (CR 702.16b). With X = 1 the spell's mana value is 2 and
+# only the Memnite may be chosen; with X = 2 it is 3, and Haktos and the Ornithopter are tapped.
+
+[Dice]
+2
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Haktos the Unscarred
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Glimpse the Sun God
+Glimpse the Sun God
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Haktos the Unscarred.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Haktos the Unscarred.ChosenNumber = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Glimpse the Sun God.Cast(X: 1)
+! Bot2.Target(Haktos the Unscarred)
+Bot2.Target(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glimpse the Sun God.Cast(X: 2)
+Bot2.Target(Haktos the Unscarred; Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Haktos the Unscarred.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true

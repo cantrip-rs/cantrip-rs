@@ -1,0 +1,44 @@
+# An X the spell's text defines (CR 107.3c) counts in its mana value too (CR 202.3e), and its targets are chosen after it (CR
+# 601.2b-c). Three artifact cards in Bot1's graveyard make Spoils of War ({X}{B}) mana value 4, the number the die gave Haktos the
+# Unscarred, the only creature: he can be its target, and gets the three +1/+1 counters.
+
+[Dice]
+3
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Haktos the Unscarred
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Spoils of War
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Haktos the Unscarred.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Haktos the Unscarred.ChosenNumber = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Spoils of War.Cast
+Bot2.Divide(Haktos the Unscarred: 3)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Haktos the Unscarred.Counters.PlusOnePlusOne = 3
+Bot2.Graveyard = Spoils of War; Black Lotus

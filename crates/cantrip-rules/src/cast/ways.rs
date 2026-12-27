@@ -11,7 +11,7 @@ use crate::actions::has_split_second;
 use crate::cast::CastBy;
 use crate::cast::announce::x_only_zero;
 use crate::cast::as_cast::{
-    AnnouncedX, AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast,
+    AnnouncedX, AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast, legal_with_some_x,
     back_face_of, mutating_face_of, spell_chars, terms_announce_x,
 };
 use crate::cast::cost::granted_way_cost;
@@ -1117,17 +1117,14 @@ fn judged_as_it_resolves(cx: &mut Cx, card: ObjectId, player: PlayerId, when: Wh
                 let met = cast_only_if_met(cx, face, &asker);
                 (met, met && modes_or_targets_here(cx, &asker, face))
             };
-            // The most X any of the card's own ways it may be cast for measures (`AnnouncedX::measured`).
-            let measured = |cx: &Cx| {
+            // The most X any of the card's own ways it may be cast for measures (`AnnouncedX::measured`), where its mana value has X.
+            let x = if face.cost.x == 0 { AnnouncedX::NONE } else {
                 let own = ways.iter().filter(|w| w.face_index == f && w.index > 0 && w.paid_by.is_none());
                 let costs = own.filter_map(|w| whole.ways.get(usize::from(w.index) - 1));
-                costs.map(|w| spell_measured_most(cx, card, player, w.cost.parts.iter())).max().unwrap_or(0)
+                AnnouncedX { mana: x, measured: costs.map(|w| spell_measured_most(cx, card, player, w.cost.parts.iter())).max().unwrap_or(0) }
             };
-            let cast = met && (forbidders.is_empty() || {
-                let x = AnnouncedX { mana: x, measured: measured(cx) };
-                !forbidden_as_cast(cx, &forbidders, card, face_id, None, player, x)
-            });
-            (cast, cast && here && targets_as_cast(cx, card, f, player))
+            let cast = met && (forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, face_id, None, player, x));
+            (cast, cast && here && targets_as_cast(cx, card, f, player, x))
         };
         judged.push((f, cast, targets));
     }
@@ -1135,7 +1132,7 @@ fn judged_as_it_resolves(cx: &mut Cx, card: ObjectId, player: PlayerId, when: Wh
     let printed = cx.s().obj(card).card;
     let mut unawakened: Vec<u8> = Vec::new();
     for way in ways.iter() {
-        if cx.cards().awakens(printed, way.index) && !awakens_as_cast(cx, card, way, player) {
+        if cx.cards().awakens(printed, way.index) && !awakens_as_cast(cx, card, way, player, x) {
             unawakened.push(way.index);
         }
     }
@@ -1194,8 +1191,9 @@ fn castable_from_where_it_is(cx: &Cx, card: ObjectId, player: PlayerId) -> bool 
 
 /// Whether `card` cast by `player` its way `way` could announce its modes and targets as the spell it would be on the stack
 /// (CR 601.2a-c, `ops::as_cast`), where something reads the spell that would target (`layers::targeting_readers`):
-/// judged where the card is, it was judged on everything else.
-fn targets_as_cast(cx: &mut Cx, card: ObjectId, way: u8, player: PlayerId) -> bool {
+/// judged where the card is, it was judged on everything else. `x`: the X the cast announces, some value of which has to allow it
+/// (`legal_with_some_x`).
+fn targets_as_cast(cx: &mut Cx, card: ObjectId, way: u8, player: PlayerId, x: AnnouncedX) -> bool {
     let whole = cx.card(cx.s().obj(card).card);
     let face = cast_face(whole, way);
     if way == WAY_OVERLOAD || (face.modal.is_none() && cx.cards().spell_targets_of(face).is_empty()) || layers::targeting_readers(cx.cards(), cx.s(), &cx.g.log).is_none() {
@@ -1203,15 +1201,18 @@ fn targets_as_cast(cx: &mut Cx, card: ObjectId, way: u8, player: PlayerId) -> bo
     }
     let face_id = (!std::ptr::eq(face, whole)).then(|| cx.card_id(face));
     let asker = Asker::spell(card, player);
-    ops::as_cast(cx, card, face_id, None, player, |cx| match face.modal {
-        Some(modal) => modes_possible(cx, &asker, modal),
-        None => slots_satisfiable(cx, &asker, cx.cards().spell_targets_of(face)),
+    ops::as_cast(cx, card, face_id, None, player, |cx| {
+        legal_with_some_x(cx, player, card, face, x, &mut |cx| match face.modal {
+            Some(modal) => modes_possible(cx, &asker, modal),
+            None => slots_satisfiable(cx, &asker, cx.cards().spell_targets_of(face)),
+        })
     })
 }
 
 /// Whether `card` cast by `player` for its awaken cost, its way `way`, could announce its own targets and the land (CR 702.113b,
-/// 601.2c), judged where the card is and, where something reads the spell that would target, as that spell (`targets_as_cast`).
-fn awakens_as_cast(cx: &mut Cx, card: ObjectId, way: &Way, player: PlayerId) -> bool {
+/// 601.2c), judged where the card is and, where something reads the spell that would target, as that spell (`targets_as_cast`);
+/// `x`, whether the cost paid announces an X.
+fn awakens_as_cast(cx: &mut Cx, card: ObjectId, way: &Way, player: PlayerId, x: bool) -> bool {
     let specs = cx.cards().spell_targets_by_way(cx.s().obj(card).card, way.face, way.index);
     let asker = Asker::spell(card, player);
     let here = {
@@ -1219,7 +1220,9 @@ fn awakens_as_cast(cx: &mut Cx, card: ObjectId, way: &Way, player: PlayerId) -> 
         let _face_up = layers::judged_face_up(cx.s(), card);
         slots_satisfiable(cx, &asker, specs)
     };
-    here && (layers::targeting_readers(cx.cards(), cx.s(), &cx.g.log).is_none() || ops::as_cast(cx, card, None, None, player, |cx| slots_satisfiable(cx, &asker, specs)))
+    let x = AnnouncedX { mana: x, measured: 0 };
+    here && (layers::targeting_readers(cx.cards(), cx.s(), &cx.g.log).is_none()
+        || ops::as_cast(cx, card, None, None, player, |cx| legal_with_some_x(cx, player, card, way.face, x, &mut |cx| slots_satisfiable(cx, &asker, specs))))
 }
 
 /// Whether `face` has the modes and targets a cast needs (CR 601.2b-c), judged where the card is (`layers::can_target`).
@@ -1294,7 +1297,7 @@ pub fn could_cast_transformed_during_resolution(cx: &mut Cx, card: ObjectId) -> 
     if !forbidders.is_empty() && forbidden_as_cast(cx, &forbidders, card, cast_face_id(cx, card, WAY_TRANSFORMED), None, player, AnnouncedX::NONE) {
         return false;
     }
-    targets_as_cast(cx, card, WAY_TRANSFORMED, player)
+    targets_as_cast(cx, card, WAY_TRANSFORMED, player, AnnouncedX::NONE)
 }
 
 /// `could_cast_transformed_during_resolution` judged where the card is (`layers::can_target`), but for what static abilities

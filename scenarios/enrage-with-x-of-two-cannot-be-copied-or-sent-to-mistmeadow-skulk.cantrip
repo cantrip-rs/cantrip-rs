@@ -1,0 +1,60 @@
+# A copy of a spell has its X (CR 707.10), and a spell whose target is changed keeps it, so both have the mana value it gives them
+# (CR 202.3e). Bot2's Enrage ({X}{R}, X = 2, mana value 3) gives the Ornithopter +2/+0. Fork's copy may take a new target (CR
+# 707.10c), but not Mistmeadow Skulk, protected from mana value 3 or greater (CR 702.16b), and takes the Memnite. Bot1's Bolt
+# Bend then moves the original from the Ornithopter (CR 115.7a), and may not send it to the Skulk either: it goes to the Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mistmeadow Skulk
+Ornithopter
+Memnite
+Black Lotus
+Bolt Bend
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Enrage
+Fork
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mistmeadow Skulk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Enrage.Cast(X: 2)
+Bot2.Target(Ornithopter)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fork.Cast(Stack.Enrage)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target(Mistmeadow Skulk)
+Bot2.Target(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bolt Bend.Cast(Stack.Enrage)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Mistmeadow Skulk.Power = 1
