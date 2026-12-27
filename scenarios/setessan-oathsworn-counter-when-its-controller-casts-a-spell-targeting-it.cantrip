@@ -1,0 +1,37 @@
+# Setessan Oathsworn (CR 603.2, 601.2c): Bot1 casts Giant Growth (+3/+3) at its own 1/1 Oathsworn on turn 1. Two counters first: 1 + 2 + 3 = 6 power and toughness.
+
+[Bot1 Deck]
+Setessan Oathsworn
+Giant Growth
+Mox Emerald
+Black Lotus
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Setessan Oathsworn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Setessan Oathsworn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Setessan Oathsworn.Power = 6
+Bot1.Battlefield.Setessan Oathsworn.Toughness = 6
