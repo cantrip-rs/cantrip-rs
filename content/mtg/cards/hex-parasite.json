@@ -1,0 +1,8 @@
+{
+  "name": "Hex Parasite",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Phyrexian Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{X}{B/P}: Remove up to X counters from target permanent. For each counter removed this way, this creature gets +1/+0 until end of turn. ({B/P} can be paid with either {B} or 2 life.)"
+}
