@@ -1,0 +1,8 @@
+{
+  "name": "Overtaker",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{3}{U}, {T}, Discard a card: Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn."
+}

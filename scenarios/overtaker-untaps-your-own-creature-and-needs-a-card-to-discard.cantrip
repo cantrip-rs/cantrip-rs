@@ -1,0 +1,46 @@
+# "Target creature": Bot1's own Memnite, tapped by its attack, is untapped and has haste. Before that, with no card in
+# hand, the cost can't be paid.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Overtaker
+Black Lotus
+Memnite
+Ornithopter
+Shield Sphere
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Overtaker.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Overtaker.Activate(Bot1.Battlefield.Memnite; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Overtaker.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Memnite.Keywords = Haste
+Bot2.Life = 19
+Bot1.Hand.Count = 0
