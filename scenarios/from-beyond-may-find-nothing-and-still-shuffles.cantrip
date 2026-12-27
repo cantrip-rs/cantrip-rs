@@ -1,0 +1,40 @@
+# From Beyond's search is for a card with a quality, so its controller may find none even with one there (CR 701.23b).
+# Essence Depleter stays in the library, nothing is revealed, and the library is shuffled.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+From Beyond
+Island x2
+Island
+Essence Depleter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.From Beyond.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.From Beyond.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = From Beyond
+Bot1.Hand = Island; Island; Island
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)

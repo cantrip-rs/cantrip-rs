@@ -1,0 +1,56 @@
+# From Beyond {3}{G}: at the beginning of its controller's upkeep, that player creates a 1/1 colorless Eldrazi Scion (CR 503.1,
+# 111.1). Bot1 casts it on T1 with Forest and three Moxes; the trigger makes one Scion on T3 and one more on T5, and Bot2's upkeep on
+# T4 makes none. A Scion sacrificed for {C} puts one {C} in the pool, and From Beyond is colorless (CR 702.114a).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+From Beyond
+Forest x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.From Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 6
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Count = 6
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Eldrazi Scion Token#1.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.From Beyond.Colors = (absent)
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot2.Battlefield.Eldrazi Scion Token = (absent)
