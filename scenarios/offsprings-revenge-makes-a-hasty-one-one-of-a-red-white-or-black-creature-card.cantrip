@@ -1,0 +1,93 @@
+# Grizzly Bears (green) and Memnite (no color) are refused as targets and red Hill Giant is accepted: exiled, and a 1/1 token of it with haste
+# attacks. Clone copies the token: 1/1 but without haste. The token still has haste on Bot2's turn 2, and no more on turn 3.
+
+[Variant]
+Bot1: hand 19; maximum 40
+
+[Bot1 Deck]
+Gleemox x13
+Offspring's Revenge
+Entomb x4
+Clone
+Hill Giant
+Walking Corpse
+Grizzly Bears
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Offspring's Revenge.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+[T1 Bot1.BeginCombat]
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Exile = Hill Giant
+? Bot1.Battlefield.Hill Giant.Token = true
+? Bot1.Battlefield.Hill Giant.Power = 1
+? Bot1.Battlefield.Hill Giant.Toughness = 1
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+Bot1.Attack(Hill Giant)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Hill Giant#2.Power = 1
+? Bot1.Battlefield.Hill Giant#2.Toughness = 1
+? Bot1.Battlefield.Hill Giant#2.Keywords = (absent)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Hill Giant#1.Keywords = Haste
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Hill Giant#1.Token = true
+Bot1.Battlefield.Hill Giant#1.Keywords = (absent)
