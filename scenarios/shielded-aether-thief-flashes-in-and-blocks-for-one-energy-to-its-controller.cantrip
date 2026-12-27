@@ -1,0 +1,58 @@
+# Shielded Aether Thief {1}{U}, flash, 0/4: Bot2 flashes it in during Bot1's turn-5 upkeep with its two Islands (CR 702.8), then blocks
+# Grizzly Bears. "Whenever this creature blocks, you get {E}" (CR 509.1, 603.2, 107.14): the energy goes to Bot2, the Thief's controller,
+# and the Bears deal no damage to Bot2 because the block stops them.
+
+[Bot1 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Shielded Aether Thief
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Shielded Aether Thief.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Shielded Aether Thief > Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Energy = 1
+
+[Expect]
+Turn = 5
+Bot2.Energy = 1
+Bot2.Life = 20
+Bot2.Battlefield.Shielded Aether Thief.Power = 0
+Bot2.Battlefield.Shielded Aether Thief.Toughness = 4

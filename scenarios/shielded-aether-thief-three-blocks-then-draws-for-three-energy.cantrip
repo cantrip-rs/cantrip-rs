@@ -1,0 +1,81 @@
+# Shielded Aether Thief: "{T}, Pay {E}{E}{E}: Draw a card" (CR 602.2, 121.1, 107.14). Bot2 blocks Grizzly Bears on turns 5, 7 and 9 for three
+# counters, then on its own turn 10 main phase taps the Thief and pays all three. The Swamp on top of its library goes to its hand, and
+# nothing is discarded.
+
+[Bot1 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Shielded Aether Thief
+Island x11
+Swamp
+Island x9
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Shielded Aether Thief.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Shielded Aether Thief > Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Energy = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Shielded Aether Thief > Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Energy = 2
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Shielded Aether Thief > Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Energy = 3
+[T10 Bot2.Main1]
+? Bot2.Library.Top = Swamp
+? Bot2.Hand.Count = 7
+Bot2.Battlefield.Shielded Aether Thief.Activate(Ability: #2)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Energy = 0
+
+[Expect]
+Turn = 10
+Bot2.Energy = 0
+Bot2.Battlefield.Shielded Aether Thief.Tapped = true
+Bot2.Life = 20
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Island; Swamp
+Bot2.Graveyard =

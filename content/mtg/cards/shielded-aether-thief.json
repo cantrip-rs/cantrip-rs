@@ -1,0 +1,11 @@
+{
+  "name": "Shielded Aether Thief",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Vedalken Rogue",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nWhenever this creature blocks, you get {E} (an energy counter).\n{T}, Pay {E}{E}{E}: Draw a card.",
+  "keywords": [
+    "Flash"
+  ]
+}
