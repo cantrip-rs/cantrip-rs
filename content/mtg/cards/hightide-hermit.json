@@ -1,0 +1,11 @@
+{
+  "name": "Hightide Hermit",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Crab",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Defender\nWhen this creature enters, you get {E}{E}{E}{E} (four energy counters).\nPay {E}{E}: This creature can attack this turn as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}
