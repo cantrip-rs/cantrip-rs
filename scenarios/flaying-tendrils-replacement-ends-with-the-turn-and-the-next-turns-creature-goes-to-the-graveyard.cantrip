@@ -1,0 +1,47 @@
+# The replacement lasts this turn only (CR 611.2): on Bot2's next turn, a new Ornithopter killed by Lightning Bolt goes to the
+# graveyard as usual, not to exile. Bot1's and Bot2's Ornithopters, killed by the Tendrils on turn 3, are exiled instead.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Emerald
+Mox Ruby
+Ornithopter
+Flaying Tendrils
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Hand.Flaying Tendrils.Colors =
+Bot1.Hand.Flaying Tendrils.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter; Ornithopter
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Ornithopter; Ornithopter
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Lightning Bolt; Flaying Tendrils
