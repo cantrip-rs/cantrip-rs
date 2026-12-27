@@ -1,0 +1,67 @@
+# Wernog, Rider's Chaplain with three players. As it enters Bot2 investigates and Bot3 doesn't: Bot3 loses 1 life, and Bot1 investigates 1 + 1 times. As
+# Bot2's Swords to Plowshares exiles it, neither investigates: each loses 1 life and Bot1 investigates once.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Wernog, Rider's Chaplain
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Swords to Plowshares
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Wernog, Rider's Chaplain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+Bot3.Decline
+? Bot2.Life = 20
+? Bot3.Life = 19
+? Bot1.Life = 20
+? Bot2.Battlefield = Clue Token
+? Bot3.Battlefield =
+? Bot1.Battlefield = Gleemox; Gleemox; Wernog, Rider's Chaplain; Clue Token; Clue Token
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Wernog, Rider's Chaplain)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Decline
+Bot3.Decline
+
+[Expect]
+Turn = 2
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 18
+Bot1.Battlefield = Gleemox; Gleemox; Clue Token; Clue Token; Clue Token
+Bot2.Battlefield = Gleemox; Clue Token
+Bot3.Battlefield =
