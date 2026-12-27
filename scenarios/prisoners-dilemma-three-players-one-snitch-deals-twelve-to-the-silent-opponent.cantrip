@@ -1,0 +1,50 @@
+# Prisoner's Dilemma with two opponents: Bot2 chooses silence and Bot3 chooses snitch, so the choices are not all alike and the
+# "otherwise" branch applies: 12 damage to each opponent who chose silence, and none to Bot3. Bot2 goes from 20 to 8 and Bot3 stays at 20.
+
+[Bot1 Deck]
+Prisoner's Dilemma
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Prisoner's Dilemma.Cast
+Bot2.Modes(silence)
+Bot3.Modes(snitch)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Chose = silence
+Bot3.Chose = snitch
+Bot2.Life = 8
+Bot3.Life = 20
+Bot1.Life = 20
+Bot1.Graveyard = Prisoner's Dilemma

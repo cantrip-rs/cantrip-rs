@@ -1,0 +1,64 @@
+# Prisoner's Dilemma, flashback {5}{R}{R}: cast from hand on T1 (Bot2 chooses silence, 4 damage, Bot2 to 16). On T3 Bot1 has six mana
+# (four moxes and two Mountains), so the flashback is refused as short. On T5 a third Mountain makes seven, and Bot2 chooses snitch: 8
+# damage, Bot2 to 8. The card is exiled instead of going to the graveyard.
+
+[Bot1 Deck]
+Prisoner's Dilemma
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Prisoner's Dilemma.Cast
+Bot2.Modes(silence)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Graveyard = Prisoner's Dilemma
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Prisoner's Dilemma.Cast(Ability: Flashback; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Prisoner's Dilemma.Cast(Ability: Flashback)
+Bot2.Modes(snitch)
+[T5 Bot1.Main2]
+? Bot2.Life = 8
+
+[Expect]
+Stack.Count = 0
+Bot2.Chose = silence; snitch
+Bot2.Life = 8
+Bot1.Life = 20
+Exile = Prisoner's Dilemma
+Bot1.Graveyard.Count = 0
