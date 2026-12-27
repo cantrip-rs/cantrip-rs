@@ -1,0 +1,53 @@
+# Blade of the Bloodchief {1}, Equip {1}: "Whenever a creature dies, put a +1/+1 counter on equipped creature. If equipped
+# creature is a Vampire, put two +1/+1 counters on it instead." Turn 1 Plains pays for the Blade. Turn 3 the one untapped Plains
+# pays the exact {1} equip to Ornithopter (0/2, not a Vampire). Memnite attacks and Bot2's Spectral Sailor blocks: both die, so
+# two triggers each add one counter: Ornithopter is 2/4.
+
+[Bot1 Deck]
+Plains
+Memnite
+Ornithopter
+Blade of the Bloodchief
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x2
+Spectral Sailor
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Blade of the Bloodchief.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Blade of the Bloodchief.Activate(Ability: Equip; Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blade of the Bloodchief.AttachedTo = Ornithopter
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Spectral Sailor > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Blade of the Bloodchief.AttachedTo = Ornithopter
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Spectral Sailor = (absent)

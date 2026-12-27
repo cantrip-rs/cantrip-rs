@@ -1,0 +1,26 @@
+# Blade of the Bloodchief, Equip {1}: on turn 1 Mox Ruby is the only mana source, and it pays the {1} for the Blade. With every
+# source tapped and no land played, the equip to Ornithopter is refused (no mana for the {1}). Ornithopter stays 0/2 and
+# unattached.
+
+[Bot1 Deck]
+Mox Ruby
+Ornithopter
+Blade of the Bloodchief
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blade of the Bloodchief.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Blade of the Bloodchief.Activate(Ability: Equip; Ornithopter; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Blade of the Bloodchief.AttachedTo = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
