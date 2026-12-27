@@ -1,0 +1,6 @@
+{
+  "name": "Spite of Mogis",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Spite of Mogis deals damage to target creature equal to the number of instant and sorcery cards in your graveyard. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}

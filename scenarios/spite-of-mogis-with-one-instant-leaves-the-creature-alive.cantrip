@@ -1,0 +1,41 @@
+# Only Lightning Bolt is in Bot1's graveyard when Spite of Mogis resolves on turn 3, so the spite deals 1 to the 0/2 Ornithopter. It has
+# damage but survives. The scry 1 sees Island and bottoms it.
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Spite of Mogis
+Forest
+Plains
+Island
+Mountain
+Island
+Island x11
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spite of Mogis.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot2.Life = 17
+Bot1.Hand = Forest; Plains; Island

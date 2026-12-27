@@ -1,0 +1,39 @@
+# Bot1's graveyard holds Lightning Bolt and Black Lotus, Bot2's holds Twiddle, and Spite of Mogis itself is still on the stack: 1 damage. The scry
+# keeps Swamp on top.
+[Bot1 Deck]
+Black Lotus
+Kraken Hatchling
+Mox Ruby
+Lightning Bolt
+Spite of Mogis
+Mountain
+Island
+Forest
+Swamp
+Island x11
+
+[Bot2 Deck]
+Island
+Twiddle
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kraken Hatchling.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Kraken Hatchling)
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Twiddle
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spite of Mogis.Cast(Bot1.Battlefield.Kraken Hatchling)
+Bot1.Arrange(Swamp | )
+
+[Expect]
+Bot1.Battlefield.Kraken Hatchling.Damage = 1
+Bot1.Library.Top = Swamp
