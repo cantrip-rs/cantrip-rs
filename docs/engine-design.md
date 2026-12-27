@@ -192,7 +192,8 @@ battlefield incarnation (CR 400.7), without attaching a remembered count to the 
 records so a later attempt of the same object cannot inherit them. Wood Elemental re-evaluates the
 land type named by its current text; Dracoplasm can read the sacrificed creatures' last-known power and toughness. A devour ability uses
 `Game::devour_as_enters`, whose records also say the permanent devoured them (CR 702.82b): `History::devoured` reads those, whatever
-text the permanent has now. The
+text the permanent has now. What several permanents entering together devour is sacrificed at the same time, once each has chosen
+(`ops::devours_begin`, `devours_end`). The
 history-only record creates no trigger and follows the existing game-tree undo/redo and search history.
 
 Battlefield arrivals retain the player who put the object there in

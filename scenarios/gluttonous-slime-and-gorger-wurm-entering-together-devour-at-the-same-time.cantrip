@@ -1,0 +1,62 @@
+# Tooth and Nail puts Gluttonous Slime and Gorger Wurm onto the battlefield together. The Slime devours Blood Artist and the Wurm devours
+# Memnite: "all creatures devoured this way are sacrificed at the same time" (Mycoloth's ruling, 2008-10-01), so Blood Artist sees
+# Memnite die with it (CR 603.10a) and triggers twice: Bot2 goes from 20 to 18. The Wurm can't devour what the Slime has.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Blood Artist
+Gluttonous Slime
+Gorger Wurm
+Tooth and Nail
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tooth and Nail.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gluttonous Slime; Gorger Wurm)
+Bot1.Choose(Blood Artist)
+! Bot1.Choose(Blood Artist)
+Bot1.Choose(Memnite)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Gluttonous Slime.Power = 3
+Bot1.Battlefield.Gorger Wurm.Power = 6
+Bot1.Battlefield.Blood Artist = (absent)
+Bot1.Battlefield.Memnite = (absent)

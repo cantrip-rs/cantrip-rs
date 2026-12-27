@@ -888,8 +888,10 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
             }
         }
     };
+    // What a permanent entering has devoured is gone, though it is sacrificed only once those entering with it have chosen too.
+    let devoured = cx.g.devouring.as_deref().unwrap_or_default();
     for &id in cx.s().battlefield() {
-        if live(cx.s(), id) {
+        if live(cx.s(), id) && !devoured.contains(&id) {
             consider(id, At::Field);
         }
     }

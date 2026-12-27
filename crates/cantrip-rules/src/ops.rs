@@ -402,6 +402,29 @@ fn entry_judged(cx: &mut Cx, mut entering: Entering, proposed: ZoneChange) -> (O
     (Some(entering).filter(|e| change.to.is(ZoneKind::Battlefield) && e.instead.is_none()), change)
 }
 
+/// Begins the working out of permanents that enter at one time: where they are `several`, what each one's devour ability sacrifices
+/// waits until all of them have chosen ("all creatures devoured this way are sacrificed at the same time", Mycoloth's ruling,
+/// 2008-10-01), on its way meanwhile, so that nothing else can choose it (`moves_already`). What an outer event had waiting is
+/// returned, for `devours_end`.
+fn devours_begin(cx: &mut Cx, several: bool) -> Option<Vec<ObjectId>> {
+    std::mem::replace(&mut cx.g.devouring, several.then(Vec::new))
+}
+
+/// All of them have chosen: what they devour is sacrificed together, before any of them enters. Nothing is where the working out
+/// stopped on a question (not `done`), to be redone with its answer.
+fn devours_end(cx: &mut Cx, outer: Option<Vec<ObjectId>>, done: bool) {
+    let devoured = std::mem::replace(&mut cx.g.devouring, outer).unwrap_or_default();
+    if devoured.is_empty() {
+        return;
+    }
+    cx.s().moving_together.borrow_mut().retain(|id| !devoured.contains(id));
+    if !done {
+        return;
+    }
+    let moves: Vec<Moving> = live_ones(cx, &devoured).into_iter().map(|id| Moving::to(id, Zone::graveyard(cx.s().obj(id).owner))).collect();
+    move_together(cx, &moves, ZoneReason::Sacrifice);
+}
+
 /// The replacements of `moves`, all one player's, worked out against the game as it is, for the event that will make them.
 fn judge_moves(cx: &mut Cx, moves: &[Moving], reason: ZoneReason, judged: &mut Vec<Judged>) {
     for m in moves {
@@ -543,6 +566,7 @@ fn move_together_entering_moves(
     // Each is asked about in its controller's turn (CR 101.4, 616.1): whose it is, or whom it enters under.
     let mover = |cx: &Cx, m: &Moving| m.entering.map_or_else(|| cx.s().obj(m.id).controller, |e| e.controller);
     let order = if mixed.is_some() { None } else { replace::in_turn_order(cx, moves.iter().map(|m| mover(cx, m))) };
+    let outer_devouring = devours_begin(cx, moves.iter().filter(|m| m.entering.is_some()).count() > 1);
     for n in 0..moves.len() {
         let move_index = order.as_ref().map_or(n, |order| order[n]);
         let selected = moves[move_index];
@@ -704,6 +728,7 @@ fn move_together_entering_moves(
         plans.push(Plan { m: Moving { entering: entry, ..*m }, reason, old, from, to, requested_to, change, madness, new, last_known, seen_by_all, components, rank: plans.len() });
     }
     *cx.s().moving_together.borrow_mut() = outer_moving;
+    devours_end(cx, outer_devouring, true);
     // They move in the order listed, whoever chose first.
     if order.is_some() {
         let place = |id: ObjectId| moves.iter().position(|m| m.id == id);
@@ -3226,8 +3251,13 @@ fn players_in_turn(cx: &mut Cx, moving: Vec<ObjectId>, reason: ZoneReason, moves
         cx.instruction(|cx| replace::event(cx, |cx| {
             let mut judged = Vec::new();
             let outer_moving = std::mem::replace(&mut *cx.s().moving_together.borrow_mut(), moving);
-            let worked_out = cx.working_out(|cx| moves_of(cx, &mut judged));
-            *cx.s().moving_together.borrow_mut() = outer_moving;
+            let worked_out = cx.working_out(|cx| {
+                let outer_devouring = devours_begin(cx, true);
+                let worked_out = moves_of(cx, &mut judged);
+                *cx.s().moving_together.borrow_mut() = outer_moving;
+                devours_end(cx, outer_devouring, worked_out.is_ok());
+                worked_out
+            });
             match worked_out {
                 Ok(moves) => Ok(move_together_in_event(cx, &moves, reason, Alongside { judged, ..Alongside::default() }).0),
                 Err(stop) => {
@@ -4605,6 +4635,21 @@ struct TokenEntry {
 
 /// The tokens that will enter of those `create_tokens_entering` makes, each with its entry worked out.
 fn token_entries(
+    cx: &mut Cx,
+    tokens: &[(CardId, Option<Copiable>, PlayerId)],
+    tapped: bool,
+    with: &[(CounterKind, i32)],
+    spell: Option<&StackItem>,
+    hosts: &[ObjectId],
+    stands_for: &dyn Fn(usize) -> Option<usize>,
+) -> R<Vec<TokenEntry>> {
+    let outer_devouring = devours_begin(cx, tokens.len() > 1);
+    let arriving = each_token_entry(cx, tokens, tapped, with, spell, hosts, stands_for);
+    devours_end(cx, outer_devouring, arriving.is_ok());
+    arriving
+}
+
+fn each_token_entry(
     cx: &mut Cx,
     tokens: &[(CardId, Option<Copiable>, PlayerId)],
     tapped: bool,
