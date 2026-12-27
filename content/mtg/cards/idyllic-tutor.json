@@ -1,0 +1,6 @@
+{
+  "name": "Idyllic Tutor",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for an enchantment card, reveal it, put it into your hand, then shuffle."
+}
