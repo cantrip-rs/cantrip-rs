@@ -1,0 +1,46 @@
+# Djeru's Resolve prevents all damage to its target this turn: two Lightning Bolts leave Memnite (1/1) alive. On turn 3 the
+# prevention is over and a third Bolt kills it.
+
+[Bot1 Deck]
+Plains
+Memnite
+Djeru's Resolve
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Djeru's Resolve.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Damage = 0
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite; Lightning Bolt; Lightning Bolt; Lightning Bolt; Black Lotus; Djeru's Resolve

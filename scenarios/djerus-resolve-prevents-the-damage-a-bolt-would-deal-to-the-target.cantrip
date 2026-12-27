@@ -1,0 +1,41 @@
+# Djeru's Resolve: "Prevent all damage that would be dealt to it this turn" (CR 615.1, 611.2a). Turn 5 Bot1 casts Djeru's Resolve on
+# its Llanowar Elves, then Lightning Bolt at the same Elves: the 3 damage is prevented and the 1/1 survives.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mountain
+Plains
+Djeru's Resolve
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Djeru's Resolve.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Djeru's Resolve
+Bot1.Battlefield.Llanowar Elves.Power = 1
