@@ -1,0 +1,48 @@
+# Titan's Presence (CR 608.2h; ruling 2015-08-25): the revealed Solemn Simulacrum (2/2) is discarded to Merfolk Looter in
+# response. Its power is used as it last existed in the hand, so Memnite (1/1) is exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Merfolk Looter
+Titan's Presence
+Solemn Simulacrum
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Titan's Presence.Cast(Bot2.Battlefield.Memnite)
+Bot1.Choose(Solemn Simulacrum)
+Bot1.Battlefield.Merfolk Looter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Solemn Simulacrum)
+? Bot1.Graveyard = Solemn Simulacrum
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot2.Battlefield =

@@ -1,0 +1,69 @@
+# Titan's Presence (rulings 2015-08-25): revealing Solemn Simulacrum (2/2). Bot2's Grizzly Bears (power 2, equal) are exiled;
+# a second one targeting Bot2's Hill Giant (power 3) resolves and does nothing. A colored creature card can't be revealed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Solemn Simulacrum
+Titan's Presence
+Titan's Presence
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Hill Giant
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Titan's Presence.Cast(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Choose(Savannah Lions)
+Bot1.Choose(Solemn Simulacrum)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Titan's Presence.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Hill Giant; Mox Emerald; Mox Ruby
+Exile = Grizzly Bears
+Stack.Count = 0
