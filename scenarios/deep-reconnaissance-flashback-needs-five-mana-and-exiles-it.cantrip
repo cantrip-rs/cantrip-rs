@@ -1,0 +1,53 @@
+# Deep Reconnaissance is hand cast on Turn 3 for {2}{G} (Forest, Forest, Mox Emerald) and fetches an Island. On Turn 5 there are four
+# mana before the land drop, so the flashback {4}{G} is refused; after the Island is played there are five, paid exactly. The
+# second search fetches a second Island, the pool is empty afterwards, and Deep Reconnaissance is exiled.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Deep Reconnaissance
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deep Reconnaissance.Cast
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Deep Reconnaissance.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Deep Reconnaissance.Cast(Ability: Flashback)
+Bot1.Search(Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Deep Reconnaissance
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Count = 6
+Bot1.Shuffles = 2
