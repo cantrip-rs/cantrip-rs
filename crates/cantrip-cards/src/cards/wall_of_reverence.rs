@@ -3,7 +3,7 @@ use cantrip_mechanics::effects::{ask_may, gain_life};
 use cantrip_mechanics::{targets, triggers::YOUR_END_STEP};
 use cantrip_oracle as oracle;
 
-const GAIN: Question = Question::new("GainLife", "gain life equal to {subject}'s power?", "", "Gain life", "Don't gain life");
+const GAIN: Question = Question::new("GainLife", "gain life equal to {source}'s power?", "", "Gain life", "Don't gain life");
 
 /// "You may gain life equal to the power of target creature you control." (CR 608.2d, 119.3): the power it has as the ability
 /// resolves, below zero gaining none (CR 107.1b). With the target gone or no longer yours nothing is asked (CR 608.2b).

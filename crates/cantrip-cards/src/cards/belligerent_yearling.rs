@@ -2,7 +2,7 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, lands, targets, triggers};
 use cantrip_oracle as oracle;
 
-const ASK: Question = Question::new("BecomeBasePower", "have this creature's base power become equal to {subject}'s power until end of turn?", "", "Become equal", "Don't");
+const ASK: Question = Question::new("BecomeBasePower", "have this creature's base power become equal to the power of the Dinosaur that entered until end of turn?", "", "Become equal", "Don't");
 
 /// "You may have this creature's base power become equal to that creature's power until end of turn" (CR 613.4b, 611.2a): the
 /// entering Dinosaur's power is read as the ability resolves (the power it last had on the battlefield if it has left, the

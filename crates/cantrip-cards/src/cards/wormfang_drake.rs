@@ -2,7 +2,7 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, effects, select, triggers::{THIS_ENTERS, THIS_LEAVES}};
 use cantrip_oracle as oracle;
 
-static EXILE: Question = Question::new("Exile", "exile another creature you control?", "If you don't, sacrifice {subject} if you control it", "Exile one", "Don't exile").no_default();
+static EXILE: Question = Question::new("Exile", "exile another creature you control?", "If you don't, sacrifice this creature if you control it", "Exile one", "Don't exile").no_default();
 
 /// "When this creature enters, sacrifice it unless you exile a creature you control other than this creature." The exile is the
 /// ability's own choice, not a cost paid as it resolves (a resolution-time exile cost records no link), so the creature exiled is

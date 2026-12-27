@@ -11,7 +11,7 @@ fn emblem_and_octopuses(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
-static FIGHT: Question = Question::new("Fight", "have {subject} fight that creature?", "Chosen as the ability resolves", "Fight", "Don't");
+static FIGHT: Question = Question::new("Fight", "have the creature that entered fight the target?", "Chosen as the ability resolves", "Fight", "Don't");
 
 /// "You may have it fight target creature" (CR 701.14a-b, 608.2d): the creature that entered fights the target if both are still
 /// creatures on the battlefield; the choice is made as the ability resolves.

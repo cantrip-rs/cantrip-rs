@@ -24,7 +24,7 @@ fn counters_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
-const MAY_TRANSFORM: Question = Question::new("Transform", "transform {subject}?", "", "Transform", "Don't transform");
+const MAY_TRANSFORM: Question = Question::new("Transform", "transform {source}?", "", "Transform", "Don't transform");
 
 /// "You may transform it" (CR 701.27, 608.2d): asked as the ability resolves, and it transforms only if it is still the permanent the
 /// ability is of and has not transformed since the ability was put onto the stack (CR 701.27g).

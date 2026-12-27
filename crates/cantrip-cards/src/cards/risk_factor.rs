@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 const TAKE_DAMAGE: Question = Question::new(
     "TakeDamage",
-    "have {subject} deal 4 damage to you?",
+    "have {source} deal 4 damage to you?",
     "If you don't, its controller draws three cards",
     "Take 4 damage",
     "Let them draw three cards",

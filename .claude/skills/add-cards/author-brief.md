@@ -103,7 +103,7 @@ with a break that makes that line fail - a line, not a scenario of its own. Skip
   different answers for each. "X is 0 and nothing changes" needs a creature on the battlefield that 1 would change.
 - "Except it's a [subtype]" replaces the creature types alone; "except it's a [subtype] creature" replaces the card types too (CR
   205.1a). A landed card with the same wording may be wrong: read the official rulings of the other cards that print it.
-- A question about a card or a permanent names it (`{subject}`): two of one ability may wait at once.
+- A question about a card or a permanent names it (`{subject}` in a payment's question, `{source}` in the title of a yes-or-no one): two of one ability may wait at once.
 - "As it last existed" is shown only if the object had really left before the ability resolved: check where it is first.
 - CR 603.10a (a trigger that looks back) is for zone changes and the few events it lists. "Triggers though it died in the same
   combat damage" is CR 603.10 with 704.3: it was still there right after the damage.

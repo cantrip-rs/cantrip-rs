@@ -5588,7 +5588,7 @@ pub fn put_this_on_top_of_library(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
-const MAY_RETURN_THIS_TO_HAND: Question = Question::new("ReturnThis", "return {subject} to its owner's hand?", "", "Return", "Keep");
+const MAY_RETURN_THIS_TO_HAND: Question = Question::new("ReturnThis", "return {source} to its owner's hand?", "", "Return", "Keep");
 
 /// "You may return this [permanent] to its owner's hand" (CR 400.3, 603.5) as the ability resolves: asked only while it is still
 /// the object that triggered (CR 400.7), returned on a yes. Tell Me What You See and Intimidation Campaign print it.

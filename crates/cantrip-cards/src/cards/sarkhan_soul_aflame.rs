@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 
 const BECOME_COPY: Question = Question::new(
     "BecomeCopy",
-    "have Sarkhan become a copy of {subject} until end of turn?",
+    "have Sarkhan become a copy of the creature that entered until end of turn?",
     "Its name stays Sarkhan, Soul Aflame and it's legendary",
     "Become a copy",
     "Don't",
