@@ -1,0 +1,6 @@
+{
+  "name": "Riot Control",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "You gain 1 life for each creature your opponents control. Prevent all damage that would be dealt to you this turn."
+}
