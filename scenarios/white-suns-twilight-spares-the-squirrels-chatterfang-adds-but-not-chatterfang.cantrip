@@ -1,0 +1,41 @@
+# White Sun's Twilight for X=5 with Chatterfang, Squirrel General: the spell creates five Mites and five Squirrels instead of five
+# Mites (CR 614.6), and what it says of the tokens it creates holds for the Squirrels too (Chatterfang's 2021-06-18 ruling), so
+# "all other creatures" is Chatterfang and Memnite alone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Chatterfang, Squirrel General
+White Sun's Twilight
+Swamp x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Chatterfang, Squirrel General.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.White Sun's Twilight.Cast(X: 5)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Phyrexian Mite Token; Phyrexian Mite Token; Phyrexian Mite Token; Phyrexian Mite Token; Phyrexian Mite Token; Squirrel Token; Squirrel Token; Squirrel Token; Squirrel Token; Squirrel Token
+Bot2.Battlefield.Count = 0
