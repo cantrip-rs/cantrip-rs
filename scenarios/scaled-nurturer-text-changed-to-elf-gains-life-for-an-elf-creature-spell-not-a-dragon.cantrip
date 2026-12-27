@@ -1,0 +1,54 @@
+# Artificial Evolution changes Dragon to Elf in Scaled Nurturer's type line and text (CR 612.1, 612.2): its {G} spent on
+# Llanowar Elves gains 2 life, and on a second Scaled Nurturer, a Dragon creature spell, gains nothing.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Scaled Nurturer
+Artificial Evolution
+Llanowar Elves
+Scaled Nurturer
+Mox Ruby
+Forest x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Scaled Nurturer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Scaled Nurturer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Scaled Nurturer.Subtypes = Druid; Elf
+Bot1.Battlefield.Scaled Nurturer.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Scaled Nurturer.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scaled Nurturer.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Count = 6

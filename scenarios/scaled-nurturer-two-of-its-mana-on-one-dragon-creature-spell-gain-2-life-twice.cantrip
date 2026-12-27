@@ -1,0 +1,72 @@
+# Scaled Nurturer: "{T}: Add {G}. When you spend this mana to cast a Dragon creature spell, you gain 2 life." {1}{G} is refused
+# with {R}{W} floating and paid with {R}{G}, leaving nothing. Its ruling: "If more than one {G} produced by a Scaled
+# Nurturer is spent to cast a single Dragon creature spell, the delayed triggered ability associated with each mana spent
+# will trigger." Quirion Ranger untaps it between two activations; Woodland Changeling is a Dragon creature spell (CR
+# 702.73a), and paying it with both {G} gains 2 life twice (CR 603.7a).
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Forest
+Scaled Nurturer
+Quirion Ranger
+Woodland Changeling
+Forest x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Quirion Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Scaled Nurturer.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {R}{G}
+Bot1.Hand.Scaled Nurturer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scaled Nurturer.Subtypes = Dragon; Druid
+? Bot1.Battlefield.Scaled Nurturer.Types = Creature
+? Bot1.Battlefield.Scaled Nurturer.Colors = Green
+? Bot1.Battlefield.Scaled Nurturer.Power = 0
+? Bot1.Battlefield.Scaled Nurturer.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Scaled Nurturer.Activate
+? Bot1.Mana = {G}
+Bot1.Battlefield.Quirion Ranger.Activate(Scaled Nurturer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scaled Nurturer.Tapped = false
+Bot1.Battlefield.Scaled Nurturer.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Triggers(Scaled Nurturer; Scaled Nurturer)
+? Stack.Count = 3
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+Bot1.Pass
+Bot2.Pass
+? Delayed.Count = 0
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Woodland Changeling.Power = 2

@@ -1,0 +1,56 @@
+# "You" is the controller (CR 603.7e): Bot2 takes Bot1's Scaled Nurturer with Act of Treason and spends its {G} on a Dragon
+# creature spell, Woodland Changeling (CR 702.73a). Bot2 gains 2 life, not the owner.
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Scaled Nurturer
+Forest x20
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain
+Act of Treason
+Woodland Changeling
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scaled Nurturer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Scaled Nurturer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Scaled Nurturer.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Woodland Changeling.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 22
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 22

@@ -1,0 +1,49 @@
+# Scaled Nurturer's ruling: "The mana created by Scaled Nurturer can be spent on anything, not just Dragon creature spells."
+# Its {G} pays for Grizzly Bears (a creature spell, no Dragon), then for Crib Swap, a kindred instant with changeling: a
+# Dragon spell that is no creature spell (CR 702.73a). Neither gains life.
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Scaled Nurturer
+Grizzly Bears
+Crib Swap
+Forest x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scaled Nurturer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scaled Nurturer.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Scaled Nurturer.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crib Swap.Cast(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Exile = Grizzly Bears
+Bot1.Graveyard = Crib Swap

@@ -1,0 +1,8 @@
+{
+  "name": "Scaled Nurturer",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Dragon Druid",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "{T}: Add {G}. When you spend this mana to cast a Dragon creature spell, you gain 2 life."
+}
