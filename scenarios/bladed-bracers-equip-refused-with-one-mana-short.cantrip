@@ -1,0 +1,26 @@
+# Bladed Bracers, Equip {2}: Mox Ruby pays for the Bracers and Mox Pearl alone is untapped, one short, so the equip is refused
+# (CR 702.6a, 601.2h).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Bladed Bracers
+Memnite
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bladed Bracers.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bladed Bracers.Activate(Bot1.Battlefield.Memnite; Ability: Equip {2}; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Bladed Bracers.AttachedTo = (absent)
+Bot1.Battlefield.Memnite.Power = 1

@@ -1,0 +1,49 @@
+# Artificial Evolution replaces "Human" with "Elf" in Bladed Bracers' text (CR 612.1). Elite Vanguard (a Human Soldier) has
+# vigilance with the Bracers before the change and none after it; the +1/+1 stays.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Plains
+Bladed Bracers
+Elite Vanguard
+Artificial Evolution
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bladed Bracers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Bladed Bracers.Activate(Bot1.Battlefield.Elite Vanguard; Ability: Equip {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elite Vanguard.Keywords = Vigilance
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bladed Bracers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+
+[Expect]
+Bot1.Battlefield.Elite Vanguard.Keywords = (absent)
+Bot1.Battlefield.Elite Vanguard.Power = 3

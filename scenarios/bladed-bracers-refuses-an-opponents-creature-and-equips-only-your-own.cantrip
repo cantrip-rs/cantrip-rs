@@ -1,0 +1,60 @@
+# Bot2 has an Elite Vanguard (a Human, cast on turn 2 with its own Plains). On turn 3 Bot1's Equip {2} is refused for Bot2's
+# Vanguard (the target must be a creature you control), and the pool is not spent. Bot1 then equips its own Elite Vanguard for
+# {2}: the Bracers make it 3/2 with vigilance, and Bot2's Vanguard stays 2/1 with no keywords.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Plains
+Bladed Bracers
+Elite Vanguard
+Mox Jet
+Ornithopter
+Plains x9
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bladed Bracers.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Bladed Bracers.Activate(Bot2.Battlefield.Elite Vanguard; Ability: Equip {2})
+? Bot1.Mana = {W}{U}
+Bot1.Battlefield.Bladed Bracers.Activate(Bot1.Battlefield.Elite Vanguard; Ability: Equip {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Bladed Bracers.AttachedTo = Elite Vanguard
+? Bot1.Battlefield.Elite Vanguard.Power = 3
+? Bot1.Battlefield.Elite Vanguard.Keywords = Vigilance
+? Bot2.Battlefield.Elite Vanguard.Power = 2
+? Bot2.Battlefield.Elite Vanguard.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Bladed Bracers.AttachedTo = Elite Vanguard
+Bot1.Battlefield.Elite Vanguard.Keywords = Vigilance
+Bot2.Battlefield.Elite Vanguard.Keywords = (absent)
