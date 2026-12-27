@@ -1,0 +1,6 @@
+{
+  "name": "Aggressive Biomancy",
+  "manaCost": "{X}{X}{G}{U}",
+  "type": "Sorcery",
+  "oracleText": "Create X tokens that are copies of target creature you control, except they have \"When this token enters, it fights up to one target creature you don't control.\""
+}
