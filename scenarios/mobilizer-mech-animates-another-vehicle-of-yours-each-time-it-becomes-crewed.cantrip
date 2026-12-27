@@ -1,0 +1,65 @@
+# Each time a crew ability of Mobilizer Mech resolves, one other Vehicle of its controller may become an artifact creature
+# (CR 702.122e, 603.2) - Smuggler's Copter here, not the Mech itself and not Bot2's Copter. Crewing it again when it is a
+# creature already triggers it again (the ruling); the second time nothing is chosen ("up to one").
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mobilizer Mech
+Smuggler's Copter
+Memnite x6
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Smuggler's Copter
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Mobilizer Mech.Cast
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Smuggler's Copter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mobilizer Mech.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mobilizer Mech)
+! Bot1.Target(Bot2.Battlefield.Smuggler's Copter)
+Bot1.Target(Bot1.Battlefield.Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+? Bot2.Battlefield.Smuggler's Copter.Types = Artifact
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mobilizer Mech.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mobilizer Mech.Keywords = Flying
+Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
