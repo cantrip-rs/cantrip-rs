@@ -1,0 +1,91 @@
+# Gisa and Geralf's rulings (2025). Turn 3: Walking Corpse is cast by the first Gisa and Geralf; a new one under Bot1's control then
+# allows Gutter Skulk the same turn. Turn 9: Lurrus and Gisa and Geralf both allow Walking Corpse, and the one used is announced:
+# cast by Lurrus, it leaves Gisa and Geralf's permission for Gutter Skulk.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Gisa and Geralf
+Gisa and Geralf
+Walking Corpse
+Gutter Skulk
+Walking Corpse
+Gutter Skulk
+Black Lotus
+Island
+Island
+Island
+Island
+Swamp
+Lurrus of the Dream-Den
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gisa and Geralf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Walking Corpse.Cast(Ability: Zombie creature spell)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Gutter Skulk.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gisa and Geralf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gisa and Geralf#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Gutter Skulk.Cast(Ability: Zombie creature spell)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gutter Skulk.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lurrus of the Dream-Den.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Walking Corpse.Cast(Ability: permanent spell with mana value 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Gutter Skulk.Cast(Ability: Zombie creature spell)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Walking Corpse#2.Power = 2
+Bot1.Battlefield.Gutter Skulk#2.Power = 2

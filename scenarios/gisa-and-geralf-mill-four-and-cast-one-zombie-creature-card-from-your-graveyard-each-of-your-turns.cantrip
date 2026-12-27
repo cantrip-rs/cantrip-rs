@@ -1,0 +1,58 @@
+# Gisa and Geralf mill four, and once during each of Bot1's turns a Zombie creature card may be cast from the graveyard for its own
+# cost. Grizzly Bears is no Zombie; after Walking Corpse, Gutter Skulk waits for Bot1's next turn; on Bot2's turn even a flash
+# Zombie may not be cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Gisa and Geralf
+Mox Pearl
+Island
+Island
+Walking Corpse
+Gutter Skulk
+Grizzly Bears
+Liliana's Standard Bearer
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gisa and Geralf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Liliana's Standard Bearer; Grizzly Bears; Gutter Skulk; Walking Corpse; Black Lotus
+! Bot1.Graveyard.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Walking Corpse.Cast(Ability: Once during)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Gutter Skulk.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Graveyard.Liliana's Standard Bearer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Gutter Skulk.Cast(Ability: Once during)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Walking Corpse.Power = 2
+Bot1.Battlefield.Gutter Skulk.Power = 2
+Bot1.Graveyard = Liliana's Standard Bearer; Grizzly Bears; Black Lotus
