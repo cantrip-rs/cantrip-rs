@@ -1,0 +1,35 @@
+# Inspired Idea's cleave cost is {3}{U}{U}, and the cleaved spell is "Draw three cards" (CR 702.148a). Four red mana
+# and one blue don't pay for it; with an Island it is cast, one red mana left over. Bot1 then holds six cards and
+# keeps all six at cleanup.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Inspired Idea
+Island x18
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Inspired Idea.Cast(Ability: Cleave; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Inspired Idea.Cast(Ability: Cleave)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 6

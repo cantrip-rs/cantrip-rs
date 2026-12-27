@@ -1,0 +1,33 @@
+# Two of Inspired Idea's reductions add up (CR 402.2, 613.11): seven less three less three is one. Bot1 has seven
+# cards after the second and keeps one at cleanup.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Inspired Idea x2
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Inspired Idea.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Inspired Idea.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 1

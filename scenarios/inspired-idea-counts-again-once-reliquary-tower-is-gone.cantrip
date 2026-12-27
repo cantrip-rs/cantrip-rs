@@ -1,0 +1,38 @@
+# With no maximum hand size, Inspired Idea's reduction has no effect; when the effect that takes the maximum away
+# ends, it applies (Inspired Idea's ruling). Under Reliquary Tower Bot1 keeps five cards on turn 1. On turn 3 it
+# destroys the Tower with Strip Mine, and with five cards at cleanup it discards down to four.
+
+[Bot1 Deck]
+Reliquary Tower
+Gleemox x3
+Inspired Idea
+Strip Mine
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Reliquary Tower.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Inspired Idea.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Reliquary Tower; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 4
