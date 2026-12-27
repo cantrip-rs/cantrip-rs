@@ -1,0 +1,54 @@
+# Volley of Boulders cast from hand for {8}{R} on Turn 3: Black Lotus (three red), five Moxen and a Mountain pay exactly nine.
+# The divide of 6 must total 6 and give each target at least one: a zero share and a total of 5 are refused. Bot2 takes 2 and the
+# Ornithopter (0/2) takes 4, so it dies. The Volley goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain
+Volley of Boulders
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Volley of Boulders.Cast
+! Bot1.Divide(Bot2: 0; Bot2.Battlefield.Ornithopter: 6)
+! Bot1.Divide(Bot2: 2; Bot2.Battlefield.Ornithopter: 3)
+Bot1.Divide(Bot2: 2; Bot2.Battlefield.Ornithopter: 4)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard.Count = 2

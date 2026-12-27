@@ -1,0 +1,75 @@
+# Volley of Boulders' flashback costs {R}{R}{R}{R}{R}{R} (CR 702.34a). Turn 3 hand cast (Bot2 takes 6). Mountains are drawn and
+# played on Turns 5, 7, 9 and 11, so there are five Mountains and Mox Ruby on Turn 11: six red, paid exactly and the pool is empty.
+# On Turn 9 there are four Mountains and Mox Ruby, five red: the flashback is refused for want of mana. The Volley is exiled after.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain
+Volley of Boulders
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Volley of Boulders.Cast
+Bot1.Divide(Bot2: 6)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Volley of Boulders.Cast(Bot2; Ability: Flashback)
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Volley of Boulders.Cast(Ability: Flashback)
+Bot1.Divide(Bot2: 6)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+
+[Expect]
+Turn = 11
+Exile = Volley of Boulders
+Bot2.Life = 8
+Bot1.Graveyard = Black Lotus
