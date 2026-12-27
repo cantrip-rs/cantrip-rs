@@ -1,0 +1,72 @@
+# Pip-Boy 3000, one mode per attack (CR 700.2): Sort Inventory draws then discards, Pick a Perk grows the attacker, Check Map
+# untaps two target lands (the tapped Islands) or one, and no creature.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Pip-Boy 3000
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pip-Boy 3000.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Pip-Boy 3000.Activate(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Modes(Sort Inventory)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Hand.Count = 1
+? Bot1.Graveyard = Island
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Modes(Pick a Perk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Modes(Check Map)
+! Bot1.Target(Memnite)
+Bot1.Target(Island#1; Island#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island#1.Tapped = false
+? Bot1.Battlefield.Island#2.Tapped = false
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Modes(Check Map)
+Bot1.Target(Island#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island#1.Tapped = false
+? Bot1.Battlefield.Island#2.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Life = 15

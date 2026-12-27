@@ -1,0 +1,6 @@
+{
+  "name": "Pip-Boy 3000",
+  "manaCost": "{1}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Whenever equipped creature attacks, choose one —\n• Sort Inventory — Draw a card, then discard a card.\n• Pick a Perk — Put a +1/+1 counter on that creature.\n• Check Map — Untap up to two target lands.\nEquip {2}"
+}
