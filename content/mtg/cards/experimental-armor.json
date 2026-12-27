@@ -1,0 +1,6 @@
+{
+  "name": "Experimental Armor",
+  "manaCost": "{2}{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+1 and has flying and haste. (It can't be blocked except by creatures with flying or reach. It can attack and {T} as soon as it comes under your control.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+}
