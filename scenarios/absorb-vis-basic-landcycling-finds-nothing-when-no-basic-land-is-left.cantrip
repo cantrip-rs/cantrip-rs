@@ -1,0 +1,32 @@
+# Absorb Vis's basic landcycling (CR 702.29e) searches the library for a basic land card. Bot1's library holds only nonbasic lands
+# (Tropical Island has basic land types but is not a basic land, CR 205.4c), so the search finds nothing. The card is still
+# discarded for its cost, the library is still shuffled, and no card is put into the hand.
+
+[Bot1 Deck]
+Absorb Vis
+Swamp x2
+Island x4
+Tropical Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Absorb Vis.Activate(Ability: Basic landcycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Tropical Island)
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = Absorb Vis
+Bot1.Hand = Island; Island; Island; Island; Tropical Island
+Bot1.Shuffles = 1
+Bot1.Searches = 1
