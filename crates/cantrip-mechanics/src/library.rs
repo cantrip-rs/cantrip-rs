@@ -210,6 +210,15 @@ pub fn search_for_two_basic_lands_onto_the_battlefield_tapped(g: &mut dyn Game, 
     Ok(())
 }
 
+/// "Search your library for [`rule`], put it onto the battlefield tapped, then shuffle and you gain `life` life." (CR 701.23, 701.24,
+/// 119.3) as an ability's whole effect: the life is gained after the shuffle, whether or not a card was found (CR 701.23b). Brokers
+/// Hideout, Cabaretti Courtyard, Obscura Storefront and Riveteers Overlook print it, each for a basic land card of three types.
+pub fn find_to_battlefield_tapped_then_gain_life(g: &mut dyn Game, item: &StackItem, rule: Selection, life: i32) -> Result<(), Suspend> {
+    find_to_battlefield(g, item.controller, item.object, rule, true)?;
+    g.gain_life(item.controller, life);
+    Ok(())
+}
+
 /// "Search your library for a card named [`card`], put it onto the battlefield [tapped], then shuffle." (CR 701.23, 701.24) as an
 /// ability's whole effect: a card with that name (CR 201.2a), which may be left unfound (CR 701.23b); the library is shuffled either
 /// way. Angel's Herald, Behemoth's Herald, Demon's Herald and Dragon's Herald print it, and Magitek Infantry with "tapped".
@@ -321,6 +330,17 @@ pub fn may_search_to_top(g: &mut dyn Game, item: &StackItem, ask: &'static Quest
     Ok(())
 }
 
+/// "You may search your library for [`rule`], reveal it, put it into your hand, then shuffle" (CR 701.23, 701.20a) as a whole ability:
+/// `ask` first, by `ask_may_search`, and a declined search looks at nothing and shuffles nothing. Goblin Matron (a Goblin card),
+/// Trinket Mage (an artifact card with mana value 1 or less), Heliod's Pilgrim (an Aura card) and Hunting Cheetah (a Forest card)
+/// print it.
+pub fn may_search_to_hand(g: &mut dyn Game, item: &StackItem, ask: &'static Question, rule: Selection) -> Result<(), Suspend> {
+    if ask_may_search(g, item.controller, item.object, ask)? {
+        find_to_hand(g, item.controller, item.object, rule, true)?;
+    }
+    Ok(())
+}
+
 /// "You may search your library for a Merfolk card, reveal it, then shuffle and put that card on top" (CR 701.23):
 /// `may_search_to_top` for a card with the subtype Merfolk, read through the words of the ability's source (CR 612.2). Forerunner of
 /// the Heralds and Merrow Harbinger print it.
@@ -334,6 +354,20 @@ pub fn may_search_for_a_merfolk_card_to_top(g: &mut dyn Game, item: &StackItem) 
     );
     const MERFOLK_CARD: Selection = Selection::of(crate::select::up_to(1), &[crate::select::subtype_card(Subtype::Merfolk)]).called("Merfolk");
     may_search_to_top(g, item, &ASK, MERFOLK_CARD)
+}
+
+/// "You may search your library for [`count`] cards named [`card`], reveal them, put them into your hand, then shuffle" (CR 701.23,
+/// 201.2a): `may_search_to_hand` for cards with that name, fewer or none of which may be found (CR 701.23b). Avarax, Daru Cavalier
+/// and Embermage Goblin print it of one, Howling Wolf of up to three, Battalion Foot Soldier and Legion Conquistador of any number.
+pub fn may_search_for_cards_named_to_hand(
+    g: &mut dyn Game,
+    item: &StackItem,
+    card: &'static CardDef,
+    count: crate::select::Count,
+    ask: &'static Question,
+) -> Result<(), Suspend> {
+    let rule = crate::select::cards(count).with(crate::select::named(g.card_id(card)));
+    may_search_to_hand(g, item, ask, rule)
 }
 
 /// "Search your [`zones`] and/or library for [`rule`]" (CR 701.23, 701.23a-b): the cards found, and whether the library was

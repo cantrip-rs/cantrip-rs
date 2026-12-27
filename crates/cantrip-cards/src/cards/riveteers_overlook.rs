@@ -14,9 +14,7 @@ const BASIC_CARD: Selection =
 /// shuffle and you gain 1 life." (CR 603.12, 701.23, 701.24): the reflexive ability exists only if the land was sacrificed; the
 /// life is gained after the shuffle, whether or not a card was found.
 fn search_then_gain_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::find_to_battlefield(g, item.controller, item.object, BASIC_CARD, true)?;
-    g.gain_life(item.controller, 1);
-    Ok(())
+    library::find_to_battlefield_tapped_then_gain_life(g, item, BASIC_CARD, 1)
 }
 
 pub static CARD: CardDef = CardDef {

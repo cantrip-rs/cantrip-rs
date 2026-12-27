@@ -414,6 +414,15 @@ pub fn search_basic_land_to_battlefield(g: &mut dyn Game, player: PlayerId, sour
     Ok(())
 }
 
+/// "Destroy target [creature or land]. Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+/// (CR 701.8a, 701.23, 701.24) as a spell's whole effect. The search is not tied to the destruction: an indestructible target stays
+/// and the search still happens, but a spell whose only target is illegal does nothing at all (CR 608.2b). Deathsprout (a
+/// creature) and Frenzied Tilling (a land) print it.
+pub fn destroy_first_target_then_search_basic_land_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::effects::destroy_first_target(g, item)?;
+    search_basic_land_to_battlefield(g, item.controller, item.object, true)
+}
+
 /// "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
 /// (CR 701.23, 701.21a): the land's own ability, the sacrifice being a cost. Escape Tunnel, Evolving Wilds and Hobbit Hole print it.
 pub const SACRIFICE_TO_FETCH_BASIC_TAPPED: AbilityDef = ability(
@@ -501,10 +510,7 @@ pub fn may_search_basic_land_to_hand(g: &mut dyn Game, player: PlayerId, source:
 /// "You may search your library for up to [`count`] basic land cards, reveal them, put them into your hand, then shuffle" (CR 701.23):
 /// `ask` first, and declining skips the search and the shuffle. Land Tax and Yavimaya Elder print it.
 pub fn may_search_basic_lands_to_hand(g: &mut dyn Game, item: &StackItem, count: u32, ask: &'static Question) -> Result<(), Suspend> {
-    if ask_may_search(g, item.controller, item.object, ask)? {
-        find_to_hand(g, item.controller, item.object, select::basic_land_cards(select::up_to(count)), true)?;
-    }
-    Ok(())
+    crate::library::may_search_to_hand(g, item, ask, select::basic_land_cards(select::up_to(count)))
 }
 
 /// "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then
@@ -514,6 +520,23 @@ pub const ENTERS_MAY_FETCH_BASIC_TO_HAND: AbilityDef = triggered(
     |g, item| may_search_basic_land_to_hand(g, item.controller, item.object),
     "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
 );
+
+const FETCH_BASIC_OR_GATE_TO_HAND: Question = Question::new(
+    "SearchLibrary",
+    "search your library for a basic land or Gate card?",
+    "Reveal it and put it into your hand, then shuffle",
+    "Search",
+    "Don't search",
+);
+
+/// "You may search your library for a basic land card or a Gate card, reveal it, put it into your hand, then shuffle" (CR 701.23) as a
+/// whole ability: asked first, and declining skips the search and the shuffle. A Gate card is any card with the subtype Gate (CR
+/// 205.3i), basic or not, "Gate" read through the words of the ability's source (CR 612.2). District Guide and Gatecreeper Vine
+/// print it.
+pub fn may_search_basic_land_or_gate_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let rule = select::cards(select::up_to(1)).with(select::basic_land_or_subtype(Subtype::Gate)).called("basic land or Gate");
+    crate::library::may_search_to_hand(g, item, &FETCH_BASIC_OR_GATE_TO_HAND, rule)
+}
 
 /// What "you may search your library for a basic Plains card, reveal it, put it into your hand, then shuffle" asks.
 const FETCH_BASIC_PLAINS_TO_HAND: Question = Question::new(

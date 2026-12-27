@@ -1,8 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::library::{ask_may_search, find_to_hand};
 use cantrip_mechanics::select::{self, Selection};
 use cantrip_mechanics::triggers::{THIS_ATTACKS, THIS_ENTERS};
-use cantrip_mechanics::{effects, targets};
+use cantrip_mechanics::{effects, library, targets};
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new("SearchLibrary", "search your library for a Bird or basic land card?", "Reveal it and put it into your hand, then shuffle", "Search", "Don't search");
@@ -13,10 +12,7 @@ const BIRD_OR_BASIC_LAND_CARD: Selection = Selection::of(select::up_to(1), &[sel
 /// "When this creature enters, you may search your library for a Bird or basic land card, reveal it, put it into your hand, then
 /// shuffle" (CR 701.23): asked first, and a declined search shuffles nothing.
 fn search_for_a_bird_or_basic_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if ask_may_search(g, item.controller, item.object, &ASK)? {
-        find_to_hand(g, item.controller, item.object, BIRD_OR_BASIC_LAND_CARD, true)?;
-    }
-    Ok(())
+    library::may_search_to_hand(g, item, &ASK, BIRD_OR_BASIC_LAND_CARD)
 }
 
 pub static CARD: CardDef = CardDef {

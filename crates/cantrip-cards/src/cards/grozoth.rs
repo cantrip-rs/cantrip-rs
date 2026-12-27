@@ -13,13 +13,8 @@ const ASK: Question = Question::new(
 /// "When this creature enters, you may search your library for any number of cards that have mana value 9, reveal them, put them
 /// into your hand, then shuffle" (CR 701.23, 202.3): asked first; declining skips the search and the shuffle.
 fn search_for_mana_value_nine(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let player = item.controller;
-    if !library::ask_may_search(g, player, item.object, &ASK)? {
-        return Ok(());
-    }
     let rule = select::cards(up_to(ANY_NUMBER)).with(select::mana_value_exactly(9));
-    library::find_to_hand(g, player, item.object, rule, true)?;
-    Ok(())
+    library::may_search_to_hand(g, item, &ASK, rule)
 }
 
 pub static CARD: CardDef = CardDef {

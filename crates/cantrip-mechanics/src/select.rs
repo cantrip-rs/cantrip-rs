@@ -155,6 +155,24 @@ pub fn one_of_each(choice: &Choice, is_a: impl Fn(ObjectId) -> bool, is_b: impl 
     Verdict { complete, addable }
 }
 
+fn one_of_each_subtype_rule<const A: u16, const B2: u16>(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let (a, b) = (crate::lands::word(q, choice.source, A), crate::lands::word(q, choice.source, B2));
+    one_of_each(choice, |card| q.chars(card).has_subtype(a), |card| q.chars(card).has_subtype(b))
+}
+
+struct OneOfEachSubtype<const A: u16, const B2: u16>;
+
+impl<const A: u16, const B2: u16> OneOfEachSubtype<A, B2> {
+    const PARTS: &'static [Part] = &[part(&(one_of_each_subtype_rule::<A, B2> as SelectFn), 0, "one of each")];
+}
+
+/// "A [subtype A] card and a [subtype B] card" (CR 205.3, 701.23b): up to one of each, as `one_of_each` takes them, each subtype
+/// read through the words of the text of the card that asks (CR 612.2). `called` names the cards ("Forest and Plains"). Krosan
+/// Verge searches for a Forest card and a Plains card, Corpse Harvester for a Zombie card and a Swamp card.
+pub const fn one_card_of_each_subtype<const A: u16, const B2: u16>(called: &'static str) -> Selection {
+    Selection::of(up_to(2), OneOfEachSubtype::<A, B2>::PARTS).called(called)
+}
+
 /// Three colors packed into a part's number, a byte each (`three_colors`).
 const fn pack_three(a: Color, b: Color, c: Color) -> u32 {
     a as u32 | (b as u32) << 8 | (c as u32) << 16
@@ -448,6 +466,20 @@ fn enchantment(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
 
 /// "An enchantment" or "an enchantment card" (CR 303). Riptide Chimera returns one, Sterling Grove searches for one.
 pub const ENCHANTMENT: Part = part(&(enchantment as SelectFn), 0, "");
+
+fn planeswalker(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    Verdict::each(choice, |card| q.chars(card).is(CardType::Planeswalker))
+}
+/// "A planeswalker" or "a planeswalker card" (CR 205.2a), as its types are where it is. Arena Rector, Call the Gatewatch and
+/// Entrust the Spark print it.
+pub const PLANESWALKER: Part = part(&(planeswalker as SelectFn), 0, "");
+
+fn colorless(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    Verdict::each(choice, |card| q.chars(card).colors.is_empty())
+}
+/// "Colorless" (CR 105.2c): a card with no color, as its colors are where it is (a card with devoid is colorless in every zone,
+/// CR 702.114a). Ugin's Labyrinth and Eye of Ugin print it.
+pub const COLORLESS: Part = part(&(colorless as SelectFn), 0, "colorless");
 
 /// "An artifact and/or creature card or permanent": one that is an artifact, a creature, or both (an artifact creature).
 /// Kayla's Reconstruction puts them onto the battlefield and Skyship Weatherlight searches for them.
@@ -1020,6 +1052,10 @@ pub const fn artifact_cards(count: Count) -> Selection {
 /// "An enchantment card", which may be left unfound (CR 701.23b): Zur the Enchanter (with mana value 3 or less) and Academy Rector
 /// search for it.
 pub const ENCHANTMENT_CARD: Selection = Selection::of(up_to(1), &[ENCHANTMENT]).called("enchantment");
+
+/// "A planeswalker card", up to one: a search may leave it unfound (CR 701.23b), and "you may sacrifice a planeswalker" be declined.
+/// Arena Rector and Call the Gatewatch search for it; Entrust the Spark sacrifices one and searches for one.
+pub const PLANESWALKER_CARD: Selection = Selection::of(up_to(1), &[PLANESWALKER]).called("planeswalker");
 
 #[cfg(test)]
 mod name_set_tests {
