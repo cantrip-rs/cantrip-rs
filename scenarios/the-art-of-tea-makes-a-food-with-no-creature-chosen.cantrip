@@ -1,0 +1,25 @@
+# The Art of Tea ({1}{G}): "Put a +1/+1 counter on up to one target creature you control. Create a Food token." With no creature
+# on the battlefield the "up to one" target is zero creatures, so the spell still resolves and the Food is made.
+
+[Bot1 Deck]
+The Art of Tea
+Mox Emerald
+Plains
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.The Art of Tea.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Food Token; Mox Emerald; Plains
+Bot1.Graveyard = The Art of Tea
