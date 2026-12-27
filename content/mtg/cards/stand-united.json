@@ -1,0 +1,6 @@
+{
+  "name": "Stand United",
+  "manaCost": "{1}{G/W}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+2 until end of turn. If it's an Ally, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)"
+}

@@ -1,0 +1,30 @@
+# Stand United costs {1}{G/W}: two mana. On turn 3 the Forest is not played and only the Plains is tapped, so one mana is short: the cast is refused and the card stays in hand.
+[Bot1 Deck]
+Plains
+Stand United
+Forest
+Island
+Island
+Island
+Island
+Island
+Island x12
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Stand United.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Hand.Count = 7
