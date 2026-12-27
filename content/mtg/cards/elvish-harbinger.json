@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Harbinger",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may search your library for an Elf card, reveal it, then shuffle and put that card on top.\n{T}: Add one mana of any color."
+}

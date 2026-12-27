@@ -1,0 +1,33 @@
+# Elvish Harbinger looks for "an Elf card", not a creature card: Elvish Promenade, a Kindred Sorcery with the subtype Elf, is one too
+# (CR 205.3m, 109.2a), and is put on top.
+
+[Bot1 Deck]
+Black Lotus
+Elvish Harbinger
+Island x5
+Island
+Island
+Elvish Promenade
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Harbinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Elvish Promenade)
+
+[Expect]
+Stack.Count = 0
+Bot1.Revealed = Elvish Promenade
+Bot1.Library.Top = Elvish Promenade
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
