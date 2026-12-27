@@ -1,0 +1,54 @@
+# Sword of Forge and Frontier: the hit exiles the top two cards, a Forest and Shock. They may be played this turn and there is
+# one more land drop, so both lands are played this turn (CR 305.2) and Shock is cast from exile.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sword of Forge and Frontier
+Memnite
+Island
+Forest
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Mons's Goblin Raiders
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sword of Forge and Frontier.Cast
+Bot1.Battlefield.Sword of Forge and Frontier.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.ProtectionFrom = Green; Red
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Island.Play
+Bot1.Exile.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Forest.Tapped = false
+Exile =

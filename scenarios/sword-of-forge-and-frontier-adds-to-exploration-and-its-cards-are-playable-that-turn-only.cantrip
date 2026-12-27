@@ -1,0 +1,58 @@
+# Sword of Forge and Frontier's additional land is one more than Exploration allows (the 2023-02-04 ruling): with
+# Exploration, cast from exile, Bot1 plays three lands and no fourth. The Shock and the Swamp exiled on turn 5 and not
+# played can't be played on turn 7.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Sword of Forge and Frontier
+Memnite
+Island
+Island
+Island
+Forest
+Exploration
+Island
+Shock
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sword of Forge and Frontier.Cast
+Bot1.Battlefield.Sword of Forge and Frontier.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Forest.Play
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+? Exile = Shock; Swamp
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Shock.Cast(Bot2)
+! Bot1.Exile.Swamp.Play
+
+[Expect]
+Exile = Shock; Swamp
+Bot2.Life = 14
