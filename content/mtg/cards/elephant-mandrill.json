@@ -1,0 +1,11 @@
+{
+  "name": "Elephant-Mandrill",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elephant Monkey",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Reach\nWhen this creature enters, each player creates a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nAt the beginning of combat on your turn, this creature gets +1/+1 until end of turn for each artifact your opponents control.",
+  "keywords": [
+    "Reach"
+  ]
+}
