@@ -1,0 +1,69 @@
+# Terra: at each of Bot1's beginnings of combat it mills two and flies until end of turn. On turn 3 it deals combat damage and Bot1
+# pays {2}; the reflexive trigger (CR 603.12) may return Hill Giant (power 3) tapped, but not Air Elemental (power 4) or Bot2's
+# Grizzly Bears. On turn 5 the payment is declined and nothing is returned.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Terra, Herald of Hope
+Island
+Island
+Island
+Hill Giant
+Island
+Island
+Grizzly Bears
+Air Elemental
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terra, Herald of Hope.Cast
+[T1 Bot1.Main2]
+? Bot1.Graveyard = Island; Hill Giant
+? Bot1.Battlefield.Terra, Herald of Hope.Keywords = Flying
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Terra, Herald of Hope.Keywords = (absent)
+? Bot1.Library.Count = 15
+[T3 Bot1.Main1]
+Bot1.Attack(Terra, Herald of Hope > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+! Bot1.Target(Bot1.Graveyard.Air Elemental)
+! Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Hill Giant)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Attack(Terra, Herald of Hope > Bot2)
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Grizzly Bears = (absent)
+Stack.Count = 0
