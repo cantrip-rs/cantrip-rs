@@ -1,0 +1,55 @@
+# Mark of Mutiny: "Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste
+# until end of turn." (CR 613.1b, 611.2a, 122.1, 702.10). It costs {2}{R}, paid here with three Mountains (CR 601.2h). Bot1 takes Bot2's
+# tapped Elves (base 1/1), puts a +1/+1 counter on it, and it attacks Bot2 for 2 (CR 302.6). The counter is not "until end of turn", so
+# the Elves is still 2/2 after control returns on turn 6 (CR 514.2).
+# A land is refused first, with the same mana in the pool that then pays for the legal cast (CR 115.1).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mark of Mutiny
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Mark of Mutiny.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Mark of Mutiny.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Mark of Mutiny
+Bot1.Battlefield = Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 18
+Bot1.Life = 20
