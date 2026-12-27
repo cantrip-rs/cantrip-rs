@@ -1,0 +1,6 @@
+{
+  "name": "Infested Fleshcutter",
+  "manaCost": "{1}{W}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +2/+0.\nWhenever equipped creature attacks, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\" (Players dealt combat damage by it also get a poison counter.)\nEquip {2}{W}"
+}
