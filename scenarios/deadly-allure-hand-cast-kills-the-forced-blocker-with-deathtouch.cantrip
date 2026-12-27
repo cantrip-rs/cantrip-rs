@@ -1,0 +1,48 @@
+# Deadly Allure: "Target creature gains deathtouch until end of turn and must be blocked this turn if able." Cast from hand on turn 3
+# for {B} (Mox Jet) on Memnite; a Mox is refused as a target. Memnite attacks, and Bot2's Phyrexian Walker must block it; Memnite's
+# deathtouch destroys the Walker, while Walker's 0 power leaves Memnite alive. Bot2 stays at 20. Declining to block is refused:
+# the attacker must be blocked if able, so Bot2 cannot take the hit.
+
+[Bot1 Deck]
+Mox Jet
+Memnite
+Deadly Allure
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Deadly Allure.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Hand.Deadly Allure.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Phyrexian Walker = (absent)
+? Bot2.Life = 20
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
