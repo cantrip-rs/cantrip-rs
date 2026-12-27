@@ -1,0 +1,50 @@
+# Enchanted Elvish Visionary attacks: Bot1 may make a copy, which draws a card as it enters, is not attacking, and is exiled at end of
+# combat. On turn 5 Bot1 declines and gets none.
+
+[Bot1 Deck]
+Gleemox x4
+Elvish Visionary
+Mirror Mockery
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Mirror Mockery.Cast(Elvish Visionary)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Elvish Visionary#2.Token = true
+? Combat.Attackers.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Elvish Visionary#2 = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Elvish Visionary#2 = (absent)
+Bot1.Hand.Count = 5
