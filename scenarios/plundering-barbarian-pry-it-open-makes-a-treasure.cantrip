@@ -1,0 +1,29 @@
+# Plundering Barbarian ({2}{R}, 2/2): on entering, "Pry It Open" makes a Treasure token (CR 700.2, 111.10a). Black Lotus pays for it on
+# turn 1. Smash the Chest has no legal target (Bot1 controls no artifact), so Pry It Open is the only mode and is chosen for Bot1 (CR 700.2):
+# the battlefield is Mountain, Barbarian and a Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Plundering Barbarian
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plundering Barbarian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Mountain; Plundering Barbarian; Treasure Token
+Bot1.Battlefield.Treasure Token.Tapped = false

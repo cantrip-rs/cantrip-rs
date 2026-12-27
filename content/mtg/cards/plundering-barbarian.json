@@ -1,0 +1,8 @@
+{
+  "name": "Plundering Barbarian",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Dwarf Barbarian",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, choose one —\n• Smash the Chest — Destroy target artifact.\n• Pry It Open — Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
