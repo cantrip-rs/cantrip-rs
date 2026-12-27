@@ -1,0 +1,55 @@
+# Unquestioned Authority ({2}{W}, Aura, "Enchant creature"; enchanted creature has protection from creatures): on turn 5 Bot1 casts the Aura
+# on Bot2's Memnite, a creature it does not control (CR 303.4a). On turn 6 the Memnite attacks, and Bot1's own Ornithopter may not block it
+# (CR 702.16f): Bot1 goes from 20 to 19.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Unquestioned Authority
+Ornithopter
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Unquestioned Authority.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Ornithopter > Memnite)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
