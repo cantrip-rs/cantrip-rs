@@ -1,0 +1,6 @@
+{
+  "name": "Claws of Wirewood",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Claws of Wirewood deals 3 damage to each creature with flying and each player.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

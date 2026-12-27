@@ -1,0 +1,30 @@
+# Claws of Wirewood cycling {2}: on turn 3 Bot1 taps its two Forests and cycles the card. Cycling is the only ability, so the
+# card goes to the graveyard and the two Forests stay in play.
+
+[Bot1 Deck]
+Forest x2
+Claws of Wirewood
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Claws of Wirewood.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Claws of Wirewood
+Bot1.Battlefield.Count = 2
