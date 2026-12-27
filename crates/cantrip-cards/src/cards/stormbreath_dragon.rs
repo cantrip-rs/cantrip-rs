@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, monstrosity, triggers};
+use cantrip_mechanics::{effects, monstrosity, protection, triggers};
 use cantrip_oracle as oracle;
 
 /// "When this creature becomes monstrous, it deals damage to each opponent equal to the number of cards in that player's hand."
@@ -23,5 +23,6 @@ pub static CARD: CardDef = CardDef {
         ability(cost("{5}{R}{R}"), monstrosity::monstrosity_of_this::<3>, MONSTROSITY),
         triggered(triggers::THIS_BECOMES_MONSTROUS, damage_each_opponent_by_their_hand, TRIGGER),
     ],
+    statics: &[protection::from::<{ Color::White as u8 }>("Protection from white")],
     ..oracle::STORMBREATH_DRAGON
 };

@@ -1,0 +1,61 @@
+# Stormbreath Dragon has protection from white (CR 702.16b, 702.16f). On turn 2 Bot2's Swords to Plowshares may not target it, though it
+# may target Memnite. On turn 3 the Dragon attacks: the white Suntail Hawk may not block it, the colorless Ornithopter may.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Stormbreath Dragon
+Mountain
+Memnite
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Suntail Hawk
+Ornithopter
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Stormbreath Dragon.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stormbreath Dragon.ProtectionFrom = White
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Stormbreath Dragon)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Stormbreath Dragon > Bot2)
+! Bot2.Block(Suntail Hawk > Stormbreath Dragon)
+Bot2.Block(Ornithopter > Stormbreath Dragon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter; Swords to Plowshares
