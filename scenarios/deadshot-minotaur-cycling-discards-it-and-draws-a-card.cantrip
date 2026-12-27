@@ -1,0 +1,26 @@
+# Deadshot Minotaur's cycling ({R/G}, discard: draw a card): Bot1 pays R/G from a floating Mox Ruby, so the Minotaur goes to the
+# graveyard and no creature enters. Bot1 draws one card, so the library shrinks by one from the draw step and one from the cycle.
+
+[Bot1 Deck]
+Mox Ruby
+Deadshot Minotaur
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadshot Minotaur.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Deadshot Minotaur
+Bot1.Battlefield.Deadshot Minotaur = (absent)
+Bot1.Library.Count = 13
