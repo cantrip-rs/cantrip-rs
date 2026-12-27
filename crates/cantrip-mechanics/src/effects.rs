@@ -79,6 +79,17 @@ pub fn counter_first_target_then_its_controller_mills<const N: u32>(g: &mut dyn 
     Ok(())
 }
 
+/// "Counter target spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard" as a spell's
+/// whole effect (CR 701.6a, 614.1a): the spell in the first target slot, countered only while it is still a legal target as this
+/// resolves (CR 608.2b). Which spells may be targeted is the card's own. Force of Negation (noncreature), Horribly Awry (creature, mana
+/// value 4 or less) and Void Shatter print it.
+pub fn counter_first_target_into_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(spell) = crate::targets::object(g, item, 0) {
+        g.counter_to(spell, CounterTo::Exile);
+    }
+    Ok(())
+}
+
 /// "Counter target spell, activated ability, or triggered ability" as a whole effect (CR 701.6, 608.2b): the object in the first
 /// target slot, countered only while it is still a legal target as this resolves. Disallow and
 /// Overcharged Amalgam print it; Consign to Memory and Louisoix's Sacrifice too, of the abilities and spells their targets allow.
