@@ -518,6 +518,18 @@ fn what_enters_face_down_is_not_ordered() {
     assert_eq!(under, [P2, P2, P3, P3]);
 }
 
+/// CR 613.7f, 613.7m: permanents turned face down at once are in turn order, whatever order they are named in, and nobody is asked
+/// where nothing could give them an ability that tells their timestamps apart.
+#[test]
+fn what_is_turned_face_down_together_is_in_turn_order() {
+    let mut g = game();
+    g.state.update_turn(|t| t.active = P2);
+    let [ones, twos, threes] = [P1, P2, P3].map(|p| put(&mut g, &BEAR, p));
+    let calf = put(&mut g, &CALF, P1);
+    let order = cantrip_api::Game::timestamp_order(&mut cx(&mut g), &[ones, twos, calf, threes], NewTimestamp::TurnedFaceDown).expect("nothing is asked");
+    assert_eq!(order, [twos, threes, ones, calf]);
+}
+
 /// CR 613.7e, 613.7m: Equipment one instruction attaches to one creature: their controller says which is attached first, and the
 /// later decides whether the creature flies. One already there receives no timestamp and is not asked about.
 #[test]

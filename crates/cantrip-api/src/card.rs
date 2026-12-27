@@ -6592,6 +6592,8 @@ pub enum NewTimestamp {
     /// They transform or convert.
     Transformed,
     TurnedFaceUp,
+    /// They are turned face down.
+    TurnedFaceDown,
 }
 
 /// How a card is put onto the battlefield face down, which says what it is while it is (CR 708.2): manifested, a 2/2

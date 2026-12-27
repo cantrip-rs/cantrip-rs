@@ -371,6 +371,12 @@ pub(crate) fn on_the_battlefield(cx: &mut Cx, objects: &[ObjectId], gaining: New
                     row.marks.face_down_as = None;
                     (true, row.attached_to)
                 }
+                // Those that can't be turned face down get no timestamp. What the others are is the same nameless creature to every
+                // player, but an ability something gives them has their timestamp (CR 613.7a).
+                NewTimestamp::TurnedFaceDown => {
+                    row.face_down = true;
+                    (crate::ops::can_be_turned_face_down(cx, id), row.attached_to)
+                }
             };
             let mut one = Receiving::of(cx, id, player, &row, host, row.face_down);
             // What an effect did to it tells it apart from another. Its keyword counters keep their own timestamps (CR 613.7c).

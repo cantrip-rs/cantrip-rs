@@ -1605,7 +1605,8 @@ fn put_all_onto_battlefield_face_down_as(cx: &mut Cx, under: &[(ObjectId, Player
 
 /// Turns `ids` face down together (CR 708.2a): each stays the permanent it was, with its counters, what is attached to it and its
 /// controller, and is while face down what the effect says it is - `values`, a definition that is `CardDef::face_down` - its copiable
-/// values, in layer 1b over its copy effects (CR 613.2b, 708.10). Each has a new timestamp (CR 613.7f). Nothing happens to one that
+/// values, in layer 1b over its copy effects (CR 613.2b, 708.10). Each has a new timestamp (CR 613.7f), in the
+/// order given (CR 613.7m, `Game::timestamp_order`). Nothing happens to one that
 /// is face down already, whose characteristics stay as they are (CR 708.2b), nor to one that can't be turned face down
 /// (`can_be_turned_face_down`). Nothing triggers on it, so no event tells of it, as of a door's locking. Those that were turned.
 pub fn turn_face_down(cx: &mut Cx, ids: &[ObjectId], values: CardId) -> Vec<ObjectId> {
@@ -1657,7 +1658,7 @@ fn face_down_words(cx: &Cx, values: CardId) -> Words {
 
 /// Whether an effect can turn the object face down: a face-up permanent, but no double-faced one (CR 712.13), no meld card (CR
 /// 713.7) and no merged permanent that contains a double-faced component (CR 731.2j) or is a melded pair.
-fn can_be_turned_face_down(cx: &Cx, id: ObjectId) -> bool {
+pub(crate) fn can_be_turned_face_down(cx: &Cx, id: ObjectId) -> bool {
     let s = cx.s();
     if !live(s, id) {
         return false;

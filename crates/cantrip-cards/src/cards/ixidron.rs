@@ -4,10 +4,12 @@ use cantrip_oracle as oracle;
 
 /// "As this creature enters, turn all other nontoken creatures face down. (They're 2/2 creatures.)" (CR 614.1c, 708.2a): before Ixidron
 /// is on the battlefield, so an ability of theirs doesn't see it enter; a creature entering together with it is not there yet (the
-/// ruling). One that is face down already, or double-faced, stays as it is (CR 708.2b, 712.13).
+/// ruling). One that is face down already, or double-faced, stays as it is (CR 708.2b, 712.13). The others' new
+/// timestamps are in turn order, and in each controller's order (CR 613.7m).
 fn turn_the_others_face_down(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     let others: Vec<ObjectId> =
         effects::creatures_on_the_battlefield(g).into_iter().filter(|&id| id != entering.object && !g.obj(id).token).collect();
+    let others = g.timestamp_order(&others, NewTimestamp::TurnedFaceDown)?;
     let bare = g.card_id(&intrinsic::MORPHED);
     g.turn_face_down(&others, bare);
     Ok(())
