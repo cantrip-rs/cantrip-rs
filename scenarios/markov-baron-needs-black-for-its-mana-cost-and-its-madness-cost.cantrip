@@ -1,0 +1,48 @@
+# Both of Markov Baron's costs, {2}{B}, keep their {B} under convoke (CR 702.51a, 702.35a): with three colorless creatures
+# and a Mox Pearl's {W} the printed cast is short, and so is the madness cast after Patchwork Gnomes' "Discard a card:" cost
+# discards the Baron. Cancelled, the card is put into the graveyard (CR 702.35a). The paid madness cast is
+# markov-baron-madness-on-an-opponents-turn-is-paid-by-convoke.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Patchwork Gnomes
+Memnite
+Memnite
+Markov Baron
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Patchwork Gnomes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Markov Baron.Cast(Mana: short)
+Bot1.Battlefield.Patchwork Gnomes.Activate
+Bot1.Choose(Markov Baron)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+
+[Expect]
+Bot1.Graveyard = Markov Baron; Black Lotus
+Bot1.Battlefield = Memnite; Memnite; Mox Pearl; Patchwork Gnomes
+Exile.Count = 0

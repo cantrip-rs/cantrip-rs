@@ -1,0 +1,66 @@
+# Markov Baron's madness {2}{B} paid by convoke in the opponent's turn (CR 702.35a, 702.51a; the rulings: madness ignores the
+# timing of the card type, convoke works with an alternative cost, creatures not controlled since the turn began convoke, a
+# multicolored creature pays one of its colors). In Bot2's first upkeep Bot1 discards the Baron to Patchwork Gnomes'
+# "Discard a card:" cost; the Baron is cast and resolves while the ability it paid for still waits (the ruling).
+# Legion Lieutenant (white and black) is the only black creature, so it pays the {B}; Memnite and the Gnomes pay {2}. Each of
+# the Baron and the Lieutenant is a Vampire the other pumps: 3/3, not 4/4 (neither pumps itself).
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Black Lotus
+Legion Lieutenant
+Patchwork Gnomes
+Memnite
+Markov Baron
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Legion Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Patchwork Gnomes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Patchwork Gnomes.Activate
+? Turn = 2
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept(Convoke: Legion Lieutenant, Memnite, Patchwork Gnomes)
+Bot1.Pass
+? Turn = 2
+? Stack.Count = 1
+? Bot1.Battlefield.Markov Baron.Power = 3
+? Bot1.Battlefield.Legion Lieutenant.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Patchwork Gnomes.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Markov Baron.Power = 3
+Bot1.Battlefield.Markov Baron.Toughness = 3
+Bot1.Battlefield.Legion Lieutenant.Power = 3
+Bot1.Battlefield.Legion Lieutenant.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Patchwork Gnomes.Power = 2
+Exile.Count = 0

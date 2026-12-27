@@ -1,0 +1,12 @@
+{
+  "name": "Markov Baron",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Noble",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nLifelink\nOther Vampires you control get +1/+1.\nMadness {2}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+  "keywords": [
+    "Lifelink"
+  ],
+  "convoke": true
+}
