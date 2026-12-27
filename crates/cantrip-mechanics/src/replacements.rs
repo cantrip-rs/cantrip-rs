@@ -97,12 +97,29 @@ pub fn artifact_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Artifact))
 }
 
+/// "If you would create one or more [subtype] tokens" (CR 111.2, 614.1a): tokens under your control that would have `subtype`, an artifact
+/// type, as created - a copy that has it counts (CR 707.2). For Food, Bilbo, Fellow Conspirator; for Treasures, the condition below.
+pub fn subtype_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal, subtype: Subtype) -> bool {
+    tokens_under_your_control(q, asker, proposal)
+        && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).has_subtype(subtype))
+}
+
 /// "If you would create one or more Treasure tokens" (CR 111.2, 614.1a): the player who creates a token is its controller, so
 /// whose they would be, and what they would be as created - a copy that is a Treasure counts (CR 707.2). The condition of Xorn
 /// and Jolene, the Plunder Queen, with `plus_a_treasure`. `tokens_under_your_control`, narrowed to Treasures.
 pub fn treasure_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
-    tokens_under_your_control(q, asker, proposal)
-        && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).has_subtype(Subtype::Treasure))
+    subtype_tokens_under_your_control(q, asker, proposal, Subtype::Treasure)
+}
+
+/// "... instead create that many Clue tokens" (CR 614.1a) as a replacement's `apply`: the tokens asked for are never created (CR 614.6);
+/// a predefined Clue (CR 111.10f) is in place of each, under the words of the source's text (CR 612.4). What else the instruction says of
+/// the tokens (tapped, attacking) still applies. It is not investigating (CR 701.16a). Academy Manufactor and Flitwing, Lyev Detective
+/// print it; each lists `tokens::CLUE` in its `EXTRA`.
+pub fn clues_instead(q: &dyn Query, me: &Asker, p: &mut Proposal) {
+    if let Proposal::TokenCreation(t) = p {
+        t.token = q.card_id(&crate::tokens::CLUE);
+        t.copy = q.token_copy(t.token, me.source);
+    }
 }
 
 /// "... instead create those tokens plus an additional Treasure token" (CR 614.1a): one Treasure (CR 111.10a) more in the same

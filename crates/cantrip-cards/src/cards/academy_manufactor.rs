@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::{plus_that_many, tokens_under_your_control};
+use cantrip_mechanics::replacements::{clues_instead, plus_that_many, tokens_under_your_control};
 use cantrip_mechanics::tokens;
 use cantrip_oracle as oracle;
 
@@ -12,17 +12,6 @@ fn you_would_create_a_clue_food_or_treasure(q: &dyn Query, me: &Asker, p: &Propo
             let chars = q.token_chars(t.token, t.copy);
             [Subtype::Clue, Subtype::Food, Subtype::Treasure].into_iter().any(|kind| chars.has_subtype(kind))
         })
-}
-
-/// "... instead create one of each" (CR 614.1a): the tokens asked for are never created (CR 614.6) - a predefined Clue
-/// (CR 111.10f) is created in place of each, whatever it would have been: a Treasure, a Food, a token copy of a Food Clue
-/// (Candy Trail) with its own abilities. It is the token under Manufactor's words (CR 612.4). What else the instruction
-/// says of the tokens (tapped, attacking) still applies, as it does to the tokens made for them below.
-fn a_clue_instead(q: &dyn Query, me: &Asker, p: &mut Proposal) {
-    if let Proposal::TokenCreation(t) = p {
-        t.token = q.card_id(&tokens::CLUE);
-        t.copy = q.token_copy(t.token, me.source);
-    }
 }
 
 /// "... one of each": with each Clue, a predefined Food and a predefined Treasure (CR 111.10b, 111.10a) in the same event
@@ -40,7 +29,8 @@ pub static CARD: CardDef = CardDef {
         ..replacement(
             ReplacementKind::TokenCreation,
             you_would_create_a_clue_food_or_treasure,
-            a_clue_instead,
+            // "... instead create one of each": a Clue in place of each, whatever it would have been, a token copy of a Food Clue too.
+            clues_instead,
             "creates one Clue, Food and Treasure token each instead",
         )
     }],
