@@ -1,0 +1,6 @@
+{
+  "name": "Thunderherd Migration",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, reveal a Dinosaur card from your hand or pay {1}.\nSearch your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+}
