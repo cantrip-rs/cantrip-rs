@@ -1,0 +1,6 @@
+{
+  "name": "Stone Idol Generator",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "Whenever a creature you control attacks, you get {E} (an energy counter).\n{T}, Pay six {E}: Create a 6/12 colorless Construct artifact creature token with trample. Activate only as a sorcery."
+}
