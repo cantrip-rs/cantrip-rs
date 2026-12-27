@@ -1,0 +1,35 @@
+# Ant-Man (1/2 printed, {1}{U}{R}) can't be blocked by creatures with greater power (CR 509.1b). Bot2's Memnite has 1 power, equal to
+# Ant-Man's, so it is a legal blocker, and Bot2 blocks with it. Ant-Man deals its combat damage to Memnite, not to Bot2: Bot2 stays at
+# 20, Memnite dies, and no Treasure is made.
+
+[Bot1 Deck]
+Black Lotus x3
+Ant-Man, Elusive Avenger
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ant-Man, Elusive Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ant-Man, Elusive Avenger > Bot2)
+Bot2.Block(Memnite > Bot1.Battlefield.Ant-Man, Elusive Avenger)
+[T3 Bot1.CombatDamage]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Treasure Token = (absent)

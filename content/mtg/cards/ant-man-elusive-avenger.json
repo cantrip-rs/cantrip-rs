@@ -1,0 +1,8 @@
+{
+  "name": "Ant-Man, Elusive Avenger",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Rogue Hero",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Ant-Man can't be blocked by creatures with greater power.\nWhenever Ant-Man deals combat damage to a player, create that many Treasure tokens."
+}
