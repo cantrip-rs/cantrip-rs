@@ -1,0 +1,19 @@
+# Street Wraith's cycling costs 2 life and no mana (CR 702.29a): Bot1 pays 2 (20 to 18), discards the Wraith, and draws the top
+# card, a Plains, so the hand stays at seven cards.
+
+[Bot1 Deck]
+Street Wraith
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Street Wraith
+Bot1.Hand.Count = 7
