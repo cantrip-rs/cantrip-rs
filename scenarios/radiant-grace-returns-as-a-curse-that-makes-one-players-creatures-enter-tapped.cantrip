@@ -1,0 +1,93 @@
+# Radiant Grace gives Memnite +1/+0 and vigilance. When Memnite dies the Aura returns as Radiant Restraints attached
+# to the opponent Bot1 targets, not to Bot1. Then Bot2's creatures enter tapped, a token too, but not Bot2's
+# artifacts, nor the creatures of Bot1 and Bot3 (CR 614.1d).
+
+[Bot1 Deck]
+Mox Pearl
+Radiant Grace
+Memnite
+Ornithopter
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Memnite
+Black Lotus
+Dragon Fodder
+Island
+Island x12
+
+[Bot3 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Grace.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Radiant Restraints.AttachedTo = Bot2
+? Bot1.Battlefield.Radiant Restraints.Transformed = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Black Lotus.Tapped = false
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token#1.Tapped = true
+? Bot2.Battlefield.Goblin Token#2.Tapped = true
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Memnite.Tapped = false
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = false
