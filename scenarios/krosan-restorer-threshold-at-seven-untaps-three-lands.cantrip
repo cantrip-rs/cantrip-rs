@@ -1,0 +1,70 @@
+# Krosan Restorer at seven cards in Bot1's graveyard: "Threshold — {T}: Untap up to three target lands." Bot1 casts the Restorer on turn 1
+# with one Black Lotus, sacrificing four more that turn; it keeps the sixth Lotus on turn 3 and, on turn 5, casts the seventh and sacrifices
+# two, so seven cards are in the graveyard before the ability is activated (threshold is checked on activation, CR 602.5). Bot2 plays Forests
+# on turns 2 and 4 and taps both on turn 4 (they stay tapped through turn 5); Bot1 taps its own Forest on turn 5. Those three tapped lands are
+# the targets, and the threshold ability untaps all three.
+
+[Bot1 Deck]
+Krosan Restorer
+Black Lotus x5
+Forest
+Black Lotus x2
+Forest x13
+
+[Bot2 Deck]
+Forest x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Krosan Restorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Graveyard.Count = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Forest.Activate
+? Bot2.Battlefield.Forest#1.Tapped = true
+? Bot2.Battlefield.Forest#2.Tapped = true
+? Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Krosan Restorer.Activate(Ability: Threshold)
+Bot1.Target(Bot2.Battlefield.Forest#1; Bot2.Battlefield.Forest#2; Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Krosan Restorer.Tapped = true
+Bot2.Battlefield.Forest#1.Tapped = false
+Bot2.Battlefield.Forest#2.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Graveyard.Count = 7
