@@ -1,0 +1,48 @@
+# Citizen's Crowbar, Equip {2}: cast on turn one with both moxes, leaving one Plains untapped, so the equip onto the Ornithopter is
+# refused one mana short (CR 702.6a, 601.2h). On turn three both moxes are untapped and the equip makes the Ornithopter 1/3 flying
+# with the Crowbar; the Citizen token is 1/1 again and no longer attached.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Citizen's Crowbar
+Ornithopter
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Citizen's Crowbar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Citizen's Crowbar.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Citizen's Crowbar.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Citizen's Crowbar.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Citizen Token.Power = 1
+Bot1.Battlefield.Citizen Token.Toughness = 1
