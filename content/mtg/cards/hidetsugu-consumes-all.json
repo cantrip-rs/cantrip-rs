@@ -1,0 +1,20 @@
+{
+  "name": "Hidetsugu Consumes All",
+  "manaCost": "{1}{B}{R}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI — Destroy each nonland permanent with mana value 1 or less.\nII — Exile all graveyards.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+  "backFace": {
+    "name": "Vessel of the All-Consuming",
+    "colorIndicator": [
+      "Black",
+      "Red"
+    ],
+    "type": "Enchantment Creature — Ogre Shaman",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Trample\nWhenever this creature deals damage, put a +1/+1 counter on it.\nWhenever this creature deals damage to a player, if it has dealt 10 or more damage to that player this turn, they lose the game.",
+    "keywords": [
+      "Trample"
+    ]
+  }
+}

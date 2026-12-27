@@ -1,0 +1,80 @@
+# What is short of "10 or more damage to that player this turn": on turn 7 the Vessel, 13/13 for the turn, tramples
+# over a Wall of Omens for 9 (4 to the Wall) while Hill Giant deals 3 more to Bot2; on turn 9 the Vessel deals 4, 13
+# over two turns. Bot2 is still in the game. Damage to a creature and a player at once puts one +1/+1 counter on it,
+# not two.
+
+[Life]
+Bot2: 40
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Hidetsugu Consumes All
+Black Lotus
+Hill Giant
+Black Lotus
+Titanic Growth
+Mountain
+Giant Growth
+Giant Growth
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Wall of Omens
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hidetsugu Consumes All.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hill Giant.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wall of Omens.Cast
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Titanic Growth.Cast(Vessel of the All-Consuming)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Growth.Cast(Vessel of the All-Consuming)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Growth.Cast(Vessel of the All-Consuming)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Vessel of the All-Consuming; Hill Giant)
+Bot2.Block(Wall of Omens > Vessel of the All-Consuming)
+Bot1.AssignDamage(Vessel of the All-Consuming > Wall of Omens: 4; Vessel of the All-Consuming > Bot2: 9)
+[T7 Bot1.Main2]
+? Bot2.Life = 28
+? Bot2.Battlefield.Count = 0
+? Bot1.Battlefield.Vessel of the All-Consuming.Counters.PlusOnePlusOne = 1
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Vessel of the All-Consuming)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 24
+Bot2.LostTo = (absent)
+Result = InProgress
+Bot1.Battlefield.Vessel of the All-Consuming.Counters.PlusOnePlusOne = 2
