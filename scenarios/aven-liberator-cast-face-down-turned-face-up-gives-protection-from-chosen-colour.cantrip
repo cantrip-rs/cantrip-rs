@@ -1,0 +1,48 @@
+# Aven Liberator (Morph {3}{W}, CR 702.37a): Black Lotus pays {3} for the face-down 2/2 on turn 1. On turn 3 four moxen pay {3}{W}
+# (Mox Pearl pays the W). The "turned face up" trigger (CR 702.37e) names black as the chosen colour and gives Aven Liberator
+# protection from it (CR 702.16a). Printed 2/3.
+
+[Bot1 Deck]
+Black Lotus
+Aven Liberator
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Liberator.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aven Liberator.Power = 2
+Bot1.Battlefield.Aven Liberator.Toughness = 3
