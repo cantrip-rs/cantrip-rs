@@ -1268,6 +1268,16 @@ pub fn counter_unless_pays_x(g: &mut dyn Game, item: &StackItem, slot: usize, x:
     Ok(Some((spell, paid)))
 }
 
+/// "Counter target spell unless its controller pays {1} for each card in your graveyard" (CR 118.12a): the cards are counted as the
+/// spell resolves, while it is still on the stack and not yet in the graveyard (CR 608.2n), so it is not counted. The cost is that
+/// much generic mana, no {X}, and is asked even when it is {0} (CR 118.5). Nothing happens if the target is no longer legal
+/// (CR 608.2b). Circular Logic and Countervailing Winds print it.
+pub fn counter_unless_pays_per_card_in_your_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards = g.state().graveyard_cards(item.controller).count() as u32;
+    counter_unless_pays(g, item, 0, generic(cards))?;
+    Ok(())
+}
+
 /// What "counter target spell unless its controller pays [cost]. If that spell is countered this way, exile it instead"
 /// asks the payer (CR 118.12a) of a spell that can be countered: the refusal says where the spell goes. Asked through
 /// `counter_unless_wording`, which words it otherwise for a spell that can't be countered or has left the stack.
