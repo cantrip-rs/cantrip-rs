@@ -1,0 +1,8 @@
+{
+  "name": "Reaver Drone",
+  "manaCost": "{B}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\nAt the beginning of your upkeep, you lose 1 life unless you control another colorless creature."
+}

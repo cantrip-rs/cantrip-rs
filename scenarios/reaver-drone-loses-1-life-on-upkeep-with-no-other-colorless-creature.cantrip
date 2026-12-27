@@ -1,0 +1,33 @@
+# Reaver Drone (2/1 devoid, {B}): "At the beginning of your upkeep, you lose 1 life unless you control another colorless creature"
+# (CR 603.2, 119.3). Bot1 casts the Drone on turn 1 with Mox Jet and has no other creature. On turn 3 the upkeep trigger
+# resolves: Bot1 goes from 20 to 19. The Drone is colorless but is not counted as "another".
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Reaver Drone
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reaver Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19

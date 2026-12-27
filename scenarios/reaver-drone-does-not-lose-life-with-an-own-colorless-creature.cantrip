@@ -1,0 +1,38 @@
+# Reaver Drone's upkeep trigger: Bot1 controls another colorless creature (Ornithopter, {0}), so on turn 3 the trigger resolves
+# without life loss. Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Ornithopter
+Reaver Drone
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Hand.Reaver Drone.Colors =
+Bot1.Hand.Reaver Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+
+[Expect]
+Bot1.Life = 20
