@@ -1,0 +1,8 @@
+{
+  "name": "Slaughter Drone",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\n{C}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it. {C} represents colorless mana.)"
+}

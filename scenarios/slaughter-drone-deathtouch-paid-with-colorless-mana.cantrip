@@ -1,0 +1,36 @@
+# Slaughter Drone (2/2, devoid, {1}{B}) has "{C}: This creature gains deathtouch until end of turn." Bot1 casts it on turn 1 (Mox Jet and a
+# Swamp), then on turn 3 plays Wastes, the colorless land, and pays {C} with it: the Drone gains deathtouch (CR 702.2).
+
+[Bot1 Deck]
+Mox Jet
+Slaughter Drone
+Wastes
+Swamp x16
+
+[Bot2 Deck]
+Swamp x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Hand.Slaughter Drone.Colors =
+Bot1.Hand.Slaughter Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Slaughter Drone.Activate
+Bot1.Battlefield.Wastes.Activate
+
+
+[Expect]
+Bot1.Battlefield.Slaughter Drone.Keywords = Deathtouch
