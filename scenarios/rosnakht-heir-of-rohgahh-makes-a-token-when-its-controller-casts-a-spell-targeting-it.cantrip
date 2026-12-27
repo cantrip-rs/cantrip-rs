@@ -1,0 +1,40 @@
+# Rosnakht, Heir of Rohgahh, heroic: a spell you control that targets it makes a 0/1 red Kobolds of Kher Keep token (CR 603.2). Brute Force on the 0/1 Rosnakht:
+# it becomes 3/4 and the token joins the battlefield.
+
+[Bot1 Deck]
+Rosnakht, Heir of Rohgahh
+Mox Ruby
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rosnakht, Heir of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Rosnakht, Heir of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rosnakht, Heir of Rohgahh.Power = 3
+Bot1.Battlefield.Rosnakht, Heir of Rohgahh.Toughness = 4
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Kobolds of Kher Keep.Colors = Red
+Bot1.Battlefield.Kobolds of Kher Keep.Types = Creature
+Bot1.Battlefield.Kobolds of Kher Keep.Subtypes = Kobold
+Bot1.Battlefield.Kobolds of Kher Keep.Power = 0
+Bot1.Battlefield.Kobolds of Kher Keep.Toughness = 1
+Bot1.Battlefield.Kobolds of Kher Keep.Tapped = false
