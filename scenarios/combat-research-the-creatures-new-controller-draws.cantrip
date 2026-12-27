@@ -1,0 +1,47 @@
+# The draw ability is the creature's (the 2022-09-09 ruling): Bot2 takes Bot1's Grizzly Bears with Act of Treason and
+# attacks, and Bot2 draws. The Bears are not legendary: 2/2 and no ward.
+
+[Bot1 Deck]
+Combat Research
+Grizzly Bears
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Act of Treason
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Combat Research.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 6
+Bot2.Attack(Grizzly Bears > Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Hand.Count = 7
+Bot1.Hand.Count = 2
