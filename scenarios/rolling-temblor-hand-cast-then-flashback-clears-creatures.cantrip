@@ -1,0 +1,71 @@
+# Rolling Temblor is refused on turn 5 with two lands for {2}{R}. On turn 5 Mountain, Mountain and Island pay it exactly and
+# deal 2 to each creature without flying, so Bot1's Memnite and Bot2's Memnite both die. On turn 11 the flashback {4}{R}{R} is
+# refused with five lands and then paid exactly with six, killing Bot1's second Memnite. Rolling Temblor is then exiled (CR
+# 702.34a).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Island
+Rolling Temblor
+Memnite
+Mountain
+Island
+Island
+Memnite
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Rolling Temblor.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rolling Temblor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+! Bot1.Graveyard.Rolling Temblor.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Rolling Temblor.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T11 Bot1.Main2]
+! Bot1.Exile.Rolling Temblor.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Rolling Temblor
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Life = 20
