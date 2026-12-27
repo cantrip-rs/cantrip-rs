@@ -1,0 +1,47 @@
+# Break the Ice ({B}{B}, paid exactly by a Swamp and Mox Jet) targets a land that is snow or could produce {C}. Bot2's Island is neither,
+# and Bot2's Sol Ring makes {C}{C} but is no land: both are refused. Bot2's Snow-Covered Island is snow, and it is destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Break the Ice
+Plains x20
+
+[Bot2 Deck]
+Island
+Snow-Covered Island
+Mox Pearl
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Break the Ice.Cast(Bot2.Battlefield.Island)
+! Bot1.Hand.Break the Ice.Cast(Sol Ring)
+Bot1.Hand.Break the Ice.Cast(Snow-Covered Island)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island; Mox Pearl; Sol Ring
+Bot2.Graveyard = Snow-Covered Island
+Bot1.Battlefield = Swamp; Mox Jet
+Bot1.Graveyard = Break the Ice

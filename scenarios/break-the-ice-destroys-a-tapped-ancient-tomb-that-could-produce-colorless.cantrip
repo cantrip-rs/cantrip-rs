@@ -1,0 +1,38 @@
+# A land that could produce {C} is a target though it is tapped and makes none now (CR 106.7): Bot2's Ancient Tomb, tapped on its turn 2
+# for 2 damage to Bot2, is destroyed on Bot2's own turn, with no mana left to it. Bot1's Swamp, which makes only {B}, is refused.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Break the Ice
+Plains x20
+
+[Bot2 Deck]
+Ancient Tomb
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ancient Tomb.Play
+Bot2.Battlefield.Ancient Tomb.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Ancient Tomb.Tapped = true
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Break the Ice.Cast(Bot1.Battlefield.Swamp)
+Bot1.Hand.Break the Ice.Cast(Ancient Tomb)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield =
+Bot2.Graveyard = Ancient Tomb
+Bot2.Life = 18
+Bot1.Battlefield = Swamp; Mox Jet
