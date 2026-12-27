@@ -1,0 +1,31 @@
+# Grim Bounty ({2}{B}{B}, sorcery): "Destroy target creature or planeswalker. Create a Treasure token." Bot2's Memnite dies and
+# Bot1 makes one untapped Treasure (CR 111.10a); the Treasure is Bot1's, not Bot2's. Black Lotus pays BBB, one Swamp the rest.
+
+[Bot1 Deck]
+Black Lotus
+Grim Bounty
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Grim Bounty.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Treasure Token = (absent)
+Bot1.Graveyard = Grim Bounty; Black Lotus
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Count = 3
