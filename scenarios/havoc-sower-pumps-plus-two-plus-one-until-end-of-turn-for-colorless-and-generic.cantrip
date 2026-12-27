@@ -1,0 +1,52 @@
+# Havoc Sower ({3}{B}, devoid CR 702.114a): "{1}{C}: This creature gets +2/+1 until end of turn." (CR 611.2a). Bot1 pays the {C} with Wastes and
+# the {1} with Mox Pearl on T5, so Power 3 becomes 5 and Toughness 3 becomes 4 until the cleanup step; on Bot2's T6 it is back to 3/3.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Havoc Sower
+Wastes
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Havoc Sower.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Havoc Sower.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Havoc Sower.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Havoc Sower.Power = 5
+? Bot1.Battlefield.Havoc Sower.Toughness = 4
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Havoc Sower.Power = 3
+? Bot1.Battlefield.Havoc Sower.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Havoc Sower.Power = 3
+Bot1.Battlefield.Havoc Sower.Toughness = 3
+Bot1.Battlefield.Havoc Sower.Colors = (absent)

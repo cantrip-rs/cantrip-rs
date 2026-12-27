@@ -1,0 +1,39 @@
+# Havoc Sower's pump costs {1}{C} (CR 117.1, 118.3): on T3 Bot1 has only Wastes left after casting the creature, one colorless mana, so the
+# two-mana pump is refused and the creature stays 3/3.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Havoc Sower
+Wastes
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Havoc Sower.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Havoc Sower.Activate(Mana: short)
+? Bot1.Battlefield.Havoc Sower.Power = 3
+
+[Expect]
+Bot1.Battlefield.Havoc Sower.Power = 3
+Bot1.Battlefield.Havoc Sower.Toughness = 3
