@@ -1,0 +1,63 @@
+# Temporary Insanity: "Untap target creature with power less than the number of cards in your graveyard and gain control of it" is done
+# in that order (CR 608.2c). With two Black Lotuses in Bot1's graveyard the Pilferer's power 2 is not less than 2 and it is refused,
+# with six mana in the pool; the third Lotus makes it legal, while a land is refused still (CR 115.1). Bot2's tapped Ghostly Pilferer
+# ("Whenever this creature becomes untapped, you may pay {2}. If you do, draw a card") is untapped while Bot2 still controls it, so
+# the trigger is Bot2's (CR 603.3a), who pays {2} and draws, though Bot1 controls the Pilferer by then.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Temporary Insanity
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ghostly Pilferer
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ghostly Pilferer.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ghostly Pilferer > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ghostly Pilferer.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Temporary Insanity.Cast(Bot2.Battlefield.Ghostly Pilferer)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Temporary Insanity.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Temporary Insanity.Cast(Bot2.Battlefield.Ghostly Pilferer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghostly Pilferer.Tapped = false
+? Bot1.Battlefield.Ghostly Pilferer.Keywords = Haste
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.PayCost
+? Bot2.Hand.Count = 4
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ghostly Pilferer.Keywords = (absent)

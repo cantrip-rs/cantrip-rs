@@ -1,0 +1,60 @@
+# Temporary Insanity: "Untap target creature with power less than the number of cards in your graveyard and gain control of it until
+# end of turn. That creature gains haste until end of turn." (CR 115.1, 608.2b, 613.1b, 611.2a, 702.10). Bot1 casts Ancestors' Aid
+# on Bot2's Llanowar Elves on turns 3 and 5, so two cards are in its graveyard on turn 7. Elves has power 1 (the Aids' +2/+0 ended
+# at cleanup), so 1 is less than 2 and Bot1 takes the Elves for the turn, untapped with haste, and attacks for 1.
+
+[Bot1 Deck]
+Mountain x4
+Ancestors' Aid
+Ancestors' Aid
+Temporary Insanity
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Temporary Insanity.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T7 Bot1.CombatDamage]
+? Bot1.Graveyard = Temporary Insanity; Ancestors' Aid; Ancestors' Aid
+? Bot2.Life = 19
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Temporary Insanity; Ancestors' Aid; Ancestors' Aid
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Treasure Token; Treasure Token
+Bot2.Battlefield = Llanowar Elves; Forest
+Bot2.Life = 19
+Bot1.Life = 20
