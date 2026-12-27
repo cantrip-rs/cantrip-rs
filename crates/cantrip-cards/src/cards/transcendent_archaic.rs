@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{discard_chosen, effects, sunburst};
+use cantrip_mechanics::{discard_chosen, effects, history, sunburst};
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new(
@@ -21,8 +21,7 @@ fn draw_then_discard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     }
     let before = g.history().head() as usize;
     g.draw(item.controller, sunburst::colors_spent(g, item.object) as u32);
-    let drew = g.history().all()[before..].iter().any(|r| matches!(r.event, Event::Drew { player, .. } if player == item.controller));
-    if drew {
+    if history::drew_since(g.history(), item.controller, before) {
         discard_chosen(g, item.controller, item.object, 2)?;
     }
     Ok(())

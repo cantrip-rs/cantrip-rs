@@ -1128,6 +1128,15 @@ pub fn players_dealt_damage_by(history: History, source: ObjectId, since: usize)
     dealt
 }
 
+/// "Who drew a card this way": whether `player` drew a card (CR 121.1) in the records from index `since` on
+/// (`history().head()` noted before the draws), asked of what was drawn and never of who was told or chose to draw. A draw that
+/// was replaced by something else drew no card (CR 614.6), nor did one from an empty library (CR 121.4) or one a player couldn't
+/// make (CR 101.2); a card drawn because of a replacement effect, another player's card too (Notion Thief), was drawn this way,
+/// and several cards make the player one who drew. Cut a Deal, Kwain, Itinerant Meddler and Transcendent Archaic print it.
+pub fn drew_since(history: History, player: PlayerId, since: usize) -> bool {
+    history.all()[since..].iter().any(|r| matches!(r.event, Event::Drew { player: p, .. } if p == player))
+}
+
 /// "If you cast this spell during your main phase" (CR 505.1, 601.2i): a `CardDef::cast_fact`, 1 if the spell's caster was
 /// the active player in a precombat or postcombat main phase as it became cast, else 0. Read with
 /// `you_cast_it_and_the_fact_held`, which also asks that "you" cast it. Tail Swipe, Return to Dust and Unbreakable Formation

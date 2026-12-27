@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, players};
+use cantrip_mechanics::{effects, history, players};
 use cantrip_oracle as oracle;
 
 const MAY_DRAW: Question = Question::new("DrawCard", "draw a card?", "If you draw a card this way, you gain 1 life", "Draw a card", "Don't draw");
@@ -30,7 +30,7 @@ fn each_player_may_draw_then_those_who_drew_gain_life(g: &mut dyn Game, item: &S
     g.end_sentence();
     let gains: Vec<Together> = everyone
         .into_iter()
-        .filter(|&player| g.history().all()[before..].iter().any(|r| matches!(r.event, Event::Drew { player: p, .. } if p == player)))
+        .filter(|&player| history::drew_since(g.history(), player, before))
         .map(|player| Together::Life { player, amount: 1 })
         .collect();
     g.together(&gains);
