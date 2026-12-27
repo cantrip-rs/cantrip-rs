@@ -1,0 +1,50 @@
+# Increasing Confusion {X}{U} with X = 2, three mana, mills two of Bot2's cards (CR 701.17a). Its flashback {X}{U} chooses its
+# own X (CR 107.3a, 702.34a): X = 5 takes all six and mills ten, twice X, and the card is exiled.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Increasing Confusion
+Island x40
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Increasing Confusion.Cast(Bot2; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+? Bot1.Graveyard = Increasing Confusion
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Graveyard.Increasing Confusion.Cast(Bot2; X: 5; Ability: Flashback)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 12
+Bot2.Library.Count = 20
+Bot1.Graveyard =
+Exile = Increasing Confusion
