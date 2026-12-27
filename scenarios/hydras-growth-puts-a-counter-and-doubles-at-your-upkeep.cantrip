@@ -1,0 +1,37 @@
+# Hydra's Growth on Bot2's Memnite: a +1/+1 counter as it enters, doubled at each upkeep of the Aura's controller, Bot1,
+# and at none of the creature's controller, Bot2: 1, still 1 on turn 4, 2 on turn 5, still 2 on turn 6, 4 on turn 7.
+
+[Bot1 Deck]
+Hydra's Growth
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hydra's Growth.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 4
+Bot2.Battlefield.Memnite.Power = 5
