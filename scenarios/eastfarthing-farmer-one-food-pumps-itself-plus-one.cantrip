@@ -1,0 +1,34 @@
+# Eastfarthing Farmer enters and creates one Food (CR 603.2); its reflexive "When you do" trigger then targets a creature you
+# control, Farmer itself, which gets +1/+1 for the one Food Bot1 controls (CR 603.12, 611.2a). Farmer is 2/3, so it becomes 3/4.
+
+[Bot1 Deck]
+Plains
+Island
+Island
+Eastfarthing Farmer
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Eastfarthing Farmer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Eastfarthing Farmer.Power = 3
+Bot1.Battlefield.Eastfarthing Farmer.Toughness = 4
+Bot1.Battlefield.Food Token.Types = Artifact
