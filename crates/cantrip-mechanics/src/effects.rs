@@ -1316,6 +1316,29 @@ fn of_subtype_you_control_gain_until_end_of_turn_but(g: &mut dyn Game, item: &St
     });
 }
 
+/// "[Subtype] creatures get +`P`/+`T` and gain [keywords] until end of turn", for every creature of the subtype on the battlefield
+/// as it resolves, whoever controls it (CR 611.2c): the creatures are chosen once, in one instruction, so no creature that enters
+/// later is affected. A zero `P` and `T` gives no pump, only the keywords; no keywords, only the pump. Gempalm Sorcerer (Wizards, flying), Gempalm Strider
+/// (Elves, +2/+2) and Gempalm Avenger (Soldiers, +1/+1 and first strike) print it; each player's creatures of the subtype are included.
+pub fn all_creatures_of_subtype_get_and_gain_until_end_of_turn<const SUBTYPE: u16, const P: i32, const T: i32, const KEYWORDS: u128>(
+    g: &mut dyn Game,
+    item: &StackItem,
+) -> Result<(), Suspend> {
+    let word = g.words(item.object).subtype(crate::lands::printed(SUBTYPE));
+    let objects: Vec<ObjectId> = creatures_on_the_battlefield(g).into_iter().filter(|&id| g.chars(id).has_subtype(word)).collect();
+    instruction(g, |g| {
+        for id in objects {
+            if P != 0 || T != 0 {
+                crate::pump(g, item.object, id, P, T);
+            }
+            if KEYWORDS != 0 {
+                g.add_effect(item.object, id, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+            }
+        }
+    });
+    Ok(())
+}
+
 /// "Put `n` `kind` counters on each [subtype] creature you control" (CR 122.1, 205.3, 608.2): `counters_on_each_of_subtype_you_control`
 /// for the permanents of the subtype that are creatures as it resolves, so a noncreature permanent with the subtype gets none. Mindspring
 /// Merfolk (Merfolk, +1/+1) and Avenger of Zendikar (Plant, +1/+1) print it.
@@ -4957,7 +4980,7 @@ pub fn creatures_defending_player_controls(q: &dyn Query, attacker: ObjectId) ->
 /// it as that step comes, one already tapped included; with none chosen it does nothing.
 /// Frost Lynx, Frost Titan (any permanent), Stensia Innkeeper (a land) and other creatures print it as an enters ability.
 /// Tamiyo, Compleated Sage (up to one artifact or creature), Tamiyo, Field Researcher (up to two nonland permanents), Chilling
-/// Grasp, Permafrost Trap and Snow Day (up to two creatures), Ojutai's Breath and Abominable Treefolk (one creature) and Berg Strider (if snow
+/// Grasp, Permafrost Trap, Snow Day and Frostveil Ambush (up to two creatures), Ojutai's Breath and Abominable Treefolk (one creature) and Berg Strider (if snow
 /// mana was spent) print it.
 pub fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let permanents = crate::targets::legal_objects(g, item);
@@ -5927,8 +5950,8 @@ const MAY_EXILE_TARGET: Question = Question::new("Exile", "exile the target?", "
 
 /// "You may exile target [object]" (CR 701.13a, 608.2b, 608.2d): the target is chosen as the ability goes on the stack, whatever its
 /// controller means to do, and whether to exile it as the ability resolves, if it is still legal. It stays exiled whatever happens
-/// to the source, and nothing refers to it. Blood Operative and Zombie Cannibal print it of a card in a graveyard, Lightwielder
-/// Paladin of a permanent.
+/// to the source, and nothing refers to it. Blood Operative, Zombie Cannibal and Grixis Sojourners print it of a card in a
+/// graveyard, Lightwielder Paladin of a permanent.
 pub fn may_exile_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(it) = crate::targets::object(g, item, 0) else { return Ok(()) };
     if ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_EXILE_TARGET))? {
@@ -7260,6 +7283,23 @@ pub fn loses_all_abilities_and_becomes(g: &mut dyn Game, item: &StackItem, slot:
         g.add_effect(source, creature, EffectKind::SetCreatureType(words.subtype(kind)), Duration::EndOfTurn);
         g.add_effect(source, creature, EffectKind::SetColors(words.colors(ColorSet::of(color))), Duration::EndOfTurn);
         g.add_effect(source, creature, EffectKind::SetPt(power, toughness), Duration::EndOfTurn);
+    });
+}
+
+/// "Until end of turn, [creatures] become [colors] [creature type]s with base power and toughness [P]/[T]", their abilities kept:
+/// continuous effects from a resolved spell (CR 611.2a), each in its layer and all at one timestamp (CR 613.7a) - layer 4, their
+/// creature types replaced by the one named and nothing else (CR 205.1a); layer 5, those colors and no other (CR 105.3); layer 7b, the
+/// base power and toughness (CR 613.4b), so counters and pumps count on top. The colors and the creature type are words of the
+/// spell's text (CR 612.2), read through its words. Startling Development (a blue Serpent, 4/4), Metamorphic Blast (a white Rabbit,
+/// 0/1), Fractalize (a green and blue Fractal) and Scale Up (green Wurms, 6/4) print it.
+pub fn become_until_end_of_turn(g: &mut dyn Game, item: &StackItem, creatures: &[ObjectId], colors: ColorSet, kind: Subtype, power: i32, toughness: i32) {
+    let words = g.words(item.object);
+    instruction(g, |g| {
+        for &creature in creatures {
+            g.add_effect(item.object, creature, EffectKind::SetCreatureType(words.subtype(kind)), Duration::EndOfTurn);
+            g.add_effect(item.object, creature, EffectKind::SetColors(words.colors(colors)), Duration::EndOfTurn);
+            g.add_effect(item.object, creature, EffectKind::SetPt(power, toughness), Duration::EndOfTurn);
+        }
     });
 }
 
