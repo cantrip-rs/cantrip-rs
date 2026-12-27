@@ -1,0 +1,87 @@
+# Lord of the Nazgûl beside three Universal Automatons (changelings, so Wraiths) while Bot2 has one of its own. Each Gitaxian Probe Bot1
+# casts makes a 3/3 black Wraith with menace. After the fourth Bot1 controls eight Wraiths, and Bot2's is not counted: nothing changes.
+# The fifth token is the ninth Wraith, made before they are counted (CR 608.2c): Bot1's nine have base power and toughness 9/9, Bot2's
+# not, until the turn ends.
+
+[Life]
+Bot1: 30
+
+[Bot1 Deck]
+Black Lotus x3
+Lord of the Nazgûl
+Universal Automaton x3
+Gitaxian Probe x8
+Swamp x5
+
+[Bot2 Deck]
+Mox Jet
+Universal Automaton
+Swamp x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Lord of the Nazgûl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Universal Automaton.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gitaxian Probe.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Wraith Token.Colors = Black
+? Bot1.Battlefield.Wraith Token.Keywords = Menace
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gitaxian Probe.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gitaxian Probe.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gitaxian Probe.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wraith Token#4.Power = 3
+? Bot1.Battlefield.Wraith Token#4.Toughness = 3
+? Bot1.Battlefield.Lord of the Nazgûl.Power = 4
+Bot1.Hand.Gitaxian Probe.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wraith Token#1.Power = 9
+? Bot1.Battlefield.Wraith Token#5.Power = 9
+? Bot1.Battlefield.Wraith Token#5.Toughness = 9
+? Bot1.Battlefield.Universal Automaton#1.Toughness = 9
+? Bot1.Battlefield.Lord of the Nazgûl.Power = 9
+? Bot1.Battlefield.Lord of the Nazgûl.Toughness = 9
+? Bot2.Battlefield.Universal Automaton.Power = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Wraith Token#5.Power = 3
+Bot1.Battlefield.Lord of the Nazgûl.Power = 4
+Bot1.Battlefield.Lord of the Nazgûl.Toughness = 3

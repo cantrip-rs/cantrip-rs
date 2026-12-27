@@ -1,0 +1,60 @@
+# Lord of the Nazgûl gives the Wraiths Bot1 controls - itself and a Universal Automaton, a changeling, but not a Memnite, nor Bot2's own
+# Automaton - protection from Ring-bearers. Bot2's Memnite, its Ring-bearer from Birthday Escape, can't block Bot1's Automaton (CR
+# 702.16f) though it may block the Memnite; Bot2's Ornithopter is no Ring-bearer and blocks it. The Lord flies past them for 4.
+
+[Bot1 Deck]
+Black Lotus x2
+Lord of the Nazgûl
+Universal Automaton
+Memnite
+Swamp x12
+
+[Bot2 Deck]
+Island
+Mox Jet
+Memnite
+Ornithopter
+Birthday Escape
+Universal Automaton
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Lord of the Nazgûl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Birthday Escape.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+? Bot2.Battlefield.Memnite.RingBearer = true
+? Bot1.Battlefield.Lord of the Nazgûl.ProtectionFromRingBearers = true
+? Bot1.Battlefield.Universal Automaton.ProtectionFromRingBearers = true
+? Bot1.Battlefield.Memnite.ProtectionFromRingBearers = (absent)
+? Bot2.Battlefield.Universal Automaton.ProtectionFromRingBearers = (absent)
+[T3 Bot1.Main1]
+Bot1.Attack(Lord of the Nazgûl > Bot2; Universal Automaton > Bot2; Memnite > Bot2)
+! Bot2.Block(Memnite > Universal Automaton)
+Bot2.Block(Ornithopter > Universal Automaton; Memnite > Memnite)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
