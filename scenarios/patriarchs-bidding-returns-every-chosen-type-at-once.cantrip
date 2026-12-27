@@ -1,0 +1,103 @@
+# Patriarch's Bidding: Bot1 chooses a type, then Bot2; every creature card of any chosen type in either graveyard returns to
+# the battlefield under its owner, a type the other chose included (CR 101.4). Bot1's Grizzly Bears (a Bear, chosen by
+# Bot2) and Llanowar Elves (an Elf, chosen by Bot1) return; its Goblin stays in the graveyard; Bot2's Essence Warden (an Elf)
+# returns at the same time as they do, so it sees both enter (CR 603.6a) and Bot2 gains 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Llanowar Elves
+Patriarch's Bidding
+Mons's Goblin Raiders
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Essence Warden
+Terror
+Terror
+Terror
+Terror
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Essence Warden.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Terror.Cast(Bot2.Battlefield.Essence Warden)
+Bot2.Pass
+Bot1.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Patriarch's Bidding.Cast
+Bot1.Pass
+? Bot1.Mana =
+? Bot2.Life = 22
+Bot1.Modes(Elf)
+Bot2.Modes(Bear)
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Essence Warden.Power = 1
+Bot2.Life = 24
+Bot1.Battlefield.Mons's Goblin Raiders = (absent)
