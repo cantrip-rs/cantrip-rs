@@ -1,0 +1,39 @@
+# Woodweaver's Puzzleknot: "{2}{G}, Sacrifice this artifact" (CR 602.2, 118.3). Bot1 has only Islands, so on turn 5 it cannot pay the
+# {G}; the ability is refused on its cost alone, and the Puzzleknot stays on the battlefield with Bot1 at 23 life and 3 energy.
+
+[Bot1 Deck]
+Woodweaver's Puzzleknot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Woodweaver's Puzzleknot.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Woodweaver's Puzzleknot.Activate(Ability: #2; Cost: short)
+? Bot1.Energy = 3
+? Bot1.Life = 23
+? Bot1.Battlefield.Woodweaver's Puzzleknot.Tapped = false
+
+[Expect]
+Turn = 5
+Bot1.Energy = 3
+Bot1.Life = 23
+Bot1.Battlefield.Woodweaver's Puzzleknot.Tapped = false
