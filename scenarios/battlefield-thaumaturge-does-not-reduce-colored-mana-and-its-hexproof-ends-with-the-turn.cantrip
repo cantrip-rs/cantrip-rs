@@ -1,0 +1,58 @@
+# Battlefield Thaumaturge reduces generic mana only: Brute Force ({R}) at a creature can't be cast from blue mana (CR
+# 118.7a). Hexproof stops opponents, not its controller, who aims a second Brute Force at it (CR 702.11b). The
+# hexproof is gone on Bot2's turn, and Bot2's Shock kills the 2/1.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Battlefield Thaumaturge
+Memnite
+Mox Sapphire
+Brute Force x2
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Battlefield Thaumaturge.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}
+! Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Battlefield Thaumaturge)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlefield Thaumaturge.Keywords = Hexproof
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Battlefield Thaumaturge)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlefield Thaumaturge.Power = 8
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Battlefield Thaumaturge.Keywords = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Battlefield Thaumaturge)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Battlefield Thaumaturge = (absent)
+Bot2.Graveyard = Shock; Black Lotus

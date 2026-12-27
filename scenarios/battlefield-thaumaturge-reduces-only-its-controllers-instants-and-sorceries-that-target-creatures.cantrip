@@ -1,0 +1,92 @@
+# What Battlefield Thaumaturge does not reduce. Wildwood Rebirth ({1}{G}) targets a creature card in a graveyard,
+# which is no creature (CR 109.2), and costs its full {1}{G}. Lightning Strike ({1}{R}) costs {R} aimed at Memnite and
+# {1}{R} aimed at a player. Pacifism ({1}{W}) is neither instant nor sorcery. Shatter ({1}{R}) aimed at Mox Pearl
+# costs {1}{R}, since the Mox is no creature. Bot2's Lightning Strike at Bot1's Memnite is not a spell Bot1 casts.
+# Each is paid from a Black Lotus and the mana left tells the cost.
+
+[Variant]
+Bot1: hand 17; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x6
+Battlefield Thaumaturge
+Memnite
+Mountain
+Shock
+Wildwood Rebirth
+Lightning Strike x2
+Pacifism
+Phyrexian Walker
+Shatter
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Lightning Strike
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Battlefield Thaumaturge.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wildwood Rebirth.Cast(Bot1.Graveyard.Memnite)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Strike.Cast(Bot1.Battlefield.Memnite)
+? Bot2.Mana = {R}
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Strike.Cast(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Phyrexian Walker = (absent)
