@@ -1,0 +1,55 @@
+# Portent of Betrayal: "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Scry 1."
+# (CR 613.1b, 611.2a, 701.22, 702.10). Bot2's Llanowar Elves taps for mana on turn 6; on turn 7 Bot1 pays four Mountains for Portent, takes
+# the tapped Elves, untaps it and gives it haste. The scry looks at Bot1's top card, an Island, which goes to the bottom. On turn 8 the Elves
+# is back with Bot2.
+# A land is refused first, with the same mana in the pool that then pays for the legal cast (CR 115.1).
+
+[Bot1 Deck]
+Mountain x4
+Portent of Betrayal
+Island x10
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Portent of Betrayal.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Portent of Betrayal.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Portent of Betrayal
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Llanowar Elves

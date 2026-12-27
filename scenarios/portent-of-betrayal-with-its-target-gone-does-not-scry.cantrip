@@ -1,0 +1,44 @@
+# Portent of Betrayal does not resolve when its target is gone, so Bot1 does not scry (CR 608.2b; ruling of 2020-11-10): Bot2 returns
+# its Memnite to hand with Unsummon in response, the stack empties with no question to Bot1, and Bot1 can go on to play a land.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Jet
+Portent of Betrayal
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island
+Unsummon
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Portent of Betrayal.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mountain; Mountain; Mox Ruby; Mox Emerald; Mox Jet
+Bot1.Graveyard = Portent of Betrayal
