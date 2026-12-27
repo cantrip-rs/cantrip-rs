@@ -1,0 +1,80 @@
+# Morbid Hunger costs {4}{B}{B}, and on turn 1 the three sources present are one short of it, so it is refused. On turn 3 Mox Jet and
+# Swamp make the BB and four Moxes pay the rest, exactly six mana; Bot2 takes 3 and Bot1 gains 3. The flashback costs {7}{B}{B}, so on
+# turn 5, with eight sources, it is refused as one short. On turn 7 all nine sources pay it exactly, Bot2 takes 3 more, and Morbid
+# Hunger is exiled (CR 702.34a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Morbid Hunger
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Morbid Hunger.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Morbid Hunger.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 17
+? Bot1.Life = 23
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Graveyard.Morbid Hunger.Cast(Bot2; Ability: Flashback; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Morbid Hunger.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 14
+? Bot1.Life = 26
+[T7 Bot1.Main2]
+! Bot1.Exile.Morbid Hunger.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Morbid Hunger
+Bot2.Life = 14
+Bot1.Life = 26
