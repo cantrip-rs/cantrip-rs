@@ -1,0 +1,11 @@
+{
+  "name": "Brigone, Soldier of Meletis",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nHeroic — Whenever you cast a spell that targets Brigone, put a +1/+1 counter on Brigone.\n{T}, Remove a +1/+1 counter from Brigone: Draw a card.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,47 @@
+# Brigone's ability "{T}, Remove a +1/+1 counter from Brigone: Draw a card." On T1 Bot1 casts Brute Force at Brigone: it gets a counter
+# (3/3 + 3/3 pump = 6/6 until end of turn). On T3 Bot1 taps Brigone, removes the counter and draws: 2/2 again, tapped, and its library
+# drops from 7 to 6 (the T3 draw takes it from 8 to 7). The pump ended at T1 cleanup (CR 602.1, 118.3, 122.1, 603.2, 601.2c).
+
+[Bot1 Deck]
+Brigone, Soldier of Meletis
+Black Lotus
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Brigone, Soldier of Meletis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Brigone, Soldier of Meletis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Brigone, Soldier of Meletis.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Brigone, Soldier of Meletis.Power = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Brigone, Soldier of Meletis.Power = 2
+Bot1.Battlefield.Brigone, Soldier of Meletis.Toughness = 2
+Bot1.Battlefield.Brigone, Soldier of Meletis.Tapped = true
+Bot1.Library.Count = 6
