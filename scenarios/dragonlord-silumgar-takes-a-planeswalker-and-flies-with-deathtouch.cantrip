@@ -1,0 +1,66 @@
+# Wrenn and Six is a legal target and comes under Bot1's control, who uses it. On its next turn Silumgar attacks: Hill
+# Giant can't block a creature with flying, and Giant Spider (reach, 2/4) blocks and is destroyed by 3 deathtouch damage
+# (CR 702.2b).
+
+[Bot1 Deck]
+Black Lotus x2
+Dragonlord Silumgar
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Black Lotus x2
+Giant Spider
+Hill Giant
+Mox Jet
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Giant Spider.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dragonlord Silumgar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Wrenn and Six)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wrenn and Six.Activate(Bot2; Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 2
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hill Giant.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Dragonlord Silumgar > Bot2)
+! Bot2.Block(Hill Giant > Dragonlord Silumgar)
+Bot2.Block(Giant Spider > Dragonlord Silumgar)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Giant Spider; Black Lotus; Black Lotus
+Bot2.Life = 19
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 2
