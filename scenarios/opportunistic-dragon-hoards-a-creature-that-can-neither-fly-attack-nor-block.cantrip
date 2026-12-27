@@ -1,0 +1,69 @@
+# The target is a Human or an artifact an opponent controls: neither Grizzly Bears nor Bot1's own Memnite. Ornithopter
+# loses flying and can't attack or block. Memnite can't block the Dragon, which flies. When Lightning Bolt kills
+# Opportunistic Dragon, Bot2 has it back, flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Opportunistic Dragon
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Opportunistic Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+! Bot1.Block(Ornithopter > Grizzly Bears)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+[T5 Bot1.Main1]
+! Bot1.Attack(Ornithopter > Bot2)
+Bot1.Attack(Opportunistic Dragon > Bot2)
+! Bot2.Block(Memnite > Opportunistic Dragon)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Opportunistic Dragon)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Graveyard = Opportunistic Dragon; Black Lotus

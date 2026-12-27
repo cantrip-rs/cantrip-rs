@@ -1,0 +1,11 @@
+{
+  "name": "Opportunistic Dragon",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, choose target Human or artifact an opponent controls. For as long as this creature remains on the battlefield, gain control of that permanent, it loses all abilities, and it can't attack or block.",
+  "keywords": [
+    "Flying"
+  ]
+}
