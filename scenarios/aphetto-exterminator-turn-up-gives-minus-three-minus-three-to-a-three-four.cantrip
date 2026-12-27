@@ -1,0 +1,47 @@
+# Aphetto Exterminator, turned face up for {3}{B} on turn 3, targets Bot2's Abstruse Archaic (3/4), which becomes 0/1 (CR 613.4c),
+# not Bot1's Memnite. The -3/-3 lasts until end of turn (CR 514.2): on turn 4 the Archaic is a 3/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Aphetto Exterminator
+Black Lotus
+Mox Jet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island
+Abstruse Archaic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aphetto Exterminator.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Abstruse Archaic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Target(Bot2.Battlefield.Abstruse Archaic)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Abstruse Archaic.Power = 0
+? Bot2.Battlefield.Abstruse Archaic.Toughness = 1
+[T4 Bot2.Main1]
+? Turn = 4
+
+[Expect]
+Bot2.Battlefield.Abstruse Archaic.Power = 3
+Bot2.Battlefield.Abstruse Archaic.Toughness = 4
+Bot1.Battlefield.Memnite.Power = 1

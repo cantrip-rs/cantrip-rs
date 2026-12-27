@@ -1,0 +1,25 @@
+# Aphetto Exterminator cast face up for {2}{B} (CR 601.2) is never turned face up, so nothing triggers (CR 702.37e): the stack is
+# empty, and neither Bot1's Memnite nor the Exterminator itself, the only creatures, gets -3/-3.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Aphetto Exterminator
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Aphetto Exterminator.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Aphetto Exterminator.Power = 3
+Bot1.Battlefield.Aphetto Exterminator.Toughness = 1
+Bot1.Battlefield.Memnite.Toughness = 1
