@@ -1,0 +1,8 @@
+{
+  "name": "Glissa, Herald of Predation",
+  "manaCost": "{3}{B}{G}",
+  "type": "Legendary Creature — Phyrexian Zombie Elf",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "At the beginning of combat on your turn, choose one —\n• Incubate 2 twice. (To incubate 2, create an Incubator token with two +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)\n• Transform all Incubator tokens you control.\n• Phyrexians you control gain first strike and deathtouch until end of turn."
+}

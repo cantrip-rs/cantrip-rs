@@ -1,0 +1,39 @@
+# Glissa, Herald of Predation (3/5, {3}{B}{G}): "At the beginning of combat on your turn, choose one" (CR 700.2). On
+# turn 1 Bot1 casts Glissa with Black Lotus, Mox Jet and Mox Emerald, and at combat chooses "Incubate 2 twice": two
+# Incubator tokens with two +1/+1 counters each. With Glissa and the two Moxen, Bot1 has five permanents.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Glissa, Herald of Predation
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glissa, Herald of Predation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Incubate 2 twice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Incubator Token#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Incubator Token#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Glissa, Herald of Predation.Power = 3
