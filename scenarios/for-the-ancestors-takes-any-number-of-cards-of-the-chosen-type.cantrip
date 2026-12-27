@@ -1,0 +1,48 @@
+# For the Ancestors {2}{G}: Bot1 chooses Elf and looks at the top six cards. Llanowar Elves, Elvish Visionary and Elvish
+# Promenade, a kindred card that is no creature (CR 308.1), are Elf cards and may be taken; Grizzly Bears may not, nor may the
+# seventh card, Fyndhorn Elves. Bot1 reveals two of the three; the other four cards go to the bottom in a random order, so
+# Fyndhorn Elves is the library's top card.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+For the Ancestors
+Island x10
+Llanowar Elves
+Grizzly Bears
+Elvish Promenade
+Forest
+Forest
+Elvish Visionary
+Fyndhorn Elves
+Island x20
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.For the Ancestors.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Fyndhorn Elves)
+Bot1.Choose(Elvish Promenade; Elvish Visionary)
+? Bot1.Hand.Count = 12
+
+[Expect]
+Bot1.Revealed = Elvish Promenade; Elvish Visionary
+Bot1.Looked = Llanowar Elves; Grizzly Bears; Elvish Promenade; Forest; Forest; Elvish Visionary
+Bot1.Library.Top = Fyndhorn Elves
+Bot1.Library.Count = 25
+Bot1.Graveyard = For the Ancestors
+Bot1.Shuffles = 0

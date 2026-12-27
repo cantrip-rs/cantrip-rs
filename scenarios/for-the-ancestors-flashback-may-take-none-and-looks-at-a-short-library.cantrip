@@ -1,0 +1,56 @@
+# For the Ancestors: with no card of the chosen type, Goblin, among the six, Bot1 takes nothing and all go to the bottom. The
+# flashback {3}{G} is refused with three mana and cast with four at instant speed in Bot2's turn; Elf is chosen, and Bot1 may
+# still leave the Elves where they are (any number may be none). It is exiled (CR 702.34a).
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+For the Ancestors
+Island x9
+Gleemox
+Forest x6
+Island
+Llanowar Elves
+Forest x3
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.For the Ancestors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Choose()
+? Bot1.Library.Top = Island
+? Bot1.Library.Count = 11
+[T3 Bot1.Main1]
+! Bot1.Graveyard.For the Ancestors.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Gleemox.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.For the Ancestors.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Choose()
+
+[Expect]
+Turn = 4
+Exile = For the Ancestors
+Bot1.Hand.Count = 10
+Bot1.Library.Count = 10
+Bot1.Revealed = (absent)
