@@ -1,0 +1,50 @@
+# Infected Vermin's first ability costs {2}{B} (three mana, CR 602.2b): "1 damage to each creature and each player". On turn 3 Bot1
+# taps one Black Lotus for exactly BBB and pays the cost with it; the graveyard is at six, so the threshold ability is not involved.
+# The mutant {3}{B} (four mana) would be refused. The Vermin (1/1) dies to its own damage (CR 704.5g), and both players go to 19
+# (CR 120.3).
+
+[Bot1 Deck]
+Infected Vermin
+Black Lotus x5
+Swamp
+Black Lotus x2
+Swamp x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infected Vermin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Infected Vermin.Activate(Ability: {2}{B})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield.Infected Vermin = (absent)
+Bot1.Graveyard.Count = 7
