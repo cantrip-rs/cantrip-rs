@@ -1,0 +1,32 @@
+# The Grey Havens (legendary land): "When it enters, scry 1." The top card, Forest, goes to the bottom. With no legendary creature card in
+# Bot1's graveyard, its "{T}: Add one mana of any color among legendary creature cards in your graveyard" offers no color: Red and
+# Blue are refused. Its plain "{T}: Add {C}" still adds one colorless mana.
+
+[Bot1 Deck]
+The Grey Havens
+Island
+Island
+Island
+Island
+Island
+Island
+Forest
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.The Grey Havens.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+! Bot1.Battlefield.The Grey Havens.Activate(Ability: among legendary creature; Color: Red)
+! Bot1.Battlefield.The Grey Havens.Activate(Ability: among legendary creature; Color: Blue)
+Bot1.Battlefield.The Grey Havens.Activate(Ability: {T}: Add {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.The Grey Havens.Tapped = true
+Bot1.Hand.Count = 6

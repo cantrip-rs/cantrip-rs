@@ -1,0 +1,48 @@
+# The Grey Havens with Zack Fair (legendary creature, {W}) in Bot1's graveyard: Zack is sacrificed to his own {1} ability on turn 1, so the
+# graveyard holds a white legendary creature card. On turn 3 the Havens' colored mana ability offers white and refuses red and blue.
+# The top card of the library at its scry is Swamp, and it goes to the bottom.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Zack Fair
+The Grey Havens
+Island
+Island
+Island
+Forest
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Zack Fair.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Zack Fair.Activate(Bot1.Battlefield.Zack Fair)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.The Grey Havens.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Swamp)
+! Bot1.Battlefield.The Grey Havens.Activate(Ability: among legendary creature; Color: Red)
+! Bot1.Battlefield.The Grey Havens.Activate(Ability: among legendary creature; Color: Blue)
+Bot1.Battlefield.The Grey Havens.Activate(Ability: among legendary creature; Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.The Grey Havens.Tapped = true
+Bot1.Graveyard = Zack Fair
