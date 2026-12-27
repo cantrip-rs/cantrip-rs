@@ -1,0 +1,60 @@
+# Agent of the Fates: "each opponent sacrifices a creature of their choice." In a three-player game Bot2 and Bot3 each
+# sacrifice one of their two creatures, the one they choose, and Bot1 keeps its own Memnite (CR 101.4, 701.21a). The
+# Agent is still 3/2 when the trigger has resolved: Brute Force waits below it (CR 603.3b).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+Bot3: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Agent of the Fates
+Memnite
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Agent of the Fates.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Agent of the Fates)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+Bot3.Choose(Ornithopter)
+? Stack.Count = 1
+? Bot1.Battlefield.Agent of the Fates.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Agent of the Fates.Power = 6
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Ornithopter
+Bot1.Battlefield.Memnite.Tapped = false

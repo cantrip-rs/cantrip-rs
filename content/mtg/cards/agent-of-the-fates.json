@@ -1,0 +1,11 @@
+{
+  "name": "Agent of the Fates",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nHeroic — Whenever you cast a spell that targets this creature, each opponent sacrifices a creature of their choice.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

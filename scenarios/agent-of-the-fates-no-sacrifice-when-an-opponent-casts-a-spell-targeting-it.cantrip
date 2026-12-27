@@ -1,0 +1,49 @@
+# Agent of the Fates says "you cast": Bot2 casts Brute Force at the Agent on turn 2, so nothing is sacrificed. Bot2 keeps its Raiders
+# (1/1), and the Agent is 3/2 + 3/3 = 6/5 (CR 603.2).
+
+[Bot1 Deck]
+Agent of the Fates
+Black Lotus
+Brute Force
+Mountain x2
+Swamp x12
+
+[Bot2 Deck]
+Black Lotus
+Mons's Goblin Raiders
+Brute Force
+Mountain x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Agent of the Fates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Brute Force.Cast(Bot1.Battlefield.Agent of the Fates)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Mons's Goblin Raiders.Power = 1
+Bot1.Battlefield.Agent of the Fates.Power = 6
+Bot1.Battlefield.Agent of the Fates.Toughness = 5
