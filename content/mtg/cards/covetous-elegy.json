@@ -1,0 +1,6 @@
+{
+  "name": "Covetous Elegy",
+  "manaCost": "{4}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each player chooses up to two creatures they control, then sacrifices the rest. Then you create a tapped Treasure token for each creature your opponents control."
+}
