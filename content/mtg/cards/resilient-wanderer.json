@@ -1,0 +1,11 @@
+{
+  "name": "Resilient Wanderer",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Nomad",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "First strike\nDiscard a card: This creature gains protection from the color of your choice until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

@@ -1,0 +1,88 @@
+# Resilient Wanderer ("Discard a card: ... protection from the color of your choice until end of turn", CR 602.2, 702.16a, 608.2d).
+# Turn 3 Bot1 casts the 2/3 first striker with two Plains and two Moxen. On Turn 6 (Bot2's turn) Bot1 discards a Plains as the cost,
+# and the ability chooses Blue. Bot2's blue Unsummon is refused on Turn 6. On Turn 8 the protection has
+# ended and Unsummon bounces the Wanderer.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Resilient Wanderer
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Resilient Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Resilient Wanderer.Activate(Ability: #1)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Resilient Wanderer.ProtectionFrom = Blue
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Resilient Wanderer)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Resilient Wanderer.Power = 2
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Resilient Wanderer.ProtectionFrom = (absent)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Resilient Wanderer)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Resilient Wanderer = (absent)
+
+[Expect]
+Turn = 8
+Bot2.Graveyard = Unsummon
