@@ -1,0 +1,95 @@
+# "You" is Toph's controller, not her owner (CR 603.3a, 109.5). Bot1 has Toph and two experience counters. On turn 4 Bot2 takes
+# Toph with Act of Treason, then plays a Mountain: Bot2 gets a counter and Bot1 none. Bot2 attacks with Toph: the trigger is
+# Bot2's and targets Bot2's land only. In response Bot1 takes Toph back with Caught Red-Handed: the ability is still Bot2's, so X is
+# Bot2's one counter, not the two of the player who controls Toph as it resolves.
+
+[Bot1 Deck]
+Toph, Earthbending Master
+Black Lotus
+Mox Ruby
+Forest
+Forest
+Mox Jet
+Mox Emerald
+Caught Red-Handed
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Act of Treason
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Toph, Earthbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Experience = 1
+? Bot2.Experience = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Toph, Earthbending Master)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+? Bot2.Experience = 1
+? Bot1.Experience = 2
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Toph, Earthbending Master > Bot1)
+! Bot2.Target(Bot1.Battlefield.Forest#1)
+Bot2.Target(Bot2.Battlefield.Mountain#1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Caught Red-Handed.Cast(Bot2.Battlefield.Toph, Earthbending Master)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Toph, Earthbending Master.Types = Creature
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Experience = 2
+Bot2.Experience = 1
+Bot2.Battlefield.Mountain#1.Types = Land; Creature
+Bot2.Battlefield.Mountain#1.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Mountain#1.Power = 1
+Bot1.Battlefield.Forest#1.Types = Land

@@ -1,0 +1,112 @@
+# The experience counters are on the player (CR 122.1), whoever gave them. Turn 1 and 3: two Forests enter under Toph, one counter
+# each. Turn 5: Toph attacks; in response Contagion Clasp proliferates (CR 701.34a), choosing Bot1 (3 counters), and Swords to
+# Plowshares exiles Toph. The attack trigger still resolves and reads Bot1's 3 counters as it resolves (CR 608.2h). Turn 7: with
+# no Toph a Forest gives no counter and attacking triggers nothing. Turn 9: a second Toph is cast and Bot1 attacks with the
+# earthbent Forest: the new Toph counts the counters the first one's landfall and the proliferation gave (X = 3).
+
+[Bot1 Deck]
+Toph, Earthbending Master
+Black Lotus
+Mox Ruby
+Forest
+Contagion Clasp
+Swords to Plowshares
+Mox Jet
+Forest
+Mox Pearl
+Forest
+Toph, Earthbending Master
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Toph, Earthbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contagion Clasp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Toph, Earthbending Master > Bot2)
+Bot1.Target(Bot1.Battlefield.Forest#1)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Contagion Clasp.Activate(Ability: Proliferate)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Toph, Earthbending Master)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Exile = Toph, Earthbending Master
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Bot1.Experience = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest#1.Counters.PlusOnePlusOne = 3
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 3
+[T7 Bot1.BeginCombat]
+Bot1.Attack(Forest#1 > Bot2)
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Toph, Earthbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.BeginCombat]
+Bot1.Attack(Forest#1 > Bot2)
+Bot1.Target(Bot1.Battlefield.Forest#2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Experience = 3
+Bot2.Experience = (absent)
+Bot1.Battlefield.Forest#2.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Forest#2.Power = 3
+Bot1.Battlefield.Forest#1.Counters.PlusOnePlusOne = 3

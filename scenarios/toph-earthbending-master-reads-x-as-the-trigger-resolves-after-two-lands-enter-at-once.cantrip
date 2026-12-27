@@ -1,0 +1,129 @@
+# Toph, Earthbending Master {3}{G} 2/4: "Landfall - Whenever a land you control enters, you get an experience counter. Whenever
+# you attack, earthbend X, where X is the number of experience counters you have." Turn 1: Island is played before Toph is there
+# (no counter), then Toph is cast off Black Lotus and the Island. Turn 2: Bot2's Forest entering gives Bot1 nothing ("you
+# control"). Turn 3: Bot1's Forest gives one counter (CR 122.1). Turn 5: Bot1 attacks with two Memnites while Toph stays home, so one
+# trigger, not one per attacker (CR 508.3d). Bot2's Forest is no target. In response Harrow sacrifices the
+# Island and puts two Forests onto the battlefield at once: two landfall triggers, three counters by the time the attack trigger
+# resolves, so X = 3 though it was 1 when it triggered (CR 608.2h). The Forest is a colorless 3/3 haste land creature
+# that still taps for {G} (CR 701.66a). Turn 6: Bot2 attacking triggers nothing. Turn 7: a fourth Forest gives a fourth counter, then Toph
+# attacks beside a Memnite: one trigger, X = 4; the same Forest, already a creature, gets 4 more counters on its 0/0 base (7/7).
+
+[Bot1 Deck]
+Toph, Earthbending Master
+Black Lotus
+Island
+Memnite
+Memnite
+Mox Emerald
+Mox Pearl
+Forest
+Harrow
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Toph, Earthbending Master.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Experience = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harrow.Cast
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest; Forest)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Experience = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Experience = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest#1.Types = Land; Creature
+? Bot1.Battlefield.Forest#1.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Forest#1.Power = 3
+? Bot1.Battlefield.Forest#1.Toughness = 3
+? Bot1.Battlefield.Forest#1.Keywords = Haste
+? Bot1.Battlefield.Forest#1.Colors = (absent)
+? Bot1.Battlefield.Forest#1.Subtypes = Forest
+? Bot1.Battlefield.Forest#2.Types = Land
+Bot1.Battlefield.Forest#1.Activate
+? Bot1.Mana = {G}
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.BeginCombat]
+Bot1.Attack(Toph, Earthbending Master > Bot2; Memnite#1 > Bot2)
+Bot1.Target(Bot1.Battlefield.Forest#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Experience = 4
+Bot2.Experience = (absent)
+Bot1.Battlefield.Forest#1.Counters.PlusOnePlusOne = 7
+Bot1.Battlefield.Forest#1.Power = 7
+Bot1.Battlefield.Forest#1.Toughness = 7
+Bot1.Battlefield.Toph, Earthbending Master.Types = Creature
+Bot1.Battlefield.Toph, Earthbending Master.Supertypes = Legendary
+Bot1.Battlefield.Toph, Earthbending Master.Subtypes = Ally; Human; Warrior
+Bot1.Battlefield.Toph, Earthbending Master.Colors = Green
+Bot1.Battlefield.Toph, Earthbending Master.Power = 2
+Bot1.Battlefield.Toph, Earthbending Master.Toughness = 4

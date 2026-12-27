@@ -1,0 +1,68 @@
+# Toph, Earthbending Master with no experience counters. The cost: four non-green mana do not pay {3}{G}. Turn 1 the Forest is
+# played before Toph is there, so it gives no counter. Turn 3 Toph attacks: "earthbend X" with X = 0 (CR 122.1) makes the Forest
+# a 0/0 creature with no counters, which dies as a state-based action (CR 704.5f); earthbend's delayed ability returns it tapped
+# (CR 701.66a), and that land entering is landfall, so Bot1 gets its first experience counter. Turn 5 Toph attacks again and
+# earthbends the same Forest for 1.
+
+[Bot1 Deck]
+Toph, Earthbending Master
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Forest
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Toph, Earthbending Master.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Toph, Earthbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = (absent)
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Toph, Earthbending Master > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forest
+? Bot1.Battlefield.Forest = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Forest.Types = Land
+? Stack.Count = 1
+? Bot1.Experience = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Toph, Earthbending Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Experience = 1
+Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Forest.Power = 1
+Bot1.Battlefield.Forest.Toughness = 1
+Bot1.Graveyard.Count = 0
