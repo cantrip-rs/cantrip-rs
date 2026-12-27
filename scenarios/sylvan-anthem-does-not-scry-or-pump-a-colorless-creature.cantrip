@@ -1,0 +1,44 @@
+# Sylvan Anthem with a colorless creature: Memnite ({0}, colorless artifact creature) enters after the Anthem and is not green, so
+# it neither gets +1/+1 nor sets off the scry 1 trigger. Llanowar Elves, which is green, is 2/2. There is no scry prompt, so the
+# top card is not moved and the Expect checks only the creature stats.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Sylvan Anthem
+Forest
+Memnite
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sylvan Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sylvan Anthem.Types = Enchantment
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

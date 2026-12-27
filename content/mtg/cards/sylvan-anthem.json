@@ -1,0 +1,6 @@
+{
+  "name": "Sylvan Anthem",
+  "manaCost": "{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Green creatures you control get +1/+1.\nWhenever a green creature you control enters, scry 1."
+}
