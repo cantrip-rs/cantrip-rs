@@ -1,0 +1,35 @@
+# Whether you control another colorless creature is checked as the ability resolves, even if Reaver Drone has left the battlefield (the
+# card's ruling of 2016-01-22). On turn 3 the trigger is on the stack when Bot2's Lightning Bolt kills the Drone; Bot1 controls no
+# colorless creature and loses 1 life. On turn 5 there is no Drone and no trigger.
+
+[Bot1 Deck]
+Mox Jet
+Reaver Drone
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reaver Drone.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reaver Drone)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Reaver Drone
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+? Bot1.Life = 19

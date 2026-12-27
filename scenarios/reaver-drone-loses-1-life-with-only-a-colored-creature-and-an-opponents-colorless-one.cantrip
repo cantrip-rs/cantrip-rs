@@ -1,0 +1,40 @@
+# Reaver Drone's upkeep trigger refuses to count creatures that do not qualify: Bot1's own Llanowar Elves (green, so not colorless)
+# and Bot2's Ornithopter (colorless, but Bot2 controls it, not Bot1). So on turn 3 Bot1 loses 1 life: 20 to 19. Bot2 keeps 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Reaver Drone
+Llanowar Elves
+Swamp x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Reaver Drone.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
