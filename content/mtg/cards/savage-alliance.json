@@ -1,0 +1,6 @@
+{
+  "name": "Savage Alliance",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Escalate {1} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Creatures target player controls gain trample until end of turn.\n• Savage Alliance deals 2 damage to target creature.\n• Savage Alliance deals 1 damage to each creature target opponent controls."
+}
