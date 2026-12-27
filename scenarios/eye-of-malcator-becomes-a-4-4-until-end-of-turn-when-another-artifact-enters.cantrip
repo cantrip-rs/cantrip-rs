@@ -1,0 +1,58 @@
+# Eye of Malcator: when Mox Ruby (another artifact Bot1 controls) enters on Bot1's turn 3, Eye becomes a 4/4 Phyrexian Eye artifact creature until
+# end of turn. On turn 5 it is an artifact again, not a creature, so the effect did not last past its turn (CR 514.2).
+
+[Bot1 Deck]
+Eye of Malcator
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Island
+Swamp
+Forest
+Island x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eye of Malcator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Swamp)
+
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Eye of Malcator.Types = Artifact
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eye of Malcator.Types = Artifact; Creature
+? Bot1.Battlefield.Eye of Malcator.Power = 4
+? Bot1.Battlefield.Eye of Malcator.Toughness = 4
+? Bot1.Battlefield.Eye of Malcator.Subtypes = Eye; Phyrexian
+
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Eye of Malcator.Types = Artifact
+? Bot1.Battlefield.Eye of Malcator.Power = (absent)
+
+[Expect]
+Bot1.Battlefield.Eye of Malcator.Types = Artifact
+Bot1.Battlefield.Mox Ruby.Types = Artifact

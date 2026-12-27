@@ -1,0 +1,49 @@
+# Eye of Malcator: "a 4/4 Phyrexian Eye artifact creature" replaces the creature types it had (CR 205.1b). On turn 3 Relic's Roar makes the Eye a
+# 4/3 Dinosaur; then Mox Ruby enters and it is a 4/4 Phyrexian Eye, a Dinosaur no more.
+
+[Bot1 Deck]
+Eye of Malcator
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Relic's Roar
+Mox Ruby
+Plains
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eye of Malcator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Swamp)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Relic's Roar.Cast(Bot1.Battlefield.Eye of Malcator)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eye of Malcator.Subtypes = Dinosaur
+? Bot1.Battlefield.Eye of Malcator.Toughness = 3
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Eye of Malcator.Subtypes = Eye; Phyrexian
+Bot1.Battlefield.Eye of Malcator.Types = Artifact; Creature
+Bot1.Battlefield.Eye of Malcator.Power = 4
+Bot1.Battlefield.Eye of Malcator.Toughness = 4

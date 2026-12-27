@@ -1,0 +1,30 @@
+# Eye of Malcator ({2}{U}) with three mana on the board (Mox Pearl W, Mox Jet B, Mox Ruby R) but no untapped blue source: three mana is enough
+# for the generic part, but the {U} has no source, so it is refused and no Eye reaches the battlefield.
+
+[Bot1 Deck]
+Eye of Malcator
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Eye of Malcator.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Eye of Malcator = (absent)

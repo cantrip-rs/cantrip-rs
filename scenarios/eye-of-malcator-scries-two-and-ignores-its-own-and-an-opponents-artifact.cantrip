@@ -1,0 +1,53 @@
+# Eye of Malcator ({2}{U}), cast with Mox Pearl (W), Mox Jet (B) and Mox Sapphire (U). Its enters trigger scries 2: Swamp and Forest are the
+# top two, Forest is arranged to stay on top and Swamp goes to the bottom. Its own entering does not make it a creature ("another" artifact), and
+# an artifact an opponent controls entering does not either ("you control"). The pool is empty once the cost is paid.
+
+[Bot1 Deck]
+Eye of Malcator
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Island
+Swamp
+Forest
+Island x2
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eye of Malcator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Swamp)
+? Bot1.Library = Forest; Island; Island; Swamp
+? Bot1.Battlefield.Eye of Malcator.Types = Artifact
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+? Bot1.Battlefield.Eye of Malcator.Types = Artifact
+
+[Expect]
+Bot1.Battlefield.Eye of Malcator.Types = Artifact
+Bot1.Battlefield.Eye of Malcator.Power = (absent)
+Bot1.Library = Forest; Island; Island; Swamp
+Bot1.Mana =
