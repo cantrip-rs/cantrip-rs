@@ -3154,6 +3154,12 @@ pub struct CombatGroupRule {
 /// Every other blocking restriction still applies. Sources with no functioning abilities provide no exception.
 pub type LandwalkException = fn(&dyn Query, &Asker, ObjectId, ObjectId) -> Keywords;
 
+/// "[A creature] can block [creatures] as though it had reach" (CR 509.1b, 609.4, 702.9b, 702.17b): asked with the source's asker of a
+/// blocker without flying or reach and an attacker with flying, true letting that creature block that one. The blocker gains no
+/// reach, and every other blocking restriction still applies. A printed creature type or color is read through the source's words
+/// (CR 612.2). Dragon Hunter prints it of itself and Dragons.
+pub type BlockAsThoughReachRule = fn(&dyn Query, &Asker, ObjectId, ObjectId) -> bool;
+
 
 /// Additional attackers a blocker may block because of a static rule of this source (CR 509.1a).
 /// Unlike an ability granted to the blocker, the rule holds if the blocker loses its abilities.
@@ -5078,6 +5084,9 @@ pub struct CardDef {
     pub block_rules: &'static [BlockRule],
     /// Landwalk abilities ignored for a block, without removing those abilities (CR 609.4).
     pub landwalk_exceptions: &'static [LandwalkException],
+    /// Its static abilities that let a creature block another as though it had reach (CR 609.4, 702.9b), while it is on the
+    /// battlefield with its abilities.
+    pub blocks_as_though_reach: &'static [BlockAsThoughReachRule],
     /// Static rules that let a blocker block additional attackers (CR 509.1a).
     pub additional_blocks: &'static [AdditionalBlocks],
     /// Its static abilities that limit how many creatures may block an attacker (CR 509.1b), while it is on the battlefield.
@@ -5518,6 +5527,7 @@ impl CardDef {
         spell_rules: &[],
         block_rules: &[],
         landwalk_exceptions: &[],
+        blocks_as_though_reach: &[],
         additional_blocks: &[],
         blocker_limits: &[],
         block_capacities: &[],
@@ -6072,6 +6082,7 @@ rule_lists! {
         StepBegin => |d| d.step_begin.len(),
         TurnBegin => |d| d.turn_begin.len(),
         LandwalkExceptions => |d| d.landwalk_exceptions.len(),
+        BlocksAsThoughReach => |d| d.blocks_as_though_reach.len(),
         UntapLimits => |d| d.untap_limits.len(),
         UncounterableIf => |d| d.uncounterable_if.len(),
         BlockersInstead => |d| d.blockers_instead.len(),
@@ -7170,7 +7181,7 @@ impl CardTable {
         let designators: Vec<bool> = cards.iter().map(|c| c.ascend || c.storied).collect();
         let engines: Vec<bool> = cards.iter().map(|c| c.start_your_engines).collect();
         let block_rules: Vec<bool> =
-            cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocker_limits.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
+            cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocks_as_though_reach.is_empty() || !c.blocker_limits.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
         let attack_rules: Vec<bool> = cards.iter().map(|c| !c.attack_rules.is_empty()).collect();
         let goads: Vec<bool> = cards.iter().map(|c| !c.goads.is_empty()).collect();
         let wither_damage: Vec<bool> = cards.iter().map(|c| !c.wither_damage.is_empty()).collect();

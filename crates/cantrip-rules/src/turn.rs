@@ -1813,7 +1813,8 @@ const BAND: Part = cantrip_api::select::part(&(crate::banding::selection as Sele
 /// Whether `blocker` may block `attacker` (CR 509.1b): a creature that can't block (decayed's too, CR 702.147a), one that
 /// can't be blocked (an ability, or a resolved effect: `EffectKind::CantBeBlocked`), one a resolved effect says can't
 /// block this very attacker (`EffectKind::CantBlockAttacker`), a resolved restriction on the pair
-/// (`EffectKind::BlockRestriction`), one that can block only creatures with flying, flying (CR 702.9b), shadow (CR 702.28b),
+/// (`EffectKind::BlockRestriction`), one that can block only creatures with flying, flying (CR 702.9b,
+/// with `CardDef::blocks_as_though_reach`), shadow (CR 702.28b),
 /// horsemanship (CR 702.31b), fear (CR 702.36b), intimidate (CR 702.13b), skulk (CR 702.118b), landwalk (CR 702.14c),
 /// protection (CR 702.16f), or a resolved rule that only creatures of some colors may block a set the attacker is in
 /// (`LastingRuleKind::CantBeBlockedExceptByColors`) or no token may (`CantBeBlockedByTokens`). Menace (CR 702.111b) is about the
@@ -1862,7 +1863,7 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
     if lasting_colors_barring(cx, attacker, b.colors) {
         return false;
     }
-    if a.has(Keyword::Flying) && !b.has(Keyword::Flying) && !b.has(Keyword::Reach) {
+    if a.has(Keyword::Flying) && !b.has(Keyword::Flying) && !b.has(Keyword::Reach) && !blocks_as_though_reach(cx, blocker, attacker, rule_sources) {
         return false;
     }
     if a.has(Keyword::Shadow) != b.has(Keyword::Shadow) {
@@ -1922,6 +1923,19 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
         }
     }
     !a.protected_from_by(&b, || cantrip_api::mana_value_of(&|c| cx.card(c), cx.s(), blocker, &b), cx.s().obj(blocker).controller)
+}
+
+/// Whether a static ability lets `blocker` block `attacker` as though it had reach (CR 609.4, 702.9b;
+/// `CardDef::blocks_as_though_reach`). It lifts the flying restriction alone.
+fn blocks_as_though_reach(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sources: &[ObjectId]) -> bool {
+    rule_sources.iter().any(|&source| {
+        cx.cards().texts_linked(cx.s(), source).any(|(card, by)| {
+            cx.card(card).blocks_as_though_reach.iter().enumerate().any(|(k, allows)| {
+                let asker = Asker::rule(cx.cards(), cx.s(), source, cx.s().obj(source).controller, by, card, RuleList::BlocksAsThoughReach, k);
+                allows(cx, &asker, blocker, attacker)
+            })
+        })
+    })
 }
 
 /// Whether a resolved rule about a set that takes `attacker` in now lets only creatures of colors that a blocker of `colors` has
