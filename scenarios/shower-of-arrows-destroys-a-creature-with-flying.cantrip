@@ -1,0 +1,40 @@
+# Shower of Arrows destroys target artifact, enchantment, or creature with FLYING (not just power 4+). Bot2's Ornithopter flies: destroyed, then Bot1 scries 1.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Shower of Arrows
+Island
+Island
+Island
+Lightning Bolt
+Mox Ruby
+Mountain
+Island x13
+[Bot2 Deck]
+Spectral Sailor
+Island x19
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shower of Arrows.Cast(Bot2.Battlefield.Spectral Sailor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+[Expect]
+Bot2.Graveyard = Spectral Sailor
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield = Island; Mox Jet
+Bot1.Hand = Island; Island; Lightning Bolt; Mox Ruby

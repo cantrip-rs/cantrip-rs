@@ -1,0 +1,6 @@
+{
+  "name": "Shower of Arrows",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact, enchantment, or creature with flying. Scry 1."
+}
