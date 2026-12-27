@@ -1,0 +1,6 @@
+{
+  "name": "Imp's Mischief",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Change the target of target spell with a single target. You lose life equal to that spell's mana value."
+}

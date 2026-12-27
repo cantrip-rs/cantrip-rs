@@ -1,0 +1,60 @@
+# Bot1's Lightning Bolt aims at Bot2's Ornithopter, which Blossoming Defense then makes hexproof: the Bolt's target is
+# illegal, and Imp's Mischief still changes it (rulings 2004-10-04, 2024-04-12). Bot2 turns it on its own Phantasmal
+# Bear, which is now targeted by the Bolt: its sacrifice triggers and waits above the Bolt (ruling 2004-10-04). Bot2
+# loses 1.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Sapphire
+Ornithopter
+Phantasmal Bear
+Blossoming Defense
+Imp's Mischief
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Hand.Phantasmal Bear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Blossoming Defense.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Imp's Mischief.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Target(Bot2.Battlefield.Phantasmal Bear)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Battlefield.Phantasmal Bear = (absent)
+Stack.Count = 0

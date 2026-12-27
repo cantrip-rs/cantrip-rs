@@ -1,0 +1,62 @@
+# "Target spell with a single target": not Prodigal Sorcerer's ability, though it has one target, and not Dark Ritual,
+# which has none. An Aura spell is a spell: Holy Strength aimed at the Sorcerer is moved to Bot1's Ornithopter, and Bot1
+# loses 1, Holy Strength's mana value.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Ornithopter
+Imp's Mischief
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Prodigal Sorcerer
+Dark Ritual
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+! Bot1.Hand.Imp's Mischief.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+! Bot1.Hand.Imp's Mischief.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Prodigal Sorcerer)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Imp's Mischief.Cast(Stack.Holy Strength)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot2.Battlefield.Prodigal Sorcerer.Toughness = 1

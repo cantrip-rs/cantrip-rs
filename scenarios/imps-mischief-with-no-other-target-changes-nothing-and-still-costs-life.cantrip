@@ -1,0 +1,52 @@
+# Imp's Mischief costs {1}{B}: with Mox Jet spent in the upkeep, two blue mana pay nothing of the {B} (refused). Later,
+# Bot1's Giant Growth targets the only creature there is: there is no other legal target, so it isn't changed (rulings
+# 2004-10-04, 2024-04-12) and the Ornithopter still gets +3/+3, but Bot1 still loses 1 life, Giant Growth's mana value.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Imp's Mischief
+Ornithopter
+Giant Growth
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Hand.Imp's Mischief.Cast(Stack.Giant Growth; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Imp's Mischief.Cast(Stack.Giant Growth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Power = 3

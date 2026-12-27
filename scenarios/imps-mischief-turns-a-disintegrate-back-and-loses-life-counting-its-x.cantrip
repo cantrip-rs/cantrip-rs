@@ -1,0 +1,67 @@
+# Imp's Mischief, an instant, on Bot2's turn: Bot2's Disintegrate (X = 3, mana value 4) aimed at Bot1 is turned on Bot2.
+# The new target is picked as the Mischief resolves (ruling 2004-10-04), and it must change: Bot1 can't keep itself
+# (CR 115.7a, ruling 2024-04-12). Bot1 loses 4 life, the X counted on the stack (CR 202.3e), and it is loss of life, not
+# damage: Circle of Protection: Black, aimed at the Mischief, prevents nothing of it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Circle of Protection: Black
+Imp's Mischief
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Disintegrate
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Circle of Protection: Black.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Disintegrate.Cast(Bot1; X: 3)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Imp's Mischief.Cast(Stack.Disintegrate)
+? Bot1.Mana =
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Circle of Protection: Black.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Imp's Mischief)
+? Stack.Count = 2
+Bot1.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 16
+Bot2.Life = 17
+Stack.Count = 0
