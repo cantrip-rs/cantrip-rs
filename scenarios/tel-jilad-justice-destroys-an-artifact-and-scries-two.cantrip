@@ -1,0 +1,40 @@
+# Tel-Jilad Justice ({1}{G}, "Destroy target artifact. Scry 2."): Forest and Mox Emerald pay on turn 3 and destroy Bot2's Ornithopter, an
+# artifact creature, rather than Bot1's own Mox Emerald. The scry 2 bottoms the Island and then the Mountain beneath the top card.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Tel-Jilad Justice
+Mountain
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Mountain
+Island x10
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tel-Jilad Justice.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island; Mountain)
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Tel-Jilad Justice
+Bot1.Battlefield = Forest; Mox Emerald
+Bot1.Hand = Mountain; Lightning Bolt; Mountain; Island; Island
