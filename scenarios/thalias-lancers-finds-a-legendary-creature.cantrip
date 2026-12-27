@@ -1,0 +1,50 @@
+# Thalia's Lancers: "When this creature enters, you may search your library for a legendary card, reveal it, put it into your
+# hand, then shuffle." Bot1 accepts. Grizzly Bears is refused: it is not legendary. Island is refused: it is a basic land, not
+# a legendary one. Isamaru, Hound of Konda is a legendary card, so it is found. The search is for one card: Isamaru, Hound of
+# Konda and Karakas together are refused. It is revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Thalia's Lancers
+Plains
+Grizzly Bears
+Island
+Isamaru, Hound of Konda
+Karakas
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thalia's Lancers.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Island)
+! Bot1.Search(Isamaru, Hound of Konda; Karakas)
+Bot1.Search(Isamaru, Hound of Konda)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Plains; Isamaru, Hound of Konda
+Bot1.Battlefield = Plains; Mox Pearl; Mox Sapphire; Mox Ruby; Mox Jet; Thalia's Lancers
+Bot1.Revealed = Isamaru, Hound of Konda
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
