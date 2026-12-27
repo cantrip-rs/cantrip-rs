@@ -1,0 +1,8 @@
+{
+  "name": "Jund Sojourners",
+  "manaCost": "{B}{R}{G}",
+  "type": "Creature — Lizard Shaman",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When you cycle this card and when this creature dies, you may have it deal 1 damage to any target.\nCycling {2}{R} ({2}{R}, Discard this card: Draw a card.)"
+}
