@@ -1,0 +1,44 @@
+# "Activate only as a sorcery": not in Bot2's turn, and not with a spell on the stack. On turn 3 it kills Bot1's own Ornithopter and Bot2's Memnite;
+# Bot2's Phyrexian Walker (0/3) has 2 damage.
+[Bot1 Deck]
+Surtland Frostpyre
+Ornithopter
+Black Lotus
+Mox Ruby
+Mox Pearl
+Island x2
+Forest
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Surtland Frostpyre.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+! Bot1.Battlefield.Surtland Frostpyre.Activate(Ability: Scry 2)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Battlefield.Surtland Frostpyre.Activate(Ability: Scry 2)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Surtland Frostpyre.Activate(Ability: Scry 2)
+? Bot1.Graveyard = Surtland Frostpyre; Black Lotus
+Bot1.Arrange(Mountain | Swamp)
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield = Mox Ruby; Mox Pearl
+Bot2.Battlefield = Phyrexian Walker
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Library.Top = Mountain
