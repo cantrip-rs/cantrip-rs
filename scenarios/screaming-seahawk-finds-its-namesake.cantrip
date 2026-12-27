@@ -1,0 +1,48 @@
+# Screaming Seahawk: "When this creature enters, you may search your library for a card named Screaming Seahawk, reveal it,
+# put it into your hand, then shuffle." Bot1 accepts. Air Elemental is refused: it has another name. Screaming Seahawk is a
+# card with that name, so it is found. The search is for one card: Screaming Seahawk and a second one together are refused. It
+# is revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Screaming Seahawk
+Island
+Air Elemental
+Screaming Seahawk
+Screaming Seahawk
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Screaming Seahawk.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Air Elemental)
+! Bot1.Search(Screaming Seahawk; Screaming Seahawk)
+Bot1.Search(Screaming Seahawk)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Screaming Seahawk
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Mox Ruby; Mox Emerald; Screaming Seahawk
+Bot1.Revealed = Screaming Seahawk
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
