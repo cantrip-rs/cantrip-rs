@@ -1,0 +1,8 @@
+{
+  "name": "Marauding Knight",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Phyrexian Zombie Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from white\nThis creature gets +1/+1 for each Plains your opponents control."
+}
