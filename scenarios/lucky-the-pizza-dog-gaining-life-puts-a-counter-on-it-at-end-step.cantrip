@@ -1,0 +1,47 @@
+# Bot1 eats the Food Black Cat made, gaining 3 life on turn 7, so at the beginning of that end step (CR 603.4) Lucky gets a +1/+1
+# counter (CR 122.1): it becomes a 3/3.
+
+[Bot1 Deck]
+Forest
+Mountain
+Swamp
+Lucky the Pizza Dog
+Black Cat
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lucky the Pizza Dog.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Cat.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Battlefield.Food Token = (absent)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Lucky the Pizza Dog.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Lucky the Pizza Dog.Power = 3
+Bot1.Battlefield.Lucky the Pizza Dog.Toughness = 3

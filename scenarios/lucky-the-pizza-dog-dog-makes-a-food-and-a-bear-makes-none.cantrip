@@ -1,0 +1,43 @@
+# Akoum Hellhound is a Dog, so Lucky the Pizza Dog makes a Food when it is cast (CR 603.2). Grizzly Bears is a Bear, so casting it makes
+# none. Gaining no life this turn, the end step trigger (CR 603.4) does nothing: Lucky stays a 2/2.
+
+[Bot1 Deck]
+Forest
+Mountain
+Lucky the Pizza Dog
+Akoum Hellhound
+Grizzly Bears
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lucky the Pizza Dog.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akoum Hellhound.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Forest; Mountain; Lucky the Pizza Dog; Akoum Hellhound; Grizzly Bears; Food Token
+Bot1.Battlefield.Lucky the Pizza Dog.Power = 2
+Bot1.Battlefield.Lucky the Pizza Dog.Toughness = 2
