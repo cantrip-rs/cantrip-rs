@@ -1,0 +1,35 @@
+# Minister of Inquiries: the {T} of "{T}, Pay {E}" is part of the cost (CR 602.2). On turn 3 it mills Bot2 once with two counters,
+# leaving one; a second activation is refused with a counter in hand, because the Minister is tapped, and Bot2's graveyard stays at 3.
+
+[Bot1 Deck]
+Minister of Inquiries
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Minister of Inquiries.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Minister of Inquiries.Activate(Ability: #2; Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Minister of Inquiries.Activate(Ability: #2; Bot2; Cost: short)
+? Bot2.Graveyard.Count = 3
+? Bot1.Energy = 1
+
+[Expect]
+Turn = 3
+Bot1.Energy = 1
+Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Minister of Inquiries.Tapped = true
