@@ -1,0 +1,47 @@
+# Treasure Mage: "When this creature enters, you may search your library for an artifact card with mana value 6 or greater,
+# reveal it, put it into your hand, then shuffle." Bot1 accepts. Gilded Lotus is refused: its mana value is 5. Shivan Dragon
+# is refused: its mana value is 6, but it is not an artifact. Wurmcoil Engine is an artifact card with mana value 6, so it is
+# found. The search is for one card: Wurmcoil Engine and Darksteel Colossus together are refused. It is revealed and put into
+# the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Treasure Mage
+Island
+Island
+Island
+Gilded Lotus
+Shivan Dragon
+Wurmcoil Engine
+Darksteel Colossus
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Treasure Mage.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Gilded Lotus)
+! Bot1.Search(Shivan Dragon)
+! Bot1.Search(Wurmcoil Engine; Darksteel Colossus)
+Bot1.Search(Wurmcoil Engine)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Wurmcoil Engine
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Pearl; Treasure Mage
+Bot1.Revealed = Wurmcoil Engine
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
