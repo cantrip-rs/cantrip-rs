@@ -14,7 +14,7 @@ fn target_mount_becomes_saddled(g: &mut dyn Game, item: &StackItem) -> Result<()
 /// and an artifact, and is a creature as well.
 fn target_vehicle_becomes_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(vehicle) = targets::object(g, item, 0) else { return Ok(()) };
-    g.add_effect(item.object, vehicle, EffectKind::AddTypes(TypeSet::of(&[CardType::Creature])), Duration::EndOfTurn);
+    g.add_effect(item.object, vehicle, EffectKind::AddTypes(TypeSet::of(&[CardType::Artifact, CardType::Creature])), Duration::EndOfTurn);
     Ok(())
 }
 

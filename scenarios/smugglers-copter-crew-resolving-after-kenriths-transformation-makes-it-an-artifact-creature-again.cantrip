@@ -1,0 +1,68 @@
+# Crew: "This Vehicle becomes an artifact creature until end of turn" (CR 702.122a, 205.1b): it gives the artifact type as well as the
+# creature type. Smuggler's Copter is a creature by its first crewing; with a second crew ability on the stack, Bot1 enchants it with Kenrith's
+# Transformation (at instant speed through Leyline of Anticipation), which leaves it a green Elk creature and no artifact. The crew ability
+# then resolves, with the later timestamp (CR 613.7), and the Copter is an artifact creature again, still without its abilities.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Smuggler's Copter
+Sol Ring
+Mox Emerald
+Mox Ruby
+Memnite
+Memnite
+Kenrith's Transformation
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Memnite#2)
+Bot1.Hand.Kenrith's Transformation.Cast(Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Creature
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+Bot1.Battlefield.Smuggler's Copter.Colors = Green
+Bot1.Battlefield.Smuggler's Copter.Power = 3
+Bot1.Battlefield.Smuggler's Copter.Keywords = (absent)

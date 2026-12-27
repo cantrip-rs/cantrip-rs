@@ -43,7 +43,7 @@ fn grow_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !g.chars(artifact).is(CardType::Creature) {
         let robot = g.words(item.object).subtype(Subtype::Robot);
         instruction(g, |g| {
-            g.add_effect(item.object, artifact, EffectKind::AddTypes(TypeSet::of(&[CardType::Creature])), Duration::Indefinite);
+            g.add_effect(item.object, artifact, EffectKind::AddTypes(TypeSet::of(&[CardType::Artifact, CardType::Creature])), Duration::Indefinite);
             g.add_effect(item.object, artifact, EffectKind::AddSubtype(robot), Duration::Indefinite);
             g.add_effect(item.object, artifact, EffectKind::SetPt(0, 0), Duration::Indefinite);
         });
