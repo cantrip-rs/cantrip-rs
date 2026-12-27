@@ -4881,6 +4881,31 @@ pub fn you_discard_a_nonland_card(q: &dyn Query, me: &Asker, event: &Event) -> O
 /// "Whenever you discard a nonland card" as a trigger condition: `triggered(YOU_DISCARD_A_NONLAND_CARD, ..)`.
 pub const YOU_DISCARD_A_NONLAND_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_nonland_card);
 
+/// The card a mill moved where it can be found, and the player who milled it (the library's owner): `event` is a move with
+/// `ZoneReason::Mill`, always out of a library, into a public zone (CR 701.17c, 400.2) - a graveyard, or where replacement
+/// effects sent it instead: exile (Rest in Peace), or the command zone (Progenitus as a commander, CR 903.9b). A card a
+/// replacement effect shuffles back into its library (Darksteel Colossus) is recorded as a move from the library to the library
+/// with the same reason, so it is told apart by where it went: a hidden zone, where a milled card can't be found.
+pub fn milled_card(event: &Event) -> Option<(ObjectId, PlayerId)> {
+    match event {
+        Event::ZoneChange { new, from, to, reason: ZoneReason::Mill, .. } if !to.kind().is_hidden() => Some((*new, from.player)),
+        _ => None,
+    }
+}
+
+/// "Whenever a player mills a nonland card" and "whenever one or more nonland cards are milled" (CR 701.17a, 603.2c): each
+/// nonland card found by `milled_card`, whoever's it was and whoever milled it. Whether it is a nonland card is judged on the
+/// card in the zone it moved to. Each card is one match, so an ability without a batch rule triggers once for each (Glowing
+/// One); with `sums_per_subject` (the subject is the same for all) the cards of one batch (one simultaneous mill) are one
+/// triggering, each adding one to its amount (The Wise Mothman).
+pub fn nonland_card_milled(q: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    let (card, _) = milled_card(event)?;
+    (!q.chars(card).is(CardType::Land)).then_some(Fired { subject: Target::None, data: [1, 0] })
+}
+
+/// A nonland card being milled as a trigger condition: `triggered(A_NONLAND_CARD_IS_MILLED, ..)`.
+pub const A_NONLAND_CARD_IS_MILLED: Trigger = when_asked(EventMask::ZONE_CHANGE, nonland_card_milled);
+
 /// "Whenever an opponent discards a card" (CR 701.9a, 603.2): each card of a discard is its own event, so the ability triggers
 /// once for each card an opponent of its controller discards, and the card is what it is about. Sangromancer, Abyssal
 /// Nocturnus and Nath of the Gilt-Leaf print it.
