@@ -1,0 +1,6 @@
+{
+  "name": "Inspired Tinkering",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top three cards of your library. Until the end of your next turn, you may play those cards.\nCreate three Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

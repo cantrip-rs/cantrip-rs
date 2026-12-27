@@ -1,0 +1,28 @@
+# Inspired Tinkering ({4}{R}): "Exile the top three cards of your library. Until the end of your next turn, you may play those cards.
+# Create three Treasure tokens." Turn 1 Bot1 casts two Black Lotuses, sacrifices both for six red mana and casts the five-mana sorcery.
+# Its library is all Mountains, so the three exiled cards are Mountains, and three untapped Treasures appear.
+
+[Bot1 Deck]
+Black Lotus x2
+Inspired Tinkering
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Inspired Tinkering.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Exile.Count = 3
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot1.Battlefield.Treasure Token#4 = (absent)
+Bot1.Graveyard = Inspired Tinkering; Black Lotus; Black Lotus

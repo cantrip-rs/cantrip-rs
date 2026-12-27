@@ -1,0 +1,31 @@
+# Inspired Tinkering: "Until the end of your next turn, you may play those cards." The three exiled cards are Mountains. Bot1 plays one on turn 1
+# and one on turn 3, its next turn. On turn 5 the third can't be played any more and stays in exile.
+
+[Bot1 Deck]
+Black Lotus x2
+Inspired Tinkering
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Inspired Tinkering.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Exile.Mountain.Play
+? Bot1.Battlefield.Mountain#2.Tapped = false
+[T5 Bot1.Main1]
+! Bot1.Exile.Mountain.Play
+
+[Expect]
+Turn = 5
+Exile = Mountain
+Bot1.Battlefield.Mountain#3 = (absent)
+Bot1.Battlefield.Treasure Token#3.Tapped = false
