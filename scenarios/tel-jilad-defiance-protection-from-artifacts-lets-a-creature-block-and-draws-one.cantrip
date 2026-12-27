@@ -1,0 +1,71 @@
+# Tel-Jilad Defiance ({1}{G} instant, "Target creature gains protection from artifacts until end of turn. Draw a card."): on turn 6 Bot2
+# casts it on its Grizzly Bears before combat. Protection from artifacts does not stop Bot1's non-artifact Alseid from blocking, so the block
+# is accepted and Alseid's lifelink gains Bot1 one life (20 to 21). Bot2's turn-6 draw leaves 16 cards in library; the Defiance draws
+# exactly one more, so the library ends at 15.
+
+[Bot1 Deck]
+Plains
+Alseid of Life's Bounty
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Island
+Grizzly Bears
+Tel-Jilad Defiance
+Forest
+Island
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alseid of Life's Bounty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Tel-Jilad Defiance.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Alseid of Life's Bounty > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Life = 21
+Bot2.Library.Count = 15
