@@ -4462,6 +4462,19 @@ pub fn face_down_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Ev
     }
 }
 
+/// "Whenever a creature you control but don't own dies" (CR 108.3, 603.10a, 700.4): its controller as it last was on the
+/// battlefield. The trigger is about it, so its card is found where it went as it resolves. Thieving Amalgam and Edea, Possessed
+/// Sorceress print it.
+pub fn creature_you_control_but_dont_own_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, .. } if q.obj(*old).owner != me.controller => {
+            creature_you_control_dies(q, me, event)?;
+            Fired::about(Target::Object(*old))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever this creature or another creature you control dies" (CR 700.4, 603.10a, 700.7): `this_or_another_of_types_you_control_dies`
 /// for creatures. Zulaport Cutthroat and Vengeful Bloodwitch print it.
 pub fn this_or_another_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
