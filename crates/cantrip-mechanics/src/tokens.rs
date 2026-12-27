@@ -1886,6 +1886,17 @@ pub static NINJA: CardDef = CardDef {
     ..token!(Ninja)
 };
 
+/// "For each opponent, create a [token] that's tapped and attacking that player" (CR 508.4): one `token` per opponent of the
+/// ability's controller, created together as one event, each attacking the opponent it names (`create_tokens_attacking_each`).
+/// Ainok Strike Leader (Goblins) and Endless Foot Assault (Ninjas) print it.
+pub fn one_attacking_token_for_each_opponent(g: &mut dyn Game, item: &StackItem, token: &'static CardDef) -> Result<(), Suspend> {
+    let id = g.card_id(token);
+    let entries: Vec<EntersAttacking> =
+        g.state().opponents(item.controller).map(|opponent| EntersAttacking::exactly(Target::Player(opponent))).collect();
+    g.create_tokens_attacking_each(id, item.controller, true, &entries)?;
+    Ok(())
+}
+
 /// "Create a 2/2 red Mutant creature token" as an effect (CR 111.1): one `MUTANT` under the controller of the resolving
 /// spell or ability. Jennika, Bad Apple Big Sister and Mighty Mutanimals print it.
 pub fn create_a_mutant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

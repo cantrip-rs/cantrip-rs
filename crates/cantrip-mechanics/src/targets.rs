@@ -1033,6 +1033,16 @@ pub fn mana_value_is_x_or_less(q: &dyn Query, id: ObjectId) -> bool {
     q.announced_x().is_none_or(|x| q.mana_value(id) <= x)
 }
 
+fn creature_with_power_x_or_less_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t)
+        && matches!(t, Target::Object(id) if q.announced_x().is_none_or(|x| q.chars(id).power.is_some_and(|power| i64::from(power) <= i64::from(x))))
+}
+
+/// "Target creature with power X or less" (CR 107.3a, 115.1): judged against the X announced as `mana_value_is_x` tells, so the slot
+/// is chosen after X (`late_targets`, `targets_after_x`), and again as it resolves (CR 608.2b), when a creature whose power has
+/// grown past X is an illegal target. Entrancing Lyre, Gang Up and Minamo Sightbender print it.
+pub const CREATURE_WITH_POWER_X_OR_LESS: TargetSpec = target(creature_with_power_x_or_less_filter);
+
 /// The stack item of a spell an ability asks about: on the stack, or as it last was there once it has left it (CR 608.2h).
 /// Its X, its targets and how it was paid for are read from it, so a spell countered before the ability resolves still
 /// answers. Casualty (`casualty::x`), Old Stickfingers and Geometer's Arthropod read an X from it, Spinerock Tyrant the targets.
