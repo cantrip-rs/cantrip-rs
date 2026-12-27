@@ -1,0 +1,30 @@
+# Hero of Iroas reduces only Aura spells. After Black Lotus (white) pays the Hero's cost, one W is left, which cannot pay the full {1}{W}
+# of Mighty Leap. The cast is refused, so the Hero stays 2/2 (CR 601.2f).
+
+[Bot1 Deck]
+Hero of Iroas
+Black Lotus
+Mighty Leap
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hero of Iroas.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mighty Leap.Cast(Bot1.Battlefield.Hero of Iroas; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Hero of Iroas.Power = 2
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hero of Iroas.Power = 2
+Bot1.Battlefield.Hero of Iroas.Toughness = 2
