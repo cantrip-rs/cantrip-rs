@@ -1,0 +1,89 @@
+# Army of the Damned is refused on turn 3 with seven sources for {5}{B}{B}{B}. On turn 7 nine sources include Mox Jet and two
+# Swamps for {B}{B}{B}, and eight of them pay the cost exactly; thirteen tapped Zombies arrive. On turn 9 ten sources pay the
+# flashback {7}{B}{B}{B} exactly and thirteen more tapped Zombies arrive, Army of the Damned is exiled (CR 702.34a), and the
+# last Zombie is Token#26.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Swamp
+Army of the Damned
+Swamp
+Island
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Army of the Damned.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Army of the Damned.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Zombie Token#13.Power = 2
+? Bot1.Battlefield.Zombie Token#13.Toughness = 2
+? Bot1.Battlefield.Zombie Token#13.Colors = Black
+? Bot1.Battlefield.Zombie Token#13.Subtypes = Zombie
+? Bot1.Battlefield.Zombie Token#1.Tapped = true
+? Bot1.Battlefield.Zombie Token#13.Tapped = true
+? Bot1.Battlefield.Zombie Token#14 = (absent)
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Army of the Damned.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main2]
+! Bot1.Exile.Army of the Damned.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Army of the Damned
+Bot1.Battlefield.Zombie Token#26.Power = 2
+Bot1.Battlefield.Zombie Token#26.Tapped = true
+Bot1.Battlefield.Zombie Token#27 = (absent)
