@@ -1,0 +1,97 @@
+# Mari, the Killing Quill: Bot2's Memnite and Kobolds of Kher Keep and Bot3's Phyrexian Walker are exiled with hit
+# counters, Bot1's own Ornithopter dies into its graveyard. Mari damages Bot2, so Bot3's card can't be chosen, nor both
+# of Bot2's. Bot1 removes no counter ("you may"): no card and no Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Mari, the Killing Quill
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Shock
+Mox Ruby
+Shock
+Ornithopter
+Mox Ruby
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Kobolds of Kher Keep
+Island x20
+
+[Bot3 Deck]
+Phyrexian Walker
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mari, the Killing Quill.Cast
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Kobolds of Kher Keep.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock#1.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Shock#1.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Hand.Shock.Cast(Kobolds of Kher Keep)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Attack(Mari, the Killing Quill > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Phyrexian Walker)
+! Bot1.Choose(Memnite; Kobolds of Kher Keep)
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot2.Exile.Memnite.Counters.Hit = 1
+Bot2.Exile.Kobolds of Kher Keep.Counters.Hit = 1
+Bot3.Exile.Phyrexian Walker.Counters.Hit = 1
+Bot1.Graveyard = Shock; Ornithopter; Shock; Lightning Bolt; Shock; Black Lotus
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Treasure Token = (absent)

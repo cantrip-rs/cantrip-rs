@@ -1,0 +1,46 @@
+# Mari, the Killing Quill, her word "Rogues" changed to "Goblins" by Artificial Evolution (CR 612.2): Raging Goblin has
+# deathtouch, the Rogue Ali Baba hasn't, and Mari, still an Assassin, has it.
+
+[Bot1 Deck]
+Black Lotus
+Mari, the Killing Quill
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Ali Baba
+Raging Goblin
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mari, the Killing Quill.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ali Baba.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Mari, the Killing Quill)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rogue)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Raging Goblin.Keywords = Deathtouch; Haste
+Bot1.Battlefield.Ali Baba.Keywords = (absent)
+Bot1.Battlefield.Mari, the Killing Quill.Keywords = Deathtouch
