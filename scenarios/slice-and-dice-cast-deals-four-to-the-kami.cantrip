@@ -1,0 +1,53 @@
+# Slice and Dice's spell deals 4 damage to each creature. Bot2's Kami of Old Stone (1/7) survives with Damage = 4 (a 3-damage mutant
+# leaves Damage = 3). Bot1 casts Black Lotus on turn 1 and plays a Mountain on turns 1, 3 and 5; on turn 5 it taps three Mountains
+# and Black Lotus (RRR) for six mana ({4}{R}{R}) and casts Slice and Dice.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Mountain
+Slice and Dice
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Kami of Old Stone
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Kami of Old Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Slice and Dice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Kami of Old Stone.Damage = 4
+Bot1.Graveyard.Count = 2
