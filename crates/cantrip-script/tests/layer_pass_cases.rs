@@ -572,6 +572,10 @@ const INERT: &[(&str, &str)] = &[
         "its toughness effect counts the Gates its controller controls, and the synthetic boards hold none; its scenarios show +0/+1 for each Gate it controls, none for an opponent's, and vigilance with no Gate",
     ),
     (
+        "Glaive of the Guildpact",
+        "its power effect counts the Gates its controller controls, and the synthetic boards hold none; its scenarios show +1/+0 for each Gate its controller controls and none for an opponent's, and vigilance and menace on the equipped creature",
+    ),
+    (
         "Gatherer of Graces",
         "its effect counts the Auras attached to it, whoever controls them, and the synthetic boards hold no attachments; its scenarios show +1/+1 for each Aura attached to it and the loss of one when an Aura is sacrificed",
     ),
