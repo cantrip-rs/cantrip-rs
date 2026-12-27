@@ -25,11 +25,11 @@ fn exile_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 /// "Roll a d10. Return up to X cards from among cards exiled with this artifact to their owners' hands, where X is the result"
 /// (CR 608.2c): the controller chooses up to X of the cards exiled with the artifact, which was sacrificed to pay for it.
-/// With nothing exiled the roll is made and nothing returns.
+/// With nothing exiled the roll is made and nothing returns; a result below zero is zero (CR 107.1b).
 fn roll_and_return_up_to_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = g.roll_die(item.controller, 10).result;
+    let x = g.roll_die(item.controller, 10).result.max(0) as u32;
     let exiled = g.exiled_with(g.linked(item));
-    let chosen = choose::select(g, item.controller, item.object, Purpose::ReturnToHand, exiled, select::cards(select::up_to(x as u32)))?;
+    let chosen = choose::select(g, item.controller, item.object, Purpose::ReturnToHand, exiled, select::cards(select::up_to(x)))?;
     g.return_to_hand(&chosen);
     Ok(())
 }
