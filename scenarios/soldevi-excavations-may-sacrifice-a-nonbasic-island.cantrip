@@ -1,0 +1,19 @@
+# "An untapped Island" is any land with that type: Tundra (Plains Island) may be sacrificed.
+[Bot1 Deck]
+Tundra
+Soldevi Excavations
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Soldevi Excavations.Play
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Soldevi Excavations
+Bot1.Battlefield.Soldevi Excavations.Tapped = false
+Bot1.Graveyard = Tundra

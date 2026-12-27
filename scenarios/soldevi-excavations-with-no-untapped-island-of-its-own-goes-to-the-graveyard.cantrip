@@ -1,0 +1,25 @@
+# Bot1's Island is tapped and the untapped one is Bot2's; Bot1's untapped Forest is no Island. There is nothing to sacrifice, so Soldevi Excavations
+# goes to the graveyard and is never on the battlefield.
+[Bot1 Deck]
+Island
+Dryad Arbor
+Soldevi Excavations
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Soldevi Excavations.Play
+? Bot1.Graveyard = Soldevi Excavations
+
+[Expect]
+Bot1.Battlefield = Dryad Arbor; Island
+Bot2.Battlefield = Island

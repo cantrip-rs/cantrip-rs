@@ -1,0 +1,28 @@
+# Soldevi Excavations would enter, so Bot1 sacrifices its one untapped Island (accepting) and the Excavations enter the battlefield.
+# The Island is the only land Bot1 controls, so it is the Island sacrificed; Soldevi Excavations is the only permanent left.
+
+[Bot1 Deck]
+Island
+Soldevi Excavations
+Island x25
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Soldevi Excavations.Play
+Bot1.Accept
+Bot1.Battlefield.Soldevi Excavations.Activate(Ability: Add)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Soldevi Excavations
+Bot1.Graveyard = Island
+Bot1.Mana = {U}{C}
