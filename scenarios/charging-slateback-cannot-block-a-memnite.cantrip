@@ -1,0 +1,44 @@
+# Charging Slateback (Morph {4}{R}; "This creature can't block", CR 509.1b, 702.37a): cast face up for {4}{R} on turn 1 with two
+# Black Lotus. On turn 4 Bot2's Memnite, which has no flying and no other evasion, attacks. The Slateback may not block it: the
+# block is refused, so 1 damage goes through (20 -> 19).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Charging Slateback
+Mountain
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Charging Slateback.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Charging Slateback > Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Charging Slateback.Power = 4
