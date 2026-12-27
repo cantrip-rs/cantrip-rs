@@ -1,0 +1,81 @@
+# Flayer of Loyalties' printed trample and printed annihilator 2. Its cast trigger on turn 5 targets Bot2's Memnite, which goes
+# back to Bot2 at end of turn. On turn 7 Flayer attacks. Annihilator 2 makes Bot2 sacrifice a Forest and an Island, leaving its
+# Forest and Memnite. Memnite blocks: the printed trample lets nine of the ten damage through, so Bot2 goes from 20 to 11.
+
+[Bot1 Deck]
+Eldrazi Temple
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Flayer of Loyalties
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Forest
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flayer of Loyalties.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 10
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Attack(Flayer of Loyalties > Bot2)
+Bot2.Choose(Forest#1; Island)
+Bot2.Block(Memnite > Flayer of Loyalties)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 11
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Island = (absent)

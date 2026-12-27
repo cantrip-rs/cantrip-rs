@@ -1,0 +1,50 @@
+# Flayer of Loyalties' first ability triggers on the cast (CR 603.2, 701.6a), so it resolves although Counterspell has countered
+# the spell. Bot2's Memnite is 10/10 under Bot1's control with haste and trample: it attacks at once, its annihilator 2 triggers,
+# and Bot2, who has nothing to sacrifice, takes 10. On the next turn Memnite is Bot2's again, 1/1 and without keywords (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Flayer of Loyalties
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Flayer of Loyalties.Cast(Ability: Without paying)
+Bot1.Hand.Counterspell.Cast(Bot1.Stack.Flayer of Loyalties; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Battlefield = Memnite
+? Bot1.Graveyard = Counterspell; Flayer of Loyalties; Show and Tell; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 10
+? Bot1.Battlefield.Memnite.Toughness = 10
+? Bot1.Battlefield.Memnite.Keywords = Haste; Trample
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 1
+[T1 Bot1.Main2]
+? Bot2.Life = 10
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield = Omniscience

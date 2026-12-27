@@ -1,0 +1,46 @@
+# Flayer of Loyalties' cast trigger with its only target gone does nothing (CR 608.2b): Lightning Bolt kills Bot2's Memnite in
+# response. The other creature, Ornithopter, isn't taken in its place, and the Flayer itself resolves.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Ornithopter
+Flayer of Loyalties
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Flayer of Loyalties.Cast(Ability: Without paying)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Flayer of Loyalties.Power = 10
+Bot2.Graveyard = Memnite
