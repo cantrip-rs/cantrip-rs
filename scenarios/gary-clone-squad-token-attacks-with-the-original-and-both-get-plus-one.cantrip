@@ -1,0 +1,52 @@
+# Gary Clone kicked once (squad {2}): the token copy and the original are both named Gary Clone. On turn 3 both attack Bot2. Each
+# attacking Gary Clone is 1/3. Each attack sets off its own trigger (CR 603.2), and each trigger gives every creature its controller
+# controls named Gary Clone +1/+0 (CR 613.4c): two triggers make each Gary 3/3, so both deal 3 and Bot2 goes from 20 to 14. If only
+# the trigger's source were pumped, Bot2 would be at 16; if only one trigger fired, at 18.
+
+[Bot1 Deck]
+Gary Clone
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gary Clone.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gary Clone#1 > Bot2; Gary Clone#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14

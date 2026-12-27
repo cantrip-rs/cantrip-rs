@@ -1,0 +1,58 @@
+# Gary Clone, kicked once with squad {2} (CR 702.157a): {1}{W} plus {2} is four mana, paid by four Moxen (Pearl gives the W). The
+# original and one token copy are Gary Clones, 1/3. On turn 3 the original attacks Bot2 alone. Its trigger gives each Gary Clone its
+# controller controls +1/+0 until end of turn (CR 603.2, 613.4c), so the attacker deals 2 and Bot2 goes from 20 to 18.
+# Bot1 also controls a Memnite (a 1/1 creature that is not named Gary Clone): the trigger leaves it at 1/1.
+
+[Bot1 Deck]
+Gary Clone
+Memnite
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gary Clone.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gary Clone#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Gary Clone#1.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
