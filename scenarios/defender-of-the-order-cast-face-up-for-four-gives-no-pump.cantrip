@@ -1,0 +1,31 @@
+# Defender of the Order cast face up for {3}{W} on turn 1 (Black Lotus gives three white, the Plains one more). It has no trigger
+# when cast face up, so Memnite stays 1/1 and the Defender is a plain 2/4.
+
+[Bot1 Deck]
+Black Lotus
+Defender of the Order
+Memnite
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Defender of the Order.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Defender of the Order.Power = 2
+Bot1.Battlefield.Defender of the Order.Toughness = 4
+Bot1.Battlefield.Memnite.Toughness = 1
