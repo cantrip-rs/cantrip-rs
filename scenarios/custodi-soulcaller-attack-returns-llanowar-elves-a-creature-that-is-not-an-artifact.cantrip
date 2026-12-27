@@ -1,0 +1,57 @@
+# Custodi Soulcaller's attack trigger takes a creature card, not an artifact: Llanowar Elves (mana value 1, a green creature that is not an
+# artifact) is killed by Bot2's Lightning Bolt on turn 2, and Custodi Soulcaller attacks Bot2 alone on turn 5. X is 1, so Elves returns to
+# the battlefield (CR 603.2, 608.2b). Melee (CR 702.121a) makes Custodi 2/3, so Bot2 goes from 20 to 18. Memnite (an artifact creature) in
+# the Memnite scenario cannot show the difference, since it is an artifact too.
+
+[Bot1 Deck]
+Llanowar Elves
+Mox Pearl
+Mox Jet
+Forest
+Plains
+Custodi Soulcaller
+Island x13
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Target: Llanowar Elves)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Custodi Soulcaller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Custodi Soulcaller > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Llanowar Elves.Power = 1
