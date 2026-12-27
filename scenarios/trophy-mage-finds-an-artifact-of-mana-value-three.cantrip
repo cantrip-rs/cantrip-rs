@@ -1,0 +1,49 @@
+# Trophy Mage: "When this creature enters, you may search your library for an artifact card with mana value 3, reveal it, put
+# it into your hand, then shuffle." Bot1 accepts. Mind Stone is refused: its mana value is 2. Icy Manipulator is refused: its
+# mana value is 4. Trinket Mage is refused: its mana value is 3, but it is not an artifact. Worn Powerstone is an artifact
+# card with mana value 3, so it is found. The search is for one card: Worn Powerstone and a second one together are refused.
+# It is revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Trophy Mage
+Island
+Island
+Island
+Mind Stone
+Icy Manipulator
+Trinket Mage
+Worn Powerstone
+Worn Powerstone
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trophy Mage.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Mind Stone)
+! Bot1.Search(Icy Manipulator)
+! Bot1.Search(Trinket Mage)
+! Bot1.Search(Worn Powerstone; Worn Powerstone)
+Bot1.Search(Worn Powerstone)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Worn Powerstone
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Pearl; Trophy Mage
+Bot1.Revealed = Worn Powerstone
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
