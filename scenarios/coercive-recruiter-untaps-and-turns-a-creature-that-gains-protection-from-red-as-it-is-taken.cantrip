@@ -1,0 +1,53 @@
+# Coercive Recruiter: Bot1's Akroma's Memorial gives its creatures protection from black and from red, so the moment Raging
+# Goblin is Bot1's it could no longer be this red creature's target (CR 702.16b). Targets are judged once, as the ability
+# starts to resolve (CR 608.2b), so the Goblin is untapped and becomes a Pirate all the same.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Emerald
+Sol Ring
+Akroma's Memorial
+Coercive Recruiter
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Akroma's Memorial.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin > Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Coercive Recruiter.Cast
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Tapped = false
+Bot1.Battlefield.Raging Goblin.Subtypes = Berserker; Goblin; Pirate
+Bot1.Battlefield.Raging Goblin.Keywords = FirstStrike; Flying; Haste; Trample; Vigilance
