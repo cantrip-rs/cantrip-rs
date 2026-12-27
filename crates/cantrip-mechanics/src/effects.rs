@@ -6887,7 +6887,8 @@ pub fn target_creature_gets_then_gains_if(
 /// permanents `player` controls now that tie for the greatest mana value (`Query::mana_value`: tokens, copies and face-down
 /// permanents read as the rules say) in the one group of their creatures and planeswalkers, so a planeswalker of 5 outranks a
 /// creature of 3. The player chooses among them (CR 701.21a, 608.2d). Break Under Pressure sacrifices one of them; End of
-/// the Hunt exiles one; Flare of Malice's `each_opponent_sacrifices` asks it of each opponent's permanents.
+/// the Hunt exiles one; `each_opponent_sacrifices_a_greatest_creature_or_planeswalker` asks it of each opponent's
+/// permanents.
 pub fn greatest_mana_value_creature_or_planeswalker(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
     let group: Vec<ObjectId> = q
         .permanents_of(player)
@@ -6899,6 +6900,16 @@ pub fn greatest_mana_value_creature_or_planeswalker(q: &dyn Query, player: Playe
         .collect();
     let greatest = group.iter().map(|&id| q.mana_value(id)).max().unwrap_or(0);
     group.into_iter().filter(|&id| q.mana_value(id) == greatest).collect()
+}
+
+/// "Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they
+/// control" as a spell's whole effect (CR 101.4, 701.21a, 101.2): `each_opponent_sacrifices` does the turn order, each opponent's
+/// choice among their own permanents tied for the greatest (`greatest_mana_value_creature_or_planeswalker`, judged before anything is
+/// sacrificed) and the one sacrifice of all the choices. Flare of Malice and Soul Shatter print it.
+pub fn each_opponent_sacrifices_a_greatest_creature_or_planeswalker(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::each_opponent_sacrifices(g, item.controller, item.object, 1, |q, id| {
+        greatest_mana_value_creature_or_planeswalker(q, q.controller(id)).contains(&id)
+    })
 }
 
 /// "Exile each opponent's graveyard" (CR 406.2, 608.2f): every card in the graveyard of each opponent of `controller` still in
