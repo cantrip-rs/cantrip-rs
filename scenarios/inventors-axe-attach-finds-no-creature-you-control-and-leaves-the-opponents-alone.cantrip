@@ -1,0 +1,35 @@
+# Inventor's Axe enters with Bot1 controlling no creature (CR 603.6a, 701.3b): the attach trigger has no legal target, so it is never put on
+# the stack and the Axe stays unattached. Bot2's Ornithopter, the only creature in play, gets no +2/+0 ("you control" does not count it).
+# Bot1 still gets its two energy from the other trigger.
+
+[Bot1 Deck]
+Mox Ruby
+Inventor's Axe
+Island x25
+
+[Bot2 Deck]
+Ornithopter
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inventor's Axe.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Inventor's Axe
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Battlefield.Inventor's Axe.AttachedTo = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

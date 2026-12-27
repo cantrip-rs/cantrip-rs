@@ -1,0 +1,44 @@
+# Inventor's Axe ({R}, flash, CR 702.8): cast at instant speed in Bot2's main phase. Its two enters triggers resolve: "you get {E}{E}"
+# (CR 603.6a, 107.14) and "attach it to target creature you control" (CR 701.3b). Bot1's only creature is an Ornithopter, so it is the
+# one legal target and the Axe attaches to it; equipped, the 0/2 Ornithopter is 2/2. Expect: Energy 2, Axe attached, Ornithopter 2/2.
+
+[Bot1 Deck]
+Ornithopter
+Mox Ruby
+Inventor's Axe
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inventor's Axe.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(you get; attach it)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Battlefield.Inventor's Axe.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2

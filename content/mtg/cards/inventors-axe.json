@@ -1,0 +1,9 @@
+{
+  "name": "Inventor's Axe",
+  "manaCost": "{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Flash\nWhen this Equipment enters, you get {E}{E} (two energy counters).\nWhen this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+0.\nEquip—Pay {E}{E}.",
+  "keywords": [
+    "Flash"
+  ]
+}
