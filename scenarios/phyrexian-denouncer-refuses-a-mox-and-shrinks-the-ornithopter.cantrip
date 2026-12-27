@@ -1,0 +1,41 @@
+# Phyrexian Denouncer's -1/-1 is refused on Bot2's Mox Pearl (a noncreature permanent, not a creature) and is used on Bot2's Ornithopter
+# instead, making it -1/1 (it survives: toughness 1). The Denouncer is sacrificed as the cost.
+
+[Bot1 Deck]
+Black Lotus
+Phyrexian Denouncer
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Phyrexian Denouncer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Phyrexian Denouncer.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Phyrexian Denouncer.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = -1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot2.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Phyrexian Denouncer = (absent)
