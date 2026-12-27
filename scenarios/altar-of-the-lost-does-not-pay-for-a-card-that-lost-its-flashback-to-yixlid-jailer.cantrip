@@ -1,0 +1,59 @@
+# A card with flashback that lost its abilities in the graveyard (Yixlid Jailer, CR 613.1f) is no card with flashback there:
+# Yawgmoth's Will lets Think Twice be cast from the graveyard, and Altar of the Lost's {U}{U} can't pay for it (CR 106.6).
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Altar of the Lost
+Yixlid Jailer
+Think Twice
+Thoughtseize
+Yawgmoth's Will
+Mox Sapphire
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Altar of the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Think Twice)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yawgmoth's Will.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Altar of the Lost.Activate(Colors: U,U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Think Twice.Cast
+? Bot1.Mana = {U}{U} (FlashbackSpellsFromGraveyards)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana = {U}{U} (FlashbackSpellsFromGraveyards)
+Exile = Think Twice; Yawgmoth's Will
