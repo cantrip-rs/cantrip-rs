@@ -1,0 +1,8 @@
+{
+  "name": "Prodigy's Prototype",
+  "manaCost": "{1}{W}{U}",
+  "type": "Artifact — Vehicle",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Whenever one or more Vehicles you control attack, create a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\"\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)"
+}
