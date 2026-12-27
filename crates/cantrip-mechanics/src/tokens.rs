@@ -1032,6 +1032,17 @@ pub fn transform_target_incubator(g: &mut dyn Game, item: &StackItem) -> Result<
     g.transform_by(incubator, item)
 }
 
+/// "Transform all Incubator tokens you control" (CR 701.27a): each Incubator the item's controller controls as this is reached
+/// turns into its Phyrexian artifact creature face; one that already has is no Incubator any more and is left alone. Glissa, Herald
+/// of Predation and The Argent Etchings print it.
+pub fn transform_all_incubators_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let incubators: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| is_incubator_token(g, id)).collect();
+    for incubator in incubators {
+        g.transform_by(incubator, item)?;
+    }
+    Ok(())
+}
+
 /// "When this token dies, you gain 1 life."
 /// The 1/1 black and green Pest creature token with that ability.
 pub static PEST: CardDef = CardDef {

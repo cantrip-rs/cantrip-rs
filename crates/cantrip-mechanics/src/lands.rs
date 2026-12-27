@@ -972,7 +972,7 @@ pub fn count_you_control(q: &dyn LayerQuery, source: ObjectId, counts: &dyn Fn(&
 }
 
 /// Power and toughness each equal the number of a land subtype you control (CR 604.3, 613.4a).
-/// Nightmare counts Swamps and Eluge, the Shoreless Sea counts Islands; the subtype is read through the source's text.
+/// Nightmare and Korlash, Heir to Blackblade count Swamps and Eluge, the Shoreless Sea counts Islands; the subtype is read through the source's text.
 pub fn power_and_toughness_are_subtype_you_control<const SUBTYPE: u16>(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let subtype = q.words(source).subtype(printed(SUBTYPE));
     let n = count_you_control(q, source, &|c| c.has_subtype(subtype));
