@@ -1,0 +1,64 @@
+# Rith, Liberated Primeval: "Flying, ward {2}. Other Dragons you control have ward {2}. At the beginning of your end step,
+# if a creature or planeswalker an opponent controlled was dealt excess damage this turn, create a 4/4 red Dragon with
+# flying." Turn 3: a Bolt on Bot2's 1/1 Elves deals 2 excess, so at Bot1's end step a Dragon token is made. Turn 4: Bot2
+# bolts Bot1's Dragon Moose, which has ward from Rith: Bot2 does not pay {2}. Turn 5: no excess, so no second token.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Dragon Moose
+Rith, Liberated Primeval
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Llanowar Elves
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rith, Liberated Primeval.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Moose.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dragon Token.Power = 4
+? Bot1.Battlefield.Dragon Token.Keywords = Flying
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dragon Moose)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Dragon Moose.Damage = 0
+Bot1.Battlefield.Count = 4

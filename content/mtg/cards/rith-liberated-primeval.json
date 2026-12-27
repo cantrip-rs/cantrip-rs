@@ -1,0 +1,11 @@
+{
+  "name": "Rith, Liberated Primeval",
+  "manaCost": "{2}{R}{G}{W}",
+  "type": "Legendary Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, ward {2}\nOther Dragons you control have ward {2}.\nAt the beginning of your end step, if a creature or planeswalker an opponent controlled was dealt excess damage this turn, create a 4/4 red Dragon creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

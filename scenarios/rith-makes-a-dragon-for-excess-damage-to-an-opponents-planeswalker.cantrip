@@ -1,0 +1,47 @@
+# Rith counts "a creature or planeswalker an opponent controlled": Bot2's Jace Beleren, at 2 loyalty, takes 3 from a Bolt, 1 excess
+# (ruling 2022-09-09, CR 120.10), so Bot1's end step makes a Dragon.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Rith, Liberated Primeval
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rith, Liberated Primeval.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Jace Beleren.Activate(Bot2; Ability: Target player draws)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dragon Token = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Jace Beleren = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Dragon Token.Power = 4
