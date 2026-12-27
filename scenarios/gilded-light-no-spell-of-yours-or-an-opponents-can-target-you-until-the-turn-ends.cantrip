@@ -1,0 +1,55 @@
+# Gilded Light gives Bot1 shroud until end of turn (CR 702.18a). Cast in Bot2's upkeep: Bot2's Bolt cannot be aimed at Bot1 and
+# neither can Bot1's own, while Bot1's Memnite, which has no shroud, is a legal target and dies. On turn 3 the shroud is over and
+# Bot1's second Bolt may target Bot1.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Memnite
+Gilded Light
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gilded Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Memnite; Gilded Light

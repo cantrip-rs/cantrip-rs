@@ -1,0 +1,35 @@
+# Shroud stops targeting only (CR 702.18a). With Gilded Light resolved in Bot2's upkeep, Bot2's Fractured Sanity ("each opponent
+# mills fourteen cards") names no target, so Bot1 mills fourteen of its twenty cards.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Gilded Light
+Island x24
+
+[Bot2 Deck]
+Black Lotus
+Fractured Sanity
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gilded Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Fractured Sanity.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 6
+Bot2.Graveyard = Fractured Sanity; Black Lotus
