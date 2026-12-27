@@ -1,27 +1,21 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, lands, targets::filters};
+use cantrip_mechanics::{effects, lands, sacrifice_one_of, targets::filters};
 use cantrip_oracle as oracle;
 
-const ASK: Question = Question::new(
-    "Sacrifice",
-    "sacrifice an untapped Island?",
-    "If you do, Soldevi Excavations enters the battlefield. If you don't, it goes into its owner's graveyard",
-    "Sacrifice an Island",
-    "Excavations to graveyard",
-);
-
-/// "An untapped Island you control" (CR 118.3, 608.2c): a land of the Island type, controlled by the player asked, that is untapped
-/// as the cost is paid.
-fn untapped_island_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
-    q.controller(id) == asker.controller && !q.obj(id).tapped && filters::land_type::<{ lands::sub(Subtype::Island) }>(q, asker, id)
-}
-
 /// "If this land would enter, sacrifice an untapped Island instead. If you do, put this land onto the battlefield. If you don't, put
-/// it into its owner's graveyard." A replacement with a choice inside it (CR 614.12a), settled before the land moves, as Mox
-/// Diamond's discard is. A player with no untapped Island is never asked: the sacrifice is impossible, and it goes to the graveyard.
+/// it into its owner's graveyard." The sacrifice is an instruction, with no "may" (Mox Diamond has one): a player with an untapped
+/// Island must sacrifice one, choosing only which (CR 614.6, 701.21a), before the land moves (CR 614.12a). "If you don't" is a player
+/// with none they can sacrifice, the impossible instruction being ignored (CR 101.3). An Island is a land of that type, the word read
+/// through this land's text (CR 612.2).
 fn enters(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     let player = entering.controller;
-    if !g.may_pay(g.enters_asker(entering, player), entering.object, sacrifice(1, untapped_island_you_control), &ASK)? {
+    let asker = g.enters_asker(entering, player);
+    let untapped_islands = g
+        .permanents_of(player)
+        .into_iter()
+        .filter(|&id| !g.obj(id).tapped && filters::land_type::<{ lands::sub(Subtype::Island) }>(&*g, &asker, id))
+        .collect();
+    if sacrifice_one_of(g, player, entering.object, 1, untapped_islands)?.is_empty() {
         entering.instead = Some(Zone::graveyard(g.obj(entering.object).owner));
     }
     Ok(())

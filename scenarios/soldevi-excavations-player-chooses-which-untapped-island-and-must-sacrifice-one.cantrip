@@ -1,0 +1,26 @@
+# "Sacrifice an untapped Island instead" has no "may": Bot1 can't decline, only choose which of its untapped Islands goes (CR 614.6,
+# 701.21a). Tundra is one, the Swamp isn't. Tundra is sacrificed, the Island stays and the Excavations enter.
+[Bot1 Deck]
+Tundra
+Island
+Swamp
+Soldevi Excavations
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Soldevi Excavations.Play
+! Bot1.Choose(Swamp)
+Bot1.Choose(Tundra)
+
+[Expect]
+Bot1.Battlefield = Island; Swamp; Soldevi Excavations
+Bot1.Graveyard = Tundra

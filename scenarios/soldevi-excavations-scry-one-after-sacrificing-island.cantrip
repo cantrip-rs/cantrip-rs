@@ -21,7 +21,6 @@ Bot2.Pass
 Bot1.Pass
 [T3 Bot1.Main1]
 Bot1.Hand.Soldevi Excavations.Play
-Bot1.Accept
 Bot1.Battlefield.Sol Ring.Activate
 Bot1.Battlefield.Soldevi Excavations.Activate(Ability: {1}, {T})
 Bot1.Arrange(Island | )
