@@ -1,0 +1,43 @@
+# Wasteland Raider, squad {2} (CR 702.157a): kicked it costs six, so five Swamps on turn 9 refuse the cast for the mana
+# (CR 601.2f, 118.3). Bot2's Alpine Grizzly is not sacrificed, because no Raider enters.
+
+[Bot1 Deck]
+Swamp x5
+Wasteland Raider
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Alpine Grizzly
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Hand.Wasteland Raider.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Battlefield.Count = 5
