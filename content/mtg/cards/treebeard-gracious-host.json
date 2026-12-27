@@ -1,0 +1,11 @@
+{
+  "name": "Treebeard, Gracious Host",
+  "manaCost": "{2}{G}{W}",
+  "type": "Legendary Creature — Treefolk",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Trample, ward {2}\nWhen Treebeard enters, create two Food tokens.\nWhenever you gain life, put that many +1/+1 counters on target Halfling or Treefolk.",
+  "keywords": [
+    "Trample"
+  ]
+}

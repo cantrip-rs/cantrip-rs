@@ -1,0 +1,55 @@
+# Treebeard, Gracious Host: a Food sacrifice gains 3 life, and "Whenever you gain life" targets a Halfling or Treefolk (CR 115.1). Meriadoc
+# Brandybuck is a Halfling Citizen (2/2), and Bot1 chooses him, not Treebeard: he goes to 5/5 and Treebeard stays 0/5 (CR 122.1). Bot1's
+# Ornithopter, neither of the two, is refused as the target.
+
+[Bot1 Deck]
+Forest
+Plains
+Island
+Island
+Treebeard, Gracious Host
+Meriadoc Brandybuck
+Ornithopter
+Island x16
+[Bot2 Deck]
+Forest x21
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Treebeard, Gracious Host.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Meriadoc Brandybuck.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Food Token#1.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Ornithopter)
+Bot1.Target(Meriadoc Brandybuck)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Life = 23
+? Bot1.Battlefield.Meriadoc Brandybuck.Power = 5
+? Bot1.Battlefield.Treebeard, Gracious Host.Power = 0
