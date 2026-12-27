@@ -1,0 +1,45 @@
+# Chemister's Trick's plain cast ({U}{R}, Mox Ruby and Mox Sapphire, exact) gives Bot2's Memnite -2/-0 (power -1) on Turn 4 in Bot2's
+# upkeep. Memnite must attack: declining is refused, and it attacks Bot1 for nothing. The -2/-0 ends with Turn 4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Chemister's Trick
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Chemister's Trick.Cast(Ornithopter)
+Bot1.Hand.Chemister's Trick.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = -1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
