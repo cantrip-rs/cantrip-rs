@@ -1,0 +1,46 @@
+# Essence Depleter's {1}{C} ability (CR 702.114a devoid): on turn 3 Bot1 pays {1}{C} with Wastes ({C}) and an Island, and Bot2 loses 1 while Bot1 gains 1.
+# The Depleter is colorless on the battlefield.
+
+[Bot1 Deck]
+Wastes
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Essence Depleter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Essence Depleter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Essence Depleter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot1.Battlefield.Essence Depleter.Colors = (absent)
