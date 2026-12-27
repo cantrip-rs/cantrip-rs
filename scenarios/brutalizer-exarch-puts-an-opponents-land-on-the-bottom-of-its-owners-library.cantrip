@@ -1,0 +1,45 @@
+# Brutalizer Exarch's second mode: "Put target noncreature permanent on the bottom of its owner's library." On turn 3 the target is
+# Bot2's Forest, the only one; it goes under Bot2's Islands, and nobody shuffles.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Black Lotus
+Brutalizer Exarch
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Island x19
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+? Bot2.Library.Count = 12
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Brutalizer Exarch.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Library.Count = 13
+Bot2.Library.Top = Island
+Bot2.Shuffles = 0
+Bot1.Shuffles = 0
