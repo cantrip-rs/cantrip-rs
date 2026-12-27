@@ -1,0 +1,49 @@
+# Olivia flies over Indulgent Aristocrat for 3. {3}{B}{B} can't be paid with one black and four red mana; with a second
+# black one it can, and Bot1 takes the Aristocrat, a Vampire.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Olivia Voldaren
+Swamp
+Black Lotus
+Mox Jet
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Indulgent Aristocrat
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Olivia Voldaren.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Indulgent Aristocrat.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Olivia Voldaren > Bot2)
+! Bot2.Block(Indulgent Aristocrat > Olivia Voldaren)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Olivia Voldaren.Activate(Bot2.Battlefield.Indulgent Aristocrat; Ability: Gain control; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Olivia Voldaren.Activate(Bot2.Battlefield.Indulgent Aristocrat; Ability: Gain control)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Indulgent Aristocrat.Power = 1
+Bot1.Battlefield.Olivia Voldaren.Power = 3
