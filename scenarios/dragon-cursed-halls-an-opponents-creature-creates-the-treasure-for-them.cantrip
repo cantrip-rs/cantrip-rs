@@ -1,0 +1,32 @@
+# Dragon-Cursed Halls: any creature is a legal target, and the ability it gains is the creature's own, so its controller
+# creates the token (CR 113.8, 611.2a). Bot1 points it at Bot2's Memnite on Bot2's turn; Memnite connects and Bot2 has
+# the Treasure. A land is no target.
+
+[Bot1 Deck]
+Dragon-Cursed Halls
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Dragon-Cursed Halls.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Dragon-Cursed Halls.Activate(Bot1.Battlefield.Dragon-Cursed Halls; Ability: #2)
+Bot1.Battlefield.Dragon-Cursed Halls.Activate(Bot2.Battlefield.Memnite; Ability: #2)
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Battlefield.Treasure Token.Tapped = false
+Bot2.Battlefield.Treasure Token#2 = (absent)
+Bot1.Battlefield.Treasure Token = (absent)

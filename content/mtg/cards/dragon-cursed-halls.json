@@ -1,0 +1,5 @@
+{
+  "name": "Dragon-Cursed Halls",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Until end of turn, target creature gains \"Whenever this creature deals combat damage to a player, create a Treasure token.\""
+}
