@@ -1,0 +1,59 @@
+# Traitorous Blood needs {R}{R} (CR 202.2): on turn 5 Bot1 taps two Forests and one Mountain, which gives only one red, so the
+# cast is refused (CR 601.2h) and the card stays in hand. On turn 7 Bot1 has a second Mountain and pays exactly {1}{R}{R} with
+# Mountain, Mountain and a Forest, and the Elves untaps and attacks for 1 with trample and haste (CR 302.6, 702.19).
+
+[Bot1 Deck]
+Forest
+Forest
+Mountain
+Traitorous Blood
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Traitorous Blood.Cast(Bot2.Battlefield.Llanowar Elves; Mana: short)
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Traitorous Blood.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste; Trample
+Bot1.Attack(Llanowar Elves > Bot2)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Traitorous Blood
+Bot2.Life = 19
+Bot1.Life = 20
+Bot2.Battlefield = Forest; Llanowar Elves
