@@ -1,0 +1,71 @@
+# Inventive Iteration. I returns up to one target creature or planeswalker, not a Mox. II returns an artifact card,
+# one of the two in its controller's graveyard and not the Grizzly Bears card there; it can't be declined. III
+# returns it as Living Breakthrough, a 3/3 with flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Inventive Iteration
+Faithless Looting
+Memnite
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Inventive Iteration.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mox Ruby
+? Bot1.Graveyard.Count = 4
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Memnite)
+? Bot1.Hand.Count = 5
+? Bot1.Graveyard = Black Lotus; Faithless Looting; Grizzly Bears
+Bot1.Hand.Memnite.Cast
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Living Breakthrough = (absent)
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Living Breakthrough; Memnite; Mox Jet; Mox Ruby
+Bot1.Battlefield.Living Breakthrough.Transformed = true
+Bot1.Battlefield.Living Breakthrough.Power = 3
+Bot1.Battlefield.Living Breakthrough.Toughness = 3
+Bot1.Battlefield.Living Breakthrough.Keywords = Flying
