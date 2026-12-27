@@ -1,0 +1,78 @@
+# Guild Artisan, a Background beside the commander Wilson, Refined Grizzly, with three players. On turn 4 Memnite, no commander, attacks Bot2 and nothing happens. Bot1 is at
+# 41 life, which isn't compared. On turn 7 Bot2 is at 39 and Bot3 at 40: Wilson attacking Bot2 makes nothing. On turn 10 it attacks Bot3 for two Treasures.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Memnite
+Swords to Plowshares
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Bot1 Commander]
+Wilson, Refined Grizzly
+Guild Artisan
+
+[Format]
+Commander
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.Wilson, Refined Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Command.Guild Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {R}
+[T4 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T4 Bot1.Main2]
+? Bot2.Life = 39
+? Bot1.Battlefield = Gleemox; Gleemox; Memnite; Wilson, Refined Grizzly; Guild Artisan
+[T7 Bot1.Main1]
+Bot1.Attack(Wilson, Refined Grizzly > Bot2)
+? Stack.Count = 0
+[T7 Bot1.Main2]
+? Bot2.Life = 37
+? Bot1.Battlefield = Gleemox; Gleemox; Memnite; Wilson, Refined Grizzly; Guild Artisan
+[T10 Bot1.Main1]
+Bot1.Attack(Wilson, Refined Grizzly > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Memnite; Wilson, Refined Grizzly; Guild Artisan; Treasure Token; Treasure Token
+? Bot1.Battlefield.Treasure Token#1.Tapped = false
+[T10 Bot1.Main2]
+
+[Expect]
+Turn = 10
+Bot3.Life = 38
