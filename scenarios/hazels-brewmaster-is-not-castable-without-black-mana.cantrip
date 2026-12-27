@@ -1,0 +1,23 @@
+# Hazel's Brewmaster costs {3}{B}: four mana with no black among it (Black Lotus for red and Mox Pearl) does not cast it.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Hazel's Brewmaster
+Island x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Hazel's Brewmaster.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Hazel's Brewmaster = (absent)

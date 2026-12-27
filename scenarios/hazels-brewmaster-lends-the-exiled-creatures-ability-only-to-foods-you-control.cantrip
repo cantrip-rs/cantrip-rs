@@ -1,0 +1,88 @@
+# Hazel's Brewmaster: "Foods you control have all activated abilities of all creature cards exiled with this creature."
+# It exiles Bot2's Shivan Dragon ("{R}: +1/+0", flying). Bot1's Gingerbrute, a Food artifact creature and no token, has
+# the pump as its own ability ("this creature" is the Gingerbrute, the card's ruling) and not flying (only activated
+# abilities). Bot2's Gingerbrute does not, the Brewmaster (no Food) does not, and Haywire Mite, exiled by Swords to
+# Plowshares and not with the Brewmaster, lends nothing (CR 607.2a). A permanent is no target ("from a graveyard").
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Gingerbrute
+Haywire Mite
+Hazel's Brewmaster
+Swords to Plowshares
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Gingerbrute
+Faithless Looting
+Shivan Dragon
+Island
+Island
+Mountain
+Island x3
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gingerbrute.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Haywire Mite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gingerbrute.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Shivan Dragon; Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Haywire Mite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Hazel's Brewmaster.Cast
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Gingerbrute)
+Bot1.Target(Bot2.Graveyard.Shivan Dragon)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gingerbrute.Activate(Ability: Exile target)
+! Bot1.Battlefield.Hazel's Brewmaster.Activate
+! Bot2.Battlefield.Gingerbrute.Activate(Ability: +1/+0)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gingerbrute.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Gingerbrute.Power = 2
+Bot1.Battlefield.Gingerbrute.Toughness = 1
+Bot1.Battlefield.Gingerbrute.Keywords = Haste
+Bot2.Battlefield.Gingerbrute.Power = 1
+Bot1.Battlefield.Hazel's Brewmaster.Power = 3
+Exile = Haywire Mite; Shivan Dragon

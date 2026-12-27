@@ -560,6 +560,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect grants the activated and triggered abilities of the last card chosen among those exiled with it, a chosen-object record and exile links no synthetic state holds; its scenarios show the tap ability and tapped trigger of the chosen card, a granted linked pair kept apart from Koh's own, the replacement by a later choice, and the loss when the card leaves exile",
     ),
     (
+        "Hazel's Brewmaster",
+        "its effect gives the activated abilities of the creature cards exiled with it, a link no synthetic state makes; it reads them through the view and writes abilities only",
+    ),
+    (
         "Hold the Gates",
         "its toughness effect counts the Gates its controller controls, and the synthetic boards hold none; its scenarios show +0/+1 for each Gate it controls, none for an opponent's, and vigilance with no Gate",
     ),

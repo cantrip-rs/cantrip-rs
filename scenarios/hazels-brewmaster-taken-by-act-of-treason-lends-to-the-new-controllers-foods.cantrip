@@ -1,0 +1,95 @@
+# Hazel's Brewmaster: "Foods you control" and "exiled with this creature" - "you" is its controller. Turn 1 it exiles
+# Shivan Dragon. Turn 2 Bot2 takes it with Act of Treason: the Dragon's "{R}: +1/+0" goes to Bot2's Gingerbrute and is
+# gone from Bot1's (CR 613.1b, 613.1f), and its attack trigger makes Bot2 a Food. Turn 3 it is Bot1's again, Bot1's
+# Gingerbrute pumps, and Swords to Plowshares then takes the Brewmaster away with its grant.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Black Lotus
+Mox Pearl
+Faithless Looting
+Shivan Dragon
+Hazel's Brewmaster
+Gingerbrute
+Mountain
+Swords to Plowshares
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Gingerbrute
+Act of Treason
+Island x3
+Island x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Shivan Dragon; Mountain)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gingerbrute.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Hazel's Brewmaster.Cast
+Bot1.Pass
+Bot1.Target(Shivan Dragon)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Gingerbrute.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Hazel's Brewmaster)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Battlefield.Gingerbrute.Activate(Ability: +1/+0)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Gingerbrute.Activate(Ability: +1/+0)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Gingerbrute.Power = 2
+Bot2.Attack(Hazel's Brewmaster > Bot1)
+Bot2.Target(Bot1.Graveyard.Mountain)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Gingerbrute.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gingerbrute.Power = 2
+! Bot2.Battlefield.Gingerbrute.Activate(Ability: +1/+0)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Hazel's Brewmaster)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gingerbrute.Activate(Ability: +1/+0)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Hazel's Brewmaster; Mountain; Shivan Dragon

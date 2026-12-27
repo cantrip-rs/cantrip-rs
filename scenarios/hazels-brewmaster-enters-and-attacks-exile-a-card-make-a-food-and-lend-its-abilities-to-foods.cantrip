@@ -1,0 +1,78 @@
+# Hazel's Brewmaster: "Menace. Whenever this creature enters or attacks, exile up to one target card from a graveyard and
+# create a Food token. Foods you control have all activated abilities of all creature cards exiled with this creature."
+# Turn 1 it enters and exiles Shivan Dragon, discarded to Faithless Looting: the Food token gets "{R}: +1/+0" (CR 607.2a,
+# 613.1f). Turn 3 it attacks and exiles Sol Ring, a noncreature card: a second Food, neither of which can tap for mana.
+# A lone Memnite cannot block it (menace, CR 702.111b).
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Black Lotus
+Faithless Looting
+Shivan Dragon
+Sol Ring
+Hazel's Brewmaster
+Mountain
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x6
+Island x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Shivan Dragon; Sol Ring)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Hazel's Brewmaster.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Target(Shivan Dragon)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Shivan Dragon
+? Bot1.Battlefield.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Hazel's Brewmaster > Bot2)
+Bot1.Target(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite#1 > Hazel's Brewmaster)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Food Token#1.Activate(Ability: Add)
+! Bot1.Battlefield.Food Token#2.Activate(Ability: Add)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Food Token#1.Activate(Ability: +1/+0)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Shivan Dragon; Sol Ring
+Bot1.Battlefield.Hazel's Brewmaster.Power = 3
+Bot1.Battlefield.Hazel's Brewmaster.Toughness = 4
+Bot1.Battlefield.Hazel's Brewmaster.Types = Creature
+Bot1.Battlefield.Hazel's Brewmaster.Subtypes = Squirrel; Warlock
+Bot1.Battlefield.Hazel's Brewmaster.Colors = Black
+Bot1.Battlefield.Hazel's Brewmaster.Keywords = Menace
+Bot2.Life = 17

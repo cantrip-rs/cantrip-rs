@@ -1,0 +1,73 @@
+# Hazel's Brewmaster: "all activated abilities of all creature cards exiled with this creature". Turn 1 it exiles Grist,
+# the Hunger Tide, a creature card anywhere but on the battlefield (Grist's ruling): the Food has "+1: Create a 1/1 black
+# and green Insect creature token ..." and takes the loyalty counter itself (CR 606.4). Turn 3 it exiles Shivan Dragon as
+# well, and the new Food has both cards' abilities. Cloudshift then makes the Brewmaster a new object (CR 400.7) that
+# exiled neither card (CR 607.2a): both are still in exile and the Foods have only their own ability.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Black Lotus
+Faithless Looting
+Shivan Dragon
+Grist, the Hunger Tide
+Hazel's Brewmaster
+Mox Pearl
+Cloudshift
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Shivan Dragon; Grist, the Hunger Tide)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Hazel's Brewmaster.Cast
+Bot1.Pass
+Bot1.Target(Grist, the Hunger Tide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Food Token.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Counters.Loyalty = 1
+? Bot1.Battlefield.Insect Token.Power = 1
+[T3 Bot1.Main1]
+Bot1.Attack(Hazel's Brewmaster > Bot2)
+Bot1.Target(Shivan Dragon)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Food Token#2.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token#2.Counters.Loyalty = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Food Token#2.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Hazel's Brewmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Food Token#1.Activate(Ability: Create a 1/1)
+! Bot1.Battlefield.Food Token#1.Activate(Ability: +1/+0)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Grist, the Hunger Tide; Shivan Dragon

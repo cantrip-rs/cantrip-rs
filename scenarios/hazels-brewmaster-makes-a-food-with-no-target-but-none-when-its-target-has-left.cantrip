@@ -1,0 +1,68 @@
+# Hazel's Brewmaster: "exile up to one target card from a graveyard and create a Food token". With both graveyards empty
+# it enters and the Food is made. Turn 3 it attacks, Bot1 chooses no target although Shivan Dragon is in Bot2's
+# graveyard: a second Food, nothing exiled. Turn 5 it targets the Dragon and Bot2 exiles its graveyard with Tormod's
+# Crypt in response: the only target is illegal, so the ability does not resolve and no third Food is made (CR 608.2b;
+# the card's ruling). The Dragon, exiled by the Crypt, lends the Foods nothing.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Hazel's Brewmaster
+Mountain
+Mountain x4
+Mountain x14
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Shivan Dragon
+Tormod's Crypt
+Island x4
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Hazel's Brewmaster.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Shivan Dragon; Island)
+[T3 Bot1.Main1]
+Bot1.Attack(Hazel's Brewmaster > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+? Exile =
+[T5 Bot1.Main1]
+Bot1.Attack(Hazel's Brewmaster > Bot2)
+Bot1.Target(Shivan Dragon)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Food Token#1.Activate(Ability: +1/+0)
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Food Token#1.Types = Artifact
