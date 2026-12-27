@@ -1,0 +1,6 @@
+{
+  "name": "Clone Legion",
+  "manaCost": "{7}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "For each creature target player controls, create a token that's a copy of that creature."
+}

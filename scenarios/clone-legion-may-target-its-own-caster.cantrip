@@ -1,0 +1,39 @@
+# Clone Legion on Bot1: Memnite and Hill Giant are each copied once, all at once, and nothing of Bot2's.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 8; maximum 13
+
+[Bot1 Deck]
+Black Lotus x5
+Clone Legion
+Memnite
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone Legion.Cast(Bot1)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant#2.Power = 3
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Hill Giant; Memnite; Memnite
