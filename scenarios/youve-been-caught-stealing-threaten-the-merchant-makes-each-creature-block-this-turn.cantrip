@@ -1,0 +1,67 @@
+# You've Been Caught Stealing, Threaten the Merchant: on turn 3 Bot2's Savannah Lions and Grizzly Bears both have to block (no block is refused, and one block
+# too). On turn 5 the effect is over and Bot2 doesn't block.
+[Bot1 Deck]
+Gleemox
+Gleemox
+You've Been Caught Stealing
+Memnite
+Phyrexian Walker
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Savannah Lions
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.You've Been Caught Stealing.Cast
+Bot1.Modes(Threaten the Merchant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Phyrexian Walker > Bot2)
+! Bot2.Block(Count: 0)
+! Bot2.Block(Savannah Lions > Phyrexian Walker)
+Bot2.Block(Savannah Lions > Phyrexian Walker; Grizzly Bears > Phyrexian Walker)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Gleemox; Gleemox; Memnite
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
