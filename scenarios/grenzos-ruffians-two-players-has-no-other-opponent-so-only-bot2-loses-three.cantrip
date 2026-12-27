@@ -1,0 +1,47 @@
+# Grenzo's Ruffians in a two-player game: "each other opponent" is empty, so the combat damage trigger deals nothing more. Ruffians
+# attacks Bot2 alone, melee makes it 3/3, it deals 3 (20 to 17), and Bot1 keeps its 20 life.
+
+[Bot1 Deck]
+Grenzo's Ruffians
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Island
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grenzo's Ruffians.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grenzo's Ruffians > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17

@@ -1,0 +1,53 @@
+# Grenzo's Ruffians, three players, attacks Bot2's Jace Beleren. No opponent was attacked, so melee gives +0/+0 (CR
+# 702.121a), and the 2 combat damage goes to a planeswalker, not to an opponent, so the other ability does not
+# trigger: nobody loses life. Jace goes from 3 loyalty to 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Grenzo's Ruffians
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x15
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grenzo's Ruffians.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Grenzo's Ruffians > Jace Beleren)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot1.Battlefield.Grenzo's Ruffians.Power = 2
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20

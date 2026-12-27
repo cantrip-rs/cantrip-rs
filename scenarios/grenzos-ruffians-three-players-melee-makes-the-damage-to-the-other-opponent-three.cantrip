@@ -1,0 +1,53 @@
+# Grenzo's Ruffians: "Melee" (CR 702.121a) and "Whenever this creature deals combat damage to an opponent, it deals that much damage
+# to each other opponent" (CR 120.3, 608.2h). Three players. Ruffians (2/2) attacks Bot2 alone: melee makes it 3/3 for the one opponent
+# attacked, so it deals 3 to Bot2 (20 to 17). The trigger then deals that much, 3, to Bot3, the other opponent (20 to 17).
+
+[Bot1 Deck]
+Grenzo's Ruffians
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Island
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grenzo's Ruffians.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Grenzo's Ruffians > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
