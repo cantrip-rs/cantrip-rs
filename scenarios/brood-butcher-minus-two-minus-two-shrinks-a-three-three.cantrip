@@ -1,0 +1,61 @@
+# Brood Butcher ({B}{G}, Sacrifice a creature: Target creature gets -2/-2 until end of turn). Devoid (CR 702.114a): colorless. Bot1 casts it on
+# turn 1 with five Moxen, making one Eldrazi Scion (CR 111.1). On turn 3 Mox Jet (B) and Mox Emerald (G) pay {B}{G}, the Scion is sacrificed
+# (CR 701.21a), and Bot2's Cogwork Librarian (3/3) survives as a 1/1 until end of turn (CR 611.2a). On turn 4 it is 3/3
+# again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Swamp
+Brood Butcher
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Cogwork Librarian
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Brood Butcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Cogwork Librarian.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Brood Butcher.Activate(Bot2.Battlefield.Cogwork Librarian; Sacrifice: Eldrazi Scion Token)
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Battlefield.Cogwork Librarian.Power = 1
+? Bot2.Battlefield.Cogwork Librarian.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Cogwork Librarian.Power = 3
+Bot2.Battlefield.Cogwork Librarian.Toughness = 3
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot1.Battlefield.Brood Butcher.Colors = (absent)
+Bot2.Life = 20
