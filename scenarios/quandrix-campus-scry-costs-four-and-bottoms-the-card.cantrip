@@ -1,0 +1,39 @@
+# Quandrix Campus's {4}, {T} ability scries 1 (CR 602.2, 701.22a): four Moxen pay the four mana on turn 3 and the Island on top goes
+# to the bottom. The draw of turn 3 is Forest.
+[Bot1 Deck]
+Quandrix Campus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Lightning Bolt
+Forest
+Island x12
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Quandrix Campus.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Quandrix Campus.Activate(Ability: {4}, {T})
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Hand = Forest; Island; Lightning Bolt
+Bot1.Battlefield.Quandrix Campus.Tapped = true

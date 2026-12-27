@@ -1,0 +1,32 @@
+# Quandrix Campus's {4}, {T}: Scry 1 needs four mana. With only three floated the activation is refused and the land stays untapped.
+[Bot1 Deck]
+Quandrix Campus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island
+Lightning Bolt
+Forest
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Quandrix Campus.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Quandrix Campus.Activate(Ability: {4}, {T}; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Quandrix Campus.Tapped = false
+Bot1.Battlefield = Quandrix Campus; Mox Pearl; Mox Ruby; Mox Jet

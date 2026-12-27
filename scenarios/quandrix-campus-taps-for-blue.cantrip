@@ -1,0 +1,15 @@
+# Quandrix Campus's {T}: Add {G} or {U} must be able to make blue; the colour is chosen as the mana is made.
+[Bot1 Deck]
+Quandrix Campus
+Island x19
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Quandrix Campus.Play
+? Bot1.Battlefield.Quandrix Campus.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Quandrix Campus.Activate(Ability: {G} or {U}; Color: Blue)
+? Bot1.Mana = {U}
+[Expect]
+Turn = 3
+Bot1.Battlefield.Quandrix Campus.Tapped = true
