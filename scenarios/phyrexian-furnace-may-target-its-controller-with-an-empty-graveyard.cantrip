@@ -1,0 +1,35 @@
+# "Target player" may be Phyrexian Furnace's own controller, and the graveyard may be empty: Bot1 targets itself, no
+# card is there to exile (CR 609.3), and Bot2's graveyard, which holds a card, is not touched.
+
+[Bot1 Deck]
+Mox Jet
+Phyrexian Furnace
+Island x20
+
+[Bot2 Deck]
+Gut Shot
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Furnace.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gut Shot.Cast(Bot1)
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Phyrexian Furnace.Activate(Bot1; Ability: bottom)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Furnace.Tapped = true
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard =
+Bot2.Graveyard = Gut Shot
