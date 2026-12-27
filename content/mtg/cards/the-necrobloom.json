@@ -1,0 +1,8 @@
+{
+  "name": "The Necrobloom",
+  "manaCost": "{1}{W}{B}{G}",
+  "type": "Legendary Creature — Plant",
+  "power": 2,
+  "toughness": 7,
+  "oracleText": "Landfall — Whenever a land you control enters, create a 0/1 green Plant creature token. If you control seven or more lands with different names, create a 2/2 black Zombie creature token instead.\nLand cards in your graveyard have dredge 2. (You may return a land card from your graveyard to your hand and mill two cards instead of drawing a card.)"
+}

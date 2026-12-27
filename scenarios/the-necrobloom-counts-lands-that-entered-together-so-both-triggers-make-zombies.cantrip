@@ -1,0 +1,79 @@
+# The Necrobloom's ruling: lands entering together are all counted. With seven lands of five names (three Forests), Scapeshift
+# sacrifices two Forests and finds Badlands and Taiga, which enter together: seven names, so each of their two triggers makes a
+# Zombie and neither a Plant. The six lands played after the Necrobloom made a Plant each.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Emerald
+Mox Ruby
+The Necrobloom
+Island
+Swamp
+Mountain
+Forest
+Forest
+Forest
+Scapeshift
+Island x3
+Badlands
+Taiga
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Necrobloom.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Scapeshift.Cast
+Bot1.Choose(Forest#1; Forest#2)
+Bot1.Search(Badlands; Taiga)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Badlands; Forest; Island; Mountain; Mox Emerald; Mox Jet; Mox Ruby; Plains; Plant Token; Plant Token; Plant Token; Plant Token; Plant Token; Plant Token; Swamp; Taiga; The Necrobloom; Zombie Token; Zombie Token

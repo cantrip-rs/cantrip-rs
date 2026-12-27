@@ -1,0 +1,79 @@
+# "Land cards in your graveyard have dredge 2" (CR 613.1f, 702.52a). Faithless Looting puts a Forest and Dakmor Salvage (which
+# has dredge 2 of its own) into Bot1's graveyard before the Necrobloom arrives; Looting itself, a nonland card, gets none.
+# Bot2's own Island and Swamp there get none either ("your graveyard"): Bot2 draws with nothing asked. At Bot1's draw Bot1
+# chooses among the two lands' dredges (CR 616.1): it takes the Forest's, milling two cards, and replays it. Next turn Dakmor's
+# two abilities (its own and the given one, CR 113.2c) are each offered: declining one still leaves the other to accept.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Faithless Looting
+Dakmor Salvage
+Forest
+The Necrobloom
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite x10
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Island
+Swamp
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Forest; Dakmor Salvage)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Necrobloom.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Island; Swamp)
+[T3 Bot1.Upkeep]
+Bot1.Replace(Forest)
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 4
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+[T5 Bot1.Upkeep]
+Bot1.Decline
+Bot1.Accept
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Plant Token.Power = 0
+Bot1.Hand = Dakmor Salvage
+Bot1.Graveyard = Memnite; Memnite; Memnite; Memnite; Faithless Looting
+Bot2.Graveyard = Faithless Looting; Swamp; Island

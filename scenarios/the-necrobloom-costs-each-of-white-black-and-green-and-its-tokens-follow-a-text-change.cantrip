@@ -1,0 +1,90 @@
+# The Necrobloom is a 2/7 legendary Plant, cost {1}{W}{B}{G}: four mana missing green, black or white in turn does not cast it
+# ("Mana: short"), and then exactly {W}{B}{G} and one generic does. Each refusal leaves the missing colour's source in hand or
+# already spent in the upkeep. Artificial Evolution then changes "Plant" to "Goblin" in its text (CR 612.2): the token the
+# next land makes is a Goblin Token.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Sol Ring
+Mox Ruby
+Mox Emerald
+The Necrobloom
+Mox Sapphire
+Artificial Evolution
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.The Necrobloom.Cast(Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.The Necrobloom.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.The Necrobloom.Cast(Mana: short)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Sol Ring.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.The Necrobloom.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Necrobloom.Types = Creature
+? Bot1.Battlefield.The Necrobloom.Supertypes = Legendary
+? Bot1.Battlefield.The Necrobloom.Subtypes = Plant
+? Bot1.Battlefield.The Necrobloom.Power = 2
+? Bot1.Battlefield.The Necrobloom.Toughness = 7
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.The Necrobloom)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plant)
+Bot1.Modes(Goblin)
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token.Power = 0
+Bot1.Battlefield.Goblin Token.Toughness = 1
+Bot1.Battlefield.Goblin Token.Colors = Green
+Bot1.Battlefield.Goblin Token.Subtypes = Goblin
+Bot1.Battlefield.The Necrobloom.Subtypes = Goblin

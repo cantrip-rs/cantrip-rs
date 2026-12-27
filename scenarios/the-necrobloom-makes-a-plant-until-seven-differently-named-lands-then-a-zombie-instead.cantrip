@@ -1,0 +1,100 @@
+# The Necrobloom: {1}{W}{B}{G} is paid exactly on turn 1. "Whenever a land you control enters, create a 0/1 green Plant creature
+# token. If you control seven or more lands with different names, create a 2/2 black Zombie creature token instead." Bot2's
+# Savannah makes no token ("you control") and would be Bot1's seventh name if other players' lands counted. A second Forest is
+# a seventh land but not a seventh name (ruling: same name counts once), and Badlands makes six names: Plants. As Taiga, the
+# seventh name, has its trigger on the stack, Bot2's Strip Mine destroys Badlands: the count is read as the ability resolves
+# (CR 608.2h), so it makes a Plant. A second Badlands brings the seventh name back: one Zombie and no Plant ("instead").
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Emerald
+Mox Ruby
+The Necrobloom
+Island
+Swamp
+Mountain
+Forest
+Forest
+Badlands
+Taiga
+Badlands
+Island x14
+
+[Bot2 Deck]
+Savannah
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Necrobloom.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Savannah.Play
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plant Token.Power = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Taiga.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Badlands; Ability: Destroy target land)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Zombie Token = (absent)
+[T17 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Badlands; Forest; Forest; Island; Mountain; Mox Emerald; Mox Jet; Mox Ruby; Plains; Plant Token; Plant Token; Plant Token; Plant Token; Plant Token; Plant Token; Plant Token; Swamp; Taiga; The Necrobloom; Zombie Token
+Bot1.Battlefield.Plant Token#1.Toughness = 1
+Bot1.Battlefield.Plant Token#1.Colors = Green
+Bot1.Battlefield.Plant Token#1.Subtypes = Plant
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot2.Battlefield = Savannah

@@ -1,0 +1,79 @@
+# Yixlid Jailer ("Cards in graveyards lose all abilities") and The Necrobloom's dredge are both layer 6, in timestamp order
+# (CR 613.7). Faithless Looting bins a Forest and Dakmor Salvage. With the Jailer alone even Dakmor's own dredge is gone. The
+# Necrobloom, newer, gives both cards dredge, and Dakmor has only that one (two offers, both declined, then the card is
+# drawn). Bot2 returns the Jailer with Unsummon and casts it again: now it is the newer, and nothing dredges.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Mox Emerald
+Faithless Looting
+Forest
+Dakmor Salvage
+The Necrobloom
+Memnite
+Memnite x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Yixlid Jailer
+Island
+Unsummon
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Forest; Dakmor Salvage)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Yixlid Jailer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.The Necrobloom.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Replace(Dakmor Salvage)
+Bot1.Decline
+Bot1.Decline
+? Bot1.Library.Count = 18
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Yixlid Jailer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Yixlid Jailer.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+! Bot1.Accept
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Faithless Looting; Dakmor Salvage; Forest

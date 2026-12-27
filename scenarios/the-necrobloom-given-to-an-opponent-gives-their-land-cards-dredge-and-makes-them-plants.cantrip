@@ -1,0 +1,89 @@
+# "You" is The Necrobloom's controller. Harmless Offering gives it to Bot2: Bot1's Forest in the graveyard loses dredge and
+# Bot1's Swamp entering makes nothing, while Bot2's Island has dredge at Bot2's draw and its land makes a Plant for Bot2. Bot2's
+# graveyard then holds only nonland cards, and its next draw asks nothing. (On turn 3 Bot1, still the controller, declines the
+# Forest's dredge.)
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+The Necrobloom
+Faithless Looting
+Forest
+Memnite
+Harmless Offering
+Swamp
+Memnite x20
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Island
+Memnite
+Memnite
+Memnite
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Necrobloom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Forest; Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Island; Memnite)
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(The Necrobloom)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Accept
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+! Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Plant Token; Swamp
+Bot2.Battlefield = Island; Mountain; Plant Token; The Necrobloom
+Bot1.Graveyard = Harmless Offering; Faithless Looting; Memnite; Forest
