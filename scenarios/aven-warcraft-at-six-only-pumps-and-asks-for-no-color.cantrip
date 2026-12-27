@@ -1,0 +1,50 @@
+# Aven Warcraft with six cards in Bot1's graveyard is one short of threshold (CR 608.2c): Memnite gets +0/+2 and nothing else. No color
+# is chosen, so Memnite has no protection, and the seventh card in the graveyard is the spell itself after it resolves. Five Black
+# Lotuses are sacrificed on turn 1; on turn 5 one more is cast and sacrificed for three white mana, which pays {2}{W}.
+
+[Bot1 Deck]
+Aven Warcraft
+Memnite
+Black Lotus x7
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Aven Warcraft.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
