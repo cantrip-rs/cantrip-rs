@@ -1,0 +1,48 @@
+# Wirewood Herald reads the creature type from its own text (CR 612.2): Artificial Evolution changes "Elf" to "Goblin" on the
+# creature. The search is now for Goblin: Llanowar Elves is refused and Goblin Piker is found.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Wirewood Herald
+Artificial Evolution
+Lightning Bolt
+Mox Ruby
+Llanowar Elves
+Goblin Piker
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wirewood Herald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Wirewood Herald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Wirewood Herald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Goblin Piker)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Goblin Piker
+Bot1.Revealed = Goblin Piker
+Bot1.Shuffles = 1

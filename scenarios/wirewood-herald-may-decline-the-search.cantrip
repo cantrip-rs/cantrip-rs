@@ -1,0 +1,39 @@
+# Wirewood Herald: "you may search your library". Llanowar Elves is in the library, but Bot1 declines: nothing is searched for
+# or found, and the library is not shuffled (the shuffle is part of the search).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Wirewood Herald
+Lightning Bolt
+Mox Ruby
+Island
+Island
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wirewood Herald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Wirewood Herald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Mox Ruby
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 13
+Bot1.Shuffles = 0
+Bot1.Searches = 0

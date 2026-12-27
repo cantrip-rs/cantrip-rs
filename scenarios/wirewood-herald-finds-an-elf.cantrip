@@ -1,0 +1,46 @@
+# Wirewood Herald: "When this creature dies, you may search your library for an Elf card, reveal that card, put it into your
+# hand, then shuffle." Bot1 accepts. Goblin Piker is refused: it is no Elf. Llanowar Elves is an Elf card, so it is found. The
+# search is for one card: Llanowar Elves and Morcant's Eyes together are refused. It is revealed and put into the hand, and
+# the library is shuffled.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Wirewood Herald
+Lightning Bolt
+Mox Ruby
+Island
+Island
+Goblin Piker
+Llanowar Elves
+Morcant's Eyes
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wirewood Herald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Wirewood Herald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Goblin Piker)
+! Bot1.Search(Llanowar Elves; Morcant's Eyes)
+Bot1.Search(Llanowar Elves)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Llanowar Elves
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Mox Ruby
+Bot1.Revealed = Llanowar Elves
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
