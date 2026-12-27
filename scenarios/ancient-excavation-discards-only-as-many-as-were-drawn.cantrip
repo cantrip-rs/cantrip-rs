@@ -1,0 +1,33 @@
+# Ancient Excavation: "draw cards equal to the number of cards in your hand, then discard a card for each card drawn this way."
+# Bot2's Spirit of the Labyrinth lets each player draw only one card a turn, so with three cards in hand Bot1 draws one (Mountain) and
+# discards one.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancient Excavation
+Plains
+Swamp
+Forest
+Mountain
+Island x10
+
+[Bot2 Deck]
+Spirit of the Labyrinth
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Spirit of the Labyrinth)
+Bot1.Hand.Ancient Excavation.Cast(Ability: Without paying)
+! Bot1.Choose(Bot1.Hand.Plains; Bot1.Hand.Swamp; Bot1.Hand.Forest)
+Bot1.Choose(Bot1.Hand.Plains)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Forest; Mountain; Swamp
+Bot1.Library.Count = 10
