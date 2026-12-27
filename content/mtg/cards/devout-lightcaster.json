@@ -1,0 +1,8 @@
+{
+  "name": "Devout Lightcaster",
+  "manaCost": "{W}{W}{W}",
+  "type": "Creature — Kor Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from black\nWhen this creature enters, exile target black permanent."
+}

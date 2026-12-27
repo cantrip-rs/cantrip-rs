@@ -1,0 +1,47 @@
+# Devout Lightcaster: "Protection from black" (CR 702.16a). Turn 3: Bot1 casts the Lightcaster (WWW from two Plains and Mox
+# Pearl). Its ETB has no legal target, since Bot2 has no black permanent. Bot2's black Disfigure is refused for it.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Devout Lightcaster
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Disfigure
+Swamp
+Mox Ruby
+Lightning Bolt
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devout Lightcaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devout Lightcaster.Power = 2
+? Bot1.Battlefield.Devout Lightcaster.Toughness = 2
+? Bot1.Battlefield.Devout Lightcaster.ProtectionFrom = Black
+Bot1.Pass
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Devout Lightcaster)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
