@@ -32,6 +32,24 @@ pub fn as_this_enters_exile_creature_cards(g: &mut dyn Game, entering: &Entering
     Ok(g.exile_with(&selected, g.enters_linked(entering), false))
 }
 
+/// "If this card is in a graveyard, effects from spells named Muscle Burst count it as a card named Muscle Burst": a static ability of
+/// the card in the graveyard (CR 113.6b, 604.1). It changes no characteristic, the name included, so it has no effect of its own in
+/// the layers: the effect that counts asks for it (`cards_counted_as_named`). Diligent Farmhand prints it, and Pardic Firecat of Flame
+/// Burst.
+pub const COUNTED_AS_MUSCLE_BURST: StaticDef = StaticDef {
+    text: "If this card is in a graveyard, effects from spells named Muscle Burst count it as a card named Muscle Burst.",
+    from: ZoneKind::Graveyard,
+    ..StaticDef::BLANK
+};
+
+/// "The number of cards named [`name`] in all graveyards" as counted by an effect of a spell of that name: the cards that have the name
+/// (CR 201.2), and those with the ability `counted_as` there, unless they have lost it (Yixlid Jailer, CR 613.1f). Muscle Burst counts
+/// so, and Flame Burst does with an ability of its own.
+pub fn cards_counted_as_named(q: &dyn Query, name: &str, counted_as: &StaticDef) -> usize {
+    let has_the_ability = |id: ObjectId| q.card(q.chars(id).card).statics.iter().any(|own| own.text == counted_as.text) && !q.lost_all_abilities(id);
+    cards_in_graveyards(q.state()).filter(|&id| crate::library::object_names(q, id).contains(&name) || has_the_ability(id)).count()
+}
+
 /// Every creature card in every graveyard (CR 404.1), by the characteristics it has there now: Lhurgoyf's and Cruel
 /// Somnophage's "the number of creature cards in all graveyards" (as `creature_cards_in_graveyards_in_layers`), Rise of the Dark
 /// Realms' "all creature cards from all graveyards" and Superior Spider-Man's "any creature card in a graveyard".
