@@ -1,0 +1,8 @@
+{
+  "name": "Malcator, Purity Overseer",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Phyrexian Elephant Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When Malcator enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\nAt the beginning of your end step, if three or more artifacts entered the battlefield under your control this turn, create a 3/3 colorless Phyrexian Golem artifact creature token."
+}

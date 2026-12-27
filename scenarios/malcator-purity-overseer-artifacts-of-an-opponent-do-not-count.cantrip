@@ -1,0 +1,49 @@
+# Malcator counts artifacts that "entered the battlefield under your control this turn". On turn 3 Malcator's Golem
+# enters, and An Offer You Can't Refuse counters Bot2's Gut Shot and gives Bot2 two Treasure tokens: three artifacts
+# entered this turn, only one of them under Bot1's control, so nothing triggers at Bot1's end step (CR 603.4).
+
+[Bot1 Deck]
+Malcator, Purity Overseer
+Black Lotus
+Mox Sapphire
+Island
+An Offer You Can't Refuse
+Island x20
+
+[Bot2 Deck]
+Gut Shot
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Malcator, Purity Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gut Shot.Cast(Bot1)
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.An Offer You Can't Refuse.Cast(Gut Shot)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Treasure Token#2.Token = true
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token#2 = (absent)
+Bot2.Battlefield.Treasure Token#2.Token = true
+Bot1.Life = 20

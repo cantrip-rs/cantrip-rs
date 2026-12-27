@@ -1,0 +1,31 @@
+# Malcator, Purity Overseer ({1}{W}{U}) with three mana on the board (Mox Pearl W, Mox Jet B, Mox Ruby R) but no untapped blue source: the {U} has
+# no source, so it is refused, and Malcator and its enters-the-battlefield Golem are not on the battlefield.
+
+[Bot1 Deck]
+Malcator, Purity Overseer
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Malcator, Purity Overseer.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Malcator, Purity Overseer = (absent)
+Bot1.Battlefield.Phyrexian Golem Token = (absent)
