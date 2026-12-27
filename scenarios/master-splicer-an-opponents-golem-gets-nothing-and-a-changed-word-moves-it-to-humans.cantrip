@@ -1,0 +1,59 @@
+# Master Splicer: "Golems you control get +1/+1" is about its controller's Golems, so Bot2's Lightning-Core Excavator, a
+# 0/3 Golem, stays 0/3. Artificial Evolution then changes Golem to Human in Master Splicer's text (CR 612.2, 613.4c):
+# the Golem token is not a Human and is 3/3 again, and Master Splicer, a Phyrexian Human Artificer, is 2/2.
+
+[Bot1 Deck]
+Master Splicer
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Lightning-Core Excavator
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning-Core Excavator.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Master Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Golem Token.Power = 4
+? Bot2.Battlefield.Lightning-Core Excavator.Power = 0
+? Bot2.Battlefield.Lightning-Core Excavator.Toughness = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Master Splicer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Golem)
+Bot1.Modes(Human)
+
+[Expect]
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot1.Battlefield.Master Splicer.Power = 2
+Bot1.Battlefield.Master Splicer.Toughness = 2
+Bot2.Battlefield.Lightning-Core Excavator.Toughness = 3

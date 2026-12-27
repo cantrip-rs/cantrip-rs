@@ -1,0 +1,50 @@
+# Master Splicer ({3}{W}) with four sources (Mox Pearl for W): its enters trigger makes a 3/3 Phyrexian Golem token, and
+# "Golems you control get +1/+1" (CR 613.4c) makes that Golem 4/4 while Master Splicer, not a Golem, stays 1/1.
+
+[Bot1 Deck]
+Master Splicer
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Master Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Master Splicer.Power = 1
+Bot1.Battlefield.Master Splicer.Toughness = 1
+Bot1.Battlefield.Master Splicer.Keywords = (absent)
+Bot1.Battlefield.Phyrexian Golem Token.Power = 4
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 4
+Bot1.Mana =

@@ -1,0 +1,53 @@
+# Master Splicer's Golem is 4/4 while Master Splicer is on the battlefield; a Lightning Bolt kills Master Splicer (a 1/1), and the
+# Golem token is 3/3 again once the anthem source has left (CR 611.3a, CR 613.4c).
+
+[Bot1 Deck]
+Master Splicer
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Master Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Golem Token.Power = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Master Splicer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Master Splicer = (absent)
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot1.Mana =

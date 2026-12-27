@@ -1,0 +1,40 @@
+# Master Splicer ({3}{W}) with four activated sources, none of them white (Moxen of Jet, Ruby, Sapphire and Emerald): the
+# generic part is paid but the {W} is not: the colour is missing, not the amount (Mana: short). Plains stays in hand, so no white source is on the battlefield, and nothing enters.
+
+[Bot1 Deck]
+Master Splicer
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Master Splicer.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Master Splicer = (absent)
+Bot1.Battlefield.Phyrexian Golem Token = (absent)
