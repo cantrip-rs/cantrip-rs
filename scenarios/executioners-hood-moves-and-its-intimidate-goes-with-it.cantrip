@@ -1,0 +1,79 @@
+# Executioner's Hood, equipped to Bot1's Ornithopter (drawn on turn 3, cast for nothing) for {2}: the Ornithopter has flying and
+# intimidate. Equipped to Grizzly Bears for {2} on turn 5, the Bears have intimidate and the Ornithopter has only its own
+# flying: the keyword goes with the Hood (CR 301.5a, 301.5b). The Bears attack an empty board: Bot2 goes 20 to 18.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Executioner's Hood
+Grizzly Bears
+Ornithopter
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Executioner's Hood.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Executioner's Hood.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Intimidate
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Executioner's Hood.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Executioner's Hood.AttachedTo = Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.Keywords = Intimidate
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Executioner's Hood.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Keywords = Intimidate
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Life = 18

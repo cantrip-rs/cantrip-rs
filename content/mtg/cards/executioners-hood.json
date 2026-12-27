@@ -1,0 +1,6 @@
+{
+  "name": "Executioner's Hood",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature has intimidate. (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+}

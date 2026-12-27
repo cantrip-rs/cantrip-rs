@@ -1,0 +1,58 @@
+# Executioner's Hood, equipped to Bot1's Grizzly Bears for {2} on turn 3 (two Moxes, exactly), gives the Bears intimidate. Bot2
+# has no creature, so the Bears attack unblocked and Bot2 goes 20 to 18. Turn 1 casts the Bears (two) and the Hood (two) with
+# four Moxes' mana. Intimidate is checked as a keyword (CR 702.13a). On turn 1, with one mana too few left, the equip is
+# refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Executioner's Hood
+Grizzly Bears
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Executioner's Hood.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Executioner's Hood.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip; Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Executioner's Hood.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Executioner's Hood.AttachedTo = Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = Intimidate
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Executioner's Hood.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Keywords = Intimidate
+Bot2.Life = 18
