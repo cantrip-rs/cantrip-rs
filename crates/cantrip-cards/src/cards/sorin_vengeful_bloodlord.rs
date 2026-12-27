@@ -8,15 +8,15 @@ fn your_creatures_and_planeswalkers_during_your_turn(q: &dyn LayerQuery, source:
     you == q.state().turn.active && q.controller(affected) == you && (so_far.is(CardType::Creature) || so_far.is(CardType::Planeswalker))
 }
 
+/// "That creature is a Vampire in addition to its other types" (CR 205.1b): what it enters as (CR 611.2e, 614.12), for as long as it stays
+/// on the battlefield (CR 611.2a).
+static AS_A_VAMPIRE_TOO: EntersAs = EntersAs { subtypes: &[Subtype::Vampire], ..EntersAs::NONE };
+
 /// "Return target creature card with mana value X from your graveyard to the battlefield. That creature is a Vampire in addition to its
-/// other types." (CR 107.3a, 205.1b, 611.2a): for as long as it stays on the battlefield.
+/// other types." (CR 107.3a, 202.3e)
 fn raise_as_a_vampire(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    let vampire = g.words(item.object).subtype(Subtype::Vampire);
-    let creature = g.put_onto_battlefield(card, item.controller, false)?;
-    if g.is_on_battlefield(creature) {
-        g.add_effect(item.object, creature, EffectKind::AddSubtype(vampire), Duration::Indefinite);
-    }
+    g.put_onto_battlefield_as(card, item.controller, item, &AS_A_VAMPIRE_TOO)?;
     Ok(())
 }
 
