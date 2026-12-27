@@ -1,0 +1,43 @@
+# Ainok Survivalist (Megamorph {1}{G}, CR 702.37b): Black Lotus pays {3} for the face-down 2/2 on turn 1. Turning it up on turn 3
+# with only Islands, which make no green mana, is refused (CR 702.37e). Mox Emerald then pays {1}{G}; the counter makes it 3/2 and
+# its trigger destroys Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Ainok Survivalist
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ainok Survivalist.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ainok Survivalist.Power = 3
+Bot1.Battlefield.Ainok Survivalist.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite = (absent)
