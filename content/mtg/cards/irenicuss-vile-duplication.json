@@ -1,0 +1,6 @@
+{
+  "name": "Irenicus's Vile Duplication",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Create a token that's a copy of target creature you control, except the token has flying and it isn't legendary."
+}

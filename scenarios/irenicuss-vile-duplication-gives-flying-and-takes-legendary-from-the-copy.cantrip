@@ -1,0 +1,36 @@
+# Irenicus's Vile Duplication: Bot2's Memnite is no target. The copy of Bot1's Isamaru has flying and isn't legendary, so both stay (CR
+# 704.5j).
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 5; maximum 10
+
+[Bot1 Deck]
+Black Lotus x3
+Irenicus's Vile Duplication
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Irenicus's Vile Duplication.Cast(Memnite)
+Bot1.Hand.Irenicus's Vile Duplication.Cast(Isamaru, Hound of Konda)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.ManaValue = 1
+? Bot1.Battlefield.Isamaru, Hound of Konda#3 = (absent)
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Keywords = Flying
+? Bot1.Battlefield.Isamaru, Hound of Konda#1.Keywords = (absent)
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Token = true
