@@ -1,0 +1,57 @@
+# From Beyond {1}{G}, Sacrifice this enchantment: Bot1 searches for an Eldrazi card, and the Eldrazi in its library are Essence
+# Depleter (Eldrazi Drone) and Eldrazi Repurposer; it takes one, Essence Depleter, into hand, and it can't take both, nor Grizzly
+# Bears, which is not Eldrazi and stays in the library. The cost is paid
+# exactly with Forest and Mox Emerald (two green), so the pool is empty after the activation (CR 602.2b, 601.2h).
+# Its upkeep trigger makes a Scion on T3, so the battlefield holds Forest, three Moxes, From Beyond and the Scion before the sacrifice.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+From Beyond
+Forest x2
+Island
+Essence Depleter
+Eldrazi Repurposer
+Grizzly Bears
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.From Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.From Beyond.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Essence Depleter; Eldrazi Repurposer)
+Bot1.Search(Essence Depleter)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = From Beyond
+Bot1.Shuffles = 1
+Bot1.Revealed = Essence Depleter
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Essence Depleter.Power = 2
