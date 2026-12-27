@@ -1,0 +1,8 @@
+{
+  "name": "Silverglade Elemental",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may search your library for a Forest card, put that card onto the battlefield, then shuffle."
+}
