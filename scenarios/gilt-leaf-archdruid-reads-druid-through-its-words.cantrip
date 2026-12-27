@@ -1,0 +1,54 @@
+# Artificial Evolution (CR 612.2) turns "Druid" into "Goblin" in Gilt-Leaf Archdruid's text: Raging Goblin is a Goblin
+# spell and may draw a card, Arbor Elf (Elf Druid) isn't, and two Goblins and a Druid are no seven Goblins.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Gilt-Leaf Archdruid
+Artificial Evolution
+Raging Goblin
+Arbor Elf
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gilt-Leaf Archdruid.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Gilt-Leaf Archdruid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Druid)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arbor Elf.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arbor Elf.Power = 1
+Bot1.Battlefield.Raging Goblin.Power = 1
