@@ -1,0 +1,43 @@
+# Rancid Earth with six cards in Bot1's graveyard destroys Bot1's own Swamp. The card asks for seven cards as it resolves, before the
+# Swamp goes to the graveyard as the seventh (CR 608.2c), so it deals no damage: Bot2's Memnite lives and both players stay at 20. The Memnite is no
+# target for it (CR 115.1a).
+[Bot1 Deck]
+Rancid Earth
+Black Lotus x6
+Swamp x14
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+! Bot1.Hand.Rancid Earth.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Rancid Earth.Cast(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Count = 8
