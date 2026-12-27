@@ -5715,6 +5715,13 @@ pub const THIS_ENTERS_OR_YOU_SACRIFICE_IT: Trigger = when_asked(EventMask::ZONE_
 pub const THIS_ENTERS_OR_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger =
     when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::DAMAGE.0), this_enters_or_deals_combat_damage_to_player);
 pub const YOU_SACRIFICE_THIS: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_this);
+/// "When you cast this spell and whenever this creature attacks" (CR 603.2, 113.6k): one ability with two trigger conditions, the first
+/// functioning from the stack and the second from the battlefield. Cityscape Leveler and Titans' Vanguard print it.
+fn cast_this_spell_or_this_attacks(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    cast_this_spell(q, source, event).or_else(|| this_attacks(q, source, event))
+}
+pub const CAST_THIS_SPELL_OR_THIS_ATTACKS: Trigger = when(EventMask(EventMask::SPELL_CAST.0 | EventMask::ATTACKS.0), cast_this_spell_or_this_attacks)
+    .functions_in(ZoneKinds(ON_THE_STACK.0 | ON_THE_BATTLEFIELD.0));
 pub const THIS_ENTERS_OR_ATTACKS: Trigger = when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::ATTACKS.0), this_enters_or_attacks);
 pub const THIS_ENTERS_OR_BECOMES_MONSTROUS: Trigger =
     when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::MONSTROUS.0), this_enters_or_becomes_monstrous);
