@@ -1,0 +1,54 @@
+# Dwarven Lightsmith, {5}{W}: Bot2 pays {3} with Black Lotus through assist (CR 702.132a) and Bot1 pays the rest with
+# its own. The trigger changes the creatures Bot1 controls as it resolves (CR 611.2c): Bot1's Ornithopter and the
+# Lightsmith get +1/+1; Bot2's Memnite does not, since Bot2 is not on Bot1's team (CR 102.3), and neither does the
+# Memnite Bot1 casts afterwards. The bonus is gone on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Dwarven Lightsmith
+Ornithopter
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dwarven Lightsmith.Cast
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.PayCost(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Dwarven Lightsmith.Power = 4
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Dwarven Lightsmith.Power = 3
