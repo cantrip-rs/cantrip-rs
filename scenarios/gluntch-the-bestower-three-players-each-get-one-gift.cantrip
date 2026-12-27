@@ -1,0 +1,66 @@
+# Gluntch, the Bestower {1}{G}{W} 0/5 flying: at Bot1's end step Bot1 chooses Bot2, who puts two +1/+1 counters on one
+# of their two creatures, not on their Mox, and picks which, then Bot3, who draws a card, then itself, the only player
+# left, for two Treasures. {G}{R}{B} doesn't cast it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Gluntch, the Bestower
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gluntch, the Bestower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Gluntch, the Bestower.Keywords = Flying
+? Bot3.Hand.Count = 7
+Bot1.ChoosePlayer(Bot2)
+! Bot2.Choose(Bot2.Battlefield.Mox Ruby)
+Bot2.Choose(Bot2.Battlefield.Raging Goblin)
+! Bot1.ChoosePlayer(Bot2)
+Bot1.ChoosePlayer(Bot3)
+! Bot1.ChoosePlayer(Bot2)
+Bot1.ChoosePlayer(Bot1)
+? Bot2.Battlefield.Raging Goblin.Counters.PlusOnePlusOne = 2
+? Bot3.Hand.Count = 8
+? Turn = 4
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot2.Battlefield.Treasure Token = (absent)
