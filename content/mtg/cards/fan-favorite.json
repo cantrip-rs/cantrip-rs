@@ -1,0 +1,9 @@
+{
+  "name": "Fan Favorite",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Assist (Another player can pay up to {3} of this spell's cost.)\n{2}: This creature gets +1/+1 until end of turn. Any player may activate this ability.",
+  "assist": true
+}
