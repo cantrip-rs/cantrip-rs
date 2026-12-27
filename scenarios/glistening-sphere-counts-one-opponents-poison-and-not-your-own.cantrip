@@ -1,0 +1,51 @@
+# Glistening Sphere's Corrupted ability asks for "an opponent" with three or more poison counters. In a game of three, Phyrexian
+# Vatmother gives Bot1 a poison counter in each of its upkeeps. On turn 10 Bot1 has three and no opponent has any, so the ability is
+# refused (CR 602.5). The Vatmother (4/5, infect) then attacks Bot3: with four poison counters on Bot3 alone, and none on Bot2, it is
+# allowed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Phyrexian Vatmother
+Glistening Sphere
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Vatmother.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Glistening Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+? Bot1.Poison = 3
+! Bot1.Battlefield.Glistening Sphere.Activate(Ability: Corrupted; Color: Blue)
+Bot1.Attack(Phyrexian Vatmother > Bot3)
+[T10 Bot1.Main2]
+? Bot2.Poison = 0
+? Bot3.Poison = 4
+Bot1.Battlefield.Glistening Sphere.Activate(Ability: Corrupted; Color: Blue)
+? Bot1.Mana = {U}{U}{U}
+
+[Expect]
+Bot1.Battlefield.Glistening Sphere.Tapped = true
+Bot1.Poison = 3
+Bot3.Poison = 4
