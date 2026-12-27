@@ -1,0 +1,57 @@
+# Forsworn Paladin: "{2}{B}: Target creature gets +2/+0 until end of turn. If mana from a Treasure was spent to activate
+# this ability, that creature also gains deathtouch until end of turn" (CR 601.2h by way of 602.2b). Two Moxes and one
+# Treasure pay: Memnite is a 3/1 with deathtouch and kills the 0/8 Caelorna that blocks it. The next turn both are
+# gone.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Pearl
+Forsworn Paladin
+Strike It Rich
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Caelorna, Coral Tyrant
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forsworn Paladin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Green)
+Bot1.Battlefield.Forsworn Paladin.Activate(Memnite; Ability: #2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite)
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+Bot2.Block(Caelorna, Coral Tyrant > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Caelorna, Coral Tyrant = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Graveyard = Caelorna, Coral Tyrant

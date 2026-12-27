@@ -1,0 +1,47 @@
+# Forsworn Paladin activated twice before either ability resolves: the first paid with a Treasure and aimed at Memnite,
+# the second paid with a Black Lotus and aimed at Ornithopter. Each asks what paid for itself (CR 602.2b, 601.2h): both
+# creatures get +2/+0, only Memnite gains deathtouch.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Ruby
+Forsworn Paladin
+Strike It Rich
+Memnite
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forsworn Paladin.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Green)
+Bot1.Battlefield.Forsworn Paladin.Activate(Memnite; Ability: #2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forsworn Paladin.Activate(Ornithopter; Ability: #2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = Deathtouch
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying

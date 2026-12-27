@@ -1,0 +1,35 @@
+# Forsworn Paladin: Bot1 pays {2}{B} with {R}{R} from a Black Lotus and the {B} of a Mox Jet, and keeps the {B} a
+# Treasure made (CR 601.2h by way of 602.2b). Memnite gets +2/+0 and no deathtouch.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Black Lotus
+Forsworn Paladin
+Strike It Rich
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet#1.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forsworn Paladin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Forsworn Paladin.Activate(Memnite; Ability: #2; Spend: R, R, B NonTreasure)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)

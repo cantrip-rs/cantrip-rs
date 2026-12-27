@@ -1,0 +1,65 @@
+# Forsworn Paladin: Rings of Brighthearth copies the ability a Treasure paid for. The copy was not activated and no mana
+# was spent on it (CR 707.10), so its target Ornithopter only gets +2/+0; the original gives Memnite deathtouch as well.
+# Menace: Bot2's lone Memnite could block Bot1's Memnite but not the Paladin (CR 702.111b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Forsworn Paladin
+Strike It Rich
+Black Lotus
+Rings of Brighthearth
+Memnite
+Ornithopter
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forsworn Paladin.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rings of Brighthearth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Forsworn Paladin; Bot1.Battlefield.Memnite)
+! Bot2.Block(Bot2.Battlefield.Memnite > Forsworn Paladin)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Green)
+Bot1.Battlefield.Forsworn Paladin.Activate(Bot1.Battlefield.Memnite; Ability: #2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Target(Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Keywords = Deathtouch
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Ornithopter.Power = 2
