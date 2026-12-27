@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets, triggers};
+use cantrip_mechanics::{counter_into_exile, effects, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "When this creature enters, if you cast it, counter target spell. If that spell is countered this way, exile it instead of putting
@@ -7,10 +7,7 @@ use cantrip_oracle as oracle;
 /// can't be countered stays on the stack and isn't cast, and the free cast is made as this resolves or not at all (CR 608.2g).
 fn counter_and_recast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
-    g.counter_to(spell, CounterTo::Exile);
-    if let Some(card) = g.found_after_move(spell)
-        && g.obj(card).zone.is(ZoneKind::Exile)
-    {
+    if let Some(card) = counter_into_exile(g, spell) {
         effects::may_cast_without_paying(g, item.controller, card)?;
     }
     Ok(())
