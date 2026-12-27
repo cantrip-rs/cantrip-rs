@@ -1,0 +1,32 @@
+# Lunar Rejection, cast for its mana cost: the bracketed words are "Wolf or Werewolf", and Bot2's Kessig Forgemaster,
+# a Human Shaman Werewolf, is no Wolf and is returned to its owner's hand.
+
+[Bot1 Deck]
+Gleemox x2
+Lunar Rejection
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Kessig Forgemaster
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Kessig Forgemaster.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Lunar Rejection.Cast(Bot2.Battlefield.Kessig Forgemaster)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Gleemox; Gleemox
+Bot2.Hand.Kessig Forgemaster.Power = 2

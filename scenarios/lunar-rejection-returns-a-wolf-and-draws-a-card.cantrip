@@ -1,0 +1,37 @@
+# Lunar Rejection, cast for its mana cost {1}{U}: "Return target [Wolf or Werewolf] creature to its owner's hand. Draw
+# a card." Bot2's Memnite is refused; Young Wolf goes back to Bot2's hand. Bot1 has six cards before the cast and six
+# after it: one is cast and one is drawn.
+
+[Bot1 Deck]
+Gleemox x2
+Lunar Rejection
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Young Wolf
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Young Wolf.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+? Bot1.Hand.Count = 6
+! Bot1.Hand.Lunar Rejection.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Lunar Rejection.Cast(Bot2.Battlefield.Young Wolf)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Gleemox; Memnite
+Bot2.Hand.Young Wolf.Power = 1
+Bot1.Hand.Count = 6
