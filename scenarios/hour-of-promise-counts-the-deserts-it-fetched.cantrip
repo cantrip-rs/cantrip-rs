@@ -1,0 +1,42 @@
+# Hour of Promise with one Desert on the battlefield fetches two more, tapped: three Deserts counted after the search (the
+# ruling), so two 2/2 black Zombies.
+
+[Bot1 Deck]
+Desert of the Fervent
+Black Lotus
+Black Lotus
+Hour of Promise
+Island
+Island
+Island
+Desert of the Glorified
+Desert of the Mindful
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Desert of the Fervent.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hour of Promise.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Desert of the Glorified; Desert of the Mindful)
+
+[Expect]
+Bot1.Battlefield = Desert of the Fervent; Desert of the Glorified; Desert of the Mindful; Zombie Token; Zombie Token
+Bot1.Battlefield.Desert of the Glorified.Tapped = true
+Bot1.Battlefield.Desert of the Mindful.Tapped = true
+Bot1.Battlefield.Zombie Token#2.Power = 2
+Bot1.Battlefield.Zombie Token#2.Colors = Black
+Bot1.Battlefield.Zombie Token#1.Tapped = false
+Bot1.Shuffles = 1

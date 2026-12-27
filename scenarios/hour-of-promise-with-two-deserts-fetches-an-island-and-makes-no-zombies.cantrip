@@ -1,0 +1,37 @@
+# Hour of Promise with two Deserts finds one land card, an Island ("up to two", any land): it enters tapped, the library is
+# shuffled (CR 701.24), and two Deserts are one short of three, so no Zombies.
+
+[Bot1 Deck]
+Desert of the Fervent
+Black Lotus
+Black Lotus
+Hour of Promise
+Desert of the Glorified
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Desert of the Fervent.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Desert of the Glorified.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hour of Promise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Battlefield = Desert of the Fervent; Desert of the Glorified; Island
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Shuffles = 1

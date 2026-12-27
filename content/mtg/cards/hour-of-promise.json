@@ -1,0 +1,6 @@
+{
+  "name": "Hour of Promise",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for up to two land cards, put them onto the battlefield tapped, then shuffle. Then if you control three or more Deserts, create two 2/2 black Zombie creature tokens."
+}
