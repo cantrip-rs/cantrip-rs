@@ -1,0 +1,55 @@
+# Splendor Mare's cycling ({1}{W}, discard: draw a card) is refused while Mox Sapphire and Island (blue only) are the sources. Then Mox Pearl pays
+# the white, and the cycle trigger puts a lifelink counter on Bot1's Memnite#1. Bot2's Memnite is refused as the target.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Memnite
+Memnite
+Splendor Mare
+Island x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Splendor Mare.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Splendor Mare.Activate(Ability: Cycling)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite#1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite#1.Counters.Lifelink = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite#1.Counters.Lifelink = 1
+Bot1.Graveyard = Splendor Mare
