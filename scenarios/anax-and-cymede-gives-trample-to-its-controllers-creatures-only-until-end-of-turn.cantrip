@@ -1,0 +1,54 @@
+# Anax and Cymede: "creatures you control get +1/+1 and gain trample until end of turn." Anax and Bot1's Raiders get
+# both; Bot2's Memnite gets neither. By Bot2's next turn the bonus and the trample are gone (CR 611.2c, 514.2).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Anax and Cymede
+Mox Pearl
+Mons's Goblin Raiders
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anax and Cymede.Cast
+Bot1.Hand.Mons's Goblin Raiders.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Anax and Cymede)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Anax and Cymede.Power = 4
+? Bot1.Battlefield.Anax and Cymede.Toughness = 3
+? Bot1.Battlefield.Anax and Cymede.Keywords = FirstStrike; Trample; Vigilance
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 2
+? Bot1.Battlefield.Mons's Goblin Raiders.Toughness = 2
+? Bot1.Battlefield.Mons's Goblin Raiders.Keywords = Trample
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Anax and Cymede.Power = 3
+Bot1.Battlefield.Anax and Cymede.Keywords = FirstStrike; Vigilance
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+Bot1.Battlefield.Mons's Goblin Raiders.Toughness = 1
+Bot1.Battlefield.Mons's Goblin Raiders.Keywords = (absent)
