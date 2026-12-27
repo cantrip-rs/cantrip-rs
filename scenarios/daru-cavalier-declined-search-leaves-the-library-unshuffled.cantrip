@@ -1,0 +1,29 @@
+# Daru Cavalier, declined: no card is found and the library is not shuffled, so the second copy stays in the library and Bot1's hand
+# holds only the four Islands.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Daru Cavalier
+Island x4
+Daru Cavalier
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Daru Cavalier.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Plains; Daru Cavalier
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
+Bot1.Revealed = (absent)
