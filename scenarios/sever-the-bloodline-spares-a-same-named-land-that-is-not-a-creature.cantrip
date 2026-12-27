@@ -1,0 +1,47 @@
+# Two Mutavaults share a name. On turn 9 Bot1 animates the first (a creature for the turn, {1}) and pays {3}{B} for Sever the
+# Bloodline exactly: three Swamps, the second Mutavault's {C} and the first Mutavault's {C}. Aimed at the second Mutavault,
+# which is still a land, Sever is refused. Aimed at the animated creature, it exiles only that one: the other Mutavault has the
+# same name but is not a creature, so it stays on the battlefield. Bot1 keeps three Swamps and one Mutavault.
+
+[Bot1 Deck]
+Swamp
+Mutavault
+Mutavault
+Sever the Bloodline
+Swamp
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mutavault.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mutavault.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mutavault#1.Activate(Ability: becomes)
+Bot1.Battlefield.Mutavault#1.Activate(Ability: {C})
+Bot1.Battlefield.Mutavault#2.Activate(Ability: {C})
+! Bot1.Hand.Sever the Bloodline.Cast(Bot1.Battlefield.Mutavault#2)
+Bot1.Hand.Sever the Bloodline.Cast(Bot1.Battlefield.Mutavault#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mutavault.Types = Land
+? Bot1.Battlefield.Count = 4
+
+[Expect]
+Bot1.Battlefield.Count = 4

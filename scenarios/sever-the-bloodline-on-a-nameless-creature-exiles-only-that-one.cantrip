@@ -1,0 +1,39 @@
+# Two face-down creatures have no name (CR 708.2a), and an object with no name shares its name with no other (CR 201.2a). Sever the
+# Bloodline aimed at one of them exiles it, the target itself, and leaves the other.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sever the Bloodline
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Titanic Bulvox
+Titanic Bulvox
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Titanic Bulvox.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Titanic Bulvox.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sever the Bloodline.Cast(Bot2.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot2.Battlefield..FaceDown = true
+Exile = Titanic Bulvox
