@@ -1372,7 +1372,7 @@ impl ModeDef {
 
 /// "Choose one —" (CR 700.2): the modes, in printed order.
 pub const fn modes(modes: &'static [ModeDef]) -> ModalDef {
-    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false, opponent_chooses: false }
+    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false, at_random_unless: None, opponent_chooses: false }
 }
 
 impl ModalDef {
@@ -1384,6 +1384,11 @@ impl ModalDef {
     /// "Choose one at random" (`ModalDef::at_random`).
     pub const fn chosen_at_random(self) -> ModalDef {
         ModalDef { at_random: true, ..self }
+    }
+
+    /// "Choose one at random. If [condition], you choose one instead" (`ModalDef::at_random_unless`).
+    pub const fn chosen_at_random_unless(self, condition: ModeCondition) -> ModalDef {
+        ModalDef { at_random_unless: Some(condition), ..self.chosen_at_random() }
     }
 
     /// "Choose one or both", "choose one or more": between `min` and `max` modes.

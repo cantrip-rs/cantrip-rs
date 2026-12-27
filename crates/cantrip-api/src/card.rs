@@ -2611,6 +2611,9 @@ pub struct ModalDef {
     /// put on the stack, each as likely as another (`Game::choose_at_random`), and asks no player. Only a triggered ability's
     /// choice of exactly one (`ModalDef::chosen_at_random`).
     pub at_random: bool,
+    /// "Choose one at random. If [condition], you choose one instead" (CR 603.3c, 700.2b): asked once, as the ability is put on
+    /// the stack, and where it holds its controller chooses the mode, as for a modal ability that is not `at_random`. Read only beside `at_random`. Typhoid Mary, Fractured prints it.
+    pub at_random_unless: Option<ModeCondition>,
     /// "An opponent chooses one -" (CR 700.2e): an opponent of the controller chooses the modes when the controller normally
     /// would, the one the controller decides on where there are more (`ModalDef::an_opponent_chooses`). The spell or ability keeps
     /// them (`StackItem::opponent_choosing`): they are "that player" of its modes, and the opponent its modes' target slots
@@ -6965,7 +6968,7 @@ impl CardTable {
             assert!(
                 !random(card.modal) && card.abilities.iter().chain(card.delayed).all(|a| match a {
                     AbilityDef::Activated(a) => !random(a.modal),
-                    AbilityDef::Triggered(t) => t.modal.is_none_or(|m| !m.at_random || (m.min == 1 && m.max == 1 && m.up_to_if.is_none())),
+                    AbilityDef::Triggered(t) => t.modal.is_none_or(|m| if m.at_random { m.min == 1 && m.max == 1 && m.up_to_if.is_none() } else { m.at_random_unless.is_none() }),
                     _ => true,
                 }),
                 "{}: only a triggered ability's one mode is chosen at random",
