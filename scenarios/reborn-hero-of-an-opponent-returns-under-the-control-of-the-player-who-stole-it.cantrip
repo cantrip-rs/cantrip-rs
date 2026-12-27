@@ -1,0 +1,62 @@
+# Bot1 gains control of Bot2's Reborn Hero until end of turn and has seven cards in the graveyard (Bot2 has one), so the Hero has the
+# ability for Bot1. It dies to Bot1's Shock and goes to Bot2's graveyard. Bot1 pays {W}{W} and the Hero returns under Bot1's control
+# (CR 110.2a), for good: Act of Treason was for the creature it was before (CR 400.7).
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Act of Treason
+Shock
+Black Lotus x7
+Island x20
+
+[Bot2 Deck]
+Reborn Hero
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Reborn Hero.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Reborn Hero)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Reborn Hero)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Reborn Hero.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Reborn Hero.Power = 2
+Bot2.Battlefield.Reborn Hero = (absent)
+Bot2.Graveyard = Black Lotus
