@@ -1,0 +1,56 @@
+# Dragon Hunter (2/1): "Protection from Dragons" and "This creature can block Dragons as though it had reach." (CR 609.4, 702.9b,
+# 702.16e). On turn 4 Bot2's Dragon Hatchling (0/1 Dragon) and Ornithopter, both with flying, attack Bot1. The Hunter may not block the
+# Ornithopter, which is no Dragon, and the Memnite may not block the Hatchling: only the Hunter has the ability. The Hunter blocks the
+# Hatchling. Bot2 gives the Hatchling +1/+0; its 1 damage to the Hunter is prevented, and the Hunter's 2 damage kills it.
+
+[Bot1 Deck]
+Mox Pearl
+Dragon Hunter
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Dragon Hatchling
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dragon Hatchling > Bot1; Ornithopter > Bot1)
+[T4 Bot2.DeclareBlockers]
+! Bot1.Block(Dragon Hunter > Ornithopter)
+! Bot1.Block(Memnite > Dragon Hatchling)
+Bot1.Block(Dragon Hunter > Dragon Hatchling)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Dragon Hatchling.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dragon Hatchling.Power = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Dragon Hunter.Damage = 0
+Bot2.Graveyard = Dragon Hatchling; Black Lotus
+Prevented = 1 Dragon Hatchling > Dragon Hunter by Dragon Hunter
