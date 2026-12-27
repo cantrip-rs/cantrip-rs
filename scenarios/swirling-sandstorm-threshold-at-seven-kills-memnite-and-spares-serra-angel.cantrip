@@ -1,0 +1,48 @@
+# Swirling Sandstorm at exactly seven cards in Bot1's graveyard deals 5 damage to each creature without flying (CR 120.3, 608.2c):
+# Bot2's Memnite (1/1, no flying) dies and its Serra Angel (4/4, flying) is not dealt damage. Bot1 casts six Black Lotuses on turn 1
+# and sacrifices all seven on turn 3 (the seventh is drawn then). Bot2 casts Memnite and Serra Angel on turn 2 from two Lotuses.
+[Bot1 Deck]
+Swirling Sandstorm
+Black Lotus x7
+Mountain x13
+
+[Bot2 Deck]
+Black Lotus x2
+Serra Angel
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Swirling Sandstorm.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot2.Battlefield.Serra Angel.Damage = 0
+Bot1.Graveyard.Count = 8

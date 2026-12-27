@@ -1,0 +1,46 @@
+# Swirling Sandstorm at exactly seven cards in Bot1's graveyard deals 5 damage (not 4) to each creature without flying (CR 120.3, 608.2c).
+# Bot2's Aegis Turtle is a 0/5 with no flying: 5 damage kills it (it goes to Bot2's graveyard), while 4 damage would leave it alive.
+# Bot1 casts six Lotuses on turn 1, the seventh on turn 3, then sacrifices all seven for mana: graveyard 7 when Sandstorm resolves.
+[Bot1 Deck]
+Swirling Sandstorm
+Black Lotus x7
+Mountain x20
+
+[Bot2 Deck]
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 7
+? Bot2.Battlefield.Aegis Turtle.Toughness = 5
+Bot1.Hand.Swirling Sandstorm.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Aegis Turtle = (absent)
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 8
+Bot1.Life = 20
