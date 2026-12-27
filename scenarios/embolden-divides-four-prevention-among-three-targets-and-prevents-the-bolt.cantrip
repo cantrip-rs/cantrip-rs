@@ -1,0 +1,56 @@
+# Embolden (CR 615.7, 601.2d): "Prevent the next 4 damage that would be dealt this turn to any number of targets, divided as
+# you choose." Bot1 casts it in response to Bot2's Lightning Bolt on Bot1's Ornithopter (0/2), with three targets: its
+# Ornithopter 2, Bot1 1, Bot2's Ornithopter 1. Two shares that are wrong are refused first (the total of 5, and a share of 0).
+# The Bolt's 3 is reduced by 2 to 1, so the Ornithopter (toughness 2) survives with 1 damage, and Bot1's life is untouched.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Embolden
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Embolden.Cast
+! Bot1.Divide(Bot1.Battlefield.Ornithopter: 3; Bot1: 1; Bot2.Battlefield.Ornithopter: 1)
+! Bot1.Divide(Bot1.Battlefield.Ornithopter: 2; Bot1: 0; Bot2.Battlefield.Ornithopter: 2)
+Bot1.Divide(Bot1.Battlefield.Ornithopter: 2; Bot1: 1; Bot2.Battlefield.Ornithopter: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Life = 20
+Bot1.Battlefield.Ornithopter.Damage = 1
+Prevented = 2 Lightning Bolt > Ornithopter by Embolden
+Bot1.Graveyard = Embolden

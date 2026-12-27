@@ -1,0 +1,60 @@
+# Embolden cast from hand for {2}{W} on Bot1 (the whole 4 shielded for this turn, Turn 5), then flashback for {1}{W} on Turn 7
+# with exactly two Plains (the pool is empty after it), which shields Bot1 for 4 again and is exiled. On Turn 8 Bot2's Lightning
+# Bolt at Bot1 is not prevented: the shield was for Turn 7 only, and the flashback's exile is the last thing Embolden does.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Embolden
+Plains x15
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Embolden.Cast
+Bot1.Divide(Bot1: 4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Graveyard.Embolden.Cast(Ability: Flashback)
+Bot1.Divide(Bot1: 4)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Life = 17
+Exile = Embolden
+Bot1.Graveyard.Count = 0
