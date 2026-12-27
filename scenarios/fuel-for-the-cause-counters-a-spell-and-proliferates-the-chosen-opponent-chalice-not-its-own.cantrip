@@ -1,0 +1,67 @@
+# Fuel for the Cause {2}{U}{U}: Bot2's Braidwood Cup is countered on Bot2's turn 4, then the proliferate chooses only Bot2's Chalice,
+# which goes from one charge counter to two. Bot1's own Chalice is the unchosen permanent and stays at one. The Fuel is paid by the
+# Sapphire and the Island for the blue, with the Ruby and Jet for the rest.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Island
+Fuel for the Cause
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Braidwood Cup
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Braidwood Cup.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fuel for the Cause.Cast(Target: Stack.Braidwood Cup)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Everflowing Chalice)
+
+[Expect]
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot2.Battlefield.Braidwood Cup = (absent)
+Bot2.Graveyard = Braidwood Cup
+Stack.Count = 0
