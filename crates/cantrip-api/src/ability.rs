@@ -1203,6 +1203,15 @@ impl AbilityDef {
         AbilityDef::Triggered(TriggeredDef { sums_per_subject: t.dealt.is_none(), sums_at_least: n, ..t })
     }
 
+    /// An intervening "if" (CR 603.4) about the past that the events that trigger it are part of: "if it has dealt 10 or more
+    /// damage to that player this turn". Asked of the source and the trigger's subject with every event of the batch in the
+    /// history (simultaneous ones are one event, CR 603.2c), where a matcher and a `condition` see the history as it was just
+    /// before them. Judged as it triggers and not again as it resolves, so it is only for what can't stop being true: what
+    /// has happened this turn. Vessel of the All-Consuming prints it.
+    pub const fn if_with_event(self, holds: fn(&dyn crate::Query, ObjectId, Target) -> bool) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { if_with_event: Some(holds), ..triggered_def(self, "only a triggered ability has an intervening if") })
+    }
+
     /// "This ability triggers only N times each turn" (no numbered rule; CR 603.2h is "do this only once each turn").
     pub const fn triggers_each_turn(self, n: u8) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { triggers_each_turn: n, ..triggered_def(self, "only a triggered ability triggers") })

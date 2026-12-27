@@ -2617,6 +2617,13 @@ fn all_triggered(cx: &mut Cx, found: Found, delayed_found: &[(usize, cantrip_sta
         if amount < u32::from(def.sums_at_least) {
             continue;
         }
+        // An intervening "if" its own events count toward (CR 603.4): asked now that they are all in the history.
+        if let Some(holds) = def.if_with_event {
+            let _others = cx.others_text();
+            if !holds(&*cx, trigger.source, trigger.subject) {
+                continue;
+            }
+        }
         // It triggers once, and once more for each static ability that says so (CR 603.2d): each a triggering of its own,
         // counted against "this ability triggers only N times each turn" (no numbered rule; CR 603.2h is "do this only once each turn").
         // The count is the instance's (CR 113.2c, `PendingTrigger::instance`): an ability two effects grant one object is two

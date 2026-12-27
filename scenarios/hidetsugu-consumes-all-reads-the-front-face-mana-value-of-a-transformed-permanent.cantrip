@@ -1,0 +1,48 @@
+# The mana value of a transformed permanent is its front face's (CR 202.3b): Bot2's Unhallowed Cathar, whose face
+# has no mana cost, has Loyal Cathar's 2 and outlives chapter I, which destroys the Mox next to it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Hidetsugu Consumes All
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Loyal Cathar
+Shock
+Island
+Island
+Island
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Loyal Cathar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Loyal Cathar)
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Unhallowed Cathar; Mox Ruby
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hidetsugu Consumes All.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Unhallowed Cathar
+Bot1.Battlefield = Hidetsugu Consumes All

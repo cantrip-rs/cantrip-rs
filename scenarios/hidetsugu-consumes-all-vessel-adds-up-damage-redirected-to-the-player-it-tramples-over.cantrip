@@ -1,0 +1,91 @@
+# Vessel of the All-Consuming, 10/10 with trample, deals 4 to a blocking Wall of Omens and 6 to Bot2, and Jade Monolith has the Wall's
+# 4 dealt to Bot2 instead (CR 614.9): the Vessel deals Bot2 10 at once, so the ability triggers, once, and Bot2, at 30 life, loses the game.
+
+[Life]
+Bot2: 40
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Hidetsugu Consumes All
+Giant Growth
+Titanic Growth
+Forest
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Wall of Omens
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Jade Monolith
+Mountain
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hidetsugu Consumes All.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Battlefield.Mox Ruby#4.Activate
+Bot2.Hand.Jade Monolith.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Vessel of the All-Consuming)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Titanic Growth.Cast(Vessel of the All-Consuming)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Vessel of the All-Consuming)
+Bot2.Block(Wall of Omens > Vessel of the All-Consuming)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Jade Monolith.Activate(Bot2.Battlefield.Wall of Omens)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Vessel of the All-Consuming)
+Bot1.AssignDamage(Vessel of the All-Consuming > Wall of Omens: 4; Vessel of the All-Consuming > Bot2: 6)
+[T7 Bot1.CombatDamage]
+? Bot2.Life = 30
+? Bot2.Battlefield.Wall of Omens.Damage = 0
+Bot1.Triggers(they lose the game; put a +1/+1 counter)
+? Stack = Vessel of the All-Consuming; Vessel of the All-Consuming
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.LostTo = Effect
+Result = Bot1 won

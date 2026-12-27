@@ -1,0 +1,56 @@
+# Vessel of the All-Consuming given +7/+7 deals Bot2 exactly 10 in one hit: that is "10 or more damage", so Bot2, at
+# 30 life, loses the game (CR 104.3e).
+
+[Life]
+Bot2: 40
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Hidetsugu Consumes All
+Giant Growth
+Titanic Growth
+Forest
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hidetsugu Consumes All.Cast
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Vessel of the All-Consuming)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Titanic Growth.Cast(Vessel of the All-Consuming)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Vessel of the All-Consuming)
+[T7 Bot1.CombatDamage]
+? Bot2.Life = 30
+Bot1.Triggers(they lose the game; put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.LostTo = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.LostTo = Effect
+Result = Bot1 won

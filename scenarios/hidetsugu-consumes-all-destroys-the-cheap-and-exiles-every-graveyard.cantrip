@@ -1,0 +1,93 @@
+# Hidetsugu Consumes All, three players. I destroys each nonland permanent with mana value 1 or less, its
+# controller's own Mox and a token among them, but no land and nothing dearer. II exiles all graveyards. III returns
+# it as Vessel of the All-Consuming, a 3/3 with trample.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Hidetsugu Consumes All
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Elvish Mystic
+Memnite
+Black Lotus
+Grizzly Bears
+Walking Corpse
+Island x12
+
+[Bot3 Deck]
+Mox Ruby
+Black Lotus
+Dragon Fodder
+Mountain
+Island
+Island
+Island
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Dragon Fodder.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hidetsugu Consumes All.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Hidetsugu Consumes All; Mox Ruby
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Hidetsugu Consumes All
+? Bot2.Battlefield = Forest; Grizzly Bears
+? Bot3.Battlefield = Mountain
+? Bot1.Graveyard.Count = 3
+? Bot2.Graveyard.Count = 4
+? Bot3.Graveyard.Count = 2
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 0
+? Bot2.Graveyard.Count = 0
+? Bot3.Graveyard.Count = 0
+[T10 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Vessel of the All-Consuming
+Bot1.Battlefield.Vessel of the All-Consuming.Transformed = true
+Bot1.Battlefield.Vessel of the All-Consuming.Power = 3
+Bot1.Battlefield.Vessel of the All-Consuming.Toughness = 3
+Bot1.Battlefield.Vessel of the All-Consuming.Keywords = Trample
+Bot2.Battlefield = Forest; Grizzly Bears

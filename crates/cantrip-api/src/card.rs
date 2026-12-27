@@ -1900,6 +1900,7 @@ impl TriggeredDef {
 
         damage_amount: false,
         sums_at_least: 0,
+        if_with_event: None,
 
         triggers_each_turn: 0,
         triggers_only_once: false,
@@ -2118,6 +2119,9 @@ pub struct TriggeredDef {
     /// than it triggers nothing at all. 0 for any amount. Spinneret and Spiderling (4, any recipients) and Deus of Calamity (6,
     /// to one opponent: the opponent is the subject) print it.
     pub sums_at_least: u32,
+    /// An intervening "if" (CR 603.4) about the past that its own event is part of, asked with the whole batch of events in the
+    /// history (`AbilityDef::if_with_event`), where `condition` sees the history as it was just before the batch.
+    pub if_with_event: Option<fn(&dyn Query, ObjectId, Target) -> bool>,
 
     /// "This ability triggers only N times each turn" (no numbered rule; CR 603.2h is "do this only once each turn"): 0 for no limit. A triggering that would exceed it
     /// does not happen, and one that happens uses one up.
