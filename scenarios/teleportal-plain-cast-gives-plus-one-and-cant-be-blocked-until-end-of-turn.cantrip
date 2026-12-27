@@ -1,0 +1,59 @@
+# Teleportal, plain cast for {U}{R} (CR 509.1b, 611.2a): "target creature you control" gets +1/+0 and can't be blocked this turn. On
+# Turn 3 Raging Goblin (1/1, haste) becomes 2/1 unblockable: Bot2's Llanowar Elves cannot block it (`!`), so Bot2 takes 2 (20 to 18).
+# On Turn 4 the Goblin is 1/1 again.
+
+[Bot1 Deck]
+Mountain
+Raging Goblin
+Island
+Teleportal
+Island
+Mountain
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Teleportal.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 2
+? Bot1.Battlefield.Raging Goblin.Toughness = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Llanowar Elves > Raging Goblin)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Graveyard = Teleportal
+Bot2.Battlefield.Llanowar Elves.Power = 1
