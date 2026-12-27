@@ -639,6 +639,10 @@ const INERT: &[(&str, &str)] = &[
         "Rampant Frogantua",
         "its effect counts the players who have lost the game, and the synthetic boards hold none; its scenario shows 13/13 once one of three players has conceded",
     ),
+    (
+        "Dollhouse of Horrors (copy exception)",
+        "its effect counts the Constructs its controller controls, and the synthetic boards hold none; its scenarios show +1/+1 for the token itself, one more for another Construct, and 3/3 each for the token and its copy",
+    ),
 ];
 
 /// The contract of every static ability's effect (`StaticApply`), across the whole card table: applied to synthetic objects
