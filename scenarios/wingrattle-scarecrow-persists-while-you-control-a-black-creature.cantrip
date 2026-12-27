@@ -1,0 +1,55 @@
+# Wingrattle Scarecrow has persist as long as its controller controls a black creature (CR 702.79a, 613.1f). Bot1 casts Typhoid Rats
+# (black) on turn 1 with Mox Jet, then Wingrattle Scarecrow (3) with Black Lotus. On turn 2 Bot2 Bolts the 2/2 Scarecrow; it dies,
+# persist returns it with a -1/-1 counter as a 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Typhoid Rats
+Wingrattle Scarecrow
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wingrattle Scarecrow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wingrattle Scarecrow)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Wingrattle Scarecrow.Power = 1
+Bot1.Battlefield.Wingrattle Scarecrow.Toughness = 1
+Bot1.Battlefield.Wingrattle Scarecrow.Counters.MinusOneMinusOne = 1
+Bot2.Graveyard = Lightning Bolt
