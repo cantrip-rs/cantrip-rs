@@ -1,0 +1,43 @@
+# "Each opponent discards a card": Salvage Drone's ingest exiles Bot2's Lightning Bolt, Mind Raker puts it into Bot2's graveyard, and
+# then Bot2 and Bot3 each choose an Island to discard. Both had seven cards after their cleanup steps.
+
+[Bot1 Deck]
+Island
+Swamp
+Salvage Drone
+Black Lotus
+Mind Raker
+Swamp x20
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Island x12
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+Bot1.Attack(Salvage Drone > Bot2)
+[T4 Bot1.Main2]
+? Exile = Lightning Bolt
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mind Raker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Lightning Bolt)
+Bot2.Choose(Island)
+Bot3.Choose(Island)
+? Exile.Count = 0
+? Bot2.Hand.Count = 6
+? Bot3.Hand.Count = 6
