@@ -1,0 +1,48 @@
+# Basilica Shepherd ({3}{W}{W}, 3/3 flying): paid with Mox Pearl and a Plains for WW and three moxen for the rest. Its enters trigger
+# makes two 1/1 colorless Phyrexian Mite tokens, each with toxic 1 and "This token can't block." (CR 603.6a, 111.1).
+
+[Bot1 Deck]
+Basilica Shepherd
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Basilica Shepherd.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Basilica Shepherd.Power = 3
+Bot1.Battlefield.Basilica Shepherd.Keywords = Flying
+Bot1.Battlefield = Basilica Shepherd; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Phyrexian Mite Token; Phyrexian Mite Token; Plains
+Bot1.Battlefield.Phyrexian Mite Token#1.Keywords = CantBlock
+Bot1.Battlefield.Phyrexian Mite Token#2.Keywords = CantBlock
+Bot1.Battlefield.Phyrexian Mite Token#1.Toxic = 1
+Bot1.Battlefield.Phyrexian Mite Token#2.Toxic = 1
