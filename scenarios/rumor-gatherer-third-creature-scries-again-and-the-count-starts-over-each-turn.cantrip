@@ -1,0 +1,42 @@
+# Only the second resolution in a turn draws. Turn 1: the first Memnite scries, the second draws Swamp, the third scries again. Turn 3: the count
+# has started over, so the fourth Memnite scries.
+[Variant]
+Bot1: hand 6; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Rumor Gatherer
+Memnite
+Memnite
+Memnite
+Memnite
+Forest
+Swamp
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rumor Gatherer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Arrange( | Forest)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+? Bot1.Hand = Memnite; Memnite; Swamp
+Bot1.Hand.Memnite.Cast
+Bot1.Arrange( | Mountain)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Arrange( | Island)
+
+[Expect]
+Bot1.Hand = Swamp; Plains
