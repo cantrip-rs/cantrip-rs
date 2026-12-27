@@ -20,6 +20,8 @@ static TOXIC: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+static PLAIN: CardDef = CardDef { name: "Toxic Test None", toxic: 0, ..TOXIC };
+
 static INFECT_TOXIC: CardDef =
     CardDef { name: "Toxic Test Infect", keywords: Keywords::of(&[Keyword::Infect]), toxic: 1, ..TOXIC };
 
@@ -75,7 +77,7 @@ static PREVENT_ALL_BUT_ONE: CardDef = CardDef {
 
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&TOXIC, &INFECT_TOXIC, &WALKER, &DOUBLER, &PREVENT_ALL, &PREVENT_ALL_BUT_ONE])));
+        Box::leak(Box::new(CardTable::new([&TOXIC, &PLAIN, &HAS_TOXIC_ONE, &INFECT_TOXIC, &WALKER, &DOUBLER, &PREVENT_ALL, &PREVENT_ALL_BUT_ONE])));
     let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -125,6 +127,22 @@ fn combat_damage_to_a_player_gives_the_total_toxic_value_whatever_the_amount() {
     assert_eq!(g.state.player(THEM).life, life - 3, "the damage's other results still happen");
     deal(&mut g, creature, Target::Player(THEM), 1, true);
     assert_eq!(g.state.player(THEM).poison(), 4);
+}
+
+/// The text of a copy effect's exception "... and has toxic 1" (CR 707.9a).
+static HAS_TOXIC_ONE: CardDef = CardDef { name: "Toxic Test Exception", toxic: 1, ..CardDef::BLANK };
+
+/// Toxic an exception to a copy effect adds is a copiable value (CR 707.9a) and one more instance of it (CR 702.164b): a copy
+/// of a creature without toxic has toxic 1, and one of a creature with toxic 2 a total toxic value of 3.
+#[test]
+fn toxic_an_exception_to_a_copy_adds_counts_with_the_copied_cards() {
+    let mut g = game();
+    for (copied, total) in [(&PLAIN, 1), (&TOXIC, 3)] {
+        let creature = put(&mut g, &PLAIN, YOU);
+        let values = Copiable::of(g.cards.id_of(copied)).with_text(g.cards.id_of(&HAS_TOXIC_ONE));
+        g.state.update_obj(creature, |o| o.copy = Some(values));
+        assert_eq!(total_toxic(&g, creature), total, "a copy of {}", copied.name);
+    }
 }
 
 #[test]

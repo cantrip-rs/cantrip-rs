@@ -1900,8 +1900,9 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_everything: false,
         hexproof_from: worded_hexproof(def.hexproof_from, words),
         must_attack: 0,
-        // Printed toxic N (CR 702.164a): the card's, or the one it copies.
-        toxic: def.toxic,
+        // Printed toxic N (CR 702.164a): the card's, or the one it copies, and each one an exception to the copying adds (CR
+        // 707.9a, 702.164b: "except it's 1/1 and has toxic 1", Kinzu of the Bleak Coven).
+        toxic: def.toxic + copy.iter().flat_map(|c| c.extra_texts()).map(|text| cards.get(text).toxic).sum::<u16>(),
         // Printed riot (CR 702.136a): one instance, the card's or the one it copies.
         riot: u16::from(def.riot),
         abilities,
