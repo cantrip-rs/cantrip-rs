@@ -1,0 +1,50 @@
+# Glimpse the Impossible exiles Memnite and two Islands (CR 514.2). The Memnite is cast that turn, so it is not one of
+# "those cards" any more (CR 400.7), though Swords to Plowshares exiles it again before the end step: only the two Islands go
+# to the graveyard then, and two 0/1 Eldrazi Spawn are made. One is sacrificed for {C}.
+
+[Bot1 Deck]
+Black Lotus
+Glimpse the Impossible
+Mox Pearl
+Swords to Plowshares
+Island
+Island
+Island
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Glimpse the Impossible.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Eldrazi Spawn Token#1.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Eldrazi Spawn Token; Mox Pearl
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+Bot1.Battlefield.Eldrazi Spawn Token.Colors = (absent)
+Exile = Memnite
