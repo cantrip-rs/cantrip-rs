@@ -1,0 +1,33 @@
+# Ruin Grinder's mountaincycling (CR 702.29e): a Mountain card is found and put into the hand; Tropical Island is not a Mountain card, so it is refused.
+
+[Bot1 Deck]
+Ruin Grinder
+Mountain x2
+Grizzly Bears x4
+Mountain
+Tropical Island
+Mountain x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Ruin Grinder.Activate(Ability: Mountaincycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Ruin Grinder.Activate(Ability: Mountaincycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Tropical Island)
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Graveyard = Ruin Grinder
+Bot1.Hand = Grizzly Bears; Grizzly Bears; Grizzly Bears; Grizzly Bears; Mountain; Mountain
+Bot1.Shuffles = 1
+Bot1.Searches = 1
