@@ -1,0 +1,49 @@
+# Blood Money ({5}{B}{B}, sorcery): "Destroy all creatures. For each nontoken creature destroyed this way, you create a tapped Treasure
+# token." Turn 1: Bot1 plays a Swamp and casts Black Lotus, then sacrifices it for three black to cast Memnite. Turn 2: Bot2 casts
+# Ornithopter (no mana). Turn 3: Bot1 plays a second Swamp, casts the other two Lotuses and sacrifices them for six black; with the
+# Swamp that is seven black, enough for Blood Money's {5}{B}{B}. Both creatures die (Memnite and Ornithopter, both nontoken), so Bot1
+# gets two tapped Treasures and Bot2 none. Blood Money goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus x3
+Blood Money
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Blood Money.Cast(Spend: B, B, B, B, B, B, B)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Treasure Token#1.Tapped = true
+Bot1.Battlefield.Treasure Token#2.Tapped = true
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot1.Graveyard = Blood Money; Memnite; Black Lotus; Black Lotus; Black Lotus
+Bot2.Graveyard = Ornithopter
