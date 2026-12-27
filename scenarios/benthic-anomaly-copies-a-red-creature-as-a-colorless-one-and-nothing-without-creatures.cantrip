@@ -1,0 +1,59 @@
+# With one opponent, the token is a copy of the chosen creature with that creature's own power and toughness, no longer
+# red nor a Kobold. The second Benthic Anomaly finds no creature and makes no token (CR 609.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Benthic Anomaly
+Benthic Anomaly
+Lightning Bolt
+Mox Ruby
+Black Lotus
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Benthic Anomaly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Crimson Kobolds)
+? Bot1.Battlefield.Crimson Kobolds.Power = 0
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+? Bot1.Battlefield.Crimson Kobolds.Colors = (absent)
+? Bot1.Battlefield.Crimson Kobolds.Subtypes = Eldrazi
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Crimson Kobolds)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Benthic Anomaly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Benthic Anomaly; Benthic Anomaly; Crimson Kobolds; Mox Ruby; Mox Sapphire

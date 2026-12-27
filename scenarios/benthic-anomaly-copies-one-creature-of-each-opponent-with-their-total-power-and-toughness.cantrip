@@ -1,0 +1,71 @@
+# Benthic Anomaly costs {6}{U}: refused with seven red mana, and {R} is left over. As it is cast Bot1 chooses one
+# creature of each opponent, Memnite (1/1) and Shield Sphere (0/6), and copies the Sphere: the token is a colorless 1/7
+# Eldrazi creature with defender and no other type (CR 707.9b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Benthic Anomaly
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Shield Sphere
+Ornithopter
+Island x20
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Shield Sphere.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Benthic Anomaly.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Benthic Anomaly.Cast
+? Bot1.Mana = {R}
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Shield Sphere)
+Bot1.Choose(Memnite)
+Bot1.Choose(Shield Sphere)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Shield Sphere)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Benthic Anomaly; Mox Ruby; Mox Sapphire; Shield Sphere
+Bot1.Battlefield.Shield Sphere.Token = true
+Bot1.Battlefield.Shield Sphere.Power = 1
+Bot1.Battlefield.Shield Sphere.Toughness = 7
+Bot1.Battlefield.Shield Sphere.Types = Creature
+Bot1.Battlefield.Shield Sphere.Subtypes = Eldrazi
+Bot1.Battlefield.Shield Sphere.Keywords = Defender
+Bot1.Battlefield.Shield Sphere.Colors = (absent)
+Bot1.Battlefield.Benthic Anomaly.Power = 7
+Bot2.Battlefield = Memnite; Phyrexian Walker
+Bot3.Battlefield = Ornithopter; Shield Sphere
+Bot1.Battlefield.Benthic Anomaly.Colors = (absent)
