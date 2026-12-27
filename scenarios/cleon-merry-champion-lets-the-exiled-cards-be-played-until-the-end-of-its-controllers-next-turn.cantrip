@@ -1,0 +1,64 @@
+# Cleon: "exile the top card of your library. You may play that card until the end of your next turn." Three Brute
+# Forces on turn 1 exile Shock, Forest and Lightning Bolt. On turn 3, Bot1's next turn, it plays the Forest and casts
+# the Shock, paying for it. On turn 5 the Lightning Bolt is no longer playable and stays in exile (CR 611.2a).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Cleon, Merry Champion
+Brute Force x3
+Mountain
+Island x5
+Shock
+Forest
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cleon, Merry Champion.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Cleon, Merry Champion)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Cleon, Merry Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Cleon, Merry Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 3
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Exile.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Exile.Count = 1
+Bot2.Life = 18
+Bot1.Battlefield.Forest.Types = Land

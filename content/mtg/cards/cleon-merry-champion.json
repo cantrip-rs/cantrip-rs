@@ -1,0 +1,11 @@
+{
+  "name": "Cleon, Merry Champion",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Double strike\nHeroic — Whenever you cast a spell that targets Cleon, exile the top card of your library. You may play that card until the end of your next turn.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
