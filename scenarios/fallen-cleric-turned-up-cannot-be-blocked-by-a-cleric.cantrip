@@ -1,0 +1,50 @@
+# Fallen Cleric (Morph {4}{B}; "Protection from Clerics", CR 702.16a): cast face down on turn 1 with Black Lotus, turned up on
+# turn 3 with a second Black Lotus and a Swamp (five mana). On turn 3 it attacks Bot2, whose Acolyte of Xathrid is a Cleric: the
+# Acolyte may not block it (protection, CR 702.16b), so Bot2 takes 4 (20 -> 16).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fallen Cleric
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Acolyte of Xathrid
+Swamp
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fallen Cleric.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Acolyte of Xathrid.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = 
+Bot1.Attack(Fallen Cleric > Bot2)
+! Bot2.Block(Acolyte of Xathrid > Fallen Cleric)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Fallen Cleric.Power = 4

@@ -1,0 +1,30 @@
+# Fallen Cleric cast face down for {3} on turn 1: a face-down permanent has no name (CR 708.2), so no permanent named Fallen
+# Cleric is on the battlefield, and the 2/2 nameless creature is there instead.
+
+[Bot1 Deck]
+Black Lotus
+Fallen Cleric
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fallen Cleric.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Fallen Cleric = (absent)
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Toughness = 2
+Bot1.Life = 20
