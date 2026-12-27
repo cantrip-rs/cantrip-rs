@@ -194,7 +194,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 
 /// Your main phase with priority and an empty stack.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SQUIRREL, &NOTHING, &PLAIN, &LEONARDO, &KESS, &MIKEY, &HORDE, &THUNDERMANE, &PALEONTOLOGIST, &OSTEO, &OSTEO_COSTED, &TOMB])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SQUIRREL, &NOTHING, &PLAIN, &LEONARDO, &KESS, &MIKEY, &HORDE, &THUNDERMANE, &PALEONTOLOGIST, &OSTEO, &OSTEO_COSTED, &TOMB, &GREAT])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -609,6 +609,56 @@ fn a_lasting_way_is_its_players_and_ends_with_the_turn() {
     let effect = g.state.effects.iter().find(|e| matches!(e.kind, EffectKind::LastingWay { .. })).expect("the effect");
     assert_eq!(effect.duration, Duration::EndOfTurn);
     assert!(effect.kind.outlives_affected(), "it outlives its source");
+}
+
+/// "Until end of turn, you may cast instant spells from any graveyard. If a spell cast this way would be put into a graveyard,
+/// exile it instead" (The Great Work's shape).
+static GREAT: CardDef = CardDef {
+    name: "Rider Test Great Work",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    lasting_ways: &[
+        GrantedWay { text: "Cast an instant spell from any graveyard.", cost: instant_card, any_graveyard: true, permission: true, spell_replacement: Some(0), ..GrantedWay::CAST },
+        GrantedWay { text: "Cast an instant spell from your graveyard.", cost: instant_card, permission: true, ..GrantedWay::CAST },
+    ],
+    granted_replacements: &[granted_replacement(ReplacementKind::ZoneChange, spell_to_a_graveyard, to_exile, "exiled instead")],
+    ..CardDef::BLANK
+};
+
+fn spell_to_a_graveyard(_: &dyn Query, _: &Asker, spell: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.object == spell && z.from.is(ZoneKind::Stack) && z.to.is(ZoneKind::Graveyard))
+}
+
+/// CR 601.3, 404.1: a way that names any graveyard is offered for a card in another player's graveyard, once, and in its
+/// player's own, and the spell another player owns is exiled by the way's rider; one that says "your graveyard" is offered
+/// for its player's own alone, and neither reaches a card its cost leaves out.
+#[test]
+fn a_way_from_any_graveyard_casts_another_players_card_and_one_from_your_graveyard_does_not() {
+    for (index, reaches) in [(0, true), (1, false)] {
+        let mut g = game();
+        let giver = put(&mut g, &GREAT, Zone::graveyard(YOU));
+        let theirs = put(&mut g, &NOTHING, Zone::graveyard(PlayerId(1)));
+        let yours = put(&mut g, &NOTHING, Zone::graveyard(YOU));
+        let creature = put(&mut g, &SQUIRREL, Zone::graveyard(PlayerId(1)));
+        for id in [theirs, creature] {
+            g.state.update_obj(id, |o| o.owner = PlayerId(1));
+        }
+        add(&mut g, Mana::U, 1);
+        add(&mut g, Mana::G, 1);
+        assert_eq!(offered(&mut g, theirs), Vec::<Option<ObjectId>>::new(), "no way until it is given");
+        let kind = EffectKind::LastingWay { card: g.cards.id_of(&GREAT), index, player: YOU, words: Words::NONE, once: false };
+        between(&mut g, |cx| cantrip_api::Game::add_player_effect(cx, YOU, giver, kind, Duration::EndOfTurn));
+        assert_eq!(offered(&mut g, theirs), if reaches { vec![Some(giver)] } else { Vec::new() }, "way {index}");
+        assert_eq!(offered(&mut g, yours), [Some(giver)], "way {index}");
+        assert_eq!(offered(&mut g, creature), Vec::<Option<ObjectId>>::new(), "way {index}");
+        if reaches {
+            let spell = cast(&mut g, theirs, true);
+            assert_eq!(g.state.obj(spell).controller, YOU);
+            resolve_all(&mut g);
+            let exiled = g.state.obj(spell).became.expect("it resolved");
+            assert!(g.state.obj(exiled).zone.is(ZoneKind::Exile));
+            assert_eq!(g.state.obj(exiled).owner, PlayerId(1));
+        }
+    }
 }
 
 /// CR 611.2a: a way made for one card is used up by the first cast by it - the second creature card is offered nothing -
