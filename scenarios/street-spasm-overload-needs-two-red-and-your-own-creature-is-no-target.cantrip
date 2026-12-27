@@ -1,0 +1,44 @@
+# Overloaded Street Spasm ({X}{X}{R}{R}) at X = 1 is four mana, two of them red. Bot1 floats {W}{U}{B}{R}, and the cast is refused. For
+# its own cost, {X}{R}, Bot1's own Memnite is refused as the target, and Bot2's Phyrexian Walker (0/3) takes X = 3 with the whole pool
+# spent, and dies.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Memnite
+Street Spasm
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Street Spasm.Cast(Ability: Overload; X: 1; Mana: short)
+! Bot1.Hand.Street Spasm.Cast(Memnite; X: 3)
+Bot1.Hand.Street Spasm.Cast(Phyrexian Walker; X: 3)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Memnite.Damage = 0
