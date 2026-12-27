@@ -1,0 +1,68 @@
+# Thief of Existence costs {1}{C}{G}: refused with {W}{W}{W}{G}, and {W}{W} is left over. It exiles Bot2's Thran Dynamo
+# (mana value 4), not a creature nor a land, and has gained the ability by which Bot2 draws a card when it leaves the
+# battlefield (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Wastes
+Thief of Existence
+Mox Sapphire
+Unsummon
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Thran Dynamo
+Mox Jet
+Wasteland
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Thran Dynamo.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Wasteland.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Thief of Existence.Cast(Mana: short)
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Thief of Existence.Cast(Spend: W)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Wasteland)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Thran Dynamo)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Exile = Thran Dynamo
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 3
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Thief of Existence)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 4
+Bot1.Hand.Count = 2
