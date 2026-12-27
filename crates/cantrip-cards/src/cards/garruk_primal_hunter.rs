@@ -10,20 +10,11 @@ fn draw_greatest_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
-/// The 6/6 green Wurm creature token (CR 111.4).
-pub static WURM: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Green)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(6),
-    toughness: Some(6),
-    ..token!(Wurm)
-};
-
 /// "−6: Create a 6/6 green Wurm creature token for each land you control." The lands are counted once (CR 608.2h) and the Wurms
 /// are created together (CR 101.4).
 fn wurm_for_each_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let lands = lands_you_control(g, item.controller) as u32;
-    tokens::create(g, item.controller, &WURM, lands)?;
+    tokens::create(g, item.controller, &tokens::WURM_6_6, lands)?;
     Ok(())
 }
 
@@ -36,4 +27,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::GARRUK_PRIMAL_HUNTER
 };
 
-pub static EXTRA: &[&CardDef] = &[&tokens::BEAST_3_3, &WURM];
+pub static EXTRA: &[&CardDef] = &[&tokens::BEAST_3_3, &tokens::WURM_6_6];

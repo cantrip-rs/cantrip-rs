@@ -1762,7 +1762,7 @@ pub fn create_elks<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
-/// The 6/6 green Wurm creature token (CR 111.1, 111.4). Roar of the Wurm and Crush of Wurms make it.
+/// The 6/6 green Wurm creature token (CR 111.1, 111.4). Roar of the Wurm, Crush of Wurms and Garruk, Primal Hunter make it.
 pub static WURM_6_6: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
     types: TypeSet::of(&[CardType::Creature]),
