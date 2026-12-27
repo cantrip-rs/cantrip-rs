@@ -1,0 +1,60 @@
+# With six cards in Bot1's graveyard, and Demoralize itself still on the stack as it resolves, there is no threshold (CR 608.2c): all
+# creatures gain menace and nothing else. Ornithopter alone can't block Memnite, Ornithopter and Serra Angel together can (CR 702.111b).
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Memnite
+Demoralize
+Black Lotus x6
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Serra Angel
+Black Lotus x2
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Demoralize.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+? Bot2.Battlefield.Ornithopter.Keywords = Flying; Menace
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Ornithopter > Memnite; Serra Angel > Memnite)
+Bot1.AssignDamage(Memnite > Ornithopter: 1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Memnite = (absent)
