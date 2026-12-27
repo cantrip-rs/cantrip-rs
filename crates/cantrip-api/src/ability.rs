@@ -1302,6 +1302,11 @@ impl AbilityDef {
         AbilityDef::Triggered(TriggeredDef { flanking: true, ..triggered_def(self, "only a triggered ability is a flanking ability") })
     }
 
+    /// One of the two abilities soulbond is (CR 702.95a).
+    pub const fn soulbond(self) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { soulbond: true, ..triggered_def(self, "only a triggered ability is a soulbond ability") })
+    }
+
     /// A bushido ability (CR 702.45a) of this many points.
     pub const fn bushido(self, points: fn(&GameState, ObjectId) -> u32) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { bushido: Some(points), ..triggered_def(self, "only a triggered ability is a bushido ability") })

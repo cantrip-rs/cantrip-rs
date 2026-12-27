@@ -981,7 +981,8 @@ impl ObjCtx<'_> {
             chars.colors = colors;
         }
         if !self.sources.is_empty() {
-            merged_abilities(cards, self.sources, self.obj.flipped, self.copy.map_or(CdaExclusions::NONE, Copiable::merged_excluded_cdas), &mut chars);
+            let excluded = self.copy.map_or(CdaExclusions::NONE, Copiable::merged_excluded_cdas);
+            merged_abilities(cards, self.sources, self.obj.flipped, excluded, self.copy.is_some_and(Copiable::has_no_soulbond), &mut chars);
         }
         chars
     }
@@ -1006,8 +1007,9 @@ fn aura_judged(cards: &CardTable, obj: &Obj, judged_as: Option<CardId>) -> Optio
 /// holds (`MAX_ABILITIES`): the abilities its text lists, its keywords (toxic adding up, CR 702.164c), its protections and
 /// hexproofs from qualities. A characteristic-defining ability among them defines what it defines (CR 604.3, 613.3: the
 /// release notes' Boneyard Mycodrax), as a static ability of the permanent's (`texts`); changeling is applied again. A flip card
-/// among them gives its flipped half's while the permanent is flipped (CR 731.2h).
-fn merged_abilities(cards: &CardTable, sources: &[Copiable], flipped: bool, excluded: CdaExclusions, chars: &mut Chars) {
+/// among them gives its flipped half's while the permanent is flipped (CR 731.2h). A copy of one that "loses soulbond"
+/// (`no_soulbond`) loses it of every component.
+fn merged_abilities(cards: &CardTable, sources: &[Copiable], flipped: bool, excluded: CdaExclusions, no_soulbond: bool, chars: &mut Chars) {
     let mut n = chars.abilities.iter().take_while(|a| a.is_some()).count();
     for values in sources {
         let mut other = initial(cards, cards.half_up(values.card, flipped), Some(values));
@@ -1020,6 +1022,9 @@ fn merged_abilities(cards: &CardTable, sources: &[Copiable], flipped: bool, excl
         chars.protection = ColorSet(chars.protection.0 | other.protection.0);
         chars.hexproof_from = chars.hexproof_from.and(other.hexproof_from);
         for ability in other.abilities.iter().flatten() {
+            if no_soulbond && cards.get(ability.card).abilities.get(ability.index as usize).is_some_and(is_soulbond) {
+                continue;
+            }
             if n < MAX_ABILITIES {
                 chars.abilities[n] = Some(*ability);
                 n += 1;
@@ -1857,6 +1862,11 @@ fn values_colors(cards: &CardTable, state: &GameState, id: ObjectId, values: Opt
     chars.colors
 }
 
+/// Whether this is one of soulbond's two abilities (CR 702.95a).
+fn is_soulbond(ability: &AbilityDef) -> bool {
+    matches!(ability, AbilityDef::Triggered(t) if t.soulbond)
+}
+
 /// The copiable values of `card` as an object has them before any layer applies: the card's own, or a copy effect's
 /// (`copy`), with the abilities the card prints.
 fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
@@ -1893,8 +1903,13 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
     };
     let mut abilities = [None; MAX_ABILITIES];
     let mut n = 0;
+    // "Except it ... loses soulbond" (CR 707.9b): the copy's text is without its two abilities.
+    let no_soulbond = copy.is_some_and(Copiable::has_no_soulbond);
     // A dungeon or the rules' own card has more abilities than any object does; nothing reads them as an object's.
     for index in 0..def.abilities.len().min(MAX_ABILITIES) {
+        if no_soulbond && is_soulbond(&def.abilities[index]) {
+            continue;
+        }
         abilities[n] = Some(AbilityRef { card, index: index as u8 });
         n += 1;
     }

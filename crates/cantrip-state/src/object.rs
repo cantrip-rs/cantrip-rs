@@ -1523,7 +1523,9 @@ impl Copiable {
     pub const STATED_COPY_EFFECT: u16 = 1 << 12;
     /// `stated_pt` holds the object the text names (`naming_source`), and no power and toughness.
     pub const STATED_SOURCE: u16 = 1 << 13;
-    /// "Copy this spell except for its epic ability" (`without_epic`).
+    /// The text is without the keyword ability the exception names: "copy this spell except for its epic ability"
+    /// (`without_epic`), of a spell, or "except it loses soulbond" (`without_soulbond`), of a creature. No card has both
+    /// (epic is a sorcery's or an instant's, soulbond a creature's), so one bit says either.
     pub const STATED_NO_EPIC: u16 = 1 << 14;
     /// "Except it's snow" (`snow`): the snow supertype added to whatever the copied card has.
     pub const STATED_SNOW: u16 = 1 << 15;
@@ -1609,6 +1611,17 @@ impl Copiable {
     /// Whether these are a spell's values without its epic ability (`without_epic`).
     pub fn has_no_epic(&self) -> bool {
         self.stated & Copiable::STATED_NO_EPIC != 0
+    }
+
+    /// "Except it loses soulbond" (CR 702.95a, 707.9b): neither of soulbond's abilities is in the copy's text, nor in that of a
+    /// copy of it. Mirage Phalanx's tokens.
+    pub fn without_soulbond(self) -> Copiable {
+        self.without_epic()
+    }
+
+    /// Whether these are a creature's values without soulbond (`without_soulbond`).
+    pub fn has_no_soulbond(&self) -> bool {
+        self.has_no_epic()
     }
 
     /// "Except it's legendary" (`Some(true)`) or "except it isn't legendary" (`Some(false)`, CR 707.9b, 205.4): whether it
@@ -6517,6 +6530,8 @@ mod copiable_tests {
         let no_epic = plain.without_epic();
         assert!(no_epic.has_exceptions() && no_epic.has_no_epic() && !plain.has_no_epic() && !no_epic.has_no_cost());
         assert!(no_epic.costless().nonlegendary().has_no_epic() && no_epic.from_faces(Some(CardId(7)), true).has_no_epic());
+        // "Except it loses soulbond" shares the bit: a card has one of the two keywords at most.
+        assert!(plain.without_soulbond().has_exceptions() && plain.without_soulbond().nonlegendary().has_no_soulbond() && !plain.has_no_soulbond());
         assert!(plain.snow().snow_stated() && plain.snow().has_exceptions() && !again.snow_stated());
         assert_eq!((plain.snow().nonlegendary().snow_stated(), plain.snow().legendary_stated()), (true, None));
         // A stated power and toughness, and the faces of a double-faced object (no exception, CR 707.8a), read back.

@@ -1927,6 +1927,7 @@ impl TriggeredDef {
         resolves_without_legal_targets: false,
         ward: false,
         flanking: false,
+        soulbond: false,
         bushido: None,
         modular: false,
         attack_option: None,
@@ -2181,6 +2182,8 @@ pub struct TriggeredDef {
     pub ward: bool,
     /// A flanking ability (CR 702.25a): "a creature without flanking" asks whether a creature has one (`Query::triggered_ability`).
     pub flanking: bool,
+    /// One of soulbond's two abilities (CR 702.95a): a copy that "loses soulbond" has neither (`Copiable::without_soulbond`).
+    pub soulbond: bool,
     /// The N of a bushido ability (CR 702.45a), read from the game: a printed number, or one the text counts ("where X is the
     /// number of attacking creatures", Fumiko the Lowblood). None for any other ability. The ability's own effect and what
     /// counts "each point of bushido it has" (Takeno, Samurai General, in layer 7c) read this one number, so it is asked of
