@@ -1,0 +1,44 @@
+# Essence Depleter: "Target opponent loses 1 life and you gain 1 life" with three players (CR 102.2). Bot1 itself is
+# refused as the target; Bot3 is chosen and loses 1, Bot1 gains 1 and Bot2 is not touched.
+
+[Bot1 Deck]
+Wastes
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Essence Depleter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Essence Depleter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Essence Depleter.Activate(Bot1)
+Bot1.Battlefield.Essence Depleter.Activate(Bot3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot3.Life = 19
