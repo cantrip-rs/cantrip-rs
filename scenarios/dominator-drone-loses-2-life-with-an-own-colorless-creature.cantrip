@@ -1,0 +1,40 @@
+# Dominator Drone (3/2, devoid, {2}{B}): "When this creature enters, if you control another colorless creature, each opponent
+# loses 2 life" (CR 603.4). Bot1's own Ornithopter is colorless, so on turn 1 the Drone (paid with Mox Jet, Mox Pearl and a Swamp)
+# triggers and Bot2 goes from 20 to 18. The Drone is colorless too (devoid) but is not counted as "another" (see the Drone-alone scenario).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Ornithopter
+Dominator Drone
+Swamp x15
+
+[Bot2 Deck]
+Swamp x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dominator Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dominator Drone.Colors = (absent)

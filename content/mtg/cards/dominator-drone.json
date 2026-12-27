@@ -1,0 +1,8 @@
+{
+  "name": "Dominator Drone",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\nIngest (Whenever this creature deals combat damage to a player, that player exiles the top card of their library.)\nWhen this creature enters, if you control another colorless creature, each opponent loses 2 life."
+}
