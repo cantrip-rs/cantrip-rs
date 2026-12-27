@@ -1,0 +1,78 @@
+# Aetherwind Basker: "Pay {E}: This creature gets +1/+1 until end of turn" (CR 602.2, 611.2a). Entering gives one counter (turn 7); on turn 9
+# one is paid and the 7/7 becomes 8/8. With no counters left a second activation is refused and spends nothing; on turn 11 it is back to 7/7.
+
+[Bot1 Deck]
+Black Lotus
+Aetherwind Basker
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Aetherwind Basker.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Aetherwind Basker.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot1.Battlefield.Aetherwind Basker.Power = 8
+? Bot1.Battlefield.Aetherwind Basker.Toughness = 8
+! Bot1.Battlefield.Aetherwind Basker.Activate(Ability: #2; Cost: short)
+? Bot1.Energy = 0
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Aetherwind Basker.Power = 7
+? Bot1.Battlefield.Aetherwind Basker.Toughness = 7
+
+[Expect]
+Turn = 11
+Bot1.Energy = 0
+Bot1.Battlefield.Aetherwind Basker.Power = 7
+Bot2.Life = 20
