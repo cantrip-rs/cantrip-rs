@@ -1,0 +1,48 @@
+# Diregraf Rebirth {3}{B}{G} sorcery: "This spell costs {1} less to cast for each creature that died this turn." Turn 1: Bot1 plays
+# Mountain, casts Black Lotus and Memnite ({0}), and Lightning Bolt (paid by Mountain) kills Bot1's own Memnite. Turn 3: no creature has
+# died this turn, so the cast is full price: Black Lotus (sacrificed for BBB), Forest (G) and Mountain (R) make exactly five mana.
+# A Lightning Bolt in the graveyard is refused as a target (not a creature card), then Diregraf Rebirth returns the Memnite card.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Lightning Bolt
+Diregraf Rebirth
+Mountain
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Diregraf Rebirth.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Hand.Diregraf Rebirth.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Diregraf Rebirth; Black Lotus; Lightning Bolt
