@@ -1,0 +1,67 @@
+# Acorn Harvest is refused on turn 5 with three Islands (three mana for {3}{G}) and refused on turn 7 with four Islands (no
+# green source for {G}). On turn 9 Forest, and three Islands pay {3}{G} exactly and two Squirrels arrive. On turn 11 Forest and
+# an Island pay the flashback {1}{G} exactly, Bot1 pays 3 life (20 -> 17), two more Squirrels arrive and Acorn Harvest is exiled
+# (CR 702.34a).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Acorn Harvest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Acorn Harvest.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Acorn Harvest.Cast(Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Acorn Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Squirrel Token#1.Power = 1
+? Bot1.Battlefield.Squirrel Token#1.Toughness = 1
+? Bot1.Battlefield.Squirrel Token#1.Colors = Green
+? Bot1.Battlefield.Squirrel Token#1.Subtypes = Squirrel
+? Bot1.Battlefield.Squirrel Token#1.Tapped = false
+? Bot1.Battlefield.Squirrel Token#2.Power = 1
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Acorn Harvest.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T11 Bot1.Main2]
+! Bot1.Exile.Acorn Harvest.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Acorn Harvest
+Bot1.Life = 17
+Bot1.Battlefield.Squirrel Token#1.Power = 1
+Bot1.Battlefield.Squirrel Token#2.Power = 1
+Bot1.Battlefield.Squirrel Token#3.Power = 1
+Bot1.Battlefield.Squirrel Token#4.Power = 1
+Bot1.Battlefield.Squirrel Token#5 = (absent)
