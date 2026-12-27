@@ -1,0 +1,58 @@
+# Cid, Freeflier Pilot with Thalia, Guardian of Thraben ("Noncreature spells cost {1} more"): increases apply before reductions
+# (CR 601.2f, ruling 2025-06-06). Bone Saw ({0}) costs {0} + {1} - {1} = nothing - reducing first would leave it at {1}. Shuko
+# ({1}) still costs {1}: refused with no mana, paid with one Plains.
+
+[Bot1 Deck]
+Black Lotus
+Cid, Freeflier Pilot
+Bone Saw
+Shuko
+Island
+Mox Sapphire
+Plains
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Thalia, Guardian of Thraben
+Plains x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cid, Freeflier Pilot.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cid, Freeflier Pilot.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Thalia, Guardian of Thraben.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Bone Saw.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Shuko.Cast(Mana: short)
+Bot1.Hand.Plains#1.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shuko.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bone Saw.Types = Artifact
+Bot1.Battlefield.Shuko.Types = Artifact

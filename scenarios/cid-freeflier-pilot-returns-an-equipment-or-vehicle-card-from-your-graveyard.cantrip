@@ -1,0 +1,70 @@
+# Cid, Freeflier Pilot: "{2}, {T}: Return target Equipment or Vehicle card from your graveyard to your hand." Careful Study
+# fills both graveyards. T5, with one Island, the ability is refused one mana short; T6, on Bot2's turn (it is not
+# sorcery speed), it takes exactly {2} and taps Cid. A noncreature artifact that is neither (Sol Ring), a sorcery and the
+# Equipment in Bot2's graveyard are refused. It returns Sky Skiff (a Vehicle), and on T7 Bone Saw (an Equipment).
+
+[Bot1 Deck]
+Island
+Careful Study
+Careful Study
+Bone Saw
+Sky Skiff
+Black Lotus
+Cid, Freeflier Pilot
+Sol Ring
+Island
+Island x12
+
+[Bot2 Deck]
+Island
+Careful Study
+Shuko
+Island x17
+
+[Actions]
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Careful Study#1.Cast
+Bot1.Choose(Bone Saw; Sky Skiff)
+[T2 Bot2.Main1]
+Bot2.Hand.Island#1.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Choose(Shuko; Island#1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Sol Ring; Island#1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cid, Freeflier Pilot.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Cid, Freeflier Pilot.Activate(Bot1.Graveyard.Sky Skiff; Mana: short)
+Bot1.Hand.Island#1.Play
+[T6 Bot2.Upkeep]
+! Bot1.Battlefield.Cid, Freeflier Pilot.Activate(Bot1.Graveyard.Sol Ring)
+! Bot1.Battlefield.Cid, Freeflier Pilot.Activate(Bot1.Graveyard.Careful Study)
+! Bot1.Battlefield.Cid, Freeflier Pilot.Activate(Bot2.Graveyard.Shuko)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Cid, Freeflier Pilot.Activate(Bot1.Graveyard.Sky Skiff)
+? Bot1.Mana =
+? Bot1.Battlefield.Cid, Freeflier Pilot.Tapped = true
+? Bot1.Battlefield.Cid, Freeflier Pilot.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Cid, Freeflier Pilot.Activate(Bot1.Graveyard.Bone Saw)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Bone Saw; Island; Island; Island; Island; Sky Skiff
+Bot1.Graveyard = Black Lotus; Careful Study; Island; Sol Ring; Careful Study
+Bot2.Graveyard = Island; Careful Study; Island; Shuko

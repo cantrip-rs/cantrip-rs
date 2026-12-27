@@ -1,0 +1,73 @@
+# Cid, Freeflier Pilot: "you", "your turn" and "your graveyard" are its controller's (CR 109.5, 613.1b). Bot1 casts Cid on T1;
+# on T2 Bot2 takes it with Act of Treason. It flies on Bot2's turn, Bot2's Shuko ({1}) costs nothing, and with haste its
+# ability returns a card from Bot2's graveyard: the Sky Skiff in Bot1's is refused. T3 Bot1 has it back.
+
+[Bot1 Deck]
+Black Lotus
+Cid, Freeflier Pilot
+Mox Sapphire
+Careful Study
+Sky Skiff
+Island x15
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Act of Treason
+Careful Study
+Mox Sapphire
+Mox Pearl
+Shuko
+Bone Saw
+Kite Shield
+Mountain x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cid, Freeflier Pilot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Sky Skiff; Island#1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Choose(Bone Saw; Kite Shield)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Cid, Freeflier Pilot)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Cid, Freeflier Pilot.Keywords = Flying; Haste
+Bot2.Hand.Shuko.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain#1.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Cid, Freeflier Pilot.Activate(Bot1.Graveyard.Sky Skiff)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Cid, Freeflier Pilot.Activate(Bot2.Graveyard.Bone Saw)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Cid, Freeflier Pilot.Keywords = Flying
+
+[Expect]
+Bot2.Hand = Bone Saw; Mountain
+Bot2.Graveyard = Act of Treason; Black Lotus; Careful Study; Kite Shield
+Bot1.Graveyard = Careful Study; Island; Sky Skiff; Black Lotus

@@ -1,0 +1,86 @@
+# Cid, Freeflier Pilot ({1}{W} 2/2): "Equipment and Vehicle spells you cast cost {1} less to cast" (CR 601.2f, 118.7a) and
+# "During your turn, Cid has flying". T1 Cid off a Black Lotus leaves {W}; +2 Mace ({1}{W}) is paid with it alone, so only the
+# generic mana was taken off. With nothing left, Sol Ring ({1}, no Equipment) is refused. Bot2's Shuko ({1}) is refused with no
+# mana: the reduction is for spells Bot1 casts. T3 Sky Skiff ({2}, a Vehicle) takes one Plains, and Shuko costs nothing but its
+# mana value is still 1 (ruling 2025-06-06): Mental Misstep counters it. Cid attacks with flying and Memnite can't block; on
+# Bot2's turn Cid has no flying. T5 Rover Blades ({3}, an Equipment and a Vehicle) costs {1} less once: one Plains is short, two pay it.
+
+[Bot1 Deck]
+Black Lotus
+Cid, Freeflier Pilot
++2 Mace
+Sol Ring
+Sky Skiff
+Shuko
+Plains
+Rover Blades
+Plains x13
+
+[Bot2 Deck]
+Island
+Shuko
+Memnite
+Mental Misstep
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cid, Freeflier Pilot.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.+2 Mace.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sol Ring.Cast(Mana: short)
+[T2 Bot2.Main1]
+! Bot2.Hand.Shuko.Cast(Mana: short)
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sky Skiff.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shuko.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mental Misstep.Cast(Stack.Shuko)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cid, Freeflier Pilot > Bot2)
+! Bot2.Block(Memnite > Cid, Freeflier Pilot)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Cid, Freeflier Pilot.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Cid, Freeflier Pilot.Keywords = (absent)
+[T5 Bot1.Main1]
+! Bot1.Hand.Rover Blades.Cast(Mana: short)
+Bot1.Hand.Plains#1.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Rover Blades.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Graveyard = Shuko; Black Lotus
+Bot1.Battlefield.+2 Mace.Types = Artifact
+Bot1.Battlefield.Sky Skiff.Types = Artifact
+Bot1.Battlefield.Rover Blades.Subtypes = Equipment; Vehicle
+Bot1.Battlefield.Cid, Freeflier Pilot.Types = Creature
+Bot1.Battlefield.Cid, Freeflier Pilot.Supertypes = Legendary
+Bot1.Battlefield.Cid, Freeflier Pilot.Subtypes = Human; Pilot; Warrior
+Bot1.Battlefield.Cid, Freeflier Pilot.Colors = White
+Bot1.Battlefield.Cid, Freeflier Pilot.Power = 2
+Bot1.Battlefield.Cid, Freeflier Pilot.Toughness = 2
