@@ -1,0 +1,28 @@
+# Hunting Triad (CR 111.1): cast for {3}{G} with Black Lotus's three green mana and a Forest's green, it creates three 1/1 green
+# Elf Warrior creature tokens. The card goes to the graveyard, and no fourth token appears.
+[Bot1 Deck]
+Black Lotus
+Forest
+Hunting Triad
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hunting Triad.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Elf Warrior Token#1.Power = 1
+Bot1.Battlefield.Elf Warrior Token#1.Toughness = 1
+Bot1.Battlefield.Elf Warrior Token#1.Colors = Green
+Bot1.Battlefield.Elf Warrior Token#2.Power = 1
+Bot1.Battlefield.Elf Warrior Token#3.Power = 1
+Bot1.Battlefield.Elf Warrior Token#4 = (absent)
+Bot1.Hand.Hunting Triad = (absent)

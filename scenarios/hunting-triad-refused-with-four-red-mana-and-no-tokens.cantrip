@@ -1,0 +1,19 @@
+# Hunting Triad's {3}{G} cost (CR 601.2f): Black Lotus gives three red and a Mountain one more, four mana but none of it green,
+# so the cast is refused and no Elf Warrior token is created.
+[Bot1 Deck]
+Black Lotus
+Mountain
+Hunting Triad
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Hunting Triad.Cast(Mana: short)
+[Expect]
+Bot1.Battlefield.Elf Warrior Token#1 = (absent)
