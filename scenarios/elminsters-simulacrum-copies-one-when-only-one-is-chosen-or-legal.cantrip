@@ -1,0 +1,44 @@
+# Three players: Bot1 targets Bot2's Memnite and Bot3's Ornithopter, and Bot2 exiles Memnite in response: only the Ornithopter is copied
+# (CR 608.2b).
+
+[Variant]
+Bot3: hand 1; maximum 6
+Bot2: hand 3; maximum 8
+Bot1: hand 3; maximum 8
+
+[Bot1 Deck]
+Black Lotus x2
+Elminster's Simulacrum
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swords to Plowshares
+Mox Pearl
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Elminster's Simulacrum.Cast
+Bot1.Target(Memnite)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Ornithopter
