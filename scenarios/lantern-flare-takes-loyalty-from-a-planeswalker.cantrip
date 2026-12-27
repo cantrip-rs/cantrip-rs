@@ -1,0 +1,37 @@
+# Lantern Flare "deals X damage to target creature or planeswalker": with two Memnites X is 2, so Bot2's Jace Beleren
+# goes from three loyalty to one (CR 120.3c), and Bot1 gains 2 life.
+
+[Bot1 Deck]
+Gleemox x2
+Memnite x2
+Lantern Flare
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Lantern Flare.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot1.Life = 22

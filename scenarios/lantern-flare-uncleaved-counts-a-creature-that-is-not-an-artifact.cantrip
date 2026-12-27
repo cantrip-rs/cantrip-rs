@@ -1,0 +1,43 @@
+# Lantern Flare, uncleaved for {1}{W}: X is the number of creatures you control, and every creature counts, artifact or not. Turn 1 Plains
+# pays for Savannah Lions (a white 2/1, not an artifact). Bot2 casts its Ornithopter (0/2) on turn 2. Turn 3 Island, then Lantern Flare
+# for {1}{W} (Plains and Island): X is 1, the one creature Bot1 controls, so the Ornithopter takes 1 damage and survives, and Bot1 gains
+# 1 life to 21. Counting artifact creatures only would give X = 0 and leave Bot1 at 20.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Island
+Lantern Flare
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Lantern Flare.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Graveyard.Count = 0
+Bot1.Life = 21
+Bot1.Battlefield.Savannah Lions.Power = 2

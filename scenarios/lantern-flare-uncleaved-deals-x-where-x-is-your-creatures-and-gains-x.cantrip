@@ -1,0 +1,45 @@
+# Lantern Flare, uncleaved for {1}{W}: "deals X damage to target creature or planeswalker and you gain X life. [X is the number of
+# creatures you control.]" Turn 1 Plains and an Ornithopter (cost {0}); Bot2 casts its own Ornithopter on turn 2. Turn 3 Island and a
+# second Ornithopter, then Lantern Flare for {1}{W} (Plains and Island). X is the two Ornithopters Bot1 controls as it resolves, so
+# Bot2's Ornithopter (0/2) takes 2 damage and dies, and Bot1 gains 2 life to 22.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Island
+Ornithopter
+Lantern Flare
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lantern Flare.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 22
+Bot1.Graveyard = Lantern Flare

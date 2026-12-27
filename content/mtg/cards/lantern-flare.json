@@ -1,0 +1,6 @@
+{
+  "name": "Lantern Flare",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Cleave {X}{R}{W} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)\nLantern Flare deals X damage to target creature or planeswalker and you gain X life. [X is the number of creatures you control.]"
+}
