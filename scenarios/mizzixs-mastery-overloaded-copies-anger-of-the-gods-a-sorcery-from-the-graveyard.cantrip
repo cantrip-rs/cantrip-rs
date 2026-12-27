@@ -1,0 +1,50 @@
+# Mizzix's Mastery overloaded ({5}{R}{R}{R}) on turn 3 with no target: each instant or sorcery in Bot1's graveyard is copied. Anger of the
+# Gods ({1}{R}{R}), cast on turn 1 from Mox Ruby, Mox Jet and a Mountain, is the sorcery there. On turn 3 Mox Pearl, two Mountains and
+# Black Lotus's three red mana pay the eight. The copy has no target and is cast free; Mizzix's Mastery exiles itself.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Black Lotus
+Anger of the Gods
+Mizzix's Mastery
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Anger of the Gods.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mizzix's Mastery.Cast(Ability: Overload)
+Bot1.Choose(Anger of the Gods)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Anger of the Gods; Mizzix's Mastery
+Bot1.Graveyard = Black Lotus
+Bot2.Life = 20

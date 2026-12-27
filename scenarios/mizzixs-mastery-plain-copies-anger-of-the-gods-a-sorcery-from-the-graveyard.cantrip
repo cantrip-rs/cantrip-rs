@@ -1,0 +1,44 @@
+# Mizzix's Mastery ({3}{R}) on turn 3 targets a sorcery: Anger of the Gods ({1}{R}{R}), cast on turn 1 with no creature to damage and put
+# in Bot1's graveyard. It is exiled and copied, and Bot1 casts the copy free (no target). Mizzix's Mastery then exiles itself.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Anger of the Gods
+Mizzix's Mastery
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Anger of the Gods.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mizzix's Mastery.Cast(Bot1.Graveyard.Anger of the Gods)
+Bot1.Choose(Anger of the Gods)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Anger of the Gods; Mizzix's Mastery
+Bot1.Graveyard =
+Bot2.Life = 20

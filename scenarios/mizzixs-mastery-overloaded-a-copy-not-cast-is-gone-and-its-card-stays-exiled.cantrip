@@ -1,0 +1,61 @@
+# Casting the copies is optional ("you may"). Overloaded Mizzix's Mastery exiles Shock and Lightning Bolt; Bot1 casts the Shock copy at
+# Bot2 and declines the other. Bot2 goes 20 - 2 - 3 on turn 1 to 15, then 13. The copy not cast ceases to exist (CR 707.10a, 704.5e) and
+# both cards stay exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Shock
+Lightning Bolt
+Sol Ring
+Black Lotus
+Mizzix's Mastery
+Mountain
+Mountain
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mizzix's Mastery.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Stack.Count = 0
+Exile = Lightning Bolt; Shock; Mizzix's Mastery
