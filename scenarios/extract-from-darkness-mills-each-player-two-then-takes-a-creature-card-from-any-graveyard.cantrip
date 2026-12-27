@@ -1,0 +1,64 @@
+# Extract from Darkness, three players: everyone mills two, then Bot1 chooses any creature card in any graveyard, one just milled
+# included (the 2016 ruling): Bot3's Serra Angel enters under Bot1's control. Lightning Bolt is not
+# offered, and with creature cards there one must be chosen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Extract from Darkness
+Island
+Island
+Island
+Island
+Island
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Hill Giant
+Island
+Island x10
+
+[Bot3 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Serra Angel
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Extract from Darkness.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose()
+Bot1.Choose(Serra Angel)
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Graveyard = Extract from Darkness; Memnite; Island; Black Lotus
+Bot2.Graveyard.Count = 2
+Bot3.Graveyard = Lightning Bolt

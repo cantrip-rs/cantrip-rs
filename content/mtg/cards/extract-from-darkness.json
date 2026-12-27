@@ -1,0 +1,6 @@
+{
+  "name": "Extract from Darkness",
+  "manaCost": "{3}{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each player mills two cards. Then you put a creature card from a graveyard onto the battlefield under your control."
+}
