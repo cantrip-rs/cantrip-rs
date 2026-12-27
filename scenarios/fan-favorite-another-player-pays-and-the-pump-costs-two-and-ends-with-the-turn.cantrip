@@ -1,0 +1,50 @@
+# Fan Favorite, {3}{B}: Bot2 pays {3} with Black Lotus through assist (CR 702.132a) and Bot1 pays {B} from Mox Jet.
+# The pump costs {2}: with one mana from Mox Pearl it looks unpayable, and with Mox Ruby's as well it makes the 2/2 a
+# 3/3. On turn 4 the bonus is gone (CR 514.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Fan Favorite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fan Favorite.Cast
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot2.PayCost(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Fan Favorite.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fan Favorite.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fan Favorite.Power = 3
+? Bot1.Battlefield.Fan Favorite.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Fan Favorite.Power = 2
+Bot1.Battlefield.Fan Favorite.Toughness = 2
