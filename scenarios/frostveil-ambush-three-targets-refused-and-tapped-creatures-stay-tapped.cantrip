@@ -1,0 +1,61 @@
+# Frostveil Ambush's "up to two" targets: three Memnites are refused, then two are chosen and tapped. Their controller's untap step on turn 4 does
+# not untap them ("doesn't untap during its controller's next untap step"); the third Memnite was never targeted and is still untapped.
+# A version allowing three targets would accept the refused choice; a version dropping the DoesntUntap effect would untap them on turn 4.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Island
+Frostveil Ambush
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frostveil Ambush.Cast
+? Stack.Count = 1
+! Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Memnite#3)
+Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Frostveil Ambush
+Bot2.Battlefield.Memnite#1.Tapped = true
+Bot2.Battlefield.Memnite#2.Tapped = true
+Bot2.Battlefield.Memnite#3.Tapped = false

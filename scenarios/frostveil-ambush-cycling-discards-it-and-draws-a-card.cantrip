@@ -1,0 +1,23 @@
+# Frostveil Ambush's cycling ({1}, discard: draw a card) pays {1} with an Island, and the card goes to the graveyard with the library down
+# one card to 14 (22-card deck, seven in hand, one drawn).
+
+[Bot1 Deck]
+Island
+Frostveil Ambush
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Frostveil Ambush.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Frostveil Ambush
+Bot1.Library.Count = 14
