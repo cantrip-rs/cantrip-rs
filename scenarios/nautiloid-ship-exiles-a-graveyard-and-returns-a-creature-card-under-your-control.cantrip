@@ -1,0 +1,68 @@
+# The Ship enters and exiles Bot2's graveyard, an Ornithopter and a Lightning Bolt. When it deals combat damage, its controller
+# may put a creature card exiled with it - the Ornithopter, not the Bolt - onto the battlefield under their own control
+# (CR 607.2a). The first time, its controller puts none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Nautiloid Ship
+Memnite x3
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nautiloid Ship.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard =
+[T5 Bot1.BeginCombat]
+Bot1.Battlefield.Nautiloid Ship.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nautiloid Ship > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose()
+[T7 Bot1.BeginCombat]
+Bot1.Battlefield.Nautiloid Ship.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Nautiloid Ship > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Nautiloid Ship.Keywords = Flying
+Exile = Lightning Bolt

@@ -1,0 +1,11 @@
+{
+  "name": "Nautiloid Ship",
+  "manaCost": "{4}",
+  "type": "Artifact — Vehicle",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this Vehicle enters, exile target player's graveyard.\nWhenever this Vehicle deals combat damage to a player, you may put a creature card exiled with this Vehicle onto the battlefield under your control.\nCrew 3",
+  "keywords": [
+    "Flying"
+  ]
+}
