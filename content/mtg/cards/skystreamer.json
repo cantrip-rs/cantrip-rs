@@ -1,0 +1,12 @@
+{
+  "name": "Skystreamer",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Griffin",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Assist (Another player can pay up to {4} of this spell's cost.)\nFlying\nWhen this creature enters, target player gains 4 life.",
+  "keywords": [
+    "Flying"
+  ],
+  "assist": true
+}

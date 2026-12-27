@@ -1,0 +1,40 @@
+# Skystreamer, {4}{W}: Bot2 pays {3} with Black Lotus through assist (CR 702.132a) and Bot1 pays {1}{W} from two
+# Moxes. "Target player gains 4 life" names Bot2, who goes from 20 to 24; Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Skystreamer
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Skystreamer.Cast
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot2.PayCost(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 24
