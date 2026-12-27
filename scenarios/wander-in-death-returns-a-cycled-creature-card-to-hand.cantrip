@@ -1,0 +1,43 @@
+# Wander in Death: "Return up to two target creature cards from your graveyard to your hand" (CR 608.2b). Turn 1 Yoked Plowbeast is
+# cycled for {2} (CR 702.29a: Swamp and Mox Ruby pay it, the card goes to the graveyard, a Plains is drawn), so the Plowbeast is a
+# creature card in the graveyard. On turn 3 Wander in Death, paid with Swamp, Mox Jet and Mox Ruby, returns the Plowbeast to hand and
+# goes to the graveyard itself; the pool ends empty.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Jet
+Yoked Plowbeast
+Wander in Death
+Mountain
+Lightshield Parry
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Yoked Plowbeast.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wander in Death.Cast
+Bot1.Target(Bot1.Graveyard.Yoked Plowbeast)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana = 
+
+[Expect]
+Bot1.Graveyard = Wander in Death

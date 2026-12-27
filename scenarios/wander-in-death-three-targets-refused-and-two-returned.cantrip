@@ -1,0 +1,66 @@
+# Wander in Death returns "up to two" creature cards. Bot1 cycles Hollow One ({2}), Yoked Plowbeast ({2}) and Horror of the Broken Lands ({B}) so
+# three creature cards are in the graveyard; three targets are refused, then Hollow One and Yoked Plowbeast return to hand and Wander goes to the graveyard.
+# Horror stays in the graveyard. A version allowing three targets would accept the refused choice.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Hollow One
+Yoked Plowbeast
+Wander in Death
+Horror of the Broken Lands
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hollow One.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yoked Plowbeast.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horror of the Broken Lands.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Graveyard = Horror of the Broken Lands; Yoked Plowbeast; Hollow One
+Bot1.Hand.Wander in Death.Cast
+? Stack.Count = 1
+! Bot1.Target(Bot1.Graveyard.Hollow One; Bot1.Graveyard.Yoked Plowbeast; Bot1.Graveyard.Horror of the Broken Lands)
+Bot1.Target(Bot1.Graveyard.Hollow One; Bot1.Graveyard.Yoked Plowbeast)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Hollow One; Yoked Plowbeast; Island; Island
+Bot1.Graveyard = Wander in Death; Horror of the Broken Lands
