@@ -1,0 +1,29 @@
+# Spark Jolt costs {R}. With only Islands in play the cast is refused for want of red mana (CR 601.2f, 118.3); the Spark Jolt
+# stays in hand and Bot2 keeps all 20 life. With a Mountain in play it is cast.
+[Bot1 Deck]
+Spark Jolt
+Island
+Island
+Mountain
+Island x17
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Spark Jolt.Cast(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spark Jolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Spark Jolt
