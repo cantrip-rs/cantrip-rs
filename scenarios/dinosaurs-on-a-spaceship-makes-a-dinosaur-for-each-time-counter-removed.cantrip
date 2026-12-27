@@ -1,0 +1,38 @@
+# Dinosaurs on a Spaceship: suspend 4; "Whenever a time counter is removed from this card while it's exiled, create a 2/2
+# red and white Dinosaur creature token with flying and haste." Turns 3, 5, 7, 9 remove one counter each: a token each
+# time. After the last, it is cast (its token trigger is ordered first, ruling 2023-10-13): the Spaceship is 7/7 with
+# vigilance and trample and gives its Dinosaurs +1/+1, vigilance and trample.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dinosaurs on a Spaceship
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dinosaurs on a Spaceship.Suspend
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dinosaur Token.Power = 2
+? Bot1.Battlefield.Dinosaur Token.Toughness = 2
+? Bot1.Battlefield.Dinosaur Token.Colors = Red; White
+? Bot1.Battlefield.Dinosaur Token.Keywords = Flying; Haste
+[T9 Bot1.Upkeep]
+Bot1.Accept
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Dinosaurs on a Spaceship.Power = 7
+Bot1.Battlefield.Dinosaurs on a Spaceship.Keywords = Haste; Suspend; Trample; Vigilance
+Bot1.Battlefield.Dinosaur Token#1.Power = 3
+Bot1.Battlefield.Dinosaur Token#4.Toughness = 3
+Bot1.Battlefield.Dinosaur Token#1.Keywords = Flying; Haste; Trample; Vigilance
+Bot1.Battlefield.Count = 5

@@ -1,0 +1,32 @@
+# A time counter removed from the suspended Spaceship by any effect makes a Dinosaur: here Clockspinning.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dinosaurs on a Spaceship
+Mox Sapphire
+Clockspinning
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dinosaurs on a Spaceship.Suspend
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clockspinning.Cast(Bot1.Exile.Dinosaurs on a Spaceship)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove that counter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dinosaur Token.Power = 2
