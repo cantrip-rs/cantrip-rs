@@ -1,0 +1,6 @@
+{
+  "name": "Battle Plan",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn.\nBasic landcycling {1}{R} ({1}{R}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)"
+}
