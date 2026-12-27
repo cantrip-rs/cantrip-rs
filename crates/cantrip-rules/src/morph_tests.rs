@@ -285,7 +285,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 
 /// Your main phase with priority and an empty stack.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SKYWARDEN, &GROWER, &MASK, &CUTTHROAT, &SWELLER, &BIRD_FLASH, &CREATURE_FLASH, &COLORLESS_FROM_TOP, &WHITE_FROM_TOP, &CREATURE_FROM_TOP, &INSTANT_FROM_TOP, &LANDS_FROM_TOP, &CAVERN, &HUSH, &PRAYERS, &NO_WHITE, &NO_COLORLESS, &CASTER, &BEAR, &HUMBLER, &SHROUDER, &WATCHER, &BUBBLER, &REDUCER, &DOOM])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SKYWARDEN, &GROWER, &MASK, &CUTTHROAT, &SWELLER, &BIRD_FLASH, &CREATURE_FLASH, &COLORLESS_FROM_TOP, &WHITE_FROM_TOP, &CREATURE_FROM_TOP, &INSTANT_FROM_TOP, &LANDS_FROM_TOP, &CAVERN, &HUSH, &PRAYERS, &NO_WHITE, &NO_COLORLESS, &CASTER, &BEAR, &HUMBLER, &SHROUDER, &WATCHER, &BUBBLER, &REDUCER, &DOOM, &STEEL, &PUP, &HALF, &OTHER_HALF])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -1469,4 +1469,103 @@ fn a_card_put_face_down_bare_turns_up_only_by_morph_or_an_effect() {
     crate::ops::turn_face_up(&mut cx(&mut g), down, YOU);
     assert!(!g.state.obj(down).face_down);
     assert_eq!(g.chars(down).name, BEAR.name);
+}
+
+/// "It's a 2/2 Cyberman artifact creature": what an effect may say a face-down permanent is instead of a plain 2/2 creature.
+static STEEL: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Cyberman]),
+    ..cantrip_api::intrinsic::BARE
+};
+/// A double-faced card and its back; a meld card and what the pair melds into.
+static PUP: CardDef = CardDef { name: "Morph Test Pup", back: Some(&PUP_GROWN), ..BEAR };
+static PUP_GROWN: CardDef = CardDef { name: "Morph Test Pup Grown", has_cost: false, ..BEAR };
+static HALF: CardDef = CardDef { name: "Morph Test Half", meld: Some(Meld { with: "Morph Test Other Half", into: &PAIR }), ..BEAR };
+static OTHER_HALF: CardDef = CardDef { name: "Morph Test Other Half", meld: Some(Meld { with: "Morph Test Half", into: &PAIR }), ..BEAR };
+static PAIR: CardDef = CardDef { name: "Morph Test Pair", has_cost: false, ..BEAR };
+
+/// Turns `ids` face down as `def` says, as a resolving effect does, and gives back those that turned.
+fn turn_down(g: &mut Game, ids: &[ObjectId], def: &'static CardDef) -> Vec<ObjectId> {
+    let values = g.cards.id_of(def);
+    let turned = cantrip_api::Game::turn_face_down(&mut cx(g), ids, values);
+    reoffer(g);
+    turned
+}
+
+/// CR 708.2a, 708.8, 613.7f: a permanent turned face down is the same permanent, a 2/2 with no name, text or subtypes, with the
+/// counters it had, tapped as it was and under the same controller, with a new timestamp; its own morph cost turns it up again
+/// (CR 702.37e), and then it is what it was.
+#[test]
+fn a_permanent_turned_face_down_keeps_its_counters_and_turns_up_for_its_morph_cost() {
+    let mut g = game();
+    let bird = put(&mut g, &SKYWARDEN, Zone::BATTLEFIELD);
+    g.state.update_obj(bird, |o| o.tapped = true);
+    crate::counters::put(&mut cx(&mut g), bird, CounterKind::Charge, 2, YOU, crate::counters::How::Effect);
+    let before = g.state.obj(bird).timestamp;
+    assert_eq!(turn_down(&mut g, &[bird, bird], &cantrip_api::intrinsic::MORPHED), vec![bird], "once, though named twice");
+    assert_face_down_values(&g, bird);
+    let obj = g.state.obj(bird);
+    assert!(obj.tapped && obj.counters(CounterKind::Charge) == 2 && obj.controller == YOU);
+    assert!(obj.timestamp > before, "a new timestamp (CR 613.7f)");
+    add(&mut g, Mana::W, 4);
+    let option = turn_up_option(&mut g, bird, TurnUp::Morph).expect("its morph cost turns it face up");
+    take(&mut g, &option);
+    let c = g.chars(bird);
+    assert_eq!((c.name, c.power, c.toughness), ("Morph Test Skywarden", Some(4), Some(5)));
+    assert_eq!(g.state.obj(bird).counters(CounterKind::Charge), 2);
+}
+
+/// CR 708.2: the effect that turns a permanent face down says what it is while face down; and one already face down stays as it is,
+/// whatever a second effect would make of it (CR 708.2b).
+#[test]
+fn what_a_face_down_permanent_is_comes_from_the_effect_and_a_second_changes_nothing() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    assert_eq!(turn_down(&mut g, &[bear], &STEEL), vec![bear]);
+    let steel = |g: &Game| {
+        let c = g.chars(bear);
+        assert_eq!((c.name, c.power, c.toughness), ("", Some(2), Some(2)));
+        assert_eq!(c.types, TypeSet::of(&[CardType::Artifact, CardType::Creature]));
+        assert_eq!(c.subtypes, SubtypeSet::of(&[Subtype::Cyberman]));
+    };
+    steel(&g);
+    let stamp = g.state.obj(bear).timestamp;
+    assert!(turn_down(&mut g, &[bear], &cantrip_api::intrinsic::MORPHED).is_empty(), "it is face down already");
+    steel(&g);
+    assert_eq!(g.state.obj(bear).timestamp, stamp);
+    // Turned up and down again by another effect, it is what that one says.
+    crate::ops::turn_face_up(&mut cx(&mut g), bear, YOU);
+    assert_eq!(g.chars(bear).name, BEAR.name);
+    turn_down(&mut g, &[bear], &cantrip_api::intrinsic::MORPHED);
+    assert_face_down_values(&g, bear);
+}
+
+/// CR 712.13, 713.7: a double-faced permanent and a meld card can't be turned face down; the one named beside them is. Nor does
+/// anything happen to a card that is no permanent.
+#[test]
+fn a_double_faced_permanent_or_a_meld_card_cannot_be_turned_face_down() {
+    let mut g = game();
+    let pup = put(&mut g, &PUP, Zone::BATTLEFIELD);
+    let half = put(&mut g, &HALF, Zone::BATTLEFIELD);
+    let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    let in_hand = put(&mut g, &BEAR, Zone::hand(YOU));
+    assert_eq!(turn_down(&mut g, &[pup, half, bear, in_hand], &cantrip_api::intrinsic::MORPHED), vec![bear]);
+    assert_eq!(g.chars(pup).name, PUP.name);
+    assert_eq!(g.chars(half).name, HALF.name);
+    assert!(!g.state.obj(in_hand).face_down);
+}
+
+/// CR 613.2b, 707.2, 708.10: a permanent that is a copy of something is a 2/2 all the same while face down - the face-down values
+/// apply over the copy - and the copy again face up; a double-faced card's copy that is no double-faced card can be turned.
+#[test]
+fn a_copy_turned_face_down_is_the_copy_again_face_up() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    let pup = g.cards.id_of(&PUP);
+    g.state.update_obj(bear, |o| o.copy = Some(Copiable::of(pup)));
+    assert_eq!(g.chars(bear).name, PUP.name);
+    assert_eq!(turn_down(&mut g, &[bear], &cantrip_api::intrinsic::MORPHED), vec![bear]);
+    assert_face_down_values(&g, bear);
+    crate::ops::turn_face_up(&mut cx(&mut g), bear, YOU);
+    assert_eq!(g.chars(bear).name, PUP.name);
 }
