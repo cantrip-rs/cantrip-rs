@@ -1,0 +1,6 @@
+{
+  "name": "Luck Bobblehead",
+  "manaCost": "{3}",
+  "type": "Artifact — Bobblehead",
+  "oracleText": "{T}: Add one mana of any color.\n{1}, {T}: Roll X six-sided dice, where X is the number of Bobbleheads you control. Create a tapped Treasure token for each even result. If you rolled 6 exactly seven times, you win the game."
+}
