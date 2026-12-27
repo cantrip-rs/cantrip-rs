@@ -1,0 +1,28 @@
+# With no other creature there is nothing to sacrifice, so there are no counters and no scry.
+[Variant]
+Bot1: hand 3; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Undercity Scavenger
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Undercity Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Undercity Scavenger.Power = 3
