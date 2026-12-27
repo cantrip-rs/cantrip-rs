@@ -1,0 +1,79 @@
+# Urza Assembles the Titans lets Bot1 use Liliana, Untouched by Death's "-3" twice on turn 5, and Artificial Evolution changes "Zombie"
+# to "Elf" in her text in between. Each resolution is an effect of its own, in the words it resolved with (CR 611.2a, 612.2): Bot1
+# casts both Walking Corpse, a Zombie, and Llanowar Elves from its graveyard.
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Mox Emerald
+Swamp
+Liliana, Untouched by Death
+Urza Assembles the Titans
+Artificial Evolution
+Island
+Walking Corpse
+Llanowar Elves
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Liliana, Untouched by Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: Mill three)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: Mill three)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Urza Assembles the Titans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Liliana, Untouched by Death)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Liliana, Untouched by Death.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Walking Corpse.Power = 2
+Stack.Count = 0

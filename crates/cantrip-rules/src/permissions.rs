@@ -466,12 +466,14 @@ impl<T> Given<T> {
 
 impl Given<GrantedWay> {
     /// Runs `f`, which asks this way's own functions, with the text they read: a way a resolved spell or ability gave reads its
-    /// source's through the words it was made with (CR 612.1, 611.2c), whatever became of that text since.
-    pub(crate) fn reads<R>(&self, q: &dyn Query, f: impl FnOnce(&dyn Query) -> R) -> R {
-        match self.words {
-            Some(words) => f(&WithWords { q, source: self.source, words, into: Target::None, value: 0, player: None }),
-            None => f(q),
-        }
+    /// source's through the words it was made with (CR 612.1, 611.2c), whatever became of that text since. Each resolution makes an
+    /// effect of its own (CR 611.2a), and those of one source are offered as one way (`granted_ways_of`), so it lets what any of
+    /// them does: where `f` finds nothing in the words of the first, it is asked in those of each other (Liliana, Untouched by
+    /// Death's "Zombie" and, changed before she is used again this turn, "Elf").
+    pub(crate) fn reads<R>(&self, q: &dyn Query, f: impl Fn(&dyn Query) -> Option<R>) -> Option<R> {
+        let Some(first) = self.words else { return f(q) };
+        let read = |words| f(&WithWords { q, source: self.source, words, into: Target::None, value: 0, player: None });
+        read(first).or_else(|| lasting_way_words(q.state(), self.grant, self.controller).filter(|&words| words != first).find_map(read))
     }
 
     /// The cost `player` may cast or play `card` for by this way now (`usable_cost`), in the words of its text (`reads`).
@@ -662,7 +664,8 @@ pub(crate) fn granted_ways_of(cards: &CardTable, s: &GameState, log: &[Record]) 
             let ability = AbilityRef::lasting_way(card, index as usize);
             let what = &cards.get(card).lasting_ways[index as usize];
             let grant = Grant { object: e.source, ability };
-            // Each activation of an ability makes its own effect, and each is a way to cast one card: they are offered as one way.
+            // Each activation of an ability makes its own effect: they are offered as one way, which lets what any of them does, each
+            // in its own words (`Given::reads`).
             if !all.iter().any(|w| w.grant == grant && w.controller == player) {
                 all.push(Given { source: e.source, controller: player, grant, acquired: Acquired::OWN, what, by: None, words: Some(words) });
             }
@@ -731,16 +734,23 @@ fn named<T>(q: &dyn Query, cards: &CardTable, g: Grant, list: fn(&'static CardDe
     Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, acquired: grant_acquired(q, cards, g), what, by: cards.link_of_text(s, g.object, g.ability.card), words: None })
 }
 
+/// The words of the text each resolved spell or ability had that gave `player` the way `g` names (`EffectKind::LastingWay`, CR
+/// 612.1, 611.2c), one for each effect, oldest first; none where `g` names no such way.
+fn lasting_way_words(s: &GameState, g: Grant, player: PlayerId) -> impl Iterator<Item = Words> + '_ {
+    let k = g.ability.as_lasting_way();
+    s.effects.iter().filter_map(move |e| match e.kind {
+        EffectKind::LastingWay { card, index, player: p, words, .. } if e.source == g.object && card == g.ability.card && Some(usize::from(index)) == k && p == player => Some(words),
+        _ => None,
+    })
+}
+
 /// The way `g` names that `player` casts by. One a resolved spell or ability gave is the effect's that gave it to `player`
 /// (CR 611.2a): one source can have given the way to two players (The Tomb of Aclazotz activated by each of two controllers).
 pub(crate) fn named_way(q: &dyn Query, cards: &CardTable, g: Grant, player: PlayerId) -> Option<Given<GrantedWay>> {
     let s = q.state();
     if let Some(k) = g.ability.as_lasting_way() {
         let what = cards.get(g.ability.card).lasting_ways.get(k)?;
-        let words = s.effects.iter().find_map(|e| match e.kind {
-            EffectKind::LastingWay { card, index, player: p, words, .. } if e.source == g.object && card == g.ability.card && usize::from(index) == k && p == player => Some(words),
-            _ => None,
-        })?;
+        let words = lasting_way_words(s, g, player).next()?;
         return Some(Given { source: g.object, controller: player, grant: g, acquired: Acquired::OWN, what, by: None, words: Some(words) });
     }
     // One the permanent was given (`AbilityDef::GrantedWay`): of the card that lists it, linked to nothing of a component's.
