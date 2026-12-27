@@ -1,0 +1,33 @@
+# Contract Killing ({3}{B}{B}): "Destroy target creature. Create two Treasure tokens." Black Lotus pays BBB, two Swamps the rest.
+# Bot2's Memnite is destroyed, and Bot1 gets two untapped Treasure tokens (CR 111.10a) and no third one.
+
+[Bot1 Deck]
+Black Lotus
+Contract Killing
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Contract Killing.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Contract Killing; Black Lotus
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Count = 4

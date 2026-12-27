@@ -1,0 +1,39 @@
+# Contract Killing with its only target gone as it resolves does nothing (CR 608.2b): Bot2 answers it with Lightning Bolt aimed at
+# its own Memnite, so the Memnite dies, Contract Killing has no legal target and makes no Treasure. Bot2's Mox Ruby pays for the Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Contract Killing
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Contract Killing.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Contract Killing; Black Lotus
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard = Memnite; Lightning Bolt
