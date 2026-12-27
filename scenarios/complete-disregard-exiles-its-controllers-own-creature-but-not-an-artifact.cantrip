@@ -1,0 +1,33 @@
+# Complete Disregard: "target creature with power 3 or less" (CR 115.1), whoever controls it. Bot1's own Mox Ruby is not
+# a creature and is refused; its own Memnite (power 1) is exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Memnite
+Complete Disregard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Complete Disregard.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Complete Disregard.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard = Complete Disregard
