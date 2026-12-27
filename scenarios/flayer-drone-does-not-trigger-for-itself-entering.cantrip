@@ -1,0 +1,40 @@
+# Flayer Drone (3/1 first strike, devoid, {1}{B}{R}): "Whenever another colorless creature you control enters, target opponent loses
+# 1 life" (CR 603.6a). The Drone is colorless (devoid) but "another" excludes it: casting it on turn 1 leaves Bot2 at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Flayer Drone
+Memnite
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flayer Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Flayer Drone.Power = 3

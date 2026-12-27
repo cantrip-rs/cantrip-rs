@@ -1,0 +1,53 @@
+# Flayer Drone (devoid, {1}{B}{R}, 3/1 first strike) attacks on turn 3 and is blocked by Bot2's Memnite (1/1). First strike deals
+# the 3 damage before Memnite can strike, so Memnite dies and the Drone takes no damage. Without first strike both would deal damage
+# at once and the 1-toughness Drone would die.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Flayer Drone
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flayer Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Flayer Drone > Bot2)
+Bot2.Block(Memnite > Flayer Drone)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Flayer Drone.Power = 3
+? Bot1.Battlefield.Flayer Drone.Damage = 0
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield.Flayer Drone.Damage = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20
