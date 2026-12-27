@@ -1,0 +1,59 @@
+# Shattered Perception on turn 3 discards the four other cards in Bot1's hand and draws four. On turn 5 Lion's Eye Diamond
+# discards the hand before the flashback is cast, so nothing is discarded or drawn as it resolves, and the library keeps its
+# size.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Shattered Perception
+Memnite
+Ornithopter
+Swamp
+Swamp
+Island
+Lion's Eye Diamond
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Hand = Memnite; Ornithopter; Shattered Perception; Swamp; Swamp
+Bot1.Hand.Shattered Perception.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard = Shattered Perception; Swamp; Swamp; Ornithopter; Memnite
+? Bot1.Hand = Island; Island; Island; Lion's Eye Diamond
+? Bot1.Library.Count = 20
+[T5 Bot1.Main1]
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot1.Library.Count = 19
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Shattered Perception.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Exile = Shattered Perception
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 19
