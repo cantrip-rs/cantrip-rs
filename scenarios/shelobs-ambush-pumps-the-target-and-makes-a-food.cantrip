@@ -1,0 +1,37 @@
+# Shelob's Ambush ({B}) on Bot1's Grizzly Bears with no response: the Bears get +1/+2 (3/4) and Bot1 makes a Food token.
+
+[Bot1 Deck]
+Shelob's Ambush
+Grizzly Bears
+Mox Emerald
+Swamp
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Shelob's Ambush.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+
+? Bot1.Battlefield.Grizzly Bears.Keywords = Deathtouch
+
+[Expect]
+Bot1.Battlefield = Food Token; Forest; Grizzly Bears; Mox Emerald; Swamp
+Bot1.Graveyard = Shelob's Ambush
