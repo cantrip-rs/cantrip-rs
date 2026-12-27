@@ -1,0 +1,65 @@
+# Mirrorweave turns Hill Giant into a copy of the Warform: named Mishra's Warform and 4/4, but without haste. At the beginning of the end
+# step only the token is sacrificed; Hill Giant is itself again on turn 4.
+
+[Variant]
+Bot1: hand 16; maximum 40
+
+[Bot1 Deck]
+Gleemox x13
+Mishra, Eminent One
+Hill Giant
+Mirrorweave
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Hand.Mishra, Eminent One.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Target(Gleemox)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Mirrorweave.Cast(Mishra's Warform)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant = (absent)
+? Bot1.Battlefield.Mishra's Warform#1.Keywords = (absent)
+? Bot1.Battlefield.Mishra's Warform#1.Power = 4
+? Bot1.Battlefield.Mishra's Warform#1.Token = (absent)
+? Bot1.Battlefield.Mishra's Warform#3.Token = true
+? Bot1.Battlefield.Mishra's Warform#3.Keywords = Haste
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Mishra, Eminent One.Power = 5
+Bot1.Battlefield.Count = 15
