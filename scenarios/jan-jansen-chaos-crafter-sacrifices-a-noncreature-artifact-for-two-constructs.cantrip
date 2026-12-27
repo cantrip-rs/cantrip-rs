@@ -1,0 +1,52 @@
+# Jan Jansen, Chaos Crafter, second ability: "{T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature
+# tokens." Turn 1 Bot1 casts Black Lotus, the noncreature artifact. On turn 5 Jan is cast with one Mountain, one Plains and one Swamp, and
+# haste lets it tap to sacrifice the Lotus. Two Constructs arrive (CR 111.4) and no Treasure does.
+
+[Bot1 Deck]
+Mountain
+Plains
+Swamp
+Black Lotus
+Jan Jansen, Chaos Crafter
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Jan Jansen, Chaos Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jan Jansen, Chaos Crafter.Activate(Ability: noncreature artifact)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Jan Jansen, Chaos Crafter.Tapped = true
+Bot1.Battlefield.Construct Token#1.Power = 1
+Bot1.Battlefield.Construct Token#1.Toughness = 1
+Bot1.Battlefield.Construct Token#2.Power = 1
+Bot1.Battlefield.Treasure Token = (absent)
