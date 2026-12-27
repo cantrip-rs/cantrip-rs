@@ -1,0 +1,11 @@
+{
+  "name": "Sphinx Summoner",
+  "manaCost": "{3}{U}{B}",
+  "type": "Artifact Creature — Sphinx",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you may search your library for an artifact creature card, reveal it, put it into your hand, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}
