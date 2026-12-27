@@ -1,0 +1,48 @@
+# Emrakul's Messenger ({1}{U}, 2/1 flying, devoid CR 702.114a): "Whenever you draw your second card each turn" (CR 121.1, 603.2). Bot1 casts it on turn 1
+# with Mox Sapphire and an Island. On turn 3 the draw step is the first card, and Brainstorm draws three more: the second card drawn that turn makes
+# one 0/1 Spawn, and the third card does not make another (Count 4: Island, Mox Sapphire, Messenger, one Spawn).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Emrakul's Messenger
+Brainstorm
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Emrakul's Messenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brainstorm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+Bot1.Battlefield.Emrakul's Messenger.Power = 2
+Bot1.Battlefield.Emrakul's Messenger.Colors = (absent)
