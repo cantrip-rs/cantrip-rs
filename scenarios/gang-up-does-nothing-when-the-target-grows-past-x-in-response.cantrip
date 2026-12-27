@@ -1,0 +1,51 @@
+# Gang Up checks the power again as it resolves (CR 608.2b). It is cast with X = 1 on Bot2's Memnite (1/1), and Bot2
+# answers with Giant Growth. The Memnite is 4/4 as Gang Up resolves, so its only target is illegal and Gang Up does
+# nothing. Bot2's Ornithopter is a second legal target at the cast.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Gang Up
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Memnite
+Ornithopter
+Forest x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gang Up.Cast(X: 1)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 4
+Bot2.Graveyard = Giant Growth
+Bot1.Graveyard = Gang Up

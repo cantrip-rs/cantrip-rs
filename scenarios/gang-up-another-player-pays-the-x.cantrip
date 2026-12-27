@@ -1,0 +1,50 @@
+# Gang Up's assist: "Another player can pay up to {X} of this spell's cost. You choose the value of X." (CR 702.132a).
+# Bot1 announces X = 2 and names Bot2's Grizzly Bears; then Bot2 pays {2} with its own Black Lotus, one mana of which
+# stays in its pool, and Bot1 pays only {B} from Mox Jet. Bot2's Memnite is a second legal target.
+
+[Bot1 Deck]
+Mox Jet
+Gang Up
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Memnite
+Forest x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gang Up.Cast(X: 2)
+Bot1.Target(Grizzly Bears)
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot2.PayCost(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+? Bot2.Mana = {R}
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus; Black Lotus
+Bot2.Battlefield = Memnite
+Bot1.Graveyard = Gang Up
