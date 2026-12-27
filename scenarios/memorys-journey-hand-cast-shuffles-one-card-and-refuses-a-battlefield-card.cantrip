@@ -1,0 +1,47 @@
+# Memory's Journey: "Target player shuffles up to three target cards from their graveyard into their library." Memnite is bolted
+# on turn 2. On turn 3 Bot1 casts it from hand for {1}{U} (two Islands), targeting itself (Bot1) and Memnite; a battlefield
+# Island is refused as the card target. Memnite goes back into Bot1's library, so Bot1's graveyard holds only Memory's Journey.
+
+[Bot1 Deck]
+Island
+Memnite
+Memory's Journey
+Island
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memory's Journey.Cast
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1)
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 1
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot1.Life = 20
