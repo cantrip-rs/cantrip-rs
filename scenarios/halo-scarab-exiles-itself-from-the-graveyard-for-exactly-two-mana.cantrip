@@ -1,0 +1,40 @@
+# Halo Scarab: "{2}, Exile this card from your graveyard: Create a Treasure token." Bot2's Lightning Bolt kills it on turn 2. On turn 3 Bot1
+# pays exactly {2} from two Forests and exiles the Scarab from its graveyard for a Treasure. A version that costs {3} would be refused here,
+# because only two mana is available after Black Lotus has been spent earlier (CR 602.2, 118.3, 111.10a).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Halo Scarab
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Halo Scarab.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Halo Scarab)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Graveyard.Halo Scarab.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Lightning Bolt

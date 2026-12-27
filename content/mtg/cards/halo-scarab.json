@@ -1,0 +1,8 @@
+{
+  "name": "Halo Scarab",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Insect",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}, Exile this card from your graveyard: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
