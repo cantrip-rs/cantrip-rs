@@ -1,0 +1,61 @@
+# Throne of Geth {2}: {T}, sacrifice Mox Ruby (an artifact) as the cost. Plague Myr attacks first (Bot2 poison 1). The proliferate
+# chooses Bot2 and Bot1's own Chalice: poison goes to two and Bot1's Chalice to two. Bot2's Chalice is the unchosen permanent and stays at one.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Plague Myr
+Throne of Geth
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Hand.Plague Myr.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Throne of Geth.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Plague Myr > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Throne of Geth.Activate(Sacrifice: Mox Ruby)
+Bot1.Target(Bot2; Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+
+Bot1.Battlefield.Mox Ruby = (absent)
+Bot1.Battlefield.Throne of Geth.Tapped = true
+Bot2.Poison = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
