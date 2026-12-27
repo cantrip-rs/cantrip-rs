@@ -1,0 +1,62 @@
+# Devout Lightcaster: "Protection from black" (CR 702.16a, 702.16e). Turn 6: Bot2's black Bog Rats (1/1) attacks and Bot1 blocks it
+# with the 2/2 Lightcaster. The Rats' 1 damage is prevented, and the Lightcaster's 2 damage kills the Rats. The Lightcaster's ETB
+# has no target at turn 3, since the Rats are not yet in play.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Devout Lightcaster
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Disfigure
+Mox Ruby
+Lightning Bolt
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devout Lightcaster.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Bog Rats > Bot1)
+Bot1.Block(Devout Lightcaster > Bog Rats)
+Bot2.Pass
+? Stack.Count = 0
+? Combat.Blocks.Count = 1
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Bog Rats
+Bot1.Battlefield.Devout Lightcaster.Damage = 0
+Prevented = 1 Bog Rats > Devout Lightcaster by Devout Lightcaster

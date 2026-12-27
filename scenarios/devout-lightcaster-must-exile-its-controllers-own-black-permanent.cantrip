@@ -1,0 +1,35 @@
+# Devout Lightcaster, "When this creature enters, exile target black permanent" (CR 603.3d; ruling 2009-10-01): the trigger is not
+# optional. Bot1's Bog Rats is the only black permanent on the battlefield, so it is the target and is exiled.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Bog Rats
+Devout Lightcaster
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Devout Lightcaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Bog Rats
+Bot2.Battlefield = Memnite
