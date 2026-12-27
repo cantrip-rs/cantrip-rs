@@ -1,0 +1,64 @@
+# The creature Golden Guardian would fight is destroyed in response, so the ability doesn't resolve (CR 608.2b): the
+# Guardian deals no damage, and when it is destroyed later that turn it stays in the graveyard. With defender, it
+# can't attack before that.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Golden Guardian
+Memnite
+Ornithopter
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Murder
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Golden Guardian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Golden Guardian.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Golden Guardian.Damage = 0
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Golden Guardian > Bot2)
+Bot1.Attack()
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Golden Guardian)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Ornithopter; Mox Jet; Island

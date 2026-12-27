@@ -1,0 +1,71 @@
+# Golden Guardian fights another creature its controller controls, not itself and not an opponent's (CR 701.14a),
+# and Memnite dies of it. Lightning Bolt then finishes the Guardian: it returns as Gold-Forge Garrison whatever it
+# dies of that turn. The land adds two mana of one color, or for {4} makes a 4/4 colorless Golem artifact creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Golden Guardian
+Memnite
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Golden Guardian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Golden Guardian.Activate(Bot1.Battlefield.Golden Guardian)
+! Bot1.Battlefield.Golden Guardian.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Golden Guardian.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Golden Guardian.Damage = 1
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Golden Guardian)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gold-Forge Garrison.Transformed = true
+Bot1.Battlefield.Gold-Forge Garrison.Activate(Ability: Add; Color: Green)
+? Bot1.Mana = {G}{G}
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gold-Forge Garrison.Activate(Ability: {4})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Golem Token.Power = 4
+? Bot1.Battlefield.Golem Token.Toughness = 4
+? Bot1.Battlefield.Golem Token.Types = Artifact; Creature
+? Bot1.Battlefield.Golem Token.Colors = (absent)
+
+[Expect]
+Bot1.Battlefield.Count = 5
