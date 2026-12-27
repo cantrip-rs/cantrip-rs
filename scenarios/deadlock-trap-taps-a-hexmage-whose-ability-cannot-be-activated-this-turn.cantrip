@@ -1,0 +1,54 @@
+# Deadlock Trap: "{T}, Pay {E}: Tap target creature or planeswalker. Its activated abilities can't be activated this turn"
+# (CR 701.26a, 602.5, 611.2a). Cast on turn 5 and paid for on turn 7 (energy 2 to 1), it taps Bot2's Vampire Hexmage. Hexmage's
+# sacrifice ability is then refused for the rest of turn 7 (CR 602.5), although Hexmage is not tapped by that ability. On turn 8,
+# when the effect has ended, Bot2 may activate it.
+
+[Bot1 Deck]
+Deadlock Trap
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Vampire Hexmage
+Swamp x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire Hexmage.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deadlock Trap.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Deadlock Trap.Activate(Ability: #2; Bot2.Battlefield.Vampire Hexmage)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Vampire Hexmage.Tapped = true
+? Bot1.Energy = 1
+Bot1.Pass
+! Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Deadlock Trap)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Deadlock Trap)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot1.Energy = 1
+Bot2.Graveyard = Vampire Hexmage

@@ -1,0 +1,51 @@
+# Deadlock Trap: "Tap target creature or planeswalker. Its activated abilities can't be activated this turn." (CR 115.1, 606.2, 602.5). On turn
+# 4, before Bot2 uses Gideon of the Trials, Bot1 may not target a land but taps Gideon: his loyalty abilities are refused that turn. On
+# turn 6 Bot2 activates his +1, for four loyalty counters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Deadlock Trap
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Gideon of the Trials
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Deadlock Trap.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Gideon of the Trials.Cast
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Battlefield.Deadlock Trap.Activate(Ability: #2; Bot2.Battlefield.Plains)
+Bot1.Battlefield.Deadlock Trap.Activate(Ability: #2; Bot2.Battlefield.Gideon of the Trials)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Gideon of the Trials.Tapped = true
+? Bot1.Energy = 1
+! Bot2.Battlefield.Gideon of the Trials.Activate(Ability: #1; Bot1.Battlefield.Deadlock Trap)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gideon of the Trials.Activate(Ability: #1; Bot1.Battlefield.Deadlock Trap)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Energy = 1
+Bot2.Battlefield.Gideon of the Trials.Counters.Loyalty = 4

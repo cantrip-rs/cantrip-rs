@@ -1,0 +1,32 @@
+# Deadlock Trap: "This artifact enters tapped" (CR 614.1d, 110.5b) and "When this artifact enters, you get {E}{E}" (CR 603.6a, 107.14).
+# Cast on turn 5 with three Islands, it enters tapped and leaves Bot1 with two energy counters (CR 122.1). It stays tapped
+# until Bot1's untap step, so it is not untapped on the turn it arrives.
+
+[Bot1 Deck]
+Deadlock Trap
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deadlock Trap.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+
+[Expect]
+Turn = 5
+Bot1.Energy = 2
+Bot1.Battlefield.Deadlock Trap.Tapped = true
