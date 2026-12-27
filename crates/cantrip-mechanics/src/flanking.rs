@@ -16,8 +16,8 @@ pub fn has_flanking(q: &dyn Query, creature: ObjectId) -> bool {
 /// This creature "becomes blocked by a creature without flanking" (CR 509.3d, 603.2): once for each blocker, the blocker
 /// the trigger's subject. A blocker with flanking is judged as it blocks, and triggers nothing.
 fn blocked_by_a_creature_without_flanking(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Blocks { blocker, attacker, .. } if *attacker == source && !has_flanking(q, *blocker) => Fired::about(Target::Object(*blocker)),
+    match event.becomes_blocked_by() {
+        Some((blocker, attacker)) if attacker == source && !has_flanking(q, blocker) => Fired::about(Target::Object(blocker)),
         _ => None,
     }
 }

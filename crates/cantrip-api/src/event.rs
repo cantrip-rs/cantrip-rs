@@ -468,6 +468,11 @@ pub enum Event {
     /// once however many it blocks; "whenever it blocks a creature" (CR 509.3b) and "becomes blocked by a creature" (CR 509.3d)
     /// read each. An effect changing the attacker of an already-blocking creature emits `declared: false`.
     Blocks { blocker: ObjectId, attacker: ObjectId, declared: bool },
+    /// A creature entered the battlefield blocking this attacker (CR 509.4): one event for each attacker it blocks, as the
+    /// members of a band it blocks too (CR 702.22h). "Such creatures are 'blocking' but, for the purposes of trigger events
+    /// and effects, they never 'blocked'", so nothing about a creature blocking reads it; "becomes blocked by a creature"
+    /// (CR 509.3d) reads it with `Blocks`, through `Event::becomes_blocked_by`.
+    EnteredBlocking { blocker: ObjectId, attacker: ObjectId },
     /// An unblocked attacking creature became blocked (CR 509.3c): once for the creature, however many blockers
     /// were declared, or when an effect makes it blocked. Further blockers do not repeat the transition.
     BecameBlocked { attacker: ObjectId },
@@ -1020,6 +1025,16 @@ impl Event {
         }
     }
 
+    /// The blocker and the attacker of an attacker becoming blocked by a creature (CR 509.3d): one that was declared or caused
+    /// to block it, or that entered the battlefield blocking it (CR 509.4). What "blocks" or "blocked" (CR 509.3a-b) reads is
+    /// `Event::Blocks` alone. None for any other event.
+    pub fn becomes_blocked_by(&self) -> Option<(ObjectId, ObjectId)> {
+        match *self {
+            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => Some((blocker, attacker)),
+            _ => None,
+        }
+    }
+
     /// The player an event is about, where it is about one.
     pub fn player(&self) -> Option<PlayerId> {
         match *self {
@@ -1136,7 +1151,7 @@ impl Event {
             Event::Attacks { attacker, .. } | Event::AttackAssigned { attacker, .. }
             | Event::Unblocked { attacker, .. } | Event::BecameBlocked { attacker } => attacker == object,
             Event::PaidToAttack { attacker, tapped, .. } => attacker == object || tapped == object,
-            Event::Blocks { blocker, attacker, .. } => blocker == object || attacker == object,
+            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => blocker == object || attacker == object,
             Event::ClassLevel { object: o, .. }
             | Event::Flipped { object: o }
             | Event::CountersPut { object: o, .. }
@@ -1437,7 +1452,7 @@ impl EventMask {
             Event::Drew { .. } => EventMask::DREW,
             Event::AttackersDeclared { .. } => EventMask::ATTACKERS_DECLARED,
             Event::Unblocked { .. } => EventMask::UNBLOCKED,
-            Event::Blocks { .. } => EventMask::BLOCKS,
+            Event::Blocks { .. } | Event::EnteredBlocking { .. } => EventMask::BLOCKS,
             Event::BecameBlocked { .. } => EventMask::BECAME_BLOCKED,
             Event::Monstrous { .. } => EventMask::MONSTROUS,
             Event::Solved { .. } => EventMask::SOLVED,

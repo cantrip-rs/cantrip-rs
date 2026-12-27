@@ -4772,6 +4772,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::create_token_copies_attacking_each(self, copies, controller, tapped).map_err(|_| Suspend)
     }
 
+    fn create_token_copies_blocking(&mut self, copies: &[(Copiable, ObjectId)], controller: PlayerId) -> Result<Vec<ObjectId>, Suspend> {
+        ops::create_token_copies_blocking(self, copies, controller).map_err(|_| Suspend)
+    }
+
     fn become_blocked(&mut self, attacker: ObjectId) {
         ops::set_blocked(self, attacker, true);
     }

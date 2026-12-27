@@ -2029,6 +2029,12 @@ pub trait Game: Query {
     /// card it exiled for each opponent, CR 607.3; Shredder, Shadow Master; myriad). What the tokens a replacement makes
     /// attack is `EntersAttacking`'s.
     fn create_token_copies_attacking_each(&mut self, copies: &[(Copiable, EntersAttacking)], controller: PlayerId, tapped: bool) -> Result<Vec<ObjectId>, Suspend>;
+    /// One token for each of `copies`, a copy of its values, all created together as one instruction (CR 101.4, 707.2,
+    /// 603.2c), each entering blocking the attacker its entry names (CR 509.4), whatever would keep it from being declared as
+    /// a blocker (CR 509.4b). One that is no creature, or that isn't attacked by that creature, only enters (CR 506.3a, 506.3e). One
+    /// a replacement makes for an entry blocks the same creature, and one it adds for the whole event what its controller
+    /// chooses. Such a token never "blocked": the attacker becomes blocked by it (`Event::EnteredBlocking`). Mirror Match.
+    fn create_token_copies_blocking(&mut self, copies: &[(Copiable, ObjectId)], controller: PlayerId) -> Result<Vec<ObjectId>, Suspend>;
     /// The player gets an emblem (CR 114.2): a new object in the command zone, owned by them, with the abilities
     /// of this definition. It never leaves. None, and no emblem, for a player who has left the game (CR 800.4d).
     fn create_emblem(&mut self, def: CardId, player: PlayerId) -> Option<ObjectId>;

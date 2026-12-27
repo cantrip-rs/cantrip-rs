@@ -6,10 +6,10 @@ use cantrip_oracle as oracle;
 /// the block that makes its second blocker, whoever controls the attacker. One attacking a planeswalker or a battle is attacking no
 /// player. The attacker is the subject.
 fn attacker_becomes_blocked_by_two(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let Event::Blocks { blocker, attacker, .. } = event else { return None };
-    let second = q.state().blocks.iter().filter(|b| b.attacker == *attacker).nth(1)?.blocker;
-    if second == *blocker && combat::attacking_one_of_your_opponents(q.state(), asker.controller, *attacker) {
-        Fired::about(Target::Object(*attacker))
+    let (blocker, attacker) = event.becomes_blocked_by()?;
+    let second = q.state().blocks.iter().filter(|b| b.attacker == attacker).nth(1)?.blocker;
+    if second == blocker && combat::attacking_one_of_your_opponents(q.state(), asker.controller, attacker) {
+        Fired::about(Target::Object(attacker))
     } else {
         None
     }

@@ -4,10 +4,10 @@ use cantrip_oracle as oracle;
 
 /// "Whenever this creature becomes blocked by a non-Wall creature" (CR 509.1, 603.2): about the creature that blocks it.
 fn becomes_blocked_by_non_wall(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let Event::Blocks { blocker, attacker, .. } = event else { return None };
+    let (blocker, attacker) = event.becomes_blocked_by()?;
     let wall = q.words(asker.source).subtype(Subtype::Wall);
-    if *attacker == asker.source && q.chars(*blocker).is(CardType::Creature) && !q.chars(*blocker).has_subtype(wall) {
-        Fired::about(Target::Object(*blocker))
+    if attacker == asker.source && q.chars(blocker).is(CardType::Creature) && !q.chars(blocker).has_subtype(wall) {
+        Fired::about(Target::Object(blocker))
     } else {
         None
     }

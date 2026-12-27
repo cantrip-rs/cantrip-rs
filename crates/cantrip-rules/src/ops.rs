@@ -4187,6 +4187,18 @@ pub fn create_token_copies_attacking_each(cx: &mut Cx, copies: &[(Copiable, Ente
     create_tokens_onto(cx, &tokens, tapped, Copies::Each(&values), &[], Words::NONE, None, &[], Some(AttackEntry::Each(&entries)))
 }
 
+/// One token for each of `copies`, a copy of its values (CR 707.2), all created together as one instruction (CR 101.4, 603.2c),
+/// each entering blocking the attacker its entry names (CR 509.4, `combat_changes::enter_blocking`). A token a replacement
+/// makes for an entry blocks the same creature, and one it adds for the whole event what its controller chooses.
+pub fn create_token_copies_blocking(cx: &mut Cx, copies: &[(Copiable, ObjectId)], controller: PlayerId) -> R<Vec<ObjectId>> {
+    if copies.is_empty() {
+        return Ok(Vec::new());
+    }
+    let tokens: Vec<(CardId, PlayerId)> = copies.iter().map(|(values, _)| (values.card, controller)).collect();
+    let (values, attackers): (Vec<Copiable>, Vec<ObjectId>) = copies.iter().copied().unzip();
+    create_tokens_onto(cx, &tokens, false, Copies::Each(&values), &[], Words::NONE, None, &[], Some(AttackEntry::Blocking(&attackers)))
+}
+
 /// The words of the text creating tokens (CR 612.4, 612.2a): a token is what the text that makes it says, so a changed text
 /// makes tokens of the colors and creature types it names now - an ability's text as it was put on the stack
 /// (`Cx::own_text`, CR 113.7a). A copy is its copiable values, and takes none.
@@ -4552,13 +4564,15 @@ fn token_copy(cards: &CardTable, card: CardId, copy: Option<Copiable>, words: Wo
 }
 
 /// Whether an instruction names a defender, one for each token, or leaves its choice to the entering creature's controller
-/// (CR 508.4).
+/// (CR 508.4), or has each token enter blocking an attacker it names (CR 509.4).
 #[derive(Clone, Copy)]
 enum AttackEntry<'a> {
     Defender(Target),
     /// The token asked for at each position attacks what its entry names ("for each opponent, create a token ... attacking
     /// that player").
     Each(&'a [EntersAttacking]),
+    /// The token asked for at each position enters blocking the attacker at that position.
+    Blocking(&'a [ObjectId]),
     Choose,
 }
 
@@ -4751,6 +4765,11 @@ fn tokens_enter(
         Some(AttackEntry::Each(entries)) => {
             let places: Vec<Option<usize>> = arriving.iter().map(|token| token.asked).collect();
             enter_attacking_each(cx, &created, &places, entries);
+        }
+        Some(AttackEntry::Blocking(attackers)) => {
+            let entered: Vec<(ObjectId, Option<ObjectId>)> =
+                created.iter().zip(arriving).map(|(&id, token)| (id, token.asked.map(|place| attackers[place]))).collect();
+            crate::combat_changes::enter_blocking(cx, &entered, events);
         }
         Some(AttackEntry::Choose) => enter_attacking_by_choice(cx, &created),
         None if arriving.iter().any(|token| token.attacking) => {
@@ -8334,7 +8353,7 @@ fn enter_attacking_each(cx: &mut Cx, created: &[ObjectId], places: &[Option<usiz
             }
             let controller = cx.s().obj(id).controller;
             let candidates: Vec<Target> = entry.others.iter().copied().filter(|&t| cx.could_enter_attacking(controller, t)).collect();
-            match choose_entering_defender(cx, id, controller, candidates) {
+            match choose_entering_combat(cx, id, controller, candidates, ATTACKS) {
                 Some(defender) => defender,
                 None => continue,
             }
@@ -8350,17 +8369,20 @@ fn enter_attacking_each(cx: &mut Cx, created: &[ObjectId], places: &[Option<usiz
     enter_attacking_by_choice(cx, &added);
 }
 
-/// What a permanent entering attacking attacks, chosen by its controller among `candidates` (CR 508.4): asked only when
-/// there is a choice, and the first candidate when the question cannot be answered yet, the run going on and being
-/// replayed with the answer (`Cx::ask_rule`, as the graveyard order is). None when there is nothing to attack.
-fn choose_entering_defender(cx: &mut Cx, id: ObjectId, controller: PlayerId, candidates: Vec<Target>) -> Option<Target> {
+/// What a permanent entering attacking is asked (`choose_entering_combat`).
+const ATTACKS: &str = "Choose what it attacks as it enters attacking: a player, a planeswalker or a battle.";
+
+/// What a permanent entering attacking attacks, or the attacker one entering blocking blocks, chosen by its controller among
+/// `candidates` (CR 508.4, 509.4), `label` saying which: asked only when there is a choice, and the first candidate when the question cannot be answered yet, the run going on and being
+/// replayed with the answer (`Cx::ask_rule`, as the graveyard order is). None when there is nothing to attack or block.
+pub(crate) fn choose_entering_combat(cx: &mut Cx, id: ObjectId, controller: PlayerId, candidates: Vec<Target>, label: &'static str) -> Option<Target> {
     match candidates[..] {
         [] => None,
         [only] => Some(only),
         _ => {
             let first = candidates[0];
             let ask = RequestKind::ChooseTarget { replacing: None, ability: None,
-                label: "Choose what it attacks as it enters attacking: a player, a planeswalker or a battle.",
+                label,
                 slot_player: None,
                 together: None,
                 source: id,
@@ -8401,7 +8423,7 @@ fn enter_attacking_by_choice(cx: &mut Cx, entered: &[ObjectId]) {
         }
         let controller = cx.s().obj(id).controller;
         let candidates = cx.enter_attacking_targets(controller);
-        let Some(defender) = choose_entering_defender(cx, id, controller, candidates) else { continue };
+        let Some(defender) = choose_entering_combat(cx, id, controller, candidates, ATTACKS) else { continue };
         enter_attacking(cx, &[id], defender);
     }
 }
