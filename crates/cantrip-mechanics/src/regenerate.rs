@@ -23,8 +23,9 @@ pub fn this_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Regenerate enchanted creature" (CR 701.19a, 303.4m): the creature the Aura is attached to when the ability resolves.
-/// Regeneration and The Brute print it.
+/// "Regenerate enchanted creature" and "Regenerate equipped creature" (CR 701.19a, 303.4m, 301.5): the creature the Aura or Equipment
+/// is attached to when the ability resolves, or was as it left the battlefield (CR 608.2h). Regeneration, The Brute and Ring of
+/// Xathrid print it.
 pub fn enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(creature) = g.obj(item.object).attached_to {
         permanent(g, item.object, creature);
