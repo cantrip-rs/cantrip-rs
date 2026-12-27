@@ -1,0 +1,6 @@
+{
+  "name": "Altar of the Brood",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "Whenever another permanent you control enters, each opponent mills a card."
+}

@@ -1,0 +1,53 @@
+# Altar of the Brood, three players: itself entering does nothing ("another"), Memnite mills each opponent one card, and Dragon
+# Fodder's two Goblin tokens entering together make it trigger twice (CR 603.2c, the 2014 ruling). Bot2's own Memnite does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Altar of the Brood
+Memnite
+Dragon Fodder
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Altar of the Brood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Island
+? Bot3.Graveyard = Island
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+[T1 Bot1.Main2]
+? Bot2.Graveyard.Count = 3
+? Bot3.Graveyard.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot3.Graveyard.Count = 3
+Bot1.Graveyard = Dragon Fodder; Black Lotus
