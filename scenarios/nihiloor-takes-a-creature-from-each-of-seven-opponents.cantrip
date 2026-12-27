@@ -1,0 +1,91 @@
+# In a game of eight, each second ability is about the opponent its creature was tapped for: Bot2 taps seven creatures
+# and takes the one creature of each of its seven opponents.
+
+[Bot1 Deck]
+Crimson Kobolds
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Nihiloor
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Bot4 Deck]
+Phyrexian Walker
+Island x20
+
+[Bot5 Deck]
+Shield Sphere
+Island x20
+
+[Bot6 Deck]
+Crookshank Kobolds
+Island x20
+
+[Bot7 Deck]
+Kobolds of Kher Keep
+Island x20
+
+[Bot8 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot4.Main1]
+Bot4.Hand.Phyrexian Walker.Cast
+[T5 Bot5.Main1]
+Bot5.Hand.Shield Sphere.Cast
+[T6 Bot6.Main1]
+Bot6.Hand.Crookshank Kobolds.Cast
+[T7 Bot7.Main1]
+Bot7.Hand.Kobolds of Kher Keep.Cast
+[T8 Bot8.Main1]
+Bot8.Hand.Memnite.Cast
+[T10 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T18 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Nihiloor.Cast
+Bot2.Choose(Memnite#1)
+Bot2.Choose(Memnite#2)
+Bot2.Choose(Memnite#3)
+Bot2.Choose(Memnite#4)
+Bot2.Choose(Memnite#5)
+Bot2.Choose(Memnite#6)
+Bot2.Choose(Nihiloor)
+[T18 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Crimson Kobolds.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot2.Battlefield.Phyrexian Walker.Tapped = false
+Bot2.Battlefield.Shield Sphere.Tapped = false
+Bot2.Battlefield.Crookshank Kobolds.Tapped = false
+Bot2.Battlefield.Kobolds of Kher Keep.Tapped = false
+Bot8.Battlefield.Memnite = (absent)

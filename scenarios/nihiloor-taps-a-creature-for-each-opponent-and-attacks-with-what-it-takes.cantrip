@@ -1,0 +1,98 @@
+# Bot1 taps Memnite (power 1) for Bot2, whose Grizzly Bears (2) is too strong for it, and Nihiloor itself (3) for Bot3,
+# whose Hill Giant (3) is not; no more than one creature is tapped for each, and none twice. Hill Giant attacks beside
+# Phyrexian Walker, Bot1's own: Bot1 gains 2 life and Bot3, its owner, loses 2, though Bot2 is attacked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Nihiloor
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Hill Giant.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nihiloor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Memnite; Phyrexian Walker)
+Bot1.Choose(Memnite)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Nihiloor)
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot3.Battlefield.Hill Giant)
+? Stack.Count = 2
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Nihiloor.Tapped = true
+? Bot1.Battlefield.Phyrexian Walker.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T7 Bot1.Main1]
+Bot1.Attack(Hill Giant > Bot2; Phyrexian Walker > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 22
+? Bot3.Life = 18
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 17
+Bot3.Life = 18
