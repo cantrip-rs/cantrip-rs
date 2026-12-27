@@ -1,0 +1,49 @@
+# The ability costs {3}{R}: six blue mana can't pay it. It is activated only as a sorcery (CR 602.5d): not with a spell
+# on the stack, not in combat and not on Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus x3
+Captivating Crew
+Mox Ruby
+Lightning Bolt
+Memnite
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Captivating Crew.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+! Bot1.Battlefield.Captivating Crew.Activate(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Battlefield.Captivating Crew.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Captivating Crew.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.EndCombat]
+! Bot1.Battlefield.Captivating Crew.Activate(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Life = 16
