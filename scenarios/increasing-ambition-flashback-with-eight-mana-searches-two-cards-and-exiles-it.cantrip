@@ -1,0 +1,66 @@
+# Increasing Ambition cast from hand on Turn 1 (five sources), so it is in the graveyard. A land is played on Turns 3, 5 and 7 (all
+# Islands, so the Turn 1 shuffle does not matter). On Turn 5 seven sources are refused for the flashback {7}{B}. On Turn 7 the fourth
+# Island makes eight sources, all tapped to pay exactly {7}{B}, and the flashback is cast from the graveyard: the search finds two
+# Islands. The library goes from 20 to 7: the opening hand, one search on Turn 1, three draws on Turns 3, 5 and 7, and two searched.
+# The spell is exiled.
+
+[Bot1 Deck]
+Increasing Ambition
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Increasing Ambition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Graveyard.Increasing Ambition.Cast(Ability: Flashback; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Graveyard.Increasing Ambition.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island; Island)
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Exile = Increasing Ambition
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 7

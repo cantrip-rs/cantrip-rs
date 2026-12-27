@@ -1,0 +1,6 @@
+{
+  "name": "Increasing Ambition",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a card and put that card into your hand. If this spell was cast from a graveyard, instead search your library for two cards and put those cards into your hand. Then shuffle.\nFlashback {7}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

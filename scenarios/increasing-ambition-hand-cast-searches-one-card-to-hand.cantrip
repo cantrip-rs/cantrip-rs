@@ -1,0 +1,46 @@
+# Increasing Ambition {4}{B} cast from hand on Turn 1 with four Moxen and one Island: five sources, the black from Mox Jet. The
+# search asks for one card and Bot1 takes an Island from the library; "then shuffle" follows. The spell goes to the graveyard, not
+# exiled, and the library goes from 20 to 12 cards (seven in hand, one searched). Every land is an Island, so the shuffle changes no
+# land drop.
+
+[Bot1 Deck]
+Increasing Ambition
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Increasing Ambition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Increasing Ambition
+Bot1.Library.Count = 12
+Bot1.Hand = Island; Island
