@@ -1,0 +1,68 @@
+# Glory (CR 113.6m, 602.1): "Activate only if this card is in your graveyard." Turn 5: Bot1 casts Glory and it stays on the battlefield.
+# Turn 7: Bot1 has three untapped Plains, enough for {2}{W}, so the only reason its ability is refused is that Glory is not in the
+# graveyard.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Mox Pearl
+Mox Sapphire
+Glory
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Unsummon
+Lightning Bolt
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glory.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Glory.Power = 3
+! Bot1.Battlefield.Glory.Activate
+? Bot1.Battlefield.Glory.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Glory.Damage = 0
