@@ -1,0 +1,8 @@
+{
+  "name": "Basking Broodscale",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Eldrazi Lizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\n{1}{G}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)\nWhenever one or more +1/+1 counters are put on this creature, you may create a 0/1 colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\""
+}
