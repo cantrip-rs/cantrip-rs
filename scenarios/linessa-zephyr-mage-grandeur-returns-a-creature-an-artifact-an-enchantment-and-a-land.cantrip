@@ -1,0 +1,68 @@
+# Linessa's grandeur (discard another Linessa, CR 701.9a) on turn 5 targets Bot2. Bot2 controls Death Cultist (a creature that is not
+# an artifact), Mox Jet (artifact), Bitterblossom (enchantment) and Swamp (land). Each kind is returned in turn (CR 608.2d): Death
+# Cultist as the creature, then Mox Jet as the artifact, then Bitterblossom, then Swamp. Swamp is refused as the creature, since it
+# is not one. Bot2's board is empty afterwards and all four return to Bot2's hand.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Linessa, Zephyr Mage
+Linessa, Zephyr Mage
+Mox Sapphire
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Death Cultist
+Mox Jet
+Bitterblossom
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Linessa, Zephyr Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Death Cultist.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bitterblossom.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Linessa, Zephyr Mage.Activate(Ability: Grandeur; Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Swamp)
+Bot2.Choose(Death Cultist)
+Bot2.Choose(Mox Jet)
+Bot2.Choose(Bitterblossom)
+Bot2.Choose(Swamp)
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Hand.Count = 9
+Bot1.Graveyard.Count = 2

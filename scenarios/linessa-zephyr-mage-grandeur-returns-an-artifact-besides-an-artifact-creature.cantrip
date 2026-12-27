@@ -1,0 +1,39 @@
+# Linessa's grandeur has Bot2 return a creature, "then repeats this process for an artifact, an enchantment, and a
+# land". Ornithopter, an artifact creature, returned as the creature doesn't stand for the artifact as well: Bot2
+# returns Mox Jet too. It has no enchantment and no land, and Memnite stays.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Linessa, Zephyr Mage x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Linessa, Zephyr Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Linessa, Zephyr Mage.Activate(Ability: Grandeur; Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Mox Jet)
+Bot2.Choose(Ornithopter)
+Bot2.Choose(Mox Jet)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Hand.Ornithopter.Toughness = 2
+Bot2.Hand.Count = 7
