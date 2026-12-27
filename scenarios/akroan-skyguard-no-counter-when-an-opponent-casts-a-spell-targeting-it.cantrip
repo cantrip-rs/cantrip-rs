@@ -1,0 +1,41 @@
+# Akroan Skyguard says "you cast": Bot2 casts Mighty Leap (+2/+2) at Bot1's 1/1 Skyguard on Bot2's turn. No counter comes, so the
+# Skyguard is 1 + 2 = 3 power and 1 + 2 = 3 toughness (CR 603.2).
+
+[Bot1 Deck]
+Akroan Skyguard
+Mox Pearl
+Plains x12
+
+[Bot2 Deck]
+Black Lotus
+Mighty Leap
+Plains x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akroan Skyguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mighty Leap.Cast(Bot1.Battlefield.Akroan Skyguard)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Akroan Skyguard.Power = 3
+Bot1.Battlefield.Akroan Skyguard.Toughness = 3

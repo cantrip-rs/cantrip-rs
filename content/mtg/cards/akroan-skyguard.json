@@ -1,0 +1,11 @@
+{
+  "name": "Akroan Skyguard",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nHeroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
