@@ -1,0 +1,59 @@
+# Joraga Warcaller: multikicker {1}{G}; "enters with a +1/+1 counter for each time it was kicked. Other Elf creatures you
+# control get +1/+1 for each +1/+1 counter on this creature." Kicked twice (five mana): 3/3, and Bot1's Llanowar Elves is
+# 3/3. The Bears and Bot2's Elves get nothing. Turn 3: Snakeskin Veil's +1/+1 counter counts too (ruling 2010-03-01): 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Joraga Warcaller
+Llanowar Elves
+Grizzly Bears
+Snakeskin Veil
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Joraga Warcaller.Cast(Kicked: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Joraga Warcaller.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Joraga Warcaller.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Joraga Warcaller)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Joraga Warcaller.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Joraga Warcaller.Power = 4
+Bot1.Battlefield.Joraga Warcaller.Toughness = 4
+Bot1.Battlefield.Llanowar Elves.Power = 4
+Bot1.Battlefield.Llanowar Elves.Toughness = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Llanowar Elves.Power = 1
