@@ -1,0 +1,88 @@
+# The Dragon-Kami Reborn. I and II each gain 2 life and exile one of the top three cards face down with a hatching
+# counter, the rest going to the bottom; only its owner may look. III returns it as Dragon-Kami's Egg, a 0/1. When
+# the Egg dies a creature card among those may be cast free, not Divination, the other card with a hatching counter,
+# nor a Memnite exiled without one, and Divination may still be looked at with the Egg gone (the 2022-02-18 ruling).
+
+[Bot1 Deck]
+Black Lotus
+The Dragon-Kami Reborn
+Shock
+Mountain
+Memnite
+Island
+Island
+Shivan Dragon
+Duress
+Forest
+Plains
+Divination
+Swamp
+Memnite
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Dragon-Kami Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shivan Dragon)
+Bot1.Arrange(Duress; Forest)
+? Bot1.Life = 22
+? Exile = (face down)
+? Bot1.Sees.Bot1.FaceDownExile = Shivan Dragon
+? Bot1.Exile.Shivan Dragon.Counters.Hatching = 1
+? Bot2.Sees.Bot1.FaceDownExile =
+? Bot1.Hand.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+Bot1.Arrange(Swamp; Memnite)
+? Bot1.Life = 25
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dragon-Kami's Egg = (absent)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon-Kami's Egg.Transformed = true
+? Bot1.Battlefield.Dragon-Kami's Egg.Power = 0
+? Bot1.Battlefield.Dragon-Kami's Egg.Toughness = 1
+? Bot1.Battlefield.Dragon-Kami's Egg.Subtypes = Egg
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Dragon-Kami's Egg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Divination)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Shivan Dragon)
+? Stack = Shivan Dragon
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Shivan Dragon
+Bot1.Life = 25
+Exile = (face down); Memnite
+Bot1.Sees.Bot1.FaceDownExile = Divination
+Bot1.Graveyard = The Dragon-Kami Reborn; Shock; Black Lotus

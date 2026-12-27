@@ -1,0 +1,83 @@
+# Dragon-Kami's Egg with its "Dragon" made "Goblin" by Artificial Evolution (CR 612.2): a Goblin Piker of its
+# controller's dying triggers it, and Bot2's does not.
+
+[Bot1 Deck]
+Black Lotus
+The Dragon-Kami Reborn
+Mountain
+Island
+Goblin Piker
+Mox Sapphire
+Artificial Evolution
+Grizzly Bears
+Island
+Island
+Mountain
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Mountain
+Goblin Piker
+Mox Ruby
+Shock
+Shock
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Dragon-Kami Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Dragon-Kami's Egg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Goblin Piker)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Goblin Piker; Shock
+? Stack.Count = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Goblin Piker)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Hill Giant)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Dragon-Kami's Egg.Power = 0

@@ -1,0 +1,49 @@
+# Bot2 controls Bot1's The Dragon-Kami Reborn through Confiscate: "under your control" is the controller of the
+# third chapter ability, not the owner (CR 109.5, 110.2a), so Dragon-Kami's Egg comes back as Bot2's and stays so
+# without Confiscate.
+
+[Bot1 Deck]
+Black Lotus
+The Dragon-Kami Reborn
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Confiscate
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Dragon-Kami Reborn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.The Dragon-Kami Reborn)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.The Dragon-Kami Reborn.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Dragon-Kami's Egg.Transformed = true
+Bot2.Battlefield.Confiscate = (absent)
