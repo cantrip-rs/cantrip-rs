@@ -1,0 +1,8 @@
+{
+  "name": "Tormented Hero",
+  "manaCost": "{B}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature enters tapped.\nHeroic — Whenever you cast a spell that targets this creature, each opponent loses 1 life. You gain life equal to the life lost this way."
+}

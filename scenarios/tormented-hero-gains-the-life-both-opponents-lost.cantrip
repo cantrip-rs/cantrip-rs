@@ -1,0 +1,45 @@
+# Tormented Hero: "each opponent loses 1 life. You gain life equal to the life lost this way." In a three-player game
+# two opponents lose 1 each, so its controller gains 2, not 1 (CR 119.3). The Hero enters tapped (CR 614.1c) and
+# triggers all the same.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+Bot3: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Tormented Hero
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tormented Hero.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Battlefield.Tormented Hero.Tapped = true
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Tormented Hero)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 19
+Bot3.Life = 19
