@@ -419,7 +419,7 @@ pub fn exile_if_it_would_die(g: &mut dyn Game, item: &StackItem, index: u8, crea
 /// at. A player dealt damage is none. It covers any way the permanent would die, not only lethal damage. Nothing happens to a
 /// target that is no longer legal (CR 608.2b). The card lists the replacement first among its `granted_replacements`:
 /// `EXILE_INSTEAD_OF_DYING` for "a permanent", `CREATURE_EXILED_INSTEAD_OF_DYING` for "a creature". Chandra, Awakened
-/// Inferno, Spikefield Hazard, Torch the Tower and Demonfire print it.
+/// Inferno, Spikefield Hazard, Torch the Tower, Demonfire and Touch of the Void print it.
 pub fn damage_target_exiling_what_would_die(g: &mut dyn Game, item: &StackItem, slot: usize, amount: u32) {
     let before = g.history().head() as usize;
     crate::damage_target(g, item, slot, amount);
