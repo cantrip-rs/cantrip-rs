@@ -1,0 +1,82 @@
+# Bilbo's Ring: the Halfling equips for {1}; a Memnite only for {4} (CR 702.6a). On your turn the wearer has hexproof and
+# can't be blocked; attacking alone draws a card and loses 1 life (CR 506.5). On the opponent's turn Bot2's Bolt can target the
+# wearer.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bilbo's Ring
+Memnite
+Bilbo, Retired Burglar
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bilbo's Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bilbo, Retired Burglar.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bilbo's Ring.Activate(Bilbo, Retired Burglar; Ability: Halfling)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bilbo, Retired Burglar.Keywords = Hexproof
+[T5 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 1
+Bot1.Attack(Bilbo, Retired Burglar > Bot2)
+! Bot2.Block(Grizzly Bears > Bilbo, Retired Burglar)
+[T5 Bot1.Main2]
+? Bot1.Life = 19
+? Bot1.Hand.Count = 2
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Bilbo, Retired Burglar.Keywords = (absent)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bilbo, Retired Burglar)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bilbo's Ring.Activate(Memnite; Ability: Equip {4})
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Bilbo's Ring.AttachedTo = Memnite
