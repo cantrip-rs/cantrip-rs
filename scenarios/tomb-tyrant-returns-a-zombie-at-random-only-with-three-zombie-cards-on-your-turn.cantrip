@@ -1,0 +1,77 @@
+# Tomb Tyrant: "Other Zombies you control get +1/+1" and "{2}{B}, {T}, Sacrifice a creature: Return a Zombie creature card at
+# random from your graveyard to the battlefield. Activate only during your turn and only if there are at least three Zombie
+# creature cards in your graveyard" (CR 602.5, the 2021-09-24 rulings). Tome Scour mills two Zombie cards: refused, though the
+# Tyrant could itself be sacrificed to make a third. The second mills two more: refused on Bot2's turn, activated on Bot1's,
+# sacrificing Ornithopter: Walking Corpse, the first of the four, returns as a 3/3. On turn 7 exactly three are left, and the
+# Corpse is sacrificed: it is the fourth card the random choice is made among, and the one that returns.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Tomb Tyrant
+Tome Scour
+Tome Scour
+Walking Corpse
+Seagraf Skaab
+Island
+Island
+Island
+Ornithopter
+Gutter Skulk
+Gutter Skulk
+Island
+Island
+Island
+Mox Jet
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Dice]
+1; 4
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tomb Tyrant.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour#1.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tomb Tyrant.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Tomb Tyrant.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Tomb Tyrant.Activate(Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Sapphire; Tomb Tyrant; Walking Corpse
+? Bot1.Battlefield.Walking Corpse.Power = 3
+? Bot1.Battlefield.Walking Corpse.Toughness = 3
+? Bot1.Battlefield.Tomb Tyrant.Power = 3
+Bot1.Hand.Mox Jet.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Tomb Tyrant.Activate(Sacrifice: Walking Corpse)
+? Bot1.Battlefield = Island; Mox Jet; Mox Sapphire; Tomb Tyrant
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Jet; Mox Sapphire; Tomb Tyrant; Walking Corpse
+Bot1.Graveyard.Count = 15
