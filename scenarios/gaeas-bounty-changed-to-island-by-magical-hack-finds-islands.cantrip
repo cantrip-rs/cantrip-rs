@@ -1,0 +1,36 @@
+# "Forest" is a land type word in Gaea's Bounty's text (CR 612.2): Magical Hack changes it to Island on the stack, so the search
+# refuses Forest and finds an Island. Black Lotus pays for the Bounty, Mox Sapphire for the Hack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Gaea's Bounty
+Magical Hack
+Plains x3
+Forest
+Island
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Bounty.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Gaea's Bounty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Hand = Island; Plains; Plains; Plains
+Bot1.Revealed = Island
+Bot1.Shuffles = 1
