@@ -1,0 +1,49 @@
+# Territory Culler costs {4}{G}: refused with five white mana, and {W} is left over. Its landfall looks at the top card,
+# a creature card, and its controller puts it into their hand. Bot2's land does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Territory Culler
+Forest
+Forest
+Swamp
+Grizzly Bears
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Territory Culler.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Territory Culler.Cast
+? Bot1.Mana = {W}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Forest; Grizzly Bears; Swamp
+
+[Expect]
+Bot1.Library.Count = 21
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Territory Culler.Power = 7
+Bot1.Battlefield.Territory Culler.Toughness = 5
+Bot1.Battlefield.Territory Culler.Keywords = Reach
+Bot1.Battlefield.Territory Culler.Colors = (absent)
