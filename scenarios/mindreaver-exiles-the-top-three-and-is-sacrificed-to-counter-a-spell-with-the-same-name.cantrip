@@ -1,0 +1,68 @@
+# Mindreaver's heroic trigger: on turn 3 Bot1 casts Brute Force targeting it, and the trigger exiles the top three cards of Bot2's library
+# (Lightning Bolt, Mountain, Mountain) face up with the Mindreaver. On turn 4 Bot2 casts its Lightning Bolt, and Bot1 sacrifices the
+# Mindreaver ({U}{U}) to counter it: the Bolt has the name of a card exiled with it (CR 603.2, 601.2c, 406.3, 607.2a, 201.2a).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mindreaver
+Brute Force
+Mox Ruby
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Mountain x7
+Lightning Bolt
+Lightning Bolt
+Mountain x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindreaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Mindreaver)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mindreaver.Power = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mindreaver)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mindreaver.Activate(Bot2.Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Mindreaver = (absent)
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 1
+Bot2.Library.Count = 7
+Bot1.Life = 20
