@@ -1,0 +1,48 @@
+# Solstice Zealot: "When this creature enters, you get {E}{E}" gives two energy counters. On turn 7, "{T}, Pay {E}: Tap target
+# creature" taps Bot2's Llanowar Elves and leaves one counter. Bot2 as a player and Bot2's Mox Sapphire (a noncreature artifact)
+# are refused as its target, with the Zealot untapped and a counter to pay, so only the target is wrong.
+
+[Bot1 Deck]
+Solstice Zealot
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Sapphire
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Solstice Zealot.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Solstice Zealot.Activate(Ability: {T}, Pay {E}; Bot2)
+! Bot1.Battlefield.Solstice Zealot.Activate(Ability: {T}, Pay {E}; Bot2.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Solstice Zealot.Activate(Ability: {T}, Pay {E}; Bot2.Battlefield.Llanowar Elves)
+? Bot1.Energy = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Battlefield.Solstice Zealot.Tapped = true
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Solstice Zealot.Tapped = true

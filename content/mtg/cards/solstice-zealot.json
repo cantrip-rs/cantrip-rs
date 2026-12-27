@@ -1,0 +1,8 @@
+{
+  "name": "Solstice Zealot",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Rhino Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\n{T}, Pay {E}: Tap target creature."
+}
