@@ -1155,7 +1155,7 @@ impl<'a> Projector<'a> {
                 summary.pending_effects.push(text);
             }
         }
-        // A player's own protection, hexproof and unchanging life total (CR 702.16j, 702.11c, 119.7-119.8): resolved effects about
+        // A player's own protection, hexproof, shroud and unchanging life total (CR 702.16j, 702.11c, 702.18a, 119.7-119.8): resolved effects about
         // the player (Teferi's Protection, The One Ring, Dawn's Truce), with how long they last.
         for e in s.effects.iter() {
             let you = if p == self.viewer { "You" } else { "They" };
@@ -1163,6 +1163,7 @@ impl<'a> Projector<'a> {
                 EffectKind::PlayerProtectionFromEverything if e.controller == p => format!("{you} have protection from everything"),
                 EffectKind::PlayerProtectionFromPlayer(from) if e.controller == p => format!("{you} have protection from {}", self.player_name(from)),
                 EffectKind::PlayerHexproof if e.controller == p => format!("{you} have hexproof"),
+                EffectKind::PlayerShroud if e.controller == p => format!("{you} have shroud"),
                 // "Hexproof from blue and from black" (CR 702.11d, 702.11f: Veil of Summer), as its words named the colors.
                 EffectKind::PlayerHexproofFrom(qualities) if e.controller == p => format!("{you} have {}", hexproof_from_text(qualities).replacen("Hexproof", "hexproof", 1)),
                 EffectKind::ManaKept(mana) if e.controller == p => format!("{you} don't lose unspent {} mana as steps and phases end", mana.color().map_or("colorless", |c| c.name()).to_lowercase()),
@@ -2776,6 +2777,30 @@ mod tests {
             assert!(mine.iter().any(|s| s.starts_with(line)), "{mine:?}");
             let theirs = projector.summarise(PlayerId(1), &mut handles).pending_effects;
             assert!(!theirs.iter().any(|s| s.contains("hexproof")), "{theirs:?}");
+        }
+    }
+
+    /// A player's shroud a resolved effect gave them (CR 702.18a: Gilded Light) is said beside their life,
+    /// to each seat.
+    #[test]
+    fn a_players_shroud_is_shown_beside_them() {
+        static LIGHT: CardDef = CardDef { name: "Shroud Projection Light", types: TypeSet::of(&[CardType::Instant]), ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&LIGHT])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let light = game.state.push_obj(Obj::new(cards.id_of(&LIGHT), PlayerId(0), Zone::graveyard(PlayerId(0))));
+        game.state.zone_push(Zone::graveyard(PlayerId(0)), light);
+        let timestamp = game.state.timestamp();
+        let kind = EffectKind::PlayerShroud;
+        game.state.effect_push(ContinuousEffect { source: light, controller: PlayerId(0), timestamp, affected: light, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        for (viewer, line) in [(PlayerId(0), "You have shroud"), (PlayerId(1), "They have shroud")] {
+            let projector = Projector { game: &game, viewer, names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let mine = projector.summarise(PlayerId(0), &mut handles).pending_effects;
+            assert!(mine.iter().any(|s| s.starts_with(line)), "{mine:?}");
+            let theirs = projector.summarise(PlayerId(1), &mut handles).pending_effects;
+            assert!(!theirs.iter().any(|s| s.contains("shroud")), "{theirs:?}");
         }
     }
 

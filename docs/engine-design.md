@@ -3329,6 +3329,10 @@ or ability from a source with one of the qualities, as for a permanent, and `tar
 not yet cast is judged as it would be on the stack. Not built, as no card in content needs it: "hexproof from activated and
 triggered abilities" (Volatile Stormdrake).
 
+A player's shroud (CR 702.18a) from a resolved effect is `EffectKind::PlayerShroud` (Gilded Light): `can_target` refuses every spell
+and ability at them, their own included, and nothing that has hexproof be ignored lifts it. From a permanent it is
+`CardDef::player_keywords`.
+
 ### "Can't be the target of" restrictions
 
 A static ability that says what can't target an object - "Thrun can't be the target of nongreen spells your opponents

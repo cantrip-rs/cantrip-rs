@@ -2312,6 +2312,10 @@ pub enum EffectKind {
     /// The effect's controller has hexproof (CR 702.11c): their opponents' spells and abilities can't target them. It
     /// is about the player and outlives its `affected` object, which is only the source.
     PlayerHexproof,
+    /// The effect's controller has shroud (CR 702.18a): no spell or ability can target them, their own included. Gilded Light's
+    /// "you gain shroud until end of turn". It is about the player and outlives its `affected` object, which is only the source.
+    /// The same from a permanent's static ability is `CardDef::player_keywords`.
+    PlayerShroud,
     /// The effect's controller has hexproof from these qualities (CR 702.11c-d, 702.11f): no [quality] spell an opponent controls,
     /// nor an ability an opponent controls from a [quality] source, can target them. Veil of Summer's "you ... gain hexproof
     /// from blue and from black until end of turn" (its colors as its text's words say, `worded`, CR 612.2). A rule about the
@@ -2658,6 +2662,7 @@ impl EffectKind {
             self,
             EffectKind::RetainedStatic(_)
                 | EffectKind::PlayerHexproof
+                | EffectKind::PlayerShroud
                 | EffectKind::PlayerHexproofFrom(_)
                 | EffectKind::CantActivatePowerUp
                 | EffectKind::PlayerProtectionFromEverything
