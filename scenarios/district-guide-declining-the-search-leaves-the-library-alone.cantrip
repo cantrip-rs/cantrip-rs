@@ -1,0 +1,27 @@
+# District Guide: Bot1 declines the "may" search, so nothing is found and the library is not shuffled (CR 701.23).
+
+[Bot1 Deck]
+Black Lotus
+District Guide
+Plains x5
+Azorius Guildgate
+Tropical Island
+Island
+Forest
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.District Guide.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = District Guide
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot1.Library.Count = 9
+Bot1.Shuffles = 0
