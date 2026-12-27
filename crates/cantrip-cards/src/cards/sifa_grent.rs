@@ -3,12 +3,11 @@ use cantrip_mechanics::{effects, goad, library, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Each opponent exiles the top two cards of their library. Until end of turn, you may play those cards without paying their mana
-/// costs." (CR 118.9, 305.1): a land among them still uses the land play of the turn.
+/// costs." (CR 101.4, 118.9, 305.1): the cards of all of them leave together; a land among them still uses the land play of the turn.
 fn raid_every_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let grant = PlayGrant { instead: Some(ManaCost::ZERO), lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
-    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
-    for opponent in opponents {
-        library::exile_top_may_play(g, opponent, 2, item.controller, grant);
+    for card in library::each_opponent_exiles_top(g, item.controller, 2) {
+        g.allow_play(card, item.controller, grant);
     }
     Ok(())
 }
