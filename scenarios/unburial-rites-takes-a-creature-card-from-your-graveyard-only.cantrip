@@ -1,0 +1,53 @@
+# Unburial Rites with Memnite and Ornithopter in Bot1's graveyard: Bot2's Memnite, in Bot2's graveyard, and Faithless Looting,
+# not a creature card, are not targets. Ornithopter returns to the battlefield under Bot1's control.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Memnite
+Ornithopter
+Lightning Bolt
+Black Lotus
+Unburial Rites
+Mox Jet
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Unburial Rites.Cast(Bot2.Graveyard.Memnite)
+! Bot1.Hand.Unburial Rites.Cast(Bot1.Graveyard.Faithless Looting)
+Bot1.Hand.Unburial Rites.Cast(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Graveyard = Unburial Rites; Black Lotus; Lightning Bolt; Faithless Looting; Memnite
+Bot2.Graveyard = Memnite
