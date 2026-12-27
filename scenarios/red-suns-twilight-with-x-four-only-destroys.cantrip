@@ -1,0 +1,67 @@
+# X is 1: two targets are refused and so are Grizzly Bears, no artifact; Bot2's Ornithopter is destroyed. X is 4: Bot2's Sol Ring and Mind
+# Stone are destroyed. Nothing is created either time.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Red Sun's Twilight x2
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Sol Ring
+Mind Stone
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Mind Stone.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Red Sun's Twilight.Cast(X: 1)
+! Bot1.Target(Bot2.Battlefield.Sol Ring; Bot2.Battlefield.Mind Stone)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Hand.Red Sun's Twilight.Cast(X: 4)
+Bot1.Target(Bot2.Battlefield.Sol Ring; Bot2.Battlefield.Mind Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Count = 10
