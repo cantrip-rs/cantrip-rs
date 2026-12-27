@@ -1,0 +1,63 @@
+# Tidus, Yuna's Guardian taken with Act of Treason on Bot2's turn: both abilities are Bot2's (CR 109.5). At Bot2's combat only Bot2's own
+# creatures are targets for the counter; Bot2 moves its Drone's counter onto Tidus, attacks with him (haste), and Bot2 draws and proliferates.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Tidus, Yuna's Guardian
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Dockworker Drone
+Act of Treason
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tidus, Yuna's Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Dockworker Drone.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Tidus, Yuna's Guardian)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Target(Bot2.Battlefield.Dockworker Drone)
+! Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Target(Bot2.Battlefield.Tidus, Yuna's Guardian)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+? Bot2.Battlefield.Tidus, Yuna's Guardian.Power = 4
+Bot2.Attack(Tidus, Yuna's Guardian > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot2.Battlefield.Tidus, Yuna's Guardian)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Battlefield.Tidus, Yuna's Guardian.Counters.PlusOnePlusOne = 2
+Bot2.Hand.Count = 3

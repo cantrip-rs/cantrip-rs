@@ -1,0 +1,50 @@
+# Tidus, Yuna's Guardian costs {G}{W}{U}: with three mana of the pool, each time one colour short, the cast is refused; with Mox Emerald,
+# Pearl and Sapphire it is cast and the pool is empty after. A Mox whose colour is under test is tapped away in the upkeep first.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Tidus, Yuna's Guardian
+Mox Emerald
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Tidus, Yuna's Guardian.Cast(Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Tidus, Yuna's Guardian.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Tidus, Yuna's Guardian.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tidus, Yuna's Guardian.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tidus, Yuna's Guardian.Power = 3

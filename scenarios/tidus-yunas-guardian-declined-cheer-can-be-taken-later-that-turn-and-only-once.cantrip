@@ -1,0 +1,67 @@
+# Tidus, Yuna's Guardian's Cheer: a double striker with counters (Patched Plaything, cast from hand: 4/3 double strike with two -1/-1 counters)
+# deals combat damage in two steps. Declining the first trigger leaves the second, which is accepted (CR 603.2h). Next turn accepting the first
+# means the regular damage step triggers nothing at all.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Dockworker Drone
+Patched Plaything
+Tidus, Yuna's Guardian
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Patched Plaything.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dockworker Drone.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tidus, Yuna's Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Tidus, Yuna's Guardian)
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+Bot1.Attack(Patched Plaything > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+? Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 2
+? Bot2.Life = 16
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Tidus, Yuna's Guardian)
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+Bot1.Attack(Patched Plaything > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+? Bot2.Life = 14
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 3

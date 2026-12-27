@@ -1,0 +1,101 @@
+# Tidus, Yuna's Guardian: "At the beginning of combat on your turn, you may move a counter from target creature you control onto a second target
+# creature you control." Tidus is cast after turn 1's combat (a 3/3 Legendary Human Warrior for exactly {G}{W}{U}). Nothing triggers at Bot2's
+# combat. On turn 3 Bot2's Memnite is no target, the second target is not the first; declining leaves the counter on Dockworker Drone.
+# On turn 5 accepting moves it to Memnite (CR 122.5: the Drone is 1/1, Memnite 2/2). On turn 7 the first creature has no counter, so nothing
+# is asked. On turns 9 and 11 one target is unsummoned in response (CR 608.2b): the ability resolves for the other, moves nothing and asks
+# nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Dockworker Drone
+Memnite
+Tidus, Yuna's Guardian
+Unsummon
+Unsummon
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tidus, Yuna's Guardian.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.BeginCombat]
+? Stack.Count = 0
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Turn = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Dockworker Drone.Power = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Power = 2
+[T7 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T9 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Dockworker Drone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T11 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Tidus, Yuna's Guardian)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T11 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Tidus, Yuna's Guardian.Power = 3
+Bot1.Battlefield.Tidus, Yuna's Guardian.Toughness = 3
+Bot1.Battlefield.Tidus, Yuna's Guardian.Types = Creature
+Bot1.Battlefield.Tidus, Yuna's Guardian.Supertypes = Legendary
+Bot1.Battlefield.Tidus, Yuna's Guardian.Subtypes = Human; Warrior
+Bot1.Battlefield.Tidus, Yuna's Guardian.Colors = Blue; Green; White
+Bot1.Battlefield.Tidus, Yuna's Guardian.Counters.PlusOnePlusOne = (absent)

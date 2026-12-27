@@ -1,0 +1,48 @@
+# Tidus, Yuna's Guardian's "you may draw a card and proliferate" is one choice, so a player who can't draw a card can't make it (CR 121.3,
+# 608.2d). Bot2's Spirit of the Labyrinth lets each player draw one card a turn and Bot1 has drawn for turn 3, so as Dockworker Drone's hit
+# resolves nothing is asked and nothing proliferates.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Dockworker Drone
+Tidus, Yuna's Guardian
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Spirit of the Labyrinth
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tidus, Yuna's Guardian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Spirit of the Labyrinth.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Tidus, Yuna's Guardian)
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+Bot1.Attack(Dockworker Drone > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+Stack.Count = 0

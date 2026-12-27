@@ -1,0 +1,8 @@
+{
+  "name": "Tidus, Yuna's Guardian",
+  "manaCost": "{G}{W}{U}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, you may move a counter from target creature you control onto a second target creature you control.\nCheer — Whenever one or more creatures you control with counters on them deal combat damage to a player, you may draw a card and proliferate. Do this only once each turn."
+}

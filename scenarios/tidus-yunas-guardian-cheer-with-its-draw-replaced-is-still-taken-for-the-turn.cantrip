@@ -1,0 +1,65 @@
+# Tidus, Yuna's Guardian's Cheer chosen while Bot2's Notion Thief is out: Bot2 draws the card instead, Bot1 still proliferates (CR 608.2c), and
+# the action has been taken (CR 603.2h; Screeching Scorchbeast's ruling: once you choose to do so it no longer triggers that turn). Patched
+# Plaything's double strike deals damage again in the regular step and nothing triggers.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Dockworker Drone
+Patched Plaything
+Tidus, Yuna's Guardian
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Notion Thief
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Patched Plaything.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dockworker Drone.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Notion Thief.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tidus, Yuna's Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Tidus, Yuna's Guardian)
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+Bot1.Attack(Patched Plaything > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Dockworker Drone)
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Count = 1
+Bot2.Hand.Count = 6

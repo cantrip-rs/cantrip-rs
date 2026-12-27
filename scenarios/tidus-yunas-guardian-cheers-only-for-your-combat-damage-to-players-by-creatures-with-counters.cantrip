@@ -1,0 +1,69 @@
+# Tidus, Yuna's Guardian's Cheer triggers for none of: Memnite (no counter) hitting Bot2, Walking Ballista (X = 2) dealing noncombat damage
+# to Bot2 while it keeps a counter, Dockworker Drone (+1/+1 counter) blocked so that its damage goes to a creature, and Bot2's own Drone
+# hitting Bot1. After each, nothing is on the stack and no card is drawn (CR 510.2, 603.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Walking Ballista
+Memnite
+Dockworker Drone
+Tidus, Yuna's Guardian
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Dockworker Drone
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Dockworker Drone.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tidus, Yuna's Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Tidus, Yuna's Guardian)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Attack(Memnite > Bot2; Dockworker Drone > Bot2)
+Bot2.Block(Memnite > Dockworker Drone)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Stack.Count = 0
+Bot1.Battlefield.Walking Ballista.Activate(Bot2; Ability: deals 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dockworker Drone > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot2.Life = 18
