@@ -1,0 +1,44 @@
+# "A commander" is any player's: on Bot2's turn Bot1 casts Timely Ward as though it had flash on Bot2's Isamaru (CR 601.3b, 903.3).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Timely Ward
+Island x38
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Plains
+Memnite
+Island x38
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Timely Ward.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Timely Ward.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+
+[Expect]
+Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = Indestructible
+Bot1.Battlefield.Timely Ward.AttachedTo = Isamaru, Hound of Konda

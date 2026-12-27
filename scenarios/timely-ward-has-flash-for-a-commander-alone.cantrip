@@ -1,0 +1,68 @@
+# Timely Ward on Bot2's turn, with Lightning Bolt aimed at Isamaru, Bot1's commander: Bot1 may cast it on Isamaru as though it had
+# flash (CR 601.3b) and not on Memnite, which is no commander. The Bolt's 3 damage doesn't destroy the 2/2 (CR 702.12b). In Bot1's own
+# main phase a second Timely Ward needs no flash and enchants Memnite.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Plains
+Memnite
+Black Lotus
+Mox Pearl
+Mox Ruby
+Timely Ward x2
+Island x30
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x38
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Timely Ward.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Timely Ward.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Indestructible
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Damage = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Timely Ward.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Indestructible
