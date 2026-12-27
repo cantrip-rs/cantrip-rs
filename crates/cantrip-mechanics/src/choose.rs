@@ -732,6 +732,20 @@ pub fn cast_up_to_among(
     Ok(())
 }
 
+/// "Exile the top `x` cards of `owner`'s library. You may cast any number of spells with mana value `x` or less from among them
+/// without paying their mana costs" (CR 406, 608.2g, 118.9): the cards leave together, only those that reached exile are
+/// offered (a replacement may send one elsewhere), and `player` casts them one at a time (`cast_up_to_among`). The mana value
+/// is the spell's, judged by the way the card would be cast (CR 601.3e, 709.3a, 716.3a, 712.8c), so an Adventure, a split
+/// card's half or a modal double-faced card's face is offered when it is `x` or less whatever the card's own mana value. A land
+/// is not a spell, a spell with X in its cost is cast with X as zero (CR 107.3b), and a card not cast stays in exile. Kotis,
+/// the Fangkeeper and Villainous Wealth print it.
+pub fn exile_top_and_cast_free_within(g: &mut dyn Game, player: PlayerId, source: ObjectId, owner: PlayerId, x: u32) -> Result<(), Suspend> {
+    let top = crate::top_of_library(g, owner, x as usize);
+    let exiled: Vec<ObjectId> = g.exile_all(&top).into_iter().filter(|&c| g.obj(c).zone.is(ZoneKind::Exile)).collect();
+    let terms = CastTerms { instead: Some(ManaCost::ZERO), ..CastTerms::default() };
+    cast_up_to_among(g, player, source, Purpose::CastFree, &exiled, usize::MAX, terms, |_, _, w| w.mana_value <= x)
+}
+
 /// "Choose A or B": one of the words a card's text offers to choose between, words that otherwise have no rules meaning
 /// (CR 607.2f), by index into its `labels`: `options` are the indices of the words offered, in the card's order. Asked even
 /// when the choice is forced; the question is captioned with every word offered ("Frostcliff Siege: choose Jeskai or Temur").
