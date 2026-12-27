@@ -1,0 +1,32 @@
+# Slaughter Drone's {C} cost needs colorless mana (CR 107.4): on turn 3 Bot1 has only Swamps, which make black, so the activation is refused
+# and the Drone has no deathtouch. Bot1 has no colorless source in this deck.
+
+[Bot1 Deck]
+Mox Jet
+Slaughter Drone
+Swamp x16
+
+[Bot2 Deck]
+Swamp x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Slaughter Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Slaughter Drone.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Slaughter Drone.Keywords = (absent)
