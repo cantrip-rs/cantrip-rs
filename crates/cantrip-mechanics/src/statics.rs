@@ -117,8 +117,8 @@ pub fn is_a_transformed_permanent(state: &GameState, permanent: ObjectId) -> boo
 }
 
 /// "Other colorless creatures you control" (CR 105.2c, 613.4c, layer 7c): `other_creatures_you_control` with no color, judged on
-/// what the earlier layers made the object, so a face-down creature is one of them (CR 708.2a). It That Heralds the End and
-/// Kozilek, the Broken Reality use it as `StaticDef::affects`.
+/// what the earlier layers made the object, so a face-down creature is one of them (CR 708.2a). It That Heralds the End,
+/// Kozilek, the Broken Reality, Ruination Guide and Tide Drifter use it as `StaticDef::affects`.
 pub fn other_colorless_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     other_creatures_you_control(q, source, affected, so_far) && so_far.colors.is_empty()
 }
@@ -787,6 +787,13 @@ pub fn itself_while_you_control_another<const SUBTYPE: u16>(view: &dyn LayerQuer
     let state = view.state();
     let you = state.obj(source).controller;
     state.battlefield().iter().any(|&id| id != source && state.obj(id).controller == you && view.chars(id).has_subtype(word))
+}
+
+/// "If you control another colorless creature" / "unless you control another colorless creature" (CR 105.2c, 603.4), asked of
+/// `asker.controller`: a creature under that player's control other than the source, colorless as the layers have it now. An
+/// opponent's does not count. Dominator Drone, Reaver Drone and Dust Stalker print it.
+pub fn you_control_another_colorless_creature(q: &dyn Query, asker: &Asker) -> bool {
+    q.permanents_of(asker.controller).into_iter().any(|id| id != asker.source && q.chars(id).is(CardType::Creature) && q.chars(id).colors.is_empty())
 }
 
 /// "As long as you control a [subtype], this creature gets ..." (CR 604.1, 613.1f) as `StaticDef::affects`, `SUBTYPE` a
