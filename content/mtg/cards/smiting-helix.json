@@ -1,0 +1,6 @@
+{
+  "name": "Smiting Helix",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Smiting Helix deals 3 damage to any target and you gain 3 life.\nFlashback {R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

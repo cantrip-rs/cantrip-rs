@@ -1,0 +1,57 @@
+# Smiting Helix is refused on turn 1 with only three sources, one short of {3}{B}, so Mox Pearl is cast after the refusal. On turn 3 Swamp
+# and Mox Jet make the B, Mox Ruby and Mox Pearl pay the generic, and Bot2 takes 3 while Bot1 gains 3. On turn 5 the flashback {R}{W} is
+# paid exactly by Mox Ruby and Mox Pearl, and Smiting Helix is exiled (CR 702.34a), so it cannot be cast from exile.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Island
+Smiting Helix
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Smiting Helix.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Smiting Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 17
+? Bot1.Life = 23
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Smiting Helix.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 14
+? Bot1.Life = 26
+[T5 Bot1.Main2]
+! Bot1.Exile.Smiting Helix.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Smiting Helix
+Bot2.Life = 14
+Bot1.Life = 26
