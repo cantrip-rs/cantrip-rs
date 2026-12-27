@@ -1,0 +1,36 @@
+# Witness the End is "target opponent": Bot1 cannot target itself, so that cast is refused, and Bot1 may still cast it at Bot2,
+# after which Bot2 (not Bot1) exiles two cards and loses 2 life. Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Witness the End
+Island x17
+
+[Bot2 Deck]
+Llanowar Elves
+Sol Ring
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Witness the End.Cast(Bot1)
+Bot1.Hand.Witness the End.Cast(Bot2)
+Bot2.Choose(Llanowar Elves; Sol Ring)
+[T3 Bot1.Main2]
+
+? Turn = 3
+? Bot1.Life = 20
+? Bot2.Life = 18
+? Bot2.Hand.Count = 5

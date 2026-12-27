@@ -1,0 +1,6 @@
+{
+  "name": "Witness the End",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Devoid (This card has no color.)\nTarget opponent exiles two cards from their hand and loses 2 life."
+}

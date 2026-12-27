@@ -1,0 +1,46 @@
+# Witness the End against a hand of one card: Bot2 has played its Island and cast five Moxes and Lotus Petal on turn 2, leaving
+# Sol Ring. Bot2 must still choose, and exiles that one card (all of the hand, as it has fewer than two); it loses 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Witness the End
+Island x17
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Jet
+Lotus Petal
+Sol Ring
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Witness the End.Cast(Bot2)
+Bot2.Choose(Sol Ring)
+[T3 Bot1.Main2]
+
+? Turn = 3
+? Exile = Sol Ring
+? Bot2.Hand.Count = 0
+? Bot2.Life = 18
