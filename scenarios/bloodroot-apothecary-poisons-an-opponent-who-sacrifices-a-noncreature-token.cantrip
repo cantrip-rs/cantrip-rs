@@ -1,0 +1,61 @@
+# Bloodroot Apothecary: "Whenever an opponent sacrifices a noncreature token, that player gets two poison counters."
+# Bot2 uses its Treasure for mana, a sacrifice (CR 701.21a): two counters. Lotus Petal is no token, and the Goblin token
+# sacrificed to Viscera Seer is a creature: nothing. Bot1's own Treasure gives Bot1 nothing.
+
+[Bot1 Deck]
+Black Lotus
+Bloodroot Apothecary
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Dragon Fodder
+Mox Jet
+Viscera Seer
+Lotus Petal
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bloodroot Apothecary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+[T2 Bot2.Main1]
+? Bot1.Poison = 0
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Poison = 0
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Dragon Fodder.Cast(Spend: U)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Viscera Seer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Viscera Seer.Activate(Sacrifice: Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Poison = 0
+Bot2.Battlefield.Treasure Token.Activate(Color: Red)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Poison = 0
+Bot2.Poison = 2
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Treasure Token = (absent)

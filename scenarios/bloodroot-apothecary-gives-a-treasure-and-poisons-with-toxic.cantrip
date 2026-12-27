@@ -1,0 +1,44 @@
+# Bloodroot Apothecary {2}{G} 3/3: entering, "you and target opponent each create a Treasure token": Bot3, not Bot2.
+# Toxic 2 (CR 702.164c): its combat damage to Bot2 is 3 life and two poison counters. {R}{W}{B} doesn't cast it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Bloodroot Apothecary
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Bloodroot Apothecary.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bloodroot Apothecary.Cast(Spend: R, W)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodroot Apothecary > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot2.Poison = 2
+Bot3.Poison = 0
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot3.Battlefield.Treasure Token.Tapped = false
+Bot3.Battlefield.Treasure Token#2 = (absent)
