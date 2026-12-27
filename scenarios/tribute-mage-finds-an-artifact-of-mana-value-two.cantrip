@@ -1,0 +1,49 @@
+# Tribute Mage: "When this creature enters, you may search your library for an artifact card with mana value 2, reveal that
+# card, put it into your hand, then shuffle." Bot1 accepts. Sol Ring is refused: its mana value is 1. Worn Powerstone is
+# refused: its mana value is 3. Grizzly Bears is refused: its mana value is 2, but it is not an artifact. Mind Stone is an
+# artifact card with mana value 2, so it is found. The search is for one card: Mind Stone and a second one together are
+# refused. It is revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Tribute Mage
+Island
+Island
+Island
+Sol Ring
+Worn Powerstone
+Grizzly Bears
+Mind Stone
+Mind Stone
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tribute Mage.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Worn Powerstone)
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Mind Stone; Mind Stone)
+Bot1.Search(Mind Stone)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Mind Stone
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Pearl; Tribute Mage
+Bot1.Revealed = Mind Stone
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
