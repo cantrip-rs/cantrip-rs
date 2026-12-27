@@ -1,0 +1,6 @@
+{
+  "name": "Sylvan Might",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+2 and gains trample until end of turn.\nFlashback {2}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
