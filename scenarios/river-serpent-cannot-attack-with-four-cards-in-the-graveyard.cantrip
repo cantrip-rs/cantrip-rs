@@ -1,0 +1,74 @@
+# River Serpent: "can't attack unless there are five or more cards in your graveyard" (CR 508.1c). Turn 1 Bot1 cycles Yoked Plowbeast
+# ({2}, Island and Mox Ruby): it draws Memnite, which is cast (no cost) as the attacking control. Turn 3 two more Plowbeasts are cycled
+# (Island, Mox Ruby, Mox Jet, Mox Pearl), so three cards are in the graveyard. Turn 5 River Serpent is cast with six mana. Turn 7 an
+# Island is drawn and played, and one more Plowbeast is cycled: four cards are in the graveyard, the Serpent is refused, Memnite hits.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Yoked Plowbeast
+Memnite
+Yoked Plowbeast
+Yoked Plowbeast
+Yoked Plowbeast
+River Serpent
+Island
+Yoked Plowbeast
+Yoked Plowbeast
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yoked Plowbeast.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Plowbeast.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yoked Plowbeast.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.River Serpent.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Yoked Plowbeast.Activate
+[T7 Bot1.Attackers]
+! Bot1.Attack(River Serpent > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.River Serpent.Power = 5
