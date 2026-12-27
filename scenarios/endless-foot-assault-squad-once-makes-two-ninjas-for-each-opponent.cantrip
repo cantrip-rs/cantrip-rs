@@ -1,0 +1,72 @@
+# Endless Foot Assault with squad paid once (CR 702.157a): the cast costs {2}{W} + {1}{W} = five mana with two white sources (Mox Pearl and
+# Plains). On entry the squad trigger creates one token copy of the enchantment, so two enchantments are on the battlefield. Three players.
+# On turn 4 Bot1 attacks Bot2 with the Bears: each enchantment makes one Ninja for Bot2 and one for Bot3, four Ninjas in all. Bot2 takes
+# 2 + 2 (20 to 16) and Bot3 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Endless Foot Assault
+Forest
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Endless Foot Assault.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 18
