@@ -1,0 +1,11 @@
+{
+  "name": "Teroh's Vanguard",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Nomad",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flash\nThreshold — As long as there are seven or more cards in your graveyard, this creature has \"When this creature enters, creatures you control gain protection from black until end of turn.\"",
+  "keywords": [
+    "Flash"
+  ]
+}
