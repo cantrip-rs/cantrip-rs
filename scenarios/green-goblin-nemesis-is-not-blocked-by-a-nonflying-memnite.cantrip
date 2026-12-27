@@ -1,0 +1,48 @@
+# Green Goblin, Nemesis has flying, so Bot2's Memnite cannot block it. Turn 3 Bot1 pays {2}{B}{R} from Black Lotus's three black and a
+# Mountain. Turn 5 the Goblin attacks, and Bot2's block with Memnite is refused, so the Goblin deals 3 (20 to 17).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Green Goblin, Nemesis
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Green Goblin, Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Green Goblin, Nemesis > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Bot1.Battlefield.Green Goblin, Nemesis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 17

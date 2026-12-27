@@ -1,0 +1,51 @@
+# Green Goblin, Nemesis: "Whenever you discard a nonland card, put a +1/+1 counter on target Goblin you control." It says Goblin, not Goblin
+# creature, so any Goblin permanent is a legal target (CR 109.2). Boggart Mischief is a Kindred Enchantment with the subtype Goblin. On turn 3
+# Faithless Looting discards Memnite and an Island: Bot1 puts the counter on Boggart Mischief, and the land makes a tapped Treasure.
+
+[Bot1 Deck]
+Swamp
+Black Lotus x2
+Green Goblin, Nemesis
+Boggart Mischief
+Faithless Looting
+Memnite
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Green Goblin, Nemesis.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Boggart Mischief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Island)
+Bot1.Target(Bot1.Battlefield.Boggart Mischief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Boggart Mischief.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Green Goblin, Nemesis.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Treasure Token#2 = (absent)

@@ -1,0 +1,11 @@
+{
+  "name": "Green Goblin, Nemesis",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Goblin Human Villain",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you discard a nonland card, put a +1/+1 counter on target Goblin you control.\nWhenever you discard a land card, create a tapped Treasure token.",
+  "keywords": [
+    "Flying"
+  ]
+}
