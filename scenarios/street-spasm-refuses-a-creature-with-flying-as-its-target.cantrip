@@ -1,0 +1,48 @@
+# Street Spasm's target is a creature without flying you don't control, so Bot2's Ornithopter (a flier) is refused, and Bot2's Memnite
+# (no flying) takes the spell.
+
+[Bot1 Deck]
+Mountain
+Forest
+Island
+Street Spasm
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Street Spasm.Cast(Bot2.Battlefield.Ornithopter; X: 2)
+Bot1.Hand.Street Spasm.Cast(Bot2.Battlefield.Memnite; X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Stack.Count = 0

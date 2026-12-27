@@ -1,0 +1,54 @@
+# Overloaded Street Spasm costs {X}{X}{R}{R}: X is paid twice, so X = 2 is six mana (CR 107.3a, 601.2f). Bot1 floats five on turn 5,
+# {R}{R} among them, and that payment is refused and the cast taken back (CR 601.2h, 734.1). At X = 1, four mana, it is paid, and Bot2's
+# Memnite dies.
+
+[Bot1 Deck]
+Mountain
+Forest
+Island
+Mox Ruby
+Mox Pearl
+Street Spasm
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Street Spasm.Cast(Ability: Overload; X: 2)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Mana = {W}{U}{R}{R}{G}
+Bot1.Hand.Street Spasm.Cast(Ability: Overload; X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard = Street Spasm
