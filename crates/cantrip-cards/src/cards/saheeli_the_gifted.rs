@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{affinity, delayed, effects, tokens};
+use cantrip_mechanics::{affinity, copy, delayed, tokens};
 use cantrip_oracle as oracle;
 
 /// "The next spell you cast this turn": whichever spell that is.
@@ -23,14 +23,7 @@ fn copy_each_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
         .filter(|&id| g.chars(id).is(CardType::Artifact))
         .map(|id| (g.copiable_values(id), item.controller))
         .collect();
-    let made = g.create_token_copies_together(&copies)?;
-    instruction(g, |g| {
-        for &token in &made {
-            effects::gain_haste(g, item.object, token);
-        }
-    });
-    delayed::at_next_end_step_about(g, item, 0, &made);
-    Ok(())
+    copy::create_token_copies_with_haste_exiled_at_end_step(g, item, &copies, 0)
 }
 
 pub static CARD: CardDef = CardDef {

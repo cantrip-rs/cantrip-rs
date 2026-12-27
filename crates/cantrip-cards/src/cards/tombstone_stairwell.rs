@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::history::tokens_created_with;
 use cantrip_mechanics::{cumulative_upkeep, cumulative_upkeep::Payment, triggers};
 use cantrip_oracle as oracle;
 
@@ -50,8 +51,7 @@ fn an_end_step_or_this_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Optio
 fn destroy_its_tokens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let by = g.linked_to(&g.item_asker(item, item.controller));
     let creator = AbilityRef { card: g.card_id(&CARD), index: CREATES };
-    let tokens: Vec<ObjectId> = g.history().tokens_created_by(by, creator).filter(|id| g.state().battlefield().contains(id)).collect();
-    g.destroy_all_no_regen(&tokens);
+    g.destroy_all_no_regen(&tokens_created_with(&*g, by, creator));
     Ok(())
 }
 

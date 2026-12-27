@@ -467,7 +467,8 @@ pub const CREATURE_TYPE: u8 = CardType::Creature as u8;
 /// "Whenever a nontoken [artifact or creature] you control enters" (CR 603.6a): a permanent of card type `TYPE`
 /// (`ARTIFACT_TYPE`, `CREATURE_TYPE`) that is not a token, under the source's controller's control as it entered. It
 /// includes the source itself when that enters as such a permanent. The entering permanent is the event's subject.
-/// Weapons Manufacturing and Conquest Mission (artifacts) and Life Finds a Way (creatures with power 4 or greater) print it.
+/// Weapons Manufacturing and Conquest Mission (artifacts), and Flameshadow Conjuring, Life Finds a Way (with power 4 or greater),
+/// Minion Reflector and Molten Echoes (of the chosen type) (creatures) print it.
 pub fn nontoken_you_control_enters<const TYPE: u8>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. }
@@ -3989,6 +3990,20 @@ pub fn an_opponent_attacks_you(q: &dyn Query, me: &Asker, event: &Event) -> Opti
 }
 
 pub const AN_OPPONENT_ATTACKS_YOU: Trigger = when_asked(EventMask::ATTACKERS_DECLARED, an_opponent_attacks_you);
+
+/// "Whenever a nontoken creature enters" (CR 603.6a, 111.1): any player's creature that is no token. The ability is about the creature
+/// (`Fired::about`), for "that creature's controller" and "a copy of that creature". Dual Nature and Genesis Chamber print it; Bramble
+/// Sovereign ("another") and Faerie Artisans ("under an opponent's control") narrow it.
+pub fn a_nontoken_creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. }
+            if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Creature) && !q.obj(*new).token =>
+        {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
+}
 
 /// "Whenever a creature an opponent controls enters" (CR 603.6a): any creature, token or not, under the control of a player
 /// other than this ability's controller as it entered. The ability is about that player (`Fired::about`), for "deals 1 damage

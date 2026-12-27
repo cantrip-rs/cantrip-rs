@@ -532,6 +532,18 @@ pub fn destroy_enchanted_land(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     Ok(())
 }
 
+/// "When enchanted creature dies, return this card to its owner's hand" (CR 400.7f, 603.10a) as the effect of an ability about that
+/// creature (`triggers::ATTACHED_CREATURE_DIES_ABOUT_IT`): the Aura has already gone to the graveyard as a state-based action once
+/// the creature it enchanted died, so it is the card that became in that graveyard, found from the Aura as it was and the creature
+/// (the ability's subject) it left with. It returns only if it is still in that graveyard as the ability resolves: one that has left
+/// it since stays where it went. Angelic Destiny and Endless Evil print it.
+pub fn return_this_aura_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(creature) = item.subject else { return Ok(()) };
+    let this = g.found_aura_after_enchanted_left(item.object, creature);
+    g.return_to_hand(&this);
+    Ok(())
+}
+
 /// "Enchanted creature" / "equipped creature" as a rule of the source's own that is no ability of the creature (CR 113.1a,
 /// 301.5, 303.4): the `CardDef::untap_bans`, `cant_become_untapped`, `sacrifice_bans`, `face_up_bans`, `suspect_bans`,
 /// `attack_requirements` and `attacks_despite_defender` of an Aura or Equipment, true of exactly the permanent the source is attached to. It is no

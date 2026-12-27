@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::history::tokens_created_with;
 use cantrip_mechanics::{delayed, exile_chosen_from_hand, targets, triggers};
 use cantrip_oracle as oracle;
 
@@ -27,8 +28,7 @@ fn exile_the_tokens_at_next_end_step(g: &mut dyn Game, item: &StackItem) -> Resu
 /// of them, as are both tokens of a doubled creation; a copy of such a token is not (the 2018-06-08 rulings).
 fn exile_all_tokens_created_with_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creator = AbilityRef { card: g.card_id(&CARD), index: 0 };
-    let created: Vec<ObjectId> = g.history().tokens_created_by(g.linked(item), creator).filter(|&id| g.is_on_battlefield(id)).collect();
-    g.exile_all(&created);
+    g.exile_all(&tokens_created_with(&*g, g.linked(item), creator));
     Ok(())
 }
 
