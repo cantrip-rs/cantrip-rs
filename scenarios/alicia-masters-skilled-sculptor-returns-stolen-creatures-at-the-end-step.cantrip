@@ -1,0 +1,53 @@
+# Alicia Masters, Skilled Sculptor, "Sense the Good": "At the beginning of your end step, each player gains control of all creatures they own."
+# Turn 2 Bot2 casts Memnite. Turn 3 Bot1 casts Act of Treason on it (Bot1 gains control until end of turn), and Bot1 has also cast a noncreature
+# spell that turn. At Bot1's end step Alicia's trigger returns the Memnite to Bot2, its owner (CR 603.2). Bot2 keeps Memnite afterwards.
+
+[Bot1 Deck]
+Mountain x2
+Black Lotus x2
+Alicia Masters, Skilled Sculptor
+Act of Treason
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Alicia Masters, Skilled Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield = Island; Memnite
+Bot1.Battlefield.Memnite = (absent)
