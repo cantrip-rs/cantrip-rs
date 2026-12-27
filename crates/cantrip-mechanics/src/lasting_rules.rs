@@ -4,7 +4,8 @@ use cantrip_api::*;
 
 /// "Creatures" with no other word (CR 611.2c), asked as the rule is read: every creature, whoever controls it, and one that enters
 /// after the rule began too (Veiling Oddity's ruling). Veiling Oddity and Venser, the Sojourner ("creatures can't be blocked this
-/// turn") print it.
+/// turn"), Chaos, Demoralize and Aragorn, King of Gondor ("creatures can't block this turn"), Festival, Goblin Diplomats, Maximum
+/// Carnage, Chronomantic Escape, Summon: Yojimbo and Blinding Beam print it.
 pub fn every_creature(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature)
 }
@@ -19,7 +20,7 @@ pub fn creatures_without_flying(q: &dyn Query, _: &Asker, _: Target, id: ObjectI
 /// The card's first `lasting_rules` entry, about no one object or player, until the turn ends (CR 514.2, 611.2a): the whole
 /// effect of "creatures without flying can't block this turn", "creatures can't be blocked this turn" and the like, where the
 /// entry's own set says which creatures. Falter, Chaos, Veiling Oddity, Goblin Diplomats, Seismic Elemental, Ruthless Invasion, Awe
-/// for the Guilds and Dread Charge print one.
+/// for the Guilds, Dread Charge and Demoralize print one.
 pub fn lasting_rule_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_lasting_rule(item, 0, Target::None, Duration::EndOfTurn);
     Ok(())

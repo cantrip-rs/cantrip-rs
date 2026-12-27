@@ -21,12 +21,6 @@ fn hour_counters_on_this(q: &dyn Query, asker: &Asker) -> Option<u32> {
     Some(counters::on_this::<{ CounterKind::Hour as usize }>(q, asker))
 }
 
-/// "Whenever you discard a card, you lose 1 life." (CR 701.9a, 603.2): each card discarded is its own event.
-fn lose_one_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_life(item.controller, 1);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     enters: Some(effects::enters_with_counters::<{ CounterKind::Hour as usize }, 7>),
     abilities: &[
@@ -35,7 +29,7 @@ pub static CARD: CardDef = CardDef {
             draw_an_additional_card_and_remove_two_hours,
             "At the beginning of your draw step, draw an additional card and remove two hour counters from this enchantment.",
         ),
-        triggered(triggers::YOU_DISCARD, lose_one_life, "Whenever you discard a card, you lose 1 life."),
+        triggered(triggers::YOU_DISCARD, effects::you_lose_life::<1>, "Whenever you discard a card, you lose 1 life."),
     ],
     play_rules: &[PlayRule::MaximumHandSizeOf(controller_only, hour_counters_on_this)],
     ..oracle::MIDNIGHT_OIL

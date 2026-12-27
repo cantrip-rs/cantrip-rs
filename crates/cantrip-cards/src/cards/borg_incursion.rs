@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{tokens, choose_color};
+use cantrip_mechanics::{choose_color, effects, tokens};
 use cantrip_oracle as oracle;
 
 /// "Create two 1/1 colorless Borg artifact creature tokens, then artifact creatures you control gain protection from the
@@ -10,19 +10,7 @@ fn incursion(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &tokens::BORG, 2)?;
     g.end_sentence();
     let color = choose_color(g, item.controller, item.object)?;
-    let artifact_creatures: Vec<ObjectId> = g
-        .permanents_of(item.controller)
-        .into_iter()
-        .filter(|&id| {
-            let chars = g.chars(id);
-            chars.is(CardType::Artifact) && chars.is(CardType::Creature)
-        })
-        .collect();
-    instruction(g, |g| {
-        for id in artifact_creatures {
-            g.add_effect(item.object, id, EffectKind::Protection(ColorSet::of(color)), Duration::EndOfTurn);
-        }
-    });
+    effects::creatures_you_control_where_gain_protection(g, item, ColorSet::of(color), |g, id| g.chars(id).is(CardType::Artifact));
     Ok(())
 }
 

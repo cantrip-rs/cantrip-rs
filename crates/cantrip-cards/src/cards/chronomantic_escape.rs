@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::suspend;
+use cantrip_mechanics::{lasting_rules, suspend};
 use cantrip_oracle as oracle;
 
 /// \"Until your next turn, creatures can't attack you. Exile Chronomantic Escape with three time counters on it.\" The rule is
@@ -14,11 +14,6 @@ fn forbid_attacks(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// \"Creatures\": every creature, whoever controls it, as the rule is read (CR 611.2c).
-fn every_creature(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature)
-}
-
 pub static CARD: CardDef = CardDef {
     spell: spell(&[], forbid_attacks),
     abilities: &[suspend::ability(mana("{2}{W}"), "Suspend 3\u{2014}{2}{W}")],
@@ -26,7 +21,7 @@ pub static CARD: CardDef = CardDef {
     lasting_rules: &[LastingRule {
         text: "Until your next turn, creatures can't attack you.",
         rule: LastingRuleKind::CantAttackYou,
-        applies: every_creature,
+        applies: lasting_rules::every_creature,
     }],
     ..oracle::CHRONOMANTIC_ESCAPE
 };

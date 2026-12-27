@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects::ask_may;
-use cantrip_mechanics::{delayed, haste_until_end_of_turn, targets, triggers};
+use cantrip_mechanics::{delayed, effects, haste_until_end_of_turn, targets, triggers};
 use cantrip_oracle as oracle;
 
 const RETURN: Question = Question::new(
@@ -10,12 +10,6 @@ const RETURN: Question = Question::new(
     "Return it",
     "Leave it",
 );
-
-/// "At the beginning of your upkeep, you lose 1 life."
-fn lose_1_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_life(item.controller, 1);
-    Ok(())
-}
 
 /// "you may return target creature card from your graveyard to the battlefield. That creature gains haste until end of turn.
 /// Exile it at the beginning of the next end step." The target is chosen as the ability goes on the stack; the choice to
@@ -38,7 +32,7 @@ fn may_return_with_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(triggers::YOUR_UPKEEP, lose_1_life, "At the beginning of your upkeep, you lose 1 life."),
+        triggered(triggers::YOUR_UPKEEP, effects::you_lose_life::<1>, "At the beginning of your upkeep, you lose 1 life."),
         triggered(triggers::YOUR_UPKEEP, may_return_with_haste,
             "At the beginning of your upkeep, you may return target creature card from your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step.")
             .targets(&[targets::CREATURE_CARD_IN_YOUR_GRAVEYARD]),

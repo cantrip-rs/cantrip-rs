@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, triggers};
+use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Target creature that player controls without an odor counter on it" (CR 115.1, 122.1).
@@ -25,12 +25,6 @@ fn leave_an_odor(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "You lose 2 life" (CR 119.3): the creature's controller.
-fn lose_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_life(item.controller, 2);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -40,6 +34,6 @@ pub static CARD: CardDef = CardDef {
         )
         .targets(&[target(creature_that_does_not_smell).between(0, TargetSpec::EACH_OPPONENT).labelled("Creature {player} controls to put an odor counter on")]),
     ],
-    delayed: &[triggered(triggers::YOUR_UPKEEP, lose_two, "At the beginning of your upkeep, you lose 2 life.")],
+    delayed: &[triggered(triggers::YOUR_UPKEEP, effects::you_lose_life::<2>, "At the beginning of your upkeep, you lose 2 life.")],
     ..oracle::OLINDA_THE_OBLIVIOUS
 };

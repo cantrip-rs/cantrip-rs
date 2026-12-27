@@ -3,12 +3,6 @@ use cantrip_mechanics::effects;
 use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
 
-/// "When this enchantment leaves the battlefield, you lose 10 life." (CR 608.2, 119.3).
-fn lose_10_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_life(item.controller, 10);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -18,7 +12,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             triggers::THIS_LEAVES,
-            lose_10_life,
+            effects::you_lose_life::<10>,
             "When this enchantment leaves the battlefield, you lose 10 life.",
         ),
     ],

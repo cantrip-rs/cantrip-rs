@@ -204,6 +204,16 @@ pub fn add_chosen_and_hurt<const DAMAGE: u32>(g: &mut dyn Game, asker: &Asker, c
     Ok(())
 }
 
+/// "Add [mana]. This land deals N damage to you" with no choice of mana (CR 605.1a, 605.3b): `N` mana of the kind `M` (`Mana::B as u8`),
+/// then the source deals `DAMAGE` damage to its controller, all at once. It is damage, so it can be prevented (CR 120.3a, 615.1). A
+/// mana ability's `add_by`: Elves of Deep Shadow, Cephalid Coliseum, Barbarian Ring, Cabal Pit, Centaur Garden and Nomad Stadium
+/// (one mana, 1 damage) and Ancient Tomb ({C}{C}, 2 damage).
+pub fn add_and_hurt<const M: u8, const N: u32, const DAMAGE: u32>(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::ALL[M as usize], N);
+    g.damage(asker.source, Target::Player(asker.controller), DAMAGE);
+    Ok(())
+}
+
 /// "{T}: Add {A} or {B}. This land doesn't untap during your next untap step." (CR 605.1a, 608.2c, 611.2a, 502.3): the chosen
 /// color, named as the ability is activated, is added, then, as a separate instruction (CR 608.2c), this land doesn't untap
 /// during its controller's next untap step (`Duration::DuringNextUntapStepOf`), if it is still on the battlefield. Tranquil
