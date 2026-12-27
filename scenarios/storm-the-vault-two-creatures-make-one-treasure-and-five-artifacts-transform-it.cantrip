@@ -1,0 +1,51 @@
+# Storm the Vault: "Whenever one or more creatures you control deal combat damage to a player, create a Treasure token." Two Memnites hit Bot2
+# together on turn 3 and make one Treasure. With that, Bot1 has four artifacts at its end step: no transform. On turn 5 the Memnites
+# make the fifth, and at that end step it becomes Vault of Catlacan, a legendary land.
+[Bot1 Deck]
+Gleemox
+Black Lotus
+Memnite
+Memnite
+Storm the Vault
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Storm the Vault.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield = Storm the Vault; Gleemox; Memnite; Memnite; Treasure Token
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Storm the Vault.Types = Enchantment
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Memnite > Bot2)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Vault of Catlacan.Types = Land
+? Bot1.Battlefield.Vault of Catlacan.Transformed = true
+
+[Expect]
+Turn = 6
+Bot2.Life = 16
+Bot1.Battlefield.Vault of Catlacan.Supertypes = Legendary
+Bot1.Battlefield = Vault of Catlacan; Gleemox; Memnite; Memnite; Treasure Token; Treasure Token
