@@ -976,8 +976,8 @@ pub fn grant_flashback(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 
 /// "Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana
 /// cost" (CR 702.34a): `grant_flashback` for every such card in its controller's graveyard as this resolves. It changes what those
-/// cards have, so the set is fixed now: a card put there later this turn does not gain it (CR 611.2c). Past in Flames and Will of
-/// the Jeskai print it.
+/// cards have, so the set is fixed now: a card put there later this turn does not gain it (CR 611.2c). Backdraft Hellkite,
+/// Past in Flames and Will of the Jeskai print it.
 pub fn grant_flashback_to_each_instant_and_sorcery_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let cards: Vec<ObjectId> = g
