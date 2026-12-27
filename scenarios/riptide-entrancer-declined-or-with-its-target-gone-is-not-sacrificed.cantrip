@@ -1,0 +1,48 @@
+# Bot1 declines at first: Riptide Entrancer stays, and so does Memnite. Two turns later Memnite is sacrificed to Viscera
+# Seer in response: the ability doesn't resolve (CR 608.2b), and Riptide Entrancer isn't sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Riptide Entrancer
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Viscera Seer
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Riptide Entrancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Viscera Seer.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Riptide Entrancer > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Riptide Entrancer.Tapped = true
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Riptide Entrancer > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Viscera Seer.Activate(Sacrifice: Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Riptide Entrancer.Power = 1
+Bot2.Battlefield.Viscera Seer.Power = 1
