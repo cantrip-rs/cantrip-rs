@@ -1,0 +1,66 @@
+# Bond of Passion: "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.
+# Bond of Passion deals 2 damage to any other target." (CR 613.1b, 611.2a, 702.10, 120.3). Bot2's Llanowar Elves is tapped for mana on
+# turn 4, so the untap is visible. On turn 11 Bot1 pays {4}{R}{R} with six Mountains (CR 601.2h), takes the Elves, and deals 2 to Bot2.
+# The Elves returns to Bot2 at the cleanup step of turn 11 (CR 514.2).
+# The Elves is refused as the second target: it says "any other target" (CR 115.1).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Bond of Passion
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bond of Passion.Cast()
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+[T12 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Bond of Passion
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Forest; Llanowar Elves
+Bot2.Life = 18
+Bot1.Life = 20

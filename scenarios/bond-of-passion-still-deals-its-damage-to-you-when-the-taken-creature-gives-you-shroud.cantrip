@@ -1,0 +1,43 @@
+# Bond of Passion: "Bond of Passion deals 2 damage to any other target." Bot1 takes Bot2's True Believer ("You have shroud") and names
+# itself as the other target. Bot1 has shroud by the time the damage is dealt, but targets are judged once, as the spell starts to
+# resolve (CR 608.2b), so Bot1 is dealt 2.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Emerald
+Bond of Passion
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+True Believer
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.True Believer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bond of Passion.Cast()
+Bot1.Target(Bot2.Battlefield.True Believer)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.True Believer.Keywords = Haste

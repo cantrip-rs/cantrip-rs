@@ -1,0 +1,41 @@
+# Bond of Passion costs {4}{R}{R} (CR 601.2f). On turn 9 Bot1 has five Mountains, one short of the six it needs, so the cast is refused
+# (CR 601.2h) and nothing changes: Bot2 keeps the Llanowar Elves and stays at 20 life. The Bond stays in Bot1's hand.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Bond of Passion
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Bond of Passion.Cast(Mana: short)
+
+[Expect]
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 20
