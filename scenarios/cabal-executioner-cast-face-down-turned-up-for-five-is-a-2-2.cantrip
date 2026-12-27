@@ -1,0 +1,43 @@
+# Cabal Executioner (Morph {3}{B}{B}, CR 702.37a): Black Lotus pays {3} face down on turn 1. On turn 3 with a second Swamp and Lotus
+# the mana is five, and before the second Swamp is played it is one short (refused, CR 702.37e). Turned up it is a 2/2 Human Cleric.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cabal Executioner
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Executioner.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cabal Executioner.Power = 2
+Bot1.Battlefield.Cabal Executioner.Toughness = 2
