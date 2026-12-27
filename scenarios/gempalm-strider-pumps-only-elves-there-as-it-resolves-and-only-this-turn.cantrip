@@ -1,0 +1,48 @@
+# Gempalm Strider's trigger pumps the Elf creatures on the battlefield as it resolves (CR 611.2c): Bot1's first Llanowar Elves is
+# 3/3; Memnite, no Elf, and the Llanowar Elves cast afterwards stay 1/1. On turn 4 the first Elves is 1/1 again.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Black Lotus
+Mox Emerald
+Mox Ruby
+Gempalm Strider
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gempalm Strider.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves#1.Power = 3
+? Bot1.Battlefield.Llanowar Elves#1.Toughness = 3
+? Bot1.Battlefield.Llanowar Elves#2.Power = 1
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves#1.Power = 1
+Bot1.Battlefield.Llanowar Elves#1.Toughness = 1
