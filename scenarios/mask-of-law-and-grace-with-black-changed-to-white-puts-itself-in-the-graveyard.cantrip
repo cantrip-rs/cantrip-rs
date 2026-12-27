@@ -1,0 +1,37 @@
+# Mask of Law and Grace is a white Aura. Bot1's Sleight of Mind changes black to white in its text (CR 612.2), so the enchanted
+# Ornithopter has protection from white and from red, and the Mask is put into its owner's graveyard (CR 702.16c, 704.5m; ruling
+# 2004-10-04).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Mask of Law and Grace
+Sleight of Mind
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mask of Law and Grace.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mask of Law and Grace.AttachedTo = Ornithopter
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Mask of Law and Grace)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(White)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = (absent)
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Mask of Law and Grace; Sleight of Mind

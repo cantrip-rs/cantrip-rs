@@ -1,0 +1,53 @@
+# Mask of Law and Grace ({W} Aura): "Enchanted creature has protection from black and from red." (CR 702.16a, 303.4a). Turn 1: a 0/2
+# Ornithopter. Turn 3: a Plains pays {W} for the Aura on the Ornithopter. Turn 4 (Bot2's turn): Bot2's black Disfigure (Swamp untapped) and
+# red Lightning Bolt (Mountain untapped) are both refused as targets of the Ornithopter.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Mask of Law and Grace
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Mountain
+Disfigure
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mask of Law and Grace.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Black; Red
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Ornithopter)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Ornithopter.Damage = 0
