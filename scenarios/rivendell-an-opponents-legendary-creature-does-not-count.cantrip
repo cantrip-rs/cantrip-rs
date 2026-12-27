@@ -1,0 +1,31 @@
+# "Unless you control" and "only if you control": Bot2's Isamaru is a legendary creature, but Bot1 controls none. The Rivendell played on
+# turn 3 enters tapped, and the one untapped on turn 5 can make {U} but its scry can't be activated. Bot1's Memnite is not legendary.
+[Bot1 Deck]
+Memnite
+Rivendell
+Mox Sapphire
+Mox Pearl
+Island x16
+
+[Bot2 Deck]
+Plains
+Isamaru, Hound of Konda
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Rivendell.Play
+? Bot1.Battlefield.Rivendell.Tapped = true
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Rivendell.Activate(Ability: Scry 2)
+Bot1.Battlefield.Rivendell.Activate(Ability: Add {U})
+
+[Expect]
+Bot1.Mana = {U}
