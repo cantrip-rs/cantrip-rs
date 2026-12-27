@@ -1,0 +1,63 @@
+# It That Betrays in a game of three: Innocent Blood makes each player sacrifice a creature. The ability triggers once for each
+# opponent's nontoken permanent (CR 603.2c), so Bot1 gets Bot2's Memnite and Bot3's Ornithopter; White Knight, which Bot1
+# sacrificed, stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+It That Betrays
+White Knight
+Innocent Blood
+Opt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot3.Choose(Ornithopter)
+Bot1.Hand.It That Betrays.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.White Knight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Innocent Blood.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(White Knight)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.White Knight = (absent)
+Bot2.Graveyard.Count = 0
+Bot3.Graveyard.Count = 0

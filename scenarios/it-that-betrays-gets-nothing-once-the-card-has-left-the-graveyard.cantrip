@@ -1,0 +1,48 @@
+# It That Betrays puts "that card" onto the battlefield only while it is where the sacrifice put it (CR 400.7). Bot2 sacrifices
+# Black Lotus and, with the trigger on the stack, exiles its own graveyard with Tormod's Crypt. The Crypt was sacrificed too, and
+# its trigger resolves before the Crypt's ability, so Bot1 gets the Crypt; the Lotus is exiled and stays there.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+It That Betrays
+Island x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Tormod's Crypt)
+Bot1.Hand.It That Betrays.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Black Lotus
+Bot1.Battlefield = Omniscience; It That Betrays; Tormod's Crypt
+Bot2.Graveyard.Count = 0

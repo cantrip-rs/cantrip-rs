@@ -1,0 +1,103 @@
+# It That Betrays: "Whenever an opponent sacrifices a nontoken permanent, put that card onto the battlefield under your control." Bot1
+# casts it on turn 7 for exactly {12}: Black Lotus's three, four Moxen, Eldrazi Temple's two, and three Islands (one drawn each on
+# turns 3, 5, 7). With eleven mana the cast is refused (CR 601.2f). On turn 9 it attacks; annihilator 2 makes Bot2 sacrifice its
+# Forest and its Memnite. Each sacrifice is a nontoken permanent of an opponent, so each card comes to Bot1 untapped. Bot2 takes 11.
+
+[Bot1 Deck]
+Eldrazi Temple
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+It That Betrays
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.It That Betrays.Cast(Mana: short)
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.It That Betrays.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.It That Betrays.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.It That Betrays.Power = 11
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(It That Betrays > Bot2)
+Bot2.Choose(Forest; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 9
+Bot2.Battlefield.Forest = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.It That Betrays.Power = 11
+Bot1.Battlefield.It That Betrays.Toughness = 11
