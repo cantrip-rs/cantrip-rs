@@ -1,0 +1,63 @@
+# Codsworth, Handy Helper: "Commanders you control have ward {2}. {T}: Add {W}{W}. Spend this mana only to cast Aura and/or
+# Equipment spells. {T}: Attach target Aura or Equipment you control to target creature you control. Activate only as a
+# sorcery." Turn 2: Bot2 bolts Isamaru, Bot1's commander: ward triggers, and Bot2 does not pay. Turn 3: Codsworth's mana
+# casts Bonesplitter (not the Savannah Lions), and the {W} left may not equip it (ruling 2024-03-08). Turn 5: not in the upkeep, only
+# in the main phase, it attaches Bonesplitter to Isamaru, a 2/2 made 4/2.
+
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Codsworth, Handy Helper
+Bonesplitter
+Savannah Lions
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Codsworth, Handy Helper.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Codsworth, Handy Helper.Activate(Ability: Add)
+? Bot1.Mana = {W}{W} (AuraOrEquipmentSpells)
+! Bot1.Hand.Savannah Lions.Cast(Mana: short)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W} (AuraOrEquipmentSpells)
+! Bot1.Battlefield.Bonesplitter.Activate(Isamaru, Hound of Konda; Mana: short)
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Codsworth, Handy Helper.Activate(Ability: Attach)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Codsworth, Handy Helper.Activate(Ability: Attach)
+Bot1.Target(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot1.Battlefield.Codsworth, Handy Helper.Tapped = true

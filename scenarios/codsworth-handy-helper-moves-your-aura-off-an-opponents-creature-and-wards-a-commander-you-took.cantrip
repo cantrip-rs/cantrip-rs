@@ -1,0 +1,87 @@
+# Codsworth, Handy Helper: its mana casts an Aura too, and its last ability moves an Aura you control wherever it is (ruling
+# 2024-03-08), an opponent's Equipment being no target. "Commanders you control" (CR 903.3d) is whoever owns them: Bot2's Isamaru has
+# no ward from Bot1's Codsworth while Bot2 controls it (turns 3 and 5, Bot1's spells trigger nothing), and has it once Bot1 takes it
+# with Act of Treason. Codsworth itself, no commander, has none (turn 6).
+
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot1 Deck]
+Black Lotus
+Codsworth, Handy Helper
+Holy Strength
+Act of Treason
+Mountain
+Mox Ruby
+Mox Jet
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Bonesplitter
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Codsworth, Handy Helper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Codsworth, Handy Helper.Activate(Ability: Add)
+Bot1.Hand.Holy Strength.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Codsworth, Handy Helper.Activate(Ability: Attach)
+! Bot1.Target(Bonesplitter)
+Bot1.Target(Holy Strength)
+Bot1.Target(Codsworth, Handy Helper)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Holy Strength.AttachedTo = Codsworth, Handy Helper
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Codsworth, Handy Helper)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Codsworth, Handy Helper.Toughness = 5
+Bot1.Battlefield.Codsworth, Handy Helper.Damage = 3
