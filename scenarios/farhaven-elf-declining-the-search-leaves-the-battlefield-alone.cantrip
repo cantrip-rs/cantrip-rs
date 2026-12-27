@@ -1,0 +1,26 @@
+# Farhaven Elf: Bot1 declines the "may" search, so nothing enters the battlefield and the library is not shuffled (CR 701.23).
+
+[Bot1 Deck]
+Black Lotus
+Farhaven Elf
+Plains x5
+Forest
+Tropical Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Farhaven Elf.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Farhaven Elf
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot1.Library.Count = 13
+Bot1.Shuffles = 0

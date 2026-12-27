@@ -1,0 +1,32 @@
+# Farhaven Elf, {2}{G} creature: "When this creature enters, you may search your library for a basic land card, put it onto the
+# battlefield tapped, then shuffle." (CR 603.6a, 701.23). Paid with Black Lotus (three green). Bot1 accepts; the Tropical Island is
+# refused, and the Forest enters tapped.
+
+[Bot1 Deck]
+Black Lotus
+Farhaven Elf
+Plains x5
+Forest
+Tropical Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Farhaven Elf.Cast
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Tropical Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Farhaven Elf; Forest
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
