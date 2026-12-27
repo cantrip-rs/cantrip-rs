@@ -1201,6 +1201,16 @@ pub fn plus_one_counter_on_each_creature_you_control(g: &mut dyn Game, item: &St
     counter_on_each_creature_you_control::<{ CounterKind::PlusOne as usize }>(g, item)
 }
 
+/// "Put a +1/+1 counter on each colorless creature you control" as a spell's or ability's whole effect (CR 105.2c, 122.1, 608.2): on the
+/// creatures its controller controls as it resolves that have no color then, a devoid or a face-down one among them (CR 708.2), all at
+/// once (CR 101.4). Titans' Vanguard and Vannifar, Evolved Enigma (a mode) print it.
+pub fn plus_one_counter_on_each_colorless_creature_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures: Vec<ObjectId> =
+        g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && g.chars(id).colors.is_empty()).collect();
+    counters_on_each(g, &creatures, CounterKind::PlusOne, 1);
+    Ok(())
+}
+
 /// "Put a [kind] counter on each creature you control" as a spell's or ability's whole effect, `KIND` a `CounterKind` as `usize`
 /// (CR 122.1, 608.2): on the creatures its controller controls as it resolves, all at once (`counters_on_creatures_you_control`).
 /// Illicit Masquerade (impostor) and Vraska Joins Up (deathtouch) print it, and `plus_one_counter_on_each_creature_you_control` is

@@ -13,21 +13,9 @@ fn cloak_a_card_from_your_hand(g: &mut dyn Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
-/// "Put a +1/+1 counter on each colorless creature you control" (CR 122.1, 608.2): the creatures it controls as the mode resolves, judged
-/// by the colors they have then - a face-down permanent has none (CR 708.2) - all at once (CR 101.4).
-fn counter_on_each_colorless_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let colorless: Vec<ObjectId> = g
-        .permanents_of(item.controller)
-        .into_iter()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && g.chars(id).colors.is_empty())
-        .collect();
-    effects::counters_on_each(g, &colorless, CounterKind::PlusOne, 1);
-    Ok(())
-}
-
 static MODAL: ModalDef = modes(&[
     mode(cloak_a_card_from_your_hand, "Cloak a card from your hand."),
-    mode(counter_on_each_colorless_creature, "Put a +1/+1 counter on each colorless creature you control."),
+    mode(effects::plus_one_counter_on_each_colorless_creature_you_control, "Put a +1/+1 counter on each colorless creature you control."),
 ]);
 
 pub static CARD: CardDef = CardDef {
