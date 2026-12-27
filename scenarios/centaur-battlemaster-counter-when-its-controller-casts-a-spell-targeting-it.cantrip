@@ -1,0 +1,45 @@
+# Centaur Battlemaster (CR 603.2, 601.2c): cast on turn 1 for 5 mana; on turn 3 Bot1 casts Giant Growth (+3/+3) at it. Three counters first: 3 + 3 + 3 = 9 power and toughness.
+
+[Bot1 Deck]
+Centaur Battlemaster
+Giant Growth
+Mox Emerald
+Black Lotus
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Centaur Battlemaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Centaur Battlemaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Centaur Battlemaster.Power = 9
+Bot1.Battlefield.Centaur Battlemaster.Toughness = 9

@@ -1,0 +1,8 @@
+{
+  "name": "Centaur Battlemaster",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Centaur Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, put three +1/+1 counters on this creature."
+}
