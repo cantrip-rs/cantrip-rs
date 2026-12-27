@@ -1,0 +1,55 @@
+# Battlefield Scrounger's cost puts three cards on the bottom of the library at once, and their owner arranges them in any order
+# (CR 401.4). With exactly seven cards in Bot1's graveyard, Bot1 pays with Tormod's Crypt, a Black Lotus and Lotus Petal and arranges
+# them Petal, Crypt, Lotus under the one Forest left in the library.
+
+[Bot1 Deck]
+Battlefield Scrounger
+Black Lotus x4
+Lotus Petal
+Tormod's Crypt
+Black Lotus
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Battlefield Scrounger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+! Bot1.Battlefield.Battlefield Scrounger.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Battlefield Scrounger.Activate
+Bot1.Choose(Tormod's Crypt; Black Lotus; Lotus Petal)
+Bot1.Arrange(Lotus Petal; Tormod's Crypt; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Library = Forest; Lotus Petal; Tormod's Crypt; Black Lotus
+Bot1.Graveyard = Black Lotus; Black Lotus; Black Lotus; Black Lotus
+Bot1.Battlefield.Battlefield Scrounger.Power = 6
