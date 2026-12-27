@@ -1,0 +1,35 @@
+# Clowning Around with Xenosquirrels: a natural 3 with two Robots is decreased to 2 for a +1/+1 counter, and the result, not
+# the natural roll, is compared (CR 706.2, the ruling), so a third Clown Robot is made.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Xenosquirrels
+Clowning Around
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Clowning Around.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(to make it 2)
+
+[Expect]
+Bot1.Battlefield = Clown Robot Token; Clown Robot Token; Clown Robot Token; Xenosquirrels

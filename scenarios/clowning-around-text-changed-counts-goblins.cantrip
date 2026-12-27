@@ -1,0 +1,38 @@
+# Clowning Around with "Robot" changed to "Goblin" by Artificial Evolution (CR 612.1): the two new tokens are Clown
+# Goblins and the Goblins are what is counted, two, so a roll of 2 makes a third.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Clowning Around
+Artificial Evolution
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Clowning Around.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Clowning Around)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Robot)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Clown Goblin Token#3.Power = 1

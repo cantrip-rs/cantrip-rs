@@ -1,0 +1,6 @@
+{
+  "name": "Clowning Around",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create two 1/1 white Clown Robot artifact creature tokens, then roll a six-sided die. If the result is equal to or less than the number of Robots you control, create a 1/1 white Clown Robot artifact creature token."
+}

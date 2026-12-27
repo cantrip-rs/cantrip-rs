@@ -1,0 +1,51 @@
+# Clowning Around three times: the first rolls a 3 with two Robots, the new Clown Robots, so no more; the second rolls a 5 with
+# four Robots, one too high; the third rolls a 6 with six, equal, and makes the seventh (CR 706.2, 111.1).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Clowning Around
+Clowning Around
+Clowning Around
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3
+5
+6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Clowning Around.Cast
+? Bot1.Mana = {W}{W}{W}{W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+Bot1.Hand.Clowning Around.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Clowning Around.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Clown Robot Token#7.Power = 1
+Bot1.Battlefield.Clown Robot Token#7.Colors = White
