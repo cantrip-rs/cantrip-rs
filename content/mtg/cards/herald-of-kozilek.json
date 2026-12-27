@@ -1,0 +1,8 @@
+{
+  "name": "Herald of Kozilek",
+  "manaCost": "{1}{U}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Devoid (This card has no color.)\nColorless spells you cast cost {1} less to cast."
+}

@@ -1,0 +1,52 @@
+# Herald of Kozilek (devoid, {1}{U}{R}, 2/4): "Colorless spells you cast cost {1} less to cast." Herald enters on turn 1 with
+# Mox Sapphire (U), Mox Ruby (R) and a Plains. On turn 3 Swarm Surge (devoid, colorless, {2}{B}) costs {1}{B}: a Swamp and the Plains
+# pay it, and it resolves. The Surge pumps Herald to 4/4, and Herald (colorless) gains first strike. Bot2 is only a passive opponent.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Herald of Kozilek
+Swarm Surge
+Plains
+Swamp
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Herald of Kozilek.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Swarm Surge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of Kozilek.Power = 4
+? Bot1.Battlefield.Herald of Kozilek.Keywords = FirstStrike
+? Bot1.Graveyard = Swarm Surge
+
+[Expect]
+Bot1.Battlefield.Herald of Kozilek.Power = 4
+Bot1.Battlefield.Herald of Kozilek.Keywords = FirstStrike
+Bot1.Graveyard = Swarm Surge
+Bot2.Life = 20
