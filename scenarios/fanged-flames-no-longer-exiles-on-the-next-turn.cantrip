@@ -1,0 +1,38 @@
+# "Would die this turn" ends with the turn (CR 514.2): Bot2's Shield Sphere (0/6) survives Fanged Flames on turn 3, and Murder on turn 4
+# puts it into the graveyard, not into exile.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Fanged Flames
+Black Lotus
+Murder
+Mountain x20
+
+[Bot2 Deck]
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanged Flames.Cast(Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shield Sphere.Damage = 4
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Shield Sphere.Damage = 0
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+? Turn = 4
+? Exile.Count = 0
+? Bot2.Graveyard = Shield Sphere

@@ -1,0 +1,30 @@
+# "Target creature or planeswalker", and the same card is exiled instead of dying: 4 damage takes Bot2's Liliana of the Veil (loyalty 3)
+# to no loyalty, and she is exiled (CR 120.3c, 704.5i, 614.1a).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Fanged Flames
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanged Flames.Cast(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+? Exile = Liliana of the Veil
+? Bot2.Graveyard = Black Lotus
