@@ -1,0 +1,26 @@
+# Sculpted Perfection's enters trigger incubates 2: Bot1 pays {2}{W}{B} with Black Lotus (White, three mana) and a Swamp, then the
+# Incubator Token that the trigger makes carries two +1/+1 counters and is still a noncreature artifact (no Power check).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Sculpted Perfection
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sculpted Perfection.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Sculpted Perfection = (absent)

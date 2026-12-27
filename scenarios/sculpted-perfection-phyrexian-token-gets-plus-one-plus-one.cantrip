@@ -1,0 +1,36 @@
+# Sculpted Perfection's Incubator Token has two +1/+1 counters; on turn 3 Swamp and Plains pay the {2} to transform it into a 0/0
+# Phyrexian artifact creature (CR 701.53b), 2/2 with the counters, and "Phyrexians you control get +1/+1" makes it 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Plains
+Sculpted Perfection
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sculpted Perfection.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Token.Power = 3
+Bot1.Battlefield.Phyrexian Token.Toughness = 3
+Bot1.Battlefield.Phyrexian Token.Subtypes = Phyrexian
+Bot1.Battlefield.Phyrexian Token.Counters.PlusOnePlusOne = 2
