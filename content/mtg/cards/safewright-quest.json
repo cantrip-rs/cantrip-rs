@@ -1,0 +1,6 @@
+{
+  "name": "Safewright Quest",
+  "manaCost": "{G/W}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a Forest or Plains card, reveal it, put it into your hand, then shuffle."
+}
