@@ -1,0 +1,30 @@
+# Essence of Orthodoxy's trigger on itself: "Whenever this creature or another Phyrexian you control enters, incubate 2." Bot1 pays {3}{W}{W}
+# on turn 1 with Mox Pearl, a Plains and Black Lotus (White, three mana); the Essence is a 3/3 and its Incubator has two counters.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Essence of Orthodoxy
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Essence of Orthodoxy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Essence of Orthodoxy.Power = 3
+Bot1.Battlefield.Essence of Orthodoxy.Toughness = 3
