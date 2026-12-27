@@ -1,0 +1,52 @@
+# Countervailing Winds ({2}{U}, instant): counter target spell unless its controller pays {1} for each card in Bot1's graveyard. Bot1 first
+# cycles Flame Blitz (one card in its graveyard), then counters Bot2's Memnite on turn 4 with Mox Sapphire, Mox Ruby and Mox Pearl. Bot2 has
+# no mana (its deck is Memnites and Mountains and it plays no land), so it cannot pay {1} and the Memnite is countered.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Flame Blitz
+Countervailing Winds
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flame Blitz.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Countervailing Winds.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot2.PayCost(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Memnite; Mountain
+? Bot1.Graveyard = Countervailing Winds; Flame Blitz
+
+[Expect]
+Bot2.Graveyard = Memnite; Mountain
+Bot1.Graveyard = Countervailing Winds; Flame Blitz

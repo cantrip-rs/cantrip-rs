@@ -1,0 +1,29 @@
+# Countervailing Winds' cycling ({2}, discard: draw a card) is refused with one mana available (Mox Sapphire) and paid in full with two (Mox Sapphire
+# and Mox Pearl). The card is in the graveyard afterward.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Countervailing Winds
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Countervailing Winds.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Countervailing Winds.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Countervailing Winds
