@@ -1,0 +1,46 @@
+# Artificial Evolution (CR 612.2) turns "Pirate" into "Goblin" in Coercive Recruiter's text: Raging Goblin entering
+# triggers it, and the creature taken becomes a Goblin in addition to its other types.
+
+[Bot1 Deck]
+Black Lotus x2
+Coercive Recruiter
+Mox Sapphire
+Artificial Evolution
+Raging Goblin
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Coercive Recruiter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Coercive Recruiter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pirate)
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin
+Bot1.Battlefield.Memnite.Keywords = Haste
