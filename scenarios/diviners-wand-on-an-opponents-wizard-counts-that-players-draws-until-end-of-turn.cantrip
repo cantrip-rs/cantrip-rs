@@ -1,0 +1,50 @@
+# Any player's Wizard gets the offer, and the ability is the creature's: "whenever you draw a card" is then its controller's
+# draw. Bot1 attaches Diviner's Wand to Bot2's Fugitive Wizard (1/1). Bot1's draw on turn 3 does nothing, Bot2's on turn 4 makes
+# it 2/2 with flying, and that ends with the turn (CR 514.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Diviner's Wand
+Plains x16
+
+[Bot2 Deck]
+Mox Sapphire
+Fugitive Wizard
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Diviner's Wand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Diviner's Wand.AttachedTo = Fugitive Wizard
+[T3 Bot1.Main1]
+? Stack.Count = 0
+? Bot2.Battlefield.Fugitive Wizard.Power = 1
+? Bot2.Battlefield.Fugitive Wizard.Keywords = (absent)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Fugitive Wizard.Power = 2
+? Bot2.Battlefield.Fugitive Wizard.Toughness = 2
+? Bot2.Battlefield.Fugitive Wizard.Keywords = Flying
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Fugitive Wizard.Power = 1
+Bot2.Battlefield.Fugitive Wizard.Toughness = 1
+Bot2.Battlefield.Fugitive Wizard.Keywords = (absent)

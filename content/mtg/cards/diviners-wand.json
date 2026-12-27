@@ -1,0 +1,6 @@
+{
+  "name": "Diviner's Wand",
+  "manaCost": "{3}",
+  "type": "Kindred Artifact — Wizard Equipment",
+  "oracleText": "Equipped creature has \"Whenever you draw a card, this creature gets +1/+1 and gains flying until end of turn\" and \"{4}: Draw a card.\"\nWhenever a Wizard creature enters, you may attach this Equipment to it.\nEquip {3}"
+}
