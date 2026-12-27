@@ -1,0 +1,33 @@
+# Devour Intellect: Bot1 has {B} from a Treasure and {B} from a Mox Jet in its pool and pays with the Mox's (CR 601.2h).
+# The Treasure's {B} is left over, so none of it was spent on the spell, and Bot2 chooses the card.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Strike It Rich
+Devour Intellect
+Mountain x20
+
+[Bot2 Deck]
+Counterspell
+Fork
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devour Intellect.Cast(Bot2; Spend: B NonTreasure)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Fork)
+? Bot1.Mana = {B}
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Graveyard = Fork
+Bot2.Hand.Count = 6

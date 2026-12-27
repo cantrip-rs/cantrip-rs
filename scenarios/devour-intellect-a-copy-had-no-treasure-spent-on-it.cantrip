@@ -1,0 +1,51 @@
+# Devour Intellect paid with a Treasure and copied by Fork. The copy was not cast, so no mana was spent on it (CR
+# 707.10): Bot2 discards a card of their choice to it. The original then lets Bot1 choose. In a three-player game the
+# target is one opponent; Bot1 is no target.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Strike It Rich
+Devour Intellect
+Fork
+Mountain x20
+
+[Bot2 Deck]
+Counterspell
+Fork
+Island x20
+
+[Bot3 Deck]
+Counterspell
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+! Bot1.Hand.Devour Intellect.Cast(Bot1)
+Bot1.Hand.Devour Intellect.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fork.Cast(Stack.Devour Intellect)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Fork)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Graveyard = Fork; Island
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 7

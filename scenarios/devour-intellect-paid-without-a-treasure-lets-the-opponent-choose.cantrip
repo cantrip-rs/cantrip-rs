@@ -1,0 +1,37 @@
+# Devour Intellect paid from a Mox Jet while a Treasure stays on the battlefield: Bot2 discards a card of their own
+# choice, here a land. {B} needs black mana.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Strike It Rich
+Devour Intellect
+Mountain x20
+
+[Bot2 Deck]
+Counterspell
+Fork
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Devour Intellect.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devour Intellect.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Graveyard = Island
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
