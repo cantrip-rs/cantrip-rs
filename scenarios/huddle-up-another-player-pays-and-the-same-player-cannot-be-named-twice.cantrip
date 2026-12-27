@@ -1,0 +1,39 @@
+# Huddle Up, {2}{U}: "Two target players each draw a card." The two targets are different players (CR 601.2c), so
+# naming Bot2 twice is refused. Bot2 pays {2} with Black Lotus through assist (CR 702.132a) and Bot1 pays {U} from Mox
+# Sapphire. Bot1 and Bot2 each draw one card.
+
+[Bot1 Deck]
+Mox Sapphire
+Huddle Up
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 9
+? Bot2.Library.Count = 8
+Bot1.Hand.Huddle Up.Cast
+! Bot1.Target(Bot2; Bot2)
+Bot1.Target(Bot1; Bot2)
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot2.PayCost(X: 2)
+Bot1.Pass
+? Bot2.Mana = {R}
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 8
+Bot2.Library.Count = 7
+Bot1.Graveyard = Huddle Up

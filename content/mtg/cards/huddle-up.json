@@ -1,0 +1,7 @@
+{
+  "name": "Huddle Up",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Assist (Another player can pay up to {2} of this spell's cost.)\nTwo target players each draw a card.",
+  "assist": true
+}
