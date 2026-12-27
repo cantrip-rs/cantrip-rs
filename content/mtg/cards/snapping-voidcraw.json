@@ -1,0 +1,8 @@
+{
+  "name": "Snapping Voidcraw",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Eldrazi Turtle",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\n{T}: Add {C}{C}.\n{3}{C}, {T}: Draw a card."
+}
