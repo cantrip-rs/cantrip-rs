@@ -1,0 +1,6 @@
+{
+  "name": "Goggles of Night",
+  "manaCost": "{1}{U}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Whenever equipped creature deals combat damage to a player, scry 1, then draw a card. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+}
