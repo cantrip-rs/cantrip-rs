@@ -1,0 +1,43 @@
+# Consulate Turret: "{T}, Pay {E}{E}{E}" is the cost (CR 602.2, 107.14). The energy ability on turns 5 and 7 leaves two counters. On turn 9
+# the Turret is untapped, but it is one counter short, so the damage ability is refused and Bot2 stays on 20 life.
+
+[Bot1 Deck]
+Consulate Turret
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Consulate Turret.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Consulate Turret.Activate(Ability: #2; Bot2; Cost: short)
+? Bot1.Energy = 2
+? Bot2.Life = 20
+? Bot1.Battlefield.Consulate Turret.Tapped = false
+
+[Expect]
+Turn = 9
+Bot1.Energy = 2
+Bot2.Life = 20
+Bot1.Battlefield.Consulate Turret.Tapped = false

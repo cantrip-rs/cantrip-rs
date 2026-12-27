@@ -1,0 +1,50 @@
+# Consulate Turret: "{T}, Pay {E}{E}{E}: This artifact deals 2 damage to target player or planeswalker." (CR 602.2, 107.14, 120.3).
+# The Turret taps for one counter on each of turns 5, 7 and 9, leaving three. On turn 11 it untaps and pays all three counters to
+# deal 2 damage to Bot2, which drops from 20 to 18 and leaves the counters at zero.
+
+[Bot1 Deck]
+Consulate Turret
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Consulate Turret.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T9 Bot1.Main1]
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T11 Bot1.Main1]
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #2; Bot2)
+? Bot1.Energy = 0
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Turn = 11
+Bot1.Energy = 0
+Bot2.Life = 18
+Bot1.Battlefield.Consulate Turret.Tapped = true
