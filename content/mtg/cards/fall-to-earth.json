@@ -1,0 +1,6 @@
+{
+  "name": "Fall to Earth",
+  "manaCost": "{4}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature. Each player gains 3 life.\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)"
+}
