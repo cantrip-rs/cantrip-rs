@@ -1,0 +1,39 @@
+# Its target may be a permanent its caster controls, and the card may be cast for as long as it stays in exile, here two
+# turns later (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Abstruse Appropriation
+Memnite
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Abstruse Appropriation.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T5 Bot1.Main1]
+? Exile = Memnite
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Pearl
+Exile.Count = 0

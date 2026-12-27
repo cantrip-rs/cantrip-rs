@@ -1,0 +1,57 @@
+# Abstruse Appropriation costs {2}{W}{B}: refused with four white mana, and {W} is left over; a land is no target. Bot1
+# then casts the exiled Grizzly Bears with {C}{C} for {1}{G}, which casts no other card of theirs: Lightning Bolt still
+# needs {R} (CR 609.4b, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Abstruse Appropriation
+Mana Crypt
+Lightning Bolt
+Swamp
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Mox Emerald
+Forest
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Abstruse Appropriation.Cast(Bot2.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Abstruse Appropriation.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Abstruse Appropriation.Cast(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+? Bot1.Graveyard.Abstruse Appropriation.Colors =
+[T3 Bot1.Main2]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Exile.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mana Crypt; Mox Jet; Mox Pearl
+Bot2.Battlefield = Forest; Mox Emerald; Mox Emerald
+Exile.Count = 0
