@@ -1,0 +1,62 @@
+# {R}{R}{R}, {T}: Memnite, tapped by Twiddle, comes under Bot1's control untapped and with haste, and attacks; it is
+# Bot2's again on the next turn. Two red and two other mana can't pay. Raging Goblin is no artifact.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Joven and Chandler
+Mox Sapphire
+Twiddle
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Joven and Chandler.Cast
+? Bot1.Mana =
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Joven and Chandler.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Battlefield.Joven and Chandler.Activate(Bot2.Battlefield.Raging Goblin)
+Bot1.Battlefield.Joven and Chandler.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Joven and Chandler.Power = 3
