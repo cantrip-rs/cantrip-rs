@@ -1,0 +1,43 @@
+# Three players: Bot1 targets Bot3, not itself, and Bot3 puts nothing onto the battlefield; Bot2 is not asked (CR
+# 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Wumpus Aberration
+Grizzly Bears
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wumpus Aberration.Cast
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield.Count = 0
+Bot3.Hand.Count = 7
+Bot1.Battlefield = Mox Emerald; Wumpus Aberration
