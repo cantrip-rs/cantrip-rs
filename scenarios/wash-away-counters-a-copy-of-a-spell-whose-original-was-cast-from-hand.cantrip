@@ -1,0 +1,40 @@
+# A copy of a spell isn't cast at all, so Wash Away, cast for its mana cost, can counter it, though the original was
+# cast from its owner's hand (CR 707.10; Wash Away's ruling). Bot2 casts Lightning Bolt from hand at Bot1 and copies
+# it with Fork. The original is refused; the copy, on top of it, is countered, and only the original deals its 3
+# damage.
+
+[Bot1 Deck]
+Gleemox
+Wash Away
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Lightning Bolt
+Fork
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Wash Away.Cast(Stack.Lightning Bolt#2)
+Bot1.Hand.Wash Away.Cast(Stack.Lightning Bolt#1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Wash Away
+Bot2.Graveyard = Lightning Bolt; Fork

@@ -1,0 +1,43 @@
+# Wash Away's cleave cost is {1}{U}{U}, and the cleaved spell is "Counter target spell" (CR 702.148a). With two red
+# mana and one blue Bot1 can't cleave it at Bot2's Memnite on turn 2; on turn 4, with two red and two blue, it
+# counters Bot2's Ornithopter, one red mana left over.
+
+[Bot1 Deck]
+Mox Ruby x2
+Mox Sapphire x2
+Wash Away
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+! Bot1.Hand.Wash Away.Cast(Ability: Cleave; Mana: short)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Wash Away.Cast(Stack.Ornithopter)
+Bot1.Hand.Wash Away.Cast(Ability: Cleave)
+Bot1.Target(Stack.Ornithopter)
+? Bot1.Mana = {R}
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Wash Away
