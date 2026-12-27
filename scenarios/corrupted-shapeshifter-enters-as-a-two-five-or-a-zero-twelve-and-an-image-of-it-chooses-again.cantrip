@@ -1,0 +1,54 @@
+# The other two choices are a 2/5 with vigilance and a 0/12 with defender. Phantasmal Image entering as a copy of the
+# 0/12 makes a choice of its own, and has the abilities of both: a 3/3 with defender and flying (CR 707.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Corrupted Shapeshifter
+Corrupted Shapeshifter
+Phantasmal Image
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Corrupted Shapeshifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2/5 creature with vigilance)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Corrupted Shapeshifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(0/12 creature with defender)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phantasmal Image.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Corrupted Shapeshifter#2)
+Bot1.Modes(3/3 creature with flying)
+
+[Expect]
+Bot1.Battlefield.Corrupted Shapeshifter#1.Power = 2
+Bot1.Battlefield.Corrupted Shapeshifter#1.Toughness = 5
+Bot1.Battlefield.Corrupted Shapeshifter#1.Keywords = Vigilance
+Bot1.Battlefield.Corrupted Shapeshifter#2.Power = 0
+Bot1.Battlefield.Corrupted Shapeshifter#2.Toughness = 12
+Bot1.Battlefield.Corrupted Shapeshifter#2.Keywords = Defender
+Bot1.Battlefield.Corrupted Shapeshifter#3.Power = 3
+Bot1.Battlefield.Corrupted Shapeshifter#3.Toughness = 3
+Bot1.Battlefield.Corrupted Shapeshifter#3.Keywords = Defender; Flying

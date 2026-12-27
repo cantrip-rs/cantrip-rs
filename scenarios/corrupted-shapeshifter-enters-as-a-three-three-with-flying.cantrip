@@ -1,0 +1,36 @@
+# Corrupted Shapeshifter costs {3}{U}: refused with four red mana, and {R} is left over. It becomes Bot1's choice as it
+# enters, a 3/3 with flying (CR 614.1c), and is still colorless.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Corrupted Shapeshifter
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Corrupted Shapeshifter.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Corrupted Shapeshifter.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(3/3 creature with flying)
+
+[Expect]
+Bot1.Battlefield.Corrupted Shapeshifter.Power = 3
+Bot1.Battlefield.Corrupted Shapeshifter.Toughness = 3
+Bot1.Battlefield.Corrupted Shapeshifter.Keywords = Flying
+Bot1.Battlefield.Corrupted Shapeshifter.Colors = (absent)
+Bot1.Battlefield.Corrupted Shapeshifter.Subtypes = Eldrazi; Shapeshifter
