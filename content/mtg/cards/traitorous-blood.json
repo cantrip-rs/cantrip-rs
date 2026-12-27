@@ -1,0 +1,6 @@
+{
+  "name": "Traitorous Blood",
+  "manaCost": "{1}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of target creature until end of turn. Untap it. It gains trample and haste until end of turn."
+}
