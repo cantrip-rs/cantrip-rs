@@ -1,0 +1,61 @@
+# With Jagged-Scar Archers and two other Elves Bot1's Archers are 3/3 and deal 3 damage to Bot2's Ornithopter; the Elf count is
+# read in every zone (CR 604.3), 0/0 nowhere once it sees an Elf.
+
+[Bot1 Deck]
+Jagged-Scar Archers
+Black Lotus
+Willow Elf
+Willow Elf
+Mox Emerald
+Mox Jet
+Jagged-Scar Archers
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Jagged-Scar Archers#1.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jagged-Scar Archers.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jagged-Scar Archers.Power = 3
+? Bot1.Hand.Jagged-Scar Archers.Power = 3
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Jagged-Scar Archers.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Jagged-Scar Archers.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jagged-Scar Archers.Types = Creature
+Bot1.Battlefield.Jagged-Scar Archers.Subtypes = Archer; Elf
+Bot1.Battlefield.Jagged-Scar Archers.Toughness = 3
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Jagged-Scar Archers.Tapped = true

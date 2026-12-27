@@ -1,0 +1,8 @@
+{
+  "name": "Jagged-Scar Archers",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Elf Archer",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Jagged-Scar Archers's power and toughness are each equal to the number of Elves you control.\n{T}: This creature deals damage equal to its power to target creature with flying."
+}
