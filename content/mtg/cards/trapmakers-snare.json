@@ -1,0 +1,6 @@
+{
+  "name": "Trapmaker's Snare",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Search your library for a Trap card, reveal it, put it into your hand, then shuffle."
+}
