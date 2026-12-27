@@ -2561,7 +2561,13 @@ pub trait Game: Query {
     /// Two creatures fight (CR 701.14a): each deals damage equal to its power to the other, at once; one that fights
     /// itself deals twice its power to itself (CR 701.14c). Nothing happens unless both are creatures on the battlefield
     /// (CR 701.14b). The damage both dealt, as `damage_result` tells it: "excess damage dealt this way" is of both sources.
-    fn fight(&mut self, first: ObjectId, second: ObjectId) -> DamageResult;
+    fn fight(&mut self, first: ObjectId, second: ObjectId) -> DamageResult {
+        self.fight_together(&[(first, second)])
+    }
+    /// `fight` for several pairs at the same time: every creature's power is read before any damage is dealt, and the damage of all the
+    /// fights is dealt at once (CR 120.2, 603.2c). A pair of which one is no creature on the battlefield doesn't fight, and the others
+    /// do (CR 701.14b). The damage of all of them, as `fight` tells it. Ezuri's Predation.
+    fn fight_together(&mut self, pairs: &[(ObjectId, ObjectId)]) -> DamageResult;
     /// Creates tokens that enter attacking `defender` (CR 508.4), tapped when `tapped` ("tapped and attacking"; otherwise they enter untapped): attacking, but never declared as
     /// attackers, so nothing that watches attackers being declared sees them. They are put onto the battlefield
     /// together, as one instruction. Outside combat they are just tokens, tapped or not as `tapped` says.

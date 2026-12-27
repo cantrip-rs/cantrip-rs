@@ -468,6 +468,22 @@ fn a_creature_that_gained_the_ability_fights_with_its_power() {
     assert_eq!(game.state.obj(gainer).damage, 1);
 }
 
+/// Fights at the same time (CR 701.14a, 120.2): a creature in two of them deals its power in each, though the -1/-1 counters the wither
+/// of the first would leave shrink it; both are recorded before any damage, and a pair with no creature on one side doesn't fight
+/// (CR 701.14b).
+#[test]
+fn fights_at_the_same_time_deal_the_power_each_creature_had() {
+    let mut game = gaining_game();
+    let [mine, first, second] = [ME, THEM, THEM].map(|owner| enter(&mut game, &PLAIN, owner));
+    let enchantment = enter(&mut game, &TOUGHNESS, THEM);
+    effect(&mut game, first, EffectKind::AddKeywords(Keywords::of(&[Keyword::Wither])));
+    cantrip_api::Game::fight_together(&mut cx(&mut game), &[(mine, first), (enchantment, mine), (mine, second)]);
+    assert_eq!([mine, first, second].map(|id| game.state.obj(id).damage), [1, 1, 1]);
+    assert_eq!(game.state.obj(mine).counters(CounterKind::MinusOne), 1);
+    let events: Vec<bool> = game.log.iter().filter(|r| matches!(r.event, Event::Fought { .. } | Event::Damage { .. })).map(|r| matches!(r.event, Event::Fought { .. })).collect();
+    assert_eq!(events[..5], [true, true, true, true, false]);
+}
+
 /// `attacker` attacks `THEM`, blocked by `blockers`, and the combat damage step is next.
 fn blocked_by(game: &mut Game, attacker: ObjectId, blockers: &[ObjectId]) {
     game.state.set_attackers(vec![Attacker { blocked: true, ..Attacker::new(attacker, Target::Player(THEM), THEM, TypeSet::NONE) }]);

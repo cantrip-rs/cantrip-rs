@@ -5214,8 +5214,8 @@ impl cantrip_api::Game for Cx<'_> {
         ops::unsuspect(self, permanent);
     }
 
-    fn fight(&mut self, first: ObjectId, second: ObjectId) -> DamageResult {
-        ops::fight(self, first, second)
+    fn fight_together(&mut self, pairs: &[(ObjectId, ObjectId)]) -> DamageResult {
+        ops::fight(self, pairs)
     }
 
     fn create_tokens_attacking(&mut self, tokens: &[(CardId, PlayerId)], tapped: bool, defender: Target) -> Result<Vec<ObjectId>, Suspend> {

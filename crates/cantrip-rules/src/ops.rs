@@ -8065,27 +8065,36 @@ pub fn unsuspect(cx: &mut Cx, id: ObjectId) {
     }
 }
 
-/// Two creatures fight (CR 701.14a): each deals damage equal to its power to the other, at once, as one event (CR 120.2;
-/// not combat damage, CR 701.14d). A creature that fights itself deals damage to itself equal to twice its power (CR
-/// 701.14c). Nothing happens unless both are creatures on the battlefield (CR 701.14b). That each of them fought is told first
-/// (`Event::Fought`), while both are still there.
-pub fn fight(cx: &mut Cx, first: ObjectId, second: ObjectId) -> DamageResult {
-    let fights = |cx: &Cx, id: ObjectId| {
-        live(cx.s(), id)
-            && cx.s().obj(id).zone.is(ZoneKind::Battlefield)
-            && layers::chars(cx.cards(), cx.s(), &cx.g.log, id).is(CardType::Creature)
+/// Two creatures fight (CR 701.14a), or several pairs at the same time (`Game::fight_together`): each deals damage equal to its power to
+/// the other, all of it at once, as one event (CR 120.2; not combat damage, CR 701.14d). A creature that fights itself deals damage to
+/// itself equal to twice its power (CR 701.14c). A pair does nothing unless both are creatures on the battlefield (CR 701.14b). That
+/// each of them fought is told first (`Event::Fought`), while all are still there.
+pub fn fight(cx: &mut Cx, pairs: &[(ObjectId, ObjectId)]) -> DamageResult {
+    // The power of a creature on the battlefield, none of anything else.
+    let power = |cx: &Cx, id: ObjectId| {
+        if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
+            return None;
+        }
+        let chars = layers::chars(cx.cards(), cx.s(), &cx.g.log, id);
+        chars.is(CardType::Creature).then(|| chars.power.unwrap_or(0).max(0) as u32)
     };
-    if !fights(cx, first) || !fights(cx, second) {
+    let mut fought = Vec::with_capacity(pairs.len() * 2);
+    let mut hits = Vec::with_capacity(pairs.len() * 2);
+    for &(first, second) in pairs {
+        let (Some(a), Some(b)) = (power(cx, first), power(cx, second)) else { continue };
+        fought.push(Event::Fought { creature: first, other: second });
+        if first == second {
+            hits.push((first, Target::Object(first), a.saturating_mul(2)));
+        } else {
+            fought.push(Event::Fought { creature: second, other: first });
+            hits.extend([(first, Target::Object(second), a), (second, Target::Object(first), b)]);
+        }
+    }
+    if fought.is_empty() {
         return DamageResult::default();
     }
-    let power = |cx: &Cx, id: ObjectId| layers::chars(cx.cards(), cx.s(), &cx.g.log, id).power.unwrap_or(0).max(0) as u32;
-    let (a, b) = (power(cx, first), power(cx, second));
-    if first == second {
-        cx.emit(Event::Fought { creature: first, other: first });
-        return damage_result(cx, first, Target::Object(first), a.saturating_mul(2), false);
-    }
-    cx.emit_batch(&[Event::Fought { creature: first, other: second }, Event::Fought { creature: second, other: first }], None);
-    damage_together_result(cx, &[(first, Target::Object(second), a), (second, Target::Object(first), b)], false)
+    cx.emit_batch(&fought, None);
+    damage_together_result(cx, &hits, false)
 }
 
 /// Creates tokens attacking, tapped when `tapped` (CR 508.4): they enter together attacking `defender` without
