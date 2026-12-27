@@ -1,0 +1,52 @@
+# With Lightning Greaves (shroud) on Summon: Magus Sisters, the only creature there is, no creature can be the target of
+# the first two modes, so chapter II is Fight! whatever the die shows, with no target chosen (CR 700.2b, the ruling of 2025-06-06).
+
+[Bot1 Deck]
+Summon: Magus Sisters
+Black Lotus
+Lightning Greaves
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Summon: Magus Sisters.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Summon: Magus Sisters.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Lightning Greaves.Activate(Summon: Magus Sisters)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Summon: Magus Sisters.Counters.Shield = (absent)
+Bot1.Battlefield.Summon: Magus Sisters.Counters.PlusOnePlusOne = 3

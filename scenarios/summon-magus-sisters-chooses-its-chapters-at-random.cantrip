@@ -1,0 +1,71 @@
+# Summon: Magus Sisters picks one of its modes at random each chapter (CR 603.3c, 700.2b): three counters on a creature (I), a shield
+# counter and 3 life (II), a fight with up to one creature an opponent controls (III).
+
+[Bot1 Deck]
+Summon: Magus Sisters
+Black Lotus
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain
+Forest x20
+
+[Dice]
+1; 2; 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Summon: Magus Sisters.Cast(Mana: short)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Summon: Magus Sisters.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Summon: Magus Sisters.Types = Enchantment; Creature
+? Bot1.Battlefield.Summon: Magus Sisters.Subtypes = Faerie; Saga
+? Bot1.Battlefield.Summon: Magus Sisters.Power = 5
+? Bot1.Battlefield.Summon: Magus Sisters.Toughness = 5
+[T5 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Battlefield.Grizzly Bears.Counters.Shield = 1
+[T7 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Graveyard.Count = 3
