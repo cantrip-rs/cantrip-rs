@@ -1,0 +1,22 @@
+# Mind Rake says "target player", so Bot1 may choose itself (CR 115.1): it discards two of its own cards and Bot2 none.
+
+[Bot1 Deck]
+Black Lotus
+Mind Rake
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mind Rake.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Swamp)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard =
