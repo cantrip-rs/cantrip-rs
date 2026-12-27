@@ -1,0 +1,8 @@
+{
+  "name": "Kalain, Reclusive Painter",
+  "manaCost": "{B}{R}",
+  "type": "Legendary Creature — Human Elf Bard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When Kalain enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nOther creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them."
+}

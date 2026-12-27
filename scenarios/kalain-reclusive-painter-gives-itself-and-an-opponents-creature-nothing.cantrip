@@ -1,0 +1,44 @@
+# Kalain, Reclusive Painter: "other creatures you control". Kalain, itself paid for with a Treasure, has no counter, and
+# Bot2's Goblin Piker, paid for with Bot2's own Treasure, has none either.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Strike It Rich
+Kalain, Reclusive Painter
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Strike It Rich
+Goblin Piker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Hand.Kalain, Reclusive Painter.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Kalain, Reclusive Painter.Counters.PlusOnePlusOne = (absent)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Treasure Token.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Goblin Piker.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Kalain, Reclusive Painter.Power = 1
+Bot1.Battlefield.Kalain, Reclusive Painter.Toughness = 2
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
