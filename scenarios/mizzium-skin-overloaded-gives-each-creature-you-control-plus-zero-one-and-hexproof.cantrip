@@ -1,0 +1,65 @@
+# Mizzium Skin overloaded for {1}{U} (CR 702.96a): "each creature you control" gets +0/+1 and hexproof until end of turn (CR 611.2c).
+# On Turn 1 Bot1 has one Island, tapped, and the overloaded cast is refused (`!`, Mana: short). On Turn 5, with three Islands, it is
+# accepted: both Ornithopters (0/2 flying, cast T1 and T3) become 0/3 flying hexproof. Llanowar Elves, Bot2's, stays 1/1 with no keyword.
+
+[Bot1 Deck]
+Island
+Ornithopter
+Ornithopter
+Mizzium Skin
+Island
+Island
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Hand.Mizzium Skin.Cast(Ability: Overload; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mizzium Skin.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Toughness = 3
+? Bot1.Battlefield.Ornithopter#2.Toughness = 3
+? Bot1.Battlefield.Ornithopter#1.Keywords = Flying; Hexproof
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying; Hexproof
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot1.Battlefield.Ornithopter#1.Toughness = 3
+Bot1.Battlefield.Ornithopter#2.Toughness = 3
+Bot1.Battlefield.Ornithopter#1.Keywords = Flying; Hexproof
+Bot1.Battlefield.Ornithopter#2.Keywords = Flying; Hexproof
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)

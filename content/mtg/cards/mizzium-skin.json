@@ -1,0 +1,6 @@
+{
+  "name": "Mizzium Skin",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Target creature you control gets +0/+1 and gains hexproof until end of turn.\nOverload {1}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")"
+}
