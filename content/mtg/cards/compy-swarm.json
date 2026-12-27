@@ -1,0 +1,8 @@
+{
+  "name": "Compy Swarm",
+  "manaCost": "{1}{B}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your end step, if a creature died this turn, create a tapped token that's a copy of this creature."
+}

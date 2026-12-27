@@ -1,0 +1,60 @@
+# Turn 1: Memnite dies, so at Bot1's end step the Swarm makes a tapped copy of itself. Turn 2: a creature dies, but it is Bot2's end
+# step. Turn 3: nothing has died this turn. Turn 5: Memnite dies again, and each Swarm makes one.
+
+[Variant]
+Bot2: hand 3; maximum 8
+Bot1: hand 10; maximum 15
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Black Lotus x2
+Compy Swarm
+Memnite x2
+Shock x2
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Compy Swarm.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Compy Swarm.ManaValue = 3
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Compy Swarm#2.Tapped = true
+? Bot1.Battlefield.Compy Swarm#2.Token = true
+? Bot1.Battlefield.Compy Swarm#1.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Memnite)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Compy Swarm#2.ManaValue = 3
+? Bot1.Battlefield.Compy Swarm#3 = (absent)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Compy Swarm#2.ManaValue = 3
+? Bot1.Battlefield.Compy Swarm#3 = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Compy Swarm#4.ManaValue = 3
+? Bot1.Battlefield.Compy Swarm#5 = (absent)
