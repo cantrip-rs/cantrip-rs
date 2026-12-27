@@ -1,0 +1,50 @@
+# Ruination Guide boosts only "other colorless creatures you control" (CR 613.1g). Bot1's Balduvian Bears (green) stays 2/2, and
+# Bot2's colorless Ornithopter, which Bot1 does not control, stays 0/2. The Guide is cast on turn 3 with Island, Mox Emerald and Mox Jet.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Balduvian Bears
+Ruination Guide
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Swamp x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ruination Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Balduvian Bears.Power = 2
+Bot1.Battlefield.Ruination Guide.Power = 3
+Bot2.Battlefield.Ornithopter.Power = 0
