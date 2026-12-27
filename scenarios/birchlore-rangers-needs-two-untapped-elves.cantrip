@@ -1,0 +1,37 @@
+# Birchlore Rangers taps two untapped Elves as a cost (CR 118.3). With only itself and a Memnite, no Elf, the cost can't be paid.
+# With a Llanowar Elves too it adds {U}, and both Elves tap although they came this turn, since the cost has no {T} symbol (CR
+# 302.6). Then no untapped Elf is left and it can't be paid again.
+
+[Bot1 Deck]
+Birchlore Rangers
+Forest
+Mox Emerald
+Memnite
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Birchlore Rangers.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Birchlore Rangers.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Birchlore Rangers.Activate(Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Birchlore Rangers.Activate
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Birchlore Rangers.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false

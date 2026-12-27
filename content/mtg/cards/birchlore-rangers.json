@@ -1,0 +1,8 @@
+{
+  "name": "Birchlore Rangers",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Druid Ranger",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Tap two untapped Elves you control: Add one mana of any color.\nMorph {G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)"
+}
