@@ -139,7 +139,7 @@ fn answer(g: &RulesGame, asked: &Request, declines: bool) -> Option<Answer> {
         RequestKind::ChooseTarget { candidates, .. } => answers.extend(candidates.iter().map(|&t| Answer::Targets(vec![t]))),
         RequestKind::ChoosePlayer { candidates, .. } => answers.extend(candidates.iter().rev().map(|&p| Answer::Player(p))),
         RequestKind::ChooseSubtype { choices, .. } => answers.extend(choices.iter().map(|&s| Answer::Subtype(s))),
-        RequestKind::ChooseColors { count, .. } => answers.push(Answer::Colors(Color::ALL[..*count as usize].to_vec())),
+        RequestKind::ChooseColors { choices, count, .. } => answers.push(Answer::Colors(choices.iter().take(*count as usize).collect())),
         RequestKind::UnlessPays { options, .. } => answers.extend(options.iter().map(|o| Answer::Act(Action::of(o)))),
         // The most is always allowed, and "choose a number" has no bound to count down from (Squall, Gunblade Duelist).
         RequestKind::ChooseNumber { most, .. } => answers.push(Answer::Announce(*most)),
