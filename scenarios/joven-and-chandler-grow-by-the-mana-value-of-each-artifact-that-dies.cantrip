@@ -1,0 +1,61 @@
+# Bot1's Black Lotus (mana value 0) gives no counter. Bot2's Crown of Empires (mana value 2), destroyed by Shatter,
+# gives two +1/+1 counters, and Raging Goblin, no artifact, none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Joven and Chandler
+Shatter
+Black Lotus
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Island
+Crown of Empires
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Joven and Chandler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Crown of Empires.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Joven and Chandler.Power = 3
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Crown of Empires)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Joven and Chandler.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Joven and Chandler.Power = 5
+Bot1.Battlefield.Joven and Chandler.Toughness = 5
+Bot2.Graveyard = Raging Goblin; Crown of Empires
