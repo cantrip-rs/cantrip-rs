@@ -1,0 +1,54 @@
+# Tracker's Instincts hand-cast on Turn 3 (Grizzly Bears to hand, Swamp, Forest, Swamp to the graveyard). On Turn 5 flashback {2}{U}
+# is refused with only two Forests (no blue, and two mana is short); the Island drawn on Turn 3 is then played, making exactly three
+# lands, and the flashback reveals four Islands with no creature, so all four go to the graveyard and the spell is exiled.
+
+[Bot1 Deck]
+Forest
+Forest
+Tracker's Instincts
+Swamp
+Swamp
+Swamp
+Swamp
+Island
+Grizzly Bears
+Swamp
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Tracker's Instincts.Cast
+Bot1.Arrange(Grizzly Bears | Swamp; Forest; Swamp)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Tracker's Instincts.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Tracker's Instincts.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Tracker's Instincts
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp; Grizzly Bears; Island
+Bot1.Graveyard.Count = 7
+Bot1.Library.Count = 5
+Bot1.Library.Top = Island
