@@ -1,0 +1,8 @@
+{
+  "name": "Bramble Sovereign",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Dryad",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever another nontoken creature enters, you may pay {1}{G}. If you do, that creature's controller creates a token that's a copy of that creature."
+}
