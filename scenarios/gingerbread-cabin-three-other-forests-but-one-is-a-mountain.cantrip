@@ -1,0 +1,22 @@
+# Gingerbread Cabin counts Forests only: three other lands with a Mountain among them leave it tapped, so no Food is made (CR 614.12).
+
+[Bot1 Deck]
+Forest
+Forest
+Mountain
+Gingerbread Cabin
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Gingerbread Cabin.Play
+
+[Expect]
+Bot1.Battlefield.Gingerbread Cabin.Tapped = true
+Bot1.Battlefield.Food Token = (absent)
