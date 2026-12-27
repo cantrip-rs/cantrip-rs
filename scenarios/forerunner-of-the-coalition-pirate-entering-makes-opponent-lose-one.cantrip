@@ -1,0 +1,49 @@
+# Forerunner of the Coalition, {2}{B} 2/2: "Whenever another Pirate you control enters, each opponent loses 1 life." Forerunner is cast on
+# turn 1 with Mox Jet, Mox Emerald and Swamp; the search is declined. On turn 3 Brazen Freebooter (a Pirate, {3}{R}) enters and Bot2 loses 1 life,
+# going to 19. The Treasure token that Freebooter makes is not a Pirate and does not trigger it.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Forerunner of the Coalition
+Brazen Freebooter
+Mountain
+Island
+Brazen Freebooter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Forerunner of the Coalition.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brazen Freebooter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0

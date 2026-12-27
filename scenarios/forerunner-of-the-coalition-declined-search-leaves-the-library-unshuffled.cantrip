@@ -1,0 +1,27 @@
+# Forerunner of the Coalition, declined: Brazen Freebooter is still on top, with no shuffle.
+
+[Bot1 Deck]
+Black Lotus
+Forerunner of the Coalition
+Island x5
+Brazen Freebooter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Forerunner of the Coalition.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Forerunner of the Coalition
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Top = Brazen Freebooter
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
+Bot1.Revealed = (absent)
+Bot1.Searches = 0

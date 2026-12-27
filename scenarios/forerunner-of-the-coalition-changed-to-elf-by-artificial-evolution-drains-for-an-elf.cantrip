@@ -1,0 +1,56 @@
+# Both abilities of Forerunner of the Coalition read "Pirate" from its text (CR 612.2). After Artificial Evolution changes Pirate to
+# Elf on the permanent, Bot1's Brazen Freebooter, a Pirate, makes Bot2 lose nothing, and Bot1's Llanowar Elves makes Bot2 lose 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Forerunner of the Coalition
+Artificial Evolution
+Brazen Freebooter
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Opt x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Forerunner of the Coalition.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Forerunner of the Coalition; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pirate)
+Bot1.Modes(Elf)
+Bot1.Hand.Brazen Freebooter.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brazen Freebooter.Power = 3
+? Stack.Count = 0
+? Bot2.Life = 20
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Life = 20

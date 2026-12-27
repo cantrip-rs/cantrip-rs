@@ -1,0 +1,41 @@
+# Forerunner of the Coalition, {2}{B} 2/2: "When this creature enters, you may search your library for a Pirate card, reveal it, then
+# shuffle and put that card on top." Paid with Black Lotus (three black). Bot1 accepts; Hill Giant, not a Pirate, is refused, and so
+# are two Pirate cards; Brazen Freebooter, third from the top, is revealed and put on top after the one shuffle (CR 701.23, 701.24b).
+
+[Bot1 Deck]
+Black Lotus
+Forerunner of the Coalition
+Island x5
+Island
+Island
+Brazen Freebooter
+Nameless Inversion
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Forerunner of the Coalition.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Hill Giant)
+! Bot1.Search(Brazen Freebooter; Nameless Inversion)
+Bot1.Search(Brazen Freebooter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forerunner of the Coalition
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Revealed = Brazen Freebooter
+Bot1.Library.Top = Brazen Freebooter
+Bot1.Library.Count = 15
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
