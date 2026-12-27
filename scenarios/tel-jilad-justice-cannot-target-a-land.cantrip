@@ -1,0 +1,34 @@
+# Tel-Jilad Justice targets only an artifact (CR 115.1): with Forest and Mox Emerald untapped, the cast on Bot2's Island is refused,
+# and the Island stays on Bot2's battlefield. Bot1 still holds the card with six cards in hand.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Tel-Jilad Justice
+Mountain
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Mountain
+Island x10
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Tel-Jilad Justice.Cast(Bot2.Battlefield.Island)
+
+[Expect]
+Bot2.Battlefield = Island; Ornithopter
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0
