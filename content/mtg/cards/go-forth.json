@@ -1,0 +1,6 @@
+{
+  "name": "Go Forth",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Search your library for a basic land card, reveal it, put it into your hand, then shuffle.\n• Target creature gets +2/+2 until end of turn."
+}

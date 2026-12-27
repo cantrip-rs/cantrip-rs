@@ -1,0 +1,27 @@
+# Go Forth's first mode: Bot1 finds nothing although Plains is there (CR 701.23b); nothing is revealed and the library is still
+# shuffled.
+
+[Bot1 Deck]
+Forest
+Go Forth
+Island x5
+Plains
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Go Forth.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 9
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
