@@ -1,0 +1,51 @@
+# Barbed Spike: cast for {1}{W}, its enters trigger makes a 1/1 colorless Thopter with flying and attaches the Spike to it:
+# +1/+0, so the Thopter is 2/1 flying. Equip {2} then moves the Spike to Bot1's Ornithopter (1/2 flying) and the Thopter is back
+# to 1/1. On turn 1, with one mana too few left, the equip is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Barbed Spike
+Ornithopter
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Barbed Spike.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thopter Token.Power = 2
+? Bot1.Battlefield.Thopter Token.Toughness = 1
+? Bot1.Battlefield.Thopter Token.Keywords = Flying
+? Bot1.Battlefield.Barbed Spike.AttachedTo = Thopter Token
+! Bot1.Battlefield.Barbed Spike.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {2}; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Barbed Spike.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {2})
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Barbed Spike.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Thopter Token.Toughness = 1
