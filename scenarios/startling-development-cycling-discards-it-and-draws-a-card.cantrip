@@ -1,0 +1,27 @@
+# Startling Development's cycling ({1}, discard: draw a card) discards it to the graveyard and draws one card. Bot1 pays {1} with
+# its Island, and the library count shows the draw.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Startling Development
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Startling Development.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 19
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Startling Development
