@@ -1,0 +1,36 @@
+# Out of Bounds, {3}{U}: "Counter target spell" may name a spell Bot1 itself controls. Bot1 casts Memnite and counters
+# it. Bot2 pays {3} with Black Lotus through assist (CR 702.132a) and Bot1 pays {U} from Mox Sapphire.
+
+[Bot1 Deck]
+Mox Sapphire
+Out of Bounds
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Out of Bounds.Cast(Stack.Memnite)
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot2.PayCost(X: 3)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Out of Bounds; Memnite
+Bot1.Battlefield = Mox Sapphire
