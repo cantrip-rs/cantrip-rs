@@ -1,0 +1,23 @@
+# Dockside Extortionist ({1}{R}): "When this creature enters, create X Treasure tokens, where X is the number of artifacts and enchantments
+# your opponents control." Turn 1 Bot2 controls nothing, so X is zero and no Treasure is created. Black Lotus pays for the Extortionist.
+
+[Bot1 Deck]
+Black Lotus x2
+Dockside Extortionist
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dockside Extortionist.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Dockside Extortionist
+Bot1.Battlefield.Treasure Token = (absent)
