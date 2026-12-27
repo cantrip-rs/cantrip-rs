@@ -1,0 +1,53 @@
+# Return Upon the Tide returns a Phantasmal Image, an Illusion card in the graveyard, that enters as a copy of Llanowar Elves:
+# it is an Elf on the battlefield, so two Elf Warriors come (the ruling of 2021-02-05).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Phantasmal Image
+Return Upon the Tide
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phantasmal Image.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Phantasmal Image
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Return Upon the Tide.Cast(Bot1.Graveyard.Phantasmal Image)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Elf Warrior Token; Elf Warrior Token; Llanowar Elves; Llanowar Elves; Mox Emerald; Mox Jet; Mox Sapphire
