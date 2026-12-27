@@ -1,0 +1,29 @@
+# Warping Wail: "power or toughness 1 or less" (CR 208.1). Triton Shorethief (1/2) is a target by its power alone.
+
+[Bot1 Deck]
+Warping Wail
+Mox Jet
+Wastes
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Triton Shorethief
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Triton Shorethief.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Warping Wail.Cast
+Bot1.Modes(Exile target creature)
+Bot1.Target(Triton Shorethief)
+
+[Expect]
+Exile = Triton Shorethief

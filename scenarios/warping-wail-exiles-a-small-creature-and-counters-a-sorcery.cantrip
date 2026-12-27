@@ -1,0 +1,72 @@
+# Warping Wail: the first mode exiles a creature with power OR toughness 1 or less - Savannah Lions (2/1) by its toughness
+# - and never a 2/2; the second counters a sorcery.
+
+[Bot1 Deck]
+Warping Wail
+Warping Wail
+Wastes
+Wastes
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Memnite
+Divination
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Warping Wail.Cast
+Bot1.Modes(Exile target creature)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Wastes#2.Activate
+Bot1.Hand.Warping Wail.Cast
+Bot1.Modes(Counter target sorcery spell)
+Bot1.Pass
+
+[Expect]
+Exile = Savannah Lions
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard = Divination
+Bot1.Graveyard.Count = 2

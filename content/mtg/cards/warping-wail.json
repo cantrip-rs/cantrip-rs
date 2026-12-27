@@ -1,0 +1,6 @@
+{
+  "name": "Warping Wail",
+  "manaCost": "{1}{C}",
+  "type": "Instant",
+  "oracleText": "({C} represents colorless mana.)\nChoose one —\n• Exile target creature with power or toughness 1 or less.\n• Counter target sorcery spell.\n• Create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\""
+}
