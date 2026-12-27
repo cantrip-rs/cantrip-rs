@@ -1,0 +1,51 @@
+# Benevolent Bodyguard: the protection from blue is "until end of turn". Turn 3: Bot1 sacrifices the Bodyguard for blue protection
+# on its Ornithopter, so Bot2's Unsummon (blue) is refused. Turn 4 (Bot2's turn) the protection has ended, so the same Unsummon
+# now bounces the Ornithopter.
+
+[Bot1 Deck]
+Plains
+Benevolent Bodyguard
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Unsummon
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Benevolent Bodyguard.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Benevolent Bodyguard.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Blue
+Bot1.Pass
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = (absent)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Benevolent Bodyguard
+Bot2.Graveyard = Unsummon
+Bot2.Battlefield = Mox Ruby; Mox Sapphire; Ornithopter
