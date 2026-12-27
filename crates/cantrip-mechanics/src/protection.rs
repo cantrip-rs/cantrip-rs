@@ -214,3 +214,23 @@ pub fn from_chosen_color_not_removing_this_aura_apply(view: &dyn LayerQuery, sou
 pub const fn enchanted_from_chosen_color_not_removing_this_aura(text: &'static str) -> StaticDef {
     static_ability(Layer::Ability, crate::attach::attached_object, from_chosen_color_not_removing_this_aura_apply, text)
 }
+
+/// "Protection from the chosen color" (CR 702.16a, 607.2d, layer 6) as a static ability's `StaticDef::apply`: the color chosen as
+/// the permanent entered, nothing while none is chosen. No color word is printed, so a text-changing effect leaves it (CR 612.2).
+/// Order of the Stars and Voice of All print it of themselves, Ward Sliver of all Slivers.
+pub fn from_chosen_color_apply(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    if let Some(color) = view.state().chosen_color(view.linked_to(source)) {
+        chars.protection = chars.protection.with(color);
+    }
+}
+
+/// The permanent's own "protection from the chosen color" (CR 702.16a): Order of the Stars' and Voice of All's.
+pub const fn from_chosen_color(text: &'static str) -> StaticDef {
+    static_ability(Layer::Ability, itself, from_chosen_color_apply, text)
+}
+
+/// "Enchanted creature has protection from creatures" (CR 702.16a, layer 6): `from_type_apply` for creatures, given to the creature
+/// the Aura enchants. Holy Mantle, Spirit Mantle and Unquestioned Authority print it.
+pub const fn enchanted_from_creatures(text: &'static str) -> StaticDef {
+    static_ability(Layer::Ability, crate::attach::attached_object, from_type_apply::<{ CardType::Creature as u8 }>, text)
+}
