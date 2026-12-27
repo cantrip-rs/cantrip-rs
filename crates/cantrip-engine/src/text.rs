@@ -425,6 +425,7 @@ mod tests {
             "Nothic | Weird Insight | label",
             "Nova Chaser | Champion an Elemental | rules text",
             "Paladin's Arms | Lightbringer and Hero's Shield | label",
+            "Plasmancer | Dynastic Advisor | label",
             "Quistis Trepe | Blue Magic | label",
             "Red Death, Shipwrecker | Alluring Eyes | label",
             "Restoration Magic | {0} | rules text",
