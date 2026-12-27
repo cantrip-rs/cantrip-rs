@@ -399,6 +399,14 @@ pub fn attached_creature_is_human(view: &dyn LayerQuery, source: ObjectId, affec
     attached_object(view, source, affected, so_far) && so_far.has_subtype(view.words(source).subtype(Subtype::Human))
 }
 
+/// "As long as enchanted creature is [color]" (CR 303.4b, 105.2, 613.1e) as `StaticDef::affects`: the permanent the Aura is
+/// attached to, while its characteristics so far, as the earlier layers leave them (a color set in layer 5 counts), include the
+/// color `C` (a `Color` as `u8`). The color word is read through the words of the Aura's text (CR 612.2). Favor of the Overbeing
+/// and Helm of the Ghastlord print it.
+pub fn attached_creature_of_color<const C: u8>(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    attached_object(view, source, affected, so_far) && so_far.colors.has(view.words(source).color(Color::ALL[C as usize]))
+}
+
 /// The permanent the rule's source is attached to: what a `TargetingRule` of "enchanted [permanent]" names.
 fn attached_to_source(view: &dyn LayerQuery, source: ObjectId, subject: ObjectId) -> bool {
     view.state().obj(source).attached_to == Some(subject)

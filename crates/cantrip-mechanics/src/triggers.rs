@@ -5527,6 +5527,21 @@ pub const CREATURE_DEALT_DAMAGE_BY_THIS_DIES: Trigger = when_asked(EventMask::ZO
 pub const THIS_ENTERS_OR_DIES: Trigger = when(EventMask::ZONE_CHANGE, this_enters_or_dies);
 pub const ATTACHED_CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, attached_creature_dies);
 pub const ATTACHED_CREATURE_DIES_ABOUT_IT: Trigger = when(EventMask::ZONE_CHANGE, attached_creature_dies_about_it);
+
+/// "Whenever enchanted creature deals damage" (CR 603.2, 303.4b): any damage, combat or not, to a creature, a player or
+/// anything else, by the permanent the source is attached to - not by the spell that permanent once was. The trigger is about
+/// that creature, with `[0, the creature]` as its data. Its ability takes `.damage_amount()` and `.sums_per_subject()`,
+/// so damage dealt to several recipients at once is one trigger for all of it. Spirit Link, Spirit Loop and Vampiric Link
+/// print it.
+pub fn enchanted_creature_deals_damage(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Damage { source, .. } = event else { return None };
+    let source = *source;
+    if !q.state().obj(source).zone.is(ZoneKind::Stack) && q.state().obj(asker.source).attached_to == Some(source) {
+        return Some(Fired { subject: Target::Object(source), data: [0, source.0] });
+    }
+    None
+}
+pub const ENCHANTED_CREATURE_DEALS_DAMAGE: Trigger = when_asked(EventMask::DAMAGE, enchanted_creature_deals_damage);
 pub const THIS_LEAVES: Trigger = when(EventMask::ZONE_CHANGE, this_leaves);
 pub const YOU_LOSE_CONTROL_OF_THIS: Trigger =
     when_asked(EventMask(EventMask::CONTROL_CHANGED.0 | EventMask::ZONE_CHANGE.0), you_lose_control_of_this);
