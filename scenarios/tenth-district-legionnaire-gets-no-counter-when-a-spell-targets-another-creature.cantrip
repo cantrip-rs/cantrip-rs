@@ -1,0 +1,40 @@
+# Same set-up as the other Legionnaire scenario, but on turn 3 Spark Jolt targets Bot2's Ornithopter, not the Legionnaire: no counter
+# is put on the Legionnaire (it stays a 2/2), and only Spark Jolt's own scry 1 happens (bottoming Island).
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mountain
+Tenth District Legionnaire
+Plains
+Spark Jolt
+Lightning Bolt
+Forest
+Island
+Swamp
+Island x16
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tenth District Legionnaire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spark Jolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Tenth District Legionnaire.Power = 2
+Bot1.Hand = Plains; Lightning Bolt

@@ -1,0 +1,11 @@
+{
+  "name": "Tenth District Legionnaire",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nWhenever you cast a spell that targets this creature, put a +1/+1 counter on this creature, then scry 1.",
+  "keywords": [
+    "Haste"
+  ]
+}
