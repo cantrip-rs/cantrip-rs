@@ -1,0 +1,33 @@
+# Donate: "Target player gains control of target permanent you control" names any permanent, a land too (CR 110.1, 115.1). Bot1 gives
+# its Mountain to Bot2, who untaps it in the untap step of turn 2 and has its mana (CR 502.3).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Jet
+Donate
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Donate.Cast()
+Bot1.Target(Bot2)
+Bot1.Target(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mountain.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+? Bot2.Mana = {R}
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet
+Bot2.Battlefield = Mountain

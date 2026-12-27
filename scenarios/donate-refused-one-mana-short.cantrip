@@ -1,0 +1,28 @@
+# Donate costs {2}{U} (CR 601.2f). On turn 3 Bot1 has only two Islands, one mana short, so the cast is refused (CR 601.2h) and nothing
+# changes hands: Ornithopter stays with Bot1 and Donate stays in Bot1's hand.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Donate
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Donate.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Island; Island; Ornithopter

@@ -1,0 +1,6 @@
+{
+  "name": "Donate",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player gains control of target permanent you control."
+}

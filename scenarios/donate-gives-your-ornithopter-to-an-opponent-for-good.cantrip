@@ -1,0 +1,45 @@
+# Donate: "Target player gains control of target permanent you control." (CR 108.4, 611.2a). Bot1 casts Ornithopter for {0} on turn 1,
+# then pays {2}{U} with three Islands on turn 5 (CR 601.2h) to give it to Bot2. Control is indefinite, so Bot2 still has it on turn 6
+# after the cleanup step of turn 5 (CR 514.2). Bot1 is left with three Islands.
+# Bot2's Forest and Memnite are refused as the permanent: Bot1 does not control them (CR 115.1).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Donate
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Forest
+Memnite
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast()
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Donate.Cast()
+Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Donate
+Bot1.Battlefield = Island; Island; Island
+Bot2.Battlefield = Ornithopter; Forest; Memnite
