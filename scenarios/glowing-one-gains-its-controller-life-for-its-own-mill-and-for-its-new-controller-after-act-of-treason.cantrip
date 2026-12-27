@@ -1,0 +1,114 @@
+# "A player" is any player, Glowing One's own controller too, and "you" is its controller now. T3: Bot1 mills itself five cards
+# with Tome Scour: Memnite and Ornithopter are nonland cards, so Bot1 gains 2, and the Tome Scour going to the graveyard is no mill.
+# T4: Bot2 takes Glowing One with Act of Treason and attacks Bot1, its owner: "they" is the damaged player, so Bot1 gets the four
+# rad counters. Bot2 then mills Bot1 with its own Tome Scour: one Memnite among five cards, and Bot2, who controls Glowing One,
+# gains the 1 life. T5: Glowing One is Bot1's again (CR 514.2) as Bot1's radiation mills two Memnites and two Islands: Bot1 loses 2,
+# removes two counters and gains 2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Glowing One
+Tome Scour
+Island
+Island
+Island
+Memnite
+Island
+Island
+Ornithopter
+Island
+Memnite
+Island
+Island
+Island
+Island
+Island
+Memnite
+Memnite
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Act of Treason
+Tome Scour
+Forest
+Forest
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glowing One.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Glowing One; Glowing One)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 22
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Glowing One)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Attackers]
+Bot2.Attack(Glowing One > Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Rad = 4
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tome Scour.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 21
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+? Stack = (rules)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Glowing One; Glowing One)
+? Stack.Count = 2
+? Bot1.Life = 18
+? Bot1.Rad = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 21
+Bot1.Rad = 2
+Bot2.Rad = (absent)
+Bot1.Battlefield.Glowing One.Power = 2

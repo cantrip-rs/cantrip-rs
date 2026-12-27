@@ -1,0 +1,92 @@
+# "Whenever this creature deals combat damage to a player, they get four rad counters", in a game of three. T4: Glowing One attacks
+# Bot2's Jace Beleren: damage to a planeswalker is not damage to a player. Then Chandra's Ignition has it deal 2 damage to each
+# opponent: damage to players, but not combat damage (CR 120.2b), so still no counters. T7: it attacks Bot3, and only Bot3, "they",
+# gets four (CR 122.1i) - not Bot2, the other opponent.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Glowing One
+Black Lotus
+Chandra's Ignition
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Forest x20
+
+[Bot3 Deck]
+Forest x25
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glowing One.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Attackers]
+Bot1.Attack(Glowing One > Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+? Stack.Count = 0
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+? Bot2.Rad = (absent)
+? Bot2.Life = 20
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chandra's Ignition.Cast(Bot1.Battlefield.Glowing One)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot2.Rad = (absent)
+? Bot3.Rad = (absent)
+[T7 Bot1.Attackers]
+Bot1.Attack(Glowing One > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot3.Rad = 4
+Bot3.Life = 16
+Bot2.Rad = (absent)
+Bot1.Rad = (absent)

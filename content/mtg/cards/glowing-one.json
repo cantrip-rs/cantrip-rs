@@ -1,0 +1,11 @@
+{
+  "name": "Glowing One",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Zombie Mutant",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nWhenever this creature deals combat damage to a player, they get four rad counters.\nWhenever a player mills a nonland card, you gain 1 life.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

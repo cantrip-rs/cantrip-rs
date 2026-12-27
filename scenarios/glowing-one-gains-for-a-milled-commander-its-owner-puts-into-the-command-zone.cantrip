@@ -1,0 +1,96 @@
+# A milled card is found in the public zone it moved to (CR 701.17c), the command zone too. T7: Bot2 counters Bot1's commander,
+# Progenitus, with Memory Lapse, and Bot1 leaves it on top of the library. T8: Bot2 mills Bot1 five cards with Tome Scour: four
+# lands and Progenitus, which would be shuffled into the library instead of being put into the graveyard, and Bot1 puts it into the
+# command zone instead of that (CR 903.9b). It is the one nonland card milled: Bot2's Glowing One triggers once.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Progenitus
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Glowing One
+Memory Lapse
+Tome Scour
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Glowing One.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Progenitus.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Memory Lapse.Cast(Stack.Progenitus)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot1.Command.Count = 0
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tome Scour.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Command = Progenitus
+? Bot1.Graveyard = Island; Island; Island; Island
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot2.Life = 41
+Bot1.Life = 40

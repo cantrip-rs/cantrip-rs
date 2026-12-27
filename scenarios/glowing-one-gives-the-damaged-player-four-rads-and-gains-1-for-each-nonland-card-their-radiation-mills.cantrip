@@ -1,0 +1,110 @@
+# Glowing One, {2}{G}, a 2/2 Zombie Mutant with deathtouch. It is refused with three mana of the wrong colors and cast once Mox
+# Emerald gives the green one. T3: it deals combat damage to Bot2, who gets exactly four rad counters (CR 122.1i). T4: Bot2's
+# radiation mills four cards at once (CR 729.1): three nonland cards and a Forest. "Whenever a player mills a nonland card"
+# triggers once for each of the three (the ruling of 2024-03-08, CR 603.2c), and each gains Bot1, not the milling player, 1 life;
+# the land gains nothing. The counter that is left stays turn after turn. T5: Giant Spider blocks: deathtouch destroys it though it
+# has toughness 4 (CR 702.2b), and damage to a creature gives nobody a rad counter; neither creature's death is a mill.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Glowing One
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Giant Spider
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Memnite
+Ornithopter
+Grizzly Bears
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Glowing One.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glowing One.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glowing One.Types = Creature
+? Bot1.Battlefield.Glowing One.Subtypes = Mutant; Zombie
+? Bot1.Battlefield.Glowing One.Power = 2
+? Bot1.Battlefield.Glowing One.Toughness = 2
+? Bot1.Battlefield.Glowing One.Keywords = Deathtouch
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Glowing One > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Rad = 4
+? Bot2.Life = 18
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+? Stack = (rules)
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Glowing One; Glowing One; Glowing One)
+? Stack.Count = 3
+? Bot2.Life = 15
+? Bot2.Rad = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Stack.Count = 0
+[T5 Bot1.Attackers]
+Bot1.Attack(Glowing One > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Giant Spider > Glowing One)
+[T5 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 23
+Bot2.Life = 15
+Bot2.Rad = 1
+Bot1.Rad = (absent)
+Bot1.Battlefield.Glowing One = (absent)
+Bot2.Battlefield.Giant Spider = (absent)
