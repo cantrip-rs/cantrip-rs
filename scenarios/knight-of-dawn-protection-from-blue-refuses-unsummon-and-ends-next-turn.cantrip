@@ -1,0 +1,86 @@
+# Knight of Dawn ({W}{W}: protection from the color of your choice until end of turn, CR 702.16a, 608.2d). Turn 5: the 2/2 first strike
+# Knight is cast for {1}{W}{W} with three Plains. Turn 7 (Bot1's turn): Bot1 pays {W}{W} and the ability chooses Blue. Bot2's blue
+# Unsummon is refused on Turn 7. On Turn 8 (Bot2's turn) the protection has ended and Unsummon bounces the Knight.
+
+[Bot1 Deck]
+Plains
+Plains
+Knight of Dawn
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Knight of Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Knight of Dawn.Activate(Ability: #1)
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Knight of Dawn.ProtectionFrom = Blue
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Knight of Dawn)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Knight of Dawn.ProtectionFrom = (absent)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Knight of Dawn)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Knight of Dawn = (absent)
+
+[Expect]
+Turn = 8
+Bot2.Graveyard = Unsummon
