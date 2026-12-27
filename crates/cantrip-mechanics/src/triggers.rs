@@ -4912,6 +4912,37 @@ pub fn you_discard_a_nonland_card(q: &dyn Query, me: &Asker, event: &Event) -> O
 /// "Whenever you discard a nonland card" as a trigger condition: `triggered(YOU_DISCARD_A_NONLAND_CARD, ..)`.
 pub const YOU_DISCARD_A_NONLAND_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_nonland_card);
 
+/// "Whenever you discard a land card" (CR 701.9a, 701.9c, 603.2): `you_discard_a_creature_card` for land cards, so a land creature card
+/// is both. Bone Miser, Surly Badgersaur and Invasion of Kaldheim's Pyre of the World Tree print it.
+pub fn you_discard_a_land_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match (event, crate::hand::discarded_card(q, event)) {
+        (Event::Discarded { player, card, .. }, Some((_, Some(chars)))) if *player == me.controller && chars.is(CardType::Land) => {
+            Fired::about(Target::Object(*card))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever you discard a land card" as a trigger condition: `triggered(YOU_DISCARD_A_LAND_CARD, ..)`.
+pub const YOU_DISCARD_A_LAND_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_land_card);
+
+/// "Whenever you discard a noncreature, nonland card" (CR 701.9a, 701.9c, 603.2): a card that is neither where it went; one put into
+/// a hidden zone unrevealed has no characteristics and is not known to be one. Bone Miser and Surly Badgersaur print it.
+pub fn you_discard_a_noncreature_nonland_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match (event, crate::hand::discarded_card(q, event)) {
+        (Event::Discarded { player, card, .. }, Some((_, Some(chars))))
+            if *player == me.controller && !chars.is(CardType::Creature) && !chars.is(CardType::Land) =>
+        {
+            Fired::about(Target::Object(*card))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever you discard a noncreature, nonland card" as a trigger condition:
+/// `triggered(YOU_DISCARD_A_NONCREATURE_NONLAND_CARD, ..)`.
+pub const YOU_DISCARD_A_NONCREATURE_NONLAND_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_noncreature_nonland_card);
+
 /// The card a mill moved where it can be found, and the player who milled it (the library's owner): `event` is a move with
 /// `ZoneReason::Mill`, always out of a library, into a public zone (CR 701.17c, 400.2) - a graveyard, or where replacement
 /// effects sent it instead: exile (Rest in Peace), or the command zone (Progenitus as a commander, CR 903.9b). A card a
