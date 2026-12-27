@@ -450,7 +450,7 @@ pub static ROBOT_2_2: CardDef = CardDef {
     ..token!(Robot)
 };
 
-/// A white 1/1 Clown Robot artifact creature token (Attraction cards). Clown Extruder and Complaints Clerk create it.
+/// A white 1/1 Clown Robot artifact creature token (Attraction cards). Clown Car, Clown Extruder and Complaints Clerk create it.
 pub static CLOWN_ROBOT: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
@@ -459,9 +459,10 @@ pub static CLOWN_ROBOT: CardDef = CardDef {
     ..token!(Clown Robot)
 };
 
-/// Creates a Clown Robot token (CR 111.10) under the resolving object's controller.
+/// Creates a Clown Robot token (CR 111.1) under the resolving object's controller, white and of the types the text making it says (CR
+/// 612.2a, 612.4).
 pub fn create_a_clown_robot(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    create_by_rule(g, item.controller, &CLOWN_ROBOT, 1, false)?;
+    create(g, item.controller, &CLOWN_ROBOT, 1)?;
     Ok(())
 }
 

@@ -1,0 +1,46 @@
+# "White" is a word of Complaints Clerk's text (CR 612.2): with Sleight of Mind making it blue, the Clown Robot it creates for a 1 is
+# blue (CR 612.2a).
+
+[Bot1 Deck]
+Black Lotus
+Complaints Clerk
+Plains
+Sleight of Mind
+Mox Sapphire
+Mountain x2
+Roller Coaster
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Hand.Complaints Clerk.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Complaints Clerk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clown Robot Token.Colors = Blue
