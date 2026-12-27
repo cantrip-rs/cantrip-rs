@@ -1,0 +1,30 @@
+# Stymied Hopes needs {U} (CR 118.3, 601.2f): Bot1 has only red sources (Mountain and Mox Ruby) on turn 2, so the response to Bot2's
+# Ornithopter is refused, and the Ornithopter resolves onto Bot2's battlefield.
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Stymied Hopes
+Lightning Bolt
+Mountain
+Island
+Island
+Island x13
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+! Bot1.Hand.Stymied Hopes.Cast(Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Hand = Stymied Hopes; Lightning Bolt; Mountain; Island; Island
+Bot1.Graveyard.Count = 0

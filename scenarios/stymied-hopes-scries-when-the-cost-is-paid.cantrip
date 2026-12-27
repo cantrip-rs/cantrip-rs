@@ -1,0 +1,35 @@
+# Bot2 pays {1}, so Ornithopter resolves, and Stymied Hopes still scries 1: it is not part of the "unless". Swamp goes to the bottom.
+[Variant]
+Bot1: hand 3; maximum 20
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Stymied Hopes
+Swamp
+Forest
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stymied Hopes.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot2.PayCost
+Bot1.Arrange( | Swamp)
+
+[Expect]
+Bot2.Battlefield = Island; Ornithopter
+Bot2.Mana =
+Bot1.Library.Top = Forest

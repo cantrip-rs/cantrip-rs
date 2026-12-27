@@ -1,0 +1,33 @@
+# Counterspell counters Ornithopter first, so Stymied Hopes has no legal target and doesn't resolve (CR 608.2b): nobody pays and nobody scries.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Stymied Hopes
+Counterspell
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stymied Hopes.Cast(Ornithopter)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot1.Graveyard = Stymied Hopes; Counterspell; Black Lotus
