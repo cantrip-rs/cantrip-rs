@@ -1,0 +1,11 @@
+{
+  "name": "Mindmelter",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\nThis creature can't be blocked.\n{3}{C}: Target opponent exiles a card from their hand. Activate only as a sorcery. ({C} represents colorless mana.)",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
