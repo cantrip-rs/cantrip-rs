@@ -1,0 +1,59 @@
+# Murmuration: at Bot1's end step, a Storm Crow for each spell Bot1 cast this turn, counted as the ability resolves (the
+# 2024-07-26 rulings): Black Lotus twice, Murmuration itself, Suntail Hawk, Mox Ruby and a Lightning Bolt cast in response
+# to the trigger, which Bot2's Force of Will counters - six, and Bot2's own spell is not among them. "Birds you control get +1/+1 and have vigilance": the crows are 2/3, the Hawk 2/2, Bot2's Hawk
+# neither. On Bot1's next turn no spell is cast, so none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Murmuration
+Suntail Hawk
+Mox Ruby
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Suntail Hawk
+Force of Will
+Counterspell
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Murmuration.Cast
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Lightning Bolt; Ability: exile a blue card)
+Bot2.Choose(Counterspell)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+? Bot2.Graveyard = Force of Will
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Suntail Hawk.Cast
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Storm Crow#6.Power = 2
+Bot1.Battlefield.Storm Crow#6.Toughness = 3
+Bot1.Battlefield.Storm Crow#1.Keywords = Flying; Vigilance
+Bot1.Battlefield.Storm Crow#1.Colors = Blue
+Bot1.Battlefield.Suntail Hawk.Power = 2
+Bot1.Battlefield.Suntail Hawk.Keywords = Flying; Vigilance
+Bot2.Battlefield.Suntail Hawk.Power = 1
+Bot2.Battlefield.Suntail Hawk.Keywords = Flying
