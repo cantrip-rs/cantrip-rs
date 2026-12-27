@@ -132,6 +132,19 @@ fn mode_shroud(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Su
     unshroud_counters(g, item)
 }
 
+/// "All creatures lose all abilities. Distribute +1/+1 counters among the targets", each share as announced.
+fn unshroud_shares(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    unshroud_counters(g, item)?;
+    for slot in 0..item.target_count as usize {
+        if g.target_legal(item, slot)
+            && let Target::Object(id) = g.state().target(item, slot)
+        {
+            g.add_counters(id, CounterKind::PlusOne, 10 * g.state().share(item, slot) as i32);
+        }
+    }
+    Ok(())
+}
+
 const CREATURES: &[TargetSpec] = &[up_to(TargetSpec::ANY_NUMBER, creature)];
 const TWO: &[TargetSpec] = &[target(creature), target(creature)];
 
@@ -155,9 +168,19 @@ static MODES: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+static LEFT: CardDef = sorcery("Checked Left", TWO, unshroud_shares);
+static RIGHT: CardDef = sorcery("Checked Right", TWO, unshroud_shares);
+static FUSED: CardDef = CardDef {
+    name: "Checked Left // Checked Right",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    split: Some((&LEFT, &RIGHT)),
+    fuse: true,
+    ..CardDef::BLANK
+};
+
 fn game(players: usize) -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&BEAR, &SHROUDED, &LAND, &ASKS, &STAGED, &UNSHROUDS, &LANDS, &PHASES, &EXILES, &PROTECTS, &MODES])));
+        Box::leak(Box::new(CardTable::new([&BEAR, &SHROUDED, &LAND, &ASKS, &STAGED, &UNSHROUDS, &LANDS, &PHASES, &EXILES, &PROTECTS, &MODES, &LEFT, &RIGHT, &FUSED])));
     let mut g = Game::new(table, &Setup { decks: vec![vec![table.id_of(&LAND); 20]; players], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -182,13 +205,19 @@ fn put(g: &mut Game, def: &'static CardDef) -> ObjectId {
 
 /// YOU's `spell` with `targets`, each for the spec beside it, resolving.
 fn resolve(g: &mut Game, spell: &'static CardDef, targets: &[(Target, u8)]) {
+    resolve_divided(g, spell, targets, &[]);
+}
+
+/// `resolve`, each target with its share of a divided total.
+fn resolve_divided(g: &mut Game, spell: &'static CardDef, targets: &[(Target, u8)], shares: &[u32]) {
     let card = g.cards.id_of(spell);
     let id = g.state.push_obj(Obj::new(card, YOU, Zone::STACK));
     g.state.zone_push(Zone::STACK, id);
     let mut item = stack_item(StackKind::Spell, id, AbilityRef { card, index: 0 }, YOU, &[]);
     item.modes = if spell.modal.is_some() { 0b11 } else { 0 };
+    item.way = if spell.fuse { cantrip_state::WAY_FUSED } else { 0 };
     let (chosen, of): (Vec<Target>, Vec<u8>) = targets.iter().copied().unzip();
-    g.state.set_item_targets(&mut item, &chosen, &of, &[]);
+    g.state.set_item_targets(&mut item, &chosen, &of, shares);
     g.state.stack_push(item);
     let serial = g.state.stack.last().unwrap().serial;
     g.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
@@ -247,6 +276,17 @@ fn the_targets_of_every_mode_are_checked_before_the_first() {
     let [b, c] = [0; 2].map(|_| put(&mut g, &SHROUDED));
     resolve(&mut g, &MODES, &[at(a, 0), at(b, 1), at(c, 2), at(d, 3)]);
     assert_eq!([a, b, c, d].map(|id| counted(&g, id)), [1, 0, 0, 1]);
+}
+
+/// Each half of a fused spell has its part of the one check, beside its part of what was divided (CR 601.2d, 702.102d): the
+/// left half's loss of shroud makes no target of the right half legal.
+#[test]
+fn the_targets_of_both_fused_halves_are_checked_before_the_first() {
+    let mut g = game(2);
+    let [a, d] = [0; 2].map(|_| put(&mut g, &BEAR));
+    let [b, c] = [0; 2].map(|_| put(&mut g, &SHROUDED));
+    resolve_divided(&mut g, &FUSED, &[at(b, 0), at(a, 1), at(d, 2), at(c, 3)], &[1, 2, 3, 4]);
+    assert_eq!([a, b, c, d].map(|id| counted(&g, id)), [21, 0, 0, 31]);
 }
 
 /// A target that stops being a creature is still the target: it gets the counter, but no damage, which only a battle, creature
