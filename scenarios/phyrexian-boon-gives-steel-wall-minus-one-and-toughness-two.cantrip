@@ -1,0 +1,48 @@
+# Phyrexian Boon enchanting Steel Wall, a colorless 0/4 (cast on turn 1 with Mox Pearl and Mox Jet). It is not black, so it gets -1/-2
+# (CR 613.4c): -1/2. Its power goes below zero and it lives (CR 704.5f does not apply: toughness is 2). Mana for Boon is paid from Swamp, Jet and
+# Pearl on turn 3, and the pool is checked empty after the payment.
+
+[Bot1 Deck]
+Phyrexian Boon
+Steel Wall
+Mox Pearl
+Mox Jet
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Boon.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Steel Wall.Power = -1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Steel Wall.Power = -1
+Bot1.Battlefield.Steel Wall.Toughness = 2
+Bot1.Mana =

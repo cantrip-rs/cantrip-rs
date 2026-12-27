@@ -1,0 +1,37 @@
+# Phyrexian Boon enchanting Ornithopter, a colorless 0/2. It is not black, so it gets -1/-2 (CR 613.4c): -1/0, and the state-based
+# action puts it into the graveyard (CR 704.5f). Mana is paid from Swamp, Jet and Pearl on turn 3, and the pool is checked empty.
+
+[Bot1 Deck]
+Phyrexian Boon
+Ornithopter
+Swamp
+Mox Jet
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Boon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Mana =

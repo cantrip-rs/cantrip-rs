@@ -1,0 +1,44 @@
+# Phyrexian Boon ({2}{B}) enchanting Phyrexian Ghoul, a black 2/2 cast on turn 1 with Swamp for its {B} and two Moxen for the generic
+# (pool checked empty). Enchanted creature gets +2/+1 as long as it's black, so the Ghoul is 4/3 on turn 3 (CR 613.4c). The Otherwise
+# branch of -1/-2 does not apply to a black creature, so it is not 1/1.
+
+[Bot1 Deck]
+Phyrexian Ghoul
+Phyrexian Boon
+Swamp
+Mox Jet
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Ghoul.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Boon.Cast(Bot1.Battlefield.Phyrexian Ghoul)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Ghoul.Power = 4
+? Bot1.Battlefield.Phyrexian Ghoul.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Phyrexian Ghoul.Power = 4
+Bot1.Battlefield.Phyrexian Ghoul.Toughness = 3
+Bot1.Mana =

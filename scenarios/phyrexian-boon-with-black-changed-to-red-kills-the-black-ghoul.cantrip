@@ -1,0 +1,46 @@
+# Sleight of Mind changes Black to Red in Phyrexian Boon's text (CR 612.2), so it reads "as long as it's red. Otherwise,
+# it gets -1/-2." The 4/3 Phyrexian Ghoul it enchants is black and not red: it is 1/0 and is put into the graveyard (CR
+# 704.5f), and the Boon after it (CR 704.5m).
+
+[Bot1 Deck]
+Phyrexian Ghoul
+Phyrexian Boon
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Boon.Cast(Bot1.Battlefield.Phyrexian Ghoul)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Ghoul.Power = 4
+? Bot1.Battlefield.Phyrexian Ghoul.Toughness = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Phyrexian Boon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+
+[Expect]
+Bot1.Battlefield.Phyrexian Ghoul = (absent)
+Bot1.Battlefield.Phyrexian Boon = (absent)
