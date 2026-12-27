@@ -1,0 +1,38 @@
+# Repopulate: "Shuffle all creature cards from target player's graveyard into that player's library" (CR 701.24d). Turn 2 Bot2 Lightning
+# Bolts its own Memnite, so Memnite is in Bot2's graveyard beside the Bolt. Turn 3 Bot1 casts Repopulate on Bot2: the Memnite goes into
+# Bot2's library (16 to 17 cards) and the Bolt, not a creature card, stays in the graveyard. Bot1's own graveyard gets only the spell.
+
+[Bot1 Deck]
+Forest
+Repopulate
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Repopulate.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot2.Library.Count = 17
+Bot1.Graveyard = Repopulate
