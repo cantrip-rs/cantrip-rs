@@ -1,0 +1,68 @@
+# Stave Off (CR 115.1, 702.16a, 702.16e, 611.2a): "Target creature gains protection from the color of your choice until end of
+# turn." Turn 6: Bot2's black Bog Rats (1/1) attacks and Bot1 blocks with its 0/2 Ornithopter. After blockers, Bot1 casts Stave Off
+# on the Ornithopter choosing black. The Rats' 1 damage is prevented, so the
+# Ornithopter takes no damage and the Rats survive.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Stave Off
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Disfigure
+Mox Ruby
+Lightning Bolt
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Bog Rats > Bot1)
+Bot1.Block(Ornithopter > Bog Rats)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stave Off.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Colors(Black)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Black
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Combat.Blocks.Count = 1
+[T6 Bot2.Main2]
+? Bot2.Battlefield.Bog Rats.Power = 1
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Ornithopter.Damage = 0
+Prevented = 1 Bog Rats > Ornithopter by Ornithopter
