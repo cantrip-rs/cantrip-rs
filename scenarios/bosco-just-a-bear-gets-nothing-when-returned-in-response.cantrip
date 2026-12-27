@@ -1,0 +1,60 @@
+# Bosco, Just a Bear: "Put two +1/+1 counters on Bosco. He gains trample until end of turn." Bot2 returns Bosco to its owner's hand with
+# Unsummon while the ability is on the stack, so the ability finds no Bosco and does nothing (CR 400.7). The Food stays sacrificed.
+
+[Bot1 Deck]
+Bosco, Just a Bear
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest x16
+
+[Bot2 Deck]
+Unsummon
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bosco, Just a Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bosco, Just a Bear.Activate
+Bot1.Choose(Food Token)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Bosco, Just a Bear)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand = Bosco, Just a Bear; Forest; Forest; Forest
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Forest; Mox Emerald; Mox Pearl; Mox Sapphire

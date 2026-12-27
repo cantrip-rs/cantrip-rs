@@ -1,0 +1,54 @@
+# Bosco's ability costs {2}{G} and sacrifices a Food. Bosco's ETB Food is spent on the first activation (Bosco goes to 6/6); on the same turn
+# the second activation is refused: no Food is left, although Forest and Mox Emerald can still pay {2}{G}.
+
+[Bot1 Deck]
+Bosco, Just a Bear
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bosco, Just a Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bosco, Just a Bear.Activate
+Bot1.Choose(Food Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bosco, Just a Bear.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bosco, Just a Bear; Forest; Forest; Forest; Mox Emerald; Mox Pearl; Mox Sapphire
+? Bot1.Battlefield.Bosco, Just a Bear.Power = 6
+? Bot1.Battlefield.Bosco, Just a Bear.Toughness = 6
