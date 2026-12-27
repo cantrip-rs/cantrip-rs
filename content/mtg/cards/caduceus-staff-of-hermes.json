@@ -1,0 +1,6 @@
+{
+  "name": "Caduceus, Staff of Hermes",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Equipped creature has lifelink.\nAs long as you have 30 or more life, equipped creature gets +5/+5 and has indestructible and \"Prevent all damage that would be dealt to this creature.\"\nEquip {W}{W}"
+}
