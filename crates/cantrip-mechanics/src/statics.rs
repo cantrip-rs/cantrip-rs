@@ -627,6 +627,14 @@ pub fn other_creatures_of_color_you_control<const C: u8>(q: &dyn LayerQuery, sou
     other_creatures_you_control(q, source, affected, so_far) && creatures_of_color::<C>(q, source, affected, so_far)
 }
 
+/// "As long as you control a [color] creature, this creature has ..." (CR 604.1, 613.1f) as `StaticDef::affects`: only the source
+/// itself, and only while its controller controls one of the `creatures_of_color` (the source counts if it is one). An opponent's
+/// creature is not one "you control". Rattleblaze Scarecrow (black, red) and Wingrattle Scarecrow (blue, black) print it.
+pub fn itself_while_you_control_a_creature_of_color<const C: u8>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    affected == source
+        && q.state().battlefield().iter().any(|&id| q.controller(id) == q.controller(source) && creatures_of_color::<C>(q, source, id, &q.chars(id)))
+}
+
 /// "All [subtype]s" (CR 613.1f): every permanent, under either controller, that is the subtype `SUBTYPE` (a `Subtype` as `u16`,
 /// `lands::sub`) as the earlier layers made it, the type read through the words of the source's text (CR 612.2). Living Lands
 /// (Forests) and Kormus Bell (Swamps) print it.
