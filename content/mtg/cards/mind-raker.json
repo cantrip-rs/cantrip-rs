@@ -1,0 +1,8 @@
+{
+  "name": "Mind Raker",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Eldrazi Processor",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nWhen this creature enters, you may put a card an opponent owns from exile into that player's graveyard. If you do, each opponent discards a card."
+}

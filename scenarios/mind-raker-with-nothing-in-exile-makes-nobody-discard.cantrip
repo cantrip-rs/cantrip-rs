@@ -1,0 +1,26 @@
+# Mind Raker's "If you do": no opponent owns a card in exile, so there is nothing to put away and Bot2 keeps its seven cards.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mind Raker
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mind Raker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mind Raker.Power = 3
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard.Count = 0

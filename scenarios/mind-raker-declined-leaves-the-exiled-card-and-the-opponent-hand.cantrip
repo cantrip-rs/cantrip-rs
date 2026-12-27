@@ -1,0 +1,60 @@
+# Mind Raker, declined: with "you may" refused (Bot1.Choose()), the Bolt stays in exile and no opponent discards.
+
+[Bot1 Deck]
+Salvage Drone
+Island
+Island
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mind Raker
+Swamp x15
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Salvage Drone > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Mind Raker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard.Count = 1
+
+[Expect]
+Bot2.Life = 19
+Exile = Lightning Bolt
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 1
