@@ -1,0 +1,74 @@
+# Darksteel Splicer on turn 3 makes one Golem (one opponent). Turn 5, Phyrexian Ghoul (a nontoken Phyrexian Zombie) enters and makes a second Golem.
+# The Ghoul is a Phyrexian, not a Golem: neither it nor the Splicer (a Phyrexian Artificer) has indestructible; only the Golems do.
+
+[Bot1 Deck]
+Darksteel Splicer
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Plains
+Swamp
+Phyrexian Ghoul
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Darksteel Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Ghoul.Power = 2
+? Bot1.Battlefield.Darksteel Splicer.Power = 1
+
+[Expect]
+Bot1.Battlefield.Phyrexian Golem Token#1.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token#1.Keywords = Indestructible
+Bot1.Battlefield.Phyrexian Golem Token#2.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token#2.Keywords = Indestructible
+Bot1.Battlefield.Phyrexian Golem Token#3 = (absent)
+Bot1.Battlefield.Phyrexian Ghoul.Keywords = (absent)
+Bot1.Battlefield.Darksteel Splicer.Keywords = (absent)
