@@ -1,0 +1,41 @@
+# Kozilek's Sentinel ({1}{R}, devoid CR 702.114a): "Whenever you cast a colorless spell, this creature gets +1/+0 until end of turn" (CR 603.2).
+# Bot1 casts Mox Emerald (a colorless artifact spell) on T3: Power 1 becomes 2 once the trigger resolves, and the pump is gone by T5.
+# The Sentinel's own cast on T1 pumps nothing (CR 113.6). Toughness stays 4 and the creature stays colorless.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Emerald
+Kozilek's Sentinel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kozilek's Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kozilek's Sentinel.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kozilek's Sentinel.Power = 2
+? Bot1.Battlefield.Kozilek's Sentinel.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Kozilek's Sentinel.Power = 1
+
+[Expect]
+Bot1.Battlefield.Kozilek's Sentinel.Power = 1
+Bot1.Battlefield.Kozilek's Sentinel.Toughness = 4
+Bot1.Battlefield.Kozilek's Sentinel.Colors = (absent)
+Bot2.Life = 20

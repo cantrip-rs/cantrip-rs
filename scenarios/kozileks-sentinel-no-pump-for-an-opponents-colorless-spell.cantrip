@@ -1,0 +1,28 @@
+# Kozilek's Sentinel: "Whenever you cast a colorless spell". Bot2 casts Memnite on turn 2: nothing is put on the stack
+# above it and the Sentinel's power stays 1.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Kozilek's Sentinel
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kozilek's Sentinel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Kozilek's Sentinel.Power = 1
