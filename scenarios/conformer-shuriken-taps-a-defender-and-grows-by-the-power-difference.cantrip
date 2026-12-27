@@ -1,0 +1,76 @@
+# Conformer Shuriken: the equipped creature's attack trigger taps target creature defending player controls, and puts counters
+# equal to how much greater its power is, both powers as the ability resolves (CR 508.5, 608.2c, 608.2h). The Memnite attacks
+# into a Hill Giant (3 power) that Giant Growth makes 6 in response: five counters, a 6/6. Attacking again, the Giant's 3 is
+# less than its 6: none, and none are lost. Bot1's own Ornithopter can't be targeted.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Memnite
+Ornithopter
+Conformer Shuriken
+Giant Growth
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Hill Giant
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Conformer Shuriken.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Conformer Shuriken.Activate(Memnite)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Hill Giant)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Tapped = true
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 5
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Target(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Memnite.Power = 6
+Bot2.Battlefield.Hill Giant.Tapped = true
