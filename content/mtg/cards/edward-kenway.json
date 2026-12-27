@@ -1,0 +1,8 @@
+{
+  "name": "Edward Kenway",
+  "manaCost": "{2}{U}{B}{R}",
+  "type": "Legendary Creature — Human Assassin Pirate",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "At the beginning of your end step, create a Treasure token for each tapped Assassin, Pirate, and/or Vehicle you control.\nWhenever a Vehicle you control deals combat damage to a player, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled."
+}

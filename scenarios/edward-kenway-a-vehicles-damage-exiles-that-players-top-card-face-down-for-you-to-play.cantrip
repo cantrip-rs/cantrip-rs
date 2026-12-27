@@ -1,0 +1,83 @@
+# Edward Kenway: "Whenever a Vehicle you control deals combat damage to a player, look at the top card of that player's library, then exile it face
+# down. You may play that card for as long as it remains exiled." Smuggler's Copter hits Bot2 on turn 3, whose top card Mountain is exiled face down and
+# hidden from Bot2; Bot1 plays it on turn 7. On turn 5 the Copter exiles Lightning Bolt, which Bot1 casts on turn 7 too, for its cost.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Edward Kenway
+Smuggler's Copter
+Memnite
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x8
+Mountain
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Edward Kenway.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Smuggler's Copter > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Exile.FaceDown = Mountain
+? Bot2.Sees.Bot2.FaceDownExile =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Smuggler's Copter > Bot2)
+[T5 Bot1.Main2]
+? Exile.FaceDown = Mountain; Lightning Bolt
+[T6 Bot2.Main1]
+! Bot2.Exile.Lightning Bolt.Cast(Bot1)
+[T7 Bot1.Main1]
+Bot1.Exile.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 11
+? Exile =
+? Bot1.Battlefield.Mountain.Tapped = true
+
+[Expect]
+Turn = 7
+Bot2.Life = 11
+Bot1.Battlefield.Mountain.Tapped = true
+Exile =
+Bot2.Graveyard = Lightning Bolt; Island; Island; Island
