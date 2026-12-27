@@ -1,0 +1,45 @@
+# Artificial Evolution changes Goblin to Bear in Foothill Guide's text (CR 612.2), so it has protection from Bears and no longer
+# from Goblins. Bot2's Grizzly Bears can't block it (CR 702.16f); Bot2's Raging Goblin, a Goblin, does and is destroyed.
+
+[Bot1 Deck]
+Plains
+Foothill Guide
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Foothill Guide.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Foothill Guide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Bear)
+Bot1.Attack(Foothill Guide > Bot2)
+! Bot2.Block(Grizzly Bears > Foothill Guide)
+Bot2.Block(Raging Goblin > Foothill Guide)
+[T3 Bot1.Main2]
+? Turn = 3
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Raging Goblin; Black Lotus
