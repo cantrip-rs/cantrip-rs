@@ -1,0 +1,39 @@
+# Giant Harbinger looks for "a Giant card", not a creature card: Crib Swap, a Kindred Instant with changeling (CR 702.73a), is one too
+# (CR 205.3m, 109.2a), and is put on top.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Giant Harbinger
+Island x3
+Island
+Island
+Crib Swap
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Giant Harbinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Crib Swap)
+
+[Expect]
+Stack.Count = 0
+Bot1.Revealed = Crib Swap
+Bot1.Library.Top = Crib Swap
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1

@@ -1,0 +1,48 @@
+# Giant Harbinger, {4}{R} 3/4: "When this creature enters, you may search your library for a Giant card, reveal it, then shuffle and
+# put that card on top." Paid with a Mountain, Mox Ruby and Black Lotus (five red). Bot1 accepts; Goblin Piker, not a Giant, is
+# refused, and so are two Giant cards; Hill Giant, third from the top, is revealed and put on top after the one shuffle (CR 701.23,
+# 701.24b).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Giant Harbinger
+Island x3
+Island
+Island
+Hill Giant
+Crib Swap
+Goblin Piker
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Giant Harbinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Goblin Piker)
+! Bot1.Search(Hill Giant; Crib Swap)
+Bot1.Search(Hill Giant)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mountain; Mox Ruby; Giant Harbinger
+Bot1.Hand = Island; Island; Island
+Bot1.Revealed = Hill Giant
+Bot1.Library.Top = Hill Giant
+Bot1.Library.Count = 15
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
