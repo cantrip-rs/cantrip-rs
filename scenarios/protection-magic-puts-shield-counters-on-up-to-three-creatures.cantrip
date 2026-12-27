@@ -1,0 +1,72 @@
+# Protection Magic (CR 122.1c): shield counters on up to three creatures, Bot2's among them; four can't be targeted. Bot2's
+# Lightning Bolt on Bot1's Llanowar Elves then removes the counter instead of dealing damage.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Llanowar Elves
+Grizzly Bears
+Protection Magic
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Savannah Lions
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Protection Magic.Cast
+! Bot1.Target(Bot1.Battlefield.Llanowar Elves; Bot1.Battlefield.Grizzly Bears; Bot2.Battlefield.Llanowar Elves; Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves; Bot1.Battlefield.Grizzly Bears; Bot2.Battlefield.Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Counters.Shield = 1
+? Bot1.Battlefield.Grizzly Bears.Counters.Shield = 1
+? Bot2.Battlefield.Savannah Lions.Counters.Shield = 1
+? Bot2.Battlefield.Llanowar Elves.Counters.Shield = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Counters.Shield = (absent)
+Bot1.Battlefield.Llanowar Elves.Damage = 0
+Bot2.Graveyard = Lightning Bolt; Black Lotus
