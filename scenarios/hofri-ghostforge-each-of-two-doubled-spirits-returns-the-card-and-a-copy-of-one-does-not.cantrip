@@ -1,0 +1,76 @@
+# Parallel Lives makes two Spirits of the dead Grizzly Bears, and Cackling Counterpart two copies of one of them. A copy has the ability
+# but isn't linked to the exiled card, so its leaving returns nothing. The second of Hofri's own two tokens leaving returns the card; the
+# first leaving afterwards finds it no longer in exile (the card's rulings).
+
+[Variant]
+Bot1: hand 17; maximum 22
+
+[Bot1 Deck]
+Black Lotus x9
+Hofri Ghostforge
+Parallel Lives
+Grizzly Bears
+Shock
+Cackling Counterpart
+Swords to Plowshares x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hofri Ghostforge.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shock.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#2.ManaValue = 2
+? Bot1.Battlefield.Grizzly Bears#3 = (absent)
+? Bot1.Battlefield.Grizzly Bears#2.Power = 3
+Bot1.Hand.Cackling Counterpart.Cast(Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#4.ManaValue = 2
+? Bot1.Battlefield.Grizzly Bears#5 = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Grizzly Bears#4)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+Bot1.Hand.Swords to Plowshares.Cast(Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile =
+? Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Hand.Swords to Plowshares.Cast(Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.ManaValue = 2
+? Bot1.Graveyard.Grizzly Bears.Power = 2
