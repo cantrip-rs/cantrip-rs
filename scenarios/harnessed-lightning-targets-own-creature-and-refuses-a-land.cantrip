@@ -1,0 +1,33 @@
+# Harnessed Lightning: "Choose target creature" (CR 115.1). Bot1 may target its own Llanowar Elves, and a Mountain on the battlefield is
+# not a legal target, so casting at the Mountain is refused. Bot1 declines to pay, so its own Elves takes no damage and it keeps all three.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mountain
+Harnessed Lightning
+Mountain x4
+Mountain x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Harnessed Lightning.Cast(Mountain)
+! Bot1.Hand.Harnessed Lightning.Cast(Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Harnessed Lightning.Cast(Llanowar Elves)
+Bot1.Number(0)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 3
+Bot1.Battlefield.Llanowar Elves.Damage = 0

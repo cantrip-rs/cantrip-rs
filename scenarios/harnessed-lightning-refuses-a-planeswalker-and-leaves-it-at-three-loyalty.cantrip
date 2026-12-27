@@ -1,0 +1,46 @@
+# Harnessed Lightning: "Choose target creature" (CR 115.1). A planeswalker is not a creature, so Bot1 cannot target Grist, the Hunger
+# Tide on the battlefield: the cast is refused. Grist keeps its three loyalty counters and Bot1 gets no energy. Bot2's
+# Ornithopter would be a legal target, so only the kind of target is refused.
+
+[Bot1 Deck]
+Bayou
+Grist, the Hunger Tide
+Mountain
+Harnessed Lightning
+Bayou
+Bayou
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Bayou.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Bayou#1.Activate(Ability: Add {B})
+Bot1.Battlefield.Bayou#2.Activate(Ability: Add {G})
+Bot1.Battlefield.Bayou#3.Activate(Ability: Add {G})
+Bot1.Hand.Grist, the Hunger Tide.Cast
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Harnessed Lightning.Cast(Grist, the Hunger Tide)
+
+[Expect]
+Turn = 7
+Bot1.Energy = 0
+Bot1.Battlefield.Grist, the Hunger Tide.Types = Planeswalker
+Bot1.Battlefield.Grist, the Hunger Tide.Counters.Loyalty = 3
