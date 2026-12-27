@@ -958,6 +958,12 @@ pub const fn forest_cards(count: Count) -> Selection {
 /// "A Forest card", which may be left unfound (CR 701.23b): Nature's Lore, Three Visits and Wood Elves search for it.
 pub const FOREST_CARD: Selection = forest_cards(up_to(1));
 
+const MOUNTAIN: Part = subtype_card(Subtype::Mountain);
+
+/// "A Mountain card" (CR 205.3i, 305.6), basic or not, the type read through the words of the text of the card that asks (CR 612.2),
+/// which may be left unfound (CR 701.23b): There and Back Again searches for it.
+pub const MOUNTAIN_CARD: Selection = Selection::of(up_to(1), &[MOUNTAIN]).called("Mountain");
+
 const PLAINS: Part = subtype_card(Subtype::Plains);
 
 /// `count` Plains cards (CR 205.3i, 305.6): land cards with the subtype Plains, basic or not, the type read through the words of the
