@@ -1,0 +1,8 @@
+{
+  "name": "Bristling Hydra",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Hydra",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you get {E}{E}{E} (three energy counters).\nPay {E}{E}{E}: Put a +1/+1 counter on this creature. It gains hexproof until end of turn."
+}
