@@ -1,0 +1,64 @@
+# Frenzied Fugue enters on Grizzly Bears, tapped by Twiddle: Bot1 gains control of it, it untaps, has haste and attacks.
+# On Bot2's turn it is Bot2's again, and nothing triggers at Bot2's upkeep. At Bot1's next upkeep Bot1 takes it again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Frenzied Fugue
+Mox Sapphire
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Memnite
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frenzied Fugue.Cast(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Frenzied Fugue.Tapped = false
