@@ -1,0 +1,28 @@
+# No card to scry or to reveal: nothing is put onto the battlefield, and nothing is drawn, so Bot1 doesn't lose for drawing from an empty library.
+[Variant]
+Bot1: hand 3; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Thrasios, Triton Hero
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thrasios, Triton Hero.Cast(Spend: G, U)
+Bot1.Battlefield.Thrasios, Triton Hero.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Battlefield = Thrasios, Triton Hero
