@@ -43,12 +43,13 @@ fn only_walls(q: &dyn LayerQuery, _: ObjectId, asker: &Asker, _: &Chars) -> bool
 
 /// The names of the implemented cards whose text targets a Wall and which are not on the list above, with why.
 #[cfg(test)]
-static NOT_ONLY_WALLS: [(&str, &str); 2] = [
+static NOT_ONLY_WALLS: [(&str, &str); 3] = [
     (
         "Glyph of Delusion",
         "its second target is any creature that the Wall blocked, so the spell can target a non-Wall (ruling 2004-10-04)",
     ),
     ("Tower of Coireall", "its target is any creature; \"Walls\" only names what that creature can't be blocked by"),
+    ("Welcome to . . .", "its targets are noncreature artifacts, which the ability only then makes Walls"),
 ];
 
 /// The cards of `ONLY_WALLS`, for the completeness test.
