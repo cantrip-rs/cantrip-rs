@@ -1,0 +1,6 @@
+{
+  "name": "Seer's Lantern",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}
