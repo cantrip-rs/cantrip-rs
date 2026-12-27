@@ -1,0 +1,45 @@
+# Tempest Harvester: "{T}, Pay {E}" pays one counter per loot (CR 107.14, 602.2). Its two counters from entering are spent on turns 5
+# and 7 (it untaps in Bot1's untap step of turn 7), and on turn 9 the ability is refused on its cost: untapped, with no counter.
+
+[Bot1 Deck]
+Tempest Harvester
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tempest Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tempest Harvester.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Energy = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Tempest Harvester.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Energy = 0
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Tempest Harvester.Activate(Ability: #2; Cost: short)
+? Bot1.Energy = 0
+? Bot1.Battlefield.Tempest Harvester.Tapped = false
+
+[Expect]
+Turn = 9
+Bot1.Energy = 0
+Bot1.Battlefield.Tempest Harvester.Tapped = false
