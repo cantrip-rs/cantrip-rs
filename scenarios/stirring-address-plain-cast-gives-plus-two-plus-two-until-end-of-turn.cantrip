@@ -1,0 +1,57 @@
+# Stirring Address, plain cast for {1}{W} (CR 611.2a): "target creature you control" gets +2/+2 until end of turn. On Turn 3, with two
+# Plains, Savannah Lions (2/1) becomes 4/3 and attacks unblocked. Casting at Bot2's Llanowar Elves is refused (`!`: not a creature you
+# control). On Turn 4 the Lions is 2/1 again.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Stirring Address
+Plains
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Stirring Address.Cast(Llanowar Elves)
+Bot1.Hand.Stirring Address.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Graveyard = Stirring Address
