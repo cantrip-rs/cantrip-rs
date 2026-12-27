@@ -1,0 +1,32 @@
+# Dune Mover, {2} 2/1 toxic 1: "When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put
+# that card on top." Paid with Black Lotus. Bot1 accepts; Savannah, a nonbasic
+# land, is refused, and so are two basic lands; Forest is revealed and put on top.
+
+[Bot1 Deck]
+Black Lotus
+Dune Mover
+Island x5
+Savannah
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dune Mover.Cast
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Savannah)
+! Bot1.Search(Forest; Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Dune Mover
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Top = Forest
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Forest
