@@ -1,0 +1,54 @@
+# Nightbird's Clutches: "Up to two target creatures can't block this turn." Bot2 has three creatures: Memnite, Ornithopter and Phyrexian Walker.
+# On turn 3 Bot1 casts it for {1}{R} (Island and Mox Ruby) and choosing all three is refused. Choosing Memnite and Phyrexian Walker is accepted:
+# neither blocks, and Bot2's untargeted Ornithopter blocks Bot1's Memnite, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Island
+Memnite
+Mox Jet
+Mox Ruby
+Nightbird's Clutches
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nightbird's Clutches.Cast
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Phyrexian Walker; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+! Bot2.Block(Phyrexian Walker > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Nightbird's Clutches
+Stack.Count = 0
