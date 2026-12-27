@@ -1,0 +1,79 @@
+# Dire-Strain Rampage {1}{R}{G} destroys Bot2's Ancient Den, an artifact that is a land too: a land was destroyed this way, so
+# its controller, Bot2, searches for up to two basic land cards, put onto the battlefield tapped. The flashback {3}{R}{G},
+# refused with four mana, destroys Bot2's Bitterblossom, no land: one basic land and no more. A creature that is nothing else is
+# no target. The spell is exiled.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Dire-Strain Rampage
+Gleemox
+Grizzly Bears
+Island x40
+
+[Bot2 Deck]
+Gleemox x2
+Ancient Den
+Bitterblossom
+Forest x3
+Plains x3
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ancient Den.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Bitterblossom.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Dire-Strain Rampage.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Hand.Dire-Strain Rampage.Cast(Bot2.Battlefield.Ancient Den)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Plains; Forest; Forest)
+Bot2.Search(Plains; Forest)
+? Bot2.Battlefield.Plains.Tapped = true
+? Bot2.Battlefield.Forest.Tapped = true
+? Bot2.Shuffles = 1
+! Bot1.Graveyard.Dire-Strain Rampage.Cast(Bot2.Battlefield.Bitterblossom; Ability: Flashback; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Graveyard.Dire-Strain Rampage.Cast(Bot2.Battlefield.Bitterblossom; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Plains; Forest)
+Bot2.Search(Plains)
+
+[Expect]
+Exile = Dire-Strain Rampage
+Bot2.Graveyard = Bitterblossom; Ancient Den
+Bot2.Battlefield.Plains#2.Tapped = true
+Bot2.Shuffles = 2
+Bot1.Shuffles = 0
