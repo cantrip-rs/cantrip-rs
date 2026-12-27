@@ -304,3 +304,26 @@ fn a_named_players_hand_size_may_vary_with_the_game() {
     enter(&mut g, &BEAR);
     assert_eq!(maximum_hand_size(&cx(&mut g), THEM), Some(5));
 }
+
+/// Inspired Idea's kind, "Your maximum hand size is reduced by three" from a resolved spell (CR 402.2, 611.2a): each such effect
+/// takes its own three, a rule that sets the maximum after them replaces what they left, and one made later takes from that (CR
+/// 613.11, 613.7). It is its controller's alone, and it never leaves less than nothing.
+#[test]
+fn resolved_hand_size_reductions_add_up_in_timestamp_order() {
+    let mut g = hand_game();
+    let source = enter(&mut g, &BEAR);
+    effect(&mut g, source, source, EffectKind::MaximumHandSizeReduced(3));
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(4));
+    assert_eq!(maximum_hand_size(&cx(&mut g), THEM), Some(7), "its controller's alone");
+    effect(&mut g, source, source, EffectKind::MaximumHandSizeReduced(3));
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(1), "two add up");
+    effect(&mut g, source, source, EffectKind::MaximumHandSizeReduced(3));
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(0), "no less than nothing");
+    effect(&mut g, source, source, EffectKind::MaximumHandSize(Some(5)));
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(5), "a later one sets it");
+    effect(&mut g, source, source, EffectKind::MaximumHandSizeReduced(3));
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(2), "and a later one still takes from that");
+    enter(&mut g, &TOWER);
+    effect(&mut g, source, source, EffectKind::MaximumHandSizeReduced(3));
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), None, "no maximum less three is no maximum");
+}

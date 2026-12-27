@@ -260,6 +260,22 @@ fn damage_that_cant_be_prevented_leaves_the_effect_and_does_nothing_more() {
     assert_eq!(prevention_effects(&cx), [Shield::NextTime]);
 }
 
+/// "During that turn, damage can't be prevented" of an extra turn (CR 615.12, 611.2a; Alchemist's Gambit): the damage of any other
+/// turn is prevented, and that turn's is dealt to a player and to a permanent alike.
+#[test]
+fn damage_cant_be_prevented_in_the_extra_turn_the_effect_is_about_alone() {
+    for (extra, dealt) in [(0, 0), (6, 0), (7, 3)] {
+        let Table { mut game, palm, bear, mine, .. } = table();
+        let mut cx = cx(&mut game);
+        shield(&mut cx, palm, palm, PLAIN, Target::Player(YOU), Shield::Next(3));
+        shield(&mut cx, palm, palm, PLAIN, Target::Object(mine), Shield::Next(3));
+        cantrip_api::Game::add_player_effect(&mut cx, THEM, palm, EffectKind::DamageCantBePrevented, Duration::EndOfExtraTurn(7));
+        cx.st().update_turn(|t| t.extra = extra);
+        assert_eq!(damage(&mut cx, bear, Target::Player(YOU), 3, false), dealt, "extra turn {extra}");
+        assert_eq!(damage(&mut cx, bear, Target::Object(mine), 3, false), dealt, "extra turn {extra}");
+    }
+}
+
 /// CR 616.1: a "next time" with more to do is ordered with a shield on the same damage by the player dealt it, and the
 /// order changes what happens. The shield first prevents 2 and the Palm the 1 left, which it deals; the Palm first prevents
 /// all 3, which it deals, and the shield is untouched.

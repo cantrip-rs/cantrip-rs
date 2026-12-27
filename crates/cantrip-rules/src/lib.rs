@@ -208,6 +208,8 @@ mod surge_freerunning_tests;
 #[cfg(test)]
 mod awaken_tests;
 #[cfg(test)]
+mod way_targets_tests;
+#[cfg(test)]
 mod control_at_once_tests;
 #[cfg(test)]
 mod control_ban_tests;

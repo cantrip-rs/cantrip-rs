@@ -486,7 +486,14 @@ pub fn return_subject_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), 
 /// the Infinite, CR 603.7, 725.1e), it never triggers. Final Fortune, Last Chance and Chance for
 /// Glory print it.
 pub fn extra_turn_then_lose(g: &mut dyn Game, item: &StackItem, ability: u8) {
-    let Some(turn) = g.add_extra_turn(item.controller) else { return };
+    if let Some(turn) = g.add_extra_turn(item.controller) {
+        lose_at_that_end_step(g, item, turn, ability);
+    }
+}
+
+/// The second sentence of `extra_turn_then_lose` alone, about the extra turn `turn` a card has given: Alchemist's Gambit says
+/// more of that turn, and loses this sentence when cleaved.
+pub fn lose_at_that_end_step(g: &mut dyn Game, item: &StackItem, turn: u32, ability: u8) {
     let card = ability_card(g, item);
     g.delayed_trigger(
         DelayedWhen::ExtraTurnStep { step: Step::End, turn },
@@ -497,7 +504,7 @@ pub fn extra_turn_then_lose(g: &mut dyn Game, item: &StackItem, ability: u8) {
     );
 }
 
-/// The delayed ability `extra_turn_then_lose` sets up; a card lists it among its `delayed` abilities.
+/// The delayed ability `lose_at_that_end_step` sets up; a card lists it among its `delayed` abilities.
 pub const LOSE_AT_THAT_END_STEP: AbilityDef = delayed_trigger(crate::effects::you_lose_the_game, "At the beginning of that turn's end step, you lose the game.");
 
 /// `at_next_end_step_about` for "at the beginning of the [step] on your next turn" (CR 603.7): that step of the ability's

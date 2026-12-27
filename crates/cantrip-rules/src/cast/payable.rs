@@ -680,15 +680,16 @@ fn mode_masks(cx: &Cx, asker: &Asker, modal: &ModalDef, range: (u8, u8)) -> Vec<
 
 /// Whether a cast may be begun (CR 601.2a-c): where its modes and targets could be announced (`offer_spell`), whatever its cost
 /// (the owner's decision of 2026-12-14). Overloaded, it has no targets and no modes to announce (CR 702.96b): offered though
-/// there is nothing the card could target. For its awaken cost, a land its caster controls must be there to target beside its own
-/// targets (CR 702.113b, 601.2c).
+/// there is nothing the card could target. By a way that gives it other targets (`CardTable::targets_of_way`), those must be there
+/// and not its own (CR 601.2c): for awaken a land its caster controls beside them (CR 702.113b), for cleave what its text
+/// without the bracketed words can target (CR 702.148a).
 pub(crate) fn offer_begun(cx: &Cx, asker: &Asker, def: &'static CardDef, option: &mut ActionOption) -> bool {
     if option.index == WAY_OVERLOAD {
         return true;
     }
     let card = cx.s().obj(asker.source).card;
-    if cx.cards().awakens(card, option.index) {
-        return slots_satisfiable(cx, asker, cx.cards().spell_targets_by_way(card, def, option.index));
+    if let Some(specs) = cx.cards().targets_of_way(card, option.index) {
+        return slots_satisfiable(cx, asker, specs);
     }
     offer_spell(cx, asker, def, option)
 }

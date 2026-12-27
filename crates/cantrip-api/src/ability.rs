@@ -1814,7 +1814,7 @@ impl crate::GrantedPreventionDef {
 
 /// An alternative way to cast the card (CR 118.9): for `cost`, from the zone `from`.
 pub const fn way(cost: Cost, from: ZoneKind, text: &'static str) -> WayDef {
-    WayDef { text, cost, from, only_from: false, exile_after: false, condition: None, instant_speed: false, enters_attacking: false, kind: WayKind::Other, turn_up: Cost::NONE, turn_up_change: None, cost_change: None }
+    WayDef { text, cost, from, only_from: false, exile_after: false, condition: None, instant_speed: false, enters_attacking: false, kind: WayKind::Other, turn_up: Cost::NONE, turn_up_change: None, cost_change: None, targets: None }
 }
 
 /// "A card with flashback" (CR 702.34a): the card has the keyword itself, read from what it is now, so a card exiled face down,
@@ -1878,6 +1878,12 @@ impl WayDef {
     /// (CR 601.2f, 118.7).
     pub const fn cost_change(self, change: CostChange) -> WayDef {
         WayDef { cost_change: Some(change), ..self }
+    }
+
+    /// Cast this way the spell has these targets in place of its own (`WayDef::targets`): the targets of its text without the
+    /// words in square brackets, for cleave (CR 702.148a).
+    pub const fn targets(self, targets: &'static [TargetSpec]) -> WayDef {
+        WayDef { targets: Some(targets), ..self }
     }
 
     /// A permanent spell cast this way enters tapped and attacking what the creature its cost returned to its owner's hand

@@ -1181,19 +1181,18 @@ fn judged_as_it_resolves(cx: &mut Cx, card: ObjectId, player: PlayerId, when: Wh
         };
         judged.push((f, cast, targets));
     }
-    // Cast for its awaken cost it needs a land to target beside its own targets (CR 702.113b), judged by the way and not the face.
+    // By a way that gives the spell other targets than its own - awaken's land beside them (CR 702.113b), cleave's text without the
+    // bracketed words (CR 702.148a) - those are judged, and not the face's.
     let printed = cx.s().obj(card).card;
-    let mut unawakened: Vec<u8> = Vec::new();
+    let mut by_way: Vec<(u8, bool)> = Vec::new();
     for way in ways.iter() {
-        if cx.cards().awakens(printed, way.index) && !awakens_as_cast(cx, card, way, player, x) {
-            unawakened.push(way.index);
+        if let Some(specs) = cx.cards().targets_of_way(printed, way.index) {
+            by_way.push((way.index, specs_as_cast(cx, card, way, specs, player, x)));
         }
     }
     ways.retain(|way| {
-        if unawakened.contains(&way.index) {
-            return false;
-        }
         let &(_, cast, targets) = judged.iter().find(|&&(j, ..)| j == way.face_index).expect("each face judged");
+        let targets = by_way.iter().find(|&&(index, _)| index == way.index).map_or(targets, |&(_, met)| met);
         cast && (targets || way.index == WAY_OVERLOAD)
     });
 }
@@ -1262,11 +1261,11 @@ fn targets_as_cast(cx: &mut Cx, card: ObjectId, way: u8, player: PlayerId, x: An
     })
 }
 
-/// Whether `card` cast by `player` for its awaken cost, its way `way`, could announce its own targets and the land (CR 702.113b,
-/// 601.2c), judged where the card is and, where something reads the spell that would target, as that spell (`targets_as_cast`);
+/// Whether `card` cast by `player` by `way`, which gives the spell the targets `specs` (`CardTable::targets_of_way`) could announce
+/// them (CR 601.2c), judged where the card is and, where something reads the spell that would target, as that spell
+/// (`targets_as_cast`);
 /// `x`, whether the cost paid announces an X.
-fn awakens_as_cast(cx: &mut Cx, card: ObjectId, way: &Way, player: PlayerId, x: bool) -> bool {
-    let specs = cx.cards().spell_targets_by_way(cx.s().obj(card).card, way.face, way.index);
+fn specs_as_cast(cx: &mut Cx, card: ObjectId, way: &Way, specs: &'static [TargetSpec], player: PlayerId, x: bool) -> bool {
     let asker = Asker::spell(card, player);
     let here = {
         // A card exiled face down is judged as the spell it would be (CR 406.3a-b).

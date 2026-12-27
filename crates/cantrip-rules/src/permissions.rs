@@ -332,7 +332,7 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
 /// permanent they control, an emblem they have (CR 114.4), a permanent anyone controls that names them (Cursed Rack's
 /// chosen player), or an effect a resolved spell made. They apply in timestamp order (CR 613.11, 613.7): one that sets the
 /// maximum replaces what the earlier ones left, one that increases it (Trusted Advisor) adds to it,
-/// one that reduces it (Thought Devourer) takes from it, and no maximum stays none. Less than zero at the end is a maximum of
+/// one that reduces it (Thought Devourer, Inspired Idea) takes from it, and no maximum stays none. Less than zero at the end is a maximum of
 /// zero (CR 107.1b), but only there: a later increase first makes up what the reductions took beyond zero.
 pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
     enum Says {
@@ -341,10 +341,13 @@ pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
     }
     let mut effects: Vec<(u32, Says)> = Vec::new();
     for e in &cx.s().effects {
-        if let EffectKind::MaximumHandSize(maximum) = e.kind
-            && e.controller == player
-        {
-            effects.push((e.timestamp, Says::Is(maximum)));
+        let says = match e.kind {
+            EffectKind::MaximumHandSize(maximum) => Says::Is(maximum),
+            EffectKind::MaximumHandSizeReduced(by) => Says::ChangedBy(-i64::from(by)),
+            _ => continue,
+        };
+        if e.controller == player {
+            effects.push((e.timestamp, says));
         }
     }
     // Each player's permanents: "your maximum hand size" of `player`'s own, and of anyone's a rule that names `player`.

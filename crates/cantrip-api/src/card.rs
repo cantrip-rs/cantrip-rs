@@ -2454,6 +2454,11 @@ pub struct WayDef {
     /// it, among the card's own changes (`CardDef::own_cost_changes`), and for no other way of casting the card
     /// (`WayDef::cost_change`).
     pub cost_change: Option<CostChange>,
+    /// The targets the spell has when cast this way, where the way changes its text (CR 601.2b-c: the way is announced before the
+    /// targets): cleave removes the words in square brackets (CR 702.148a), so "target [attacking] creature" is "target
+    /// creature". They stand in place of the card's own (`CardTable::spell_targets_by_way`), and a copy of the spell has them
+    /// too (CR 707.10). `None` for a way that leaves the targets as printed.
+    pub targets: Option<&'static [TargetSpec]>,
 }
 
 impl CardDef {
@@ -7987,20 +7992,20 @@ impl CardTable {
 
     /// The target specs of the spell the card `card` is cast as by its way `way` (`Way::index`; CR 601.2b-c: the way is
     /// announced first), `def` the face that casts: none overloaded, where "each" stands for "target" (CR 702.96b); cast for
-    /// its awaken cost, the awaken ability's land after its own (CR 702.113b); otherwise its own (`spell_targets_of`).
+    /// its awaken cost or its cleave cost, that way's (`targets_of_way`); otherwise its own (`spell_targets_of`).
     pub fn spell_targets_by_way(&self, card: CardId, def: &'static CardDef, way: u8) -> &'static [TargetSpec] {
         if way == WAY_OVERLOAD {
             return &[];
         }
-        if self.awakens(card, way) {
-            return self.awakened_targets[card.0 as usize].unwrap_or(&[]);
-        }
-        self.spell_targets_of(def)
+        self.targets_of_way(card, way).unwrap_or_else(|| self.spell_targets_of(def))
     }
 
-    /// Whether the way `way` of casting `card` is its awaken cost (CR 702.113a).
-    pub fn awakens(&self, card: CardId, way: u8) -> bool {
-        way > 0 && self.get(card).ways.get(usize::from(way) - 1).is_some_and(|w| w.kind == WayKind::Awaken)
+    /// The target specs the way `way` of casting `card` gives the spell in place of its own, for a way that does: awaken, the
+    /// spell's own and then the awaken ability's land (CR 702.113b); a way that changes the text, those of the text it leaves
+    /// (`WayDef::targets`: cleave, CR 702.148a).
+    pub fn targets_of_way(&self, card: CardId, way: u8) -> Option<&'static [TargetSpec]> {
+        let own = self.get(card).ways.get(usize::from(way).checked_sub(1)?)?;
+        if own.kind == WayKind::Awaken { self.awakened_targets[card.0 as usize] } else { own.targets }
     }
 
     pub fn id_of(&self, def: &'static CardDef) -> CardId {
