@@ -1,0 +1,32 @@
+# Ceremonial Knife costs {1}: turn 1 Bot1 pays it with Mox Pearl, leaving Mox Jet as the only untapped source, one short of
+# Equip {2}. The equip is refused and the Ornithopter stays 0/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Ceremonial Knife
+Ornithopter
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ceremonial Knife.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Ceremonial Knife.Activate(Ability: Equip; Ornithopter; Mana: short)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ceremonial Knife.AttachedTo = (absent)

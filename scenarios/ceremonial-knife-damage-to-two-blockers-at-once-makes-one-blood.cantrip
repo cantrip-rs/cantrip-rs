@@ -1,0 +1,54 @@
+# "Whenever this creature deals combat damage" names no recipient, so damage dealt to two creatures at the same time is one
+# event and one trigger (CR 603.2c, 510.2). Ceremonial Knife makes Grizzly Bears 3/2; two Phyrexian Walkers (0/3) block, the
+# Bears deal 1 to one and 2 to the other, and Bot1 gets one Blood token.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Ceremonial Knife
+Grizzly Bears
+Plains x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ceremonial Knife.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ceremonial Knife.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Phyrexian Walker#1 > Grizzly Bears; Phyrexian Walker#2 > Grizzly Bears)
+[T3 Bot1.CombatDamage]
+Bot1.AssignDamage(Grizzly Bears > Phyrexian Walker#1: 1; Grizzly Bears > Phyrexian Walker#2: 2)
+? Bot2.Battlefield.Phyrexian Walker#1.Damage = 1
+? Bot2.Battlefield.Phyrexian Walker#2.Damage = 2
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Jet; Mox Emerald; Ceremonial Knife; Grizzly Bears; Blood Token
