@@ -28,18 +28,8 @@ fn opponent_discards_a_noncreature_nonland_card(q: &dyn Query, me: &Asker, event
     opponents_discarded_card(q, me, event).filter(|chars| !chars.is(CardType::Creature) && !chars.is(CardType::Land)).and(Fired::PLAIN)
 }
 
-/// "Add {B}{B}" (CR 106.4): a triggered ability that triggers on a discard, not on mana, is no mana ability (CR 605.1b); it
-/// uses the stack, and the mana is in its controller's pool until the step ends.
-fn add_bb(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_mana(item.controller, Mana::B, 2);
-    Ok(())
-}
-
-/// "Draw a card" (CR 121.1).
-fn draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::draw(g, item, 1)
-}
-
+/// "Add {B}{B}" is no mana ability: it triggers on a discard, not on mana (CR 605.1b), so it uses the stack. It is still mana this
+/// permanent could produce (CR 106.7).
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -47,10 +37,15 @@ pub static CARD: CardDef = CardDef {
             tokens::create_zombies::<1>,
             "Whenever an opponent discards a creature card, create a 2/2 black Zombie creature token.",
         ),
-        triggered(when_asked(EventMask::DISCARDED, opponent_discards_a_land_card), add_bb, "Whenever an opponent discards a land card, add {B}{B}."),
+        triggered(
+            when_asked(EventMask::DISCARDED, opponent_discards_a_land_card),
+            effects::add_mana_of_kind::<{ Mana::B as u8 }, 2>,
+            "Whenever an opponent discards a land card, add {B}{B}.",
+        )
+        .produces_mana(),
         triggered(
             when_asked(EventMask::DISCARDED, opponent_discards_a_noncreature_nonland_card),
-            draw_a_card,
+            effects::draw_a_card,
             "Whenever an opponent discards a noncreature, nonland card, draw a card.",
         ),
     ],

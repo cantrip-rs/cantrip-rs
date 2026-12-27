@@ -1,0 +1,53 @@
+# CR 106.7: the mana a permanent could produce is what any of its abilities could add, a triggered one too. Opalescence makes
+# Waste Not a creature and Ashaya makes that creature a Forest land, so it is a land Bot1 controls that could produce {B}{B}, and
+# Reflecting Pool can tap for black. No other land Bot1 controls makes anything but green.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Ashaya, Soul of the Wild
+Opalescence
+Waste Not
+Reflecting Pool
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashaya, Soul of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashaya, Soul of the Wild.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Waste Not.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Reflecting Pool.Play
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(B)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Reflecting Pool.Tapped = true
+Bot1.Battlefield.Waste Not.Types = Enchantment; Land; Creature
