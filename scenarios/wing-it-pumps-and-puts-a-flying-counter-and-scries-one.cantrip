@@ -1,0 +1,37 @@
+# Wing It ({1}{W}) on Bot1's turn 3 targets Bot2's 0/2 Ornithopter: it gets +2/+2 (power 2) and a flying counter. The scry 1 sees Island
+# (card 9), which goes to the bottom.
+[Bot1 Deck]
+Plains
+Mountain
+Wing It
+Forest
+Forest
+Island
+Island
+Forest
+Island
+Island x11
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wing It.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Ornithopter.Counters.Flying = 1
+Bot1.Hand.Count = 5
