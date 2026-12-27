@@ -1,0 +1,8 @@
+{
+  "name": "Void Attendant",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Eldrazi Processor",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\n{1}{G}, Put a card an opponent owns from exile into that player's graveyard: Create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\""
+}
