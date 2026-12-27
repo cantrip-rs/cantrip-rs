@@ -1,0 +1,44 @@
+# Void Beckoner's cycling ({2}{B}, discard: draw a card) triggers "put a deathtouch counter on target creature you control". Bot1 pays
+# {2}{B} with three Moxes, its only creature, Memnite, gets a deathtouch counter when the trigger resolves, and the card is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Memnite
+Void Beckoner
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Void Beckoner.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Counters.Deathtouch = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Void Beckoner
+Bot1.Battlefield.Memnite.Counters.Deathtouch = 1
+Bot1.Library.Count = 17
