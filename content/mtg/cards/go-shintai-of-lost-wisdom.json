@@ -1,0 +1,11 @@
+{
+  "name": "Go-Shintai of Lost Wisdom",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Enchantment Creature — Shrine",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your end step, you may pay {1}. When you do, target player mills X cards, where X is the number of Shrines you control. (To mill a card, a player puts the top card of their library into their graveyard.)",
+  "keywords": [
+    "Flying"
+  ]
+}
