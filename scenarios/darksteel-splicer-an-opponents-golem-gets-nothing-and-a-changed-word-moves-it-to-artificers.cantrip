@@ -1,0 +1,65 @@
+# Darksteel Splicer: "Golems you control have indestructible." is about its controller's Golems, so Bot2's Lightning-
+# Core Excavator, a 0/3 Golem, stays as printed. Artificial Evolution then changes Golem to Artificer in Darksteel Splicer's
+# text (CR 612.2, 613.1f): the Golem token is not an Artificer and loses it, and Darksteel Splicer, a Phyrexian Human
+# Artificer, has it itself.
+
+[Bot1 Deck]
+Darksteel Splicer
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Lightning-Core Excavator
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning-Core Excavator.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Darksteel Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Battlefield.Phyrexian Golem Token.Keywords = Indestructible
+? Bot2.Battlefield.Lightning-Core Excavator.Keywords = (absent)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Darksteel Splicer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Golem)
+Bot1.Modes(Artificer)
+
+[Expect]
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Keywords = (absent)
+Bot1.Battlefield.Darksteel Splicer.Power = 1
+Bot1.Battlefield.Darksteel Splicer.Keywords = Indestructible
+Bot2.Battlefield.Lightning-Core Excavator.Toughness = 3
+Bot2.Battlefield.Lightning-Core Excavator.Keywords = (absent)
