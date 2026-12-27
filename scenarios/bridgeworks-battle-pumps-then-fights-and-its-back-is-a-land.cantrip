@@ -1,0 +1,55 @@
+# Bridgeworks Battle gives Bot1's Grizzly Bears +2/+2 and then it fights Bot2's Hill Giant (3/3): the pumped Bears (4/4) kill
+# it and take 3 (CR 608.2c, 701.14a). Tanglespan Bridgeworks, a second copy's back face, is played as a land paying 3 life.
+
+[Bot1 Deck]
+Bridgeworks Battle
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Bridgeworks Battle
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Bridgeworks Battle.Play(Ability: back face)
+Bot1.Accept
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tanglespan Bridgeworks.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bridgeworks Battle.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Grizzly Bears.Damage = 3
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Tanglespan Bridgeworks.Tapped = true

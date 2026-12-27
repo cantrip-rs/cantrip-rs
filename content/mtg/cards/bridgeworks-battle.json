@@ -1,0 +1,12 @@
+{
+  "name": "Bridgeworks Battle",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature you control gets +2/+2 until end of turn. It fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Tanglespan Bridgeworks",
+    "type": "Land",
+    "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}."
+  }
+}
