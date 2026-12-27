@@ -1,0 +1,11 @@
+{
+  "name": "Moltensteel Dragon",
+  "manaCost": "{4}{R/P}{R/P}",
+  "type": "Artifact Creature — Phyrexian Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "({R/P} can be paid with either {R} or 2 life.)\nFlying\n{R/P}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
