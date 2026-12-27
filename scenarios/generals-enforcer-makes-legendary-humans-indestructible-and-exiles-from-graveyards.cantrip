@@ -1,0 +1,79 @@
+# General's Enforcer: "Legendary Humans you control have indestructible. {2}{W}{B}: Exile target card from a graveyard. If
+# it was a creature card, create a 1/1 white Human Soldier." Happy Hogan (a legendary Human) is indestructible and survives
+# a Bolt; the Enforcer (not legendary) and Bot2's Hogan are not, and Isamaru (legendary, no Human) dies to one. Exiling a Black
+# Lotus makes nothing (turn 5), exiling the Isamaru card makes a token (turn 7).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+General's Enforcer
+Happy Hogan, Dauntless Driver
+Isamaru, Hound of Konda
+Lightning Bolt
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Happy Hogan, Dauntless Driver
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.General's Enforcer.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Happy Hogan, Dauntless Driver.Keywords = Indestructible
+? Bot2.Battlefield.Happy Hogan, Dauntless Driver.Keywords = (absent)
+? Bot1.Battlefield.General's Enforcer.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Happy Hogan, Dauntless Driver)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Happy Hogan, Dauntless Driver.Damage = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.General's Enforcer.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Exile = Black Lotus
+? Bot1.Battlefield.Human Soldier Token = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.General's Enforcer.Activate(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Battlefield.Human Soldier Token.Colors = White
+Exile = Black Lotus; Isamaru, Hound of Konda
