@@ -1,0 +1,29 @@
+# Blistering Firecat: the end-step sacrifice is an ability of the face-up card only (CR 708.2). Cast face down on turn 1 with Black
+# Lotus, it is still a nameless 2/2 after turn 1's end step, so it is not sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Blistering Firecat
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blistering Firecat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 2
