@@ -1,0 +1,42 @@
+# Cataclysmic Prospecting with X = 1, the X paid by a Desert, copied by Fork. The copy has the same X (CR 707.10) and
+# deals 1 damage to each creature, but it was not cast: no mana was spent on it, so it creates no Treasure. The original
+# creates one.
+
+[Bot1 Deck]
+Desert
+Black Lotus
+Mox Ruby
+Cataclysmic Prospecting
+Fork
+Phyrexian Walker
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Desert.Play
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Desert.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cataclysmic Prospecting.Cast(X: 1)
+Bot1.Hand.Fork.Cast(Stack.Cataclysmic Prospecting)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Phyrexian Walker.Damage = 1
+? Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Treasure Token#2 = (absent)

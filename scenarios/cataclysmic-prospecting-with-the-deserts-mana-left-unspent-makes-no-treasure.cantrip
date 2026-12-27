@@ -1,0 +1,34 @@
+# Cataclysmic Prospecting with X = 2: Bot1 pays the X with the {C}{C} of a Mana Crypt and keeps the {C} a Desert made
+# (CR 601.2h), so no Treasure is created.
+
+[Bot1 Deck]
+Desert
+Mana Crypt
+Mox Ruby
+Mox Ruby
+Cataclysmic Prospecting
+Phyrexian Walker
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Desert.Play
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Desert.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Cataclysmic Prospecting.Cast(X: 2; Spend: R, R, C NonDesert, C NonDesert)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Treasure Token = (absent)

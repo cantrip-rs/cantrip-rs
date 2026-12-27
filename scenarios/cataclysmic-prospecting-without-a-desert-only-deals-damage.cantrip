@@ -1,0 +1,40 @@
+# Cataclysmic Prospecting with X = 1: a Mountain pays the X while a Desert stays untapped, so no mana from a Desert was
+# spent and no Treasure is created. {R}{R} is needed: with one red mana it can't be cast.
+
+[Bot1 Deck]
+Desert
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Ruby
+Cataclysmic Prospecting
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Desert.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Cataclysmic Prospecting.Cast(X: 0; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Cataclysmic Prospecting.Cast(X: 1)
+? Bot1.Battlefield.Desert.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Treasure Token = (absent)

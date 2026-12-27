@@ -1,0 +1,6 @@
+{
+  "name": "Cataclysmic Prospecting",
+  "manaCost": "{X}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Cataclysmic Prospecting deals X damage to each creature. For each mana from a Desert spent to cast this spell, create a tapped Treasure token."
+}
