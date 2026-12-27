@@ -1,0 +1,12 @@
+{
+  "name": "Vishgraz, the Doomhive",
+  "manaCost": "{2}{W}{B}{G}",
+  "type": "Legendary Creature — Phyrexian Insect",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Menace, toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen Vishgraz enters, create three 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and \"This token can't block.\"\nVishgraz gets +1/+1 for each poison counter your opponents have.",
+  "keywords": [
+    "Menace",
+    "Toxic 1"
+  ]
+}
