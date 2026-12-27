@@ -1,0 +1,11 @@
+{
+  "name": "Chimney Rabble",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Phyrexian Goblin Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\nWhen this creature enters, create a 1/1 red Phyrexian Goblin creature token.",
+  "keywords": [
+    "Haste"
+  ]
+}
