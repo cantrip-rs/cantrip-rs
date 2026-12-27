@@ -1,0 +1,55 @@
+# Combat damage dealt to several creatures at once is one event (CR 510.2, 603.2c): Banshee's Blade triggers once for it. Grizzly
+# Bears with the Blade is blocked by two Ornithopters (0/2) and deals 1 damage to each: one charge counter, so the Bears are 3/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Banshee's Blade
+Grizzly Bears
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Banshee's Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Banshee's Blade.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter#1 > Grizzly Bears; Ornithopter#2 > Grizzly Bears)
+[T3 Bot1.CombatDamage]
+Bot1.AssignDamage(Grizzly Bears > Ornithopter#1: 1; Grizzly Bears > Ornithopter#2: 1)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter#1.Damage = 1
+? Bot2.Battlefield.Ornithopter#2.Damage = 1
+
+[Expect]
+Bot1.Battlefield.Banshee's Blade.Counters.Charge = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3

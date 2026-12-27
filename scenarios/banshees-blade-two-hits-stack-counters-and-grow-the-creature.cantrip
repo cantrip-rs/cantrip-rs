@@ -1,0 +1,52 @@
+# Banshee's Blade, two hits: the scenario of the first hit (Memnite equipped on turn 3, hits on turn 5 for 1, one counter)
+# continues on turn 7. Memnite is 2/2 with one counter, so it deals 2 (Bot2 19 -> 17); the second counter goes on the Blade
+# after that damage, and Memnite is 3/3 with two counters (CR 613.4c, 122.1). The equipped creature's power comes from the
+# Blade's own counters, so the second hit's damage is the 2/2 figure, not 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Memnite
+Banshee's Blade
+Island
+Island
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Banshee's Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Banshee's Blade.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Banshee's Blade.Counters.Charge = 2
+
+[Expect]
+Bot1.Battlefield.Banshee's Blade.AttachedTo = Memnite
+Bot1.Battlefield.Banshee's Blade.Counters.Charge = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot2.Life = 17
