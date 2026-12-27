@@ -1,0 +1,6 @@
+{
+  "name": "Vraska's Fall",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Each opponent sacrifices a creature or planeswalker of their choice and gets a poison counter."
+}
