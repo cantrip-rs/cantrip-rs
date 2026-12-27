@@ -1,0 +1,6 @@
+{
+  "name": "Scepter of Empires",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: This artifact deals 1 damage to target player or planeswalker. It deals 3 damage instead if you control artifacts named Crown of Empires and Throne of Empires."
+}

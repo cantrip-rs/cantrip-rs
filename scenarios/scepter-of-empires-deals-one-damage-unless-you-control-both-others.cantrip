@@ -1,0 +1,67 @@
+# Scepter of Empires deals 1 damage alone, 1 with only Crown of Empires beside it, and 1 while the Throne of Empires is
+# Bot2's. Once Bot1 has a Throne of Empires too, it deals 3.
+
+[Bot1 Deck]
+Black Lotus
+Scepter of Empires
+Mox Ruby
+Mox Jet
+Crown of Empires
+Black Lotus
+Throne of Empires
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Throne of Empires
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scepter of Empires.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Scepter of Empires.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot2.Life = 19
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crown of Empires.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Scepter of Empires.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Throne of Empires.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Scepter of Empires.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Throne of Empires.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Scepter of Empires.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 14

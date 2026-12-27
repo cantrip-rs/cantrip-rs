@@ -1,0 +1,55 @@
+# With artifacts named Crown of Empires and Throne of Empires, Scepter of Empires deals 3 damage instead of 1: to Bot2, and
+# on the next turn to Bot2's Wrenn and Six, which has three loyalty counters. A creature is no legal target.
+
+[Bot1 Deck]
+Black Lotus x3
+Scepter of Empires
+Crown of Empires
+Throne of Empires
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scepter of Empires.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crown of Empires.Cast
+Bot1.Hand.Throne of Empires.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Scepter of Empires.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+! Bot1.Battlefield.Scepter of Empires.Activate(Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wrenn and Six.Counters.Loyalty = 3
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Scepter of Empires.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Scepter of Empires.Activate(Bot2.Battlefield.Wrenn and Six)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Wrenn and Six
+Bot2.Life = 17
