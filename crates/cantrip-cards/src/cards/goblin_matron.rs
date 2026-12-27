@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::library::{ask_may_search, find_to_hand};
+use cantrip_mechanics::library;
 use cantrip_mechanics::select::{self, up_to};
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
@@ -12,12 +12,7 @@ const GOBLIN_CARD: select::Selection = select::Selection::of(up_to(1), &[select:
 /// "may" is asked first; declining skips the search and the shuffle. A Goblin card is any card with the subtype Goblin
 /// (a changeling in the library is one), the type read through this card's words (CR 612.2).
 fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let player = item.controller;
-    if !ask_may_search(g, player, item.object, &ASK)? {
-        return Ok(());
-    }
-    find_to_hand(g, player, item.object, GOBLIN_CARD, true)?;
-    Ok(())
+    library::may_search_to_hand(g, item, &ASK, GOBLIN_CARD)
 }
 
 pub static CARD: CardDef = CardDef {

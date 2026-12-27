@@ -1,20 +1,14 @@
-use cantrip_api::select::{part, Choice, SelectFn, Verdict};
 use cantrip_api::*;
 use cantrip_mechanics::select::{self, Selection};
 use cantrip_mechanics::{effects, hand, triggers};
 use cantrip_oracle as oracle;
-
-/// "Colorless" (CR 105.2c): a card with no color.
-fn colorless(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    Verdict::each(choice, |card| q.chars(card).colors.is_empty())
-}
 
 /// "Imprint \u{2014} When this land enters, you may exile a colorless card with mana value 7 or greater from your hand" (CR 607.2a):
 /// up to one card, exiled with this land. Declining exiles nothing.
 fn imprint(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let rule = Selection::new(select::up_to(1))
         .with(select::mana_value_at_least(7))
-        .with(part(&(colorless as SelectFn), 0, "colorless"))
+        .with(select::COLORLESS)
         .called("colorless card with mana value 7 or greater");
     hand::exile_from_your_hand_with(g, item, rule)?;
     Ok(())

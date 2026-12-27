@@ -1,7 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::library::{ask_may_search, find_to_hand};
 use cantrip_mechanics::replacements::{plus_one_counters_applies, plus_one_counters_apply_to_proposal};
-use cantrip_mechanics::{lands, select, triggers};
+use cantrip_mechanics::{lands, library, select, triggers};
 use cantrip_oracle as oracle;
 
 /// "A Mount or Vehicle card", which may be left unfound (CR 701.23b).
@@ -22,10 +21,7 @@ const ASK: Question = Question::new(
 /// "When Caradora enters, you may search your library for a Mount or Vehicle card, reveal it, put it into your hand, then
 /// shuffle." (CR 701.23): asked first, and a declined search shuffles nothing.
 fn search_library_mount_or_vehicle_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if ask_may_search(g, item.controller, item.object, &ASK)? {
-        find_to_hand(g, item.controller, item.object, MOUNT_OR_VEHICLE_CARD, true)?;
-    }
-    Ok(())
+    library::may_search_to_hand(g, item, &ASK, MOUNT_OR_VEHICLE_CARD)
 }
 
 /// "If one or more +1/+1 counters would be put on a creature or Vehicle you control, that many plus one +1/+1 counters are put

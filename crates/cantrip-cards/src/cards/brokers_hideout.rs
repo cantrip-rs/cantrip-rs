@@ -1,8 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::lands::sub;
-use cantrip_mechanics::library::find_to_battlefield;
 use cantrip_mechanics::select::{basic_land_of_types, up_to, Selection};
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, library, triggers};
 use cantrip_oracle as oracle;
 
 /// "A basic Forest, Plains, or Island card", which may be left unfound (CR 701.23b); the types are read through the words of the
@@ -15,9 +14,7 @@ const BASIC_CARD: Selection =
 /// you gain 1 life." (CR 603.12, 701.23, 701.24): the reflexive ability exists only if the land was sacrificed; the life is gained
 /// after the shuffle, whether or not a card was found.
 fn search_then_gain_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    find_to_battlefield(g, item.controller, item.object, BASIC_CARD, true)?;
-    g.gain_life(item.controller, 1);
-    Ok(())
+    library::find_to_battlefield_tapped_then_gain_life(g, item, BASIC_CARD, 1)
 }
 
 pub static CARD: CardDef = CardDef {
