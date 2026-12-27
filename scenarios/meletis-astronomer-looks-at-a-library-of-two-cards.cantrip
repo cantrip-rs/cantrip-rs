@@ -1,0 +1,38 @@
+# Meletis Astronomer with two cards in the library looks at both (CR 609.3). Bot1 takes the Aura Holy Strength, an
+# enchantment card, and the other card stays as the library.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Meletis Astronomer
+Brute Force
+Island x8
+Forest
+Holy Strength
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Meletis Astronomer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Meletis Astronomer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 1
+Bot1.Hand.Count = 9
+Bot1.Revealed = Holy Strength

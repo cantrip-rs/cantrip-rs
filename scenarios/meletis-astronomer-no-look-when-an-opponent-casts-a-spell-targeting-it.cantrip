@@ -1,0 +1,45 @@
+# Meletis Astronomer says "targets this creature" for its controller's spells only: Bot2's Giant Growth targets Bot1's Astronomer on Bot2's
+# turn, so no trigger happens. Bot1's library is untouched (13 cards) and the Astronomer is 4/6 only from Giant Growth (CR 603.2).
+
+[Bot1 Deck]
+Meletis Astronomer
+Mox Sapphire
+Mox Ruby
+Mountain
+Brute Force
+Island
+Island
+Forest
+Pacifism
+Mons's Goblin Raiders
+Island x10
+
+[Bot2 Deck]
+Giant Growth
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Meletis Astronomer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Meletis Astronomer)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Hand = Mountain; Brute Force; Island; Island
+Bot1.Library.Count = 13
+Bot1.Battlefield.Meletis Astronomer.Power = 4
