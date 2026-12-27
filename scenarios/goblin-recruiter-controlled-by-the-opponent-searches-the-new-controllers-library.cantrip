@@ -1,0 +1,70 @@
+# Goblin Recruiter's "your library" is the trigger's controller's, not the Recruiter's owner's (CR 109.5, 603.3a). Bot2 casts it on
+# turn 2 and finds nothing, Bot1 kills it with Terminate on turn 3 and returns it with Animate Dead: it enters under Bot1's control,
+# and Bot1 searches Bot1's own library. One card found is asked no order, and goes on top.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Terminate
+Animate Dead
+Island
+Island x2
+Goblin Piker
+Island x8
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Goblin Recruiter
+Island x4
+Goblin Piker
+Island x8
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Goblin Recruiter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Search()
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Terminate.Cast(Bot2.Battlefield.Goblin Recruiter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Animate Dead.Cast(Bot2.Graveyard.Goblin Recruiter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Goblin Piker)
+! Bot1.Arrange
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Top = Goblin Piker
+Bot1.Revealed = Goblin Piker
+Bot1.Searches = 1
+Bot2.Searches = 1
+Bot2.Shuffles = 1
+Bot1.Shuffles = 1

@@ -1,0 +1,63 @@
+# CR 101.2, 701.23: an opponent's Stranglehold forbids the search, so none is made or asked, nothing is found or revealed, and the
+# "then shuffle" still happens ([Shuffles] Reverse turns the whole library around).
+
+[Bot1 Deck]
+Goblin Recruiter
+Mox Ruby
+Mox Pearl
+Mountain x4
+Island
+Goblin Piker
+Llanowar Elves
+Raging Goblin
+Island x5
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Stranglehold
+Island x3
+Island x9
+
+[Shuffles]
+Reverse
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Stranglehold.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Island; Island; Island; Island; Island; Raging Goblin; Llanowar Elves; Goblin Piker
+Bot1.Revealed = (absent)
+Bot1.Searches = 0
+Bot1.Shuffles = 1
+Bot2.Battlefield.Stranglehold.Types = Enchantment

@@ -1,0 +1,65 @@
+# Goblin Recruiter finds any number of Goblin cards and puts them on top in the order chosen (CR 701.23, 401.4, 701.24b).
+# Thirty-five Goblin cards are found at once: thirty-two creature cards, a Goblin Warrior, Tarfire (Kindred Instant - Goblin, the
+# ruling) and Universal Automaton (changeling, every creature type). A Goblin Grenade and Goblin War Drums have Goblin in the name
+# only (the ruling), and they and a Llanowar Elves are refused. All are revealed (CR 701.20a). The order asked for differs from the
+# order they were found in. [Shuffles] Reverse turns the shuffled rest around, so the library shows both that the shuffle happened
+# and that it came before the cards went on top. Bot2's library, with a Goblin on top, is not searched ("your library").
+
+[Bot1 Deck]
+Goblin Recruiter
+Mox Ruby
+Mox Pearl
+Mountain x4
+Llanowar Elves
+Goblin Piker x16
+Goblin War Drums
+Raging Goblin x16
+Goblin Grenade
+Tarfire
+Universal Automaton
+Goblin Assailant
+Island x2
+
+[Bot2 Deck]
+Island x7
+Goblin Piker
+Island x8
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Recruiter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Goblin Grenade)
+! Bot1.Search(Goblin War Drums)
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Tarfire; Goblin Assailant; Universal Automaton)
+Bot1.Arrange(Universal Automaton; Goblin Assailant; Tarfire; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Library = Universal Automaton; Goblin Assailant; Tarfire; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Raging Goblin; Goblin Piker; Island; Island; Goblin Grenade; Goblin War Drums; Llanowar Elves
+Bot1.Revealed = Goblin Assailant; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Goblin Piker; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Raging Goblin; Tarfire; Universal Automaton
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Battlefield.Goblin Recruiter.Power = 1
+Bot1.Battlefield.Goblin Recruiter.Toughness = 1
+Bot1.Battlefield.Goblin Recruiter.Types = Creature
+Bot1.Battlefield.Goblin Recruiter.Subtypes = Goblin
+Bot1.Battlefield.Goblin Recruiter.Colors = Red
+Bot2.Library.Top = Goblin Piker
+Bot2.Library.Count = 9
+Bot2.Searches = 0
+Bot2.Shuffles = 0

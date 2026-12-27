@@ -1,0 +1,53 @@
+# "Goblin cards" names a creature type with a word of the card's text (CR 612.2): with the Recruiter spell on the stack Artificial
+# Evolution changes "Goblin" to "Elf", the permanent keeps the change (CR 400.7a), and its trigger searches for Elf cards. A Goblin
+# Piker is refused, two Elves and the changeling Universal Automaton are found.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Goblin Recruiter
+Artificial Evolution
+Island
+Goblin Piker
+Llanowar Elves
+Elvish Warrior
+Universal Automaton
+Island x6
+
+[Bot2 Deck]
+Island x16
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Recruiter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Goblin Recruiter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Goblin Piker)
+Bot1.Search(Llanowar Elves; Universal Automaton; Elvish Warrior)
+Bot1.Arrange(Elvish Warrior; Llanowar Elves; Universal Automaton)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Library = Elvish Warrior; Llanowar Elves; Universal Automaton; Island; Island; Island; Island; Island; Island; Goblin Piker
+Bot1.Revealed = Elvish Warrior; Llanowar Elves; Universal Automaton
+Bot1.Battlefield.Goblin Recruiter.Subtypes = Elf

@@ -1,0 +1,56 @@
+# Goblin Recruiter with Conspicuous Snoop, which plays with the top card of its controller's library revealed. The revealed Goblin
+# Piker is one of the three found: it becomes a new object as the library is shuffled (CR 701.20d) and is in the library once, second
+# as ordered. "Shuffle and put those cards on top" is a single action (the Vampiric Tutor ruling of 2016-06-08), so no Island the
+# shuffle turns up on top ([Shuffles] Reverse) is ever revealed: each of the Piker and the Prospector is revealed on top and
+# by the search.
+
+[Bot1 Deck]
+Conspicuous Snoop
+Black Lotus
+Mox Ruby
+Mox Pearl
+Goblin Recruiter
+Black Lotus
+Island
+Goblin Piker
+Llanowar Elves
+Skirk Prospector
+Raging Goblin
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Conspicuous Snoop.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Goblin Piker
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Goblin Piker; Raging Goblin; Skirk Prospector)
+Bot1.Arrange(Skirk Prospector; Goblin Piker; Raging Goblin)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Skirk Prospector; Goblin Piker; Raging Goblin; Island; Island; Island; Island; Island; Llanowar Elves
+Bot1.Library.Count = 9
+Bot1.Revealed = Goblin Piker; Goblin Piker; Raging Goblin; Skirk Prospector; Skirk Prospector
+Bot2.Sees.Bot1.LibraryTop = Skirk Prospector
