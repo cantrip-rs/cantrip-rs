@@ -1,0 +1,30 @@
+# Solar Transformer: "This artifact enters tapped." (CR 614.1d) and "When this artifact enters, you get {E}{E}{E}" (CR 603.6a,
+# 107.14). Cast on turn 3 for {2} with two Islands; it resolves tapped and the trigger leaves three energy counters.
+
+[Bot1 Deck]
+Solar Transformer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Solar Transformer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+? Bot1.Battlefield.Solar Transformer.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Energy = 3
+Bot1.Battlefield.Solar Transformer.Tapped = true

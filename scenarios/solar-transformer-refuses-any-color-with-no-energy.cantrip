@@ -1,0 +1,44 @@
+# Solar Transformer: "{T}, Pay {E}: Add one mana of any color." (CR 602.2, 118.3). It is tapped and untapped once a turn, so over
+# turns 5, 7 and 9 Bot1 spends the three counters one at a time; on turn 11 the Transformer is untapped but has no counter, so the
+# ability is refused on its cost alone.
+
+[Bot1 Deck]
+Solar Transformer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Solar Transformer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Solar Transformer.Activate(Ability: #3; Color: Red)
+? Bot1.Energy = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Solar Transformer.Activate(Ability: #3; Color: Red)
+? Bot1.Energy = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Solar Transformer.Activate(Ability: #3; Color: Red)
+? Bot1.Energy = 0
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Solar Transformer.Tapped = false
+! Bot1.Battlefield.Solar Transformer.Activate(Ability: #3)
+? Bot1.Mana =
+? Bot1.Battlefield.Solar Transformer.Tapped = false
+
+[Expect]
+Turn = 11
+Bot1.Energy = 0
+Bot1.Battlefield.Solar Transformer.Tapped = false
