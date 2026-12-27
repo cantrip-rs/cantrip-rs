@@ -1,0 +1,46 @@
+# Brutal Expulsion returns a noncreature spell from the stack to its owner's hand, and deals 2 damage to a planeswalker:
+# Ashiok goes from 5 loyalty to 3 (CR 306.8).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Brutal Expulsion
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ashiok, Dream Render
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ashiok, Dream Render.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ashiok, Dream Render.Counters.Loyalty = 5
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brutal Expulsion.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Target(Bot2.Battlefield.Ashiok, Dream Render)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Hand.Lightning Bolt.Colors = Red
+Bot2.Battlefield.Ashiok, Dream Render.Counters.Loyalty = 3

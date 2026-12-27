@@ -1,0 +1,47 @@
+# Brutal Expulsion costs {2}{U}{R}: refused with {W}{W}{W}{R}, and {W} is left over. With both modes chosen Bot2's
+# Ornithopter goes to its owner's hand, and the Memnite dealt 2 damage is exiled instead of dying (CR 614.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Brutal Expulsion
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Brutal Expulsion.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brutal Expulsion.Cast
+! Bot1.Modes(Count: 0)
+Bot1.Modes(1; 2)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 0
+Exile = Memnite
+Bot2.Hand.Count = 7
+Bot1.Graveyard.Brutal Expulsion.Colors.Count = 0
