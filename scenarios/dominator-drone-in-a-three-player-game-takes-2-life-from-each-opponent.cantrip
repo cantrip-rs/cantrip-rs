@@ -1,0 +1,24 @@
+# "Each opponent loses 2 life": with Memnite as another colorless creature, Dominator Drone takes Bot2 and Bot3 from 20 to 18 each; Bot1
+# stays at 20.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Dominator Drone
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dominator Drone.Cast
+[T1 Bot1.BeginCombat]
+? Bot1.Life = 20
+? Bot2.Life = 18
+? Bot3.Life = 18
