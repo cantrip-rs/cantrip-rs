@@ -1,0 +1,8 @@
+{
+  "name": "Mahadi, Emporium Master",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Creature — Devil",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of your end step, create a Treasure token for each creature that died this turn. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
