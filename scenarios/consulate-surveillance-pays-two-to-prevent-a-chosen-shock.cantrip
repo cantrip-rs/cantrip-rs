@@ -1,0 +1,59 @@
+# Consulate Surveillance's "Pay {E}{E}: Prevent all damage that would be dealt to you this turn by a source of your choice" (CR 609.7a,
+# 615.1, 611.2a). On turn 4 Bot2 Shocks Bot1 and Bot1 responds: it pays two energy (4 to 2), and as the ability resolves Bot1 chooses
+# the Shock as the source. Its 2 damage to Bot1 is prevented, so Bot1 stays at 20 and keeps two energy.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Consulate Surveillance
+Island x25
+
+[Bot2 Deck]
+Mountain
+Shock
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Consulate Surveillance.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Consulate Surveillance.Activate(Ability: #2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stack.Shock)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Energy = 2
+Prevented = 2 Shock > Bot1 by Consulate Surveillance

@@ -1,0 +1,65 @@
+# Consulate Surveillance: "Prevent all damage that would be dealt to you this turn by a source of your choice" (CR 609.7a, 615.1, 118.3). On
+# turn 4 Bot2 casts Shock at Bot1; Bot1 pays two counters and chooses it: prevented. A Lightning Bolt the same turn is another source and
+# deals its 3. On turn 5 Galvanic Discharge gives three and Bot1 pays four of five: with one counter, one short, the ability is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Consulate Surveillance
+Galvanic Discharge
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Shock
+Lightning Bolt
+Ornithopter
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Consulate Surveillance.Cast
+[T2 Bot2.Main1]
+? Bot1.Energy = 4
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Consulate Surveillance.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stack.Shock)
+? Bot1.Energy = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(4)
+? Bot1.Energy = 1
+! Bot1.Battlefield.Consulate Surveillance.Activate(Ability: #2; Cost: short)
+
+[Expect]
+Turn = 5
+Bot1.Life = 17
+Bot1.Energy = 1
+Prevented = 2 Shock > Bot1 by Consulate Surveillance
