@@ -1,0 +1,50 @@
+# Artificial Evolution (CR 612.2) turns "Dragon" into "Goblin" in the text of Hivis: Slumbering Dragon is no longer a
+# legal target and Raging Goblin is.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Hivis of the Scale
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Slumbering Dragon
+Mountain
+Raging Goblin
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hivis of the Scale.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Slumbering Dragon.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Hivis of the Scale)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+! Bot1.Battlefield.Hivis of the Scale.Activate(Bot2.Battlefield.Slumbering Dragon)
+Bot1.Battlefield.Hivis of the Scale.Activate(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Slumbering Dragon.Tapped = false
