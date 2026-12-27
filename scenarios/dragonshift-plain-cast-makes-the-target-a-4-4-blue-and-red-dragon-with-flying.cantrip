@@ -1,0 +1,50 @@
+# Dragonshift ({1}{U}{R}, paid by Mox Sapphire, Mox Ruby and Island) makes Llanowar Elves a blue and red 4/4 Dragon with flying and no
+# abilities (CR 613.1d, 613.1e, 613.1f). Its mana ability is lost, and Ornithopter, which it does not target, is unchanged.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Llanowar Elves
+Island
+Dragonshift
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dragonshift.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Llanowar Elves.Activate
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 4
+Bot1.Battlefield.Llanowar Elves.Toughness = 4
+Bot1.Battlefield.Llanowar Elves.Subtypes = Dragon
+Bot1.Battlefield.Llanowar Elves.Colors = Blue; Red
+Bot1.Battlefield.Llanowar Elves.Keywords = Flying
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Dragonshift
