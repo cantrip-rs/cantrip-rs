@@ -1,0 +1,47 @@
+# Sejiri Steppe ("When this land enters, target creature you control gains protection from the color of your choice until end of turn."):
+# on turn 5 Bot1 plays the Steppe while Bot2's Memnite is out. The trigger can only target Bot1's Ornithopter; Bot1 chooses Black and the
+# Ornithopter gets protection from black. The Memnite gets none.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Plains
+Sejiri Steppe
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Sejiri Steppe.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Black
+? Bot2.Battlefield.Memnite.ProtectionFrom = (absent)
+
+[Expect]
+Turn = 5

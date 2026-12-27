@@ -1,0 +1,28 @@
+# Sejiri Steppe ("This land enters tapped.", CR 614.1d; "{T}: Add {W}."): Bot1 plays it on turn 1 with no creature out, so its enters
+# trigger has no target. It is tapped and can't be activated that turn. On turn 3 it untaps and taps for {W}, which pays for Savannah Lions.
+
+[Bot1 Deck]
+Sejiri Steppe
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Sejiri Steppe.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Sejiri Steppe.Tapped = true
+! Bot1.Battlefield.Sejiri Steppe.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sejiri Steppe.Activate
+? Bot1.Mana = {W}
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sejiri Steppe.Types = Land
+Bot1.Battlefield.Sejiri Steppe.Tapped = true

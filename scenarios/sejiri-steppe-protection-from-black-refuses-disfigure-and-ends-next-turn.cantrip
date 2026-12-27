@@ -1,0 +1,68 @@
+# Sejiri Steppe ("When this land enters, target creature you control gains protection from the color of your choice until end of turn", CR
+# 603.1, 702.16a, 611.2a). Turn 3 Bot1 casts the 0/2 Ornithopter. Turn 5 Bot1 plays the Steppe, its trigger targets the Ornithopter and
+# Bot1 chooses Black. In Bot1's main phase Bot2's black Disfigure (-2/-2) is refused, so the Ornithopter keeps its toughness. On Turn 6
+# the protection has ended and Disfigure kills it.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Plains
+Sejiri Steppe
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Disfigure
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Sejiri Steppe.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Black
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = (absent)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Disfigure
