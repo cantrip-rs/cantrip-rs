@@ -1,0 +1,67 @@
+# Bespoke Battlewagon (CR 107.14, 602.2, 121.1): "{T}, Pay {E}{E}{E}: Draw a card" (ability #3). Taps for two energy on turn 7
+# (ability #1), again on turn 9 for four energy in all. On turn 11 the draw ability takes its {T} and three energy, drawing one card
+# and leaving one energy. On turn 13 Galvanic Discharge gives three and Bot1 pays two of them: with two energy, one short of
+# three, the draw ability is refused (CR 602.2).
+
+[Bot1 Deck]
+Bespoke Battlewagon
+Mox Ruby
+Galvanic Discharge
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bespoke Battlewagon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T9 Bot1.Main1]
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+? Bot1.Battlefield.Bespoke Battlewagon.Tapped = true
+[T11 Bot1.Main1]
+? Bot1.Library.Count = 11
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 10
+? Bot1.Energy = 1
+? Bot1.Battlefield.Bespoke Battlewagon.Tapped = true
+[T13 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(2)
+? Bot1.Energy = 2
+! Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #3; Cost: short)
+
+[Expect]
+Turn = 13
+Bot1.Energy = 2
+Bot1.Battlefield.Bespoke Battlewagon.Tapped = false

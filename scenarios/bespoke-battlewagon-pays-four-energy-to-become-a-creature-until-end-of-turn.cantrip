@@ -1,0 +1,68 @@
+# Bespoke Battlewagon (CR 107.14, 611.2a): "Pay {E}{E}{E}{E}: This Vehicle becomes an artifact creature until end of
+# turn" (ability #4). Taps for two energy on turn 7 and again on turn 9 (four energy, tapped). On turn 11 the ability pays all four
+# energy with no {T} and the Vehicle is an artifact creature until the cleanup step of that turn, so it is only an artifact again
+# on turn 12. On turn 13 Galvanic Discharge gives three energy and Bot1 pays none of it: one short of four, the ability is refused.
+
+[Bot1 Deck]
+Bespoke Battlewagon
+Mox Ruby
+Galvanic Discharge
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bespoke Battlewagon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T9 Bot1.Main1]
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Bespoke Battlewagon.Types = Artifact
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot1.Battlefield.Bespoke Battlewagon.Types = Artifact; Creature
+? Bot1.Battlefield.Bespoke Battlewagon.Power = 5
+[T12 Bot2.Main1]
+? Bot1.Battlefield.Bespoke Battlewagon.Types = Artifact
+[T13 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(0)
+? Bot1.Energy = 3
+! Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #4; Cost: short)
+
+[Expect]
+Turn = 13
+Bot1.Energy = 3
+Bot1.Battlefield.Bespoke Battlewagon.Types = Artifact
