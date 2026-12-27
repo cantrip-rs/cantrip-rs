@@ -1,0 +1,49 @@
+# Ancestral Tribute: "You gain 2 life for each card in your graveyard." Cast from hand on turn 3 for {5}{W}{W}, paid exactly by five
+# Moxes, Plains and Plains#1 (WW from Mox Pearl and a Plains). Bot1's graveyard is empty as it resolves, so Bot1 gains nothing.
+# Ancestral Tribute is then in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Plains
+Plains
+Ancestral Tribute
+Plains
+Plains
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ancestral Tribute.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 20
+? Bot1.Graveyard.Count = 1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
