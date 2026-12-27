@@ -1,0 +1,64 @@
+# Mask of Law and Grace (protection from black, CR 702.16a, 702.16e): the Aura goes on the 0/2 Ornithopter on Turn 3. Turn 6: Bot2's black
+# Bog Rats attacks and the Ornithopter blocks. The Rats' 1 damage is prevented because it is black, so the Ornithopter takes no damage.
+# The Ornithopter has no power, so the Rats survive.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Mask of Law and Grace
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mask of Law and Grace.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Bog Rats > Bot1)
+Bot1.Block(Ornithopter > Bog Rats)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.Main2]
+? Bot2.Battlefield.Bog Rats.Power = 1
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Ornithopter.Damage = 0
+Prevented = 1 Bog Rats > Ornithopter by Ornithopter

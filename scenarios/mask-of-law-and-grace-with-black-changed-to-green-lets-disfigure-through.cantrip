@@ -1,0 +1,52 @@
+# Mask of Law and Grace, "protection from black and from red": both colors are words of the Aura's text (CR 612.2). On turn 3 Bot1's
+# Sleight of Mind changes black to green on the Mask, so the enchanted Ornithopter has protection from green and from red. On turn 4
+# Bot2's red Lightning Bolt still can't target it; the black Disfigure can, and the 0/2 dies.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Mask of Law and Grace
+Sleight of Mind
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Disfigure
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mask of Law and Grace.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Black; Red
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Mask of Law and Grace)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Green; Red
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Mask of Law and Grace; Ornithopter; Sleight of Mind
