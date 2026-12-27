@@ -1,0 +1,40 @@
+# Tempting Witch ({2}{B}, 1/3): its enters trigger makes one Food. On Bot1's next turn, {2},{T}, sacrificing that Food, targets Bot2: Bot2 loses 3 life.
+
+[Bot1 Deck]
+Tempting Witch
+Mox Emerald
+Plains
+Swamp
+Forest x5
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tempting Witch.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tempting Witch.Activate(Bot2)
+Bot1.Choose(Food Token)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Tempting Witch.Tapped = true
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Forest; Mox Emerald; Plains; Swamp; Tempting Witch
