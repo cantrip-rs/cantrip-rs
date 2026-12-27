@@ -1,0 +1,62 @@
+# Burning Oil is cast on turn 3 for {1}{R} on Bot1's attacking Memnite and kills it before damage. Bot1's second Memnite is cast after combat
+# on turn 3 and attacks on turn 5, when the flashback {3}{W} is refused with three lands. On turn 7 four lands, including Plains for {W},
+# pay the flashback exactly on the attacking Memnite, which dies before damage; Bot2 stays at 19. Burning Oil is then exiled (CR 702.34a).
+
+[Bot1 Deck]
+Memnite
+Mountain
+Burning Oil
+Wastes
+Memnite
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Wastes.Activate
+! Bot1.Hand.Burning Oil.Cast(Bot2)
+Bot1.Hand.Burning Oil.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Combat.Blocks.Count = 0
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Graveyard.Burning Oil.Cast(Bot1.Battlefield.Memnite; Ability: Flashback; Mana: short)
+! Bot1.Graveyard.Burning Oil.Cast(Bot2; Ability: Flashback)
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Burning Oil.Cast(Bot1.Battlefield.Memnite; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Combat.Blocks.Count = 0
+
+[Expect]
+Exile = Burning Oil
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Life = 19
