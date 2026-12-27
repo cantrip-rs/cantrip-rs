@@ -1,0 +1,78 @@
+# Swarmyard Massacre (CR 608.2c, 611.2c; ruling 2024-07-26): two Squirrel tokens, then each creature that isn't an Insect, Rat,
+# Spider or Squirrel gets -1/-1 for each of Bot1's that is - Daggerfang Duo (a Rat Squirrel, once) and the two tokens, three.
+# Bot2's Spider doesn't count and isn't affected; Bot1's own Grizzly Bears die; the Baloth (4/5) is 1/2. The tokens count
+# because they are created first.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Daggerfang Duo
+Grizzly Bears
+Swarmyard Massacre
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Giant Spider
+Leatherback Baloth
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Daggerfang Duo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swarmyard Massacre.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth.Power = 1
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Giant Spider.Power = 2
+Bot2.Battlefield.Giant Spider.Toughness = 4
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot1.Battlefield = Daggerfang Duo; Mox Emerald; Mox Jet; Mox Pearl; Squirrel Token; Squirrel Token
+Bot1.Battlefield.Squirrel Token#1.Colors = Green
+Bot1.Battlefield.Squirrel Token#1.Power = 1
