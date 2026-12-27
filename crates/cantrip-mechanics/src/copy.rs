@@ -233,7 +233,8 @@ pub fn not_a_token(q: &dyn Query, asker: &Asker) -> bool {
 }
 
 /// "Create a token that's a copy of it" (CR 707.2, 111.1) for the ability's controller: `create_token_copies_of_it` once. Sphinx of
-/// False Conclusions copies as is; Vaultborn Tyrant's copy is an artifact in addition to its other types.
+/// False Conclusions, Biowaste Blob, Copy Catchers, Council of Reeds and Dreadfeast Demon copy as is; Vaultborn Tyrant's copy is an
+/// artifact in addition to its other types.
 pub fn create_token_copy_of_it(g: &mut dyn Game, item: &StackItem, exception: fn(&dyn Query, Copiable) -> Copiable) -> Result<(), Suspend> {
     create_token_copies_of_it(g, item, 1, exception)
 }
@@ -285,7 +286,8 @@ pub fn create_token_copy_with_subtype(
 /// it is `colors` (Grist, the Plague Swarm's tokens are black and green) instead of its colors, with base power and toughness
 /// `power`/`toughness`, and keeps its name, mana cost, supertypes (a legendary card gives a legendary token) and abilities.
 /// The creature type and the colors are words of the text of the ability of `source` that resolves (CR 612). A copy of the copy has
-/// the exception too. The Scarab God and Hashaton, Scarab's Fist ("a 4/4 black Zombie") print it.
+/// the exception too. The Scarab God, God-Pharaoh's Gift, Hashaton, Scarab's Fist and Hour of Eternity ("a 4/4 black Zombie")
+/// and Croaking Counterpart ("a 1/1 green Frog") print it.
 pub fn copy_except_its_a(
     q: &dyn Query,
     source: ObjectId,
@@ -434,7 +436,7 @@ pub fn create_token_copy_of_exiled_card(g: &mut dyn Game, item: &StackItem) -> R
 
 /// "Create a token that's a copy of target [permanent]" (CR 707.2, 111.1): the copiable values of the first target, for
 /// the ability's or spell's controller. Nothing happens if that target is no longer legal (CR 608.2b). Esika's Chariot,
-/// Octomancer, Three Steps Ahead and Caretaker's Talent print it.
+/// Octomancer, Cackling Counterpart, Caretaker's Talent, City of Death, Flash Photography and Three Steps Ahead print it.
 pub fn create_token_copy_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(target) = crate::targets::object(g, item, 0) {
         g.create_token_copies(target, item.controller, 1)?;
@@ -477,7 +479,8 @@ pub fn create_hasty_token_copy_sacrificed_at_end_step(g: &mut dyn Game, item: &S
 /// exception the text states), and its haste is a separate effect on the token lasting `haste` (CR 611.2a), not a copiable value, so a
 /// copy of the token doesn't have it (unlike `create_hasty_token_copy_sacrificed_at_end_step`'s exception). Each sentence ends where
 /// the text's does (CR 608.2c). The delayed ability is the `delayed` list's ability number `ability` of the resolving ability's card,
-/// `SACRIFICE_IT_AT_END_STEP`, about every token made (CR 603.7c). Chrome Dome and Blastoneuron (haste with no duration), Gray and
+/// `SACRIFICE_IT_AT_END_STEP`, about every token made (CR 603.7c). Blastoneuron, Cadric, Soul Kindler and Chrome Dome (haste with no
+/// duration), Gray and
 /// Adira, Forever Joined (except it isn't legendary) and Molten Duplication (except it's an artifact in addition to its other types;
 /// both until end of turn) print it.
 pub fn create_token_copy_with_haste_sacrificed_at_end_step(g: &mut dyn Game, item: &StackItem, values: Copiable, haste: Duration, ability: u8) -> Result<(), Suspend> {
@@ -499,7 +502,8 @@ pub fn create_copy_of_target_with_haste_sacrificed_at_end_step(g: &mut dyn Game,
 /// "Create a token that's a copy of [it][, except ...]. It gains haste[ until end of turn]." (CR 707.2, 707.9b, 613.1f, 611.2a): the
 /// token has the copiable `values`, and its haste is a separate effect on the token lasting `haste`, not a copiable value. Each
 /// sentence ends where the text's does (CR 608.2c). The tokens made (a replacement may make more), for what the rest of the text does
-/// to them. Chrome Dome, Blastoneuron, Esper Terra, Gray and Adira, Forever Joined, Helm of the Host and Molten Duplication print it.
+/// to them. Chrome Dome, Blastoneuron, Dollhouse of Horrors, Esper Terra, God-Pharaoh's Gift, Gray and Adira, Forever Joined, Helm of
+/// the Host and Molten Duplication print it.
 pub fn create_token_copy_with_haste(g: &mut dyn Game, item: &StackItem, values: Copiable, haste: Duration) -> Result<Vec<ObjectId>, Suspend> {
     create_token_copies_with_haste(g, item, values, haste, 1)
 }
@@ -524,6 +528,57 @@ pub fn create_token_copies_with_haste(
     })?;
     g.end_sentence();
     Ok(tokens)
+}
+
+/// "Create a token that's a copy of [it][, except ...]. That token gains haste. Exile it at the beginning of the next end step." (CR 707.2,
+/// 613.1f, 603.7c): `create_token_copy_with_haste` with a haste of no duration, then the delayed ability, the `delayed` list's ability
+/// number `ability` of the resolving ability's card, with `delayed::exile_subject`, about every token made. Neither is a copiable value, so
+/// a copy of the token has no haste and is not exiled. Cogwork Assembler, Felhide Spiritbinder, Flameshadow Conjuring, Molten Echoes and
+/// Saheeli Rai print it.
+pub fn create_token_copy_with_haste_exiled_at_end_step(g: &mut dyn Game, item: &StackItem, values: Copiable, ability: u8) -> Result<(), Suspend> {
+    let tokens = create_token_copy_with_haste(g, item, values, Duration::Indefinite)?;
+    crate::delayed::at_next_end_step_about(g, item, ability, &tokens);
+    Ok(())
+}
+
+/// "For each of them, create a token that's a copy of it. Those tokens gain haste. Exile them at the beginning of the next end step."
+/// (CR 707.2, 608.2c, 613.1f, 603.7c): one token of each of `copies`, all at once, so that each sees the others enter (CR 603.6a). The
+/// haste and the delayed ability are those of `create_token_copy_with_haste_exiled_at_end_step`. Dominion Infiltration, Hate Mirage,
+/// Kindred Charge, Mirror March and Saheeli, the Gifted print it.
+pub fn create_token_copies_with_haste_exiled_at_end_step(
+    g: &mut dyn Game,
+    item: &StackItem,
+    copies: &[(Copiable, PlayerId)],
+    ability: u8,
+) -> Result<(), Suspend> {
+    let tokens = g.create_token_copies_together(copies)?;
+    g.end_sentence();
+    instruction(g, |g| {
+        for &token in &tokens {
+            effects::gain_haste(g, item.object, token);
+        }
+    });
+    g.end_sentence();
+    crate::delayed::at_next_end_step_about(g, item, ability, &tokens);
+    Ok(())
+}
+
+/// "For each creature target player controls, create a token that's a copy of that creature[, except ...]" (CR 707.2, 707.9, 111.1): the
+/// creatures the first target controls as the spell resolves, each copied as it is with `exception` applied (a token's original
+/// characteristics, a face-down creature's face-down values, CR 707.2), the tokens created together so that each sees the others enter
+/// (CR 603.6a), under the spell's controller. Nothing if the player is no longer a legal target (CR 608.2b). Clone Legion and Face
+/// Yourself print it.
+pub fn copy_each_creature_target_player_controls(
+    g: &mut dyn Game,
+    item: &StackItem,
+    exception: impl Fn(Copiable) -> Copiable,
+) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let mut creatures = g.permanents_of(player);
+    creatures.retain(|&id| g.chars(id).is(CardType::Creature));
+    let copies: Vec<(Copiable, PlayerId)> = creatures.into_iter().map(|id| (exception(g.copiable_values(id)), item.controller)).collect();
+    g.create_token_copies_together(&copies)?;
+    Ok(())
 }
 
 /// The delayed ability of `create_hasty_token_copy_sacrificed_at_end_step`, for the card's `delayed` list: "Sacrifice it",

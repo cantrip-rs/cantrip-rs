@@ -16,9 +16,7 @@ fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 fn copy_as_an_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(original) = targets::object(g, item, 0) else { return Ok(()) };
     let values = g.copiable_values(original).with_type(CardType::Artifact);
-    let made = copy::create_token_copy_with_haste(g, item, values, Duration::Indefinite)?;
-    delayed::at_next_end_step_about(g, item, 0, &made);
-    Ok(())
+    copy::create_token_copy_with_haste_exiled_at_end_step(g, item, values, 0)
 }
 
 const THREE_ARTIFACTS: Selection = Selection::of(select::up_to(3), &[select::ARTIFACT, select::DIFFERENT_NAMES]).called("artifact");

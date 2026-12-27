@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::statics::power_and_toughness_are_the_counters_on_the_one_that_made_it;
-use cantrip_mechanics::{fading, triggers};
+use cantrip_mechanics::{fading, history, triggers};
 use cantrip_oracle as oracle;
 
 /// The Saproling creature token (CR 111.4), its color and its power and toughness set by the Saproling Burst that makes it.
@@ -42,8 +42,7 @@ const CREATES: u8 = 1;
 /// has mutated over is no token any more (CR 731.2d).
 fn destroy_the_tokens_created_with_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creator = AbilityRef { card: g.card_id(&CARD), index: CREATES };
-    let created = g.history().tokens_created_by(g.linked(item), creator);
-    let tokens: Vec<ObjectId> = created.filter(|&id| g.is_on_battlefield(id) && g.obj(id).token).collect();
+    let tokens = history::tokens_created_with(&*g, g.linked(item), creator);
     g.destroy_all_no_regen(&tokens);
     Ok(())
 }

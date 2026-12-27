@@ -1,7 +1,7 @@
 use cantrip_api::select::part;
 use cantrip_api::*;
 use cantrip_mechanics::select::{self, Selection};
-use cantrip_mechanics::{effects, populate, sacrifice_one_of, tokens, triggers};
+use cantrip_mechanics::{effects, lands, populate, sacrifice_a_creature_not_of_subtype, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Non-Demon creature" (CR 205.3m): a creature that is no Demon as the layers made it, the word read through the text of the face that
@@ -22,10 +22,7 @@ const UP_TO_ONE_NON_DEMON_CREATURE: Selection =
 /// The Adventure (CR 716): "Sacrifice a non-Demon creature. If you do, create a 4/3 white and black Vampire Demon creature token with
 /// flying." The sacrifice is mandatory when there is a creature to sacrifice; the token comes only if one was actually sacrificed.
 fn foul_rebirth(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let mut eligible = g.permanents_of(item.controller);
-    eligible.retain(|&id| is_non_demon_creature(&*g, item.object, id));
-    let sacrificed = sacrifice_one_of(g, item.controller, item.object, 1, eligible)?;
-    if !sacrificed.is_empty() {
+    if !sacrifice_a_creature_not_of_subtype::<{ lands::sub(Subtype::Demon) }>(g, item)?.is_empty() {
         tokens::create(g, item.controller, &tokens::VAMPIRE_DEMON, 1)?;
     }
     Ok(())

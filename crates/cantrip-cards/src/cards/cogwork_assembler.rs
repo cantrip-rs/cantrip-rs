@@ -9,9 +9,7 @@ use cantrip_oracle as oracle;
 fn copy_artifact_with_haste_exiled_at_end_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(artifact) = targets::object(g, item, 0) else { return Ok(()) };
     let values = g.copiable_values(artifact);
-    let tokens = copy::create_token_copy_with_haste(g, item, values, Duration::Indefinite)?;
-    delayed::at_next_end_step_about(g, item, 0, &tokens);
-    Ok(())
+    copy::create_token_copy_with_haste_exiled_at_end_step(g, item, values, 0)
 }
 
 pub static CARD: CardDef = CardDef {

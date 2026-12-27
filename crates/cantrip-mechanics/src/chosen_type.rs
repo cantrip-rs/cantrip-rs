@@ -35,7 +35,7 @@ pub fn enters_choosing_elemental_elf_faerie_giant_goblin_kithkin_merfolk_or_tree
 }
 
 /// "Choose a creature type" as a spell or ability resolves (CR 608.2d): asked of `player`, any creature type, and kept
-/// nowhere - the effect uses it at once. Kindred Judgment, Harmonized Crescendo and Orcrist, Goblin-cleaver ask it.
+/// nowhere - the effect uses it at once. Kindred Judgment, Harmonized Crescendo, Kindred Charge and Orcrist, Goblin-cleaver ask it.
 pub fn creature_type_now(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<Subtype, Suspend> {
     let ask = RequestKind::ChooseSubtype { source, choices: Subtype::CREATURE_TYPES.to_vec(), purpose: WordUse::Chosen };
     // The core holds the answer to the question: one of the creature types offered (`validate`).

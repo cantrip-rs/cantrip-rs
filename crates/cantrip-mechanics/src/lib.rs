@@ -765,6 +765,16 @@ pub fn sacrifice_one_of(g: &mut dyn Game, player: PlayerId, source: ObjectId, co
     Ok(g.sacrifice(player, &chosen))
 }
 
+/// "Sacrifice a non-[subtype] creature" (CR 701.21a, 205.3m) told to the resolving item's controller: one creature of their choice that
+/// is not of `SUBTYPE`, the word read through the text of the face that asks (CR 612.2). They must if they can. What was sacrificed, for
+/// "If you do". Dreadfeast Demon and Foul Rebirth (Promise of Aclazotz) print it ("non-Demon").
+pub fn sacrifice_a_creature_not_of_subtype<const SUBTYPE: u16>(g: &mut dyn Game, item: &StackItem) -> Result<LeftBattlefield, Suspend> {
+    let asker = g.item_asker(item, item.controller);
+    let mut eligible = g.permanents_of(item.controller);
+    eligible.retain(|&id| targets::creature_not_of_subtype::<SUBTYPE>(&*g, &asker, Target::Object(id)));
+    sacrifice_one_of(g, item.controller, item.object, 1, eligible)
+}
+
 /// What `player` will sacrifice of `eligible`: of those they can sacrifice (`Game::can_sacrifice`, CR 701.21a, 101.2 - "you can't try
 /// to sacrifice [it], fail, and therefore ignore the effect"), all of them when there are no more than `count`, otherwise
 /// `count` of their choice. Nothing is sacrificed yet, so that several players' choices can be sacrificed together (CR 101.4).
@@ -1913,7 +1923,7 @@ pub fn animate(g: &mut dyn Game, source: ObjectId, permanent: ObjectId, a: &Anim
 /// Whether two objects share a name (CR 201.2): an object with two names (a split or double-faced card, "A // B") shares
 /// one with anything that has either, a Room on the battlefield has those of its unlocked doors alone (CR 709.5), and a
 /// copy has the name it copies (`library::object_names`). Echoing Return, Echoing Ruin and Echoing Truth print "all other
-/// [things] with the same name as that [thing]", and Bloodbond March and Deadly Cover-Up "with the same name".
+/// [things] with the same name as that [thing]", and Bloodbond March, Deadly Cover-Up and Dual Nature "with the same name".
 pub fn same_name(q: &dyn Query, a: ObjectId, b: ObjectId) -> bool {
     let theirs = library::object_names(q, b);
     library::object_names(q, a).iter().any(|name| theirs.contains(name))

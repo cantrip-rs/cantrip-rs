@@ -926,7 +926,7 @@ pub fn have_double_strike_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut
 }
 
 /// "... has trample and haste" (CR 702.19, 702.10, layer 6) as a static ability's `StaticDef::apply`: both in the one layer-6
-/// effect. Cori-Steel Cutter, Frostcliff Siege, Hero's Heirloom and Ulvenwald Oddity print it.
+/// effect. Cori-Steel Cutter, Frostcliff Siege, Hero's Heirloom, Hofri Ghostforge and Ulvenwald Oddity print it.
 pub fn have_trample_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Trample).with(Keyword::Haste);
 }

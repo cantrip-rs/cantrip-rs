@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::history::tokens_created_with;
 use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
@@ -33,7 +34,7 @@ fn make_tokens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 fn linked_tokens(q: &dyn Query, asker: &Asker) -> Vec<ObjectId> {
     let by = q.linked_to(asker);
     let creator = AbilityRef { card: q.card_id(&CARD), index: 0 };
-    q.history().tokens_created_by(by, creator).filter(|&id| q.state().battlefield().contains(&id)).collect()
+    tokens_created_with(q, by, creator)
 }
 /// "Exile any number of tokens created with this creature" (CR 118.12): the linked creation ability's original tokens still on
 /// the battlefield, irrespective of their controller (CR 607.2c, 607.5), as many as the payer chooses, none included.

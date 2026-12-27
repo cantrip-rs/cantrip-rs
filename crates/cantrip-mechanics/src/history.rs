@@ -85,7 +85,8 @@ pub fn cast_a_noncreature_spell_this_turn(history: History<'_>, player: PlayerId
 }
 
 /// "If you've cast a noncreature spell this turn" and "Activate only if you've cast a noncreature spell this turn" as an ability's
-/// condition (`cast_a_noncreature_spell_this_turn`). Franklin Richards, Ascendant and Seeker of Insight print them.
+/// condition (`cast_a_noncreature_spell_this_turn`). Council of Reeds, Franklin Richards, Ascendant, Gray and Adira, Forever Joined and
+/// Seeker of Insight print them.
 pub fn you_cast_a_noncreature_spell_this_turn(q: &dyn Query, asker: &Asker) -> bool {
     cast_a_noncreature_spell_this_turn(q.history(), asker.controller)
 }
@@ -542,6 +543,14 @@ pub fn tokens_created_this_turn(q: &dyn Query, player: PlayerId) -> usize {
         .count()
 }
 
+/// "Tokens created with [this object]" (CR 607.2c): those the ability `creator` of `by` created that are still on the battlefield,
+/// whoever controls them and whatever they are by now, looked for as this is asked. Both tokens of a doubled creation are among
+/// them; a copy of one of them is not, nor is one that a creature card has mutated over, which is no token any more (CR 731.2d).
+/// Arcane Artisan, Dual Nature, Faerie Artisans and Tetravus exile them; Saproling Burst and Tombstone Stairwell destroy them.
+pub fn tokens_created_with(q: &dyn Query, by: Linked, creator: AbilityRef) -> Vec<ObjectId> {
+    q.history().tokens_created_by(by, creator).filter(|&id| q.is_on_battlefield(id) && q.obj(id).token).collect()
+}
+
 /// The number of permanents `player` has sacrificed this turn (CR 701.21a): every permanent that went from the battlefield to a
 /// graveyard as a sacrifice this turn, token or not, under that player's control as it left. Asked of the history (CR 603.10a).
 /// Obsessive Pursuit counts them; Phoenix Fleet Airship asks whether there was one ("if you sacrificed a permanent this turn").
@@ -816,7 +825,8 @@ pub fn creatures_died_this_turn_that(q: &dyn Query, under: Option<PlayerId>, mat
 }
 
 /// "If a creature died this turn" as a condition (CR 603.4, 700.4): any creature's, a token's included, asked of the history as the
-/// trigger event happens and again as the ability resolves. Osai Vultures, Scorpion, Seething Striker and Slumbering Cerberus print it.
+/// trigger event happens and again as the ability resolves. Compy Swarm, Osai Vultures, Scorpion, Seething Striker and Slumbering
+/// Cerberus print it.
 pub fn a_creature_died_this_turn(q: &dyn Query, _: &Asker) -> bool {
     creatures_died_this_turn(q, None) > 0
 }

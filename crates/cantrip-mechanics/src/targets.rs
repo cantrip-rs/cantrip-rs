@@ -1003,8 +1003,8 @@ pub const CREATURE_OF_AN_OPPONENTS_CHOICE_THEY_CONTROL: TargetSpec = target(crea
 
 /// "For each opponent, ... up to one target creature that player controls" (CR 601.2c, 115.1, 115.1d): a slot for each
 /// opponent, in seat order, of a creature that opponent controls, none chosen allowed. A card words its own prompt with
-/// `.labelled(..)`. Tri-Sentinel, Act of Vengeance, Hapatra, the Desert Frost, Juvenile Mist Dragon and In the Darkness Bind
-/// Them print it.
+/// `.labelled(..)`. Tri-Sentinel, Act of Vengeance, Elminster's Simulacrum, Hapatra, the Desert Frost, Juvenile Mist Dragon and In
+/// the Darkness Bind Them print it.
 pub const UP_TO_ONE_CREATURE_OF_EACH_OPPONENT: TargetSpec =
     target(creature_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT);
 
@@ -1028,7 +1028,8 @@ pub fn mana_value_is_x(q: &dyn Query, id: ObjectId) -> bool {
 }
 
 /// "With mana value X or less" in a target filter (CR 107.3a, 202.3): `mana_value_is_x`, the X announced being the most allowed and
-/// not the only one. Agadeem's Awakening, Fabrication Foundry, March of Otherworldly Light and Quillmane Baku print it.
+/// not the only one. Agadeem's Awakening, Fabrication Foundry, Here Comes a New Hero!, March of Otherworldly Light and Quillmane Baku
+/// print it.
 pub fn mana_value_is_x_or_less(q: &dyn Query, id: ObjectId) -> bool {
     q.announced_x().is_none_or(|x| q.mana_value(id) <= x)
 }
@@ -1924,7 +1925,8 @@ pub fn attacking_creature_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn Que
 
 /// "Target non-[creature type] creature" (CR 115.1, 109.2, 205.3m): a creature on the battlefield under any player's control that does
 /// not have the creature type `SUBTYPE` as the layers made it, a changeling being one that has it. The type is read through the words
-/// of the card that asks (CR 612.2). Walk the Plank (Merfolk), Sterling Keykeeper (Mount) and All-Fates Stalker (Assassin) print it.
+/// of the card that asks (CR 612.2). Walk the Plank (Merfolk), Sterling Keykeeper (Mount), All-Fates Stalker (Assassin) and Croaking
+/// Counterpart (Frog) print it.
 pub fn creature_not_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && !permanent_of_subtype::<SUBTYPE>(q, asker, t)
 }
