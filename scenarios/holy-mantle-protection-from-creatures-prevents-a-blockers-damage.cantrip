@@ -1,0 +1,76 @@
+# Holy Mantle (protection from creatures, CR 702.16a, 702.16e): the enchanted 2/4 Ornithopter (Turn 7 Aura, as in the first scenario) blocks
+# Bot2's 1/1 Bog Rats on Turn 8. The Rats are a creature, so their 1 damage to the Ornithopter is prevented: it takes no damage. The
+# Ornithopter's 2 power kills the Rats.
+
+[Bot1 Deck]
+Plains
+Plains
+Ornithopter
+Holy Mantle
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Mantle.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Bog Rats > Bot1)
+Bot1.Block(Ornithopter > Bog Rats)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T8 Bot2.Main2]
+? Bot2.Battlefield.Bog Rats = (absent)
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot2.Graveyard = Bog Rats
+Prevented = 1 Bog Rats > Ornithopter by Ornithopter

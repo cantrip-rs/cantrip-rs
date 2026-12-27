@@ -1,0 +1,6 @@
+{
+  "name": "Holy Mantle",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +2/+2 and has protection from creatures."
+}
