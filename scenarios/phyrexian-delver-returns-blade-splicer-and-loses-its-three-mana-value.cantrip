@@ -1,0 +1,73 @@
+# Phyrexian Delver: "When this creature enters, return target creature card from your graveyard to the battlefield. You lose life equal to that card's mana value."
+# Bot1's graveyard holds a Memnite (mana value 0), a Blade Splicer (mana value 3) and two Lightning Bolts. Delver returns the Blade Splicer, and Bot1 goes from 20 to 17.
+# Blade Splicer's own enters trigger then makes a Golem token, which is not a card and not a target.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Lightning Bolt
+Blade Splicer
+Lightning Bolt
+Swamp
+Island
+Phyrexian Delver
+Island x20
+[Bot2 Deck]
+Island x30
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Blade Splicer.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Blade Splicer)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Phyrexian Delver.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Blade Splicer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Blade Splicer.Power = 1
+Bot1.Battlefield.Phyrexian Delver.Power = 3
+Bot1.Battlefield.Blade Splicer.Tapped = false
