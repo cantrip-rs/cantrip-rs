@@ -1,0 +1,11 @@
+{
+  "name": "Silver Seraph",
+  "manaCost": "{5}{W}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nThreshold — Other creatures you control get +2/+2 as long as there are seven or more cards in your graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}

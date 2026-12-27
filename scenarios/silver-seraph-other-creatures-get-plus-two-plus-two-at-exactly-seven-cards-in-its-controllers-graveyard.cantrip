@@ -1,0 +1,63 @@
+# Silver Seraph, a 6/6 flier costing {5}{W}{W}{W}: "Threshold — Other creatures you control get +2/+2 as long as there are seven or
+# more cards in your graveyard" (CR 207.2c, 604.1, 613.4c). Turn 1: five Black Lotuses are cast; three are tapped for {W} (nine
+# white) to pay for the Seraph, leaving one white unused. Three cards in the graveyard. Turn 3 draws a Lotus: three Lotuses are
+# tapped for {G} (one to pay for Grizzly Bears, which is 2/2 at four cards), then two more: six cards. Turn 5 draws a Lotus, tapped
+# for {G}: seven cards, so the Bears is 4/4; the Seraph stays 6/6 because it is not "other". Bot2's Ornithopter is not affected.
+
+[Bot1 Deck]
+Silver Seraph
+Grizzly Bears
+Black Lotus x7
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Silver Seraph.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+? Bot1.Battlefield.Silver Seraph.Power = 6
+? Bot1.Battlefield.Silver Seraph.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Silver Seraph.Power = 6
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Silver Seraph.Power = 6
+Bot1.Battlefield.Silver Seraph.Toughness = 6
+Bot2.Battlefield.Ornithopter.Toughness = 2
