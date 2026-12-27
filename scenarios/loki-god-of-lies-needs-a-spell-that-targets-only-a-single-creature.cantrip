@@ -1,0 +1,71 @@
+# Arc Trail with two targets, Lightning Bolt on a player and Twiddle on an artifact do not trigger Loki; neither does
+# Bot2's own spell on a creature. Lightning Bolt on Phyrexian Walker alone does.
+
+[Bot1 Deck]
+Black Lotus x2
+Loki, God of Lies
+Arc Trail
+Mox Ruby
+Lightning Bolt
+Twiddle
+Mox Sapphire
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Shield Sphere
+Mox Emerald
+Giant Growth
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Loki, God of Lies.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Phyrexian Walker)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Arc Trail.Cast
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Shield Sphere)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot2.Battlefield.Mox Emerald)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Shield Sphere)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shield Sphere.Keywords = Defender; Haste
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Phyrexian Walker.Power = 0

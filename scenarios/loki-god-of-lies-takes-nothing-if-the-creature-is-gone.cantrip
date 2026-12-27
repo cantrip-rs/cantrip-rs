@@ -1,0 +1,46 @@
+# Bot2 exiles its own Memnite in response to Loki's ability: there is nothing to gain control of, and the Lightning Bolt has
+# no target left either.
+
+[Bot1 Deck]
+Black Lotus
+Loki, God of Lies
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Swords to Plowshares
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Loki, God of Lies.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Exile.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Exile.Memnite.Power = 1
+Bot2.Life = 21
+Bot1.Battlefield.Memnite = (absent)
