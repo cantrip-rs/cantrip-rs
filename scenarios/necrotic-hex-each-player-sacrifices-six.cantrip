@@ -1,0 +1,60 @@
+# Necrotic Hex: each player sacrifices six creatures of their choice (CR 701.21a, 101.4). Bot1 has one, sacrificed without
+# a question; Bot2 has seven and keeps the Ornithopter, choosing which six go. Six tapped Zombies all the same (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Necrotic Hex
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite x6
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necrotic Hex.Cast
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite#1; Memnite#2; Memnite#3; Memnite#4; Memnite#5; Memnite#6)
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard.Count = 6
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Zombie Token#1.Tapped = true
+Bot1.Battlefield.Zombie Token#6.Tapped = true
+Bot1.Battlefield.Zombie Token#1.Power = 2
+Bot1.Battlefield.Zombie Token#1.Toughness = 2
+Bot1.Battlefield.Zombie Token#1.Colors = Black

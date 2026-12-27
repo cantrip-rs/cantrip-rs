@@ -1,0 +1,6 @@
+{
+  "name": "Necrotic Hex",
+  "manaCost": "{6}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each player sacrifices six creatures of their choice. You create six tapped 2/2 black Zombie creature tokens."
+}
