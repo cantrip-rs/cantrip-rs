@@ -1,0 +1,6 @@
+{
+  "name": "Culmination of Studies",
+  "manaCost": "{X}{U}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top X cards of your library. For each land card exiled this way, create a Treasure token. For each blue card exiled this way, draw a card. For each red card exiled this way, Culmination of Studies deals 1 damage to each opponent."
+}
