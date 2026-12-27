@@ -1,0 +1,63 @@
+# Voracious Fell Beast (flying, {4}{B}{B}): its enters trigger makes the opponent (Bot2) sacrifice a creature of Bot2's choice. Bot2 has two
+# creatures (Ornithopter, Grizzly Bears) and chooses the Bears: one Food is made and the Ornithopter stays.
+
+[Bot1 Deck]
+Voracious Fell Beast
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Swamp x2
+Plains
+Forest x3
+[Bot2 Deck]
+Forest
+Ornithopter
+Grizzly Bears
+Island x17
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Voracious Fell Beast.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+
+? Stack.Count = 0
+? Bot1.Battlefield.Voracious Fell Beast.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield = Food Token; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Swamp; Swamp; Voracious Fell Beast
+Bot2.Graveyard = Grizzly Bears
