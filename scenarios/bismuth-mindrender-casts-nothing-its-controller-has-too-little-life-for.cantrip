@@ -1,0 +1,41 @@
+# Bot1 at 7 life can't pay the 8 for Ulamog's Crusher, so it isn't cast and stays in exile (CR 119.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Bismuth Mindrender
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x8
+Ulamog's Crusher
+Island x20
+
+[Life]
+Bot1: 7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bismuth Mindrender.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bismuth Mindrender > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 7
+Bot2.Life = 16
+Exile = Ulamog's Crusher
+Stack.Count = 0

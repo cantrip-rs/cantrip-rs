@@ -1,0 +1,41 @@
+# At 8 life Bot1 may pay all 8 for Ulamog's Crusher (CR 119.4), and loses the game with the Crusher still on the stack
+# (CR 704.5a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Bismuth Mindrender
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x8
+Ulamog's Crusher
+Island x20
+
+[Life]
+Bot1: 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bismuth Mindrender.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bismuth Mindrender > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Result = Bot2 won
+Bot1.LostTo = Life
+Bot1.Life = 0
+Exile.Count = 0
