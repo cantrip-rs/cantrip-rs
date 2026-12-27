@@ -1,0 +1,39 @@
+# Aether Spike ({1}{U}): Bot1 pays both of its {E}{E}, so Bot2 must pay {2} for Lightning Bolt. Bot2 has only one untapped Forest, cannot pay,
+# and the Bolt is countered (CR 118.12). Bot1 keeps no energy and takes no damage.
+
+[Bot1 Deck]
+Island
+Aether Spike
+Island x20
+
+[Bot2 Deck]
+Forest
+Lightning Bolt
+Llanowar Elves
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aether Spike.Cast(Lightning Bolt)
+Bot1.Pass
+Bot1.Number(2)
+Bot2.Battlefield.Forest.Activate
+! Bot2.PayCost
+
+[Expect]
+Turn = 4
+Bot1.Energy = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Aether Spike

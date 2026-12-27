@@ -1,0 +1,6 @@
+{
+  "name": "Aether Spike",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Choose target spell. You get {E}{E} (two energy counters), then you may pay any amount of {E}. Counter that spell unless its controller pays {1} for each {E} paid this way."
+}

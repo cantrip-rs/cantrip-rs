@@ -1,0 +1,39 @@
+# Aether Spike ({1}{U}): Bot1 gets {E}{E} and pays one, so Bot2 must pay {1} for Lightning Bolt to resolve (CR 118.12). Bot2 has one
+# untapped Forest and pays; the Bolt resolves and hits Bot1 for 3. One counter stays with Bot1.
+
+[Bot1 Deck]
+Island
+Aether Spike
+Island x20
+
+[Bot2 Deck]
+Forest
+Lightning Bolt
+Llanowar Elves
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aether Spike.Cast(Lightning Bolt)
+Bot1.Pass
+Bot1.Number(1)
+Bot2.Battlefield.Forest.Activate
+Bot2.PayCost
+
+[Expect]
+Turn = 4
+Bot1.Energy = 1
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Aether Spike
