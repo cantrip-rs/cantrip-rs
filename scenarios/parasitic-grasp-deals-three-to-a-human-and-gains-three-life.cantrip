@@ -1,0 +1,35 @@
+# Parasitic Grasp, cast for its mana cost {1}{B}: "Parasitic Grasp deals 3 damage to target [Human] creature. You gain
+# 3 life." Bot2's Memnite, a Construct, is refused; the Human Elite Vanguard (2/1) dies, and Bot1 is at 23.
+
+[Bot1 Deck]
+Gleemox x2
+Parasitic Grasp
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Elite Vanguard
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Parasitic Grasp.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Parasitic Grasp.Cast(Bot2.Battlefield.Elite Vanguard)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Elite Vanguard
+Bot1.Life = 23
+Bot2.Life = 20

@@ -1,0 +1,39 @@
+# Parasitic Grasp's cleave cost is {1}{B}{B}, and the cleaved spell has no "Human" (CR 702.148a). Two red and one
+# black mana don't pay for it; with a Swamp it is cast at Bot2's Yoked Ox (0/4, an Ox), one red mana left over. The Ox
+# has 3 damage and lives, and Bot1 is at 23.
+
+[Bot1 Deck]
+Gleemox x3
+Parasitic Grasp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Yoked Ox
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Parasitic Grasp.Cast(Ability: Cleave; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Parasitic Grasp.Cast(Ability: Cleave)
+Bot1.Target(Bot2.Battlefield.Yoked Ox)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 3
+Bot1.Life = 23

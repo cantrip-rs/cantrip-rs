@@ -1,0 +1,6 @@
+{
+  "name": "Parasitic Grasp",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Cleave {1}{B}{B} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)\nParasitic Grasp deals 3 damage to target [Human] creature. You gain 3 life."
+}
