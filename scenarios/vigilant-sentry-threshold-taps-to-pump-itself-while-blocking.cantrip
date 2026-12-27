@@ -1,0 +1,67 @@
+# Vigilant Sentry at seven cards (CR 207.2c): it is 3/3 and has "{T}: Target attacking or blocking creature gets +3/+3 until end of
+# turn" (CR 613.1f). On turn 4 Bot2's Elvish Mystic attacks, Bot1 blocks it with the Sentry, and the Sentry taps (CR 602.2b) to give
+# itself +3/+3 while it blocks (CR 115.1). It is 6/6 and kills the 1/1 Mystic, and the Sentry survives.
+
+[Bot1 Deck]
+Vigilant Sentry
+Black Lotus x7
+Plains x20
+
+[Bot2 Deck]
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vigilant Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Vigilant Sentry.Power = 3
+? Bot1.Battlefield.Vigilant Sentry.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Elvish Mystic)
+Bot1.Block(Vigilant Sentry > Elvish Mystic)
+Bot1.Battlefield.Vigilant Sentry.Activate(Ability: +3/+3; Target: Vigilant Sentry)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vigilant Sentry.Power = 6
+? Bot1.Battlefield.Vigilant Sentry.Toughness = 6
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Elvish Mystic
+Bot1.Battlefield.Vigilant Sentry.Tapped = true
