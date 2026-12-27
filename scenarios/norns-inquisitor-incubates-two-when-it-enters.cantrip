@@ -1,0 +1,30 @@
+# Norn's Inquisitor: "When this creature enters, incubate 2" (CR 701.53a). Turn 1 Bot1 casts Norn's Inquisitor for {1}{W} from a Mox
+# Pearl and a Plains. The enters trigger makes one Incubator token with two +1/+1 counters on it, and the Inquisitor (1/1) stays a
+# creature with no counters of its own.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Norn's Inquisitor
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Norn's Inquisitor.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Norn's Inquisitor.Power = 1

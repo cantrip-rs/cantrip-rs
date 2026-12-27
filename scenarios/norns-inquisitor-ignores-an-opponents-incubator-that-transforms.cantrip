@@ -1,0 +1,57 @@
+# Norn's Inquisitor: "Whenever a permanent YOU control transforms into a Phyrexian" (CR 603.2). Both players cast Norn's Inquisitor
+# on turns 1 and 2, so each has an Incubator with two counters. Bot2 transforms its own Incubator on turn 4: its Inquisitor's
+# trigger puts the third counter on it (3/3). Bot1's Inquisitor sees the Phyrexian turn over under the other player's control and
+# does nothing, so the token is not 4/4.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Norn's Inquisitor
+Island x19
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Norn's Inquisitor
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Norn's Inquisitor.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Hand.Norn's Inquisitor.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Phyrexian Token.Power = 3
+Bot2.Battlefield.Phyrexian Token.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Norn's Inquisitor.Power = 1
