@@ -1,0 +1,42 @@
+# Kalain, Reclusive Painter {B}{R}: entering, it creates a Treasure. Gray Ogre {2}{R} is then paid with two Treasures
+# and a Black Lotus's {R}, and enters with two +1/+1 counters, one for each mana from a Treasure (CR 614.1d, 614.12).
+# Kalain asks for a red and a black mana.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Black Lotus
+Strike It Rich
+Gray Ogre
+Kalain, Reclusive Painter
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+! Bot1.Hand.Kalain, Reclusive Painter.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kalain, Reclusive Painter.Cast
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot1.Battlefield.Treasure Token#1.Activate(Color: Green)
+Bot1.Battlefield.Treasure Token.Activate(Color: White)
+Bot1.Hand.Gray Ogre.Cast(Spend: G Treasure, W Treasure)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Gray Ogre.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Gray Ogre.Power = 4
+Bot1.Battlefield.Gray Ogre.Toughness = 4
+Bot1.Battlefield.Kalain, Reclusive Painter.Power = 1
