@@ -1,0 +1,52 @@
+# On Bot2's turn Bot1 animates Mutavault and casts the Steed with flash; Mutavault is exiled.
+# The attack makes a tapped Mutavault, no creature, so it isn't attacking and isn't an
+# Illusion (the ruling), and it is sacrificed at end of combat all the same.
+
+[Bot1 Deck]
+Gleemox x5
+Phantom Steed
+Mutavault
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mutavault.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Phantom Steed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Mutavault
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phantom Steed)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mutavault.Token = true
+? Bot1.Battlefield.Mutavault.Tapped = true
+? Bot1.Battlefield.Mutavault.Types = Land
+? Bot1.Battlefield.Mutavault.Subtypes = (absent)
+? Combat.Attackers.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Mutavault = (absent)
