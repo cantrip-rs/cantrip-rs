@@ -1,0 +1,21 @@
+# Seer's Lantern costs {3}. On turn 1 only Mox Pearl and Mox Ruby are on the battlefield, so two mana is one short: the cast is
+# refused for want of mana (CR 601.2f, 118.3). No land is played, so no untapped source makes up the third mana; the Lantern stays in hand.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Seer's Lantern
+Forest
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Seer's Lantern.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Seer's Lantern; Forest; Island; Island; Island
+Bot1.Battlefield = Mox Pearl; Mox Ruby
