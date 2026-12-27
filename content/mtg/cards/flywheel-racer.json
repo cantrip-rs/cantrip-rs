@@ -1,0 +1,11 @@
+{
+  "name": "Flywheel Racer",
+  "manaCost": "{2}",
+  "type": "Artifact — Vehicle",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Vigilance\n{T}: Add one mana of any color. Activate only if this permanent is a creature.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}
