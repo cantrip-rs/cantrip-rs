@@ -1,0 +1,6 @@
+{
+  "name": "Null Elemental Blast",
+  "manaCost": "{C}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Counter target multicolored spell.\n• Destroy target multicolored permanent."
+}

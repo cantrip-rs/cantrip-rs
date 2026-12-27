@@ -1,0 +1,54 @@
+# Null Elemental Blast, second mode: the destroy mode may target only a multicolored permanent (CR 105.2b). Bot2's green
+# Llanowar Elves is refused; one of its two green-and-white Watchwolves is destroyed.
+
+[Bot1 Deck]
+Null Elemental Blast
+Wastes
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Emerald
+Mox Pearl
+Watchwolf
+Watchwolf
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Null Elemental Blast.Cast
+Bot1.Modes(Destroy target multicolored permanent)
+! Bot1.Target(Llanowar Elves)
+Bot1.Target(Watchwolf#1)
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Watchwolf
+Bot2.Battlefield = Forest; Llanowar Elves; Mox Emerald; Mox Pearl; Watchwolf

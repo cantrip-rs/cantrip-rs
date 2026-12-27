@@ -1,0 +1,40 @@
+# Null Elemental Blast (an instant for {C}), first mode: it counters only a multicolored spell (CR 105.2b). With only a red
+# Lightning Bolt on the stack and no multicolored permanent it can't be cast; with Lightning Helix (red and white) it can.
+
+[Bot1 Deck]
+Null Elemental Blast
+Wastes
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Mountain
+Lightning Bolt
+Lightning Helix
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot1.Hand.Null Elemental Blast.Cast
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Null Elemental Blast.Cast
+Bot1.Modes(Counter target multicolored spell)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Helix; Black Lotus; Lightning Bolt
+Bot1.Graveyard = Null Elemental Blast
