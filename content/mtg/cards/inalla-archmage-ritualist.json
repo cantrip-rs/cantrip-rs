@@ -1,0 +1,8 @@
+{
+  "name": "Inalla, Archmage Ritualist",
+  "manaCost": "{2}{U}{B}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Eminence — Whenever another nontoken Wizard you control enters, if Inalla is in the command zone or on the battlefield, you may pay {1}. If you do, create a token that's a copy of that Wizard. The token gains haste. Exile it at the beginning of the next end step.\nTap five untapped Wizards you control: Target player loses 7 life."
+}

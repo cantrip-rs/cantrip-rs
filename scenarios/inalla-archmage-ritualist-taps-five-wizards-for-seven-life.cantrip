@@ -1,0 +1,60 @@
+# Inalla on the battlefield (a Wizard) with three Fugitive Wizards is one short of five. The fourth makes five, all come this turn and
+# tapping them is no {T} cost: Bot2 loses 7. Inalla's own arrival doesn't trigger her ("another").
+
+[Variant]
+Bot1: hand 14; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Inalla, Archmage Ritualist
+Fugitive Wizard x4
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Inalla, Archmage Ritualist.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Inalla, Archmage Ritualist.Activate(Bot2; Cost: short)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inalla, Archmage Ritualist.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Inalla, Archmage Ritualist.Tapped = true
+Bot1.Battlefield.Fugitive Wizard#4.Tapped = true
