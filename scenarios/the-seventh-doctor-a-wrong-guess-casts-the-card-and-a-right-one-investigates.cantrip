@@ -1,0 +1,78 @@
+# The Seventh Doctor. Bot1 controls two artifacts, Bot2's three don't count. On turn 3 the chosen Divination (mana value 3) is greater: Bot2, who sees nothing of
+# Bot1's hand as it guesses, says it isn't. Bot1 casts it for nothing, and doesn't investigate. On turn 5 Bot2 guesses Hill Giant right: Bot1 is asked
+# about a cast all the same (CR 400.2), but can't choose the card, and has one Clue.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+The Seventh Doctor
+Divination
+Hill Giant
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Gleemox
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.The Seventh Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(The Seventh Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+? Bot2.Sees.Bot1.Hand =
+? Exile.FaceDown = (absent)
+Bot2.Decline
+Bot1.Choose(Divination)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Divination; Black Lotus
+? Bot1.Battlefield = Gleemox; Gleemox; The Seventh Doctor
+? Bot1.Hand = Hill Giant; Island; Island; Island; Island
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Attack(The Seventh Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot2.Accept
+! Bot1.Choose(Hill Giant)
+Bot1.Choose()
+? Bot1.Battlefield = Gleemox; Gleemox; The Seventh Doctor; Clue Token
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot1.Hand = Hill Giant; Island; Island; Island; Island; Island

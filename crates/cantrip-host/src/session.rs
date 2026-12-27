@@ -2054,6 +2054,45 @@ Bot1.Battlefield.Ornithopter.Power = 0
         }
     }
 
+    /// CR 400.2 and the 2023-10-13 ruling on The Seventh Doctor ("you do not have to reveal whether they guess right or wrong unless you are
+    /// casting the card"): with two artifacts North sets a card aside and South guesses that its mana value is greater. That is wrong of
+    /// Island, a land, and of Counterspell, which has nothing to target, and right of Hill Giant. South and the public are shown the same
+    /// each time: North asked, casting nothing, and investigating.
+    #[test]
+    fn a_right_guess_about_a_card_set_aside_looks_like_a_wrong_one_about_a_card_not_cast() {
+        let shown = |card: &str| {
+            let mut session = Session::prepared(deal(&["Hill Giant", "Counterspell"], "Island", 40), |game| {
+                for name in ["The Seventh Doctor", "Mox Jet", "Mox Pearl"] {
+                    let card = game.cards.find(name).expect("a card");
+                    let id = game.state.push_obj(Obj::new(card, PlayerId(0), Zone::BATTLEFIELD));
+                    game.state.zone_push(Zone::BATTLEFIELD, id);
+                }
+            })
+            .ok()
+            .unwrap();
+            session.show_public();
+            let first = session.step();
+            play_to(&mut session, first, |g, r| g.state.turn.number == 3 && matches!(r.kind, RequestKind::DeclareAttackers { .. }));
+            let doctor = session.game.state.battlefield().iter().copied().find(|&id| session.game.name(id) == "The Seventh Doctor").expect("it is there");
+            let attacked = give(&mut session, Answer::Attack(vec![(doctor, Target::Player(PlayerId(1)))]));
+            let chooses = |_: &Game, r: &Request| r.player == PlayerId(0) && matches!(r.kind, RequestKind::ChooseCards { .. });
+            play_to(&mut session, attacked, chooses);
+            let hand = session.game.state.zone(Zone::hand(PlayerId(0))).to_vec();
+            let set_aside = hand.into_iter().find(|&id| session.game.name(id) == card).expect("it is in hand");
+            let guessing = give(&mut session, Answer::Cards(vec![set_aside]));
+            assert_eq!(guessing["Requests"][0]["Seat"], 2, "{card}");
+            let guessed = give(&mut session, Answer::Yes);
+            assert!(chooses(&session.game, &session.pending_request().unwrap()), "North is asked whether to cast {card}");
+            let investigated = give(&mut session, Answer::Cards(Vec::new()));
+            let clues = session.game.state.battlefield().iter().filter(|&&id| session.game.name(id).starts_with("Clue")).count();
+            assert_eq!(clues, 1, "{card}");
+            [guessing, guessed, investigated].map(|step| ["Views", "Events", "Silent"].map(|what| if what == "Silent" { step[what].clone() } else { step[what]["2"].clone() }).into_iter().chain([step["Public"].clone()]).collect::<Vec<_>>())
+        };
+        let right = shown("Hill Giant");
+        assert_eq!(right, shown("Island"));
+        assert_eq!(right, shown("Counterspell"));
+    }
+
     /// North casts Opt in South's upkeep, keeps the card on top and draws it: a miracle card, so it is asked. South and the
     /// public are told nothing, North still looking busy with its scry - but with Revelation on the battlefield, which shows
     /// every hand (CR 701.20a, 400.2), the card is told as it is drawn: it is no secret what it is.
