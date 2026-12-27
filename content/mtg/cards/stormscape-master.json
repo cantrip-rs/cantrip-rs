@@ -1,0 +1,8 @@
+{
+  "name": "Stormscape Master",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}{W}, {T}: Target creature gains protection from the color of your choice until end of turn.\n{B}{B}, {T}: Target player loses 2 life and you gain 2 life."
+}
