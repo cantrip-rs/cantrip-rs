@@ -1,0 +1,44 @@
+# Approach of the Second Sun (CR 707.10; rulings 2017-04-18): Fork copies it. The copy resolves first - it was not cast from a
+# hand and isn't an earlier cast, so it gains 7 and ceases to exist; the original then finds no other cast spell named it, so
+# nobody wins: it gains 7 more and, with only one card left in the library (fewer than six), goes to the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Approach of the Second Sun
+Fork
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Approach of the Second Sun.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fork.Cast(Stack.Approach of the Second Sun)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 34
+Bot1.Library = Forest; Approach of the Second Sun
