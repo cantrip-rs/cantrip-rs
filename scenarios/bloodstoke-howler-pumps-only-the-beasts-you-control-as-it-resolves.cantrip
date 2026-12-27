@@ -1,0 +1,68 @@
+# Bloodstoke Howler, turned face up for {6}{R} on turn 3: Beasts Bot1 controls get +3/+0 (CR 611.2c), so its Furnace Scamp is 4/1
+# and the Howler 6/4. Bot1's Memnite and Bot2's Furnace Scamp get nothing, nor does the Furnace Scamp Bot1 casts afterwards. On
+# turn 4 the bonus is gone (CR 514.2).
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Bloodstoke Howler
+Black Lotus x2
+Mox Ruby
+Furnace Scamp
+Memnite
+Mountain
+Furnace Scamp
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mountain
+Furnace Scamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bloodstoke Howler.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Furnace Scamp.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Furnace Scamp.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Furnace Scamp.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Furnace Scamp#1.Power = 4
+? Bot1.Battlefield.Furnace Scamp#1.Toughness = 1
+? Bot1.Battlefield.Furnace Scamp#2.Power = 1
+? Bot1.Battlefield.Bloodstoke Howler.Power = 6
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Furnace Scamp.Power = 1
+[T4 Bot2.Main1]
+? Turn = 4
+
+[Expect]
+Bot1.Battlefield.Bloodstoke Howler.Power = 3
+Bot1.Battlefield.Furnace Scamp#1.Power = 1

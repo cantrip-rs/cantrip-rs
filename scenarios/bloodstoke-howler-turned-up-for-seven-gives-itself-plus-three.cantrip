@@ -1,0 +1,48 @@
+# Bloodstoke Howler (Morph {6}{R}, CR 702.37a): three Black Lotus and a Mountain on turn 1. Lotus pays {3} face down; with the
+# second Lotus and the Mountain only four mana is there (refused). The third Lotus makes seven, which turns it up. The trigger
+# makes Beast creatures you control get +3/+0: the Howler is a Beast, so it is 6/4 (3/4 base). Memnite (not a Beast, cost {0}) is on
+# the battlefield and is not pumped: it stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Bloodstoke Howler
+Memnite
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodstoke Howler.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodstoke Howler.Power = 6
+Bot1.Battlefield.Bloodstoke Howler.Toughness = 4
+Bot1.Battlefield.Memnite.Power = 1

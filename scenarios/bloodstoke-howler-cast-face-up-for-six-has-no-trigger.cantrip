@@ -1,0 +1,30 @@
+# Bloodstoke Howler cast face up for {5}{R}: two Black Lotus make six red mana. It is a 3/4 Beast, and no turn-up trigger fires: the
+# trigger is "when this creature is turned face up", which a spell cast face up never does (CR 702.37e).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bloodstoke Howler
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodstoke Howler.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodstoke Howler.Power = 3
+Bot1.Battlefield.Bloodstoke Howler.Toughness = 4
