@@ -1,0 +1,49 @@
+# Hijack: "Gain control of target artifact or creature until end of turn. Untap it. It gains haste until end of turn." (CR 613.1b, 611.2a,
+# 702.10). Arcane Signet is a noncreature artifact, so it is a legal target (CR 115.1). Bot2 casts it on turn 4 with two Forests. Bot1
+# pays {1}{R}{R} with three Mountains on turn 5 (CR 601.2h), takes the Signet, and when the turn ends the control effect ends (CR 514.2)
+# and Bot2 has it again. Bot2's Forest is a land, not an artifact or creature, so that target is refused (CR 115.1).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Hijack
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Forest
+Arcane Signet
+Forest x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Arcane Signet.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Hijack.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Hijack.Cast(Bot2.Battlefield.Arcane Signet)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Hijack
+Bot1.Battlefield = Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Forest; Arcane Signet
+Bot2.Life = 20
+Bot1.Life = 20
