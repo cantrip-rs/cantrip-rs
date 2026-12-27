@@ -1,0 +1,51 @@
+# Swirling Sandstorm at exactly seven cards in Bot1's graveyard deals 5 damage to each creature without flying (CR 120.3, 608.2c). Bot2's
+# Bedrock Tortoise is a 0/6 with no flying: 5 damage does not kill it (CR 704.5g), while 6 would. Bot2 makes {3}{G} on turn 2 from one
+# Forest and one Black Lotus (sacrificed to Bot2's graveyard) and casts the Tortoise. Bot1 casts six Lotuses on turn 1, the seventh on
+# turn 3, then sacrifices all seven for mana: graveyard 7 when Sandstorm resolves.
+
+[Bot1 Deck]
+Swirling Sandstorm
+Black Lotus x7
+Mountain x20
+
+[Bot2 Deck]
+Bedrock Tortoise
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Bedrock Tortoise.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 7
+? Bot2.Battlefield.Bedrock Tortoise.Toughness = 6
+Bot1.Hand.Swirling Sandstorm.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Bedrock Tortoise.Toughness = 6
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 8
+Bot1.Life = 20
