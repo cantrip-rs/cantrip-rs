@@ -1,0 +1,47 @@
+# Kamahl's Sledge at exactly seven cards in Bot1's graveyard deals 4 damage to Bot2's Aegis Turtle (0/5, no flying) and, with threshold,
+# 4 damage to Bot2 as the Turtle's controller. 4 damage does not kill a 0/5, so the Turtle stays on the battlefield (CR 120.3, 704.5g),
+# and Bot2 goes from 20 to 16 (CR 608.2c). Bot1 casts six Black Lotuses on turn 1 and sacrifices all seven on turn 3 for red mana, {5}{R}{R}.
+
+[Bot1 Deck]
+Kamahl's Sledge
+Black Lotus x7
+Mountain x20
+
+[Bot2 Deck]
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 7
+? Bot2.Battlefield.Aegis Turtle.Toughness = 5
+Bot1.Hand.Kamahl's Sledge.Cast(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot2.Battlefield.Aegis Turtle.Toughness = 5
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 8

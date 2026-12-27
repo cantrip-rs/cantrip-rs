@@ -1,0 +1,46 @@
+# Kamahl's Sledge at exactly seven cards in Bot1's graveyard deals 4 damage to Bot2's Serra Angel (4/4, which dies) and, with
+# threshold, 4 damage to Bot2 as the Serra Angel's controller, so Bot2 goes from 20 to 16 (CR 120.3, 608.2c). Bot1 casts six Black
+# Lotuses on turn 1 and sacrifices all seven on turn 3; the pool of red mana pays {5}{R}{R}.
+[Bot1 Deck]
+Kamahl's Sledge
+Black Lotus x7
+Mountain x13
+
+[Bot2 Deck]
+Black Lotus x2
+Serra Angel
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Kamahl's Sledge.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard.Count = 8
