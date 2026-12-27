@@ -1,0 +1,42 @@
+# Arena Athlete says "you cast": Bot2 Bolts the 2/1 Athlete on T2. It dies; no "can't block" trigger goes on the stack for Bot2's spell (CR 603.2).
+
+[Bot1 Deck]
+Arena Athlete
+Mox Ruby
+Black Lotus
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Arena Athlete.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arena Athlete)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Count = 1
