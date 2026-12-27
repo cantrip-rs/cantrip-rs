@@ -1,0 +1,37 @@
+# Bot2 sacrifices the targeted Strip Mine in response, so Crumble to Dust doesn't resolve and the Strip Mine in hand
+# stays (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Crumble to Dust
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Strip Mine
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crumble to Dust.Cast(Bot2.Battlefield.Strip Mine)
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard = Strip Mine
+Bot2.Hand.Count = 7
+Bot1.Battlefield = Mox Ruby
