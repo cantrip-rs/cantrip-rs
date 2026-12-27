@@ -1,0 +1,54 @@
+# Bill Ferny, Bree Swindler: "If they do". Bot2 kills the Horse with Shock in response. The opponent is still a legal
+# target, so the ability resolves (CR 608.2b), but nobody gains control of anything: Bill Ferny stays in combat, kills
+# the blocking Ornithopter, and no Treasure is created.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Caustic Bronco
+Mox Sapphire
+Mox Pearl
+Bill Ferny, Bree Swindler
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Caustic Bronco.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bill Ferny, Bree Swindler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bill Ferny, Bree Swindler)
+Bot2.Block(Ornithopter > Bill Ferny, Bree Swindler)
+Bot1.Modes(Target opponent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Caustic Bronco)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Combat.Attackers = Bill Ferny, Bree Swindler > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Ornithopter; Shock
+Bot1.Graveyard = Caustic Bronco
+Bot2.Life = 20
+Bot1.Battlefield.Treasure Token = (absent)

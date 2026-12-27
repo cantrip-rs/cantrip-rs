@@ -1,0 +1,70 @@
+# Bill Ferny, Bree Swindler attacks Bot2 and is blocked by Memnite. Bot1 gives one of its two Caustic Broncos, a Horse,
+# to Bot3, any opponent and not only the defending player. Bill Ferny is removed from combat (CR 506.4): Memnite deals
+# it no damage, it stays tapped, and Bot2 loses no life. Bot1 creates three Treasures. Bot2's own Horse is no target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Caustic Bronco
+Caustic Bronco
+Mox Sapphire
+Mox Pearl
+Bill Ferny, Bree Swindler
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Mox Pearl
+Armored Warhorse
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Caustic Bronco#1.Cast
+Bot1.Hand.Caustic Bronco.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bill Ferny, Bree Swindler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl#1.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Armored Warhorse.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Bill Ferny, Bree Swindler > Bot2)
+Bot2.Block(Memnite > Bill Ferny, Bree Swindler)
+Bot1.Modes(Target opponent)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+! Bot1.Target(Bot2.Battlefield.Armored Warhorse)
+Bot1.Target(Bot1.Battlefield.Caustic Bronco#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Combat.Attackers =
+? Bot1.Battlefield.Bill Ferny, Bree Swindler.Tapped = true
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Bill Ferny, Bree Swindler.Damage = 0
+Bot1.Battlefield.Bill Ferny, Bree Swindler.Tapped = true
+Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Life = 20
+Bot3.Battlefield = Caustic Bronco
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot1.Battlefield.Treasure Token#4 = (absent)
