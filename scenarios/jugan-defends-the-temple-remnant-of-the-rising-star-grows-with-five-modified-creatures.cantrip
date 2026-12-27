@@ -1,0 +1,119 @@
+# Jugan Defends the Temple. I makes a Human Monk that taps for {G}; II puts a +1/+1 counter on each of two target
+# creatures, one of them Bot2's; III returns it as Remnant of the Rising Star, a 2/2 with flying. Each creature that
+# enters afterwards gets X counters for {X}. With four modified creatures, and Bot2's a fifth, it stays 2/2; its own
+# Bone Saw makes it the fifth of Bot1's and it is 8/7 with trample until one of the others dies.
+
+[Bot1 Deck]
+Black Lotus
+Jugan Defends the Temple
+Forest
+Forest
+Ornithopter
+Phyrexian Walker
+Memnite
+Bone Saw
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Memnite
+Mountain
+Shock
+Ornithopter
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jugan Defends the Temple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Monk Token.Power = 1
+? Bot1.Battlefield.Human Monk Token.Colors = Green
+? Bot1.Battlefield.Human Monk Token.Subtypes = Human; Monk
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Human Monk Token; Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Human Monk Token; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Monk Token.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Remnant of the Rising Star.Transformed = true
+? Stack.Count = 0
+? Bot1.Battlefield.Remnant of the Rising Star.Power = 2
+? Bot1.Battlefield.Remnant of the Rising Star.Toughness = 2
+? Bot1.Battlefield.Remnant of the Rising Star.Keywords = Flying
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Human Monk Token.Activate
+? Bot1.Mana = {G}
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Remnant of the Rising Star.Power = 2
+? Bot1.Battlefield.Remnant of the Rising Star.Keywords = Flying
+Bot1.Hand.Bone Saw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Bone Saw.Activate(Ability: Equip; Remnant of the Rising Star)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Remnant of the Rising Star.Power = 8
+? Bot1.Battlefield.Remnant of the Rising Star.Toughness = 7
+? Bot1.Battlefield.Remnant of the Rising Star.Keywords = Flying; Trample
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Human Monk Token)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Remnant of the Rising Star.Power = 3
+Bot1.Battlefield.Remnant of the Rising Star.Toughness = 2
+Bot1.Battlefield.Remnant of the Rising Star.Keywords = Flying
+Bot2.Battlefield.Memnite.Power = 2
