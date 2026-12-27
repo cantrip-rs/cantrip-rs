@@ -1,0 +1,24 @@
+# Gut Shot's {R/P} at 1 life: Mox Jet makes only black, which can't pay {R/P}, and 2 life is more than Bot1 has. The cast
+# is refused for want of mana while Mox Jet is untapped and a legal target is there. Bot2 stays at 20.
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Mox Jet
+Gut Shot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Gut Shot.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot1.Life = 1
+Bot2.Life = 20
