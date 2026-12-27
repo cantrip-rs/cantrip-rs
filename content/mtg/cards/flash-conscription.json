@@ -1,0 +1,6 @@
+{
+  "name": "Flash Conscription",
+  "manaCost": "{5}{R}",
+  "type": "Instant",
+  "oracleText": "Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn. If {W} was spent to cast this spell, the creature gains \"Whenever this creature deals combat damage, you gain that much life\" until end of turn."
+}

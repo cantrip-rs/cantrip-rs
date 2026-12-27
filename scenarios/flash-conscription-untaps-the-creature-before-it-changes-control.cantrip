@@ -1,0 +1,59 @@
+# Flash Conscription: "Untap target creature and gain control of it until end of turn" is done in that order (CR 608.2c). Bot2's tapped
+# Ghostly Pilferer ("Whenever this creature becomes untapped, you may pay {2}. If you do, draw a card") is untapped while Bot2 still
+# controls it, so the trigger is Bot2's (CR 603.3a), who pays {2} and draws, though Bot1 controls the Pilferer by then.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Black Lotus
+Flash Conscription
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ghostly Pilferer
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ghostly Pilferer.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ghostly Pilferer > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ghostly Pilferer.Tapped = true
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flash Conscription.Cast(Bot2.Battlefield.Ghostly Pilferer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghostly Pilferer.Tapped = false
+? Bot1.Battlefield.Ghostly Pilferer.Keywords = Haste
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.PayCost
+? Bot2.Hand.Count = 5
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ghostly Pilferer.Keywords = (absent)

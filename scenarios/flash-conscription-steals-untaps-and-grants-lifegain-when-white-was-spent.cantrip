@@ -1,0 +1,65 @@
+# Flash Conscription: "Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn. If {W}
+# was spent to cast this spell, the creature gains "Whenever this creature deals combat damage, you gain that much life" until end of
+# turn." (CR 611.2a, 613.1b, 702.10, 601.2h). Bot1 pays {5}{R} on turn 11 with Plains and five Mountains, so a {W} was spent.
+# Bot2's Llanowar Elves was tapped on turn 10 and stays tapped through turn 11: Bot1 untaps it, has it attack the same turn with
+# haste, and its 1 combat damage gains Bot1 1 life. On turn 12 control has ended (CR 514.2) and the Elves is back with Bot2.
+# A land is refused first, with the same mana in the pool that then pays for the legal cast (CR 115.1).
+
+[Bot1 Deck]
+Plains
+Mountain x5
+Flash Conscription
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Llanowar Elves.Activate
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Flash Conscription.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Flash Conscription.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T11 Bot1.CombatDamage]
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Flash Conscription
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Battlefield = Plains; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Llanowar Elves; Forest; Forest; Forest; Forest; Forest
+Bot2.Life = 19
+Bot1.Life = 21
