@@ -1,0 +1,55 @@
+# Both of Winterthorn Blessing's targets are "up to one". On turn 3 it is cast with neither and changes nothing. On turn 5 the
+# flashback {1}{G}{U}, refused with two mana, takes only Bot2's Memnite, which is tapped and stays so in Bot2's untap step. The
+# spell is exiled.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Grizzly Bears
+Winterthorn Blessing
+Island x30
+
+[Bot2 Deck]
+Memnite
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Winterthorn Blessing.Cast
+Bot1.Target()
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Winterthorn Blessing.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Graveyard.Winterthorn Blessing.Cast(Ability: Flashback)
+Bot1.Target()
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Exile = Winterthorn Blessing
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Power = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Winterthorn Blessing",
+  "manaCost": "{G}{U}",
+  "type": "Sorcery",
+  "oracleText": "Put a +1/+1 counter on up to one target creature you control. Tap up to one target creature you don't control, and that creature doesn't untap during its controller's next untap step.\nFlashback {1}{G}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
