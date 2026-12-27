@@ -1,0 +1,71 @@
+# Favored Hoplite: "prevent all damage that would be dealt to it this turn" covers every source, not one event (CR
+# 615.1). On turn 3 it is dealt no damage by the 3/3 Hill Giant blocking it or by Bot2's Lightning Bolt. On turn 4 a
+# Shock deals it 2 and a Lightning Bolt then kills it (CR 514.2).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Favored Hoplite
+Forest
+Hunger of the Howlpack
+Island x30
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Ruby
+Hill Giant
+Lightning Bolt x2
+Shock
+Mountain
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Favored Hoplite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Favored Hoplite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Favored Hoplite.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Favored Hoplite.Counters.PlusOnePlusOne = 2
+Bot1.Attack(Favored Hoplite > Bot2)
+Bot2.Block(Hill Giant > Favored Hoplite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Favored Hoplite.Damage = 0
+? Bot2.Battlefield.Hill Giant = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Favored Hoplite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Favored Hoplite.Damage = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Favored Hoplite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Favored Hoplite.Damage = 2
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Favored Hoplite)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Favored Hoplite = (absent)

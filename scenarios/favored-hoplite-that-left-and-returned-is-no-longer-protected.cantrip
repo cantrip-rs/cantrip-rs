@@ -1,0 +1,46 @@
+# The prevention Favored Hoplite's trigger makes is for that object. Bot1's Cloudshift targets the Hoplite, so it
+# triggers and gets its counter and protection first; then Cloudshift exiles and returns it as a new object with no
+# counter and no protection (CR 400.7). Bot2's Shock then kills the 1/2 Hoplite.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Favored Hoplite
+Cloudshift
+Island x30
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Favored Hoplite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Favored Hoplite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Favored Hoplite.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Favored Hoplite.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Favored Hoplite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Favored Hoplite = (absent)
+Bot1.Graveyard = Favored Hoplite; Cloudshift; Black Lotus; Black Lotus
