@@ -1,0 +1,6 @@
+{
+  "name": "Grip of Phyresis",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Gain control of target Equipment, then create a 0/0 black Phyrexian Germ creature token and attach that Equipment to it."
+}

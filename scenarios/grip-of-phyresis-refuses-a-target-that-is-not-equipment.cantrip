@@ -1,0 +1,58 @@
+# Grip of Phyresis ({2}{U}) is refused when its only target is Bot2's Mox Pearl, which is an artifact but not an Equipment. Bot2's Conqueror's
+# Flail is accepted when it is chosen, and Bot1's own Bonesplitter, also an Equipment, stays Bot1's. Both are legal candidates.
+
+[Bot1 Deck]
+Grip of Phyresis
+Bonesplitter
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Conqueror's Flail
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Conqueror's Flail.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Grip of Phyresis.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Hand.Grip of Phyresis.Cast(Bot2.Battlefield.Conqueror's Flail)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Conqueror's Flail.Types = Artifact
+Bot2.Battlefield.Conqueror's Flail = (absent)
+Bot1.Battlefield.Bonesplitter.Types = Artifact
+Bot2.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Mana =
