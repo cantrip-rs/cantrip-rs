@@ -104,6 +104,9 @@ pub enum Together {
     /// game's rules caused (lethal damage, CR 704.5g-h): it is then not "the result of an effect", so no shield counter replaces it
     /// (CR 122.1c).
     Destroy { permanent: ObjectId, by_rules: bool },
+    /// `permanent` is destroyed and can't be regenerated (CR 701.19c), judged as `Game::destroy_all_no_regen` judges it: beside
+    /// `Destroy`, where one effect destroys some that can be regenerated and some that can't (Catastrophe).
+    DestroyNoRegen { permanent: ObjectId },
     /// `card` is discarded by its owner (CR 701.9), judged as `Game::discard_together` judges it.
     Discard { card: ObjectId },
     /// `player`'s life changes by `amount`, signed (CR 119.3). Each is its own occurrence, never added to another: a player who

@@ -6789,9 +6789,13 @@ impl<'a> Sorted<'a> {
                     let reason = if by_rules { ZoneReason::StateBased } else { ZoneReason::Destroy };
                     self.leaving.push(Moving { reason: Some(reason), destroy: true, ..Moving::to(permanent, to) });
                 }
+                Together::DestroyNoRegen { permanent } if cx.can_destroy(permanent) => {
+                    let to = Zone::graveyard(cx.s().obj(permanent).owner);
+                    self.leaving.push(Moving { reason: Some(ZoneReason::DestroyNoRegen), ..Moving::to(permanent, to) });
+                }
                 // Zero damage is no event (CR 120.8).
                 Together::Damage { source, to, amount } if amount != 0 => self.hits.push((source, to, amount)),
-                Together::Life { .. } | Together::Damage { .. } | Together::Destroy { .. } => {}
+                Together::Life { .. } | Together::Damage { .. } | Together::Destroy { .. } | Together::DestroyNoRegen { .. } => {}
                 _ => self.more = true,
             }
         }
@@ -6860,7 +6864,7 @@ fn happen_at_once(
         lost
     } else {
         with.dealt = dealt;
-        let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Destroy { .. } | Together::Discard { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
+        let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Destroy { .. } | Together::DestroyNoRegen { .. } | Together::Discard { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
         let (_, seen, lost) = as_one(cx, parts, moved, |cx| move_together_in_event(cx, &moves, ZoneReason::Other, with));
         let events = discarded_events(cx, &moves[..discarding], &seen);
         if !events.is_empty() {
