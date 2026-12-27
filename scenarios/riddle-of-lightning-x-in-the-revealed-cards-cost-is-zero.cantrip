@@ -1,0 +1,26 @@
+# Fireball costs {X}{R}. In a library X is 0 (CR 202.3e), so its mana value is 1 and Bot2 takes 1.
+[Variant]
+Bot1: hand 3; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Riddle of Lightning
+Swamp
+Forest
+Fireball
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Riddle of Lightning.Cast(Bot2)
+Bot1.Arrange(Fireball | Swamp; Forest)
+
+[Expect]
+Bot2.Life = 19

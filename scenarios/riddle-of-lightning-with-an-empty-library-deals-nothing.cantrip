@@ -1,0 +1,25 @@
+# With no card in the library there is nothing to look at and nothing to reveal: no question is asked and no damage is dealt.
+[Variant]
+Bot1: hand 3; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Riddle of Lightning
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Riddle of Lightning.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Riddle of Lightning; Black Lotus; Black Lotus

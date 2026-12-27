@@ -1,0 +1,33 @@
+# "Any target": Kraken Hatchling (0/4) takes 2 for the Grizzly Bears kept on top, and survives. The card is only revealed: it stays there.
+[Variant]
+Bot1: hand 5; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Riddle of Lightning
+Kraken Hatchling
+Island
+Swamp
+Forest
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kraken Hatchling.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Riddle of Lightning.Cast(Bot1.Battlefield.Kraken Hatchling)
+Bot1.Arrange(Grizzly Bears | Swamp; Forest)
+
+[Expect]
+Bot1.Battlefield.Kraken Hatchling.Damage = 2
+Bot1.Library.Top = Grizzly Bears
+Bot1.Hand.Count = 0
