@@ -1,0 +1,32 @@
+# Huatli's Raptor (2/3 vigilance, {G}{W}) is cast on turn 1 with a Plains and a mox and attacks on turn 3 into an empty board.
+# Vigilance (CR 702.20b) keeps it untapped, and Bot2 takes 2.
+
+[Bot1 Deck]
+Mox Emerald
+Plains
+Huatli's Raptor
+Island x20
+
+[Bot2 Deck]
+Forest x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Huatli's Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Huatli's Raptor > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Huatli's Raptor.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
