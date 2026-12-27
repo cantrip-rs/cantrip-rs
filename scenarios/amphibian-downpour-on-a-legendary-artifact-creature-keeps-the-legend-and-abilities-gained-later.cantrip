@@ -1,0 +1,107 @@
+# Amphibian Downpour with flash in Bot2's end step (CR 702.8a) on Bot2's Traxos, Scourge Eternal (a legendary artifact
+# Dragon Construct, 5/4, trample). No spell was cast that turn, so storm copies nothing. Traxos keeps the legendary supertype
+# and loses its artifact type, creature types, colors and trample: a blue Frog creature, base 1/1. An ability gained later
+# stays (CR 613.7): Revitalizing Repast gives it a +1/+1 counter and indestructible. A second Downpour, cast after the
+# Repast, so storm copies it once onto the same creature, is a later "loses all abilities" and takes the indestructible
+# away; the counter still counts, on the base 1/1 (CR 613.4). Three Downpours on one creature, one of them a token. Bull
+# Rush's +2/+0 and Twisted Image's switch then apply over the base 1/1 (2/2, 4/2, switched 2/4). {2}{U} is refused with
+# only black, white and red mana to hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Amphibian Downpour
+Amphibian Downpour
+Revitalizing Repast
+Bull Rush
+Twisted Image
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Traxos, Scourge Eternal
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Traxos, Scourge Eternal.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Traxos, Scourge Eternal.Keywords = DoesNotUntap; Trample
+? Bot2.Battlefield.Traxos, Scourge Eternal.Power = 5
+! Bot1.Hand.Amphibian Downpour.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T4 Bot2.End]
+Bot1.Hand.Amphibian Downpour.Cast(Traxos, Scourge Eternal)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Traxos, Scourge Eternal.Supertypes = Legendary
+? Bot2.Battlefield.Traxos, Scourge Eternal.Types = Creature
+? Bot2.Battlefield.Traxos, Scourge Eternal.Subtypes = Frog
+? Bot2.Battlefield.Traxos, Scourge Eternal.Colors = Blue
+? Bot2.Battlefield.Traxos, Scourge Eternal.Keywords = (absent)
+? Bot2.Battlefield.Traxos, Scourge Eternal.Power = 1
+? Bot2.Battlefield.Traxos, Scourge Eternal.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Revitalizing Repast.Cast(Traxos, Scourge Eternal)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Traxos, Scourge Eternal.Keywords = Indestructible
+? Bot2.Battlefield.Traxos, Scourge Eternal.Power = 2
+Bot1.Hand.Amphibian Downpour.Cast(Traxos, Scourge Eternal)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Traxos, Scourge Eternal.Keywords = (absent)
+? Bot2.Battlefield.Traxos, Scourge Eternal.Power = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bull Rush.Cast(Traxos, Scourge Eternal)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twisted Image.Cast(Traxos, Scourge Eternal)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Traxos, Scourge Eternal.Power = 2
+Bot2.Battlefield.Traxos, Scourge Eternal.Toughness = 4
+Bot2.Battlefield.Traxos, Scourge Eternal.Supertypes = Legendary
+Bot2.Battlefield.Traxos, Scourge Eternal.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield = Amphibian Downpour; Amphibian Downpour; Amphibian Downpour; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Amphibian Downpour#1.Types = Enchantment
+Bot1.Battlefield.Amphibian Downpour#1.Subtypes = Aura

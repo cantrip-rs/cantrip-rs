@@ -1,0 +1,54 @@
+# CR 612.2: the color word and the creature type of Amphibian Downpour are words of its text. Sleight of Mind makes "blue"
+# green and Artificial Evolution makes "Frog" Goblin on the Aura on the battlefield: the enchanted Ornithopter is a green
+# Goblin creature, still base 1/1 with no flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Amphibian Downpour
+Sleight of Mind
+Artificial Evolution
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Amphibian Downpour.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Colors = Blue
+? Bot2.Battlefield.Ornithopter.Subtypes = Frog
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Amphibian Downpour)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Green)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Amphibian Downpour)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Frog)
+Bot1.Modes(Goblin)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Colors = Green
+Bot2.Battlefield.Ornithopter.Subtypes = Goblin
+Bot2.Battlefield.Ornithopter.Types = Creature
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot2.Battlefield.Ornithopter.Keywords = (absent)

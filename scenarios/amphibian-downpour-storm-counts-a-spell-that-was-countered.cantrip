@@ -1,0 +1,85 @@
+# Amphibian Downpour's ruling: spells cast from zones other than a hand and spells that were countered are counted by storm
+# (CR 702.40a). Bot1 casts Lava Dart, Bot2 counters it, and Bot1 casts it again from the graveyard with flashback; the
+# Downpour is then copied three times (the Dart, the Counterspell and the flashback Dart) and one copy goes to the other
+# Ornithopter. Both end as 1/1 blue Frogs. The copies were not cast, so a later storm spell doesn't count them (CR 707.10):
+# Bot2's Brain Freeze is copied four times (two Darts, the Counterspell and the Downpour) and mills 15 cards, not 24.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Lava Dart
+Amphibian Downpour
+Mountain
+Island x40
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Ornithopter
+Ornithopter
+Island
+Brain Freeze
+Counterspell
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Lava Dart)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+? Stack.Count = 0
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Hand.Amphibian Downpour.Cast(Ornithopter#1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 39
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Brain Freeze.Cast(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Attached = Amphibian Downpour > Ornithopter; Amphibian Downpour > Ornithopter; Amphibian Downpour > Ornithopter; Amphibian Downpour > Ornithopter
+Bot2.Battlefield.Ornithopter#1.Power = 1
+Bot2.Battlefield.Ornithopter#1.Subtypes = Frog
+Bot2.Battlefield.Ornithopter#2.Power = 1
+Bot2.Battlefield.Ornithopter#2.Subtypes = Frog
+Bot1.Library.Count = 24
+Bot2.Graveyard = Brain Freeze; Black Lotus; Counterspell
+Exile = Lava Dart

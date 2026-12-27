@@ -1,0 +1,76 @@
+# Amphibian Downpour cast with flash in Bot2's turn after Bot2 cast three spells there, so storm makes three copies (CR
+# 702.40a: every player's spells count), and the copies are not cast. Each copy may have new targets (CR 707.10c): one keeps
+# Bot2's Ornithopter, one moves to Bot1's own Memnite, one to Bot2's Memnite. In response Bot2 bolts its Memnite, so that
+# copy's target is gone and it never enters (CR 608.3b, 707.10a), and counters the original: the copies are not affected.
+# The two that resolve are token Auras (CR 707.10f) that make their creatures blue Frog creatures, base 1/1, and take the
+# Ornithopter's flying and artifact type.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Memnite
+Amphibian Downpour
+Island x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Memnite
+Lightning Bolt
+Counterspell
+Mox Emerald
+Mox Jet
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Amphibian Downpour.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Target()
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 4
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Amphibian Downpour)
+[T4 Bot2.End]
+
+[Expect]
+Stack.Count = 0
+Attached = Amphibian Downpour > Memnite; Amphibian Downpour > Ornithopter
+Bot1.Graveyard = Amphibian Downpour
+Bot1.Battlefield = Amphibian Downpour; Amphibian Downpour; Memnite; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Amphibian Downpour#1.Token = true
+Bot1.Battlefield.Amphibian Downpour#2.Token = true
+Bot1.Battlefield.Memnite.Subtypes = Frog
+Bot1.Battlefield.Memnite.Types = Creature
+Bot1.Battlefield.Memnite.Colors = Blue
+Bot2.Graveyard = Memnite; Lightning Bolt; Counterspell
+Bot2.Battlefield.Ornithopter.Types = Creature
+Bot2.Battlefield.Ornithopter.Subtypes = Frog
+Bot2.Battlefield.Ornithopter.Colors = Blue
+Bot2.Battlefield.Ornithopter.Keywords = (absent)
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 1

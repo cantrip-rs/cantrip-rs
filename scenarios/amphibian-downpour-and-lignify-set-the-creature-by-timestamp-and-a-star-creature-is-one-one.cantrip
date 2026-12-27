@@ -1,0 +1,102 @@
+# CR 613.7: among setting effects the later wins. Lignify then Downpour on Bot2's Memnite: a blue Frog 1/1. Downpour then
+# Lignify on Bot2's Ornithopter: a Treefolk 0/4, still blue, which Lignify doesn't change. The storm copy of the first
+# Downpour (a token Aura) goes to Bot2's Psychosis Crawler, whose characteristic-defining power and toughness (7a) is under
+# the base 1/1 (7b), and the ability it loses no longer makes Bot1 lose life for Bot2's draw.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Lignify
+Amphibian Downpour
+Lignify
+Amphibian Downpour
+Island x11
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Psychosis Crawler
+Island
+Memnite
+Ornithopter
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Psychosis Crawler.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lignify.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Subtypes = Treefolk
+Bot1.Hand.Amphibian Downpour.Cast(Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Psychosis Crawler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Subtypes = Frog
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Amphibian Downpour.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Subtypes = Frog
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lignify.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Psychosis Crawler.Power = 1
+Bot2.Battlefield.Psychosis Crawler.Toughness = 1
+Bot2.Battlefield.Psychosis Crawler.Subtypes = Frog
+Bot2.Battlefield.Ornithopter.Subtypes = Treefolk
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 4
+Bot2.Battlefield.Ornithopter.Colors = Blue
+Bot2.Battlefield.Memnite.Subtypes = Frog
+Bot2.Battlefield.Memnite.Power = 1
