@@ -196,6 +196,14 @@ pub fn colored_spells_you_cast_cost_one_less<const COLOR: u8>(q: &dyn Query, sou
     if player == q.controller(source) && q.chars(spell).colors.has(q.words(source).color(Color::ALL[COLOR as usize])) { CostDelta::less(1) } else { CostDelta::NONE }
 }
 
+/// "Colorless spells you cast cost {`N`} less to cast" (CR 601.2f, 118.7a, 105.2c): a spell of the source's controller with no color as it
+/// is cast, a devoid one included; a generic reduction takes only the generic part, never a colored or a {C} symbol. Herald of Kozilek
+/// ({1}) and Ugin, the Ineffable ({2}) print it.
+pub fn colorless_spells_you_cast_cost_less<const N: u32>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    let Costed::Spell(spell) = costed else { return CostDelta::NONE };
+    if player == q.controller(source) && q.chars(spell).colors.is_empty() { CostDelta::less(N) } else { CostDelta::NONE }
+}
+
 /// "[Color] creature spells you cast cost {1} less to cast" (CR 601.2f, 118.7a): `colored_spells_you_cast_cost_one_less` for a
 /// spell that is a creature spell as it is cast besides. Bontu's Monument (black) and Kefnet's Monument (blue) print it.
 pub fn colored_creature_spells_you_cast_cost_one_less<const COLOR: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {

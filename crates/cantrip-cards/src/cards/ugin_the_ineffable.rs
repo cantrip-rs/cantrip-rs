@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets, tokens, top_of_library};
+use cantrip_mechanics::{cost_reduction, effects, targets, tokens, top_of_library};
 use cantrip_oracle as oracle;
 
 /// The 2/2 colorless Spirit creature token the +1 makes (CR 111.1, 105.2c): no other printed card makes it.
@@ -9,14 +9,6 @@ pub static SPIRIT: CardDef = CardDef {
     toughness: Some(2),
     ..token!(Spirit)
 };
-
-/// "Colorless spells you cast cost {2} less to cast." (CR 601.2f, 118.7a, 105.2c): only its controller's spells, judged on the
-/// spell's colors as it is cast (CR 202.2, a devoid or color-changed spell as it is), and generic mana only - never a colored or a
-/// {C} symbol. The mana value is unchanged (CR 202.3).
-fn colorless_spells_cost_2_less(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
-    let Costed::Spell(spell) = costed else { return CostDelta::NONE };
-    if player == q.controller(source) && q.chars(spell).colors.is_empty() { CostDelta::less(2) } else { CostDelta::NONE }
-}
 
 /// "+1: Exile the top card of your library face down and look at it. Create a 2/2 colorless Spirit creature token. When that
 /// token leaves the battlefield, put the exiled card into your hand." (CR 406.3, 111.1, 603.7): the card is hidden from every
@@ -57,7 +49,7 @@ pub static CARD: CardDef = CardDef {
             .targets(&[target(targets::colored_permanent)]),
     ],
     delayed: &[delayed_trigger(put_the_exiled_card_into_your_hand, "When that token leaves the battlefield, put the exiled card into your hand.")],
-    cost_changes: &[colorless_spells_cost_2_less],
+    cost_changes: &[cost_reduction::colorless_spells_you_cast_cost_less::<2>],
     ..oracle::UGIN_THE_INEFFABLE
 };
 
