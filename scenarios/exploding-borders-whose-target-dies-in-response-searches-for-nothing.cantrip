@@ -1,0 +1,43 @@
+# Exploding Borders: in response Bot2's Vampire Hexmage takes the loyalty counters off the targeted Narset, Parter of Veils, which
+# dies. The only target is gone, so none of the spell happens (CR 608.2b): Bot1 doesn't search for its Forest or shuffle.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Exploding Borders
+Tropical Island
+Memnite
+Memnite
+Forest x10
+
+[Bot2 Deck]
+Narset, Parter of Veils
+Black Lotus
+Vampire Hexmage
+Swamp
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Vampire Hexmage)
+Bot1.Hand.Tropical Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Exploding Borders.Cast(Bot2.Battlefield.Narset, Parter of Veils; Ability: Without paying)
+Bot1.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot2.Battlefield.Narset, Parter of Veils)
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Narset, Parter of Veils; Vampire Hexmage; Black Lotus
+Bot2.Life = 20
+Bot1.Battlefield = Omniscience; Tropical Island
+Bot1.Shuffles = 0

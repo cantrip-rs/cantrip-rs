@@ -1,0 +1,41 @@
+# Exploding Borders ({2}{R}{G}): "Domain — Search your library for a basic land card, put that card onto the battlefield tapped,
+# then shuffle. Exploding Borders deals X damage to target player or planeswalker, where X is the number of basic land types
+# among lands you control." Bot1 has a Mountain and a Forest, and the Island it finds counts too: Bot2 takes 3.
+
+[Bot1 Deck]
+Exploding Borders
+Mountain
+Forest
+Mox Ruby
+Mox Emerald
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploding Borders.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Exploding Borders
+Bot1.Battlefield = Forest; Island; Mountain; Mox Emerald; Mox Ruby
+Bot1.Battlefield.Island.Tapped = true
+Bot2.Life = 17
+Bot1.Shuffles = 1
+Bot1.Life = 20

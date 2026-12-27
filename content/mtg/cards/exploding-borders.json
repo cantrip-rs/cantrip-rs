@@ -1,0 +1,6 @@
+{
+  "name": "Exploding Borders",
+  "manaCost": "{2}{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "Domain — Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle. Exploding Borders deals X damage to target player or planeswalker, where X is the number of basic land types among lands you control."
+}
