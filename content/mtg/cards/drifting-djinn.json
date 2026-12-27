@@ -1,0 +1,11 @@
+{
+  "name": "Drifting Djinn",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Djinn",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nAt the beginning of your upkeep, sacrifice this creature unless you pay {1}{U}.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "keywords": [
+    "Flying"
+  ]
+}
