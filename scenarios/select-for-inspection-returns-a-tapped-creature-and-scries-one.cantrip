@@ -1,0 +1,36 @@
+# Select for Inspection ({U}, "Return target tapped creature to its owner's hand. Scry 1."): Bot1's Ornithopter attacks on turn 3 and is
+# tapped in the second main phase, so it is a legal target. It returns to Bot1's hand, and the scry 1 bottoms the Island on top of the library.
+[Bot1 Deck]
+Island
+Ornithopter
+Select for Inspection
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Island
+Island
+Island x11
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Select for Inspection.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Select for Inspection
