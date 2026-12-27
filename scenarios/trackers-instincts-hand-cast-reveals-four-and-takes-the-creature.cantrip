@@ -1,0 +1,46 @@
+# Tracker's Instincts {1}{G} hand-cast on Turn 3 with two Forests: Bot1 reveals the top four (Grizzly Bears, Swamp, Forest, Swamp)
+# and puts the one creature card, Grizzly Bears, into hand; the other three go to the graveyard with the spell (four cards).
+# The library then holds 10 cards with an Island on top.
+
+[Bot1 Deck]
+Forest
+Forest
+Tracker's Instincts
+Swamp
+Swamp
+Swamp
+Swamp
+Island
+Grizzly Bears
+Swamp
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Tracker's Instincts.Cast
+! Bot1.Arrange(| Grizzly Bears; Swamp; Forest; Swamp)
+Bot1.Arrange(Grizzly Bears | Swamp; Forest; Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp; Island; Grizzly Bears
+Bot1.Revealed = Grizzly Bears; Swamp; Forest; Swamp
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 10
+Bot1.Library.Top = Island
