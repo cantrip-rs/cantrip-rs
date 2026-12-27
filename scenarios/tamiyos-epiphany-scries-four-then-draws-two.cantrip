@@ -1,0 +1,36 @@
+# Tamiyo's Epiphany ({3}{U}, "Scry 4, then draw two cards."): four moxen and Island pay for it on turn 1. Scry 4 sees Plains, Forest,
+# Swamp and Lightning Bolt, which all go to the bottom; the two draws then take Mountain and Plains.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Tamiyo's Epiphany
+Island
+Mountain
+Plains
+Forest
+Swamp
+Lightning Bolt
+Mountain
+Plains
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tamiyo's Epiphany.Cast
+Bot1.Arrange( | Plains; Forest; Swamp; Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Mountain; Mountain; Plains
+Bot1.Graveyard = Tamiyo's Epiphany
