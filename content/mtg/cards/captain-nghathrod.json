@@ -1,0 +1,8 @@
+{
+  "name": "Captain N'ghathrod",
+  "manaCost": "{3}{U}{B}",
+  "type": "Legendary Creature — Horror Pirate",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "Horrors you control have menace.\nWhenever a Horror you control deals combat damage to a player, that player mills that many cards.\nAt the beginning of your end step, choose target artifact or creature card in an opponent's graveyard that was put there from their library this turn. Put it onto the battlefield under your control."
+}

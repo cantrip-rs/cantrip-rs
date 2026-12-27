@@ -1,0 +1,81 @@
+# Captain N'ghathrod, Universal Automaton (a Horror by changeling) and Memnite attack on turn 3: each Horror has menace and mills
+# Bot2 for its own damage, 3 and 1, and Memnite does neither. At that end step Bot1 may take Hill Giant or Sol Ring, not the milled
+# Lightning Bolt, Bot2's Grizzly Bears discarded on turn 2, or the Grizzly Bears Bot1 milled itself this turn (Grapple with the Past);
+# on turn 5 Hill Giant was put there on an earlier turn, so there is nothing to target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Captain N'ghathrod
+Memnite
+Universal Automaton
+Grapple with the Past
+Grizzly Bears
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Hill Giant
+Sol Ring
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Captain N'ghathrod.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Captain N'ghathrod.Keywords = Menace
+? Bot1.Battlefield.Universal Automaton.Keywords = Changeling; Menace
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grapple with the Past.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Attack(Captain N'ghathrod > Bot2; Universal Automaton > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Island; Lightning Bolt; Sol Ring; Hill Giant; Grizzly Bears
+[T3 Bot1.End]
+! Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Target(Bot2.Graveyard.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+[T5 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Island; Island; Lightning Bolt; Hill Giant; Grizzly Bears
+Bot1.Battlefield.Hill Giant = (absent)
