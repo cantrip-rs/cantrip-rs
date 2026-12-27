@@ -1,0 +1,51 @@
+# Whisper of the Dross {B}: -1/-1 makes Bot2's Grizzly Bears (2/2) a 1/1 until end of turn and leaves it alive, and Bot1 chooses nothing.
+# A -2/-2 would kill it, so the Bears' survival as a 1/1 shows the -1/-1. Bot1's Chalice stays at one charge counter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Whisper of the Dross
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whisper of the Dross.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target()
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Stack.Count = 0
