@@ -1,0 +1,8 @@
+{
+  "name": "Deadshot Minotaur",
+  "manaCost": "{3}{R}{G}",
+  "type": "Creature — Minotaur",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, it deals 3 damage to target creature with flying.\nCycling {R/G} ({R/G}, Discard this card: Draw a card.)"
+}

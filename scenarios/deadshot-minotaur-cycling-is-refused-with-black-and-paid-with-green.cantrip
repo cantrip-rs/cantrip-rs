@@ -1,0 +1,31 @@
+# Deadshot Minotaur has cycling {R/G}: Mox Jet's black is refused and Mox Emerald's green pays. A cycled Minotaur never enters, so
+# Bot2's Ornithopter is not damaged.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Deadshot Minotaur
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Deadshot Minotaur.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deadshot Minotaur.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Deadshot Minotaur
+Bot2.Battlefield.Ornithopter.Damage = 0
