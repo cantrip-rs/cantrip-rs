@@ -1,0 +1,73 @@
+# Fathom Feeder ({U}{B}, 1/1 devoid, deathtouch, ingest; {3}{U}{B}: draw a card, each opponent exiles the top card of their library).
+# Bot1 casts the Feeder on turn 1 with two Moxes, and on turn 7 pays {3}{U}{B} from five sources (both Moxes, Island, Swamp, Island).
+# Bot1 draws a card; Bot2 and Bot3 each exile their top card (Lightning Bolt and Savannah Lions). Bot2 and Bot3 each go to 10 cards,
+# and Bot2 stays at 20 life. Bot1 draws one card at the start of turn 1 and one on turn 4 (this three-player game), so after the
+# activation draw its hand is 5: seven opening cards plus four draws (turns 1, 4, 7, and the Feeder's), less three spells cast and three lands played.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Fathom Feeder
+Island
+Swamp
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x9
+Lightning Bolt
+Island x10
+
+[Bot3 Deck]
+Island x9
+Savannah Lions
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fathom Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Fathom Feeder.Colors = (absent)
+? Bot1.Battlefield.Fathom Feeder.Keywords = Deathtouch
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Fathom Feeder.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Exile.Count = 2
+? Bot2.Library.Top = Island
+? Bot3.Library.Top = Island
+? Bot2.Library.Count = 10
+? Bot3.Library.Count = 10
+? Bot2.Life = 20
+? Bot1.Hand.Count = 5
+
+[Expect]
+Exile.Count = 2
+Bot2.Library.Top = Island
+Bot3.Library.Top = Island
+Bot2.Library.Count = 10
+Bot3.Library.Count = 10
+Bot2.Life = 20
+Bot1.Hand.Count = 5

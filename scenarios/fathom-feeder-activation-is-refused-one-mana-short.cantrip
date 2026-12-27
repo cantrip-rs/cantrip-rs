@@ -1,0 +1,49 @@
+# Fathom Feeder: {3}{U}{B} costs five. On turn 4 Bot1 has only four mana sources (two Moxes, Mox Ruby, Plains; no land is played that
+# turn), and one of them is a black source (Mox Jet). Four is one short, so the activation is refused. Nothing is drawn or exiled.
+# Bot1 draws one card at the start of turn 1 and one on turn 4 in this three-player game (hand counts checked at each step).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Fathom Feeder
+Plains
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+? Bot1.Hand.Count = 7
+Bot1.Hand.Plains.Play
+? Bot1.Hand.Count = 7
+Bot1.Hand.Mox Sapphire.Cast
+? Bot1.Hand.Count = 6
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fathom Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Fathom Feeder.Keywords = Deathtouch
+? Bot1.Hand.Count = 3
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Fathom Feeder.Activate(Mana: short)
+? Bot1.Hand.Count = 4
+? Exile.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 4
+Exile.Count = 0
