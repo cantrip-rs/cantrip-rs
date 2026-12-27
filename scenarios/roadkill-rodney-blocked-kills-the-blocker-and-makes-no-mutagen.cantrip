@@ -1,0 +1,40 @@
+# Roadkill Rodney's trigger needs combat damage to a player. Bot2's Alpine Grizzly (4/2) and Wall of Roots (0/5) are
+# there, and the Wall blocks: Rodney (2/1, deathtouch) destroys it with 2 damage (CR 702.2b), Bot2 loses no life and
+# no Mutagen is made.
+
+[Bot1 Deck]
+Black Lotus
+Roadkill Rodney
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Wall of Roots
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Roadkill Rodney.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Roots.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Roadkill Rodney > Bot2)
+Bot2.Block(Wall of Roots > Roadkill Rodney)
+[T3 Bot1.Main2]
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Wall of Roots; Black Lotus
+Bot2.Life = 20
+Bot1.Battlefield = Roadkill Rodney
