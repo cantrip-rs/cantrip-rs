@@ -1,0 +1,6 @@
+{
+  "name": "Djeru's Resolve",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Untap target creature. Prevent all damage that would be dealt to it this turn.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

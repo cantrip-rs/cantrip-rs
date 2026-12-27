@@ -1,0 +1,31 @@
+# Djeru's Resolve: "Untap target creature" (CR 701.26a). Turn 3 Llanowar Elves is tapped for its mana, then Djeru's Resolve, paid with
+# Plains, targets it: it is untapped again. Djeru's Resolve is then in the graveyard.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Plains
+Djeru's Resolve
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Djeru's Resolve.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Djeru's Resolve
+Bot1.Battlefield.Llanowar Elves.Tapped = false
