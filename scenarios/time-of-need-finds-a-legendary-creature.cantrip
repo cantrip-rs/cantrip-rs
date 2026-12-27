@@ -1,0 +1,44 @@
+# Time of Need: "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle." Grizzly
+# Bears is refused: it is a creature, but not legendary. Karakas is refused: it is legendary, but not a creature. Isamaru,
+# Hound of Konda is a legendary creature card, so it is found. The search is for one card: Isamaru, Hound of Konda and a
+# second one together are refused. It is revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Time of Need
+Island
+Island
+Island
+Island
+Grizzly Bears
+Karakas
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Time of Need.Cast
+? Bot1.Mana =
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Karakas)
+! Bot1.Search(Isamaru, Hound of Konda; Isamaru, Hound of Konda)
+Bot1.Search(Isamaru, Hound of Konda)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Isamaru, Hound of Konda
+Bot1.Battlefield = Mox Emerald; Mox Ruby
+Bot1.Graveyard = Time of Need
+Bot1.Revealed = Isamaru, Hound of Konda
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
