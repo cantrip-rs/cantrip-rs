@@ -1,0 +1,66 @@
+# Skylasher ("Reach, protection from blue", CR 702.16a, 702.16e). Turn 3 Bot1 casts Skylasher with two Forests. Turn 4 Bot2 casts a
+# blue 2/1 Coral Merfolk. On Turn 6 the Merfolk attacks Bot1 and Skylasher blocks. The Merfolk's 2 blue damage is prevented, so
+# Skylasher takes no damage, and Skylasher's 2 power kills the Merfolk.
+
+[Bot1 Deck]
+Forest
+Skylasher
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island
+Coral Merfolk
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Skylasher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Coral Merfolk > Bot1)
+Bot1.Block(Skylasher > Coral Merfolk)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Coral Merfolk
+Bot1.Battlefield.Skylasher.Damage = 0
+Prevented = 2 Coral Merfolk > Skylasher by Skylasher
