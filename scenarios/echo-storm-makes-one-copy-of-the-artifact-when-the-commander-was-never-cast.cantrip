@@ -1,0 +1,47 @@
+# With the commander still in the command zone nothing copies Echo Storm: it makes one token, a copy of Bot2's Sol Ring.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Gleemox x5
+Echo Storm
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Sol Ring
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Echo Storm.Cast(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Token = true
+Bot1.Battlefield.Sol Ring#2 = (absent)
