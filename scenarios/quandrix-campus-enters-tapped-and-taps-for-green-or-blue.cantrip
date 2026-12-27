@@ -1,0 +1,19 @@
+# Quandrix Campus enters tapped (CR 614.1d). On turn 3 it taps for {G} or {U} (CR 605.1a): the colour chosen as it is activated is
+# Green, and Red is refused as not one of its colours.
+[Bot1 Deck]
+Quandrix Campus
+Island x19
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Quandrix Campus.Play
+? Bot1.Battlefield.Quandrix Campus.Tapped = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Quandrix Campus.Activate(Ability: {G} or {U}; Color: Red)
+Bot1.Battlefield.Quandrix Campus.Activate(Ability: {G} or {U}; Color: Green)
+? Bot1.Mana = {G}
+[Expect]
+Turn = 3
+Bot1.Battlefield.Quandrix Campus.Tapped = true
+Bot1.Battlefield.Quandrix Campus.Types = Land
+Bot1.Battlefield.Quandrix Campus.Supertypes = (absent)
