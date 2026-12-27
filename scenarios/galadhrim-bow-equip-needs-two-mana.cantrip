@@ -1,0 +1,51 @@
+# Galadhrim Bow, Equip {2}: on turn three Bot1 plays the Island, then casts the Bow in its main phase for {2}{G} from Forest,
+# Mox Ruby and Mox Sapphire, and the Bow's ETB attaches it to the Ornithopter. The Island is the only mana left, so the
+# equip onto the Ornithopter is refused one mana short (CR 702.6a, 601.2h). Hand: 3 after turn one, +1 draw = 4, Island
+# played = 3, Bow cast = 2. Library 20 - 7 - 1 = 12. Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Galadhrim Bow
+Forest
+Island
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galadhrim Bow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Galadhrim Bow.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Galadhrim Bow.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot2.Life = 20
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 12

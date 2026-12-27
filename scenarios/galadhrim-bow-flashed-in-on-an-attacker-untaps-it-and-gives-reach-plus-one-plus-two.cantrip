@@ -1,0 +1,56 @@
+# Galadhrim Bow has flash (CR 702.8). On turn three the Ornithopter (0/2 flying) attacks Bot2 and is tapped by the attack. In the
+# declare attackers step Bot1 casts the Bow for {2}{G} from Forest, Mox Ruby and Mox Sapphire; its ETB attaches it to the
+# attacking Ornithopter and untaps that creature (CR 701.26b). The Ornithopter is now 1/4 with reach and deals 1 to Bot2
+# (20 -> 19). Opening hand: Mox Ruby, Mox Sapphire, Ornithopter, Galadhrim Bow, Forest, Island, Plains. Turn one: Forest, both
+# moxes, Ornithopter ({2}). Hand: 7 - 4 = 3, turn-three draw = 4, Island played = 3, Bow cast = 2. Library 20 - 7 - 1 = 12.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Galadhrim Bow
+Forest
+Island
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galadhrim Bow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Galadhrim Bow.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Reach
+Bot2.Life = 19
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 12

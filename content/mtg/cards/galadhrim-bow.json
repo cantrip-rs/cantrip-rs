@@ -1,0 +1,9 @@
+{
+  "name": "Galadhrim Bow",
+  "manaCost": "{2}{G}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Flash\nWhen this Equipment enters, attach it to target creature you control. Untap that creature.\nEquipped creature gets +1/+2 and has reach.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+  "keywords": [
+    "Flash"
+  ]
+}

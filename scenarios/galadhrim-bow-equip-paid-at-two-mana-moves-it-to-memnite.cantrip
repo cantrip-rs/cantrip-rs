@@ -1,0 +1,68 @@
+# Galadhrim Bow, Equip {2} paid: the Bow is cast on turn three (Forest, Mox Ruby, Mox Sapphire) and attaches to the Ornithopter.
+# Memnite is cast for {0} on turn three. On turn five Bot1 plays a Plains and pays exactly {2} from Plains and Forest to equip
+# the Bow onto Memnite (CR 702.6a, 601.2h). Mox Ruby, Mox Sapphire and Island stay untapped, so a mutated cost that takes more
+# mana is visible. Memnite 1/1 becomes 2/3 (+1/+2, reach) and the Ornithopter goes back to 0/2 (no Bow). Hand: 3 after turn one,
+# +1 draw on turn three = 4, Island and Bow and Memnite = 1 left, +1 draw on turn five = 2, Plains played = 1. Library 20 - 7 -
+# 2 = 11.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Galadhrim Bow
+Forest
+Island
+Plains
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galadhrim Bow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Galadhrim Bow.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Galadhrim Bow.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 11
