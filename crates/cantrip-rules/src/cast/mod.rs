@@ -43,7 +43,7 @@ use crate::cast::cost::settled_generic;
 use crate::pay::offer::spell_measured_most;
 use crate::pay::window::{activate_mana, mana_activation_window, mana_options_while_paying};
 use crate::permissions::{
-    flash_cost_needed, give_spell_gains, give_way_spell_effects, Given, named_exile_cast, named_way,
+    flash_cost_needed, flash_targets_needed, give_spell_gains, give_way_spell_effects, Given, named_exile_cast, named_way,
     other_flash_permissions, play_rule_asker, play_rule_at, use_up_permission,
 };
 use crate::resolve::announced_x;
@@ -304,6 +304,8 @@ pub(crate) fn cast(
     // read before the spell goes on the stack. An effect that casts it as it resolves casts it by its own say-so (CR 608.2g),
     // and a way a permanent gives for any time an instant could be cast (Ninja Teen's sneak, CR 702.190a) by that way's.
     let flash_needed = !resolving && way == 0 && !granted.is_some_and(|w| w.what.instant_speed) && flash_cost_needed(cx, whole, card, player);
+    // Whether it is cast now only for its targets, "... as though it had flash if it targets [quality]" (CR 601.3b).
+    let flash_targets = if resolving || !std::ptr::eq(def, whole) || granted.is_some_and(|w| w.what.instant_speed) { None } else { flash_targets_needed(cx, whole, card, player) };
     let spell = ops::move_to_for(cx, card, Zone::STACK, ZoneReason::Cast);
     cx.st().update_obj(spell, |o| {
         o.controller = player;
@@ -315,6 +317,7 @@ pub(crate) fn cast(
     // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8): the other permissions are
     // judged on the spell it is on the stack.
     let flash_owed = flash_needed && other_flash_permissions(cx, player, spell, whole, way, by.flash_alternative).is_empty();
+    let flash_targets = flash_targets.filter(|_| other_flash_permissions(cx, player, spell, whole, way, by.flash_alternative).is_empty());
     if untimely {
         let other_permissions = other_flash_permissions(cx, player, spell, whole, way, by.flash_alternative);
         let by_own = other_permissions.is_empty() || choose_own_flash(cx, player, spell, &other_permissions)?;
@@ -819,6 +822,12 @@ pub(crate) fn cast(
     // are paid (a legend sacrificed for mana, CR 601.2g) takes it back.
     let forbidders = static_rules::spell_bans(cx, player);
     if !forbidders.is_empty() && static_rules::spell_forbidden(&*cx, &forbidders, player, spell) {
+        return Err(Stop::Cancel);
+    }
+    // CR 601.3b, 601.6: so is one that may be cast now only "if it targets [quality]" and targets no such thing.
+    if let Some(quality) = flash_targets
+        && !targets.iter().any(|&target| quality(&*cx, &Asker::spell(spell, player), target))
+    {
         return Err(Stop::Cancel);
     }
     // CR 601.6: so is a spell the top-of-library permission it is cast by allows no longer, its X announced (CR 202.3e: Glarb,

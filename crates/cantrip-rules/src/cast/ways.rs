@@ -11,14 +11,14 @@ use crate::actions::has_split_second;
 use crate::cast::CastBy;
 use crate::cast::announce::x_only_zero;
 use crate::cast::as_cast::{
-    AnnouncedX, AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast,
+    AnnouncedX, as_though_flash, AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast,
     back_face_of, mutating_face_of, spell_chars, terms_announce_x,
 };
 use crate::cast::cost::granted_way_cost;
 use crate::cast::payable::offer_begun;
 use crate::layers::{self, live};
 use crate::permissions::{
-    Allows, alternatives_for, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, Given, grant_acquired,
+    Allows, alternatives_for, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, flash_targets_needed, Given, grant_acquired,
     granted_ways_of, graveyard_play, hand_play, judging_cast, named_alternative, named_exile_cast, named_way, own_zone_casts,
     pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of,
 };
@@ -730,7 +730,26 @@ pub(crate) fn castable_ways(cx: &Cx, player: PlayerId, instants: bool, options: 
 /// (CR 601.2g-h, 734.1).
 fn begun(cx: &Cx, player: PlayerId, card: ObjectId, way: &Way) -> Option<ActionOption> {
     let mut option = way.option(card);
-    offer_begun(cx, &Asker::spell(card, player), way.face, &mut option).then_some(option)
+    let asker = Asker::spell(card, player);
+    if !offer_begun(cx, &asker, way.face, &mut option) {
+        return None;
+    }
+    // "... as though it had flash if it targets [quality]" (CR 601.3b): only such a target is offered where nothing else lets
+    // it be cast now. Targets asked for once the cast has begun are judged there (`cast`).
+    let whole = cx.card(cx.s().obj(card).card);
+    if std::ptr::eq(way.face, whole)
+        && !option.target_candidates.is_empty()
+        && let Some(quality) = flash_targets_needed(cx, whole, card, player)
+        && !matches!(way.by, By::Way(w) if w.what.instant_speed)
+        && !way.paid_by.is_some_and(|a| a.what.flash)
+        && !as_though_flash(cx, card, None)
+    {
+        option.target_candidates.retain(|&target| quality(cx, &asker, target));
+        if option.target_candidates.is_empty() {
+            return None;
+        }
+    }
+    Some(option)
 }
 
 /// Whether what the face `face_index` of the card `whole` says of when it may be cast is met (CR 601.3,

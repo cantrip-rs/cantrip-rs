@@ -9,6 +9,7 @@ use crate::cast::as_cast::{
     as_though_flash, as_though_flash_judged, ask_as_though_flash, AsSpell, QueryAsFace, spell_chars, WithWords, WithX,
 };
 use crate::layers;
+use crate::targets::target_candidates;
 
 /// The permissions `player` holds to play `card` from where it is (CR 601.3, 305.1), each its own: two that would both let
 /// it be played are two ways of playing it, and the player chooses which is used (CR 601.2b).
@@ -1085,8 +1086,26 @@ impl Speed<'_> {
 /// "You may cast this spell as though it had flash if [condition]" (CR 307.5, 702.8): the card's own conditional permission
 /// (`CardDef::flash_if`), judged for `player`, who would cast it, now - as the casting would start (the rulings: losing what the
 /// condition asks for during the casting, or in response to the spell, changes nothing).
-pub(crate) fn flash_if_met(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) -> bool {
-    def.flash_if.is_some_and(|condition| condition(cx, &Asker::spell(card, player)))
+///
+/// "... if it targets [quality]" (`CardDef::flash_if_targets`, CR 601.3b) is met here while there is such a target to announce;
+/// the cast is then held to one (`flash_targets_needed`).
+pub(crate) fn flash_if_met(cx: &Cx, def: &'static CardDef, card: ObjectId, player: PlayerId) -> bool {
+    let asker = Asker::spell(card, player);
+    def.flash_if.is_some_and(|condition| condition(cx, &asker))
+        || def.flash_if_targets.is_some_and(|quality| {
+            cx.cards().spell_targets_of(def).iter().any(|spec| target_candidates(cx, &asker, spec).into_iter().any(|target| quality(cx, &asker, target)))
+        })
+}
+
+/// The quality one of the targets must have for `player` to cast `card` (its card `whole`, as itself) now by "you may cast this
+/// spell as though it had flash if it targets [quality]" (`CardDef::flash_if_targets`, CR 601.3b): where no sorcery could be cast
+/// now (CR 307.1) and nothing else of the card's own lets it be. None is needed where, besides, a permission another object
+/// gives or an alternative cost that says so lets the cast be made, which the offer and the cast each judge as they do for
+/// `flash_cost_needed`. Read before the spell goes on the stack.
+pub(crate) fn flash_targets_needed(cx: &Cx, whole: &CardDef, card: ObjectId, player: PlayerId) -> Option<TargetFilter> {
+    whole.flash_if_targets.filter(|_| {
+        !sorcery_timing(cx, player) && !whole.cast_as_though_flash && !own_speed(whole) && !whole.flash_if.is_some_and(|condition| condition(cx, &Asker::spell(card, player)))
+    })
 }
 
 /// An instant, or a spell with flash (CR 307.5, 702.8).
@@ -1107,13 +1126,13 @@ pub(crate) fn pays_for_flash(def: &CardDef) -> bool {
 /// and no alternative cost that says so (Primal Prayers) lets the cast be made, which the offer judges on the spell the card
 /// would be and the cast on the spell it is. Read before the spell goes on the stack. Where it is not owed, the cost may still
 /// be paid or not, as any optional cost is announced (Oakshade Stalker's 2021-11-19 ruling: "even if it's night").
-pub(crate) fn flash_cost_needed(cx: &Cx, whole: &CardDef, card: ObjectId, player: PlayerId) -> bool {
+pub(crate) fn flash_cost_needed(cx: &Cx, whole: &'static CardDef, card: ObjectId, player: PlayerId) -> bool {
     pays_for_flash(whole) && !sorcery_timing(cx, player) && !flash_of_its_own(cx, whole, card, player)
 }
 
 /// The card's own permission to be cast whenever an instant could be: it is an instant or has flash, or prints "you may cast
-/// this spell as though it had flash" (`cast_as_though_flash`) or a condition for it that holds (`flash_if`).
-fn flash_of_its_own(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) -> bool {
+/// this spell as though it had flash" (`cast_as_though_flash`) or a condition for it that holds (`flash_if_met`).
+fn flash_of_its_own(cx: &Cx, def: &'static CardDef, card: ObjectId, player: PlayerId) -> bool {
     def.cast_as_though_flash || own_speed(def) || flash_if_met(cx, def, card, player)
 }
 

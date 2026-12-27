@@ -152,6 +152,8 @@ mod cast_as_spell_tests;
 #[cfg(test)]
 mod cast_permission_tests;
 #[cfg(test)]
+mod flash_if_targets_tests;
+#[cfg(test)]
 mod cloak_tests;
 #[cfg(test)]
 mod coin_flip_rules_tests;
