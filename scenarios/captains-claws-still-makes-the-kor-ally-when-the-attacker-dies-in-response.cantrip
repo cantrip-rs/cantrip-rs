@@ -1,0 +1,53 @@
+# The trigger does not need the equipped creature once it is on the stack. Bot2 kills the attacking Ornithopter with Lightning
+# Bolt in response; the Kor Ally still enters tapped and attacking and deals 1 to Bot2. It is a white Kor Ally.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Captain's Claws
+Ornithopter
+Plains x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captain's Claws.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Captain's Claws.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kor Ally Token.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kor Ally Token.Colors = White
+Bot1.Battlefield.Kor Ally Token.Subtypes = Ally; Kor
+Bot1.Battlefield.Kor Ally Token.Toughness = 1
+Bot2.Life = 19
