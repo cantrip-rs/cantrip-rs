@@ -1,0 +1,127 @@
+# Vorinclex finds up to two cards with the land type Forest, a Snow-Covered Forest and a Forest but no Island. As
+# The Grand Evolution: I mills ten and puts up to two creature cards from among them onto the battlefield; II
+# distributes seven +1/+1 counters; III has the creatures Bot1 controls gain "{1}: This creature fights", not
+# Vorinclex as it comes back (the 2023-04-14 ruling), until end of turn. The ability that returns it is activated only
+# as a sorcery, not with Ornithopter on the stack.
+
+[Shuffles]
+Keep
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Vorinclex
+Forest
+Snow-Covered Forest
+Forest
+Ornithopter
+Craw Wurm
+Grizzly Bears
+Hill Giant
+Shock
+Island x12
+Bayou
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain
+Memnite
+Memnite
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vorinclex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Snow-Covered Forest; Forest; Bayou)
+Bot1.Search(Snow-Covered Forest; Forest)
+? Bot1.Revealed = Snow-Covered Forest; Forest
+? Bot1.Hand = Black Lotus; Forest; Snow-Covered Forest
+? Bot1.Battlefield.Vorinclex.Keywords = Reach; Trample
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Vorinclex.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vorinclex.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Grand Evolution.Transformed = true
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Craw Wurm; Grizzly Bears; Hill Giant)
+! Bot1.Choose(Shock)
+Bot1.Choose(Craw Wurm; Grizzly Bears)
+? Bot1.Graveyard.Count = 10
+[T5 Bot1.Main1]
+! Bot1.Divide(Bot2.Battlefield.Memnite: 7)
+Bot1.Divide(Bot1.Battlefield.Craw Wurm: 3; Bot1.Battlefield.Grizzly Bears: 4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Craw Wurm.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 4
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vorinclex.Transformed = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Vorinclex.Activate(Ability: fights; Bot2.Battlefield.Hill Giant)
+! Bot1.Battlefield.Craw Wurm.Activate(Ability: fights; Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Craw Wurm.Activate(Ability: fights; Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Grizzly Bears.Activate(Ability: fights; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mountain
+? Bot1.Battlefield.Craw Wurm.Damage = 3
+? Bot1.Battlefield.Grizzly Bears.Damage = 1
+? Bot1.Mana =
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Craw Wurm.Damage = 0
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Craw Wurm.Activate(Ability: fights; Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot1.Battlefield.Craw Wurm.Power = 9
+Bot1.Battlefield.Grizzly Bears.Power = 6

@@ -1,0 +1,47 @@
+# Magical Hack changes Forest to Island in the text of Vorinclex. Cast on it while it is a spell, the change stays with
+# the permanent (CR 612.2, 400.7a), so as Vorinclex enters it finds two cards with the land type Island and no Forest.
+
+[Shuffles]
+Keep
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Magical Hack
+Vorinclex
+Forest
+Forest
+Island
+Snow-Covered Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vorinclex.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Vorinclex)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+Bot1.Search(Island; Snow-Covered Island)
+
+[Expect]
+Bot1.Hand = Forest; Island; Snow-Covered Island
+Bot1.Revealed = Island; Snow-Covered Island
