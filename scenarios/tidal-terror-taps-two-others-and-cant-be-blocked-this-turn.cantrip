@@ -1,0 +1,49 @@
+# Tidal Terror attacks: "you may tap two other untapped creatures you control. If you do, this creature can't be blocked this
+# turn." Bot1 taps an old Memnite and one that came in this turn, which no {T} symbol forbids (CR 302.6). Phyrexian Walker can't
+# block the Terror but may block the third Memnite, so the 5 damage goes through. The rule is gone on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Tidal Terror
+Memnite
+Memnite
+Memnite
+Memnite
+Island x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Phyrexian Walker)
+Bot1.Hand.Tidal Terror.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Attack(Tidal Terror > Bot2; Memnite#3 > Bot2)
+Bot1.Accept
+! Bot1.Choose(Tidal Terror)
+! Bot1.Choose(Memnite#3)
+Bot1.Choose(Memnite#1; Memnite#4)
+? Bot1.Battlefield.Tidal Terror.CantBeBlocked = true
+! Bot2.Block(Phyrexian Walker > Tidal Terror)
+Bot2.Block(Phyrexian Walker > Memnite#3)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite#1.Tapped = true
+? Bot1.Battlefield.Memnite#2.Tapped = false
+? Bot1.Battlefield.Memnite#4.Tapped = true
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Tidal Terror.CantBeBlocked = (absent)

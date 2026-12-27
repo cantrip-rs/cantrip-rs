@@ -1,0 +1,45 @@
+# Tidal Terror needs two other untapped creatures its controller controls. Bot1 has the attacking Terror, one untapped Memnite,
+# one tapped attacking Memnite and an untapped Mox Pearl, and Bot2's two Phyrexian Walkers aren't Bot1's: nothing can be tapped
+# (CR 118.3), so accepting isn't offered and the Terror is blocked.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Tidal Terror
+Memnite
+Memnite
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Phyrexian Walker)
+Bot1.Hand.Tidal Terror.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Tidal Terror > Bot2; Memnite#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot2.Block(Phyrexian Walker#1 > Tidal Terror)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite#1.Tapped = false
+Bot2.Battlefield.Phyrexian Walker.Tapped = false
+Bot2.Graveyard = Phyrexian Walker
+Bot2.Life = 19
