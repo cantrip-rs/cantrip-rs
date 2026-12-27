@@ -3834,6 +3834,18 @@ impl Cx<'_> {
         LeftBattlefield::new(self.permanents_left(&objects), objects)
     }
 
+    /// The sacrifice of an entering object's own replacement, each permanent really sacrificed recorded with the entry
+    /// (`Event::EntrySacrifice`), and whether a devour ability sacrificed it (CR 702.82b).
+    fn entry_sacrifice(&mut self, entering: &Entering, player: PlayerId, permanents: &[ObjectId], devoured: bool) -> LeftBattlefield {
+        let text = self.cards().linked_card(ops::entering_card(self, entering));
+        let objects = ops::sacrifice(self, player, permanents);
+        let left = self.left_battlefield(objects);
+        for &sacrificed in left.permanents() {
+            self.record(Event::EntrySacrifice { entering: entering.object, text, sacrificed, devoured });
+        }
+        left
+    }
+
     /// Gives `player` a permission to play `what` under `grant` (CR 601.3, 305.1), made by the spell or ability resolving,
     /// which a cast or land play by it is recorded as made by - or, outside a resolution, by `fallback`'s own card.
     fn permit(&mut self, what: Playable, fallback: ObjectId, player: PlayerId, grant: PlayGrant) {
@@ -4240,13 +4252,11 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn sacrifice_as_enters(&mut self, entering: &Entering, player: PlayerId, permanents: &[ObjectId]) -> LeftBattlefield {
-        let text = self.cards().linked_card(ops::entering_card(self, entering));
-        let objects = ops::sacrifice(self, player, permanents);
-        let left = self.left_battlefield(objects);
-        for &sacrificed in left.permanents() {
-            self.record(Event::EntrySacrifice { entering: entering.object, text, sacrificed });
-        }
-        left
+        self.entry_sacrifice(entering, player, permanents, false)
+    }
+
+    fn devour_as_enters(&mut self, entering: &Entering, player: PlayerId, permanents: &[ObjectId]) -> LeftBattlefield {
+        self.entry_sacrifice(entering, player, permanents, true)
     }
 
     fn chars_as_enters(&mut self, entering: &Entering) -> Chars {

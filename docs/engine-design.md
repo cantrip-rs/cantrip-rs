@@ -190,7 +190,9 @@ ordinary sacrifice procedure and records only actual departing permanents with t
 (CR 614.1c, 607.2). `History::sacrificed_as_entered` reads their last-known battlefield rows for the entry or its one resulting
 battlefield incarnation (CR 400.7), without attaching a remembered count to the permanent. A stopped entry attempt closes its
 records so a later attempt of the same object cannot inherit them. Wood Elemental re-evaluates the
-land type named by its current text; Dracoplasm can read the sacrificed creatures' last-known power and toughness. The
+land type named by its current text; Dracoplasm can read the sacrificed creatures' last-known power and toughness. A devour ability uses
+`Game::devour_as_enters`, whose records also say the permanent devoured them (CR 702.82b): `History::devoured` reads those, whatever
+text the permanent has now. The
 history-only record creates no trigger and follows the existing game-tree undo/redo and search history.
 
 Battlefield arrivals retain the player who put the object there in

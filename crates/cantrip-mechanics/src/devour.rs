@@ -45,7 +45,7 @@ const FOOD_CARDS: select::Selection = select::Selection::of(select::ANY_NUMBER, 
 
 /// The sacrifice of a devour, for the number of counters to be worked out from: the controller of the entering permanent chooses any
 /// number of the permanents they control that `rule` accepts, none included, and sacrifices them together; how many were sacrificed.
-/// They are recorded as the permanent's entry sacrifices (`Game::sacrifice_as_enters`), which `devoured` reads. Thromok the
+/// They are recorded as devoured by the permanent (`Game::devour_as_enters`), which `devoured` reads. Thromok the
 /// Insatiable, whose N is this number itself, calls it.
 pub fn sacrifice_as_it_enters(g: &mut dyn Game, entering: &Entering, rule: select::Selection) -> Result<i32, Suspend> {
     let you = entering.controller;
@@ -54,30 +54,23 @@ pub fn sacrifice_as_it_enters(g: &mut dyn Game, entering: &Entering, rule: selec
     if chosen.is_empty() {
         return Ok(0);
     }
-    Ok(g.sacrifice_as_enters(entering, you, &chosen).count() as i32)
+    Ok(g.devour_as_enters(entering, you, &chosen).count() as i32)
 }
 
 /// How many permanents the source of `item` devoured (CR 702.82b): those sacrificed for its devour ability as it entered, however many
 /// counters that gave it, and also once it has left the battlefield (CR 608.2h). Marrow Chomper, Skullmulcher and Tar Fiend read it.
 pub fn devoured(q: &dyn Query, item: &StackItem) -> u32 {
-    q.history().sacrificed_as_entered(q.state(), q.linked(item)).count() as u32
+    q.history().devoured(q.state(), item.object).count() as u32
 }
 
 /// `devoured`, of the permanents that had `subtype` as they last existed on the battlefield. Voracious Dragon counts Goblins.
 pub fn devoured_subtype(q: &dyn Query, item: &StackItem, subtype: Subtype) -> u32 {
-    q.history().sacrificed_as_entered(q.state(), q.linked(item)).filter(|row| row.subtypes.has(subtype)).count() as u32
+    q.history().devoured(q.state(), item.object).filter(|row| row.subtypes.has(subtype)).count() as u32
 }
 
 /// "If it devoured a creature" (CR 702.82b), for a static ability: whether `source` itself sacrificed a creature for devour as it
 /// entered, whatever card it was then (Hellkite Hatchling's ruling, 2009-02-01: a creature that becomes a copy of the Hatchling is
-/// asked what that creature devoured).
+/// asked what that creature devoured). A creature it sacrificed for another ability of its own (Wood Elemental's) was not devoured.
 pub fn devoured_a_creature(q: &dyn LayerQuery, source: ObjectId) -> bool {
-    let entered_as = q.history().all().iter().rev().find_map(|r| match r.event {
-        Event::EntrySacrifice { entering, text, .. } if entering == source || q.state().obj(entering).became == Some(source) => Some(text),
-        _ => None,
-    });
-    entered_as.is_some_and(|text| {
-        let by = Linked { object: source, text, acquired: Acquired::OWN };
-        q.history().sacrificed_as_entered(q.state(), by).any(|row| row.types.has(CardType::Creature))
-    })
+    q.history().devoured(q.state(), source).any(|row| row.types.has(CardType::Creature))
 }

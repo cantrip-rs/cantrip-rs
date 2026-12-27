@@ -1,0 +1,66 @@
+# Famished Worldsire's devour land sacrifices a Forest that Living Lands made a creature: it devoured a creature (CR 702.82b, 702.82c).
+# Mirrorweave makes it a copy of Hellkite Hatchling, a 5/5 with its three counters, which has flying and trample.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Living Lands
+Hellkite Hatchling
+Famished Worldsire
+Mirrorweave
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 13; maximum 13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Living Lands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hellkite Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Famished Worldsire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirrorweave.Cast(Hellkite Hatchling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Hellkite Hatchling#1.Keywords = (absent)
+Bot1.Battlefield.Hellkite Hatchling#2.Power = 5
+Bot1.Battlefield.Hellkite Hatchling#2.Keywords = Flying; Trample

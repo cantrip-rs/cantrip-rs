@@ -1652,6 +1652,9 @@ pub trait Game: Query {
     /// sacrificed permanents are associated with this entry and its linked text in history; the result has the
     /// same semantics as `sacrifice`. Wood Elemental and Dracoplasm ask what was sacrificed as they entered.
     fn sacrifice_as_enters(&mut self, entering: &Entering, player: PlayerId, permanents: &[ObjectId]) -> LeftBattlefield;
+    /// `sacrifice_as_enters` for a devour ability (CR 702.82a, 702.82c): what is sacrificed is also what the entering permanent
+    /// devoured (CR 702.82b, `History::devoured`). `cantrip_mechanics::devour` calls it.
+    fn devour_as_enters(&mut self, entering: &Entering, player: PlayerId, permanents: &[ObjectId]) -> LeftBattlefield;
     /// The characteristics `entering` would have on the battlefield (CR 614.12), for a replacement of its own entry that reads
     /// one (`CardDef::enters`): with the copy effect, the face, the choices and the counters the replacements applied so far
     /// gave it, its own static abilities, and the effects there that would apply to it. `Query::chars` of the same object is

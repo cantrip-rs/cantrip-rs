@@ -1,0 +1,60 @@
+# Wood Elemental sacrifices a Forest that Living Lands made a creature, by its own "as this creature enters", not by devour. Mirrorweave
+# makes it a copy of Hellkite Hatchling, which asks whether it devoured a creature: "sacrificed as a result of its devour ability"
+# (CR 702.82b). It devoured none, so it is a 2/2 with neither flying nor trample.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Living Lands
+Hellkite Hatchling
+Wood Elemental
+Mirrorweave
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Living Lands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hellkite Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wood Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Wood Elemental.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirrorweave.Cast(Hellkite Hatchling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Wood Elemental = (absent)
+Bot1.Battlefield.Hellkite Hatchling#1.Keywords = (absent)
+Bot1.Battlefield.Hellkite Hatchling#2.Power = 2
+Bot1.Battlefield.Hellkite Hatchling#2.Keywords = (absent)

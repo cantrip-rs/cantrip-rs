@@ -193,7 +193,8 @@ pub enum Event {
     /// An actual permanent sacrificed by an entering object's own replacement (CR 614.1c, 701.21a).
     /// `entering` is its pre-entry identity; `text` is that replacement's linked card. The old sacrificed
     /// object retains its last-known characteristics, and the entrant's `became` identifies its one new incarnation.
-    EntrySacrifice { entering: ObjectId, text: CardId, sacrificed: ObjectId },
+    /// `devoured`: that replacement is a devour ability, so the entering permanent devoured it (CR 702.82b).
+    EntrySacrifice { entering: ObjectId, text: CardId, sacrificed: ObjectId, devoured: bool },
     /// An entry replacement stopped this attempt without a zone change. A later attempt of the same object is distinct.
     EntryAttemptFailed { entering: ObjectId },
     /// A spell became cast (CR 601.2i), with how many spells its caster has cast this turn, this one included. `options` has a

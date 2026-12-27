@@ -489,19 +489,37 @@ impl<'a> History<'a> {
     /// never through a later zone change (CR 400.7). During a prospective entry it is still the same identity.
     /// Wood Elemental reads their land types; Dracoplasm reads their power and toughness.
     pub fn sacrificed_as_entered(self, state: &'a GameState, by: Linked) -> impl Iterator<Item = &'a LastKnown> + 'a {
+        self.entry_sacrifices(state, by.object).filter_map(move |r| match r.event {
+            Event::EntrySacrifice { text, sacrificed, .. } if by.acquired == Acquired::OWN && text == by.text => state.last_known(sacrificed),
+            _ => None,
+        })
+    }
+
+    /// The last-known battlefield rows of the permanents `permanent` devoured (CR 702.82b: "sacrificed as a result of its devour
+    /// ability as it entered the battlefield"). It is asked of the permanent, whatever text it has now: one that became a copy of
+    /// another creature since is asked what it devoured itself (Hellkite Hatchling's ruling, 2009-02-01).
+    pub fn devoured(self, state: &'a GameState, permanent: ObjectId) -> impl Iterator<Item = &'a LastKnown> + 'a {
+        self.entry_sacrifices(state, permanent).filter_map(move |r| match r.event {
+            Event::EntrySacrifice { sacrificed, devoured: true, .. } => state.last_known(sacrificed),
+            _ => None,
+        })
+    }
+
+    /// The records of what was sacrificed as `object` entered (`Event::EntrySacrifice`), by any of its own replacements.
+    fn entry_sacrifices(self, state: &'a GameState, object: ObjectId) -> impl Iterator<Item = &'a Record> + 'a {
         // The same pre-entry object may try again after a replacement stops an earlier attempt without moving it.
         // A failed attempt closes only its own earlier records; later attempts start after that boundary.
         let after_failure = self.records.iter().rposition(|r| match r.event {
-            Event::EntryAttemptFailed { entering } => entering == by.object || state.obj(entering).became == Some(by.object),
+            Event::EntryAttemptFailed { entering } => entering == object || state.obj(entering).became == Some(object),
             _ => false,
         }).map_or(0, |at| at + 1);
-        self.records[after_failure..].iter().filter_map(move |r| match r.event {
-            Event::EntrySacrifice { entering, text, sacrificed }
-                if by.acquired == Acquired::OWN && text == by.text
-                    && ((entering == by.object && state.obj(entering).became.is_none())
-                        || (state.obj(entering).became == Some(by.object)
-                            && matches!(state.obj(by.object).zone.kind(), ZoneKind::Battlefield | ZoneKind::PhasedOut))) => state.last_known(sacrificed),
-            _ => None,
+        self.records[after_failure..].iter().filter(move |r| match r.event {
+            Event::EntrySacrifice { entering, .. } => {
+                (entering == object && state.obj(entering).became.is_none())
+                    || (state.obj(entering).became == Some(object)
+                        && matches!(state.obj(object).zone.kind(), ZoneKind::Battlefield | ZoneKind::PhasedOut))
+            }
+            _ => false,
         })
     }
 
