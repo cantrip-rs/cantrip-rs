@@ -1,0 +1,6 @@
+{
+  "name": "Repopulate",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Shuffle all creature cards from target player's graveyard into that player's library.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
