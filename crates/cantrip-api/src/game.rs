@@ -2600,11 +2600,12 @@ pub trait Game: Query {
     /// `player` turns a face-down permanent face up (CR 701.40b, 708.2, 708.8): the player taking the special action, or
     /// the controller of the effect that turns it up. Recorded as `Event::TurnedFaceUp`. Nothing if it is not one.
     fn turn_face_up(&mut self, permanent: ObjectId, player: PlayerId);
-    /// "Turn [this permanent] face down" by an effect that lists no characteristics for it (CR 708.2a): it is a 2/2 creature
-    /// with no text, no name, no subtypes and no mana cost, the same object, with a new timestamp (CR 613.7f). It may be turned
-    /// up again only by an effect or for a morph or disguise cost it would have face up. Nothing if it is already face down
-    /// (CR 708.2b), or for a double-faced permanent, a meld card or a merged permanent with one in it (CR 712.13, 713.7, 731.2j).
-    fn turn_face_down(&mut self, permanent: ObjectId);
+    /// Turns permanents face down together (CR 708.2a): each stays the object it is, with its counters, what is attached to it and
+    /// its controller, and is while face down what `values` (`Query::card_id`) lists, a definition that is `CardDef::face_down`:
+    /// `intrinsic::MORPHED` where the effect lists nothing, else one of the card's `EXTRA`, made over `intrinsic::BARE` so that a card
+    /// with morph can be turned back up (CR 702.37e). Those turned face down: nothing happens to a face-down permanent (CR 708.2b), a
+    /// double-faced one (CR 712.13, 731.2j) or a meld card (CR 713.7).
+    fn turn_face_down(&mut self, permanents: &[ObjectId], values: CardId) -> Vec<ObjectId>;
     /// `turn_face_up` by the special action of morph or disguise (CR 702.37e, 702.168d), with a +1/+1 counter put on it as it
     /// is turned face up where `megamorph` (its megamorph cost was paid to turn it up, CR 702.37b, 708.11): the rules' own
     /// (`intrinsic`), never a card's.
