@@ -1,0 +1,69 @@
+# Hideous Taskmaster, "for each opponent, gain control of up to one target creature that player controls", in a game of three (CR
+# 115.1d). Bot2 has Nest Invader and its Eldrazi Spawn: Bot1 takes the Invader, and the Spawn is refused as the target for Bot3,
+# whose Memnite it takes instead. Both have trample and haste this turn and attack: Memnite's annihilator makes Bot2 sacrifice the
+# Spawn; on the next turn each is back with its owner and has neither (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hideous Taskmaster
+Island x20
+
+[Bot2 Deck]
+Nest Invader
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Nest Invader)
+Bot3.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield = Nest Invader; Eldrazi Spawn Token
+Bot1.Hand.Hideous Taskmaster.Cast(Ability: Without paying)
+Bot1.Target(Bot2.Battlefield.Nest Invader)
+! Bot1.Target(Bot2.Battlefield.Eldrazi Spawn Token)
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Nest Invader.Keywords = Haste; Trample
+? Bot1.Battlefield.Memnite.Keywords = Haste; Trample
+? Bot2.Battlefield = Eldrazi Spawn Token
+? Bot3.Battlefield.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Memnite > Bot2; Nest Invader > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Count = 0
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+? Bot3.Life = 18
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Nest Invader.Keywords = (absent)
+Bot3.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield = Omniscience; Hideous Taskmaster

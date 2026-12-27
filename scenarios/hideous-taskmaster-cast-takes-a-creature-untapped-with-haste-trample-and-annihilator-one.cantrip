@@ -1,0 +1,102 @@
+# Hideous Taskmaster: "When you cast this spell, for each opponent, gain control of up to one target creature that player controls
+# until end of turn. Untap those creatures. They gain trample, haste, and annihilator 1 until end of turn." Bot2's Llanowar Elves
+# attacked on turn 4, so it is still tapped on turn 5. Bot1 pays {6}{R} exactly: Black Lotus's three red and four Moxes. The Elves
+# is taken and untapped, a 1/1 with haste, and it attacks on turn 5: annihilator 1 makes Bot2 sacrifice its Island, and no
+# blocker is declared, so Bot2 takes 1. Turn 6: the Elves is Bot2's again, a 1/1 with none of the granted abilities. Turn 7: the
+# Taskmaster (7/2 with its printed trample and annihilator 1) attacks; annihilator 1 makes Bot2 sacrifice its Forest, and Memnite
+# blocks, so six of the seven trample damage reaches Bot2. The Taskmaster is colourless (devoid).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Hideous Taskmaster
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Island
+Forest
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Attack(Llanowar Elves > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hideous Taskmaster.Cast
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Hideous Taskmaster.Power = 7
+? Bot1.Battlefield.Hideous Taskmaster.Colors = (absent)
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot2.Choose(Island)
+Bot2.Block(Count: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+? Bot2.Graveyard = Island
+[T7 Bot1.Main1]
+Bot1.Attack(Hideous Taskmaster > Bot2)
+Bot2.Choose(Forest)
+Bot2.Block(Memnite > Hideous Taskmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot2.Battlefield.Forest = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Hideous Taskmaster.Power = 7
