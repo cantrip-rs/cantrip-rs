@@ -1,0 +1,11 @@
+{
+  "name": "Keiga, the Tide Star",
+  "manaCost": "{5}{U}",
+  "type": "Legendary Creature — Dragon Spirit",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen Keiga dies, gain control of target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
