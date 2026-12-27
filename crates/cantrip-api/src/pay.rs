@@ -419,6 +419,11 @@ pub struct PayRule {
     /// applies it with every other reduction, before the least a total may come to (CR 601.2f). Only a part with a `less` that is
     /// `fixed`, and that takes one object, has one.
     pub less_mana: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> cantrip_state::ManaCost>,
+    /// The mana what it takes adds to an activation's total cost: "Exile a creature card from your graveyard and pay its mana cost"
+    /// (Back from the Brink). What it takes is chosen as the cost is announced, so that the total is determined knowing it
+    /// (CR 601.2b, 601.2f by way of 602.2b), and an {X} of it is 0 (CR 107.3g). The objects chosen then are the ones it takes, as
+    /// `Less::fixed` says. It takes only what has a mana cost (CR 118.6).
+    pub more_mana: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> cantrip_state::ManaCost>,
     /// What it pays of the total cost's mana, where its objects pay for mana (`ForMana`): such a part is paid with the mana, by the
     /// core's mana step, never as a step of its own.
     pub for_mana: Option<ForMana>,
@@ -452,10 +457,17 @@ impl PayRule {
         least: 0,
         less: None,
         less_mana: None,
+        more_mana: None,
         for_mana: None,
         reveals: None,
         rolls: false,
     };
+
+    /// Whether what it takes is chosen as its cost is announced, before the total it changes is determined (CR 601.2b, 601.2f):
+    /// `less` and `more_mana`.
+    pub const fn announced(&self) -> bool {
+        self.less.is_some() || self.more_mana.is_some()
+    }
 
     /// `most` for a rule that takes as many objects as its number (`Does::counts`): as many as there are to take.
     pub const COUNTS: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> Option<u32>> =
@@ -1053,6 +1065,11 @@ impl PayParts {
     /// total is determined (CR 601.2b, 601.2f).
     pub fn lessening(&self) -> impl Iterator<Item = (usize, PayPart)> + '_ {
         self.iter().enumerate().filter(|(_, p)| p.rule.less.is_some())
+    }
+
+    /// Whether what one of them takes adds its mana to the total cost (`PayRule::more_mana`).
+    pub fn adds_mana(&self) -> bool {
+        self.iter().any(|p| p.rule.more_mana.is_some())
     }
 
     /// Whether one of them takes something off the total cost (`lessening`).

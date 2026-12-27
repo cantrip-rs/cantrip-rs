@@ -468,12 +468,12 @@ pub(crate) fn cast(
     {
         let way_cost = cost;
         let mut settled = |cx: &mut Cx| settled_generic(cx, player, spell, &way_cost, later, targeted);
-        announce_less(cx, player, spell, CostOrigin::CastingWay, &way_cost, &mut settled, &mut lessened)?;
+        announce_less(cx, Asker::spell(spell, player), Some(CostFor::Spell), CostOrigin::CastingWay, &way_cost, &mut settled, &mut lessened)?;
         for (origin, part) in &extra_parts {
-            announce_less(cx, player, spell, *origin, part, &mut settled, &mut lessened)?;
+            announce_less(cx, Asker::spell(spell, player), Some(CostFor::Spell), *origin, part, &mut settled, &mut lessened)?;
         }
         for (origin, part, _) in &options_paid {
-            announce_less(cx, player, spell, *origin, part, &mut settled, &mut lessened)?;
+            announce_less(cx, Asker::spell(spell, player), Some(CostFor::Spell), *origin, part, &mut settled, &mut lessened)?;
         }
     }
     // What they take off as things stand before X is announced (CR 601.2f): what X's advice judges the total by. Where only how

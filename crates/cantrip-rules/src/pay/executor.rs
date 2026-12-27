@@ -316,14 +316,14 @@ fn append_fixed_payments<'a>(out: &mut Vec<SpellPayment<'a>>, origin: CostOrigin
             if crafting && part.rule.does.is(pay::What::Source, pay::Act::Remove, pay::Zones::EXILE) {
                 continue;
             }
-            // A part that takes something off the total takes what was chosen as its cost was announced (`Lessened`, CR
+            // A part that takes something off the total, or adds to it, takes what was chosen as its cost was announced (`Lessened`, CR
             // 601.2b); one that took nothing is no step.
-            if part.rule.less.is_some() {
+            if part.rule.announced() {
                 let Some(l) = lessened.iter().find(|l| l.origin == origin && l.place == place) else { continue };
                 if l.objects.is_empty() {
                     continue;
                 }
-                let could = (!part.rule.less.is_some_and(|less| less.fixed)).then_some(l.could.as_slice());
+                let could = part.rule.less.is_some_and(|less| !less.fixed).then_some(l.could.as_slice());
                 out.push(SpellPayment::Part { origin, first, place, part, objects: &l.objects, could, combat_attackers: None, source_text, declared: 0 });
                 continue;
             }
@@ -465,7 +465,7 @@ fn footprint(cx: &Cx, player: PlayerId, spell: ObjectId, scope: PaymentScope, ta
         SpellPayment::Part { part, objects, could, .. } => {
             let does = part.rule.does;
             // The objects chosen before, where they are what it takes, are no choice: it reads nothing another step changes.
-            let fixed = !objects.is_empty() && could.is_none() && part.rule.less.is_some();
+            let fixed = !objects.is_empty() && could.is_none() && part.rule.announced();
             let objects = if objects.is_empty() || could.is_some() {
                 let mut apart = taken.to_vec();
                 apart.sort_unstable();

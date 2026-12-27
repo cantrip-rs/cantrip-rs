@@ -6,8 +6,8 @@ use cantrip_state::{XCost, XCosted};
 use crate::{Cx, ops, R, static_rules, Stop};
 use crate::actions::{sorcery_timing, split_second, stack_item};
 use crate::cast::announce::{
-    announce, announce_hybrids, announce_life, announce_reduction, announce_symbol_life, announce_twobrids, announce_x,
-    choose_cost_way, choose_modes, least_x, most_x, untargeted_x, x_mana, x_only_zero, x_target_cap,
+    announce, announce_hybrids, announce_less, announce_life, announce_reduction, announce_symbol_life, announce_twobrids, announce_x,
+    choose_cost_way, choose_modes, least_x, Lessened, most_x, untargeted_x, x_mana, x_only_zero, x_target_cap,
 };
 use crate::cast::as_cast::as_though_flash;
 use crate::cast::cost::{add_extra_totals, at_least, change_parts_announced, cost_additions, cost_change_sources, x_total};
@@ -151,9 +151,9 @@ pub(crate) fn note_activation(cx: &mut Cx, id: ObjectId, index: usize, def: &Act
 
 /// Whether the total of an activation whose cost starts from `base` waits on what is announced with it (CR 601.2b by way of
 /// 602.2b): an {X} its controller announces, which an X the text defines (CR 107.3c) is not, or the mana of a way of paying it
-/// the player chooses, which an alternative cost leaves unchosen (CR 118.9).
+/// the player chooses, or of what its cost takes (`PayRule::more_mana`), which an alternative cost leaves unchosen (CR 118.9).
 pub(crate) fn activation_total_waits(def: &ActivatedDef, base: ManaCost, paid_by: Option<Grant>) -> bool {
-    (base.x > 0 && def.x_defined.is_none()) || (paid_by.is_none() && def.cost_choice.iter().any(|way| !way.cost.mana.is_zero()))
+    (base.x > 0 && def.x_defined.is_none()) || (paid_by.is_none() && (def.cost.parts.adds_mana() || def.cost_choice.iter().any(|way| !way.cost.mana.is_zero())))
 }
 
 /// The cost an activation of `def` on `source` starts from (CR 602.2b), as `activate` pays it: the ability's own activation
@@ -615,6 +615,14 @@ fn activate_worded(
         None => base,
     };
     if let Some(part) = chosen_cost { mana = mana.plus(&part.mana); }
+    // CR 601.2b, 601.2f by way of 602.2b: what the cost takes whose mana cost is part of it ("Exile a creature card from your
+    // graveyard and pay its mana cost") is chosen as it is announced, and its mana is part of the total determined below.
+    let mut lessened: Vec<Lessened> = Vec::new();
+    if base.parts.adds_mana() {
+        let asker = Asker::ability(source, player, instance, by);
+        announce_less(cx, asker, paid, CostOrigin::CastingWay, &base, &mut |_| None, &mut lessened)?;
+        for l in &lessened { mana = mana.plus(&l.adds(cx, asker)); }
+    }
     let granter = if whole.names_granter() {
         match granted.map(|g| g.object).filter(|&g| granter_pays(cx, &whole, player, g)) {
             Some(g) => Some(g),
@@ -796,7 +804,7 @@ fn activate_worded(
     let scope = PaymentScope::Ability { serial, linked: cx.linked(&item), paid, asker: Asker::ability(source, player, instance, by), granter };
     let mut extra: Vec<_> = chosen_cost.into_iter().map(|part| (CostOrigin::CastingWay, part, None)).collect();
     extra.extend(imposed);
-    let bill = Bill { extra: &extra, life, x: item.x, ..Bill::of(player, source, scope, &base, mana, &helpers) };
+    let bill = Bill { extra: &extra, life, x: item.x, lessened: &lessened, ..Bill::of(player, source, scope, &base, mana, &helpers) };
     let Paid { members: chosen, attacking, .. } = pay_scheduled_costs(cx, &bill, &mut later)?;
     // The activation is committed (CR 602.2b, 601.2h-i).
     commit(cx, &mut later)?;
