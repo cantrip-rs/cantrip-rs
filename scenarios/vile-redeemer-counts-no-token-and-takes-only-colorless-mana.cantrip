@@ -1,0 +1,55 @@
+# Pyroclasm kills Memnite and the two Goblin tokens of Dragon Fodder. The payment is refused with the {W} of Mox Pearl,
+# and the {C} of Wastes makes one Eldrazi Scion, for Memnite (CR 107.4c, 111.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Dragon Fodder
+Pyroclasm
+Vile Redeemer
+Wastes
+Black Lotus
+Mox Emerald
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Goblin Token; Goblin Token; Memnite
+Bot1.Hand.Wastes.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby; Wastes
+Bot1.Hand.Vile Redeemer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.PayCost(Mana: short)
+Bot1.Battlefield.Wastes.Activate
+Bot1.PayCost
+? Bot1.Battlefield = Eldrazi Scion Token; Mox Emerald; Mox Pearl; Mox Ruby; Wastes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
