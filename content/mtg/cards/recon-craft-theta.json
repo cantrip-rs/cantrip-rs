@@ -1,0 +1,11 @@
+{
+  "name": "Recon Craft Theta",
+  "manaCost": "{4}",
+  "type": "Artifact — Vehicle",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this Vehicle enters, create a 0/0 blue Alien creature token. Put a +1/+1 counter on it.\nWhenever this Vehicle attacks, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)\nCrew 2",
+  "keywords": [
+    "Flying"
+  ]
+}

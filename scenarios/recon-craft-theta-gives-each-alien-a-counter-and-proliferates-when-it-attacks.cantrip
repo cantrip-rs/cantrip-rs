@@ -1,0 +1,51 @@
+# Under Doubling Season the Craft makes two 0/0 Aliens, and each gets two +1/+1 counters before state-based actions look
+# at them (CR 704.3). When it attacks, proliferate gives both a third kind-for-kind counter, doubled again (CR 701.34a).
+
+[Bot1 Deck]
+Black Lotus x2
+Black Lotus x2
+Doubling Season
+Recon Craft Theta
+Memnite
+Memnite
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Hand.Recon Craft Theta.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alien Token#1.Power = 2
+? Bot1.Battlefield.Alien Token#2.Power = 2
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Recon Craft Theta.Activate(Ability: Crew)
+Bot1.Choose(Alien Token#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Recon Craft Theta > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Alien Token#1; Alien Token#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Alien Token#1.Power = 4
+Bot1.Battlefield.Alien Token#2.Power = 4
+Bot1.Battlefield.Recon Craft Theta.Keywords = Flying
