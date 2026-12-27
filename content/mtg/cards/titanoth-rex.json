@@ -1,0 +1,11 @@
+{
+  "name": "Titanoth Rex",
+  "manaCost": "{7}{G}{G}",
+  "type": "Creature — Dinosaur Beast",
+  "power": 11,
+  "toughness": 11,
+  "oracleText": "Trample\nCycling {1}{G} ({1}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, put a trample counter on target creature you control.",
+  "keywords": [
+    "Trample"
+  ]
+}

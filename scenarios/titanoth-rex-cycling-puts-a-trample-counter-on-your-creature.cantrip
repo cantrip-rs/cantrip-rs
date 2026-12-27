@@ -1,0 +1,39 @@
+# Titanoth Rex's cycling ({1}{G}, discard: draw a card) triggers "put a trample counter on target creature you control". Bot1 pays {1}{G}
+# with Mox Emerald and Island, and its only creature, Memnite, gets a trample counter when the trigger resolves.
+# It is a counter, so trample does not end with the turn: it is checked on Bot2's next turn.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Memnite
+Titanoth Rex
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Titanoth Rex.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Counters.Trample = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Titanoth Rex
+Bot1.Battlefield.Memnite.Counters.Trample = 1
