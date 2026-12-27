@@ -1,0 +1,11 @@
+{
+  "name": "Luke Cage, Hero for Hire",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — Human Mercenary Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nAt the beginning of combat on your turn, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "keywords": [
+    "Trample"
+  ]
+}

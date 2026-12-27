@@ -1,0 +1,28 @@
+# Luke Cage ({2}{R}{R}, 4/4 trample): "At the beginning of combat on your turn, create a Treasure token." Two Black Lotuses (red) pay
+# its cost on turn 1. Luke is on the battlefield at turn 1's beginning of combat, so turn 1 already makes one Treasure; turn 3's
+# beginning of combat makes a second. Battlefield after turn 3 is Luke plus two Treasures: Count = 3.
+
+[Bot1 Deck]
+Black Lotus x2
+Luke Cage, Hero for Hire
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luke Cage, Hero for Hire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Luke Cage, Hero for Hire.Power = 4
