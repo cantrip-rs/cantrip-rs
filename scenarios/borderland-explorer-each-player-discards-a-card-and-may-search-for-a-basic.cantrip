@@ -1,0 +1,45 @@
+# Borderland Explorer ({1}{G}): "When this creature enters, each player may discard a card. Each player who discarded a card this way may search their
+# library for a basic land card, reveal it, put it into their hand, then shuffle." Bot1 discards a Mountain and fetches an Island; Bot2 discards
+# an Island and fetches an Island. Bot1 has one Island more than it had before the discard.
+
+[Bot1 Deck]
+Borderland Explorer
+Forest
+Forest
+Island
+Mountain
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Borderland Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Hand.Mountain; Bot1.Hand.Island#1)
+Bot1.Choose(Bot1.Hand.Mountain)
+Bot2.Choose(Bot2.Hand.Island)
+Bot1.Accept
+Bot1.Search(Island)
+Bot2.Accept
+Bot2.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Mountain
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Battlefield.Count = 3
+Bot2.Graveyard = Island

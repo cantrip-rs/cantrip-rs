@@ -1,0 +1,43 @@
+# Borderland Explorer: only a "player who discarded a card this way" may search. Bot2's Tamiyo, Collector of Tales stops Bot1's
+# ability from making Bot2 discard (CR 101.2), so Bot2 is asked neither to discard nor to search. Bot1 discards and finds a
+# Forest.
+
+[Bot1 Deck]
+Black Lotus
+Borderland Explorer
+Mountain
+Island x6
+Forest
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Tamiyo, Collector of Tales
+Swamp
+Island x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Tamiyo, Collector of Tales.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Borderland Explorer.Cast
+Bot1.Choose(Bot1.Hand.Mountain)
+Bot1.Accept
+Bot1.Search(Forest)
+! Bot2.Accept
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest; Island; Island; Island; Island; Island
+Bot1.Graveyard = Mountain; Black Lotus
+Bot1.Revealed = Forest
+Bot1.Shuffles = 1
+Bot2.Graveyard = Black Lotus
+Bot2.Searches = 0
+Bot2.Hand = Island; Island; Island; Island; Swamp
