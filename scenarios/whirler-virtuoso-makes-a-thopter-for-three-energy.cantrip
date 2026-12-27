@@ -1,0 +1,50 @@
+# Whirler Virtuoso: "When this creature enters, you get {E}{E}{E}" (CR 603.6a, 107.14). Cast on turn 5 with an Island, a Mountain and
+# another Island, it leaves three counters. On turn 7 "Pay {E}{E}{E}" makes one 1/1 flying Thopter (CR 111.1) and spends all three; the
+# battlefield then holds the Virtuoso, three lands and the token: five permanents.
+
+[Bot1 Deck]
+Island
+Whirler Virtuoso
+Mountain
+Island x4
+Mountain x6
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Whirler Virtuoso.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Whirler Virtuoso.Activate(Ability: #2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot1.Battlefield.Count = 5
+? Bot1.Battlefield.Thopter Token.Power = 1
+? Bot1.Battlefield.Thopter Token.Toughness = 1
+? Bot1.Battlefield.Thopter Token.Keywords = Flying
+? Bot1.Battlefield.Thopter Token.Types = Artifact; Creature
+? Bot1.Battlefield.Thopter Token.Subtypes = Thopter
+? Bot1.Battlefield.Thopter Token.Colors = (absent)
+
+[Expect]
+Turn = 7
+Bot1.Energy = 0
+Bot1.Battlefield.Count = 5
