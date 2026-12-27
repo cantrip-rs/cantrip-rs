@@ -1,0 +1,48 @@
+# Lantern Flare cast for its cleave cost {X}{R}{W} with X = 2 (CR 702.148a): the bracketed words are gone, so X is the announced 2, not
+# the number of creatures Bot1 controls, which is none. Mox Ruby (R), Mox Pearl (W), Mox Jet and Island pay {2}{R}{W}. Bot2's
+# Ornithopter (0/2) takes 2 damage and dies, and Bot1 gains 2 life to 22 (uncleaved, with no creature, the spell would do nothing).
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Mox Jet
+Lantern Flare
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lantern Flare.Cast(Ability: Cleave; X: 2; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 22
+Bot1.Graveyard = Lantern Flare
