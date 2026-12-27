@@ -1,0 +1,83 @@
+# Flare of Fortitude's alternative cost "sacrifice a nontoken white creature" and its second half. On turn 1 Bot1 controls
+# Grizzly Bears (not white) and a white Warrior token (not nontoken), so the alternative cost is not offered; with Savannah
+# Lions it is. On turn 5 it is paid with Watchwolf (white and green: one of two colors, CR 105.2), and neither the Bears nor a
+# token can be chosen. Bot1's permanents of every type gain hexproof and indestructible (CR 611.2c, 702.11, 702.12), Bot2's own
+# Savannah Lions gets neither and Memnite, cast after it resolved, gets neither. Bot2's Shock can't target Bot1's Lions
+# (hexproof) that turn; on turn 6 it can, and the Lions dies: the effect ended with turn 5.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Black Lotus
+Secure the Wastes
+Grizzly Bears
+Savannah Lions
+Flare of Fortitude
+Watchwolf
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Shock
+Mox Ruby
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Secure the Wastes.Cast(X: 1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Flare of Fortitude.Cast(Ability: Sacrifice; Cost: short)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Watchwolf.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Flare of Fortitude.Cast(Ability: Sacrifice)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Warrior Token)
+Bot1.Choose(Watchwolf)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Savannah Lions.Keywords = Hexproof; Indestructible
+? Bot1.Battlefield.Grizzly Bears.Keywords = Hexproof; Indestructible
+? Bot1.Battlefield.Warrior Token.Keywords = Hexproof; Indestructible
+? Bot1.Battlefield.Mox Pearl.Keywords = Hexproof; Indestructible
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+? Bot2.Battlefield.Mox Ruby.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Savannah Lions)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Mox Pearl.Keywords = (absent)

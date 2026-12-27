@@ -1,0 +1,59 @@
+# Two rulings on Flare of Fortitude. On turn 5 Bot1 (at 10) answers its own Axis of Mortality's upkeep trigger with the Flare
+# (sacrificing Savannah Lions): the exchange with Bot2 (at 20) can't happen, so Bot1 is asked nothing and neither total
+# changes (CR 701.12c). Then it activates Words of Worship: the draw of that turn is replaced by a gain that can't happen,
+# which leaves nothing - no card and no life (CR 119.7, 614.1a). On turn 3, without the Flare, the exchange is offered.
+
+[Life]
+Bot1: 10
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Axis of Mortality
+Words of Worship
+Mox Pearl
+Savannah Lions
+Flare of Fortitude
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Axis of Mortality.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Words of Worship.Cast
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot1; Bot2)
+? Stack.Count = 1
+Bot1.Hand.Flare of Fortitude.Cast(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Words of Worship.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 10
+Bot2.Life = 20
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 10

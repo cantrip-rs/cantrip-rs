@@ -1,0 +1,60 @@
+# Flare of Fortitude under Lich. Lich takes Bot1's life to 0. After the Flare (sacrificing Savannah Lions), Lightning Helix's
+# gain of 3 draws Bot1 nothing: an effect that replaces a gain can't apply to a gain that can't happen (the ruling; CR 119.7).
+# Bot2's Shock still deals its damage, so Lich's "whenever you're dealt damage" triggers and Bot1 sacrifices two nontoken
+# permanents (the ruling), its life total still 0.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Lich
+Savannah Lions
+Lightning Helix
+Flare of Fortitude
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lich.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+? Bot1.Life = 0
+Bot1.Hand.Flare of Fortitude.Cast(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Mox Jet; Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 0
+Bot1.Hand.Count = 0
+Bot1.Battlefield = Lich; Mox Pearl

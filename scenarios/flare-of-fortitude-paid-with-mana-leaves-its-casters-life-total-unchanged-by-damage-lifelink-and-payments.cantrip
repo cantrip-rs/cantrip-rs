@@ -1,0 +1,89 @@
+# Flare of Fortitude for its mana cost {2}{W}{W}, then everything that would move its caster's life total that turn (CR 119.7,
+# 119.8 and the rulings). On turn 3, with four red mana in the pool and one white source untapped, the printed cost is refused;
+# on turn 11 it is paid with exactly four white, though Trained Caracal could have paid for it instead. Then the Caracal
+# (lifelink) attacks: Bot2 loses 1 and Bot1 gains nothing. Flooded Strand can't pay its 1 life. Adarkar Wastes' colored mana
+# still deals its damage, which changes nothing. Lightning Helix deals 3 to Bot2 and Bot1 gains no life. Form of the
+# Dinosaur's "your life total becomes 15" does nothing. On turn 12 the effect is gone and Bot2's Shock takes 2.
+
+[Life]
+Bot1: 10
+
+[Bot1 Deck]
+Mox Pearl
+Trained Caracal
+Mox Ruby
+Flare of Fortitude
+Flooded Strand
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Helix
+Adarkar Wastes
+Form of the Dinosaur
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Flooded Strand.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trained Caracal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+! Bot1.Hand.Flare of Fortitude.Cast(Ability: #1; Mana: short)
+[T11 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flare of Fortitude.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trained Caracal.Keywords = Hexproof; Indestructible; Lifelink
+Bot1.Attack(Trained Caracal > Bot2)
+[T11 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Life = 10
+Bot1.Hand.Adarkar Wastes.Play
+! Bot1.Battlefield.Flooded Strand.Activate(Cost: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Adarkar Wastes.Activate(Ability: {W}; Color: W)
+? Bot1.Life = 10
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Life = 10
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Form of the Dinosaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 10
+[T12 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 12
+Stack.Count = 0
+Bot1.Life = 8
+Bot2.Life = 16
+Bot1.Battlefield.Trained Caracal.Keywords = Lifelink

@@ -1,0 +1,65 @@
+# "You" is the spell's controller: Bot2 takes Bot1's Flare of Fortitude with Sudden Substitution (giving Bot1 its Memnite),
+# and it resolves for Bot2. Bot2's permanents gain hexproof and indestructible, Bot1's gain nothing, the Memnite Bot1 now
+# controls included, and it is Bot2's life total that Bot1's Shock can't change (CR 109.5, 112.2, 119.8).
+# First, Honor of the Pure (a white nontoken permanent that is no creature) does not let Bot1 pay the alternative cost.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Flare of Fortitude
+Shock
+Black Lotus
+Honor of the Pure
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Sudden Substitution
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Honor of the Pure.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Flare of Fortitude.Cast(Ability: Sacrifice; Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Flare of Fortitude.Cast(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sudden Substitution.Cast
+Bot2.Target(Stack.Flare of Fortitude)
+Bot2.Target(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Mox Sapphire.Keywords = Hexproof; Indestructible
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Shock; Flare of Fortitude; Savannah Lions; Black Lotus
+Bot2.Graveyard = Sudden Substitution; Black Lotus

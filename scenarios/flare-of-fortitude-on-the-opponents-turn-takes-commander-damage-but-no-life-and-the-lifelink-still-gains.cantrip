@@ -1,0 +1,48 @@
+# Flare of Fortitude cast on Bot2's turn, during the attack of Bot2's commander Adelbert Steiner (2/1, lifelink), by
+# sacrificing Savannah Lions. The damage is still dealt: it counts as commander damage and Bot2 still gains 2 from lifelink,
+# while Bot1's life total doesn't change (CR 119.8, 120.4c, 903.10a, and the rulings).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Griselbrand
+
+[Bot2 Commander]
+Adelbert Steiner
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Flare of Fortitude
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Adelbert Steiner.Cast
+[T4 Bot2.Attackers]
+Bot2.Attack(Adelbert Steiner > Bot1)
+Bot2.Pass
+Bot1.Hand.Flare of Fortitude.Cast(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 40
+Bot2.Life = 42
+Bot2.Commander.Adelbert Steiner.DamageTo.Bot1 = 2
