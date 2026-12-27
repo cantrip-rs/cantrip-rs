@@ -1,0 +1,12 @@
+{
+  "name": "Dragonlord Silumgar",
+  "manaCost": "{4}{U}{B}",
+  "type": "Legendary Creature — Elder Dragon",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying, deathtouch\nWhen Dragonlord Silumgar enters, gain control of target creature or planeswalker for as long as you control Dragonlord Silumgar.",
+  "keywords": [
+    "Flying",
+    "Deathtouch"
+  ]
+}
