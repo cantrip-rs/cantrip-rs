@@ -1,0 +1,62 @@
+# Mr. House, President and CEO: {4} paid with three Gleemoxes and a Treasure rolls two dice. The 6 makes a Robot and a Treasure, the 4 a Robot alone. The Robots
+# are colorless 3/3 artifact creatures.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Mr. House, President and CEO
+Strike It Rich
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+6
+4
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Mr. House, President and CEO.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Battlefield.Mr. House, President and CEO.Activate
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mr. House, President and CEO.Tapped = true
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Mountain; Mr. House, President and CEO; Robot Token; Robot Token; Treasure Token
+? Bot1.Battlefield.Robot Token#1.Power = 3
+? Bot1.Battlefield.Robot Token#1.Tapped = false
+? Bot1.Battlefield.Robot Token#1.Toughness = 3
+? Bot1.Battlefield.Robot Token#1.Types = Artifact; Creature
+? Bot1.Battlefield.Robot Token#1.Colors = (absent)
+
+[Expect]
+Turn = 3

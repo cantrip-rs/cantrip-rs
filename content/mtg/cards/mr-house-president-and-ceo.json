@@ -1,0 +1,8 @@
+{
+  "name": "Mr. House, President and CEO",
+  "manaCost": "{R}{W}{B}",
+  "type": "Legendary Artifact Creature — Human",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Whenever you roll a 4 or higher, create a 3/3 colorless Robot artifact creature token. If you rolled 6 or higher, instead create that token and a Treasure token.\n{4}, {T}: Roll a six-sided die plus an additional six-sided die for each mana from Treasures spent to activate this ability."
+}

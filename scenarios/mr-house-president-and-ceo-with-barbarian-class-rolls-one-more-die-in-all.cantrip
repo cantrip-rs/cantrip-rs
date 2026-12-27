@@ -1,0 +1,63 @@
+# Mr. House, President and CEO: the die and the one for the Treasure's mana are one roll of two dice, so Barbarian Class adds one die to the two
+# and the lowest is ignored (CR 706.6): of 4, 1 and 6 the 4 makes a Robot, and the 6 a Robot and a Treasure.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Mr. House, President and CEO
+Strike It Rich
+Mountain
+Barbarian Class
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+4
+1
+6
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Mr. House, President and CEO.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Barbarian Class.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Battlefield.Mr. House, President and CEO.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Mountain; Mountain; Barbarian Class; Mr. House, President and CEO; Robot Token; Robot Token; Treasure Token
