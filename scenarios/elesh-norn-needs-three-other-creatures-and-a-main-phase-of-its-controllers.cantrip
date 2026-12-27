@@ -1,0 +1,41 @@
+# Elesh Norn's last ability costs {2}{W} and three OTHER creatures, and is activated "only as a sorcery" (CR 602.5d).
+# On turn 3 Bot1 has the mana, Elesh Norn and two Memnites, and can't pay. With a third Memnite but only
+# two mana left in its second main phase it can't pay either, and it can't activate it on Bot2's turn 4. Elesh Norn
+# has vigilance.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Elesh Norn
+Memnite x3
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Elesh Norn.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Elesh Norn.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Elesh Norn.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Elesh Norn.Activate
+? Turn = 4
+
+[Expect]
+Bot1.Battlefield.Elesh Norn.Power = 3
+Bot1.Battlefield.Elesh Norn.Keywords = Vigilance
+Bot1.Battlefield.Memnite#3.Power = 1

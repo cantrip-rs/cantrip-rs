@@ -1,0 +1,97 @@
+# The Argent Etchings (Elesh Norn transformed on turn 5; chapter I made five 2/2 Phyrexians). Chapter II on turn 7:
+# creatures Bot1 controls get +1/+1 and gain double strike until end of turn; Bot2's Memnite doesn't. Chapter III on
+# turn 9: "Destroy all other permanents except for artifacts, lands, and Phyrexians. Exile The Argent Etchings, then
+# return it to the battlefield (front face up)." Of Bot2's permanents only Grizzly Bears is destroyed: its lands,
+# Memnite, an artifact, and Phyrexian Battleflies stay. Elesh Norn is back as a 3/5.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Sol Ring
+Elesh Norn
+Memnite
+Memnite
+Memnite
+Island x15
+
+[Bot2 Deck]
+Swamp
+Forest
+Grizzly Bears
+Memnite
+Phyrexian Battleflies
+Forest x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Phyrexian Battleflies.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Elesh Norn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Elesh Norn.Activate
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Token#1.Power = 3
+? Bot1.Battlefield.Phyrexian Token#1.Toughness = 3
+? Bot1.Battlefield.Phyrexian Token#1.Keywords = DoubleStrike
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Elesh Norn.Power = 3
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Count = 4
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Phyrexian Battleflies.Power = 0
+Bot1.Battlefield.Elesh Norn.Power = 3
+Bot1.Battlefield.Count = 10
