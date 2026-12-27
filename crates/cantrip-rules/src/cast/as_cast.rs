@@ -676,6 +676,7 @@ pub(super) fn forbidden_as_cast(cx: &mut Cx, bans: &static_rules::SpellBans, car
 /// more where X can't be 0, CR 107.3a; no more than its text allows; a player's value where its text defines X, CR 107.3c),
 /// none past what any payment could reach (`x_bound`, or what pays an X that measures it, `AnnouncedX::measured`: an X no payment
 /// reaches can't complete the cast, CR 601.2h) nor past a mana value of `MOST_MANA_VALUE_TRIED` (where some mana ability's yield can't be told, the only bound; KI-170).
+/// An X its text defines is what it is, whatever is paid (CR 107.3b-c), so nothing bounds it.
 fn allowed_with_some_x_as_cast(cx: &Cx, player: PlayerId, card: ObjectId, def: &CardDef, x: AnnouncedX, allowed: impl Fn(&dyn Query) -> bool) -> bool {
     let as_zero = WithX { q: cx, spell: card, more: 0, read: std::cell::Cell::new(false) };
     let at_zero = allowed(&as_zero);
@@ -684,10 +685,13 @@ fn allowed_with_some_x_as_cast(cx: &Cx, player: PlayerId, card: ObjectId, def: &
     if !as_zero.read.get() || per == 0 {
         return at_zero;
     }
-    let least_mana_value = cx.mana_value(card);
-    let most = MOST_MANA_VALUE_TRIED.saturating_sub(least_mana_value) / per;
-    let in_mana = if x.mana { x_bound(cx, player, card, cost, per, &[], 0).unwrap_or(most) } else { 0 };
-    let most = most.min(in_mana.max(x.measured));
+    let most = if crate::x_rules::defines(def.x_rule) {
+        u32::MAX
+    } else {
+        let most = MOST_MANA_VALUE_TRIED.saturating_sub(cx.mana_value(card)) / per;
+        let in_mana = if x.mana { x_bound(cx, player, card, cost, per, &[], 0).unwrap_or(most) } else { 0 };
+        most.min(in_mana.max(x.measured))
+    };
     let asker = Asker::spell(card, player);
     crate::x_rules::values(cx, &asker, def.x_rule, &[], least_x(def.x_cant_be_zero), most)
         .take_while(|&n| n <= most)
@@ -1472,5 +1476,39 @@ mod view_text_tests {
                 assert_eq!(view.can_target(&asker, Target::Object(shielded)), x >= 3, "X = {x}");
             }
         });
+    }
+
+    fn five(_: &dyn Query, _: &Asker, _: PlayerId) -> u32 {
+        5
+    }
+
+    /// "{X}{B}, X is 5", its text defining X.
+    static DEFINED_X: CardDef = CardDef {
+        name: "Defined X Test Sorcery",
+        cost: mana("{X}{B}"),
+        types: TypeSet::of(&[CardType::Sorcery]),
+        spell: spell(&[], nothing),
+        x_rule: Some(XRule::OfPlayer { players: |_, asker, p| p == asker.controller, value: five }),
+        ..CardDef::BLANK
+    };
+
+    /// "Spells with mana value 3 or less can't be cast."
+    static BAN: CardDef = CardDef {
+        name: "Defined X Test Ban",
+        types: TypeSet::of(&[CardType::Artifact]),
+        spell_rules: &[|q, _, _, spell| q.mana_value(spell) > 3],
+        ..CardDef::BLANK
+    };
+
+    /// CR 107.3c, 601.3a, 202.3e: an X the text defines is that number whatever mana there is, so a ban it lifts keeps no one from
+    /// beginning the cast, with no mana at all.
+    #[test]
+    fn an_x_the_text_defines_lifts_a_ban_whatever_mana_there_is() {
+        let mut g = game_with(&[&DEFINED_X, &BAN]);
+        let card = put_in(&mut g, &DEFINED_X, Zone::hand(YOU));
+        put(&mut g, &BAN);
+        to_priority(&mut g);
+        let options = crate::actions::priority_options(&mut cx(&mut g), YOU);
+        assert!(options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)), "its mana value is 6");
     }
 }

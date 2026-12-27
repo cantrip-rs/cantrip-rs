@@ -1,0 +1,74 @@
+# Cast without paying its mana cost, a spell whose text defines X still has that X (CR 107.3b-c), which counts in its mana value on
+# the stack (CR 202.3e) and may lift a ban on it (CR 601.3a). Bot1 melds Brisela, Voice of Nightmares ("Your opponents can't cast
+# spells with mana value 3 or less"). Bot2's Bring to Light finds Spoils of War ({X}{B}): the three artifact cards in Bot1's graveyard
+# make its mana value 4, so it may be cast, and gives the Ornithopter three +1/+1 counters.
+
+[Bot1 Deck]
+Gisela, the Broken Blade
+Black Lotus
+Black Lotus
+Black Lotus
+Plains
+Island
+Bruna, the Fading Light
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Mox Jet
+Mox Sapphire
+Ornithopter
+Island
+Bring to Light
+Island
+Island
+Spoils of War
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gisela, the Broken Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bruna, the Fading Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Brisela, Voice of Nightmares; Island; Plains
+? Bot1.Graveyard.Count = 3
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bring to Light.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Spoils of War)
+Bot2.Accept
+Bot2.Divide(Ornithopter: 3)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 3
+Bot2.Graveyard = Spoils of War; Bring to Light; Black Lotus
+Exile.Count = 0

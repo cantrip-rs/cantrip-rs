@@ -1118,10 +1118,11 @@ fn judged_as_it_resolves(cx: &mut Cx, card: ObjectId, player: PlayerId, when: Wh
                 (met, met && modes_or_targets_here(cx, &asker, face))
             };
             // The most X any of the card's own ways it may be cast for measures (`AnnouncedX::measured`), where its mana value has X.
+            // An X its text defines is that number even cast without paying its mana cost (CR 107.3b-c).
             let x = if face.cost.x == 0 { AnnouncedX::NONE } else {
                 let own = ways.iter().filter(|w| w.face_index == f && w.index > 0 && w.paid_by.is_none());
                 let costs = own.filter_map(|w| whole.ways.get(usize::from(w.index) - 1));
-                AnnouncedX { mana: x, measured: costs.map(|w| spell_measured_most(cx, card, player, w.cost.parts.iter())).max().unwrap_or(0) }
+                AnnouncedX { mana: x || crate::x_rules::defines(face.x_rule), measured: costs.map(|w| spell_measured_most(cx, card, player, w.cost.parts.iter())).max().unwrap_or(0) }
             };
             let cast = met && (forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, face_id, None, player, x));
             (cast, cast && here && targets_as_cast(cx, card, f, player, x))
