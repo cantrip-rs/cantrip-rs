@@ -1,0 +1,6 @@
+{
+  "name": "Automated Assembly Line",
+  "manaCost": "{1}{W}",
+  "type": "Artifact",
+  "oracleText": "Whenever one or more artifact creatures you control deal combat damage to a player, you get {E} (an energy counter).\nPay {E}{E}{E}: Create a tapped 3/3 colorless Robot artifact creature token."
+}

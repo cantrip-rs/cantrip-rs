@@ -1,0 +1,66 @@
+# Automated Assembly Line: "Pay {E}{E}{E}: Create a tapped 3/3 colorless Robot artifact creature token" (CR 602.2, 107.14).
+# The same board as the energy scenario, stopped at turn 5 with two energy: the activation is refused for want of a third
+# energy, and no Robot token appears. Cost: short is the refusal for a cost the player cannot pay (energy short).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains
+Forest
+Memnite
+Memnite
+Automated Assembly Line
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Automated Assembly Line.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Energy = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1; Memnite#2 > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Energy = 2
+! Bot1.Battlefield.Automated Assembly Line.Activate(Ability: #2; Cost: short)
+
+[Expect]
+Bot1.Energy = 2
+Bot2.Life = 17
+Bot1.Battlefield.Robot Token = (absent)
