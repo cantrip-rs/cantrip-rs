@@ -1,0 +1,50 @@
+# Quandrix Cultivator: "When this creature enters, you may search your library for a basic Forest or Island card, put it onto
+# the battlefield, then shuffle." Bot1 accepts. Tropical Island is refused: it is a Forest and an Island, but not basic. Swamp
+# is refused: it is basic, but neither a Forest nor an Island. Forest is a basic Forest card, so it is found. The search is
+# for one card: Forest and Island together are refused. It enters untapped, is not revealed (the card does not say so), and
+# the library is shuffled.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Quandrix Cultivator
+Plains
+Plains
+Tropical Island
+Swamp
+Forest
+Island
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Quandrix Cultivator.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Tropical Island)
+! Bot1.Search(Swamp)
+! Bot1.Search(Forest; Island)
+Bot1.Search(Forest)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Plains; Plains
+Bot1.Battlefield = Forest; Mox Emerald; Mox Sapphire; Mox Ruby; Quandrix Cultivator; Forest
+Bot1.Battlefield.Forest#2.Tapped = false
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
