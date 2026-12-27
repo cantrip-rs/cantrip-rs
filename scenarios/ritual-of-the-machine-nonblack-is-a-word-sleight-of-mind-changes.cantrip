@@ -1,0 +1,53 @@
+# Sleight of Mind changes the "nonblack" of Ritual of the Machine to "nongreen" while the spell is on the stack (CR 612.2). Its
+# target, Bot2's green Llanowar Elves, was legal as Bot1 cast it and is illegal as it would resolve, so the Ritual does nothing
+# (CR 608.2b): Bot2 keeps the Elves, and the Hired Hexblade sacrificed for the cost is gone all the same.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Swamp x3
+Hired Hexblade
+Ritual of the Machine
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hired Hexblade.Cast()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ritual of the Machine.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Ritual of the Machine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ritual of the Machine; Sleight of Mind; Hired Hexblade
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Swamp; Swamp; Swamp
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Graveyard =

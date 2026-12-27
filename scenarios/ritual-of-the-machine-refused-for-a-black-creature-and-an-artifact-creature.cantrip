@@ -1,0 +1,53 @@
+# Ritual of the Machine: its target must be a nonartifact, nonblack creature (CR 115.1, 105.2). Bot2 has a black Hired Hexblade and
+# Memnite, an artifact creature, so with Bot1's own Hexblade to sacrifice the spell still has no legal target and is not offered (the
+# card stays in hand). Mana is in the pool, so the only thing refusing it is the target.
+
+[Bot1 Deck]
+Mox Jet
+Swamp x4
+Hired Hexblade
+Ritual of the Machine
+Island x20
+
+[Bot2 Deck]
+Hired Hexblade
+Memnite
+Swamp x26
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hired Hexblade.Cast()
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Hired Hexblade.Cast()
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Ritual of the Machine.Cast(Bot2.Battlefield.Hired Hexblade)
+! Bot1.Hand.Ritual of the Machine.Cast(Bot2.Battlefield.Memnite)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Swamp; Swamp; Swamp; Hired Hexblade
+Bot2.Battlefield = Swamp; Swamp; Hired Hexblade; Memnite
+Bot2.Life = 20
+Bot1.Life = 20
