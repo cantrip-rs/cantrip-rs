@@ -1,0 +1,37 @@
+# Blood Money with no creature on either side destroys nothing, so there is no nontoken creature to make a Treasure for (CR 608.2c).
+# Turn 3: Bot1 plays a Swamp, sacrifices two Black Lotuses for six black, and casts Blood Money with the Swamp's black as the seventh mana.
+# Bot1 ends with no Treasure token; Blood Money goes to the graveyard and both players keep an empty battlefield of creatures.
+
+[Bot1 Deck]
+Black Lotus x3
+Blood Money
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Blood Money.Cast(Spend: B, B, B, B, B, B, B)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard = Blood Money; Black Lotus; Black Lotus

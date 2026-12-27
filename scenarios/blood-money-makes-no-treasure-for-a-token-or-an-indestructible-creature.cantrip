@@ -1,0 +1,49 @@
+# Blood Money makes a Treasure for each nontoken creature "destroyed this way". Bot2's two Goblin tokens are destroyed but are tokens, and Bot1's
+# Darksteel Myr is indestructible, so it is not destroyed (CR 702.12b). Only Bot2's Memnite counts: one tapped Treasure.
+
+[Bot1 Deck]
+Swamp
+Black Lotus x3
+Blood Money
+Darksteel Myr
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mountain
+Dragon Fodder
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Darksteel Myr.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Goblin Token#2.Power = 1
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Blood Money.Cast(Spend: B, B, B, B, B, B, B)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Darksteel Myr.Power = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Goblin Token = (absent)
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Treasure Token#2 = (absent)

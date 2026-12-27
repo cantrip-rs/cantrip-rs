@@ -1,0 +1,6 @@
+{
+  "name": "Blood Money",
+  "manaCost": "{5}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures. For each nontoken creature destroyed this way, you create a tapped Treasure token."
+}
