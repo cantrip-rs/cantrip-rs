@@ -928,14 +928,16 @@ fn permission_label(cards: &CardTable, state: &GameState, g: Grant) -> String {
 }
 
 /// Whether a menu row names what made it possible: always a rule of a permanent's, a way it gives, retrace or an effect's
-/// say-so (Yawgmoth's Will); a play permission an effect gave only where another permission for the card would let it be
-/// played or cast too, so the rows read apart.
+/// say-so (Yawgmoth's Will); a play permission an effect gave only where something else would let the card be played or cast
+/// too, so the rows read apart: another permission for it, or, for a commander in the command zone (Tablet of Discovery's
+/// milled Progenitus), the rule that lets its owner cast it from there (CR 903.8).
 fn permission_named(cards: &CardTable, state: &GameState, source: ObjectId, g: Grant) -> bool {
     play_rule_at(cards, g.ability).is_some()
         || cards.get(g.ability.card).permanent_way(g.ability).is_some()
         || g.ability.is_retrace()
         || !state.permissions.iter().any(|p| p.by == g && state.permission_covers(p, source))
         || state.permissions.iter().filter(|p| state.permission_covers(p, source)).count() > 1
+        || (state.obj(source).commander && state.obj(source).zone.is(ZoneKind::Command))
 }
 
 fn describe_cast(cards: &'static CardTable, state: &GameState, log: &[Record], option: &ActionOption, source: ObjectId) -> std::borrow::Cow<'static, str> {
@@ -1017,7 +1019,7 @@ fn describe_cast(cards: &'static CardTable, state: &GameState, log: &[Record], o
             {
                 return of_way(way.text);
             }
-            // A play permission an effect gave names its source only where another one would let the card be cast too.
+            // A play permission an effect gave names its source only where something else would let the card be cast too.
             let named = permission_named(cards, state, source, g);
             match (printed.is_empty(), named) {
                 (_, false) => printed.into(),

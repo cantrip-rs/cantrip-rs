@@ -1,0 +1,72 @@
+# "You may play that card this turn" reaches the commander, and costs what casting it from there costs. T1: Bot1 counters its
+# own commander, Progenitus, with Memory Lapse and leaves it on top of its library. Tablet of Discovery mills it. Progenitus
+# would be shuffled into the library instead of being put into the graveyard, and Bot1 puts it into the command zone instead of
+# that (CR 903.9b), a public zone, where a milled card is found (CR 701.17c). Bot1 casts it by the Tablet's permission, not by
+# the rule for commanders: from the command zone all the same, a second time, so it pays {2} more (CR 903.8), 12 of its 21 mana.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14
+
+[Bot1 Commander]
+Progenitus
+
+[Bot1 Deck]
+Black Lotus x6
+Memory Lapse
+Black Lotus x6
+Tablet of Discovery
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Command.Progenitus.Cast
+Bot1.Hand.Memory Lapse.Cast(Stack.Progenitus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Command.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tablet of Discovery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Command = Progenitus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.Progenitus.Cast(Ability: Tablet of Discovery)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Tablet of Discovery; Progenitus
+Bot1.Commander.Progenitus.CastCount = 2
+Bot1.Mana = {U}{B}{B}{R}{R}{R}{R}{G}{G}
