@@ -1,0 +1,44 @@
+# Cleon says "targets Cleon": Bot1's Brute Force on Mons's Goblin Raiders (a different creature) exiles nothing and leaves Cleon 2/2.
+# The Raiders is 1/1 + 3/3 = 4/4 until end of turn (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Cleon, Merry Champion
+Black Lotus
+Mox Ruby
+Brute Force
+Mons's Goblin Raiders
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cleon, Merry Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 4
+[T1 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Cleon, Merry Champion.Power = 2
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 4

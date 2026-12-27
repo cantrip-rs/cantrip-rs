@@ -1,0 +1,37 @@
+# Cleon says "targets Cleon": Bot1's Brute Force on Cleon exiles the top card of Bot1's library (Lightning Bolt, the eighth card), and
+# Cleon is 2/2 + 3/3 = 5/5 until end of turn (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Cleon, Merry Champion
+Black Lotus
+Brute Force
+Mountain x4
+Lightning Bolt
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cleon, Merry Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Cleon, Merry Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Cleon, Merry Champion.Power = 5
+[T1 Bot1.Main2]
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Cleon, Merry Champion.Power = 5
+Bot1.Battlefield.Cleon, Merry Champion.Keywords = DoubleStrike
