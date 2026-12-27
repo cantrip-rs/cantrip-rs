@@ -1,0 +1,61 @@
+# Giant's Amulet: paid on T1 (token attached), then Equip {2} on T3 moves it to Ornithopter (0/2 flyer). Ornithopter becomes
+# 0/3 with flying and hexproof while untapped; the Giant Wizard token is back to 4/4 with no keywords.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Island
+Giant's Amulet
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Giant's Amulet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Giant's Amulet.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+? Bot1.Battlefield.Giant's Amulet.AttachedTo = Ornithopter
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot1.Battlefield.Giant Wizard Token.Toughness = 4
+? Bot1.Battlefield.Giant Wizard Token.Keywords = (absent)
