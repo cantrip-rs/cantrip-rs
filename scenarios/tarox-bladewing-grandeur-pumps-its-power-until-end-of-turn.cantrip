@@ -1,0 +1,45 @@
+# Tarox Bladewing, Grandeur: "Discard another card named Tarox Bladewing: Tarox Bladewing gets +X/+X until end of turn, where X
+# is its power." Bot1 casts one Tarox on turn 1 for {2}{R}{R}{R} (Black Lotus' three red, Mox Ruby, Mountain: five red), keeping the
+# second Tarox in hand. On turn 3 the grandeur discards that second card; once the ability resolves the 4/3 is 8/7 (X = its power,
+# 4). The bonus ends with the turn, so on turn 5 it is 4/3 again. Mox Ruby only taps for mana (it is not sacrificed), so the
+# graveyard holds the Lotus (sacrificed for its mana) and the discarded Tarox: two cards (Graveyard.Count = 2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Tarox Bladewing
+Tarox Bladewing
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tarox Bladewing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tarox Bladewing.Power = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tarox Bladewing.Activate(Ability: Grandeur)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tarox Bladewing.Power = 8
+? Bot1.Battlefield.Tarox Bladewing.Toughness = 7
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Tarox Bladewing.Power = 4
+? Bot1.Battlefield.Tarox Bladewing.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Tarox Bladewing.Power = 4
+Bot1.Battlefield.Tarox Bladewing.Toughness = 3
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Tarox Bladewing = (absent)
