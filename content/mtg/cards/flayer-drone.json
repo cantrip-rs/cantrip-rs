@@ -1,0 +1,11 @@
+{
+  "name": "Flayer Drone",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\nFirst strike\nWhenever another colorless creature you control enters, target opponent loses 1 life.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
