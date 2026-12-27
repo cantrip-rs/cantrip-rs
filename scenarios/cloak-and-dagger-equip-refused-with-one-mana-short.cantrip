@@ -1,0 +1,32 @@
+# Cloak and Dagger is cast on turn 1 with the two Moxes; on turn 3 only those two sources are left, one short of Equip {3}. The
+# refusal leaves Ornithopter 0/2 and unattached.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Cloak and Dagger
+Ornithopter
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cloak and Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cloak and Dagger.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip; Mana: short)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Battlefield.Cloak and Dagger.AttachedTo = (absent)
