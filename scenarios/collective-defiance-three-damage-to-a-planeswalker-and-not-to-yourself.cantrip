@@ -1,0 +1,38 @@
+# Collective Defiance's third mode takes "target opponent or planeswalker": Bot1 and Bot2's Memnite are refused, and Bot2's Jace Beleren
+# (loyalty 3) is dealt 3 and dies.
+
+[Bot1 Deck]
+Black Lotus
+Collective Defiance
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Collective Defiance.Cast
+Bot1.Modes(3)
+! Bot1.Target(Bot1)
+! Bot1.Target(Memnite)
+Bot1.Target(Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Jace Beleren; Black Lotus
+Bot2.Life = 20
