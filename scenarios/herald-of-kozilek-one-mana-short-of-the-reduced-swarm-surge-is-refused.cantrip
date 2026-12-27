@@ -1,0 +1,67 @@
+# Herald of Kozilek (devoid, {1}{U}{R}, 2/4) cuts Swarm Surge ({2}{B}, colorless) to {1}{B}, so two mana pay it. On turn 3 Bot1 has
+# only one Swamp's mana: the Surge is refused. On turn 5 the Plains and Swamp (two mana) pay it, it resolves, and Herald becomes 4/4.
+# A break that cuts the cost by two would accept the turn-3 cast with one Swamp.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Herald of Kozilek
+Swarm Surge
+Plains
+Swamp
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Herald of Kozilek.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Swarm Surge.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of Kozilek.Power = 2
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Swarm Surge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of Kozilek.Power = 4
+? Bot1.Graveyard = Swarm Surge
+
+[Expect]
+Bot1.Battlefield.Herald of Kozilek.Power = 4
+Bot1.Graveyard = Swarm Surge
+Bot2.Life = 20

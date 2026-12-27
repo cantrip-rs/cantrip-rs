@@ -1,0 +1,79 @@
+# Herald of Kozilek (devoid, {1}{U}{R}, 2/4): "Colorless spells you cast cost {1} less to cast." It reduces only its controller's
+# colorless spells. Barrage Tyrant is devoid (colorless), so Herald cuts it from {4}{R} to {3}{R}: accepted on turn 5 with four sources
+# (Herald's own reduction is shown working). On turn 3 Bot1's Murder ({1}{B}{B}, black, not reduced) is refused with two
+# sources left (Swamp and Mox Jet): a break that reduces every spell would make it {B}{B}, payable with those two, and be accepted.
+# On turn 4 Bot2's Swarm Surge ({2}{B}, colorless) is refused with two Swamps: a break that reduces colorless spells of any controller
+# would accept it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Herald of Kozilek
+Plains
+Swamp
+Mox Jet
+Murder
+Barrage Tyrant
+Plains
+Plains x13
+
+[Bot2 Deck]
+Swamp
+Swamp
+Swarm Surge
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Hand.Herald of Kozilek.Colors =
+Bot1.Hand.Herald of Kozilek.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Hand.Murder.Cast(Bot1.Battlefield.Herald of Kozilek; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+! Bot2.Hand.Swarm Surge.Cast(Mana: short)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Barrage Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of Kozilek.Power = 2
+? Bot1.Battlefield.Barrage Tyrant.Power = 5
+
+[Expect]
+Bot1.Battlefield.Barrage Tyrant.Power = 5
+Bot1.Battlefield.Herald of Kozilek.Power = 2
+Bot2.Life = 20
