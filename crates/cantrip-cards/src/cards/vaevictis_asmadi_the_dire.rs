@@ -3,15 +3,10 @@ use cantrip_mechanics::targets;
 use cantrip_mechanics::triggers::THIS_ATTACKS;
 use cantrip_oracle as oracle;
 
-fn permanent_the_slots_opponent_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::controlled_by_slot_opponent(q, id))
-}
-
 /// "For each player" is the controller and each opponent (a slot each, in seat order), and none may be left out: with a player who
 /// controls no legal target, the ability is removed from the stack (CR 601.2c, 603.3d, ruling 2018-07-13).
 const YOUR_OWN: TargetSpec = targets::PERMANENT_YOU_CONTROL.labelled("Permanent you control");
-const FOR_EACH_OPPONENT: TargetSpec =
-    target(permanent_the_slots_opponent_controls).between(1, TargetSpec::EACH_OPPONENT).labelled("Permanent {player} controls");
+const FOR_EACH_OPPONENT: TargetSpec = targets::PERMANENT_OF_EACH_OPPONENT.labelled("Permanent {player} controls");
 
 /// The targets still legal are sacrificed together, each by the player who controls it (CR 701.21a, 608.2b). Then each player whose
 /// permanent was really sacrificed reveals the top card of their library (CR 701.20a), and the permanent cards among those revealed

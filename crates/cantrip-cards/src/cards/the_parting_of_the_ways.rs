@@ -2,13 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, suspend, targets, time_travel::time_travel_times, top_of_library};
 use cantrip_oracle as oracle;
 
-fn artifact_the_slots_opponent_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::controlled_by_slot_opponent(q, id) && q.chars(id).is(CardType::Artifact))
-}
-
 /// "For each opponent, ... up to one target artifact that player controls" (CR 601.2c, 115.1d).
 const UP_TO_ONE_ARTIFACT_OF_EACH_OPPONENT: TargetSpec =
-    target(artifact_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT).labelled("Artifact {player} controls to destroy");
+    targets::UP_TO_ONE_ARTIFACT_OF_EACH_OPPONENT.labelled("Artifact {player} controls to destroy");
 
 /// "Exile the top five cards of your library. For each nonland card exiled this way, put a number of time counters on that card
 /// equal to its mana value. If it doesn't have suspend, it gains suspend." (CR 202.3, 122.1, 702.62a): a card with mana value 0
