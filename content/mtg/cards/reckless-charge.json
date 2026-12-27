@@ -1,0 +1,6 @@
+{
+  "name": "Reckless Charge",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +3/+0 and gains haste until end of turn.\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
