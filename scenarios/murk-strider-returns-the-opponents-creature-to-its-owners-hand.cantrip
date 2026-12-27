@@ -1,0 +1,59 @@
+# "Return target creature to its owner's hand": Murk Strider, having put Bot2's exiled Lightning Bolt into Bot2's graveyard, returns
+# Bot2's Memnite to Bot2's hand. Bot1's own Salvage Drone, not the target, stays.
+
+[Bot1 Deck]
+Salvage Drone
+Island
+Island
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Murk Strider
+Swamp x15
+
+[Bot2 Deck]
+Memnite
+Island x7
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Salvage Drone > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Murk Strider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Hand.Memnite.Power = 1
+? Bot1.Battlefield.Salvage Drone.Power = 1
