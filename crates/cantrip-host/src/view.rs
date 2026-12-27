@@ -1717,6 +1717,7 @@ impl<'a> Projector<'a> {
             SpellsAllowed::OfColor(color) => text.push_str(&format!(", as a {} spell", format!("{color:?}").to_lowercase())),
             SpellsAllowed::InstantOrSorcery => text.push_str(", as an instant or sorcery spell"),
             SpellsAllowed::Permanent => text.push_str(", as a permanent spell"),
+            SpellsAllowed::Creature => text.push_str(", as a creature spell"),
         }
         if grant.sorcery_speed {
             text.push_str(", as a sorcery");

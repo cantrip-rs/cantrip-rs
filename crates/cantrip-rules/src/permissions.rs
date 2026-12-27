@@ -1190,6 +1190,7 @@ impl Allows {
             Allows::Spells(SpellsAllowed::OfColor(color)) => q.chars(card).colors.has(color),
             Allows::Spells(SpellsAllowed::InstantOrSorcery) => q.chars(card).is(CardType::Instant) || q.chars(card).is(CardType::Sorcery),
             Allows::Spells(SpellsAllowed::Permanent) => !q.chars(card).is(CardType::Instant) && !q.chars(card).is(CardType::Sorcery),
+            Allows::Spells(SpellsAllowed::Creature) => q.chars(card).is(CardType::Creature),
             Allows::Exile(asker, c) => (c.allows)(q, &asker, card, player),
             Allows::Top(asker, f) => allowed_with_some_x(q, &asker, f, card),
             Allows::Way(way, _) => way.usable_cost(q, card, player).is_some(),
