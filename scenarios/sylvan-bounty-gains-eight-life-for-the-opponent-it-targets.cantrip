@@ -1,0 +1,42 @@
+# Sylvan Bounty ({5}{G}) targets Bot2, which gains 8 life; Bot1 gains nothing. Bot1 has three Forests and three moxes by turn 5 (six
+# mana), and a Forest pays the {G}.
+
+[Bot1 Deck]
+Sylvan Bounty
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Forest x3
+Forest x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sylvan Bounty.Cast(Bot2)
+
+[Expect]
+Bot1.Graveyard = Sylvan Bounty
+Bot1.Life = 20
+Bot2.Life = 28
+Bot1.Hand = Forest
