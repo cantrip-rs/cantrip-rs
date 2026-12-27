@@ -1,0 +1,33 @@
+# Fateful Handoff costs {3}{B} (CR 601.2h, 601.2f): with Forest and two Swamps Bot1 has three mana, one short, so the spell is refused
+# and stays in hand even though Bot1 has a legal target, its own Ornithopter (mana value 0, cast for {0} on turn 1).
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Fateful Handoff
+Swamp
+Swamp
+Swamp
+Island x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ornithopter.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Fateful Handoff.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Forest; Swamp; Swamp; Ornithopter
+Bot1.Life = 20
+Bot2.Life = 20
