@@ -1,0 +1,12 @@
+{
+  "name": "Voidwing Hybrid",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Phyrexian Bat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen you proliferate, return this card from your graveyard to your hand.",
+  "keywords": [
+    "Flying",
+    "Toxic 1"
+  ]
+}
