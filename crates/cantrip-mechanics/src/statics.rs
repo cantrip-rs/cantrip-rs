@@ -1165,6 +1165,16 @@ pub fn plus_one_plus_one_per_enchantment_you_control(view: &dyn LayerQuery, sour
     chars.toughness = chars.toughness.map(|v| v + n);
 }
 
+/// "[This creature / Enchanted creature / Equipped creature] gets +1/+1 for each creature you control" (CR 613.4c, layer 7c): "you" is
+/// the controller of the source (CR 109.5), whoever controls the creature that gets it; the creatures are counted as the earlier
+/// layers made them, the one that gets it among them if it is yours. Crown of Gondor, Horn of Valhalla, Kemba's Banner, Shanna,
+/// Sisay's Legacy and Sigil of the Nayan Gods print it.
+pub fn plus_one_plus_one_per_creature_you_control(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let n = crate::lands::count_you_control(view, source, &|c| c.is(CardType::Creature));
+    chars.power = chars.power.map(|v| v + n);
+    chars.toughness = chars.toughness.map(|v| v + n);
+}
+
 /// "[This creature]'s power is equal to the number of creatures you control" (CR 604.3, layer 7a): a characteristic-defining
 /// ability, the creature itself among those counted if it is one. Adeline, Resplendent Cathar and Esgaroth Garrison print it.
 pub fn power_is_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
