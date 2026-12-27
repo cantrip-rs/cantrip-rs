@@ -1,0 +1,63 @@
+# Bring Down: "Assist" (CR 702.132a), {3}{W}, then "Destroy target creature with power 4 or greater." On turn 5 Bot1 has Mox
+# Pearl and three Islands; Bot2 has two Forests untapped and chooses to pay {2} of the generic mana. Bot1 pays {W}{1} from
+# Mox Pearl and one Island, so the other two Islands stay untapped. Bot2's Alpine Grizzly (4/2) is the only creature and dies.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Bring Down
+Island
+Island
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Forest
+Forest
+Black Lotus
+Alpine Grizzly
+Forest
+Forest
+Forest
+Forest x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Bring Down.Cast(Bot2.Battlefield.Alpine Grizzly)
+Bot1.Accept
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot2.PayCost(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Alpine Grizzly; Black Lotus
+Bot1.Graveyard = Bring Down
+Bot2.Battlefield.Forest#1.Tapped = true
+Bot2.Battlefield.Forest#2.Tapped = true
+Bot1.Battlefield.Island#2.Tapped = false
