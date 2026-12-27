@@ -1,0 +1,54 @@
+# Wasteland Raider, {2}{B}{B} 4/3: "When this creature enters, each player sacrifices a creature of their choice." (CR 701.21a)
+# Cast unkicked on turn 7 with four Swamps, Bot1's only creature is the Raider, so it sacrifices itself. Bot2 controls an Alpine Grizzly
+# (cast with Black Lotus on turn 2) and a Memnite (cast free on turn 2): it has two creatures and must choose one to sacrifice (CR
+# 701.21a). It sacrifices the Memnite and keeps the Grizzly; a Raider with squad's double sacrifice would take both.
+
+[Bot1 Deck]
+Swamp x5
+Wasteland Raider
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Alpine Grizzly
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Wasteland Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Wasteland Raider
+Bot2.Graveyard = Memnite; Black Lotus
+Bot2.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Battlefield.Count = 4

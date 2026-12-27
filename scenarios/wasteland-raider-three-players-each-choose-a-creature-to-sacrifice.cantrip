@@ -1,0 +1,65 @@
+# Wasteland Raider: "each player sacrifices a creature of their choice." Three players: Bot1 keeps the Raider and
+# gives up Memnite, Bot2 chooses Ornithopter over Memnite, and Bot3 has only a Memnite to give. Bot1 chooses first and
+# the others after it (CR 101.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Wasteland Raider
+Memnite
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x15
+
+[Bot3 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wasteland Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Memnite)
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Wasteland Raider
+Bot2.Battlefield = Memnite
+Bot3.Battlefield =
+Bot3.Graveyard = Memnite
