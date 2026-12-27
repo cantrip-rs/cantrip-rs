@@ -1,0 +1,32 @@
+# Gimli (1/1, {2}{R}): "Whenever another legendary creature you control enters, put a +1/+1 counter on Gimli." Turn 1 Bot1 casts Gimli off a
+# Black Lotus, then Gadrak (legendary, {2}{R}) off a second Black Lotus. Gadrak entering is another legendary creature, so Gimli gets one
+# +1/+1 counter and is a 2/2. Gimli itself entering does not count (covered by its own scenario).
+
+[Bot1 Deck]
+Black Lotus x2
+Gimli of the Glittering Caves
+Gadrak, the Crown-Scourge
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gimli of the Glittering Caves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gadrak, the Crown-Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Gimli of the Glittering Caves.Power = 2
+Bot1.Battlefield.Gimli of the Glittering Caves.Counters.PlusOnePlusOne = 1
