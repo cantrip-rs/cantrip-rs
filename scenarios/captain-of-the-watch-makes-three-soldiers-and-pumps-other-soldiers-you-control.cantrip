@@ -1,0 +1,48 @@
+# Captain of the Watch: vigilance, "Other Soldier creatures you control get +1/+1 and have vigilance" (CR 613.6, a ruling:
+# not only its own tokens) and three 1/1 Soldier tokens as it enters. Elite Vanguard (Human Soldier) is pumped, Bot2's is not,
+# and the Captain does not pump itself.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Captain of the Watch
+Elite Vanguard
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Elite Vanguard
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Captain of the Watch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield = Captain of the Watch; Elite Vanguard; Soldier Token; Soldier Token; Soldier Token
+Bot1.Battlefield.Captain of the Watch.Power = 3
+Bot1.Battlefield.Captain of the Watch.Keywords = Vigilance
+Bot1.Battlefield.Elite Vanguard.Power = 3
+Bot1.Battlefield.Elite Vanguard.Toughness = 2
+Bot1.Battlefield.Elite Vanguard.Keywords = Vigilance
+Bot1.Battlefield.Soldier Token#1.Power = 2
+Bot1.Battlefield.Soldier Token#3.Keywords = Vigilance
+Bot2.Battlefield.Elite Vanguard.Power = 2
