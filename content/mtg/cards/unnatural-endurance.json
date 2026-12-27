@@ -1,0 +1,6 @@
+{
+  "name": "Unnatural Endurance",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nTarget creature gets +2/+0 until end of turn. Regenerate it."
+}

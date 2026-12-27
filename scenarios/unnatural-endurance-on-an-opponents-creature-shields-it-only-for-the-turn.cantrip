@@ -1,0 +1,40 @@
+# Unnatural Endurance may target an opponent's creature. The shield is used up only by the next destruction this turn:
+# Bot2's Memnite, not destroyed that turn, dies to Lightning Bolt on the next.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Unnatural Endurance
+Lightning Bolt
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unnatural Endurance.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 0
