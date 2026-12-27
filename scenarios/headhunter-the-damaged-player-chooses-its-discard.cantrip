@@ -1,0 +1,39 @@
+# Headhunter deals 1 combat damage to Bot2 on turn 4 of a three-player game, and Bot2, "that player", discards a card of its own
+# choice (CR 701.9b). Bot3 discards nothing.
+
+[Bot1 Deck]
+Black Lotus
+Headhunter
+Island x20
+
+[Bot2 Deck]
+Island
+Forest
+Plains
+Swamp
+Mountain
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Headhunter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Headhunter > Bot2)
+Bot2.Choose(Plains)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Plains
+Bot2.Hand.Count = 6
+Bot3.Graveyard.Count = 0

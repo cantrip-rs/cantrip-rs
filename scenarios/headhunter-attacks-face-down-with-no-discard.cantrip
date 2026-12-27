@@ -1,0 +1,35 @@
+# Bot2 draws on its turn 2 and discards one card to hand size at its end-of-turn cleanup, so its graveyard starts with one card.
+# Headhunter cast face down for {3} (CR 702.37a): a nameless 2/2 with no abilities. Attacking unblocked deals 2 damage (20 -> 18) and
+# Bot2 discards nothing, because the discard trigger exists only once it is turned face up.
+
+[Bot1 Deck]
+Black Lotus
+Headhunter
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Headhunter.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 1

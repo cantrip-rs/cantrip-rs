@@ -1,0 +1,46 @@
+# Bot2 draws on its turn 2 and discards one card to hand size at its end-of-turn cleanup, so its graveyard starts with one card.
+# Headhunter (Morph {B}, CR 702.37a): Black Lotus pays {3} face down on turn 1. On turn 3 a Swamp pays {B} to turn it up. It attacks
+# unblocked, deals 1 combat damage to Bot2 (20 -> 19), and Bot2 discards one card of its choice.
+
+[Bot1 Deck]
+Black Lotus
+Headhunter
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Headhunter.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Headhunter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard.Count = 2
