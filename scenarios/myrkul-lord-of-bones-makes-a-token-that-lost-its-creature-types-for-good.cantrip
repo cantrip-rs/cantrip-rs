@@ -1,0 +1,64 @@
+# Under Opalescence the token of Grizzly Bears is a 2/2 creature as well as an enchantment, but no Bear: it lost that type with the card
+# type as it was made (CR 205.1a, 707.9b).
+
+[Variant]
+Bot1: hand 18; maximum 40
+
+[Bot1 Deck]
+Gleemox x14
+Myrkul, Lord of Bones
+Opalescence
+Grizzly Bears
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Green)
+Bot1.Hand.Myrkul, Lord of Bones.Cast
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Battlefield.Gleemox#13.Activate(Color: White)
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#14.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Token = true
+Bot1.Battlefield.Grizzly Bears.Types = Creature; Enchantment
+Bot1.Battlefield.Grizzly Bears.Subtypes = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
