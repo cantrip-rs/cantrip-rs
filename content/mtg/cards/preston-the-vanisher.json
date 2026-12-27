@@ -1,0 +1,8 @@
+{
+  "name": "Preston, the Vanisher",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Rabbit Wizard",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Whenever another nontoken creature you control enters, if it wasn't cast, create a token that's a copy of that creature, except it's a 0/1 white Illusion.\n{1}{W}, Sacrifice five Illusions: Exile target nonland permanent."
+}

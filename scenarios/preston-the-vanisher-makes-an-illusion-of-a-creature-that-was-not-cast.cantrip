@@ -1,0 +1,60 @@
+# Elvish Visionary is cast: only its own ability triggers. Cloudshift returns it, not cast: Bot1 gets a 0/1 white Illusion, no Elf
+# Shaman and not green, that draws a card too. The token entering triggers nothing for Preston.
+
+[Variant]
+Bot1: hand 10; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Preston, the Vanisher
+Elvish Visionary
+Cloudshift
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Preston, the Vanisher.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Hand.Cloudshift.Cast(Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Elvish Visionary; Preston, the Vanisher)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Visionary#2.Token = true
+? Bot1.Battlefield.Elvish Visionary#2.Subtypes = Illusion
+? Bot1.Battlefield.Elvish Visionary#2.Colors = White
+? Bot1.Battlefield.Elvish Visionary#2.Power = 0
+? Bot1.Battlefield.Elvish Visionary#2.Toughness = 1
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Elvish Visionary#3 = (absent)
