@@ -1,0 +1,48 @@
+# Silver Seraph's threshold (CR 207.2c, 604.1, 613.4c) gives other creatures +2/+2 only with seven or more cards in its controller's
+# graveyard. Turn 1: five Black Lotuses cast, three tapped for {W} to pay for the Seraph, which resolves. Turn 3 draws a Lotus: three
+# more are tapped (one pays for Grizzly Bears) for six cards in the graveyard. At six cards the Bears is still 2/2 (the ? lines).
+
+[Bot1 Deck]
+Silver Seraph
+Grizzly Bears
+Black Lotus x7
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Silver Seraph.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Silver Seraph.Power = 6
+
+[Expect]
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Silver Seraph.Power = 6
