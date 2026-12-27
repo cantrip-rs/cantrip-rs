@@ -1,0 +1,49 @@
+# Spontaneous Artist: "Pay {E}: Target creature gains haste until end of turn." (CR 702.10b, 611.2a). On turn 3 Suntail Hawk has just come
+# in: Bot1 pays the counter the Artist gave, the Hawk gains haste and attacks at once for 1. The Artist itself does not gain haste. On
+# turn 4 the Hawk has no haste left.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Spontaneous Artist
+Suntail Hawk
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Hand.Spontaneous Artist.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Spontaneous Artist.Activate(Ability: #2; Bot1.Battlefield.Suntail Hawk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot1.Battlefield.Suntail Hawk.Keywords = Flying; Haste
+? Bot1.Battlefield.Spontaneous Artist.Keywords = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Suntail Hawk > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Suntail Hawk.Keywords = Flying
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
