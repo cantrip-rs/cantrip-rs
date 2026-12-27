@@ -1,15 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::library::exile_top_may_play;
-use cantrip_mechanics::statics::your_creatures;
-use cantrip_mechanics::{outlaw, targets, triggers::YOUR_UPKEEP};
+use cantrip_mechanics::{outlaw, statics, targets, triggers::YOUR_UPKEEP};
 use cantrip_oracle as oracle;
-
-/// "Creatures you control but don't own" (CR 613.1d, layer 4): a creature, as the earlier layers made it, under the source's
-/// controller's control whose owner is another player. A token is owned by the player who made it (CR 111.2), so one of yours
-/// is not.
-fn creatures_you_control_but_dont_own(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    your_creatures(q, source, affected, so_far) && q.state().obj(affected).owner != q.state().obj(source).controller
-}
 
 /// "Exile the top X cards of target opponent's library, where X is the number of outlaws you control. Until end of turn, you may cast
 /// spells from among those cards, and mana of any type can be spent to cast those spells." (CR 609.4b, 601.3, 400.7) X is
@@ -23,7 +15,7 @@ fn exile_and_cast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static CARD: CardDef = CardDef {
-    statics: &[static_ability(Layer::Type, creatures_you_control_but_dont_own, cantrip_mechanics::statics::also_a::<{ cantrip_mechanics::lands::sub(Subtype::Mercenary) }>, "Creatures you control but don't own are Mercenaries in addition to their other types.")],
+    statics: &[static_ability(Layer::Type, statics::your_creatures_you_dont_own, statics::also_a::<{ cantrip_mechanics::lands::sub(Subtype::Mercenary) }>, "Creatures you control but don't own are Mercenaries in addition to their other types.")],
     abilities: &[triggered(YOUR_UPKEEP, exile_and_cast, "At the beginning of your upkeep, exile the top X cards of target opponent's library, where X is the number of outlaws you control. Until end of turn, you may cast spells from among those cards, and mana of any type can be spent to cast those spells.")
         .targets(&[targets::OPPONENT])],
     ..oracle::LAUGHING_JASPER_FLINT

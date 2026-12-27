@@ -31,12 +31,7 @@ const WHILE_THEY_ARE_THE_MONARCH: [Lasting; MAX_SEATS] = [
     while_seat_is_the_monarch::<7>(),
 ];
 
-/// "Creatures you control but don't own" (CR 108.3, 109.4) of the static ability.
-fn your_creatures_you_dont_own(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    statics::your_creatures(q, source, affected, so_far) && q.state().obj(affected).owner != q.controller(source)
-}
-
-/// "... can't be sacrificed" (CR 101.2, 701.21a) of the same creatures.
+/// "... can't be sacrificed" (CR 101.2, 701.21a) of the creatures you control but don't own.
 fn your_creatures_you_dont_own_cant_be_sacrificed(q: &dyn Query, asker: &Asker, permanent: ObjectId) -> bool {
     let it = q.obj(permanent);
     it.controller == asker.controller && it.owner != asker.controller && q.chars(permanent).is(CardType::Creature)
@@ -59,7 +54,7 @@ pub static CARD: CardDef = CardDef {
     ],
     statics: &[static_ability(
         Layer::PtModify,
-        your_creatures_you_dont_own,
+        statics::your_creatures_you_dont_own,
         statics::plus_pt::<2, 2>,
         "Creatures you control but don't own get +2/+2 and can't be sacrificed.",
     )],
