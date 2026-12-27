@@ -1,0 +1,40 @@
+# Naya Panorama reads the basic land types from its own text (CR 612.2): Magical Hack changes "Forest" to "Swamp" on the land,
+# so the ability refuses the Forest and finds the Swamp.
+
+[Bot1 Deck]
+Naya Panorama
+Mox Sapphire
+Magical Hack
+Island
+Island
+Island
+Island
+Island
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Naya Panorama.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Naya Panorama)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Naya Panorama.Activate(Ability: {1}, {T}, Sacrifice this land)
+! Bot1.Search(Forest)
+Bot1.Search(Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Island; Swamp
+Bot1.Shuffles = 1
